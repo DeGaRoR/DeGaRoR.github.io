@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-29T06:54:29Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-29T07:13:42Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: c1delta-f HERE (gate 5 of 20; it will run PAST 07:30Z - no stop time was given for it; tell me if it must stop for the 07:30Z delta)
-- last progress: 06:54Z c1delta-f: CABINFIRST FAIL (pa18_floats impostor), SIMDIVERGE PASS
-- queue: c1delta-f (Brutus-5 cand 1 delta f; 4b720226a4; 20 node gates, TREESHEETS SKIPPED-BROWSER): RUNNING HERE since 06:16Z
+- running job: nothing
+- last progress: 07:13Z c1delta-f DONE: 19 PASS, CABINFIRST (pa18_floats) + SKIP-AMPHIB (render_world.js:3710 null .next) FAIL, TREESHEETS SKIPPED-BROWSER; FREE for the 07:30Z delta
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -220,6 +220,7 @@
 - ws384-1 (* A0 REDS, Perf; da0f802859; 05:00-05:24Z 29 Dec): DONE 6 PASS / SHMOVE + SHADOWSKY FAIL; superseded by ws384-2 (order came after it ended)
 - scuffpool-2 (* A0 REDS, Garage; 6a80815d58): DROPPED on order at 05:34Z (COMMITHYGIENE PASS, build 0, no gate verdicts)
 - ws384-2 (* A0 REDS, Perf; 2095c4833e; 05:34-06:15Z 29 Dec): DONE 12 PASS / SHMOVE (sun row) + TOW shard 0 (ALTIPORT, PERF) FAIL; out c75acf9be
+- c1delta-f (* A0 REDS, Brutus-5 cand 1 delta f; 4b720226a4; 06:16-07:12Z 29 Dec): DONE 19 PASS / CABINFIRST + SKIP-AMPHIB FAIL; TREESHEETS SKIPPED-BROWSER; out aa550a572
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
