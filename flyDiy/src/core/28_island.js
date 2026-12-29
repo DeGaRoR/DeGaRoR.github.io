@@ -76,6 +76,21 @@ var ISLAND_GEN = (function () {
     // eps 4: a shallower start let it lift the floor above the water plane in
     // patches - G402), -14 m by 500 m out, the DEM's own value on land.
     const seaFloor = sd => { const t = Math.min(1, -sd / 500); return -5.0 - 9.0 * t * t * (3 - 2 * t); };
+    // COAST-CEIL (WS-791): the highest signed coast over a rectangle - coastAt is bilinear over the field's texels (each point reads
+    // the four round floor(u), clamped as coastAt clamps them), and a bilinear patch never exceeds its highest corner: the highest
+    // texel the rectangle's points can read, one texel of slack each side for the floor's rounding. 1e9 without a field.
+    // FLYDIY_COASTCEIL=0 (node, read when the island is made) / globalThis.FLYDIY_COASTCEIL = 0 (a page) turn its use off
+    const coastMaxRect = (ax, az, bx, bz) => {
+      if (!coast) return 1e9;
+      const u0 = (ax - gx0) / cell - 0.5, u1 = (bx - gx0) / cell - 0.5, v0 = (az - gz0) / cell - 0.5, v1 = (bz - gz0) / cell - 0.5;
+      const cl = (k, n) => (k < 0 ? 0 : k > n - 2 ? n - 2 : k);
+      const i0 = cl(Math.floor(u0) - 1, W), i1 = cl(Math.floor(u1) + 1, W) + 1, j0 = cl(Math.floor(v0) - 1, Hn), j1 = cl(Math.floor(v1) + 1, Hn) + 1;
+      let m = 0;
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const c = coast[j * W + i]; if (c > m) m = c; }
+      return (m - 128) * 4;
+    };
+    const COASTCEIL_OFF = typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_COASTCEIL === '0';
+    const coastCeilOff = () => COASTCEIL_OFF || (typeof globalThis !== 'undefined' && globalThis.FLYDIY_COASTCEIL === 0);
     // THE LAKEBEDS ARE CARVED (LAKE-HOLES G1335, the user 2026-10-03: "unacceptable"). The IFSAR DEM returns a lake's
     // SURFACE, so the prep's flattened lake stood at its own level - often over it, 4 282 field texels on Jolene 0.8-3 m
     // and some 5 m - and the renderer CUT the ground away inside every lake (a discard a metre in) to hide it: wherever
@@ -359,7 +374,19 @@ var ISLAND_GEN = (function () {
       // is the raw DEM) take it as they take the sea's shelf; LAKE_BED the law's dials (GATE LAKEBED reads them)
       lakeBed, LAKE_BED,
       // the ground's ceiling over a rectangle (the codec's maxRect; the coast's min only lowers it)
-      hMaxRect: (ax, az, bx, bz) => TERRAIN_CODEC.maxRect(root, H, ax, az, bx, bz),
+      // COAST-CEIL (WS-791, * Engines · heat 28 Dec; A0's second step): ...and where the whole rectangle is sea, the coast's min is
+      // the ceiling's too: the DEM there stood metres over the water (stand-2b: 6-13 m over the floor under a floatplane at mk_sea / w10
+      // / SEA - every node read the ground every substep). The sea's floor rises with the coast's distance (seaFloor non-decreasing in
+      // sd), so over a rectangle whose highest sd (coastMaxRect) is under 0 every point's ground is under seaFloor(that sd)
+      hMaxRect: (ax, az, bx, bz) => {
+        const m = TERRAIN_CODEC.maxRect(root, H, ax, az, bx, bz);
+        if (!coast || coastCeilOff()) return m;
+        const sd = coastMaxRect(ax, az, bx, bz);
+        if (!(sd < 0)) return m;
+        const f = seaFloor(sd) + 1e-6;   // (a hair: the bilinear's own rounding over its highest corner)
+        return f < m ? f : m;
+      },
+      coastMaxRect,
       albedo: src.grid.albedo || null,
       tint: src.grid.tint || null, ori1: src.grid.ori1 || null, coastU8: coast, canopyU8: canopy,
       coverU8: cover, ndvi: src.grid.ndvi || null, lake: src.grid.lake || null, ttype: src.grid.ttype || null, lakes: src.grid.lakes || null,
