@@ -2343,7 +2343,7 @@ function make(THREE, scene, world, rec0, opts) {
       // as MOVING lamps, re-read off the cabin every frame while they are among the nearest
       const onLights = (lights, c) => { for (const Lc of lights || []) LAMPS.pub.push({ grp: c, p: [Lc.x, Lc.y, Lc.z], col: Lc.col || [1, 0.92, 0.74], k: Lc.k == null ? 1 : Lc.k, range: Lc.range || 8, kind: 'cabin', move: true }); LAMPS.near = null; };
       let cabObjs = null;   // G1529: the cabins, for the budget's distance cut (tick)
-      if (CB) { try { const objs = [0, 1].map(i => { const c = CB.build(THREE, { livery: i ? 'admiralty' : 'chatham', lit: 1, points: false, onLights }); grp.add(c); return c; }); run.attach(objs); cabObjs = objs; } catch (e) { console.warn('premises tram cabins', id, e && e.message); } }
+      if (CB) { try { const objs = [0, 1].map(i => { const c = CB.build(THREE, { livery: i ? 'admiralty' : 'chatham', lit: 1, points: false, onLights }); grp.add(c); return c; }); run.attach(objs); cabObjs = objs; const SR = typeof window !== 'undefined' ? window.SHADOW_RATE : null; if (SR && SR.track) for (const c of objs) SR.track(c, 'tram'); } catch (e) { console.warn('premises tram cabins', id, e && e.message); } }
       G.tram.add(grp); TRAMS.set(id, { key: tramKey(L), grp, run, cabs: cabObjs });
     }
     stats.trams = TRAMS.size;
