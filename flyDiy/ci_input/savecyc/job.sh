@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # ci input savecyc-1 (not for merging; A0 27 Dec): does a save give back its own input, every listed card, both anchors.
-# Tree = master d33acdc92a + this folder. From flyDiy/: bash ci_input/savecyc/job.sh <out> <k> <n>   (shard k of n, 1-based)
-OUT=${1:?out}; K=${2:?k}; N=${3:?n}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
+# Tree = master d33acdc92a + this folder. From flyDiy/: bash ci_input/savecyc/job.sh <out> <k> <n> [card]   (shard k of n, 1-based)
+# savecyc-2: a 4th argument names ONE card (C-IYUK: builds/player/beaver_c-iyuk_2026-12-10.json, the card only, never the log): job.sh <out> 1 1 <card>
+OUT=${1:?out}; K=${2:?k}; N=${3:?n}; export SAVECYC_ONLY=${4:-}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 st() { echo "$(date -u +%T) $*" >> "$OUT/steps.txt"; }
-st "HEAD $(git rev-parse HEAD), shard $K of $N"
+st "HEAD $(git rev-parse HEAD), shard $K of $N${SAVECYC_ONLY:+, one card $SAVECYC_ONLY}"
 node tools/build.js > "$OUT/build.txt" 2>&1; st "build exit $?"
 node --max-old-space-size=6144 ci_input/savecyc/census.js "$K" "$N" "$OUT/census_$K.jsonl" > "$OUT/census_$K.txt" 2>&1; st "census exit $?"
 { echo "DONE savecyc-1 shard $K of $N"; cat "$OUT/steps.txt"; echo

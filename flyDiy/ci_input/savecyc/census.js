@@ -43,7 +43,8 @@ const ok = (c, label) => { if (!c) fails++; console.log((c ? '  ok    ' : '  FAI
 
   const [K, N, OUTF] = [Number(process.argv[2] || 1), Number(process.argv[3] || 1), process.argv[4] || "savecyc.jsonl"];
   const L = JSON.parse(fs.readFileSync(path.join(ROOT, "builds/lists/plane_lists.json"), "utf8"));
-  const files = [...new Set((L.planes || L).filter(p => p && p.file && !p.deleted && !/c-iyuk/i.test(p.file)).map(p => p.file))].sort();
+  const ONLY = process.env.SAVECYC_ONLY;   // savecyc-2: one named card (C-IYUK's, row 129: the card only, never the log)
+  const files = ONLY ? [ONLY] : [...new Set((L.planes || L).filter(p => p && p.file && !p.deleted && !/c-iyuk/i.test(p.file)).map(p => p.file))].sort();
   const mine = files.filter((f, i) => i % N === K - 1);
   const cdiff = (a, b, pre, out) => { const ks = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
     for (const k of ks) { const x = a ? a[k] : undefined, y = b ? b[k] : undefined;
