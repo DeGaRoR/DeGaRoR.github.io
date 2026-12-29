@@ -5,3 +5,7 @@ RES noseCowl true
 RES U.how "checkbox checked"
 RES U.ms [82.526722]
 RES U.stat {"n":0,"last":null}
+RES G.how "p_s2Drop 0.456 -> 0.506"
+RES G.ms [3.19314,472.212435]
+RES G.stat {"n":1,"last":{"exportMs":0.010000000002037268,"genMs":0.010000000002037268,"simMs":0.010000000002037268,"sitMs":0.010000000002037268,"ms":0.06000000001222361}}
+DIAG-END
