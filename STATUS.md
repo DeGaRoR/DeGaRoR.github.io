@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T04:16:09Z (UTC)
+- updated: 2026-12-29T05:14:25Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: t29b-11 (16 of 37 gates)
-- last progress: 2026-12-29T04:16:09Z ceilgrid-6 STOPPED by REDS (11e hang), pushed; t29b-11 started 04:15Z
+- running: none: HOLDING
+- last progress: 2026-12-29T05:14:25Z t29b-11 ended; holding
 
 ## Queue (in order)
 RUNNING: t29b-11 (3da136bf9, 16 of 37 gates; 21 browser/timing not run; since 04:15Z) -> then HOLDING (stop at 14:00Z for the release count). (ceilgrid-6 STOPPED by REDS.)
