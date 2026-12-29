@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T15:14:35Z (UTC)
+- updated: 2026-12-29T15:35:01Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: floor-diag-6. Then STAND BY (savecyc-1 shard 4 of 6 on hold until REDS says so).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- floor-diag-6 (from * A0 REDS, Planes-fleet WS-752, read only, node page) 4b9b5e1e2d -> claude/ci-results-floor-diag-6. RUNNING since 15:14Z (6 diags, ~60-90 min).
+- floor-diag-6 (from * A0 REDS, Planes-fleet WS-752, read only, node page) 4b9b5e1e2d -> claude/ci-results-floor-diag-6. RUNNING since 15:14Z; 6 diags of ~17 min: ends ~16:55Z.
 
 ## Queue (in order)
 - savecyc-1 shard 4 of 6: on hold (not started); it runs only when REDS says so.
