@@ -1,0 +1,14 @@
+  GATE SAMEBITS [shard 1/36]: 4 cards, a process each
+== list:113 Cessna STOL (builds/cessna_stol_2026-12-07.json)
+  ok    BUILT built twice: the scene, the export, the floor
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  ok    ANCHOR on the cowl by the checkbox: the floor a fresh open's {"sitY":1.1857315224539557,"pitch":-0.3621705055773733,"gy":-0.6304489847692307}
+  ok    ANCHOR the save a fresh open's
+  ok    ANCHOR that save opened again gives itself back
+  ok    GEAR p_s2Drop 0.93 -> 0.9800000000000001: the floor its save stands on when opened {"sitY":1.2413590341787601,"pitch":-0.15801257069636346,"gy":-0.959480035288864}
+  ok    GEAR that save opened again gives itself back
+  list:113 Cessna STOL: ok
+  1 cards here: 1 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+SHARD 1/36: 1 of 4 heavy jobs
