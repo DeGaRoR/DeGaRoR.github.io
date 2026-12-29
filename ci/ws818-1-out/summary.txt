@@ -1,7 +1,8 @@
-RUNNING ws818-1
+DONE (reds: read against master d33acdc92a's base) ws818-1
 JOB ws818-1
 HEAD 1c3c4ac095af2b9b89fdbc3f90e81374f0b8721c
 node v22.23.5 nproc 4 start 2026-12-29T02:29:45Z
+end 2026-12-29T02:36:24Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -10,4 +11,10 @@ MUDCOAT | exit 0 | 5 s | GATE MUDCOAT: PASS;
 MUDDEPOSIT | exit 0 | 73 s | GATE MUDDEPOSIT: PASS;
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 MUDFLY | exit 0 | 275 s | GATE MUDFLY: PASS;
+MUDLADDER | exit 0 | 36 s | GATE MUDLADDER: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+src/viewer/app.js OK
+src/viewer/ground_deposit.js OK
+tools/_depositcost_check.js OK
