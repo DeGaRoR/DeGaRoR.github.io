@@ -1,0 +1,4 @@
+COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+MATONCE | exit 1 | 0 s | GATE MATONCE: FAIL (3);
+EXTRA | exit 0
