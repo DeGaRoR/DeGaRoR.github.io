@@ -1,0 +1,15 @@
+=== PROPS ===
+declared: 48 props in 10 groups
+  ok   48 props registered (and 76 levels of detail)
+  ok   order matches the table, grouped
+  ok   every declared key, group and label survived the bake
+  ok   11 packs, 0.15 MB of payload
+  ok   levels: 76 for 40 hangar props (6 under the ladder's floor), each under 0.7 of the one above, the full prop's records, in media/geo/props_lod/
+props 124, parts 241, 822061 verts, 862323 tris, 205 unique textures
+GATE PROPS: PASS
+
+──────── summary ────────
+PROPS     PASS     0.6 s
+total              0.6 s
+
+BATTERY: PASS

@@ -1,4 +1,4 @@
-RUNNING c1delta-d on WORKER-4, 06:47Z; run.sh's summary so far (ci/c1delta-d-out/summary.txt):
+RUNNING c1delta-d on WORKER-4, 06:48Z; run.sh's summary so far (ci/c1delta-d-out/summary.txt):
 RUNNING c1delta-d
 JOB c1delta-d
 HEAD 1fabe35c7e976bdea873495262834b457b64d993
@@ -15,6 +15,11 @@ SEAPLANE | exit 0 | 111 s | GATE SEAPLANE: PASS;
 DMGSETTLE | exit 0 | 73 s | GATE DMGSETTLE: PASS;
 FLATPOST | exit 0 | 144 s | GATE FLATPOST: PASS;
 INPUT | exit 0 | 48 s | GATE INPUT: PASS;
+FENCES | exit 0 | 5 s | GATE FENCES: PASS;
+TARR | exit 0 | 1 s | GATE TARR: PASS;
+SHADOWSKY | exit 0 | 0 s | GATE SHADOWSKY: PASS;
+PROPS | exit 0 | 1 s | GATE PROPS: PASS;
+NIGHTEXPOSURE | exit 0 | 0 s | GATE NIGHTEXPOSURE: PASS;
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
