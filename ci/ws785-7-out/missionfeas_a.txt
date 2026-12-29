@@ -1,0 +1,80 @@
+  ok   1 feas.broken is BROKEN  (broken: validate: feas.broken 0.0: no field w99; leg 1 step 1 (land): to "w99" is no aerodrome of the game (not in the world))
+  ok   1 the bad place id is named  (validate: feas.broken 0.0: no field w99; leg 1 step 1 (land): to "w99" is no aerodrome of the game (not in the world))
+  ok   1 nothing flown
+  ok   2 feas.heavy is INFEASIBLE  (infeasible: no official plane can do it (73_ contractCanDo): cub: Cub: 900 kg aboard, the cabin takes 90 kg; jodel: Jodel: 900 kg aboard, the cabin takes 90 kg; c172stol: Cessna STOL: 900 kg aboard, the cabin tak)
+  ok   2 the reason is the load  (no official plane can do it (73_ contractCanDo): cub: Cub: 900 kg aboard, the cabin takes 90 kg; jodel: Jodel: 900 kg aboard, the cabin takes 90 kg; c172stol: Cessna STOL: 900 kg aboard, the cabin takes 280 kg)
+  ok   2 nothing flown
+[dbg-taxi] depart {"id":"HOME","len":2325,"need":320.87937019588395,"out":[["stand","tx0","tx1","tx2","c0","l0a","l0b","l0c","d0","hold0"],["stand","ty0","ty1","ty2","ty3","c1","l1a","l1b","l1c","d1","hold1"]],"back":[["l0a","l0b","l0c","d0","hold0"],["l1a","l1b","l1c","d1","hold1"]],"tl":[404.2804170052647,498.7577439350514],"plain":[1710.3657659086005,942.4818651987566],"sb":[{"dS":1304.4239623535293,"ids":["stand","tx0","tx1","tx2","c0","@lbl0a","@lbl0b","@lbl0c","@lbd0","@lbhold0"]},{"dS":443.72422455596256,"ids":["stand","ty0","ty1","ty2","ty3","c1","@lbl1a","@lbl1b","@lbl1c","@lbd1","@lbhold1"]}],"nodes":[["hold0","hold",-1095,-470],["l0a","taxi",-1166,-515],["l0b","taxi",-1150,-533],["l0c","taxi",-1132,-517],["d0","taxi",-1110,-483],["hold1","hold",493,912],["l1a","taxi",548,975],["l1b","taxi",564,957],["l1c","taxi",546,941],["d1","taxi",508,925],["stand","stand",-152,618],["tx0","taxi",-149,591],["tx1","taxi",-143,563],["tx2","taxi",-144,389],["c0","taxi",-128,371],["ty0","taxi",-122,622],["ty1","taxi",-79,648],["ty2","taxi",-40,676],["ty3","taxi",2,683],["c1","taxi",168,645]]}
+[dbg-taxi] dirAt {"id":"HOME","t":0.016666666666666666,"w":[4.469441469470827,-4.284365185124797],"calmTO":false,"score":[-14.41,-1.97],"s2":[-14.908757743935052,-2.3742804170052647],"k":1,"why":["wind 0.6, uphill 0.4%, climb-out 6.9%","wind -0.6"],"taxiLen":[404.2804170052647,498.7577439350514],"u":[[-0.7546997348683575,-0.6560703546035525],[0.7546997348683575,0.6560703546035525]],"reqClimb":[0.0693,0.0303],"grade":[0.0044,-0.0044]}
+[dbg-taxi] go {"from":"DEPART","to":"TAXI","t":0.016666666666666666,"outcome":null,"stack":["at ap.update (/workspace/wt-ws785-7/flyDiy/tools/flight_core.js:35068:9)","at H.step (/workspace/wt-ws785-7/flyDiy/src/viewer/sim_host.js:829:10)"]}
+[dbg-taxi] go {"from":"FLARE","to":"ROLLOUT","t":552.5833333331594,"outcome":null,"stack":["at ap.update (/workspace/wt-ws785-7/flyDiy/tools/flight_core.js:37132:11)","at H.step (/workspace/wt-ws785-7/flyDiy/src/viewer/sim_host.js:829:10)"]}
+[dbg-taxi] ro {"to":"w3","t":552.6,"phT":0,"sAl":-517,"sCr":0,"hdgErr":0.5,"Vg":14.9,"onG":2,"dr":-0.1,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.7,-0.1],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":553.1,"phT":0.5,"sAl":-510,"sCr":-0.1,"hdgErr":1.1,"Vg":14.1,"onG":1,"dr":-0.17,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.6,-0.2],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":553.6,"phT":1.1,"sAl":-503,"sCr":-0.2,"hdgErr":0.8,"Vg":13.4,"onG":2,"dr":-0.09,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.5,-0.3],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":554.1,"phT":1.6,"sAl":-496,"sCr":-0.3,"hdgErr":-0.2,"Vg":12.6,"onG":3,"dr":-0.01,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.5,-0.3],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":554.7,"phT":2.1,"sAl":-489,"sCr":-0.3,"hdgErr":-1.5,"Vg":12,"onG":3,"dr":0.1,"brake":0.03,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.5,-0.3],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":555.2,"phT":2.6,"sAl":-483,"sCr":-0.1,"hdgErr":-1.8,"Vg":11.3,"onG":3,"dr":0.11,"brake":0.09,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.6,-0.2],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":555.7,"phT":3.1,"sAl":-478,"sCr":0,"hdgErr":-0.8,"Vg":10.6,"onG":3,"dr":0.02,"brake":0.16,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.6,-0.2],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":556.2,"phT":3.6,"sAl":-472,"sCr":0.1,"hdgErr":0.3,"Vg":9.9,"onG":3,"dr":-0.05,"brake":0.22,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.5,-0.2],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":556.7,"phT":4.1,"sAl":-468,"sCr":0,"hdgErr":0.5,"Vg":9.1,"onG":3,"dr":-0.04,"brake":0.28,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.5,-0.2],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":557.2,"phT":4.7,"sAl":-463,"sCr":-0.1,"hdgErr":0.2,"Vg":8.3,"onG":3,"dr":-0.02,"brake":0.3,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.5,-0.2],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":557.8,"phT":5.2,"sAl":-459,"sCr":-0.1,"hdgErr":-0.2,"Vg":7.5,"onG":3,"dr":0,"brake":0.3,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.5,-0.3],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":558.3,"phT":5.7,"sAl":-455,"sCr":-0.1,"hdgErr":-0.3,"Vg":6.6,"onG":3,"dr":0,"brake":0.3,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.5,-0.3],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":558.8,"phT":6.2,"sAl":-452,"sCr":-0.1,"hdgErr":-0.2,"Vg":5.7,"onG":3,"dr":0,"brake":0.3,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.4,-0.3],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":559.3,"phT":6.7,"sAl":-449,"sCr":-0.1,"hdgErr":-0.2,"Vg":4.7,"onG":3,"dr":0,"brake":0.3,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.5,-0.3],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":559.8,"phT":7.2,"sAl":-447,"sCr":-0.1,"hdgErr":-0.2,"Vg":3.7,"onG":3,"dr":0,"brake":0.3,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.6,-0.1],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":560.3,"phT":7.8,"sAl":-446,"sCr":-0.1,"hdgErr":-0.2,"Vg":2.8,"onG":3,"dr":0,"brake":0.19,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.7,-0.1],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":560.9,"phT":8.3,"sAl":-444,"sCr":-0.1,"hdgErr":-0.2,"Vg":2.1,"onG":3,"dr":0,"brake":0.1,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.6,-0.1],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":561.4,"phT":8.8,"sAl":-443,"sCr":-0.1,"hdgErr":-0.2,"Vg":1.7,"onG":3,"dr":0,"brake":0.03,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.6,-0.2],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":561.9,"phT":9.3,"sAl":-443,"sCr":-0.1,"hdgErr":-0.1,"Vg":1.4,"onG":3,"dr":0,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.6,-0.2],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":562.4,"phT":9.8,"sAl":-442,"sCr":-0.1,"hdgErr":-0.1,"Vg":1.2,"onG":3,"dr":-0.01,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.6,-0.2],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":562.9,"phT":10.4,"sAl":-441,"sCr":-0.1,"hdgErr":-0.1,"Vg":0.9,"onG":3,"dr":0,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.6,-0.3],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":563.4,"phT":10.9,"sAl":-441,"sCr":-0.1,"hdgErr":-0.1,"Vg":0.7,"onG":3,"dr":0,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.5,-0.3],"nl":1}
+[dbg-taxi] ro {"to":"w3","t":564,"phT":11.4,"sAl":-441,"sCr":-0.1,"hdgErr":-0.1,"Vg":0.4,"onG":3,"dr":-0.01,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[0.6,-0.2],"nl":1}
+[dbg-taxi] rollout-stop {"arrive":null,"to":"w3","from":"HOME","landing":{"run":77,"sink":0.9,"V":15.6,"offCentre":0,"pastAim":6,"k":1,"three":false,"onStrip":true,"tdIn":71,"stopLeft":395},"cg":[-692,-2429]}
+[dbg-taxi] go {"from":"ROLLOUT","to":"STOPPED","t":564.0166666664824,"outcome":"completed","stack":["at ap.update (/workspace/wt-ws785-7/flyDiy/tools/flight_core.js:37439:11)","at H.step (/workspace/wt-ws785-7/flyDiy/src/viewer/sim_host.js:829:10)"]}
+      HOME > w3              564 s  stop w3 [sub:0@0 stage@0] | aboard 20 kg + 0 pax
+[dbg-taxi] go {"from":"FLARE","to":"ROLLOUT","t":323.1666666667014,"outcome":null,"stack":["at ap.update (/workspace/wt-ws785-7/flyDiy/tools/flight_core.js:37132:11)","at H.step (/workspace/wt-ws785-7/flyDiy/src/viewer/sim_host.js:829:10)"]}
+[dbg-taxi] ro {"to":"HOME","t":323.2,"phT":0,"sAl":-471,"sCr":-0.7,"hdgErr":-4.6,"Vg":17.6,"onG":1,"dr":0.23,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.7,-2.6],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":323.7,"phT":0.5,"sAl":-462,"sCr":-0.5,"hdgErr":-7.9,"Vg":17,"onG":1,"dr":0.46,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.7,-2.6],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":324.2,"phT":1.1,"sAl":-453,"sCr":-0.1,"hdgErr":-12.7,"Vg":16.3,"onG":2,"dr":0.95,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.6,-2.7],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":324.7,"phT":1.6,"sAl":-445,"sCr":0.9,"hdgErr":-18.4,"Vg":15.6,"onG":2,"dr":0.95,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.6,-2.7],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":325.3,"phT":2.1,"sAl":-437,"sCr":2.4,"hdgErr":-24.5,"Vg":14.9,"onG":3,"dr":0.95,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.6,-2.7],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":325.8,"phT":2.6,"sAl":-430,"sCr":4.4,"hdgErr":-30.9,"Vg":14.1,"onG":3,"dr":0.95,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.7,-2.7],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":326.3,"phT":3.1,"sAl":-423,"sCr":7,"hdgErr":-37.7,"Vg":13.3,"onG":3,"dr":0.95,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.6,-2.7],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":326.8,"phT":3.6,"sAl":-417,"sCr":9.9,"hdgErr":-44.8,"Vg":12.4,"onG":3,"dr":0.95,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.7,-2.7],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":327.3,"phT":4.1,"sAl":-412,"sCr":13.4,"hdgErr":-52.3,"Vg":11.4,"onG":3,"dr":0.95,"brake":0.06,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.8,-2.5],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":327.8,"phT":4.7,"sAl":-408,"sCr":17.1,"hdgErr":-60.4,"Vg":10.4,"onG":3,"dr":0.95,"brake":0.12,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.9,-2.4],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":328.4,"phT":5.2,"sAl":-405,"sCr":21.1,"hdgErr":-69.5,"Vg":9.3,"onG":3,"dr":0.95,"brake":0.18,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.8,-2.5],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":328.9,"phT":5.7,"sAl":-403,"sCr":25.1,"hdgErr":-79.4,"Vg":8.2,"onG":3,"dr":0.95,"brake":0.25,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.8,-2.6],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":329.4,"phT":6.2,"sAl":-402,"sCr":29,"hdgErr":-90.2,"Vg":7.1,"onG":3,"dr":0.93,"brake":0.3,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.8,-2.6],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":329.9,"phT":6.7,"sAl":-402,"sCr":32.4,"hdgErr":-100.3,"Vg":6.2,"onG":3,"dr":0.9,"brake":0.3,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.8,-2.6],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":330.4,"phT":7.2,"sAl":-403,"sCr":35.3,"hdgErr":-108,"Vg":5.2,"onG":3,"dr":0.86,"brake":0.3,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.7,-2.7],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":330.9,"phT":7.8,"sAl":-403,"sCr":37.6,"hdgErr":-111.5,"Vg":4.3,"onG":3,"dr":0.83,"brake":0.3,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.7,-2.7],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":331.5,"phT":8.3,"sAl":-404,"sCr":39.5,"hdgErr":-109.6,"Vg":3.4,"onG":3,"dr":0.79,"brake":0.28,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.6,-2.7],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":332,"phT":8.8,"sAl":-405,"sCr":40.9,"hdgErr":-103.3,"Vg":2.6,"onG":3,"dr":0.76,"brake":0.16,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.7,-2.6],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":332.5,"phT":9.3,"sAl":-405,"sCr":42.1,"hdgErr":-97.9,"Vg":1.9,"onG":3,"dr":0.73,"brake":0.07,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.7,-2.6],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":333,"phT":9.8,"sAl":-405,"sCr":42.9,"hdgErr":-94.2,"Vg":1.4,"onG":3,"dr":0.71,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.6,-2.7],"nl":1}
+[dbg-taxi] ro {"to":"HOME","t":333.5,"phT":10.4,"sAl":-405,"sCr":43.5,"hdgErr":-91.7,"Vg":0.9,"onG":3,"dr":0.69,"brake":0,"brakeD":0,"wr":null,"twLock":1,"thr":0,"lat":"RWY","wind":[4.5,-2.8],"nl":1}
+[dbg-taxi] rollout-stop {"arrive":{"fieldId":"HOME","site":null,"plotId":null},"to":"HOME","from":"w3","landing":{"run":66,"sink":0.84,"V":16.5,"offCentre":-0.7,"pastAim":49,"k":1,"three":true,"onStrip":false,"tdIn":563,"stopLeft":1696},"cg":[-733,-96]}
+[dbg-taxi] go {"from":"ROLLOUT","to":"STOPPED","t":334.01666666669155,"outcome":"completed","stack":["at ap.update (/workspace/wt-ws785-7/flyDiy/tools/flight_core.js:37439:11)","at H.step (/workspace/wt-ws785-7/flyDiy/src/viewer/sim_host.js:829:10)"]}
+      w3 > HOME              334 s  stop HOME [sub:0@1 stage@1 done] | 920 m from the stand
+  ok   3a the roll-out on the career stand, no line-up skip  ({"stand":{"x":-152.1,"z":617.6},"lineup":false,"cg":{"x":-152.2,"z":618.4},"mass":487.3,"fuel":45,"day":{"date":"2026-07-16","utc":0}})
+  ok   3a the CG on the stand  (0.8 m)
+  ok   3b the first flight begins on the ground  (TAXI>STOP>HOLD>ROLL)
+  ok   3b it TAXIS before it ROLLS  (TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   3b every flight lifts off and lands  (HOME>w3 air true ldg true; w3>HOME air true ldg true)
+  ok   3b the 20 kg aboard the first flight (the loading view's proposal)  ({"kg":20,"pax":0,"flags":[],"how":"proposed"})
+  ok   3c the stop at w3 delivers the carry  ({"at":"w3","how":"stopped","load":{"kg":20,"pax":0,"items":[{"id":"load.1","kind":"box","kg":20,"dims":[0.5,0.4,0.3],"rigid":true,"stack":true}]},"events":["sub:0@0","stage@0"],"why":null})
+  ok   3c the stop at HOME completes the mission  ({"at":"HOME","how":"stopped","load":{"kg":0,"pax":0},"events":["sub:0@1","stage@1","done"],"why":null})
+  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (920 m)
+  ok   3e FEASIBLE on an official plane of the pool  (feasible / Piper Cub / )
+  ok   3e the time flown is the sum of its flights  (898 s vs 898)
+  ok   4 the table: three rows, each its verdict  (| tools/fixtures/missionfeas/demo.json | feas.broken | contract | **broken** | v / | tools/fixtures/missionfeas/demo.json | feas.heavy | contract | **infeasible**  / | tools/fixtures/missionfeas/demo.json | feas.ok | contract | **feasible** |  | )
+  ok   4 the JSON round-trips
+  ok   5 the rig places nothing itself and asks no line-up skip  (clean)
+  ok   5 the host is asked for no line-up skip, in words
+  ok   5 the pool is official rows only  (cub=Piper Cub, jodel=Jodel D112, c172stol=Cessna STOL)
+  (306 s)
+GATE MISSIONFEAS: FAIL (2)
