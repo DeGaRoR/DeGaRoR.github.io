@@ -97,11 +97,14 @@ function fly(card, id, wind, old, patch, mid) {
     // MID (WS-811, A0 28 Dec): a hold MID-STRIP, where a taxi time-out stops it - placed on the centreline, facing the way chosen, with
     // `mid` of the strip ahead (the far end at mid x len)
     // AT (the Plateau case, A0 28 Dec): mid = { x, z, sg } - the hold at that point on the centreline, facing along +hdg (sg 1) or -hdg (-1)
-    if (mid && typeof mid === "object") { const ux_ = Math.cos(a.hdg), uz_ = Math.sin(a.hdg), sA = (mid.x - a.x) * ux_ + (mid.z - a.z) * uz_; pose = Object.assign({}, pose, { x: a.x + ux_ * sA, z: a.z + uz_ * sA, hdg: mid.sg > 0 ? a.hdg : a.hdg + Math.PI, how: "at " + Math.round(sA) + " m along, " + (mid.sg > 0 ? "+hdg" : "-hdg") }); }
+    // STAND (Engines-heat via A0, 29 Dec, w17: the live page's C172R stopped after a 15 s roll at 1.2-1.7 m/s and said nothing): mid
+    // 'stand' keeps the flight as departFrom planned it from the stand - its own taxi, line-up and roll, no hold placed
+    if (mid === 'stand') { if (!pose) pose = { hdg: a.hdg }; pose = Object.assign({}, pose, { how: 'from the stand' }); }
+    else if (mid && typeof mid === "object") { const ux_ = Math.cos(a.hdg), uz_ = Math.sin(a.hdg), sA = (mid.x - a.x) * ux_ + (mid.z - a.z) * uz_; pose = Object.assign({}, pose, { x: a.x + ux_ * sA, z: a.z + uz_ * sA, hdg: mid.sg > 0 ? a.hdg : a.hdg + Math.PI, how: "at " + Math.round(sA) + " m along, " + (mid.sg > 0 ? "+hdg" : "-hdg") }); }
     else if (mid) { const hx = Math.cos(pose.hdg), hz = Math.sin(pose.hdg), sM = a.len / 2 - mid * a.len; pose = Object.assign({}, pose, { x: a.x + hx * sM, z: a.z + hz * sM, how: "mid " + Math.round(mid * a.len) + " m ahead" }); }
-    sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
+    if (mid !== 'stand') { sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
     C.placeAtLineup(sim, a, pose, W, def.refs);
-    ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, a); ap.departFrom(a, a, site, { atHold: pose });
+    ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, a); ap.departFrom(a, a, site, { atHold: pose }); }
     const tx = Math.cos(pose.hdg), tz = Math.sin(pose.hdg);
     // the way flown: along +hdg or -hdg, and the strip's fall that way end to end (+ downhill)
     const wayS = (tx * Math.cos(a.hdg) + tz * Math.sin(a.hdg)) > 0 ? '+hdg' : '-hdg';
@@ -109,7 +112,7 @@ function fly(card, id, wind, old, patch, mid) {
     const wayTxt = wayS + ' (' + (fallPct >= 0 ? 'down ' : 'up ') + Math.abs(fallPct).toFixed(1) + ' %)';
     let prof = {}, liftAgl = null, maxPit = -Infinity, minV = Infinity, airT = 0, rollLeft = null, trC = null, tmC = null, tdC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
     const hist = [];
-    for (let s = 0; s < 150 * 60; s++) {
+    for (let s = 0; s < (mid === 'stand' ? 400 : 150) * 60; s++) {
       ap.update(1 / 60); sim.step(1 / 60);
       const t = s / 60, c = sim.cgPos(), v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
       if (ap.phase === 'ROLL' && !p0) { p0 = [c[0], c[2]]; h0 = c[1]; rollLeft = a.len / 2 - ((c[0] - a.x) * tx + (c[2] - a.z) * tz); }
@@ -158,7 +161,7 @@ function fly(card, id, wind, old, patch, mid) {
     const vsF = P.mode === 'stol' || P.mode === 'refuse' ? P.vsStol : P.vsTO;
     const back = (ap.report.verdicts || []).some(q => q.code === 'backtrack');
     const said = (ap.report.verdicts || []).filter(q => /declined|rejected|stol-takeoff|takeoff-way/.test(q.code)).map(q => q.code + ': ' + (q.note || q.text || q.msg || '')).slice(0, 2);
-    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC, way: wayTxt, back, rollLeft, prof, maxPitDeg: isFinite(maxPit) ? +(maxPit * 57.3).toFixed(1) : null, minVs: isFinite(minV) && vsF ? +(minV / vsF).toFixed(2) : null, minV: isFinite(minV) ? +minV.toFixed(1) : null };
+    return { verdicts: (ap.report.verdicts || []).slice(-12), phases: (ap.report.phases || []).slice(-16), status: ap.status && ap.status.label, mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC, way: wayTxt, back, rollLeft, prof, maxPitDeg: isFinite(maxPit) ? +(maxPit * 57.3).toFixed(1) : null, minVs: isFinite(minV) && vsF ? +(minV / vsF).toFixed(2) : null, minV: isFinite(minV) ? +minV.toFixed(1) : null };
   } finally { if (a && keepA) { if (keepA.altiport === undefined) delete a.altiport; else a.altiport = keepA.altiport; if (keepA.landHdg === undefined) delete a.landHdg; else a.landHdg = keepA.landHdg; }
     if (prev == null) delete process.env.FLYDIY_LIFTOFF; else process.env.FLYDIY_LIFTOFF = prev; W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } }); }
 }
@@ -227,6 +230,8 @@ if (process.argv.includes('--plateau')) {
 // --trace=PLANE:strip[:wind] (not a row): one flight, a line every 0.25 s from the roll's last 3 s to 40 s past the lift-off - the
 // phase, V and V / Vs, the height over the ground, the nose angle, the wheels down, the elevator, the throttle, the flap - the
 // second touches of liftoff-13 (Jodel w9, Beaver w14, PC-6 tw_ski) read frame by frame
+// ':stand' as the wind (29 Dec, w17): from the stand as departFrom plans it (taxi, line-up, roll; 400 s), and every trace prints the report's
+// phases, the status and the pilot's said lines - a stop that said nothing shows as an empty list
 const TRACE = (process.argv.find(q => q.startsWith('--trace=')) || '').slice(8);
 if (TRACE) {
   const PL = PLANES.concat([['PC-6', 'builds/candidates/pc6_drafting_2026-11-11.json']]);
@@ -236,9 +241,12 @@ if (TRACE) {
     const wind = wn === 'x4' ? 4 : wn === 'along+3' ? [0, 3] : wn === 'along-3' ? [0, -3] : 0, rows = [];
     global.__LIFTOFF_TRACE = rows;
     // ':plateau' = held at the 3080 Gamer line-up point of w15 (x 554, facing +hdg), as --plateau
-    const r = fly(card, id, wind, process.argv.includes('--old'), null, wn === 'plateau' ? { x: 554, z: -8958, sg: 1 } : undefined);
+    const r = fly(card, id, wind, process.argv.includes('--old'), null, wn === 'plateau' ? { x: 554, z: -8958, sg: 1 } : wn === 'stand' ? 'stand' : undefined);
     global.__LIFTOFF_TRACE = null;
     console.log('  TRACE ' + nm + ' ' + id + ' ' + (wn || 'calm') + ': ' + line(r));
+    // (':stand', and every trace: the phases the report holds and the pilot's last words - what a silent stop said, or that it said nothing)
+    console.log('    phases ' + (r.phases || []).map(q => q.t + ' ' + q.phase).join(' > ') + ' | status [' + (r.status || '') + '] | outcome ' + (r.outcome || '-'));
+    for (const q of (r.verdicts || [])) console.log('    said t ' + q.t + ' ' + q.code + ': ' + String(q.note || '').slice(0, 300));
     const liftT = rows.find(q => q.ph === 'LIFTOFF'), t0_ = liftT ? liftT.t : 0;
     // (never airborne: the whole run once a second, with the pilot's own status - what it waited for)
     if (!liftT) for (const q of rows) { if (Math.abs(q.t * 4 - Math.round(q.t) * 4) < 0.01) console.log('    t ' + q.t.toFixed(0) + ' ' + q.ph + ' [' + q.lab + '] V ' + q.V + ' agl ' + q.agl + ' thr ' + q.thr + ' x ' + q.x + ' z ' + q.z); }
