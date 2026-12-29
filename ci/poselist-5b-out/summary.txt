@@ -6,4 +6,5 @@ node v22.23.5 nproc 4 start 2026-12-29T03:17:47Z
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 FLYPOSE | exit 0 | 104 s | GATE FLYPOSE: PASS;
+POSEHIDDEN | exit 0 | 824 s | GATE POSEHIDDEN: PASS;
 == FAIL rows, word for word
