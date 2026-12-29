@@ -17292,7 +17292,9 @@
     };
     const unmark = () => { try { window.sessionStorage.removeItem(AK); } catch (e) {} };
     window.FLYDIY_AWAY_MARK = mark;
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') mark(); else unmark(); });
+    // (welcome.js's own reload set KEEP: its mark stands - the unload's own visibility change neither takes it back nor writes over it;
+    // tabback-5: the mark gone before the reloaded page read it, the eye lost)
+    document.addEventListener('visibilitychange', () => { if (window.FLYDIY_AWAY_KEEP) return; if (document.visibilityState === 'hidden') mark(); else unmark(); });
     window.addEventListener('pagehide', e => { if (!(e && e.persisted) && !window.FLYDIY_AWAY_KEEP) unmark(); });
   }
   // G3507 (DC3-BUILD, the user 23 Oct: "use the large hangar for now ... just for now and the sandbox"): A BUILD THE

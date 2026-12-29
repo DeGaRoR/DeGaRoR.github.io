@@ -16,6 +16,7 @@
 //     6  profile.js: the flight's page hidden -> the intent stored again (away); seen or unloaded -> taken back; the reload's KEEP keeps it
 //     7  app.js's mark: hidden -> mode, garage, eye; seen -> gone; unloaded -> gone, unless KEEP or persisted (the back-forward cache);
 //        no 2D canvas read at a hide; welcome.js's own mark (auto) carries the studio's 2D witness
+//        the reload's mark (KEEP) stands through the unload's own visibility changes
 //     8  the flight log's header: each time away (ms, the graphics kept or lost) and a page new after a tab away (back)
 //   IN CHROMIUM (tools/page_rig.js, software GL - no GPU slot; the hide is the page's own visibilitychange, faked)
 //     9  (b) the phone's garage: eye moved, hidden, the page "thrown away" (the mark carried over a reload), opens on the same eye,
@@ -124,11 +125,13 @@ function vmApp(code) {
   vis('hidden'); ph(false); r.unload = !m();
   vis('hidden'); ph(true); r.persisted = !!m();
   win.FLYDIY_AWAY_KEEP = true; ph(false); r.keep = !!m();
+  // the reload's mark stands through the unload's visibility changes (tabback-5: a 'visible' then took it back, the eye lost)
+  const k0 = ss['flydiy.away']; vis('visible'); const kv = ss['flydiy.away']; vis('hidden'); r.keepVis = !!kv && kv === k0 && ss['flydiy.away'] === k0;
   // the S20 session's witness: the hides read no 2D canvas; welcome.js's own mark (auto) carries it
   r.hideReads = reads; try { win.FLYDIY_AWAY_MARK(true); } catch (e) {} const b = m(); r.auto = !!(b && b.auto && b.c2d && b.c2d.blank === true && reads === r.hideReads + 1);
   return r;
 }
-const judgeA = r => !!(r && r.hidden && r.seen && r.unload && r.persisted && r.keep && r.hideReads === 0 && r.auto);
+const judgeA = r => !!(r && r.hidden && r.seen && r.unload && r.persisted && r.keep && r.keepVis && r.hideReads === 0 && r.auto);
 // the blue screen (A0 29 Dec): the held garage wakes when seen again / given back; the page under a lost canvas is dark
 const judgeB = (app, wel) => { const i = app.indexOf("window.addEventListener('resize', idleWake);"), blk = i < 0 ? '' : app.slice(i, i + 900);
   return /document\.addEventListener\('visibilitychange', idleWake\)/.test(blk) && /window\.addEventListener\('webglcontextrestored', idleWake, true\)/.test(blk) && /window\.addEventListener\('pageshow', idleWake\)/.test(blk)
@@ -273,6 +276,7 @@ const judge10c = o => !!(o && o.c && o.a && o.c.cleared > 0 && /stopped drawing/
     for (const [k, name, f, n] of MW) { const m = f(SRC.welcome); if (m === SRC.welcome) { ok(false, 'selftest ' + k + ': ' + name, 'INERT'); continue; } ok(judgeW(vmWelcome(m))[n] === false, 'selftest ' + k + ': ' + name + ' is red (row ' + n + ')'); }
     { const m = SRC.profile.replace("if (!(e && e.persisted) && !W.FLYDIY_AWAY_KEEP) P.awayFly(false);", 'P.awayFly(false);'); ok(m !== SRC.profile && !judgeP(vmProfile(m)), 'selftest e: the flight\'s KEEP gone is red (row 6)'); }
     { const m = SRC.app.replace("if (document.visibilityState === 'hidden') mark(); else unmark();", "if (document.visibilityState === 'hidden') mark();"); ok(m !== SRC.app && !judgeA(vmApp(m)), 'selftest f: the mark kept when seen is red (row 7)'); }
+    { const m = SRC.app.replace("() => { if (window.FLYDIY_AWAY_KEEP) return; if (document.visibilityState", "() => { if (document.visibilityState"); ok(m !== SRC.app && !judgeA(vmApp(m)), 'selftest l: the reload\'s mark taken back by the unload\'s visibility change is red (row 7)'); }
     { const m = SRC.app.replace("    document.addEventListener('visibilitychange', idleWake);\n", ''); ok(m !== SRC.app && !judgeB(m, SRC.welcome), 'selftest h: the held garage not woken when seen is red (row 8b)'); }
     { const m = SRC.welcome.replace("if (isGameCanvas(e.target)) under(true);", 'if (isGameCanvas(e.target)) under(false);'); ok(m !== SRC.welcome && !judgeB(SRC.app, m), 'selftest i: the light blue under a lost canvas is red (row 8b)'); }
     { const m = SRC.app.replace("if (auto === true) { o.auto = true; try {", "{ o.auto = auto === true; try {"); ok(m !== SRC.app && !judgeA(vmApp(m)), 'selftest k: the 2D witness read at every hide is red (row 7)'); }
