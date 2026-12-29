@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T20:52:12Z (UTC)
+- updated: 2026-12-29T21:59:41Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - samebits-1's 5 cut shards, alone and uncut: RUNNING - SAMEBITS 0/36 (Cherokee 109) FAIL at ANCHOR, 1/36 (Cessna STOL 113) PASS, 2/36 (Cessna 172 50) PASS; SAMEBITSSELF 0/4 running since 20:50Z, then 3/4; then ws546-1's DESTTO alone
-- last progress: 20:52Z: samebits-1 SAMEBITS retries done (109 FAIL ANCHOR, 113 PASS, 50 PASS); SELF 0/4 running
-- queue: 1b. samebits-1 retries ALONE [RUNNING since 18:1xZ] (A0's default for a timeout): SAMEBITS shards 0/36 (card 109), 1/36 (113), 2/36 (50) and SAMEBITSSELF 0/4, 3/4 were cut by run_gates at 1800 s (ETIMEDOUT = NO VERDICT); each run once more alone, as run_gates spawns it but uncut, one at a time (~2.5 h); pushed under ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1
-2. ws546-1 DESTTO retry (A0's default: a timeout is retried once alone): on 677d8477c, run_gates' per-job limit lifted in a scratch copy (never committed; the gate itself untouched), --only=DESTTO --jobs=1; pushed as ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2
+- running job: - ws546-1's DESTTO retry alone (A0's default for a timeout): RUNNING since 21:5xZ on 677d8477c (per-job limit lifted in a scratch runner copy); then the queue is empty (3 held)
+- last progress: 21:59Z: samebits-1 retries DONE @ bcffeb63f (Cherokee FAIL at ANCHOR in SAMEBITS and SELF; 113, 50, SELF 3/4 PASS); DESTTO retry running
+- queue: 2. ws546-1 DESTTO retry [RUNNING since 21:5xZ] (A0's default: a timeout is retried once alone): on 677d8477c, run_gates' per-job limit lifted in a scratch copy (never committed; the gate itself untouched), --only=DESTTO --jobs=1; pushed as ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -177,6 +176,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - tank-diag-8 (from * A0 REDS, for * Planes · fleet) DONE 18:09Z @ ca24ffc53 on 94f9459d8: build 0; GATE SAMEBITS (list:11, list:95) FAIL - both cards FAIL at BUILT 'built twice: the scene, the export, the floor' (list:11 Camel-alike: scene object 478 Mesh edVessel_0_shell differs; list:95 PC-6 on skis: export energy.vessels differs)
 - tank-diag-9 (from * A0 REDS, for * Planes · fleet) DONE 19:01Z @ 225514626 on 7ac0b3fa3: build 0; diag camel exit 0, diag pc6 exit 0, both to DIAG-END; on both cards build b2 moves parts [3,4] and the cage segment count (camel cSegN 152 -> 149, pc6 398 -> 396), and the state changes there (camel vessel W 0.586 -> 0.587, profile tail; pc6 vessel lv 0.5268 -> 0.5299); b1, b3-b5 move nothing. It ran beside samebits-1's retry shard 1/36 for its first 9 min (W8's pause missed the loop's subshell), then alone with that shard frozen
 - tank-cure-1 (from * A0 REDS, for * Planes · fleet) DONE 20:14Z @ 6bbc7e84e on 399b5fd31, alone (samebits-1's retry loop paused in between): node --check ok, build 0; GATE SAMEBITS list:11 + list:95 FAIL - BUILT now passes on both cards, both FAIL at SAVED (s1 = s0: energy.vessels differ; camel also 'opened again: the scene and the floor', scene object 478 edVessel_0_shell); tank gates: FLYTANK PASS, JOINPARITY PASS, TANKMOUNT PASS, TANKBAYS PASS, TANKTAIL FAIL (row 3z: 'the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 3; 13 in all)')
+- samebits-1 retries ALONE (A0's default for a timeout) DONE 21:53Z @ bcffeb63f (ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1), each shard alone and uncut, its own GATE line: SAMEBITS 0/36 (PA-28 Cherokee 109) FAIL at ANCHOR ('the save a fresh open's': tail.vSweep 27.259940552103952 -> ...906, stabH, vHeight, vChord move in the last digits); 1/36 (Cessna STOL 113) PASS; 2/36 (Cessna 172 50) PASS; SAMEBITSSELF 0/4 FAIL ('selftest plain: FAIL on ANCHOR (must pass)', the same Cherokee rows); 3/4 PASS. With the job's own verdicts: SAMEBITS = FAIL (only the Cherokee red), SAMEBITSSELF = FAIL (0/4; 1/4, 2/4, 3/4 PASS)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
