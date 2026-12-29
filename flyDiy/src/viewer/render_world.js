@@ -10090,7 +10090,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     sun.position.set(_sT.x + SUN.x * 700, _sT.y + SUN.y * 700, _sT.z + SUN.z * 700);
     uShadowR.value = half;
     kitSockFrame(Math.max(half, shadowHalf));   // WS-138: which socks can reach the sun's map (plain meshes) and which are the pools' slots
-    if (sunNear) { SHADOW_NEAR.follow(sunNear, cg, SUN, agl, snapToTexels, camera, groundAt); nearTag(SHADOW_NEAR.aimPoint ? SHADOW_NEAR.aimPoint(cg) : cg); }   // G1080: aimed at the drawn aeroplane (shadow_near.js aim)
+    if (sunNear) { SHADOW_NEAR.follow(sunNear, cg, SUN, agl, snapToTexels, camera, groundAt, groundFloor); nearTag(SHADOW_NEAR.aimPoint ? SHADOW_NEAR.aimPoint(cg) : cg); }   // G1080: aimed at the drawn aeroplane (shadow_near.js aim)
     farRender(uCam.value);
     let resized = false;
     if (Math.abs(half - shadowHalf) > shadowHalf * 0.12 + 4) {
@@ -10140,6 +10140,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   //  the world's shadows are re-drawn 10 times a second instead of 15: a third fewer frames carry the forest's shadow draws. ?shrate=2 the old cadence)
   const SHADOW_RATE = { every: (typeof location !== 'undefined' && /[?&]shrate=(\d)(&|$)/.exec(location.search || '') || [])[1] | 0 || 3, n: 0 };   // the big sun map's cadence (worldUpdate, PERF 2026-09-23)
   const groundAt = (x, z) => world.terrainH(x, z);   // G1080: the ground under the drawn aeroplane (shadow_near.js follow)
+  // B2 BOX-CRAFT (shadow_near.js boxCheck): the world's lowest ground - an island's DEM minimum (its far terrain's header); unknown elsewhere
+  const groundFloor = (world.island && world.island.farHeader && Number.isFinite(world.island.farHeader.hMin)) ? world.island.farHeader.hMin : -Infinity;
   // due(): this frame's worldUpdate will redraw the big sun map (asked before it counts; false where no such map is drawn: PLANT-CALM)
   SHADOW_RATE.due = () => !!(SUNW.on && sun && sun.shadow) && SHADOW_RATE.every > 1 && (SHADOW_RATE.n + 1) % SHADOW_RATE.every === 0;
   if (typeof window !== 'undefined') window.SHADOW_RATE = SHADOW_RATE;

@@ -664,7 +664,7 @@ if (process.argv.includes('--selftest')) {
   check(/sun\.shadow\.camera\.layers\.set\(SHADOW_NEAR\.FAR_LAYER\)/.test(world) && /if \(!o\.layers\.isEnabled\(FL\)\) o\.layers\.enable\(FL\);/.test(world), 'world: the far map camera sees FAR_LAYER and every caster is put there');
   const glare = read('sky_glare.js');
   check(/_ray\.o\.set\(_o2, _d2\); _ray\.o\.far = 60 - 0\.3;/.test(glare) && /const solidHit = h =>/.test(glare), 'glare: a second ray back toward the eye (the skin back faces from the cockpit), glass lets the light through');
-  check(/SHADOW_NEAR\.make\(scene\)/.test(world) && /SHADOW_NEAR\.follow\(sunNear, cg, SUN, agl, snapToTexels, camera, groundAt\)/.test(world), 'world: the near light made and followed each frame, snapped to its own texels');
+  check(/SHADOW_NEAR\.make\(scene\)/.test(world) && /SHADOW_NEAR\.follow\(sunNear, cg, SUN, agl, snapToTexels, camera, groundAt(?:, groundFloor)?\)/.test(world), 'world: the near light made and followed each frame, snapped to its own texels');
   // G1080 (SHADOW-EYES): the craft's maps are aimed at the DRAWN aeroplane - the pose model.grp carries, re-read right
   // after poseModel - never at the point worldUpdate is given (the camera under the free camera / the world editor)
   const poseAimOrder = text => /poseModel\(\);\s*\n(\s*(\/\/.*|if \(sceneSample\) FR\.sceneDetail\.lap\(0\);|if \(typeof CONTACT_SHADOW !== 'undefined'\) contactShadows\(\);)\n)*\s*if \(!inGarage && window\.SHADOW_NEAR && SHADOW_NEAR\.aim\) SHADOW_NEAR\.aim\(\);/.test(text);
