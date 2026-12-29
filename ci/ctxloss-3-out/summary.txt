@@ -1,0 +1,1 @@
+CHECK | exit 0

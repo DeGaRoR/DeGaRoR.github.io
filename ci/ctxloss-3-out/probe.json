@@ -1,0 +1,4 @@
+[04:29:06] ctx-phone: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[04:29:06] ctx-phone: load http://localhost:42283/flyDiy/index.html?profile=phone&audio=0
+[04:29:22] ctx-phone: boot gone after 16 s
+[04:29:23] ctx-phone: PAGE_RIG ok
