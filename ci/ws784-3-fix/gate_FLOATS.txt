@@ -1,0 +1,10 @@
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+
+──────── summary ────────
+FLOATS    PASS    23.1 s
+total             23.1 s
+
+BATTERY: PASS
