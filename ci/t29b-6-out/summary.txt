@@ -17,3 +17,7 @@ BOOTLIFT  FAIL  2815.8 s
 GATE DESTTO: PASS
 DESTTO    PASS  3757.8 s
 == line 6 start 01:04:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+   line 6 exit 0 01:22:40
+GATE SKISEL: PASS
+SKISEL    PASS  1113.5 s
+== line 7 start 01:22:40: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
