@@ -1,0 +1,2 @@
+WORKER-6: SHA b57d85e376520f95ba8b025fb195285ff2a6f36f (want b57d85e376520f95ba8b025fb195285ff2a6f36f; claude/ci-input-deform-clampread-1) start 2026-12-29T10:26:58Z nproc 4 node v22.24.0
+cmd: cd flyDiy && bash ci_input/deform-clampread/job.sh ci/deform-clampread  (it builds - never committed or pushed; node only; probe.js's 'ms a step' is a printed reading, not a verdict)
