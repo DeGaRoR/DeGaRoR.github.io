@@ -91,3 +91,61 @@ GROUNDCEIL PASS   632.3 s
 ANGLEDLEG PASS    65.9 s
 DMGPOD    PASS    75.2 s
 == line 12 start 02:42:22: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PODEDITOR,QSCUT,CLOCK,WEATHER,VEHICLE,WATER,LIVERYSTICKERS,PIERS,PLOTQUERY,GROUNDQUERY,CARDFUTURE,DAY
+   line 12 exit 0 02:43:34
+GATE GROUNDQUERY: PASS
+GATE PLOTQUERY: PASS
+GATE DAY: PASS
+GATE CLOCK: PASS
+GATE VEHICLE: PASS
+GATE LIVERYSTICKERS: PASS
+GATE WEATHER: PASS
+GATE QSCUT - quickshot --cut side draws the Cub's pilot, seats, controls and dash whole
+GATE QSCUT: PASS
+GATE CARDFUTURE - format 10 reading a format 11 file and 8 unknown parts
+GATE CARDFUTURE: PASS
+GATE PIERS: PASS
+GATE WATER: PASS
+GATE PODEDITOR: PASS
+GROUNDQUERY PASS     3.7 s
+PLOTQUERY PASS     5.2 s
+DAY       PASS     1.9 s
+CLOCK     PASS    17.8 s
+VEHICLE   PASS    14.1 s
+LIVERYSTICKERS PASS    11.1 s
+WEATHER   PASS    17.1 s
+QSCUT     PASS    18.4 s
+CARDFUTURE PASS     3.7 s
+PIERS     PASS     8.5 s
+WATER     PASS    11.7 s
+PODEDITOR PASS    24.8 s
+== line 13 start 02:43:34: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TARR,HANGAR,PANEL,CABIN,SCENERY,PILOTS,POSTFX,CLOUDGHOST,ENGID,FLIGHTEVIDENCE,TOTEM,HANGARVIEW
+   line 13 exit 0 02:43:39
+GATE FLIGHTEVIDENCE: PASS
+GATE POSTFX: PASS
+GATE CLOUDGHOST: PASS
+GATE TOTEM: PASS
+GATE SCENERY: PASS
+GATE CABIN: PASS
+GATE HANGARVIEW: PASS
+GATE ENGID: PASS
+GATE TARR: PASS
+GATE PILOTS: PASS
+GATE HANGAR: PASS
+GATE PANEL: PASS
+FLIGHTEVIDENCE PASS     0.2 s
+POSTFX    PASS     0.2 s
+CLOUDGHOST PASS     0.3 s
+TOTEM     PASS     0.1 s
+SCENERY   PASS     0.6 s
+CABIN     PASS     1.1 s
+HANGARVIEW PASS     0.2 s
+ENGID     PASS     0.2 s
+TARR      PASS     2.2 s
+PILOTS    PASS     1.0 s
+HANGAR    PASS     2.2 s
+PANEL     PASS     1.6 s
+== line 14 start 02:43:39: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=IMPHOLD
+   line 14 exit 0 02:43:39
+GATE IMPHOLD: PASS
+IMPHOLD   PASS     0.1 s
+== line 15 start 02:43:39: for n in 111 106 124 129 9 1 22 61; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
