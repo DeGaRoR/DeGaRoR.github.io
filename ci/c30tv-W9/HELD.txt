@@ -1,0 +1,9 @@
+HELD (needs a REDS choice) 2026-12-29T23:44:43Z at [CLOUD] WORKER-9 - c30tv-W9 (ref 9fa6d83302, list ci/c30tv/c30tv-W9.txt) is NOT STARTED; nothing run, nothing skipped.
+Why: the list holds timing gates (REDS: "five of the gates are timing gates") and asks for them to run as committed, with no skipped line.
+The user's standing rule for this worker is NODE ONLY: refuse browser gates and timing gates (any wall-clock limit). A peer message cannot lift that rule; only the user can.
+Gates whose verdicts judge a wall-clock time (W9's own read of the sources at 9fa6d83302; REDS counts 5, so the list may hold more):
+  DMGSCUFF (tools/_dmg_scuff_check.js): yes(r.placeUs < 3 && r.tick2000.worst < 25, 'the pass is cheap enough to budget (a place under 3 us, a 2000-place tick under 25 ms in node)')
+  CLIMATE  (tools/test_climate.js):     yes(R.ms < 6000, 'the raster built in N ms ...')
+  SOILWET  (tools/_soilwet_check.js):   yes(win < 60, 'a cold hour under 60 ms ...')
+REDS' choices: (a) send W9 a list without the timing gates (the same 51 others + DERIVED 6, ~3.5 h); W9 starts it at once. (b) Give c30tv-W9 to a box that may run timing gates. (c) Ask the user to lift the rule for W9.
+Also: t29b-6's results were NOT on claude/ci-results-t29b-count; REDS was right. 4ce3223985 (another run, 22:09Z 28 Dec) dropped W9's queued note, so every later push by W9 stopped on a merge conflict, and W9's runner hid the failure. Fixed 30 Dec: merged with W9's files kept, pushed 362ab641b (ci/t29b-6-out/, 18 files; REDS T29B 6 DONE 03:57:13: PASS 53 / FAIL 2 / NO VERDICT 0). The merge only adds files under ci/t29b-6-out/.
