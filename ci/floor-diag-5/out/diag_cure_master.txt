@@ -4,3 +4,7 @@ RES A.save {"cage":{"planeScale":0.745,"paxCount":1,"paxLen":0.95,"pilotLen":0.5
 RES U.how "checkbox checked"
 RES U.floor {"sitY":0.8339619930455149,"gy":-0.6209033944122291,"pitch":-0.2612588539862439,"groundY":0.2130585986332858,"s2Anchor":1,"s2Drop":0.68}
 RES U.ms [518.996006]
+RES F.floor {"sitY":0.8339619930455149,"gy":-0.6209033944122291,"pitch":-0.2612588539862439,"groundY":0.2130585986332858,"s2Anchor":1,"s2Drop":0.68}
+RES UvsF.save []
+RES R.floor {"sitY":0.8339619930455149,"gy":-0.6209033944122291,"pitch":-0.2612588539862439,"groundY":0.2130585986332858,"s2Anchor":1,"s2Drop":0.68}
+RES RvsU.save []
