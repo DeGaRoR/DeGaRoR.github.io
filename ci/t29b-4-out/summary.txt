@@ -110,3 +110,64 @@ STRUTOPT  PASS     7.2 s
 HULL      PASS    48.7 s
 PANELRULES PASS    61.6 s
 == line 16 start 01:30:26: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HONEST,DRYHULL,DRAFTING,STRESS,PICADDR,LEAVES,GARAGEVIEW,DERELICT,MUDCOAT,ROCKDARK,LIVERYSTROKE,GROUNDLIB
+   line 16 exit 0 01:31:10
+GATE STRESS: PASS
+GATE LEAVES: PASS
+GATE HONEST: PASS
+GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen
+GATE PICADDR: PASS
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+GATE GROUNDLIB: PASS
+GATE LIVERYSTROKE: PASS
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GATE DRAFTING
+GATE DRAFTING: PASS
+GATE DRYHULL: PASS
+GATE MUDCOAT: PASS
+GATE ROCKDARK: PASS
+GATE DERELICT: PASS
+STRESS    PASS    10.5 s
+LEAVES    PASS     9.6 s
+HONEST    PASS    17.0 s
+PICADDR   PASS     1.8 s
+GROUNDLIB PASS     2.9 s
+LIVERYSTROKE PASS     2.9 s
+GARAGEVIEW PASS     6.5 s
+DRAFTING  PASS    11.7 s
+DRYHULL   PASS    10.1 s
+MUDCOAT   PASS     5.3 s
+ROCKDARK  PASS     3.5 s
+DERELICT  PASS     5.1 s
+== line 17 start 01:31:10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ELEC,ASSETBUDGET,HULLOVER,SURF,DEFAULT,ROUTES,ENERGYBASE,GROUNDBOX,CARDDRAG,SCENES,GLLOSS,LIVERYREACH
+   line 17 exit 0 01:31:14
+GATE DEFAULT: PASS
+GATE GLLOSS
+GATE GLLOSS: PASS
+GATE ASSETBUDGET: PASS
+GATE CARDDRAG: PASS
+GATE LIVERYREACH: PASS
+GATE SURF: PASS
+GATE GROUNDBOX: PASS
+GATE HULLOVER: PASS
+GATE ROUTES: PASS
+GATE ENERGYBASE: PASS
+GATE ELEC: PASS
+GATE SCENES: PASS
+DEFAULT   PASS     0.8 s
+GLLOSS    PASS     0.1 s
+ASSETBUDGET PASS     1.4 s
+CARDDRAG  PASS     0.2 s
+LIVERYREACH PASS     0.0 s
+SURF      PASS     0.8 s
+GROUNDBOX PASS     0.3 s
+HULLOVER  PASS     1.0 s
+ROUTES    PASS     0.6 s
+ENERGYBASE PASS     0.4 s
+ELEC      PASS     1.5 s
+SCENES    PASS     0.3 s
+== line 18 start 01:31:14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BLUEPRINT
+   line 18 exit 0 01:31:14
+GATE BLUEPRINT: PASS
+BLUEPRINT PASS     0.1 s
+== line 19 start 01:31:14: for n in 25 23 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
