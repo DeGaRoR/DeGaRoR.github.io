@@ -11,4 +11,8 @@ GLLOSS | exit 0 | 0 s | GATE GLLOSS: PASS;
 BOOTLIFT | exit 0 | 1509 s | GATE BOOTLIFT: PASS;
 BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
 PAGEPIN | exit 0 | 57 s | GATE PAGEPIN: PASS;
+BETA | exit 0 | 216 s | GATE BETA: PASS;
+FLIGHTREC | exit 0 | 2 s | GATE FLIGHTREC: PASS;
+GFX | exit 1 | 0 s | GATE GFX: FAIL;
 == FAIL rows, word for word
+GFX |   FAIL no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS): src/viewer/app.js 2 > 1
