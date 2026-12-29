@@ -6,4 +6,5 @@ node v22.23.5 nproc 4 start 2026-12-29T04:38:12Z
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 FRAMECOST | exit 0 | 286 s | GATE FRAMECOST: PASS;
+UISMOKE | exit 0 | 102 s | GATE UISMOKE: PASS;
 == FAIL rows, word for word

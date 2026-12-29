@@ -1,0 +1,7 @@
+  PASS 4 ?posetol=0 / FLYDIY_POSE_TOL = 0: the floor everywhere, no link-only frame, every rig written (a future replay sets FLYDIY_POSE_TOL = 0)
+  PASS 2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit's included)
+  PASS 2/3 a forced frame is exact even when nothing moved (mustExact, model._poseExact), and a view change is forced ('cam') before the cockpit's floor
+  PASS 1 WHAT THE LAST POSE KEPT: a still / link-only frame only while each kept lag + the nodes' move since fits its tolerance now (a closer view, a grown canvas, a lag near its edge: the frame is posed)
+  PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1
+  PASS 4 POSE-LIST: every other list keeps an item only when the rigs may (listForce: ?posetol=0, held, dmg, a break...; the 1 s net at the floor) and not with ?poselist=0
+  PASS 5 INSIDE: the looser tolerance only on the eye's frames, capped by the measured gap (half, and less 5 mm), measured only with the tolerance on, never in an open cabin
