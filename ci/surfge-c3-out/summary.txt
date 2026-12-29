@@ -7,4 +7,5 @@ COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 GE | exit 0 | 453 s | GATE GE: PASS;
 GROUNDCEIL | exit 0 | 445 s | GATE GROUNDCEIL: PASS;
+PREMRASTER | exit 0 | 318 s | GATE PREMRASTER: PASS;
 == FAIL rows, word for word
