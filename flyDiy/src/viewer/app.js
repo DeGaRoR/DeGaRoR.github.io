@@ -51,6 +51,7 @@
   // `rigLift` lives up here with groundY because applyEnv() reads it, and that
   // runs long before the load-test block further down is reached.
   let groundY = 0, rigLift = 0;
+  let floorKey = null;                    // WS-752: the gear layer's stance groundY was worked out for (floorSettle)
   let DEVCAM_ACTIVE = false;              // DEVCAM: the free camera has the eye this frame
   // G3539 (HANGARS-LOOK): a developer's eye in the GARAGE, in the room's own frame (the door at local -x, the floor at 0):
   // window.FLYDIY_ROOM_EYE([x, y, z], [tx, ty, tz]) holds it there until FLYDIY_ROOM_EYE(null) or the garage's own framing
@@ -16730,12 +16731,13 @@
   // attitude genShakedown already reports as `deckAngle`. Rigid, so the skin
   // still poses to its rest shape and nothing is faked: it is the same
   // aeroplane, put down on its wheels.
-  function standOnWheels() {
-    const P = def.parts, iM = P.GAL, iT = P.TW;
+  // (WS-752: D / S, the aeroplane and its sim - the garage's own by default; floorSettle hands a scratch pair, same arithmetic)
+  function standOnWheels(D = def, S = sim) {
+    const P = D.parts, iM = P.GAL, iT = P.TW;
     if (iM == null || iT == null || iT < 0) return;   // H1: a float build has no third wheel
-    const x0 = sim.p[iM * 3], y0 = sim.p[iM * 3 + 1];
-    const rM = def.nodes[iM].r, rT = def.nodes[iT].r;
-    const ux = sim.p[iT * 3] - x0, uy = sim.p[iT * 3 + 1] - y0;
+    const x0 = S.p[iM * 3], y0 = S.p[iM * 3 + 1];
+    const rM = D.nodes[iM].r, rT = D.nodes[iT].r;
+    const ux = S.p[iT * 3] - x0, uy = S.p[iT * 3 + 1] - y0;
     // rotate by `a` about the axle so the third contact meets the mains':
     //   ux sin a + uy cos a = rT - rM
     // TWO roots satisfy that, and the far one puts the aeroplane on its back
@@ -16748,11 +16750,31 @@
     const r1 = wrap(q - phi), r2 = wrap(Math.PI - q - phi);
     const a = Math.abs(r1) <= Math.abs(r2) ? r1 : r2;
     const c = Math.cos(a), s = Math.sin(a);
-    for (let i = 0; i < sim.n; i++) {
-      const dx = sim.p[i * 3] - x0, dy = sim.p[i * 3 + 1] - y0;
-      sim.p[i * 3] = x0 + dx * c - dy * s;
-      sim.p[i * 3 + 1] = y0 + dx * s + dy * c;
+    for (let i = 0; i < S.n; i++) {
+      const dx = S.p[i * 3] - x0, dy = S.p[i * 3 + 1] - y0;
+      S.p[i * 3] = x0 + dx * c - dy * s;
+      S.p[i * 3 + 1] = y0 + dx * s + dy * c;
     }
+  }
+  // THE FLOOR UNDER AN AEROPLANE STOOD ON ITS WHEELS (enterGarage's, moved here for WS-752's floorSettle: one definition).
+  // The contact plane is the main wheel's centre less its radius, which is the same definition standOnWheels levelled on.
+  function floorOf(D, S) {
+    const iM = D.parts.GAL;
+    let y = iM == null ? 0 : S.p[iM * 3 + 1] - D.nodes[iM].r;
+    // G439 (A5): THE FLOOR NEVER STANDS INSIDE THE AEROPLANE. A keel, a pod or
+    // a float drawn lower than the wheels' contact plane had the slab through
+    // it (the user: "the floor pokes through the fuselage, it needs to be
+    // further guarded"). The lowest NON-WHEEL node, less the skin's own
+    // stand-off, bounds the floor from below; the wheels then hover by the
+    // deficit, which the plaque's "stands on" row already names - a floor in
+    // the cabin says nothing, a gap under a tyre says what is wrong.
+    {
+      let lo = Infinity;
+      for (let i = 0; i < S.n; i++) if (!(D.nodes[i].r > 0)) lo = Math.min(lo, S.p[i * 3 + 1]);
+      const skin = 0.06;
+      if (Number.isFinite(lo) && lo - skin < y) y = lo - skin;
+    }
+    return y;
   }
 
   // ---- THE LOAD TEST, in the garage. BUILD -> LOAD TEST -> FLY, which is the
@@ -17380,21 +17402,10 @@
     // the garage moves: the solver is stopped and the aeroplane is exactly
     // where standOnWheels put it. The contact plane is the main wheel's centre
     // less its radius, which is the same definition standOnWheels levelled on.
-    const iM = def.parts.GAL;
-    groundY = iM == null ? 0 : sim.p[iM * 3 + 1] - def.nodes[iM].r;
-    // G439 (A5): THE FLOOR NEVER STANDS INSIDE THE AEROPLANE. A keel, a pod or
-    // a float drawn lower than the wheels' contact plane had the slab through
-    // it (the user: "the floor pokes through the fuselage, it needs to be
-    // further guarded"). The lowest NON-WHEEL node, less the skin's own
-    // stand-off, bounds the floor from below; the wheels then hover by the
-    // deficit, which the plaque's "stands on" row already names - a floor in
-    // the cabin says nothing, a gap under a tyre says what is wrong.
-    {
-      let lo = Infinity;
-      for (let i = 0; i < sim.n; i++) if (!(def.nodes[i].r > 0)) lo = Math.min(lo, sim.p[i * 3 + 1]);
-      const skin = 0.06;
-      if (Number.isFinite(lo) && lo - skin < groundY) groundY = lo - skin;
-    }
+    groundY = floorOf(def, sim);
+    // WS-752: the stance this floor is for - the editor's as it stands (a commit's apply: the design just applied; a load:
+    // the last one, and the load's own build then finds the floor its spec gives); no editor yet (the boot): the seed's
+    floorKey = window.CAGE_UI && curKey === 'gen' ? stanceKey() : null;
     applyEnv();
     // C0c: back in the room - the one bake the world's landings asked for (under the mood applyEnv just set)
     if (envAway) { envAway = false; if (envDirty) { envDirty = false; bakeHangarEnv(); } }
@@ -19714,6 +19725,37 @@
     edSit.updateMatrixWorld(true);
     if (window.CAGE_UI && window.CAGE_UI.sitMoved) window.CAGE_UI.sitMoved();
   }
+  // WS-752: THE FLOOR FOLLOWS THE STANCE. groundY is the flown model's (enterGarage), and an editor change that moves the
+  // stance - the nose leg's anchor, a leg's length, its drop, a wheel's size - turned the gear layer (pitch, gy) and kept
+  // the floor of the aeroplane last applied: the nose leg put on the cowl stood the plane and the room 7.6 cm lower than a
+  // fresh open of the same save (diag-4, the page's own checkbox), and the join reads the tail through that height - the
+  // save in session differed in its last digits from the save of a fresh open, and a reopen moved them again. Nothing on
+  // screen moved (the room stands on groundY with the plane). ONE RULE, on the SETTLE build only (never a drag's preview
+  // tick): a stance the floor was not worked out for has it worked out again the way a fresh open does - the aeroplane of
+  // the spec as the next commit would write it (buildGen), a scratch sim reset and stood on its wheels, floorOf; no model,
+  // no mesh - and the room and the plane put on it before any export reads it. The floor's own stance is the editor's at
+  // enterGarage (none yet: the seed's build's): a fresh open keeps its floor, every byte.
+  function stanceKey() { const G = window.CAGE_GEAR; return G ? (+G.pitch || 0) + '|' + (+G.gy || 0) : null; }
+  function floorSettle() {
+    const G = window.CAGE_GEAR, U = window.CAGE_UI, J = window.CAGE_JOIN, GS = window.GARAGE_SPEC;
+    if (!inGarage || !showCage || !G || rig || rigLift || curKey !== 'gen') return false;
+    if (U && (U.previewTick || U.viewOnlyNow)) return false;
+    const key = stanceKey();
+    if (floorKey === null) { floorKey = key; return false; }
+    if (key === floorKey) return false;
+    floorKey = key;
+    if (!J || !J.export || !GS || !GS.preview || typeof buildGen !== 'function') return false;
+    let y;
+    try {
+      const D = buildGen(GS.preview(J.export())), S = makeSim(D, world);
+      S.reset(0); standOnWheels(D, S); y = floorOf(D, S);
+    } catch (e) { console.error('floor settle:', e); return false; }
+    if (!Number.isFinite(y) || y === groundY) return false;
+    groundY = y;
+    applyEnv();       // the room, the studio, the kit: on the new floor, as enterGarage stands them
+    sitOnFloor();     // ...and the editor's aeroplane (its orbit, the craft frame measured again)
+    return true;
+  }
   // Every editor rebuild re-places the build AND invalidates its certificate:
   // the numbers on the plaque were measured off an aeroplane that no longer
   // exists the instant a slider moves.
@@ -19871,6 +19913,7 @@
   window.CAGE_ON_BUILD = () => {
     if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();   // PHONE-EDIT-PERF: the phone's still shed draws again
     placeEditor();
+    floorSettle();    // WS-752: a settle build that moved the stance moves the floor with it, before the autosave measures
     refreshInterior();
     // THE HALF-AND-HALF SURVIVES A REBUILD (G142). Every slider drag throws
     // the build's meshes and materials away and makes new ones, and a new
@@ -19926,6 +19969,7 @@
         catch (err) { console.error('cage editor seed (finish):', err); }
       return;
     }
+    floorKey = null;   // WS-752: the seed's build is the stance the floor was worked out for (not the boot's template)
     try { garageFloodArm(slotOnStand() || ''); E.applySpec(genSpec); }   // (G3358: the flood in this first build)
     catch (err) { console.error('cage editor seed:', err); }
     finally { garageFloodArm(null); }
@@ -19945,6 +19989,7 @@
     if (edSeeded || !E || !E.applySpecSteps || !genSpec || !genSpec.cage || !Object.keys(genSpec.cage).length) { seedEditor(); return; }
     edSeeded = true;
     try {
+      floorKey = null;   // WS-752: (as seedEditor)
       let g; try { garageFloodArm(slotOnStand() || ''); g = E.applySpecSteps(genSpec); } finally { garageFloodArm(null); }   // (G3358)
       yield* g;
     }
