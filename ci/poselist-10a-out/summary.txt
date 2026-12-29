@@ -4,4 +4,8 @@ HEAD 1f7357aa64937d6d0efa2d360fd3168077423360
 node v22.23.5 nproc 4 start 2026-12-29T01:45:35Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+POSETOL | exit 1 | 481 s | GATE POSETOL: 2 FAIL;
 == FAIL rows, word for word
+POSETOL |   FAIL 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.000469650643591744,"d":0.002337459474802017,"bound":0.0018678088312102732,"mesh":83,"why":"eye","frame":1}]
+POSETOL |   FAIL 1 hard landing: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.0007543744672380984,"d":0.004538774490356445,"bound":0.003784400023118347,"mesh":30,"why":"eye","frame":719}]
