@@ -32,3 +32,5 @@ PASS a gravel road, faded ends: 56 bytes a point by default, place and u, v to t
 PASS an apron with stands, its own recipe: 56 bytes a point by default, place and u, v to the bit
 12b. POINTS36 - the same gate with ?pav36=1
 PASS ?pav36=1: every row of this gate holds (240 pass, 3 of 3 parts carry 36-byte points)
+
+== WORKER-5 (12:47:19Z): every gate in ci/pav36off-2n/gates.txt as committed at 90fb9aadd2 ran, in its order, each alone (PREMISES included: PASS, 82 s). No local edit to the tree, the job files or the gate list.
