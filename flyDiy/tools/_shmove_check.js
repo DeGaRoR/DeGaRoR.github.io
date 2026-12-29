@@ -49,6 +49,7 @@ const rows = dec => {
   r.fly = fg.every(g => g === 4); r.flyGap = fg[1];
   const fast = run(dec, true, 3, 60, f => [f * 30, 300, 0]); r.ceil = gaps(fast).every(g => g >= 3);   // 900 m/s: still never under every 3rd
   const sunR = run(dec, true, 3, 100, still, f => f >= 40 ? turn(SUN0, 0.1) : SUN0);   // (0.1 deg of azimuth = 0.08 deg of arc at this elevation: over the 0.05 line) r.sun = sunR.includes(40) && !sunR.includes(39);
+  const sunL = run(dec, true, 3, 100, still, f => f >= 40 ? turn(SUN0, 0.05) : SUN0); r.sunLow = !sunL.some(f => f >= 40 && f < 62) && sunL.includes(62);   // the twin (REDS 29 Dec): 0.05 deg of azimuth = 0.04 of arc, under the line - no redraw till maxN
   const mv = run(dec, true, 3, 60, still, null, f => f >= 10 && f < 20); r.mover = [10, 13, 16, 19].every(f => mv.includes(f)) && !mv.some(f => f > 2 && f < 10) && mv.includes(49) && !mv.some(f => f > 19 && f < 49);
   return r;
 };
@@ -56,7 +57,7 @@ const r = rows(real);
 verdict(r.off, 'off is today: the switch off draws on exactly the old count (frames 2, 5, 8 ... at every 3rd), every frame at shrate 1');
 verdict(r.still && r.stillN === 7, 'standing still: the first draw, then one every maxN (30) frames - ' + r.stillN + ' in 200 frames (want 7; today: 66)');
 verdict(r.taxi && r.fly && r.ceil, 'moving: taxiing at 10.5 m/s a draw every ' + r.taxiGap + ' frames (6 m), flying at 51 m/s every ' + r.flyGap + ' (today\'s 3 is the ceiling: never under it at any speed)');
-verdict(r.sun && r.mover, 'the sun turned 0.08 deg of arc redraws at once; an animal\'s near rig moving keeps today\'s every 3rd while it moves, and only then');
+verdict(r.sun && r.sunLow && r.mover, 'the sun turned 0.08 deg of arc redraws at once, 0.04 waits for maxN; an animal\'s near rig moving keeps today\'s every 3rd while it moves, and only then');
 // 5. the wiring
 const site = /const shDue = shDecide\(SHMOVE, Math\.max\(1, SHADOW_RATE\.every \| 0\), SHADOW_RATE\.n, cg, \[SUN\.x, SUN\.y, SUN\.z\]\);/.test(RW)
   && /if \(resized \|\| !sun\.shadow\.map \|\| SUNW\.dirty \|\| \(SUNW\.on && shDue\)\) \{ sun\.shadow\.needsUpdate = true; SHMOVE\.since = 0; SHMOVE\.last = \[cg\[0\], cg\[2\]\]; SHMOVE\.lastSun = /.test(RW)
@@ -94,7 +95,8 @@ verdict(watchOk && regs, 'the movers\' watch: ' + watchMsg + '; tracked: the tra
 const every3 = (S, e, n) => (n + 1) % e === 0;
 const noDist = (S, e, n, cg, sun) => { const c = Object.assign({}, S, { m: Infinity }); const v = real(c, e, n, cg, sun); S.why = c.why; return v; };
 const early = (S, e, n, cg, sun) => real(S, 1, n, cg, sun);
-const c1 = rows(every3), c2 = rows(noDist), c3 = rows(early);
-verdict(!c1.still && !(c2.taxi && c2.fly) && !c3.ceil, 'the controls: today\'s every 3rd (standing ' + c1.stillN + ' draws), a rule without the distance (taxi gap ' + c2.taxiGap + '), and one under the ceiling - all caught');
+const noDeg = (S, e, n, cg, sun) => { const c = Object.assign({}, S, { deg: 0 }); const v = real(c, e, n, cg, sun); S.why = c.why; return v; };
+const c1 = rows(every3), c2 = rows(noDist), c3 = rows(early), c4 = rows(noDeg);
+verdict(!c1.still && !(c2.taxi && c2.fly) && !c3.ceil && !c4.sunLow, 'the controls: today\'s every 3rd (standing ' + c1.stillN + ' draws), a rule without the distance (taxi gap ' + c2.taxiGap + '), one under the ceiling, a sun line of 0 - all caught');
 console.log('GATE SHMOVE: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
