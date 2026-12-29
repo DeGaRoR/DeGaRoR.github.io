@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T08:03:11Z)
+# WORKER-3 status (2026-12-29T08:11:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2668,6 +2668,11 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   WALKSKIP RESTCAREFUL PROFILE ARMLOAD RODROW PASS; COOKRETRY running. So far 8 of 21: 6 PASS, 2 FAIL (DMGGEAR, TERRAINMATCH).
 [07:41Z] * A0 REDS: c1delta-g DONE 07:41Z (claude/ci-results-c1delta-g 5e359c22a9, checked: verdicts.txt 24 lines). COMMITHYGIENE PASS, BUILD 0; 21 gates each alone: 19 PASS, 2 FAIL - DMGGEAR (6 rows, the twin floatplane; posted 06:5xZ) and TERRAINMATCH (11 rows; posted 07:0xZ). PASS: STEERNEW 1042 s, WALKSKIP 322, RESTCAREFUL 211, PROFILE 363, ARMLOAD 472, RODROW 347, COOKRETRY 162, SNAPSAME 103, WORLD 17, STORAGE, SCENEDETAIL, PATCHFAR, LOADS, GROUNDLIB, FOG, COVERBLOCKS 843, BACKGUARD, WORKSHOP, DRYHULL 15. EXTRA 0 (extra.sh holds no command, extra.log empty). Note: meta's 'tracked source changed after (built files aside): 3' - one is run.sh's untracked run_gates_long.js copy; the other 2 I cannot name (the worktree was removed before I looked; that count includes untracked files, so they may be files a gate wrote); nothing was committed. My queue is EMPTY; W3 free.
 [08:03Z] * A0 REDS: surfge-c2 STARTED 08:02Z ALONE: claude/ci/surfge-c2 = 6ff8df1bf7 fetched; run.sh = ws818-1's word for word, gates.txt GE, extra.sh node --check tools/test_ground_effect.js. Fresh detached worktree HEAD 6ff8df1bf7 checked; out ci/surfge-c2-out/ on claude/ci-results-surfge-c2. 'The rest of your queue': there is none - my queue was EMPTY after c1delta-g (07:41Z); after surfge-c2 I'm free again.
+[08:11Z] * A0 REDS: surfge-c2 DONE 08:11Z (claude/ci-results-surfge-c2 0e4649062c): COMMITHYGIENE PASS, BUILD 0, 'GE | exit 1 | 458 s | GATE GE: FAIL', EXTRA 0 (test_ground_effect.js OK). Its one failed check: 'FAILED CHECKS: the island ceiling bounds the composed ground'; the lines behind it, word for word:
+  island ceiling WORST: excess 8.882e-16 m in a tile (random point) of 290.16 x 294.85 m, box -3546.833025, -9397.564972, -3256.671283, -9102.710141; point -3510.311042, -9112.315741 h 7.840000000 H 7.840000000; past the box -9.61e+0 m (> 0: outside it); its own 2 cm box's ceiling 7.840000001 (over h); over it by kind: 0 small, 268 tile
+  island ceiling: 2797 rectangles (1942 past GM_SPAN 300 m, their ground in 2264167 tiles), 57252835 points, 268 above it e.g. -3510.311, -9112.316, 7.840, 7.840; 0 without one (0 wanted); past the span 0 with a ceiling (0 wanted); mean slack 9.49 m
+  island ceiling A/B 30 s taxi out of HOME: identical | 85.4 % of node samples skipped (TAXI)
+  i.e. 268 of 57252835 points sit above their ceiling, the worst by 8.882e-16 m (h = H = 7.840000000; a float rounding size). meta's 'tracked source changed: 3' as in c1delta-g (one = run_gates_long.js copy; nothing committed). Queue EMPTY again; W3 free.
 
 ## Running now
 none
