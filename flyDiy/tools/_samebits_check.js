@@ -187,8 +187,6 @@ else (async () => {
     await boot(txt);
     W.CAGE_UI.build(); await wait(WAIT); const f1 = fp(), e1 = exportNow(), fl1 = FLOOR();
     W.CAGE_UI.build(); await wait(WAIT); const f2 = fp(), e2 = exportNow(), fl2 = FLOOR();
-    // (WS-752: how often this page's builds laid the tank out again at their end, and why - the pose moved, the crew moved)
-    log('BUILT: the tank laid out again at a build\'s end ' + run('JSON.stringify(window.TANK_MOUNT_STAT || null)'));
     ok(f1 === f2 && e1 === e2 && sameF(fl1, fl2), 'BUILT', 'built twice: the scene, the export, the floor' + (f1 !== f2 ? ' | scene ' + fpDiff(f1, f2) : '') +
       (e1 !== e2 ? ' | export ' + first(cdiff(JSON.parse(e1), JSON.parse(e2), '', [])) : '') + (!sameF(fl1, fl2) ? ' | floor ' + JSON.stringify(fl1) + ' / ' + JSON.stringify(fl2) : ''));
     const s0 = saved();
