@@ -60,6 +60,12 @@ const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR, CANVAS_W = 1920, 
     && /model\._poseExact = still \? !!model\._poseExact && errS === 0 : !linkOnly && rigForce && \(listForce \|\| POSE_LIST_OFF\);/.test(src)
     && /const camSw = S\.cmPrev !== undefined && S\.cmPrev !== cm; S\.cmPrev = cm;/.test(now) && now.indexOf("S.why = 'cam'") > 0 && now.indexOf("S.why = 'cam'") < now.indexOf('if (POSE_TOL_OFF'),
     '2/3 a forced frame is exact even when nothing moved (mustExact, model._poseExact), and a view change is forced (\'cam\') before the cockpit\'s floor');
+  // (POSETOL at the player's canvas, 29 Dec: the orbit written straight since the camera was placed - camSet, a reveal, a new
+  // card's view distance - is a view change too: placeCamera records the orbit it drew, the pose forces the frame that finds it moved)
+  ok(/function placeCamera\(\) \{\s+CAM_AT\.n\+\+; CAM_AT\.az = az; CAM_AT\.el = el; CAM_AT\.dist = dist;/.test(src)
+    && /const camJump = CAM_AT\.n > 0 && \(az !== CAM_AT\.az \|\| el !== CAM_AT\.el \|\| dist !== CAM_AT\.dist\);/.test(now)
+    && /if \(\(camSw \|\| camJump\) && !POSE_TOL_OFF && window\.FLYDIY_POSE_TOL !== 0 && !inGarage\) \{ S\.why = 'cam';/.test(now),
+    '2/3 the orbit written straight (camSet, a reveal, a new card\'s view) is a view change: the frame that finds it moved since placeCamera is forced (\'cam\')');
   // (POSETOL at the player's canvas, 29 Dec: a still or link-only frame stands only while what the last pose kept - each rig's
   // lag, the lists' largest - plus the nodes' move since fits each tolerance NOW; the rows 1 above see it, these hold the source)
   ok(/const keptOk = nodesIn && poseKeptOk\(errS, tolS\);/.test(src) && /linkOnly = !still && structOk && keptOk && /.test(src)

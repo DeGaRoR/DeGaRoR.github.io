@@ -515,6 +515,7 @@
   // as weight, not lag.
   let az = -2.5, el = 0.22, dist = 14;
   let azT = az, elT = el, distT = dist;
+  const CAM_AT = { n: 0, az: 0, el: 0, dist: 0 };   // (the orbit the camera was last PLACED with: placeCamera writes it, poseTolNow reads it)
   // THE CAMERA IS BOUND TO THE ROOM (G55, user: "we need camera bounding to
   // the hangar size"). Outside the garage nothing changes — a world camera has
   // a world to be in. INSIDE it, an orbit that walks through the wall shows
@@ -658,6 +659,7 @@
     return [target.x + dx * t0, target.y + dy * t0, target.z + dz * t0];
   }
   function placeCamera() {
+    CAM_AT.n++; CAM_AT.az = az; CAM_AT.el = el; CAM_AT.dist = dist;
     if (PREM.open && PREM.host) { const r = renderer.domElement.getBoundingClientRect(); PREM.host.place({ width: r.width || innerWidth, height: r.height || innerHeight }); if (PREM.R) PREM.R.scaleHandles(camera, 6); return; }   // G387: the world editor's camera
     if (DEVCAM_ACTIVE) return;                          // DEVCAM placed it already
     if (ROOM_EYE && inGarage && hangar && hangar.group) {   // G3539: FLYDIY_ROOM_EYE - a developer's eye in the room's own frame
@@ -5583,7 +5585,12 @@
     // posed group, so camera.position is still the old view's: the per-rig tolerances were taken 40 m out and drawn from the seat
     // (1.70 mm against a 1.66 mm bound on the DC-3's first cockpit frame; 'inside' on the first frame back). Forced exact, one frame
     const camSw = S.cmPrev !== undefined && S.cmPrev !== cm; S.cmPrev = cm;
-    if (camSw && !POSE_TOL_OFF && window.FLYDIY_POSE_TOL !== 0 && !inGarage) { S.why = 'cam'; return S.tol; }
+    // (POSETOL at the player's canvas, 29 Dec: THE ORBIT JUMPED since the camera was placed - camSet, a reveal, a new card's view
+    // distance, a restore write az / el / dist straight, and the eye that will be drawn is not camera.position yet: the Cub's taxi
+    // frame 1 took its tolerances from the eye before camSet and drew them 9 m out, 2.34 mm against 1.87. The ease and the chase
+    // write only the targets (azT...), which the follow eases and places after the pose. Forced exact, one frame)
+    const camJump = CAM_AT.n > 0 && (az !== CAM_AT.az || el !== CAM_AT.el || dist !== CAM_AT.dist);
+    if ((camSw || camJump) && !POSE_TOL_OFF && window.FLYDIY_POSE_TOL !== 0 && !inGarage) { S.why = 'cam'; S.camJ = (S.camJ || 0) + (camJump ? 1 : 0); return S.tol; }
     if (POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 || inGarage || cm === 'cockpit' || !model || !model.grp) { S.why = POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 ? 'off' : inGarage ? 'garage' : cm === 'cockpit' ? 'cockpit' : 'model'; return S.tol; }
     if (performance.now() - S.posedAt > POSE_TOL_FORCE_MS) { S.why = 'net'; return S.tol; }   // (the safety net)
     // the NEAREST point: the eye against the aeroplane's own box, in the group's frame (measured once a model, from the skin's
