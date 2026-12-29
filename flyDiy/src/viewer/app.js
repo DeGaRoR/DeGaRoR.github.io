@@ -7168,7 +7168,13 @@
       for (let o = 0; o < nv; o++) { const v = C2.src[o]; T.nB[o * 3] = R.nB[v * 3]; T.nB[o * 3 + 1] = R.nB[v * 3 + 1]; T.nB[o * 3 + 2] = R.nB[v * 3 + 2]; } }
     if (!T.nB) T.n = null;
     if (fits && T.meshes.length) return;   // (the twins already ride this geometry)
-    const hosts = []; model.grp.traverse(m => { if (m.isMesh && !m.userData.cutTwin && R.geos && R.geos.indexOf(m.geometry) >= 0) hosts.push(m); });
+    // (STILLMERGE M5, 29 Dec: ...AND THE STILL MERGE'S COPY OF A HOST. mergeStill takes a bucket out of the group (grp.remove) and
+    // draws it in one craftStill mesh per material, so a tear on a folded bucket found no host and drew no cut: the wreck's torn
+    // edges missing - the pool's folds showed it, 16033 cut triangles against 16593 on the DC-3-alike. A folded source stood at
+    // the group's identity with no child (mergeStill's rules), on the same material: the merged mesh is its host in its place.
+    // Found through the source's index mirror (G1864); userData.still tells it from the shadow fold, which mirrors it too)
+    const ixs = new Set(); if (R.geos) for (const g0 of R.geos) for (const M of (g0.userData.ixMirror || [])) if (M.attr) ixs.add(M.attr);
+    const hosts = []; model.grp.traverse(m => { if (m.isMesh && !m.userData.cutTwin && R.geos && (R.geos.indexOf(m.geometry) >= 0 || (m.userData.still && m.geometry.index && ixs.has(m.geometry.index)))) hosts.push(m); });
     for (const m of hosts) { const t = new THREE.Mesh(g, brkCutMat(m.material)); t.userData.cutTwin = true; t.castShadow = false;
       t.receiveShadow = m.receiveShadow; t.frustumCulled = false; t.renderOrder = m.renderOrder; t.name = (m.name || '') + ':cut'; m.add(t); T.meshes.push(t); BRK.cutLive = true; }
   }
