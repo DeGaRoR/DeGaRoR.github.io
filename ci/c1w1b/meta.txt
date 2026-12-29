@@ -1,0 +1,9 @@
+job c1w1b
+ref aac16fc415355606e9c79d3aaa4d915eb502f0eb -> aac16fc415355606e9c79d3aaa4d915eb502f0eb
+start 2026-12-29T07:22:49Z
+nproc 4
+build 0
+cwd /workspace/wt-job-c1w1b
+cmd:
+W=$PWD; ID=c1w1b; O=$W/ci/$ID; X=$W/ci/$ID-out; C=$W/ci/$ID-out; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $C; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/c1w1b aac16fc41, bash ci/$ID/run.sh \"$X\" as written, from the repo root, alone (one lane); run.sh writes ci/$ID-out/ itself (as the job says) and pushed after every gate" > $O/summary.txt; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/$ID/run.sh "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(cat $X/verdicts.txt 2>/dev/null | wc -l); if [ "$M" -gt "$N" ]; then N=$M; git add -f ci/$ID-out; bash $FB $W $ID "after a gate ($M verdict rows)" > /dev/null 2>&1; fi; done; wait $P; tail -1 $O/run_sh.out; git add -f ci/$ID-out; git status --short | grep -vE "^\?\?|^A " | head -5
+HEADCHECK git rev-parse HEAD = aac16fc415355606e9c79d3aaa4d915eb502f0eb = the job's ref aac16fc415355606e9c79d3aaa4d915eb502f0eb
