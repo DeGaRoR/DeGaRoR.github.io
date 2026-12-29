@@ -1,0 +1,14 @@
+  GATE SAMEBITS [shard 0/36]: 4 cards, a process each
+== list:109 PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
+  ok    BUILT built twice: the scene, the export, the floor
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  ok    ANCHOR on the cowl by the checkbox: the floor a fresh open's {"sitY":0.8336958113042368,"pitch":-0.26125885820396,"gy":-0.6209033877831536}
+  FAIL  ANCHOR the save a fresh open's | tail.vSweep: 27.259940552103952 -> 27.259940552103906 ; tail.stabH: 0.025982391039480288 -> 0.02598239103948016 ; tail.vHeight: 1.650241123737893 -> 1.6502411237378918 ; tail.vChord: 0.6796139916672734 -> 0.679613991667274 ; tail.vX: 4.371374993255817 -> 4.3713749932558175
+  ok    ANCHOR that save opened again gives itself back
+  ok    GEAR p_s2Drop 0.68 -> 0.7300000000000001: the floor its save stands on when opened {"sitY":1.0706563455275906,"pitch":-0.08941134755854035,"gy":-0.8840618921863289}
+  ok    GEAR that save opened again gives itself back
+  FAIL list:109 PA-28 Cherokee
+  1 cards here: 0 give themselves back, 1 do not (list:109 (ANCHOR)), 0 without a verdict
+GATE SAMEBITS: FAIL
+SHARD 0/36: 1 of 4 heavy jobs
