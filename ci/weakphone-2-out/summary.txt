@@ -1,0 +1,9 @@
+RUNNING weakphone-2
+JOB weakphone-2
+HEAD e2768b8be97549fe385f34311310e26fcfc34521
+node v22.23.5 nproc 4 start 2026-12-29T07:17:22Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CARDDRAG | exit 0 | 0 s | GATE CARDDRAG: PASS;
+== FAIL rows, word for word
