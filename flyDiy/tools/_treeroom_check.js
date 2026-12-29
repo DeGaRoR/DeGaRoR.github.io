@@ -4,7 +4,7 @@
 // A0's evenness study (29 Dec) found the flat 4 ms fill on 90-97 % of the pictures for the first ~2 min after every start, pushing the average
 // over the 33-ms line; the 3080's 5K seat taxi went 88 -> 94 % on time at 1 ms. ?treepace=room (render_world.js fillRoomGrant, cut whole from
 // the file between ROOM-GRANT BEGIN / END) gives the fill the room left instead - the opposite of TREE-PACE, which the user refused on 24 Dec
-// because it gave a SLOW picture MORE fill. The flat 4 ms stays the default (TREE_PACE_DEFAULT, the user's call): this gate reads it, never sets it.
+// because it gave a SLOW picture MORE fill. The default is TREE_PACE_DEFAULT (the user's call: 'flat' 24 Dec, 'room' since TV3 30 Dec): this gate reads it, never sets it.
 //   1. NO READING - before the pacer's first frame (work 0) the flat budget, as before
 //   2. MOVING - a light picture gets the flat 4 at most; a heavy one the floor (1 ms); between, exactly the room (share x picture - other work)
 //   3. STANDING - up to TREE-PACE's paceMaxMs, never past the room

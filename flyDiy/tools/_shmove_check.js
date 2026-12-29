@@ -3,14 +3,14 @@
 //
 // The big world sun map (render_world.js, 1 km round the aeroplane, ~2 000 casters) was redrawn every 3rd frame: +4.6 ms on a third of the
 // pictures on the 3080 (A0's evenness study); ?shrate=9 gave +2 to +4 points on time at home (the 3080's 5K pairs, 29 Dec). With ?shmove=1
-// (default OFF) shDecide - cut whole from the file between SHMOVE-DECIDE BEGIN / END - asks for a redraw only when the aeroplane moved
+// (default ON since TV3, 30 Dec - the user: "deliver a smooth brutus 5"; ?shmove=0 today's every 3rd) shDecide - cut whole from the file between SHMOVE-DECIDE BEGIN / END - asks for a redraw only when the aeroplane moved
 // SHMOVE.m, the sun turned SHMOVE.deg, a registered mover moved, or SHMOVE.maxN frames passed; and never before SHADOW_RATE.every frames.
 //   1. OFF IS TODAY - the switch off, the count every 3rd frame exactly as the old line (++n % every === 0), and every frame at shrate 1
 //   2. STANDING STILL - no redraw for maxN frames, then one (new trees, anything unregistered)
 //   3. TAXIING / FLYING - a redraw once the aeroplane has moved m (6 m), never before `every` frames (at 50 m/s: every 4th frame at 30 fps)
 //   4. THE SUN AND THE MOVERS - a sun turned 0.05 deg, or an animal's near rig (SHADOW_RATE.moving), redraws at the next allowed frame
 //   5. THE WIRING - the redraw site asks shDecide with this frame's aeroplane and sun, resets its count on a draw (a resize too); due()
-//      (PLANT-CALM) asks the same; ?shmove=1 read, default off; animals.js reports its near rigs
+//      (PLANT-CALM) asks the same; the default ON (TV3), ?shmove=0 off; animals.js reports its near rigs
 //   5b. THE MOVERS' WATCH - a tracked root (a tram's cabin, the tow car, its trailer) shown within SHMOVE.near that moved or turned is a
 //      mover; a far one, a still one, a hidden one are not; one taken out of the scene is forgotten; the crowd reports its walkers
 //   6. THE CONTROLS - today's every-3rd (ignores the rules), a rule that forgets the distance, and one that redraws before `every`: all caught
@@ -59,13 +59,20 @@ verdict(r.off, 'off is today: the switch off draws on exactly the old count (fra
 verdict(r.still && r.stillN === 7, 'standing still: the first draw, then one every maxN (30) frames - ' + r.stillN + ' in 200 frames (want 7; today: 66)');
 verdict(r.taxi && r.fly && r.ceil, 'moving: taxiing at 10.5 m/s a draw every ' + r.taxiGap + ' frames (6 m), flying at 51 m/s every ' + r.flyGap + ' (today\'s 3 is the ceiling: never under it at any speed)');
 verdict(r.sun && r.sunLow && r.mover, 'the sun turned 0.08 deg of arc redraws at once (draws ' + r.sunAt + ', want 32 40), 0.04 waits for maxN (' + r.sunLowAt + ', want 32 62); an animal\'s near rig moving keeps today\'s every 3rd while it moves, and only then (' + r.moverAt + ', want 2 10 13 16 19 49) - sun ' + r.sun + ', under ' + r.sunLow + ', mover ' + r.mover);
-// 5. the wiring
+// 5. the wiring. THE DEFAULT IS ON since TV3 (A0 30 Dec, the user: "deliver a smooth brutus 5" - they fly it before the release; without their
+// yes it goes back off): the switch's own expression read and run - no location, '', ?shmove=1 on; ?shmove=0 (alone or among others) off
+const onX = (/const SHMOVE = \{ on: ([^\n]*?), m: 6,/.exec(RW) || [])[1];
+let onOk = false, onSay = 'the switch\'s line not found';
+if (onX) { const at = s => new Function('location', 'return ' + onX)(s === null ? undefined : { search: s });
+  const want = [[null, true], ['', true], ['?shmove=1', true], ['?a=2&shmove=1', true], ['?shmove=0', false], ['?a=2&shmove=0&b=1', false], ['?myshmove=0', true]];
+  const bad = want.filter(([s, w]) => at(s) !== w);
+  onOk = !bad.length; onSay = 'default ON (TV3), ?shmove=0 off' + (bad.length ? ' - WRONG for ' + bad.map(([s]) => s === null ? 'no location' : s || '(none)').join(' ') : ''); }
 const site = /const shDue = shDecide\(SHMOVE, Math\.max\(1, SHADOW_RATE\.every \| 0\), SHADOW_RATE\.n, cg, \[SUN\.x, SUN\.y, SUN\.z\]\);/.test(RW)
   && /if \(resized \|\| !sun\.shadow\.map \|\| SUNW\.dirty \|\| \(SUNW\.on && shDue\)\) \{ sun\.shadow\.needsUpdate = true; SHMOVE\.since = 0; SHMOVE\.last = \[cg\[0\], cg\[2\]\]; SHMOVE\.lastSun = /.test(RW)
   && /SHADOW_RATE\.due = \(\) => [^\n]*shDecide\(SHMOVE,[^\n]*SHMOVE\.cgNow/.test(RW) && /SHMOVE\.cgNow = cg;/.test(RW)
-  && /on: typeof location !== 'undefined' && \/\[\?&\]shmove=1/.test(RW) && !/SHMOVE = \{ on: true/.test(RW)
+  && onOk
   && /SR\.moving\('animals', nearRigs > 0\)/.test(AN);
-verdict(site, 'the wiring: the redraw site and due() ask shDecide with this frame\'s aeroplane and sun, a draw (a resize too) resets the count; ?shmove=1, default off; animals.js reports its near rigs');
+verdict(site, 'the wiring: the redraw site and due() ask shDecide with this frame\'s aeroplane and sun, a draw (a resize too) resets the count; ' + onSay + '; animals.js reports its near rigs');
 // 5b. the movers' watch (A0 29 Dec: a car, a tram, another plane close by must not step at 1 Hz): shWatch cut whole
 const wi = RW.indexOf('// SHMOVE-WATCH BEGIN'), wj = RW.indexOf('// SHMOVE-WATCH END');
 let watchOk = false, watchMsg = 'the SHMOVE-WATCH markers not found';
