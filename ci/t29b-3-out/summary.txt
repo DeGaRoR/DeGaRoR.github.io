@@ -1,3 +1,5 @@
+WORKER-6: WORKER-6: SHA 3da136bf97c80824049a78cbc869491af3f01831 (want 3da136bf97c80824049a78cbc869491af3f01831; claude/ci/t29b-count), a fresh detached worktree; nproc 4, node v22.24.0, start 2026-12-28T21:48:26Z
+WORKER-6: cmd, from the repo root: bash ci/t29b/run.sh 3 "$PWD/out-t29b-3"  (line 1 builds the sources in the worktree: never committed, never pushed; only summary.txt and line*.log are pushed)
 t29b-3 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T21:48:28Z
 == line 1 start 21:48:28: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
    line 1 exit 0 21:48:32
@@ -253,3 +255,8 @@ list:85 PASS
 list:109 PASS
 list:47 PASS
 REDS T29B 3 DONE 01:04:52: PASS 52 / FAIL 4 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+
+== WORKER-6 reruns (each once, alone; both runs kept)
+(none needed: every gate has its GATE line; no DERIVED aeroplane killed)
+== WORKER-6 notes: the same 4 reds as c28-3 (DMGGEAR, DMGCLUSTERS, MISSIONFEAS 2, FLOATSCLASSIC-WATER); c28-3 also had SCENERYED 1, which PASSES here. This end section was written by hand: WORKER-6's runner broke on its own tail after the count ended (its script was rewritten while it ran - my fault); it touched no gate and no line. A stray 57-byte line-rerun-.log (run_gates refusing an empty --only, nothing run) was taken out.
+WORKER-6 end 2026-12-29T01:13:18Z, run.sh exit 0 (REDS T29B 3 DONE 01:04:52)

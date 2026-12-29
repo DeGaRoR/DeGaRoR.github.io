@@ -1,0 +1,431 @@
+[run_gates] 0/12 jobs done · running FETCHQUIET 30 s, CARDFUZZ 30 s
+[run_gates] 4/12 jobs done · running BENCH 13 s, ENGDRAWN 3 s
+[run_gates] 5/12 jobs done · running ENGDRAWN 33 s, WHEELSIZE 11 s
+=== ANIMOTION ===
+bear: head swing per frame p50 0.43 p99 3.02 max 4.43 deg (limit 5) | turning off a gait 0 of 89995 frames | walking turn radius / length p1 0.46 p50 0.83 | on the spot 130 frames
+  elk: head swing per frame p50 0.34 p99 2.94 max 4.44 deg (limit 5) | turning off a gait 0 of 89995 frames | walking turn radius / length p1 0.54 p50 1.13 | on the spot 10261 frames
+  doe: head swing per frame p50 0.47 p99 3.00 max 4.07 deg (limit 5) | turning off a gait 0 of 89995 frames | walking turn radius / length p1 0.47 p50 1.03 | on the spot 4355 frames
+  $ R.tick for 15 land animals (all in reach, level 0 posed): median 0.232 ms, p99 0.586 ms per frame (15.5 us an animal), node, wall clock
+  H2 every transition the machine makes, from three points: the head's worst frame 4.58 deg (bear idle:Stand_Idle_01 -> toLie:Trans_Stand_to_Lying at 0.2, frame 15)
+  S orca (pod of 4, 6 min): leader surfacings 13, series 3,3,3,4 | members missed 0 | min up.y 0.82 | wake points (most at once) 43, points off a deep pod 0 | wakes.step median 0.003 ms p99 0.130 ms
+  S whale (pod of 2, 6 min): leader surfacings 8, series 3,4 | members missed 0 | min up.y 0.71 | wake points (most at once) 7, points off a deep pod 0 | wakes.step median 0.009 ms p99 0.080 ms
+  S7/S8 whale x8 over a 12 m shelf, 4 min: the closest to the bed -0.00 m above (bed less half its own beam), 7200 lists to the water, 12 capsules at most
+  S12 the guard: 12 capsules near, 0 hidden, 0 at 6 km
+  S9 orca: the trunk capsule centre y -0.49 z 0.42, r 0.50, half-length 1.63 m
+  S9 orca: a section z -2.87..-1.20, r 0.19, on bone joint3_04
+  S9 orca: a section z 2.05..3.37, r 0.46, on bone joint1_010
+  S9 whale: the trunk capsule centre y 0.72 z 1.25, r 1.35, half-length 4.90 m
+  S9 whale: a section z -8.45..-3.65, r 0.55, on bone joint7_06
+  S9 whale: a section z 6.15..10.29, r 0.96, on bone joint1_02
+  F1 elk x6 at 2 km: all shown, frozen on the ground; back in reach 6 stepped, 6 with a clip or moved
+  S10 the slick: r 2.76 m, k 0.80 at 3 s; 6 handed of 10
+  S11 the blow: mist, 28 droplet clouds, up in 0.3 s, gone after 5.1 s
+  L bear (2.20 m): moving skin to 401.13 m (6 px), static cuts 401.13 / 802.27 m (table 40 / 140), 30/30 frames posed at 381.08 m
+  L elk (2.50 m): moving skin to 455.83 m (6 px), static cuts 455.83 / 911.67 m (table 40 / 140), 30/30 frames posed at 433.04 m
+  L doe (1.60 m): moving skin to 291.73 m (6 px), static cuts 291.73 / 583.47 m (table 40 / 140), 30/30 frames posed at 277.15 m
+  L orca (8.50 m): moving skin to 1549.83 m (6 px), static cuts 1549.83 / 3099.67 m (table 90 / 320), 29/30 frames posed at 1472.34 m
+  L whale (25.00 m): moving skin to 4558.33 m (6 px), static cuts 4558.33 / 9116.67 m (table 90 / 320), 30/30 frames posed at 4330.42 m
+  B the body through every transition: 0 bone-frames faster than the clips themselves
+  H3 a fade cut short twice (doe): the head's worst frame 3.00 deg
+  H4/H5 head up from the grass (doe): 54.44 deg over 1.11 s, first frame 0.15 deg (a ramp: 1.64)
+  C the control (motion rules off): the head's worst frame 17.40 deg (bear lie:Lying_Breathing_01 -> fromLie:Trans_Lying_to_Stand at 0.85, frame 6)
+  C the body control (motion rules off): 524 bone-frames over, worst by 6.07 deg (bear browse:Stand_Eating_01 -> idle:Stand_Idle_02 at 0.2, frame 6, RigHead_021 14.21 deg vs the clips own 3.76)
+GATE ANIMOTION: PASS
+=== TREES ===
+48 collections · 103 subjects · 205 rungs · 317 parts · 246 materials
+  maps 39.22 MB
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+=== FETCHQUIET ===
+PASS 0 the silence clock is 15 s, 3 tries (15000 ms, 3)
+PASS 1 a held request fails at 15 s and the next try delivers the bytes (bytes true, tries 2, at 15000 ms, silent 1, retried 1)
+PASS 2 held on every try: rejected after 3 tries with the failure message ("asset fetch: media/geo/test/thing.bin -> no bytes for 15 s (3 tries)", tries 3, at 45000 ms)
+PASS 3 a body that stops mid-way fails 15 s after its last chunk, the next try delivers (bytes true, tries 2, at 17000 ms)
+PASS 4 A SLOW-BUT-MOVING FETCH IS NOT FAILED: a byte every 10 s, 7 bytes over 80000 ms, delivered whole (tries 1, silent 0)
+PASS 5 a request queued silent while another streams is NOT failed; it fails 15 s after the door went quiet (B done at 70000 ms with 0 silent; A failed once and delivered at 80000 ms, tries 2)
+PASS 6 a hidden page fails nothing (60 s held: still pending); shown again, the held try fails and the next delivers at 60250 ms
+PASS 7 an HTTP error is an error at once, no retry ("asset fetch: media/geo/test/thing.bin -> 404", tries 1, at 0 ms)
+PASS 8 a .gz.bin read in 16 KB chunks is byte-identical to the file gunzipped, and to the off switch's path (ch20.704853cc.gz.bin, 1182560 -> 1732740 bytes)
+PASS 9 an answer with no body reader is read whole, bytes identical (whole 1)
+PASS 10 the service worker's first load (a miss: the network's answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (1732740 bytes, cached 1)
+PASS 10 A RELOAD OFFLINE: the cache's stored Response reads through the reader, bytes identical, no silence, no retry (1732740 bytes, network asked 0 times)
+PASS 10 offline with nothing cached: the network's error at once, no retry, as before (Failed to fetch)
+PASS 11 the off switch: the plain fetch of before - a held request still pends after 120 s (on false, tries 1)
+PASS 12 THE PAGE (its clock 300 ms: 300): the phone garage with its pilot's first character request held - the door's retry dresses the pilot (held 1, ch20 asked 2 times, retried 1, bodies edCrew1:ch20, boot failures none)
+GATE FETCHQUIET: PASS
+[run_gates] 9/12 jobs done · running RWYKIT 11 s, TOWNKIT 5 s
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  53 ok, 0 failed
+GATE RWYKIT: PASS
+=== CARDFUZZ ===
+GATE CARDFUZZ - 161 hostile files from the validated Cub
+  ok     THE CORE DOOR (cardRead): never throws, a refusal says why, an opened card builds with a finite mass and plain prototypes, Object.prototype clean [14 refused, 147 opened (16 with values reset)]
+  ok     THE GARAGE’S DOOR: no throw out of the import, a refused file leaves the autosave and the slots byte for byte, an opened one stands with a finite mass [14 refused, 147 opened]
+  ok     no opened file makes the record writer refuse the autosave (a non-finite value let past the door: the stand would hold a plane no reload brings back)
+  ok     A GENERATOR THAT THROWS on the file: the trial build refuses it with one message; the stand, the autosave and the slots untouched
+  info   37.2 s
+  info   the old door: 32 autosaves refused by the record writer (a non-finite value let in)
+  selftest the door without the card contract: red (ok) - 6 failures, e.g. rows cabin.canopy.wsCurve controls.flap.span fuselage.postGap fuselage.windRun engines.0.place.dy prop.spinner.dia = "abc": opened, the stand’s mass is NaN; rows cargo.kg controls.aileron.span fuselage.tailW fuselage.crownSide prop.blades wings.0.chord = [1,2]: opened, the stand’s plane throws (Cannot read properties of undefined (reading '0'))
+  selftest a throwing generator on the old door (no trial build): red (ok) - the stand now holds the file’s plane (the next autosave writes a plane that throws)
+GATE CARDFUZZ: PASS
+=== BENCH ===
+THE SHEET
+  ok   drawPlaque prints 71 literal rows
+  ok   every row has an explanation
+  ok   every section heading has its line
+  ok   the energy section's two headings are explained
+  ok   climb bound 0.5 m/s, red below it
+  ok   take-off run 500 / 1100 m
+  ok   static margin 0.05 / 0
+  ok   crosswind 4 / 2 m/s
+  ok   prop clearance 0.12 / 0.05 m
+  ok   the four loading corners left the plaque
+  ok   the bench check runs without the corners
+  ok   judge: climb
+  ok   judge: take-off run
+  ok   judge: static margin
+  ok   the band bar's marker stays on the bar and its zone is the judge's
+  ok   the marker moves monotonically with the value
+  ok   the sheet renders headings and rows
+  ok   a red row carries its fix in the hover text
+  ok   a judged row carries its band bar
+  ok   no row went unexplained
+THE WORD
+  ok   a new colour, a new finish and a new name keep the fingerprint
+  ok   a longer wing changes it
+  ok   a cage row changes it
+  ok   the hash is eight hex digits and stable
+  ok   FNV-1a reference values
+  ok   the cosmetic set is paint, finish, meta (+ ENGINE-COOLING's measured cooling)
+  ok   a tank hue, tint or finish keeps it
+  ok   the panel bezel keeps it
+  ok   the lights, who is aboard, a view toggle and a look row keep it
+  ok   a light switched on (the cabin flood, the nav lights) keeps it (G3449)
+  ok   a lamp taken out (li_floodFit) keeps it (G3780 R2: lamps fitted are minor)
+  ok   a smooth tundra tread (whSlick) keeps it (G3852: drawing only)
+  ok   whTread off its default still changes it (G3852: every file signed it)
+  ok   a cage row added at its default keeps it
+  ok   the key order keeps it
+  ok   a float printed to the last digit keeps it
+  ok   a cage row moved off its default changes it
+  ok   a row put back to its default changes it (it was moved)
+  ok   a vessel capacity changes it
+  ok   the systems fit keeps it (G3780 R2: avionics and instruments are minor)
+  ok   without defaults every row counts (a core-only caller)
+  ok   a box build switched to the arch hashes as it was certified on the box (G3451)
+  ok   an arch build through the switch hashes as before
+  ok   after the switch the dash is a look: the box picked again, or other legs, keep it
+  ok   a build born after the switch hashes as an arch build did, whatever dash it wears
+  ok   a cage from before the switch (no dashV) still hashes as it is (the box is not the arch there)
+  ok   through the switch a real cage row still changes it
+  ok   the scheme is named in the tag
+  ok   canonical JSON sorts keys at every depth
+  ok   fpNow reads the default aeroplane garage.js publishes
+  ok   another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)
+  ok   the OLD f2 still folds the versions in
+  ok   M1: an f2 certificate of this body under ANY past version is recognised (and not one of another body)
+  ok   the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)
+  ok   the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)
+  ok   a withdrawn certificate is kept, struck through
+  ok   every settled result is dated
+  ok   BENCH_STATE carries the advised trim only from a live, accepted flight
+  ok   roll-out seeds the hand from the advised trim
+  ok   the pilot publishes the trim it held
+  ok   trim words in clicks of 0.02
+THE RULE
+  ok   f3: the major fingerprint and its five groups (4b6e77f7)
+  ok   keeps: a passenger aboard (T4)
+  ok   keeps: another pilot, the crew hidden (T5)
+  ok   keeps: a GPS and a radio (T6)
+  ok   keeps: the cargo and the fuel aboard
+  ok   keeps: the glazed area and the seats' stations (measured)
+  ok   keeps: the name, the registration and the paint
+  ok   keeps: the floats' station the join measures off the CG (T3) - and another float model is a change
+  ok   keeps: the belly pod fitted, resized and removed (a bolt-on, outside the certificate)
+  ok   the weight & balance line names no pod (the tanks or the seats changed)
+  ok   M1 with a pod: an f2 taken with the pod fitted, or before it was, is still this aeroplane
+  ok   M3 with a pod: the factory p1 signature, taken before or after the pod, still names this airframe
+  ok   withdraws and names it: the wing or the structure changed (structure)
+  ok   withdraws and names it: the engine or the propeller changed (engine)
+  ok   withdraws and names it: the landing gear changed (gear)
+  ok   withdraws and names it: the tail or the controls changed (tail)
+  ok   withdraws and names it: the tanks or the seats changed (wb)
+  ok   M3: procureFp is the bench's f3; a p1 signature of this spec under any version is recognised, another spec's is not
+  ok   DASH x f3: a cage saved after the dash switch hashes its certified dash on both paths (procureFp = the bench's f3; another dash keeps both)
+  ok   M4: an acceptance leg under the live f3 or one of its f2 aliases counts, another build's does not
+THE STRIP
+  ok   the phase strip knows all 24 pilot phases
+  ok   the crosswind leg is cruise, taxi and stopped map to their steps (A9: the ladder has its own card)
+  ok   every roundel of the strip draws on a stub context (RE-PINNED 6 Dec: two - USER 6 Dec: one bench check, two stickers)
+  ok   the master roundel still draws (an old save's; RETIRED 6 Dec - USER 6 Dec: one bench check, two stickers - never worn now): AIRWORTHY, 120 mm, on page 7
+  ok   USER 6 Dec: one bench check, two stickers - the AIRWORTHY master is retired: never placed on the aeroplane, its card never shown
+  ok   the master is dated by the last GATING certificate (a rating does not date it)
+  ok   a roundel is a disc with lettering round it
+  ok   USER 6 Dec: one bench check, two stickers - the strip is the bench check and the test flight; the four retired rows are no test of their own
+  ok   one sticker per declared test, and every test has one (two since USER 6 Dec: one bench check, two stickers; the belly pod's G2410 row, an option measured, wears none)
+  ok   120 mm roundels 15 mm apart: six make a 0.795 m strip, the two worn since USER 6 Dec: one bench check, two stickers a 0.255 m one
+  ok   no decal block = the rear fuselage under the registration
+  ok   the fin place (box side frame), fine-tuned, smaller, turned
+  ok   with a measured fin, the strip is centred on its chord 0.35 m under the top
+  ok   without a chord, hung short of the top's station
+  ok   the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: 1 row(s); 6: 2 x 3)
+  ok   one row asked of a fin too short for it: the roundels shrink to fit, never past the edge
+  ok   no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide
+  ok   the master on the fin, fine-tuned, bigger, turned — on its own keys
+  ok   the master off hides the master and not the strip
+  ok   with a measured wing, the strip lies across the span on its chord station
+  ok   stickers shown off = no strip
+  ok   five named places, each with surfaces and a projection
+  ok   the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)
+  ok   the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows
+  ok   the panel has a stickers block and the finish view a heading for it
+  ok   the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)
+  ok   the shader has the strip's and the master's slots (22: LIVERY-10's ten layers, four texts, two stickers - GATE LIVERY10)
+  ok   aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)
+  ok   the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css
+  ok   the editor can be asked to rebuild its decal list
+THE THREAD
+  ok   the worker imports this module and the core bundle, and names the rig and the ladder
+  ok   the page backend steps under a frame's budget
+  ok   the rig's thread is killed at every way out (5 sites), with terminate()
+  ok   the certificate fails on a break-up or the tip cap, never on the yield proxy
+  ok   WING-WORDS: no "yield proxy" and no "reported, not failed" on the plaque; one function says the load test
+  ok   WING-WORDS: a wing that bends 26.9 % reads 56 % of the stiffness it needs, 1.8 times stiffer (whole %, one decimal)
+  ok   WING-WORDS: a break reads the g it held as a share of the 5.7 g, and the part that went first
+  ok   WING-WORDS: a wing that gives way as a whole says so, and its stiffness share with it
+  ok   WING-WORDS: a held wing says both shares; over the old proxy it still asks the advisor, silently
+  ok   the fix line names rows that exist (fixation, construction, span), not a deeper spar
+  ok   the advisor's levers are the wing page's rows; thickness and spar stations are not offered (measured useless / worse)
+  ok   a cantilever aluminium wing is offered struts, carbon and a metre off — not aluminium again
+  ok   a wing that follows an aluminium fuselage is not offered aluminium either (genSurfKey decides)
+  ok   the advisor runs after the verdict through the bridge, line by line
+  ok   a lever line names the row and the share of what is required it buys (WING-WORDS)
+  ok   the test flight is a flown card: it hands off to the game
+  ok   an arrival on the pilot awards, with the landing run and the trim
+  ok   a refusal is a failed test with its reason
+  ok   an arrival by hand awards, and carries no trim reading
+  ok   logFlight hands every flight to the bench; the offscreen circuit is gone
+  ok   the game pilot publishes the trim it held (the advisor reads the real flight now)
+  ok   the director cuts on the phases and a framing pick ends it
+  ok   2x steps twice a frame (twice what the real time owes, G586), refuses floats, drops itself
+  ok   no watched test left: the crosswind ladder is gone, nothing is live (G3780)
+  ok   the crosswind line is the design check's rudder row against the plaque's bar, said and never withholding
+  ok   USER 6 Dec: one bench check, two stickers - the bench check is one press: quick (it waits for the hydroplane's run on a float build, settles at once otherwise)
+  ok   the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)
+  ok   a member that lets go still fails the bench check, its why said
+  ok   a tip past the 15 % cap at ultimate fails it, as the wing loading did
+  ok   the crosswind and the hot day are said (advisory): they never withhold the certificate
+  ok   on floats, the water take-off gates the bench check, and the fiche still finds it (results.hydro)
+  ok   the page runs the rig unpaced on the bench's thread (page fallback) and the water run to its end
+  ok   the probe publishes its rungs as they land (read-only)
+  ok   the plaque has the crosswind section, from the card's sheet
+  ok   the worker's run is the rig: same verdict, same tip (HELD, 1.022 %)
+THE FLIGHT
+  ok   the default garage build leaves LIFTOFF for CLIMB within 40 s of lifting off (10 s)
+  ok   it flies the whole circuit and stops: completed — ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+  ok   with a landing run (211 m)
+THE FIRST FLIGHT
+  ok   an unarmed arrival settles the flight certificate on the roll-out's fingerprint (4b6e77f7)
+  ok   the first arrival awards the flight quietly and a second changes nothing (0, then 0 cards)
+  ok   the reload restores it valid, with its first day
+  ok   R6: even an arrival fingerprinted out in the world (pre-G700) keeps its flight across the reload - the flight is the airframe's
+  ok   Rufus ships used: its flight awarded 2009-05-16, built 2009-04-25, 5 logged flights, 4.1 h
+  ok   ...restored, its flight holds (2009-05-16) and the player's first landing awards nothing (2009-05-16, 0 cards)
+  ok   a rebuild out in the world (the story's skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (1, 1, 1 of 1 held)
+  ok   the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede it (0 held)
+  ok   app.js hands the bench whether the page is in the garage
+  ok   under the roll-out screen a rebuild is fingerprinted only once the screen goes (1 held while held, 0 at rest), and nothing runs after it (0 running, 1 superseded)
+  ok   a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (0 passes, 1 outdated: "the aeroplane changed", timers left 0)
+  ok   the outdated row says so and asks for the press; an older version's row says so too (USER 2 Dec: on demand only)
+  ok   no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest
+  ok   an f2 stamp of THIS game version restores as it is; an older version's is held and marked older (USER 2 Dec: on demand only)
+  ok   in the garage the belly pod fitted, resized and removed supersedes nothing (1, 1, 1 of 1 held); a tank change does (0 held)
+  ok   app.js rollOut fingerprints the aeroplane before it closes the editor
+  ok   builds/rufus_2026-10-18_certified.json: its bench check holds, the design not failed (FLIES A CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: the test flight held too, so the page reads it passed - RE-PINNED 6 Dec, USER 6 Dec: one bench check, two stickers (the wing loading a line of the bench check) (FLEW THE CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 11; now 10, 11)
+  ok   builds/rufus_2026-10-18_certified.json: the plaque is the stamp recorded here (a2a02271, recorded a2a02271; flight awarded under 58f5a348)
+  ok   builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded 1a66f8b1)
+
+170/170 checks
+GATE BENCH: PASS
+=== HEATNET ===
+SERIES (5.2-1: the closed-form orifice answer)
+  ok     inlet, fins, outlet: 0.331662 kg/s against the closed form 0.331662 (in 0.331662, out -0.331662)
+  ok     two inlets in parallel (one a mirrored pair) = one of 0.03 m2 at 566.7 Pa: 0.312742 against 0.312742 kg/s, nothing lost
+OPS (the work of one evaluation)
+  ok     forty seeded networks of 1 to 7 openings: 3 n + 1 passes each, whatever the pressures and the fins (0 otherwise)
+MIRROR (5.2-3: the flight from the other end, nothing else changed)
+  ok     the flight from the propeller's end (a tractor): the face takes the air in, the lowered bottom and the gills let it out (face 0.435, exit -0.326, gills -0.109 kg/s)
+  ok     the flight from the firewall's end (a pusher's turned cowl): the lowered bottom takes the air in, the face lets it out (face -0.311, exit 0.374, gills -0.062 kg/s)
+  ok     the pusher's face sits in the disc's suction: -277 Pa under the free stream's static
+OFF (GEN_RULES.heatNet false)
+  ok     the Cub: no network in the answer, kind measured, the outlet sized for it true
+DETERMINISM (5.2-9), the cards' work
+  ok     12 cases of 4 cards on the network, at most 10 passes over the openings each
+  ok     the C172 twice: the same answer, bit for bit (2952 characters)
+MONOTONE (5.2-4, the Cub)
+  ok     a way out at the firewall end twice as big (ring) passes more air: 0.396 -> 0.399 kg/s
+  ok     gills on top pass more again (0.4 kg/s) and cost drag (cdA 0.022 -> 0.022 m2)
+  ok     a face and no way out: 0 kg/s through the fins, the margin 0, the limit outlet
+  ok     a nacelle cowl (ring and band measured 0) drains by its lowered bottom: exit 0.02 m2 passes 0.32 kg/s, no exit passes 0
+  ok     NEG (a): the exit key under a ring moves nothing (0.396 kg/s) - why the row reads the ring
+  ok     NEG (b): the ring zeroed drops the flow (0.396 -> 0 kg/s) - the row sees the outlet that is read
+  ok     NEG (c): closing the exit alone leaves 0.393 kg/s through the ring - why "no way out" closes the ring and the band
+RING AND BAND (H1b, WS-520 1/1b: the cowl outside its firewall, the gap's band)
+  ok     a cowl inside a firewall twice its size: no ring, no band (aft section 0.47485 m2)
+  ok     a firewall shrunk to a point: the whole aft section is ring, 0.47466 of 0.47485 m2
+  ok     the smaller the firewall, the bigger the ring: 0.00516 < 0.08956 < 0.17042 m2
+  ok     a firewall wider but flatter: only the real gaps above and below count, 0.08159 m2, never negative
+  ok     a 2 cm gap: the band is the aft perimeter x the gap, 0.0521 m2 (2.60503 m x 0.02), the ring untouched
+  ok     capped: the ring and the band never pass the cowl's own aft section (0.475 <= 0.47485)
+  ok     the lowered bottom opens the ring at the keel by 0.018 m2 (today's strip 0.01275)
+  ok     a nacelle closed by its tail cone has no aft edge: no ring, no band
+  ok     with a ring measured the exit strip is inside it, never counted twice (face, ring, band)
+  ok     a unit's own ring is its own size (0.011), the rest scaled by its area factor (face 0.025)
+  ok     a cut-out pair adds to the face, the scoop, the ring and the band (cutout x2, face, scoop, ring, band)
+  ok     a listed scoop replaces the scoop keys, never both
+  ok     a unit's own list is its own size, the fixed keys scaled by its area factor
+  ok     a tractor leaves by its ring and its band (-0.355, -0.089 kg/s)
+  ok     a pusher's turned cowl takes its air in by the ring (0.310 kg/s)
+THE FINS' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, at the hot climb's need)
+  ok     the IO-360 (180 hp, 4 cylinders) asks 4.70 in H2O at rated power, within 10 % of Lycoming's 4.7 in at 1.8 lb/s (IO-360-N1A IOM Fig. C-4, 100 F, 500 F CHT)
+  ok     the R-1830 (1200 hp, 14 cylinders) asks 4.50 in H2O, within 10 % of the 4.5 in NACA ARR 3H16 measured on an R-1830-43 near its rating (the growth flattened above the IO-360's cylinder)
+  ok     the A-65 (12 kW a cylinder) asks 1.54 in H2O, the O-320 3.86; more heat per cylinder, more drop up to the anchor (383 < 961 < 1170 Pa)
+  ok     NEG: without the knee the R-1830 would ask 9.6 in - the NACA row catches it (restored)
+  ok     the Rotax 912 (liquid) is its radiator's figure, 500 Pa, flagged
+  ok     an engine row's own maker figure wins over the law
+  ok     the Cub's network runs on its A-65's own drop, carried to the hot climb's air: 383 Pa rated x 0.916^2 = 321 Pa (law)
+  ok     the IO-360's air need at the hot climb, at rated power: 0.820 kg/s, within 10 % of Lycoming's 1.8 lb/s = 0.8165 kg/s (IOM Fig. C-4, 100 F, 180 bhp, 500 F CHT)
+  ok     NEG: without the anchor (needAir 1) the need would be 1.639 kg/s - the chart row catches it (restored)
+SIDES (H1d: where an opening sits decides which side of the fins it feeds)
+  ok     a tractor + a 0.25 m2 outlet at its firewall end: the flow 0.465 -> 0.526 kg/s, every other opening on the side it was (table 4's C172 search: the pressure mean turned them round)
+  ok     Garage's cut-out pair (ws522-1's headless figures) drains the fins and adds flow: 0.465 -> 0.484
+  ok     a pusher's turned cowl: the ring and the band feed the fins, the face round the spinner drains them (0.374 kg/s)
+  ok     GILLS: a gill plate drains the fins on a tractor AND on a pusher (always the outlet side)
+  ok     GILLS: a gill plate's pressure is the same whichever way it faces, on either mounting (-200 Pa)
+  ok     GILLS: the plate's whole area (0.06 m2) is what the network reads, not the slots (0.006): the flow 0.465 -> 0.523
+  ok     forty seeded networks: an outlet added at or below the drain's pressure never lowers the flow (0 did)
+ADVISORY (heatAdvice on, heatNet off: shown, never deciding)
+  ok     Cub: no certificate moves - cooling rows (cool.climb pass 2.09, cool.taxi pass 4.14), plaque, margins, drag 0.011 and the needle are the advisory-off answer
+  ok     Cub: the advice is the network's own verdict, on the climb row - 1.46 pass (engine)
+  ok     Cub: the cockpit's needle solves no advice (bench only)
+  ok     Cub: NEG: an advice 0.01 off is told apart by value
+  ok     Cub: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     C172: no certificate moves - cooling rows (cool.climb pass 1.95, cool.taxi pass 3.14), plaque, margins, drag 0.018 and the needle are the advisory-off answer
+  ok     C172: the advice is the network's own verdict, on the climb row - 0.87 fail (outlet): the way out is too small (about 0.059 m2 needed): add gills - their whole plate extracts, whichever way they face - or lower the cowl's bottom at the firewall end
+  ok     C172: the cockpit's needle solves no advice (bench only)
+  ok     C172: NEG: an advice 0.01 off is told apart by value
+  ok     C172: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     Jodel: no certificate moves - cooling rows (cool.climb pass 2.86, cool.taxi pass 5.01), plaque, margins, drag 0.01 and the needle are the advisory-off answer
+  ok     Jodel: the advice is the network's own verdict, on the climb row - 1.61 pass (engine)
+  ok     Jodel: the cockpit's needle solves no advice (bench only)
+  ok     Jodel: NEG: an advice 0.01 off is told apart by value
+  ok     Jodel: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     Super Petrel (pusher): no certificate moves - cooling rows (cool.climb pass 1.51, cool.taxi pass 1.73), plaque, margins, drag 0.011 and the needle are the advisory-off answer
+  ok     Super Petrel (pusher): the advice is the network's own verdict, on the climb row - 0 fail (outlet): no way out for the air: add gills - their whole plate extracts, whichever way they face - or open the face round the spinner (a pusher's way out)
+  ok     Super Petrel (pusher): the cockpit's needle solves no advice (bench only)
+  ok     Super Petrel (pusher): NEG: an advice 0.01 off is told apart by value
+  ok     Super Petrel (pusher): NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+REPORT (off -> on; the constants are H1c's, nothing ratcheted)
+  Cub: hot-climb margin 2.085 (inlet) -> 1.455 (engine), taxi 4.144 -> 3.93, cdA 0.011 -> 0.019 m2; face in, scoop in, ring out
+  C172: hot-climb margin 1.952 (inlet) -> 0.866 (outlet), taxi 3.141 -> 2.141, cdA 0.018 -> 0.008 m2; face in, scoop in, ring out
+  Jodel: hot-climb margin 2.862 (engine) -> 1.609 (engine), taxi 5.007 -> 4.192, cdA 0.01 -> 0.019 m2; face in, scoop in, ring out
+  Super Petrel (pusher): hot-climb margin 1.51 (inlet) -> 0 (outlet), taxi 1.731 -> 0, cdA 0.011 -> 0.011 m2; nacInlet -
+GATE HEATNET: PASS
+=== TOWNKIT ===
+sown 427 plots + 69 outbuildings; 33 archetypes; pack 4.50 MB gz; table 496 x 32 B  (22.9 s)
+  NOTE the committed pack 2e8c3968b3e6 is older than the generator (53a3205c174c): re-bake with tools/town_kit.js --media when the kit is next shipped
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  27.6 s
+GATE TOWNKIT: PASS
+=== WHEELSIZE ===
+the Cub (list:1), its main wheels changed; full power from rest to 0.9 Vs (m, s); the mud's penalty = time on mud / time on grass
+  main wheels                 grass             firm mud          soft mud            penalty firm / soft   sinkage on soft mud
+  0.15 m standard             61 m 8.0 s        63 m 8.5 s        STUCK at 0.3 m/s    x1.06 / STUCK         8.5 cm
+  0.22 m standard (as built)  64 m 8.3 s        65 m 8.5 s        80 m 11.8 s         x1.02 / x1.42         3.3 cm
+  0.30 m standard             69 m 8.9 s        69 m 9.0 s        77 m 10.5 s         x1.01 / x1.19         1.6 cm
+  0.36 m tundra               70 m 9.0 s        70 m 9.1 s        74 m 10.0 s         x1.01 / x1.12         0.6 cm
+  (26 s)
+GATE WHEELSIZE: PASS
+=== FLOATS ===
+BUILD
+   123 nodes, 500 beams, gross 474.6 kg; floats: L 4.60 m, beam 0.64 m, scale 1.000, 27.2 kg each, the pair displaces 1448 kg to the deck (3.05 x gross); step at x 1.22, keel y -0.46, track 1.60 m; substeps 103
+PASS two floats, two rigid clusters of 15 nodes (five stations, G451)
+PASS the step keels are the mains' refs, no third wheel
+PASS the pair displaces 3.05 x the gross (bound 1.5; the rule is 1.8)
+PASS the sea at (0, 1600): level 0, bed -44.5 m
+
+SETTLE (dropped from 0.3 m, throttle 0)
+   at rest: L/W 1.000, draft at the step 0.264 m, trim 2.39 deg, roll 0.14 deg (max 0.16 through the drop), max beam strain 0.0038
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.264 m (bound 0.15-0.40)
+PASS trim 2.39 deg nose-up at rest (bound 0.5-10)
+PASS level in roll: 0.14 deg at rest, 0.16 max
+PASS the frame's max strain 0.0038 (bound 0.06)
+
+TAKEOFF (full throttle from rest, stick back, the planing attitude held from 9 m/s)
+   hump R/W 0.154 at 6.9 m/s; steps ventilated to 1.00 before lift-off; airborne at 7.9 s, 25.6 m/s; max roll 2.32 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.154 at 6.9 m/s (bound 0.10-0.45, under 14 m/s)
+PASS on the step: R/W 0.145 at most (at 14.5 m/s; bound 0.35), the trim between 3.1 and 4.3 deg (bound -1..12)
+PASS the steps ventilate before lift-off (1.00)
+PASS airborne inside 30 s (7.9 s)
+PASS roll under 5 deg through the run (2.32)
+
+LANDING (trimmed approach at 1.3 Vs, quarter throttle, 1 m/s down; throttle to idle at the touch)
+   Vs 16.4 -> approach 21.3 m/s; elevator 0.182 trims -0.93 m/s down
+   touch at 13.55 s, sinking 1.08 m/s; the water's lift frame by frame: 0.03 0.17 0.37 0.57 0.77 0.89 0.97 1.01 1.03 1.00 ... first peak 1.025 W after 9 frames; largest one-frame change 0.204 W; peak 1.025 W (the first contact); 20 s on: V 2.9 m/s; the aileron held wings level (|da| <= 0.109)
+   skips after the touch (the stick held at the approach's, throttle 0.1): 3
+     re-touch 1 at 17.75 s: 18.7 m/s, sinking 2.14 m/s, trim 2.1 deg; one-frame 1.017 W, peak 2.210 W
+     re-touch 2 at 20.30 s: 16.1 m/s, sinking 2.80 m/s, trim -0.6 deg; one-frame 1.311 W, peak 3.153 W
+     re-touch 3 at 21.45 s: 13.3 m/s, sinking 1.47 m/s, trim 23.9 deg; one-frame 0.477 W, peak 1.965 W
+OWED the hands-off arrival skips 3 time(s) and 3 re-touch(es) pass the touchdown's bounds (worst: 1.311 W in a frame, 3.153 W) - a fast (1.3 Vs) touch with no pilot: the landing is not flown after the touch (HANDOVER G2030-G2034, FLOATS)
+PASS the landing stays finite
+PASS the touch at 1.08 m/s down (bound 0.35-1.6)
+PASS the water's lift climbs over 9 frames to its first peak (bound 3)
+PASS no frame adds more than 0.204 W (bound 0.35)
+PASS the touchdown peaks at 1.025 W (bound 2)
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 827 ms (0.83 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+=== ENGDRAWN ===
+wing centre solid (0): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS solid: the over-the-wing engine is drawn
+PASS solid: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre glass (2): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS glass: the over-the-wing engine is drawn
+PASS glass: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre cutout (3): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS cutout: the over-the-wing engine is drawn
+PASS cutout: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre removed (7): engines 1, mount wingTop, x 1.784 y 2.567; engine errors: none
+PASS removed: the over-the-wing engine is drawn
+PASS removed: it flies where it is drawn (the join measured x 1.784, y 2.567)
+
+GATE ENGDRAWN: PASS
+
+──────── summary ────────
+ANIMOTION PASS    14.4 s
+TREES     PASS     9.5 s
+FETCHQUIET PASS    35.1 s
+RWYKIT    PASS    12.7 s
+CARDFUZZ  PASS    47.5 s
+BENCH     PASS    31.5 s
+HEATNET   PASS     1.1 s
+TOWNKIT   PASS    27.9 s
+WHEELSIZE PASS    26.4 s
+FLOATS    PASS    21.2 s
+WORLD     PASS    15.1 s
+ENGDRAWN  PASS    37.1 s
+total            279.5 s
+wall             142.9 s  (jobs 2)
+
+BATTERY: PASS

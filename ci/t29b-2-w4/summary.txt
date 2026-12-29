@@ -1,2 +1,2 @@
-RUNNING t29b-2 on WORKER-4, 00:53Z; run.sh's summary so far is ci/t29b-2-out/summary.txt; its last line:
-== line 14 start 00:52:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,PATCHWORKER,LINEUP,GPSFACE,TAKEOFF,WS087,SKISFLY,COOL,SOFTGROUND,BUGBATCH,FLYPOSE,LIGHTKEY
+RUNNING t29b-2 on WORKER-4, 01:18Z; run.sh's summary so far is ci/t29b-2-out/summary.txt; its last line:
+== line 18 start 01:18:40: for n in 103 56 126 2 27 50; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
