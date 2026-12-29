@@ -1,1 +1,21 @@
-RUNNING deform-obstarm2: started 01:54 UTC on 45be04f8dbc26bc81bd85dd64ef559e08ceaf461 (HEAD checked)
+PARTIAL (eqv done, gates running) deform-obstarm2
+HEAD 45be04f8db parent 0ed5b8bc17 solver d5e1e45a5e base solver 5631555007 prev c92d9a9391 450 lines
+base build rc 0 01:54:44 solver 5631555007
+petrel part a on the base rc 0 01:56:38 (read, not judged)
+cand build rc 0 01:57:08 solver d5e1e45a5e
+  eqv cand 1/4 rc 0 02:10:27 113 lines
+  eqv cand 0/4 rc 0 02:12:26 113 lines
+  eqv cand 3/4 rc 0 02:23:53 111 lines
+  eqv cand 2/4 rc 0 02:25:18 113 lines
+cmp round-1 cand / cand rc 0 EQV: IDENTICAL (must be IDENTICAL)
+== petrel_base (the base's part a)
+== cmp_prev_cand
+  armed stand: 485 / 485 frames over 88 rows
+  armed tilt: 1443 / 1443 frames over 88 rows
+  armed crash: 1632 / 1632 frames over 88 rows
+  armed nearcar: 10982 / 10982 frames over 88 rows
+  armed crashcar: 18186 / 18186 frames over 88 rows
+  armed dive: 292 / 292 frames over 3 rows
+  armed divecar: 4752 / 4752 frames over 3 rows
+rows 446 / 446 of 446, identical 446, differ 0, errors 0
+EQV: IDENTICAL
