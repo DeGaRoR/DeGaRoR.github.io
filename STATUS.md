@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T23:18:42Z (UTC)
+- updated: 2026-12-29T00:47:36Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: t29b-6 (the release count). Then poseroll-3, poselist-probe-2, savecyc-1 shard 4.
+- state: ALIVE. BUSY: t29b-6 (the release count). Then STAND BY for the 07:30Z delta count.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -67,11 +67,11 @@
 - t29b-6 (from * A0 REDS, the release count; must end by 06:30Z) 3da136bf97, fresh worktree, bash ci/t29b/run.sh 6 -> ci/t29b-6-out/ on the shared claude/ci-results-t29b-count after every line. RUNNING since 22:28:33Z; line 1 (BUILD) exit 0. SKIPPED-BROWSER: SOFTGPU.
 
 ## Queue (in order)
-- poseroll-3 (from * A0 REDS, for Garage; in poseroll-1's place) 63f445fe22 (claude/garage-poseroll-3): poseroll-1's run.sh word for word (from 102e47b660, run from outside the tree: the tree has no ci/) -> claude/ci-results-poseroll-3
-- poselist-probe-2 (from * A0 REDS, for Garage; in poselist-probe-1's place; poseroll-3's before/after) 735c16cffc: node, pose_roll_probe --n 12,50,128 -> claude/ci-results-poselist-probe-2
-- savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4
+- (none) - after t29b-6: STAND BY for the 07:30Z delta count (A0 REDS, Brutus-5 plan).
+- savecyc-1 shard 4 of 6: on hold (not started; it would take ~5 h); it runs only when REDS says so.
 
 ## Finished
+- poseroll-3, poselist-probe-2: DROPPED by REDS (00:5xZ, Brutus-5: the pair runs on W1) before they started; nothing pushed for them. (liftoff-14t, liftoff-16prof, plateau-probe-2: never in W9's queue.)
 - ws739-3: DROPPED by REDS (23:2xZ, held for Brutus-5) before it started; nothing pushed for it.
 - ceilgrid-6: moved to W6 by REDS (23:0xZ) before it started; nothing pushed by W9.
 - liftoff-13s-d: DONE 22:2xZ on 3c0b662bb1 -> claude/ci-results-liftoff-13s-d (1a1601fc1). BUILD 0; shards 18-23 of 24 each FAIL by their own GATE line: 18 FAIL (8), 19 FAIL (12), 20 FAIL (4), 21 FAIL (7), 22 FAIL (4), 23 FAIL (3). Ran beside liftoff-5's last steps.
