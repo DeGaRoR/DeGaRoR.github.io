@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T00:48:43Z)
+# WORKER-3 status (2026-12-29T00:49:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2634,6 +2634,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [22:59Z] * A0 REDS: t29b-1's first pushes were rejected (claude/ci-results-t29b-count is shared: t29b-4, -7, -9, -10 push there too). Fixed without force: a side loop fetches the branch every 30 s and, when origin has moved, puts my local ref on origin's tip so the next commit (origin's tree + my ci/t29b-1-out/ files only) is a fast-forward; no remote work dropped. Pushed 643f809e57 (checked: ci/t29b-1-out/ line1-5.log, summary.txt, meta.txt; the others' folders intact). t29b-1 running, line 5 done.
 [00:45Z] * A0 REDS: ws818-1 QUEUED after t29b-1, before the ws784-3-fix resume (its waiter re-keyed): master deepened by 200; claude/ci/ws818-1 = 0d7b799a783ab2212cfc43aef222ff71fd629308; run.sh read (bootlift-hard-2's with a run_gates_long copy, uncommitted, after COMMITHYGIENE), gates.txt DEPOSITCOST MUDCOAT MUDDEPOSIT BOOT, extra.sh = node --check of app.js, ground_deposit.js, _depositcost_check.js. Fresh detached worktree + HEAD check at its start; ci/ws818-1-out/ on claude/ci-results-ws818-1 after each gate. t29b-1 at 00:45Z: lines 1-7 done, no red (COMMITHYGIENE, BUILT, NOSELEG, DMGUPLOAD 3 shards, ENGUNITS PASS), DMGWIND running; its end ~02:10Z, so ws818-1 ~02:10Z, before your 14:00 freeze with room.
 [00:48Z] * A0 REDS: t29b-1 first red, line 9: 'GATE UNIFY: FAIL', 1071 s (run_gates_long, alone). Its one FAIL row, word for word from line9.log (run.sh's summary grep '^\s+FAIL' misses it: the row starts at column 0): 'FAIL TAIL the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.3,"need":288,"needShort":242,"room":175,"grade":0.067}' - the same row, the same numbers, as c28-1's one red (ceaa830eee, 28 Dec 11:05Z). Lines 1-8 PASS (DMGWIND PASS 645 s). Line 10 PILOTMATRIX running.
+[00:49Z] * A0 REDS: ws818-1 corrected: it now runs 1c3c4ac095af2b9b89fdbc3f90e81374f0b8721c (claude/ci/ws818-1b, fetched; vs 0d7b799a78 only gates.txt changed: + MUDFLY, MUDLADDER, so 6 gates). Same command, same out (ci/ws818-1-out/ on claude/ci-results-ws818-1), same place: after t29b-1, before the ws784-3-fix resume. Its waiter was stopped and relaunched (it had not started).
 
 ## Running now
 none
