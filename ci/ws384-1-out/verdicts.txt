@@ -4,3 +4,7 @@ SHMOVE | exit 1 | 1 s | GATE SHMOVE: FAIL (1);
 ANIMALS | exit 0 | 1 s | GATE ANIMALS: PASS;
 SHADOWSKY | exit 1 | 1 s | GATE SHADOWSKY: FAIL (1);
 FRAMECOST | exit 0 | 280 s | GATE FRAMECOST: PASS;
+ROUNDTRIP | exit 0 | 1038 s | GATE ROUNDTRIP: PASS;
+GFX | exit 0 | 1 s | GATE GFX: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+EXTRA | exit 0

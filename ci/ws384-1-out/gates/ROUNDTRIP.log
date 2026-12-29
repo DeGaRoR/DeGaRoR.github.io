@@ -1,0 +1,232 @@
+=== ROUNDTRIP ===
+GATE ROUNDTRIP
+  ---- the trips, cub (the first boot)
+  ok   cub: the page booted and made its five trips
+  ok   the ONE LOADING ran the world's steps and the aeroplane's programs in its light  (ran world town parking trees ring settle restore snapshot spec images upload worldCompile frames craft)
+  ok   untouched, the loading screen lifted by itself (no hold, no wait)  (ready)
+  ok   G3649: the default boot runs the flight layout fl2 - no setup panel on its loading screen (the setup screen is the old layout, ?flui=old)  (FLYDIY_FL2.on true)
+  the world settled at the stand: {"n":1231,"ms":19339,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939368,"gens":332},"why":"rest","rule":"all","looks":463,"naps":0,"held":{"geo":463,"fill":459,"cover":32,"grass":4,"rocks":44,"lod":202,"hlod":18,"hit":4,"count":1},"last":{"geo":[1231,19339],"fill":[1160,19177],"cover":[63,1498],"grass":[7,224],"rocks":[97,2013],"lod":[1231,19339],"hlod":[39,969],"hit":[7,224],"count":[1164,19218]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"lod":1,"stripsFar":0,"hlod":0,"hit":0,"life":0}}
+  boot rows (the world's, now in the one loading):
+    world         links 19, gl.calls 122883, draws.total 9313, bytes.bufferData 414716174, world.terrainH 9143159, three.updateMatrixWorld 100396
+    town          links 61, gl.calls 912, world.terrainH 343435, three.updateMatrixWorld 9166
+    parking       gl.calls 4686, draws.total 524, three.updateMatrixWorld 4580
+    trees         nothing
+    ring          gl.calls 2062, draws.total 480, world.terrainH 986554, three.updateMatrixWorld 12013
+    settle        links 22, gl.calls 110416, draws.total 16374, bytes.bufferData 31387260, world.terrainH 8045900, three.updateMatrixWorld 60453
+    images        gl.calls 54, draws.total 2, world.terrainH 21, three.updateMatrixWorld 264
+    upload        gl.calls 4096
+    worldCompile  links 3, gl.calls 294, draws.total 48, world.terrainH 22, three.updateMatrixWorld 465
+    frames        links 8, gl.calls 133764, draws.total 9300, bytes.bufferData 546419022, bytes.bufferSubData 4639288, world.terrainH 91076, three.updateMatrixWorld 136423
+    craft         links 5, gl.calls 2613, draws.total 114, world.terrainH 27, three.updateMatrixWorld 41044
+    compile       links 1, gl.calls 38598, draws.total 6636, bytes.bufferData 1686848, three.updateMatrixWorld 21837
+    firstFrame    gl.calls 41459, draws.total 3957, bytes.bufferData 12999868, world.terrainH 3, three.updateMatrixWorld 2534
+  roll-out 1 (after the boot): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees weather roads ring settle images upload worldCompile frames] anim played, 669 frames; cost gl.calls 6826742, draws.total 958527, bytes.bufferData 15369452, bytes.bufferSubData 228604368, world.terrainH 5704, three.updateMatrixWorld 1981984
+  ok   roll-out 1 (after the boot): done
+  back 1: ran [shed board frames] skipped [] anim null, 3 frames; cost links 9, gl.calls 57464, draws.total 12382, bytes.bufferData 6408632, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 20364
+      garage:shed           links 1, gl.calls 3200, draws.total 396, three.updateMatrixWorld 5512
+      garage:board          gl.calls 1043, draws.total 241, three.updateMatrixWorld 6199
+      garage:frames         links 8, gl.calls 53221, draws.total 11745, bytes.bufferData 6408632, bytes.bufferSubData 1920, world.terrainH 9, three.updateMatrixWorld 8653
+      linked by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < renderer.render (flight_recorder.js:861:55) < CS.bake [as bakeCraftShadow] (hangar.js:4628:18) [drawing char:ch20:Ch20 SkinnedMesh skinned, under Ch20 (1 up), material char:ch20:Ch20_body MeshStandardMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 1: is skinning: no -> yes
+          that one whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529937,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529969,srgb,atmo.inject
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Qd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing no name Sprite plain, under craft (2 up), material no name SpriteMaterial side 0]
+          THE SAME KEY WAS LINKED 2 TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go
+          the closest of its kind alive (no name) differs in 2: sizeAttenuation: true -> false | is useFog: no -> yes
+          that one whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8388625,srgb,atmo.inject
+          its key whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8388627,srgb,atmo.inject
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < D (app.js:26081:30) < tick (app.js:26116:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < D (app.js:26081:30) < tick (app.js:26116:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < D (app.js:26081:30) < tick (app.js:26116:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < D (app.js:26081:30) < tick (app.js:26116:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < D (app.js:26081:30) < tick (app.js:26116:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Qd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing gview:shadow Mesh plain, under no named parent, material no name MeshBasicMaterial side 1]
+          the closest of its kind alive (no name) differs in 2: numSpotLightShadows: 0 -> 5 | is useFog: yes -> no
+          that one whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8393747,srgb,atmo.inject
+          its key whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,0,0,0,0,0,0,0,0,0,5,0,0,1,0,0,0,0,0,8393745,srgb,atmo.inject
+      linked by: no name, key basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Qd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing gview:shadow Mesh plain, under no named parent, material no name MeshBasicMaterial side 0]
+          the closest of its kind alive (no name) differs in 1: is flipSided: yes -> no
+          that one whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,0,0,0,0,0,0,0,0,0,5,0,0,1,0,0,0,0,0,8393745,srgb,atmo.inject
+          its key whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,0,0,0,0,0,0,0,0,0,5,0,0,1,0,0,0,0,0,8389649,srgb,atmo.inject
+  ok   back 1: done
+  roll-out 2 (a slider moved): ran [snapshot spec craft shedWarm] skipped [bake world stages restore town parking trees weather roads ring settle images upload worldCompile frames] anim played, 661 frames; cost links 10, gl.calls 6490929, draws.total 932606, bytes.bufferData 71280560, bytes.bufferSubData 232092048, world.terrainH 9449, three.updateMatrixWorld 2083176
+      the export against the build last committed: @281: 1.774,"glazing":"glass","glazingMat":"acrylic","h":1.304881818,"halfW":0.3719116556,"len":1.31356348,"noseGap":0.99029896,"occupied":[1,0],"  VS  1.774,"glazing":"glass","glazingMat":"acrylic","h":1.304881818,"halfW":0.371911666,"len":1.31356348,"noseGap":0.99029896,"occupied":[1,0],"p
+      craft re-keyed: @1: m1|w|{"build":"gamer","pv":22,"steady":"on","ground":"v2c","s  VS  m3|w|{"build":"gamer","pv":22,"steady":"on","ground":"v2c","s
+      shedWarm re-keyed: @1: m1|{"build":"gamer","pv":22,"steady":"on","ground":"v2c","sca  VS  m3|{"build":"gamer","pv":22,"steady":"on","ground":"v2c","sca
+      rollout:snapshot      three.updateMatrixWorld 1378
+      rollout:spec          links 2, gl.calls 1068, draws.total 241, world.terrainH 3136, three.updateMatrixWorld 7764
+      rollout:craft         links 8, gl.calls 17319, draws.total 418, bytes.bufferData 56004736, world.terrainH 27, three.updateMatrixWorld 108951
+      rollout:shedWarm      gl.calls 6472542, draws.total 931947, bytes.bufferData 15275824, bytes.bufferSubData 232092048, world.terrainH 6286, three.updateMatrixWorld 1963025
+      linked by: no name, key physical,STANDARD,,highp,srgb,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fals: renderer.compile (program_id.js:194:93) < buildModel (app.js:4226:24) < setAircraft (app.js:10260:13) < Object.apply (app.js:24354:177)
+      linked by: no name, key physical,STANDARD,,highp,srgb,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fals: renderer.compile (program_id.js:194:93) < buildModel (app.js:4226:24) < setAircraft (app.js:10260:13) < Object.apply (app.js:24354:177)
+      linked by: no name, key physical,STANDARD,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < craftInShed (app.js:18407:18) < inS (app.js:18166:22)
+      linked by: no name, key physical,STANDARD,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < craftInShed (app.js:18407:18) < inS (app.js:18166:22)
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+      linked by: no name, key lambert,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+      linked by: no name, key lambert,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+  ok   roll-out 2 (a slider moved): done
+  back 2: ran [shed board frames] skipped [] anim null, 3 frames; cost links 1, gl.calls 58165, draws.total 12363, bytes.bufferData 860, bytes.bufferSubData 1920, three.updateMatrixWorld 19914
+      garage:shed           gl.calls 3164, draws.total 396, three.updateMatrixWorld 5534
+      garage:board          gl.calls 1043, draws.total 241, three.updateMatrixWorld 6221
+      garage:frames         links 1, gl.calls 53958, draws.total 11726, bytes.bufferData 860, bytes.bufferSubData 1920, three.updateMatrixWorld 8159
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Qd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing no name Sprite plain, under craft (2 up), material no name SpriteMaterial side 0]
+          THE SAME KEY WAS LINKED 4 TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go
+          the closest of its kind alive (no name) differs in 2: sizeAttenuation: true -> false | is useFog: no -> yes
+          that one whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8388625,srgb,atmo.inject
+          its key whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8388627,srgb,atmo.inject
+  ok   back 2: done
+  roll-out 3 (no change): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees weather roads ring settle images upload worldCompile frames] anim played, 660 frames; cost gl.calls 5124530, draws.total 475991, bytes.bufferData 616320, bytes.bufferSubData 231665808, world.terrainH 6280, three.updateMatrixWorld 1924270
+  ok   roll-out 3 (no change): done
+  ok   roll-out 1 after the boot runs NO step and links nothing  (ran none, links 0)
+  ok   roll-out 3 with no change runs NO step and links nothing  (ran none, links 0)
+  ok   a slider of the editor was moved in the shed  (noseLen 0.48 -> 0.49)
+  ok   roll-out 2 (a slider moved) runs ONLY the aircraft's steps  (ran snapshot:key spec:key craft:key shedWarm:key)
+  ok   roll-out 2 runs no world step  (none)
+  ok   roll-out 2 uploads no world texture and samples no ground en masse  (links 10, gl.calls 6490929, draws.total 932606, bytes.bufferData 71280560, bytes.bufferSubData 232092048, world.terrainH 9449, three.updateMatrixWorld 2083176)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - after the boot  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 30 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, the slider moved in it  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, untouched  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  the first 40 frames after roll-out 1: gl.calls 374645, draws.total 42051, bytes.bufferData 1282024, bytes.bufferSubData 145099616, world.terrainH 12615, three.updateMatrixWorld 408749
+  the first 40 frames after roll-out 2: gl.calls 379072, draws.total 42950, bytes.bufferData 16376050, bytes.bufferSubData 122792140, world.terrainH 2204, three.updateMatrixWorld 408879
+  the first 40 frames after roll-out 3: gl.calls 364276, draws.total 40456, bytes.bufferSubData 120527328, world.terrainH 2264, three.updateMatrixWorld 408053
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 16 / 0 (roll-out 2: the new aeroplane's own))
+  ok   WS-365: a ground picked in flight the menu's way puts up the settings screen at once, and it lifts  ({"was":"v2c","picks":[{"to":"lean","up":true,"done":true,"under":9,"after":0},{"to":"v2c","up":true,"done":true,"under":0,"after":0},{"to":"lean","up":true,"done":true,"under":0,"after":0},{"to":"v2c","up":true,"done":true,"under":0,"after":0}],"bare":4,"back":0,"now":"v2c"})
+  ok   ...its programs link under that screen: none in the 30 frames after it  (lean 9 under, 0 after; v2c 0 under, 0 after; lean 0 under, 0 after; v2c 0 under, 0 after)
+  ok   ...and the counter can see one: a bare GFX.set links in the open (the freeze), the player's ground put back  (bare 4, ground v2c)
+  ok   the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":1231,"ms":19339,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939368,"gens":332},"why":"rest","rule":"all","looks":463,"naps":0,"held":{"geo":463,"fill":459,"cover":32,"grass":4,"rocks":44,"lod":202,"hlod":18,"hit":4,"count":1},"last":{"geo":[1231,19339],"fill":[1160,19177],"cover":[63,1498],"grass":[7,224],"rocks":[97,2013],"lod":[1231,19339],"hlod":[39,969],"hit":[7,224],"count":[1164,19218]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"lod":1,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+  ok   the counters can see: in flight the world ticks  (worldUpdate 40, world updateMatrixWorld 396351 over 40 frames)
+  ok   trips: no script, timer or frame of the page threw
+  ok   the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":3,"inline":0,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7340.634651,"readyWaitFrames":3,"said":4} - the boot: flights 0, inline 0; roll-out 1: flights 1, inline 0; roll-out 2: flights 2, inline 0; roll-out 3: flights 3, inline 0)
+  ok   a flight started at a chosen strip (w6) stands there, and the physics worker flies it  ({"id":"w6","spawn":"w6","from":"w6","done":true,"off":0,"flights":1,"inline":0,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"by":["roll-out 4 from w6: flights 4, inline 0"]})
+  ---- the trips, cessna (builds/cessna172r_2026-11-08.json)
+  ok   cessna: the page booted and made its five trips
+  ok   the ONE LOADING ran the world's steps and the aeroplane's programs in its light  (ran world town parking trees ring settle restore snapshot spec images upload worldCompile frames craft)
+  ok   untouched, the loading screen lifted by itself (no hold, no wait)  (ready)
+  ok   G3649: the default boot runs the flight layout fl2 - no setup panel on its loading screen (the setup screen is the old layout, ?flui=old)  (FLYDIY_FL2.on true)
+  the world settled at the stand: {"n":1231,"ms":19339,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939368,"gens":332},"why":"rest","rule":"all","looks":463,"naps":0,"held":{"geo":463,"fill":459,"cover":32,"grass":4,"rocks":44,"lod":202,"hlod":18,"hit":4,"count":1},"last":{"geo":[1231,19339],"fill":[1160,19177],"cover":[63,1498],"grass":[7,224],"rocks":[97,2013],"lod":[1231,19339],"hlod":[39,969],"hit":[7,224],"count":[1164,19218]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"lod":1,"stripsFar":0,"hlod":0,"hit":0,"life":0}}
+  boot rows (the world's, now in the one loading):
+    world         links 19, gl.calls 122883, draws.total 9313, bytes.bufferData 414716174, world.terrainH 9143159, three.updateMatrixWorld 122803
+    town          links 61, gl.calls 912, world.terrainH 343435, three.updateMatrixWorld 13466
+    parking       gl.calls 4686, draws.total 524, three.updateMatrixWorld 3606
+    trees         nothing
+    ring          gl.calls 1018, draws.total 239, world.terrainH 983418, three.updateMatrixWorld 5977
+    settle        links 22, gl.calls 110416, draws.total 16374, bytes.bufferData 31387260, world.terrainH 8045900, three.updateMatrixWorld 60710
+    images        gl.calls 44, draws.total 2, world.terrainH 21, three.updateMatrixWorld 533
+    upload        gl.calls 4097
+    worldCompile  links 2, gl.calls 283, draws.total 48, world.terrainH 22, three.updateMatrixWorld 734
+    frames        links 8, gl.calls 136507, draws.total 9662, bytes.bufferData 549455982, bytes.bufferSubData 3783028, world.terrainH 92231, three.updateMatrixWorld 148275
+    craft         links 5, gl.calls 2845, draws.total 116, world.terrainH 27, three.updateMatrixWorld 43979
+    compile       links 1, gl.calls 38621, draws.total 6634, bytes.bufferData 1686848, three.updateMatrixWorld 25311
+    firstFrame    gl.calls 48471, draws.total 4727, bytes.bufferData 15703362, world.terrainH 3, three.updateMatrixWorld 2930
+  roll-out 1 (after the boot): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees weather roads ring settle images upload worldCompile frames] anim played, 665 frames; cost gl.calls 6867074, draws.total 988491, bytes.bufferData 21671152, bytes.bufferSubData 176147216, world.terrainH 5710, three.updateMatrixWorld 2526890
+  ok   roll-out 1 (after the boot): done
+  back 1: ran [shed board frames] skipped [] anim null, 3 frames; cost links 9, gl.calls 64890, draws.total 14699, bytes.bufferData 6408632, bytes.bufferSubData 1920, world.terrainH 6, three.updateMatrixWorld 24936
+      garage:shed           links 1, gl.calls 3315, draws.total 400, three.updateMatrixWorld 6541
+      garage:board          gl.calls 1043, draws.total 241, three.updateMatrixWorld 7485
+      garage:frames         links 8, gl.calls 60532, draws.total 14058, bytes.bufferData 6408632, bytes.bufferSubData 1920, world.terrainH 6, three.updateMatrixWorld 10910
+      linked by: no name, key depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < renderer.render (flight_recorder.js:861:55) < CS.bake [as bakeCraftShadow] (hangar.js:4628:18) [drawing char:ch20:Ch20 SkinnedMesh skinned, under Ch20 (1 up), material char:ch20:Ch20_body MeshStandardMaterial side 2, drawn with no name MeshDepthMaterial side 2]
+          the closest of its kind alive (no name) differs in 1: is skinning: no -> yes
+          that one whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529937,srgb,atmo.inject
+          its key whole: depth,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3200,8388608,8529969,srgb,atmo.inject
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Qd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing no name Sprite plain, under craft (2 up), material no name SpriteMaterial side 0]
+          THE SAME KEY WAS LINKED 1 TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go
+          the closest of its kind alive (no name) differs in 2: sizeAttenuation: true -> false | is useFog: no -> yes
+          that one whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8388625,srgb,atmo.inject
+          its key whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8388627,srgb,atmo.inject
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < D (app.js:26081:30) < tick (app.js:26116:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < D (app.js:26081:30) < tick (app.js:26116:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < D (app.js:26081:30) < tick (app.js:26116:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < D (app.js:26081:30) < tick (app.js:26116:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < D (app.js:26081:30) < tick (app.js:26116:9)
+      linked by: no name, key basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Qd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing gview:shadow Mesh plain, under no named parent, material no name MeshBasicMaterial side 1]
+          the closest of its kind alive (no name) differs in 2: numSpotLightShadows: 0 -> 5 | is useFog: yes -> no
+          that one whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8393747,srgb,atmo.inject
+          its key whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,0,0,0,0,0,0,0,0,0,5,0,0,1,0,0,0,0,0,8393745,srgb,atmo.inject
+      linked by: no name, key basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Qd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing gview:shadow Mesh plain, under no named parent, material no name MeshBasicMaterial side 0]
+          the closest of its kind alive (no name) differs in 1: is flipSided: yes -> no
+          that one whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,0,0,0,0,0,0,0,0,0,5,0,0,1,0,0,0,0,0,8393745,srgb,atmo.inject
+          its key whole: basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,0,0,0,0,0,0,0,0,0,0,5,0,0,1,0,0,0,0,0,8389649,srgb,atmo.inject
+  ok   back 1: done
+  roll-out 2 (a slider moved): ran [snapshot spec craft shedWarm] skipped [bake world stages restore town parking trees weather roads ring settle images upload worldCompile frames] anim played, 675 frames; cost links 10, gl.calls 7094638, draws.total 1035887, bytes.bufferData 85428520, bytes.bufferSubData 179054828, world.terrainH 10136, three.updateMatrixWorld 2706619
+      the export against the build last committed: @107: nterplane":"none","interplaneAt":0.62,"jury":null,"section":null,"strutFoot":0.6851,"struts":1,"type":"strut","wireSection":null,"wires":"bo  VS  nterplane":"none","interplaneAt":0.62,"jury":null,"section":null,"strutFoot":0.6926,"struts":1,"type":"strut","wireSection":null,"wires":"bo
+      craft re-keyed: @1: m1|w|{"build":"gamer","pv":22,"steady":"on","ground":"v2c","s  VS  m2|w|{"build":"gamer","pv":22,"steady":"on","ground":"v2c","s
+      shedWarm re-keyed: @1: m1|{"build":"gamer","pv":22,"steady":"on","ground":"v2c","sca  VS  m2|{"build":"gamer","pv":22,"steady":"on","ground":"v2c","sca
+      rollout:snapshot      three.updateMatrixWorld 1902
+      rollout:spec          links 2, gl.calls 4724, draws.total 241, world.terrainH 3156, three.updateMatrixWorld 9756
+      rollout:craft         links 8, gl.calls 18195, draws.total 444, bytes.bufferData 63865028, world.terrainH 27, three.updateMatrixWorld 122603
+      rollout:shedWarm      gl.calls 7071719, draws.total 1035202, bytes.bufferData 21563492, bytes.bufferSubData 179054828, world.terrainH 6953, three.updateMatrixWorld 2569529
+      linked by: no name, key physical,STANDARD,,highp,srgb,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fals: renderer.compile (program_id.js:194:93) < buildModel (app.js:4226:24) < setAircraft (app.js:10260:13) < Object.apply (app.js:24354:177)
+      linked by: no name, key physical,STANDARD,,highp,srgb,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fals: renderer.compile (program_id.js:194:93) < buildModel (app.js:4226:24) < setAircraft (app.js:10260:13) < Object.apply (app.js:24354:177)
+      linked by: no name, key physical,STANDARD,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < craftInShed (app.js:18407:18) < inS (app.js:18166:22)
+      linked by: no name, key physical,STANDARD,,CRAFT_NEAR_ONLY,1,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < craftInShed (app.js:18407:18) < inS (app.js:18166:22)
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,uv,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+      linked by: no name, key lambert,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fa: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+      linked by: no name, key lambert,highp,srgb-linear,306,1024,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+      linked by: no name, key physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,fal: renderer.compile (program_id.js:194:93) < src/viewer/app.js:26134:30 < probeCompileDress (app.js:1451:14) < src/viewer/app.js:18172:78
+  ok   roll-out 2 (a slider moved): done
+  back 2: ran [shed board frames] skipped [] anim null, 3 frames; cost links 1, gl.calls 65975, draws.total 14656, bytes.bufferData 860, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 23948
+      garage:shed           gl.calls 3177, draws.total 400, three.updateMatrixWorld 6563
+      garage:board          gl.calls 1043, draws.total 241, three.updateMatrixWorld 7507
+      garage:frames         links 1, gl.calls 61755, draws.total 14015, bytes.bufferData 860, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 9878
+      linked by: no name, key sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false: renderer.renderBufferDirect (flight_recorder.js:939:24) < renderer.renderBufferDirect (shader_warm.js:187:19) < Qd.gRBD [as renderBufferDirect] (shed_shadow.js:263:129) < renderer.render (flight_recorder.js:861:55) [drawing no name Sprite plain, under craft (2 up), material no name SpriteMaterial side 0]
+          THE SAME KEY WAS LINKED 2 TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go
+          the closest of its kind alive (no name) differs in 2: sizeAttenuation: true -> false | is useFog: no -> yes
+          that one whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,true,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8388625,srgb,atmo.inject
+          its key whole: sprite,highp,srgb-linear,false,,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,8388627,srgb,atmo.inject
+  ok   back 2: done
+  roll-out 3 (no change): ran [] skipped [snapshot bake spec craft shedWarm world stages restore town parking trees weather roads ring settle images upload worldCompile frames] anim played, 667 frames; cost gl.calls 5314492, draws.total 497544, bytes.bufferData 699648, bytes.bufferSubData 178694668, world.terrainH 6920, three.updateMatrixWorld 2502260
+  ok   roll-out 3 (no change): done
+  ok   roll-out 1 after the boot runs NO step and links nothing  (ran none, links 0)
+  ok   roll-out 3 with no change runs NO step and links nothing  (ran none, links 0)
+  ok   a slider of the editor was moved in the shed  (noseLen 0.9 -> 0.91)
+  ok   roll-out 2 (a slider moved) runs ONLY the aircraft's steps  (ran snapshot:key spec:key craft:key shedWarm:key)
+  ok   roll-out 2 runs no world step  (none)
+  ok   roll-out 2 uploads no world texture and samples no ground en masse  (links 10, gl.calls 7094638, draws.total 1035887, bytes.bufferData 85428520, bytes.bufferSubData 179054828, world.terrainH 10136, three.updateMatrixWorld 2706619)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   the way back runs the shed's three steps only  (shed board frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - after the boot  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 30 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, the slider moved in it  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  ok   NOTHING TICKS THE WORLD IN THE SHED - the shed, untouched  (worldUpdate 0, premises tick 0, world updateMatrixWorld 0 over 40 frames)
+  the first 40 frames after roll-out 1: gl.calls 380210, draws.total 42373, bytes.bufferData 1283048, bytes.bufferSubData 96875360, world.terrainH 12552, three.updateMatrixWorld 432007
+  the first 40 frames after roll-out 2: gl.calls 385391, draws.total 43293, bytes.bufferData 19303158, bytes.bufferSubData 80898936, world.terrainH 41246, three.updateMatrixWorld 432127
+  the first 40 frames after roll-out 3: gl.calls 370011, draws.total 40745, bytes.bufferSubData 79167116, world.terrainH 2261, three.updateMatrixWorld 431103
+  ok   the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 0 / 0 / 0)
+  ok   no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 1 / 19 / 0 (roll-out 2: the new aeroplane's own))
+  ok   the one loading let the world come to rest at the stand (the stream's near queue empty, the fill idle)  ({"n":1231,"ms":19339,"rest":true,"near":0,"fill":{"live":247,"base":247,"fill":85,"queued":0,"busy":false,"budgetMs":4,"paceK":1,"paceMs":4,"paceMaxMs":10,"trees":939368,"gens":332},"why":"rest","rule":"all","looks":463,"naps":0,"held":{"geo":463,"fill":459,"cover":32,"grass":4,"rocks":44,"lod":202,"hlod":18,"hit":4,"count":1},"last":{"geo":[1231,19339],"fill":[1160,19177],"cover":[63,1498],"grass":[7,224],"rocks":[97,2013],"lod":[1231,19339],"hlod":[39,969],"hit":[7,224],"count":[1164,19218]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"lod":1,"stripsFar":0,"hlod":0,"hit":0,"life":0}})
+  ok   the counters can see: in flight the world ticks  (worldUpdate 40, world updateMatrixWorld 411769 over 40 frames)
+  ok   trips: no script, timer or frame of the page threw
+  ok   the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":3,"inline":0,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7281.239513000008,"readyWaitFrames":3,"said":4} - the boot: flights 0, inline 0; roll-out 1: flights 1, inline 0; roll-out 2: flights 2, inline 0; roll-out 3: flights 3, inline 0)
+  ok   a flight started at a chosen strip (w6) stands there, and the physics worker flies it  ({"id":"w6","spawn":"w6","from":"w6","done":true,"off":1,"flights":1,"inline":0,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"by":["roll-out 4 from w6: flights 4, inline 0"]})
+  ok   setup: the page booted touched and lifted on Fly
+  ok   G3649: the setup child runs the old layout (?flui=old), where the setup screen lives  (FLYDIY_FL2.on false)
+  ok   the setup screen mounts the rail's sections  (route drawn start engines controls camera instruments map trace screen weather night sound; 108 rows, 61 pills)
+  ok   ONE REGISTRY: every section, row and pill of the setup screen is the rail's  ({"sections":[],"rows":[],"pills":[]})
+  ok   GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)  (door {"row":true,"pill":true,"item":true}; on no page none; still on the panel none)
+  ok   nothing that reloads the page can be picked from the setup screen (its graphics screen locks those choices)  (on the panel none; the screen open true; 18 reloading choices, live none)
+  ok   the setup screen's sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS  ([{"k":"fly","secs":["route","drawn","start","engines","controls"]},{"k":"view","secs":["camera","instruments","map","trace","screen"]},{"k":"sky","secs":["weather","night"]},{"k":"graphics","secs":["graphics"]},{"k":"audio","secs":["sound"]}])
+  ok   a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged true)
+  ok   G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":true,"boot":"loading","fly":false,"pulse":true}, 60 frames on {"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  ok   a graphics pick made from the setup screen waits for Apply, then holds (the screen closed)  ({"row":"anti-aliasing","was":"auto","picked":"off","pending":"auto","gfx":"off","closed":true})
+  ok   LIVE: a switch flipped on the setup screen shows in the rail  ({"before":{"setup":true,"rail":true},"after":{"setup":false,"rail":false}})
+  ok   LIVE: a switch flipped in the rail shows on the setup screen  ({"before":{"setup":false,"rail":false},"after":{"setup":true,"rail":true}})
+  ok   touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"waiting","fly":true,"pulse":true,"flyText":"Fly"})
+  ok   a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran craft worldCompile frames shedCompile; links 129, gl.calls 115279, draws.total 7430, bytes.bufferData 1656284, bytes.bufferSubData 2429908, world.terrainH 411, three.updateMatrixWorld 107837)
+  ok   after the lift, nothing links (30 frames)  (gl.calls 233738, draws.total 24726, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80448)
+  ok   the setup screen goes with the loading screen
+  ok   setup: no script, timer or frame of the page threw
+  wall 1037.4 s
+GATE ROUNDTRIP: PASS
+
+──────── summary ────────
+ROUNDTRIP PASS  1037.5 s
+total           1037.5 s
+
+BATTERY: PASS
