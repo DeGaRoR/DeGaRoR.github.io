@@ -1,3 +1,4 @@
 02:37:09 fresh detached worktree /workspace/wt-ws818-2 HEAD 55b34d9778c1f274f37be427de534f82b90e9b53; out: claude/ci-results-ws818-2, files under ci/ws818-2-out/
 02:37:09 cmd from the root: bash ci/ws818-2/run.sh "$PWD/out-ws818-2" (read first with gates.txt: COMMITHYGIENE, build never committed, then DEPOSITCOST MUDCOAT MUDDEPOSIT BOOT each alone (run_gates_long copy, uncommitted), extra.sh: node --check of 2 files --jobs=1, as skipmat-1g's run.sh word for word)
 02:38:57 run.sh exit 0; tracked source changed after (built files aside): 1
+02:39:05 worktree removed
