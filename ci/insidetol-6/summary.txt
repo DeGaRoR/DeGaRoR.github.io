@@ -1,0 +1,1 @@
+RUNNING insidetol-6 (started 04:38:09): claude/ci/insidetol-6 0349dd58a, bash ci/insidetol-6/run.sh "/workspace/wt-job-insidetol-6/out-insidetol-6" as written, from the repo root, alone (one lane); out-insidetol-6/ copied to ci/insidetol-6-out/ (PNGs and JSONs included) and pushed after every gate
