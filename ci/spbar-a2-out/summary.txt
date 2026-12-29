@@ -6,4 +6,5 @@ node v22.24.0 nproc 4 start 2026-12-29T01:44:39Z
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+SIMWORKER-PAGE | exit 0 | 1119 s | GATE SIMWORKER-PAGE: PASS;
 == FAIL rows, word for word
