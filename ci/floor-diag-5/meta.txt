@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 commands (from flyDiy/): node --check ci_input/floor5/floor_diag5.js; bash ci_input/floor5/job.sh "$PWD/../out-floor-diag-5" 
 out: ci/floor-diag-5/out/ = the outdir; ci/floor-diag-5/summary.txt = its summary.txt (ends DONE-SUM)
+end UTC: 2026-12-29T15:13:59Z
