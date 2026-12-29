@@ -1,0 +1,5 @@
+c1delta-e (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci/c1delta-e b0c06f9f49d1f2edd72923ace7cfa7b242f3bfad, HEAD b0c06f9f49d1f2edd72923ace7cfa7b242f3bfad
+start 2026-12-29T06:58:04Z; nproc 4; node v22.24.0
+command (repo root): bash ci/c1delta-e/run.sh "$PWD/ci/c1delta-e-out"
+all 20 gates node-only (WAKELOCK, SEATCULL: the page in node); the repo is a full clone (no deepen needed)
