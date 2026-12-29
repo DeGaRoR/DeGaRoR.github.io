@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T04:48:57Z
+2026-12-29T04:49:28Z
 RUNNING: idle
-QUEUE PLACES: 1 ws772-8 RUNNING since 04:22Z (A0 REDS, seaplanes probe, 16a8dbb9dd, node, ~15 min; scratch) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE for A0's 07:30Z delta / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-truexg-2b STOPPED 15:26Z by A0 REDS (wrong list), card side ~49 min, no verdicts; replaced by truexg-2c
 truexg-2c DONE 17:14Z (a3589c505d): card = master on all 16 gates; 15 PASS both sides, UNIFY FAIL both sides with the same 5 FAIL rows (no card-only, no master-only)
 planes-wbstudy-2 DROPPED 18:27Z by A0 REDS (never started here; to be re-placed elsewhere from a committed input; nothing pushed to its branch)
 t28-trial-1 REPLACED 19:23Z by t28-trial-2 (A0 REDS), never started
@@ -56,3 +55,4 @@ t29b-2 DONE 02:00Z (A0 REDS release count, 3da136bf97): gates PASS 54 / FAIL 2 (
 drawcensus-1c DONE 02:01Z (A0 REDS): FETCH FAIL tree1 (claude/scratch/reds-tree1-3959b95e17 not on origin, 3 tries); CHECK 0; both censuses exit 1: NO CENSUS (699985db63)
 drawcensus-1d DONE 02:17Z (A0 REDS, rerun of 1c): FETCH ok; tree1 + tree1-nomirror at 3959b95e17 both exit 0 DRAWCENSUS_OK; fetch.txt empty (69e0423c15)
 ws836-1 DONE 04:22Z (A0 REDS, Perf WS-836, 3fc7a65e50): DONE ALL PASS (COMMITHYGIENE, build, 9 gates incl. new TREEROOM, node --check x3) (43c6beec16)
+ws772-8 DONE 04:48Z (A0 REDS, seaplanes probe, scratch): build 0, probe8 0, modes A B D E F exit 0 (1df6ab6814)
