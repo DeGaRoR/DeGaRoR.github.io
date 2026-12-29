@@ -104,3 +104,27 @@
      (465 s, peak memory 5.7 GB)
   1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
   list:58 PC-6 on Wiplines: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:64 Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 920/920  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (345 s, peak memory 5.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:64 Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA): ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:91 Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 935/935  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (364 s, peak memory 5.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:91 Test copy: 172R on Wipline 2350, land prop (retiring with c172rf): ok
+  11 aeroplanes here: 11 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
