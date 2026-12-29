@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T19:04:16Z (UTC)
+- updated: 2026-12-29T19:14:35Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - samebits-1's 5 cut shards, alone and uncut: RUNNING (0/36 Cherokee: GATE SAMEBITS FAIL at ANCHOR - last digits of tail.vSweep / stabH / vHeight move on a fresh open's save; 1/36 running, 2/36, SELF 0/4, 3/4 to go); then ws546-1's DESTTO alone
-- last progress: 19:04Z: tank-diag-9 DONE @ 225514626 (b2 moves parts 3,4 on both cards); samebits-1 retries: 0/36 FAIL (ANCHOR), 1/36 running
-- queue: 1b. samebits-1 retries ALONE [RUNNING since 18:1xZ] (A0's default for a timeout): SAMEBITS shards 0/36 (card 109), 1/36 (113), 2/36 (50) and SAMEBITSSELF 0/4, 3/4 were cut by run_gates at 1800 s (ETIMEDOUT = NO VERDICT); each run once more alone, as run_gates spawns it but uncut, one at a time (~2.5 h); pushed under ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1
+- last progress: 19:14Z: tank-cure-1 (A0, next) armed for the end of samebits-1's running retry shard 1/36; the retry loop waits for it (loop and subshell both paused this time)
+- queue: 1a. tank-cure-1 (from * A0 REDS, for * Planes · fleet, NEXT): claude/ci-input-tank-cure-1 399b5fd31; from flyDiy/: bash ci_input/tankcure1/job.sh <out> as committed (node --check, build, SAMEBITS list:11 + list:95, TANKTAIL TANKMOUNT TANKBAYS JOINPARITY FLYTANK; ~60 min); out claude/ci-results-tank-cure-1; starts when samebits-1's running retry shard (1/36) ends - the retry loop is paused in between, and goes on after
+1b. samebits-1 retries ALONE [RUNNING since 18:1xZ] (A0's default for a timeout): SAMEBITS shards 0/36 (card 109), 1/36 (113), 2/36 (50) and SAMEBITSSELF 0/4, 3/4 were cut by run_gates at 1800 s (ETIMEDOUT = NO VERDICT); each run once more alone, as run_gates spawns it but uncut, one at a time (~2.5 h); pushed under ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1
 2. ws546-1 DESTTO retry (A0's default: a timeout is retried once alone): on 677d8477c, run_gates' per-job limit lifted in a scratch copy (never committed; the gate itself untouched), --only=DESTTO --jobs=1; pushed as ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
