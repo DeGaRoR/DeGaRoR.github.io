@@ -1,0 +1,432 @@
+[run_gates] 0/12 jobs done · running MIXLEAD 30 s, MUDLADDER 30 s
+=== MIXLEAD ===
+ok   cruiseCockpit
+  info cruiseCockpit   e+p -20.3 LUFS (3 s), airframe -37.2 (3 s) / -35.2 (0.4 s), music -30.8, ambience null | master peak -9.4 dBFS, GR max 0 dB
+  ok   idleChase
+  info idleChase       e+p -38.6 LUFS (3 s), airframe null (3 s) / null (0.4 s), ambience -47.3 | master peak -23.6 dBFS, GR max 0 dB
+  ok   brakeCockpit
+  info brakeCockpit    e+p -26.8 LUFS (3 s), airframe -42.8 (3 s) / -41.3 (0.4 s), ambience null, brakes -42.7 | master peak -19.3 dBFS, GR max 0 dB
+  ok   brakeChase
+  info brakeChase      e+p -23.9 LUFS (3 s), airframe -37 (3 s) / -35.5 (0.4 s), ambience null, brakes -37 | master peak -15.4 dBFS, GR max 0 dB
+  ok   touchdownChase
+  info touchdownChase  e+p -36.8 LUFS (3 s), airframe -40.9 (3 s) / -34.2 (0.4 s), ambience null | master peak -17.9 dBFS, GR max 0 dB
+  ok   climbTop
+  info climbTop        | master peak -7.5 dBFS, GR max 0 dB
+  ok   SELF-TEST "the brakes' old held squeal" turns brakeCockpit / brakeChase red: cockpit taxi on the brakes: the brakes alone sit 9.8 LU under the engine (want >= 11)
+  ok   SELF-TEST "the chirp's old level" turns touchdownChase red: chase touchdown: the airframe's momentary max is 8.5 LU over the idling engine (want <= +3)
+  ok   SELF-TEST "the touchdown's old level" turns touchdownChase red: chase touchdown: the airframe's momentary max is 5.8 LU over the idling engine (want <= +3)
+  ok   SELF-TEST "the engine's trim lost" turns cruiseCockpit / idleChase red: cockpit cruise: the music sits 2.5 LU under the engine (want >= 10)
+  ok   SELF-TEST "the music's old trim" turns cruiseCockpit red: cockpit cruise: the music sits 6.5 LU under the engine (want >= 10)
+  ok   SELF-TEST "a cabin wind 13 dB hotter" turns cruiseCockpit red: cockpit cruise: the engine leads the airframe by 5.2 LU (want >= 8)
+  ok   SELF-TEST "the cockpit pushed into the limiter" turns climbTop red: the engine at 200 %, cockpit climb: the master peaks at 0.5 dBFS (want <= -1)
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (ece0f66b08a2)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+[run_gates] 4/12 jobs done · running SIMWORKER-START 5 s, MUDDEPOSIT 1 s
+[run_gates] 5/12 jobs done · running MUDDEPOSIT 31 s, CITYCOOK 8 s
+=== SUNHZ ===
+ok   0 the walk stops at the ground's own ceiling (the header has no hMax)
+  ok   0 the horizon walks the world's cells by their true ceiling
+  ok   0 the glare: its rays judge the meshes, the horizon the ground
+  ok   0 the old terrain walk only when the horizon is off
+  ok   0 the halo reads the same walk; app hands the glare the world (none in the shed)
+  ok   0 ?sunhz=0 keeps the old walks
+  ok   1 the module answers horizon / sunClear / HZ
+  ok   2 the shipped island, its Plateau Wild Strip (w15) and the ground's ceiling
+  ok   2 the ground's ceiling over the world stands over the strip (1114.3 m)
+  2: 360 azimuths over 2 eyes; the walk vs the dense one, worst 0.00015 (tangent); the old walk let a sun a disc under the ridge through at 337 (the most: the strip, the eye 2 m up, az 16 deg, 100 % of the fan)
+  ok   2 the azimuths judged (360)
+  ok   2 the horizon within 0.0015 (~0.09 deg) of the dense walk at every azimuth (0.00015)
+  ok   2 a sun a disc under the ridge: hidden whole, everywhere (0 leaks)
+  ok   2 the old walk let it through somewhere - the user's report, on this island (337 azimuths)
+  ok   2 half a sun over the ridge gives half, +-0.15 (0 off)
+  3: 60 frames, the eye 1.2 m sideways: new share 0.250..0.276 (0 jumps > 0.1), old 1.00..1.00 (0 jumps)
+  ok   3 the new share steady over 60 frames of eye motion (range 0.026, no frame-to-frame jump over 0.1)
+  4: ground reads a walk median 280, p95 631, max 1008; ms (node, cells cold then warm) median 0.601, p95 2.007; cells read 7416
+  ok   4 a walk reads the ground a few hundred times (median 280 <= 600, p95 631 <= 2500)
+  ok   4 a still eye and sun: no new walk (the cache, 5 cm)
+  ok   5 no ceiling: the dense walk sees a thin wall the old walk stepped over (share 0.000)
+GATE SUNHZ: PASS
+=== SIMWORKER-START ===
+10 checks, 0 failed
+GATE SIMWORKER-START: PASS
+[run_gates] 8/12 jobs done · running ENGMESH 13 s, NEWPLANE 7 s
+=== ENGMESH ===
+ENGINE MESH — health, density, connections
+case                     verts   quads    tris  parts  lines  med/E  p95/E
+------------------------------------------------------------------------
+A-65 (anchor)            56769   53415  102855    147     23   0.46   1.60
+O-200-A                  54639   51391   98835    147     23   0.45   1.59
+IO-360 (injected)        53406   49972   95978    152     27   0.48   1.75
+Jabiru 2200A             62355   58837  113577    147     23   0.51   1.53
+VW 2180                  59074   55665  107609    139     23   0.53   1.56
+flat twin                39883   38457   73739    113     15   0.46   1.24
+flat six                 74501   69123  133459    181     31   0.50   1.85
+flat eight (IO-720-ish)   91069   83559  161436    226     47   0.50   2.09
+collector exhaust        57233   53895  103775    149     23   0.50   1.59
+bare (all dress off)     34324   30271   58984     60      0   0.61   2.32
+coarse q0.6              20146   19143   35256    147     23   0.16   0.99
+fine q1.8                51656   48507   93139    147     23   0.41   1.56
+liquid + geared          46091   45789   86975    167     27   0.50   1.04
+liquid, rad below        45416   45065   85657    164     27   0.50   1.04
+912 twin cones           59339   58947  113252    168     26   0.51   1.05
+flat six twin cones      57826   56842  108432    202     34   0.55   1.04
+ECU + injected           53806   50408   96754    154     27   0.48   1.81
+two-stroke               35426   34533   66269    101     13   0.44   1.09
+rotax 277-ish            40479   40540   78151     96     10   0.41   1.02
+rotax 582-ish            46531   46777   89998    121     16   0.42   1.03
+inline inverted (aim down)   46531   46777   89998    121     16   0.42   1.03
+inline on its side (aim left)   46451   45808   88535    106     13   0.44   1.06
+inline on its side (aim right)   40461   40522   78115     96     10   0.41   1.02
+mikron (4-stroke inline, inverted)   55333   52125  100526    142     22   0.44   1.50
+gipsy (4-stroke inline, upright)   49951   46854   89917    147     23   0.45   1.63
+R-1830-ish              132892  119143  230416    313     60   0.57   2.54
+radial 7 single-row      79484   72809  140754    185     32   0.50   2.25
+V8 60 upright            88004   80948  156409    217     39   0.56   1.91
+HM 508-ish (V8 60 inverted)   87760   80704  155921    217     39   0.56   1.91
+As 10-ish (V8 90 inverted)   82780   75790  146203    215     39   0.53   1.91
+V12 60 inverted         123070  112324  217557    285     55   0.57   1.98
+RC 2212 (electric)       25936   26470   51197     37      9   0.41   1.00
+liquid outrunner         27538   28214   54229     46     11   0.41   1.00
+geared pancake           10145   10614   19696     46      9   0.44   1.03
+FES outrunner             6827    7189   12971     37      9   0.41   1.12
+EMRAX pancake             9779   10222   18968     45      9   0.44   1.02
+E-811 housed liquid      11852   12457   22962     54     11   0.44   1.07
+E-811 in its nacelle (fwShape)    7840    8377   14950     54     11   0.44   1.09
+PT6A-114A (turboprop)    14325   14176   27078     41      4   0.50   1.04
+PT6A-34 (turboprop)      13804   13650   26036     41      4   0.50   1.04
+bare turboprop            8687    8268   16150      9      0   0.88   1.04
+LOD close                14699   14254   26020    147     23   0.19   0.98
+LOD mid                  10010    9793   17910    126     23   0.16   0.98
+LOD far                   5442    5608    9938    104     13   0.14   0.93
+
+GATE ENGMESH: PASS
+[run_gates] 9/12 jobs done · running NEWPLANE 37 s, CITYHOST 8 s
+=== NEWPLANE ===
+1 RULE UNITS
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     the main choices are 10-15 steps (14)
+  ok     every option carries its SVG symbol and a label
+  ok     the propeller's blades are not a choice (the user: "not key")
+  ok     the first-launch chooser never opens by itself on a rig (webdriver / HeadlessChrome; ?newplane=1 forces it)
+  ok     the chooser never opens after a roll-out's run or once a build was made (NEWPLANE-LATE)
+  ok     every non-authored archetype's choice set is offered (21 cards)
+  ok     the non-authored cards are the generator's outputs (21 cards; authored cub, tigermoth, stearman, camel, jodel, c172, chinook, spitfire, roadster, archaeopteryx, ls4, skymaster, pushPull)
+  ok     CM: lofted single boom greyed for a pusher
+  ok     CM: a single rod greyed for a push-pull
+  ok     CM: T- and V-tails greyed on twin booms
+  ok     N4: the over-the-wing engine and a pusher under a high wing / parasol greyed (the disc strikes the wing), a low-wing pusher offered
+  ok     a nose engine keeps the lofted body
+  ok     greys read only earlier steps (the order contract)
+  ok     one cowl preset per engine type (electric->electric inline->inline flat->flat vee->vee radial->radial turbine->turbine)
+  ok     the pusher's preset is its type's, marked @pusher
+  ok     the aero nose when nothing is on it (pusher): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (twin): collapse 0.98, 3 rings, ease 0.3
+  ok     the aero nose when nothing is on it (four): collapse 0.98, 3 rings, ease 0.3
+  ok     a nose engine keeps its firewall face
+  ok     the pusher wears a back cowl, the block rows at 0 (FINISH-4)
+  ok     the fin choices are the FIN_ARCH presets, all of them
+  ok     wing preset rect: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0,"wgTip":2,"wgChordTip":1.6}
+  ok     wing preset taper: {"wgPlan":0,"wgCrankAt":0,"wgTipX":0.15,"wgTip":2,"wgChordTip":0.99}
+  ok     wing preset hershey: {"wgPlan":0,"wgCrankAt":0.42,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedralOut":3,"wgTipX":0.3,"wgTip":1,"wgChord
+  ok     wing preset elliptic: {"wgPlan":1,"wgPlanAxis":0.3,"wgCrankAt":0,"wgTipX":0}
+  ok     wing preset swept: {"wgPlan":0,"wgCrankAt":0,"wgTip":1,"wgTipX":1.1,"wgChordTip":0.88}
+  ok     wing preset cranked: {"wgPlan":0,"wgCrankAt":0.6,"wgCrankChord":1.6,"wgCrankX":0,"wgDihedral":0,"wgDihedralOut":14,"wgTipX":0.16,"w
+  ok     a bubble over a turtledeck: the G267 bubble (bubH 0.79)
+  ok     an open cockpit has no hood (the bubble falls back to its screens)
+  ok     WS-011: a new plane's boom heights follow and its boom-root ring meets the cabin (top and bottom within 20 mm)
+  ok     colour into paint + the body sections, material into intCons
+  ok     every offered engine type has a catalogue model for the class
+  ok     a new single-seater carries a lead battery and a generator; the trainer and the sailplane write nothing
+  ok     40 random choice sets hold no greyed option
+2 THE FLOW (src/viewer/new_plane.js over a DOM stub)
+  ok     the NEW button: its screen is the default list (the Fleet, open({ design: true })), the chooser itself shut, nothing built
+  ok     the design door opens the chooser at its first choice
+  ok     back from the first choice returns to the NEW screen (the list), nothing built
+  ok     the empty stand's offer page: Design a new aeroplane and the list's door - nothing else, no random-choices tile (Design a new aeroplane | Pick from the default list)
+  ok     no candidate, official, shape or "-alike" tile on it
+  ok     its list door: the chooser closed, the NEW screen (the list) opened, nothing built or loaded here
+  ok     the shape door (openShape / shapeWhy) left with the archetypes
+  ok     no Fleet (a bench): the start page is the design door alone
+  ok     a plane of yours on the offer wears PLANE_THUMB's one picture when it answers, today's tile without it (with 1, without 0)
+  ok     the chooser opens full-screen and holds the render loop
+  ok     cancel leaves the stand untouched, the hold released
+  ok     the NEW button's chooser carries no offer
+  ok     the offer: one of yours and the Market, on the first screen
+  ok     the offer keeps the new-aeroplane door beside it
+  ok     a press on a plane of yours: the panel closed, the hold released, the host told; nothing built here
+  ok     Buy one: the panel closed, the host told
+  ok     All planes: the old door forwards to the Fleet screen (tab all), the chooser stays shut, nothing held or built
+  ok     All planes: no Fleet screen, no door (nothing half-opened)
+  ok     the NEW button still opens the chooser
+  ok     every step answered by a tile, the summary reached (14 screens)
+  ok     nothing composed, built or loaded while choosing (bake 0, load 0)
+  ok     back / next move between the screens
+  ok     generate hands over: the chooser closed, the hold released, the editor on STRUCTURE
+  ok     ONE generate: one bake, one load, + one load for the fit pass that moved a leg (and none for the pass that did not) - bake 1, loads 2 fit {"s1Z":1.5,"passes":1}
+  ok     the spec on the stand says what was chosen (meta.newPlane)
+  ok     WS-001: New plane again after a generate - start / next and cancel are live
+  ok     WS-001: the second chooser moves forward (start -> the first step)
+5 THE FIRST VISIT (WS-450: the Cub, not the chooser)
+  ok     a first visit (no build saved) stands the plane list's Cub, the chooser closed (WS-450)
+  ok     a rig's first visit with ?newplane=1: the Cub, the chooser closed (WS-450)
+  ok     no Cub in the list: the chooser opens as before
+  ok     a plane list that never answers: after 8 s the chooser opens, no Cub stood under it
+  ok     a slow boot (the thread held 8.5 s, the list answering meanwhile) still stands the Cub, the chooser closed (WS-450b)
+  ok     a first visit builds ONE aeroplane: the boot stands the listed Cub, nothing is loaded over it (WS-618)
+  ok     ...on a slow boot and on a ?newplane=1 rig too (WS-618)
+  ok     ...and when the Cub is in before the boot reaches its step: held for the boot, not loaded at once (WS-618)
+  ok     the Cub's file refused (offline): the boot builds its default, the chooser opens, nothing loaded (WS-618)
+  ok     a page without the boot's steps: the Cub through the list's door, as before (WS-618)
+  ok     a returning player (a working build saved): no Cub asked for, the saved build is the one built, no chooser (WS-618)
+3 ONE JOINED BUILD (a tricycle: the user's "tricycles that make sense"; the rest: --builds, full tier)
+  ok     fixed tricycle, LSA: {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.723,"s1Drop":0.457,"passes":3,"s2Drop":0.518},"engines":1,"empty":254.65,"gross":396.45,"Vs":70.45,"TORun":132,"climb":5.39,"sm":0.29,"deck":1.21,"propClear":0.37, (14.9 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20816 (NEWPLANE_SEED=20816 replays it)
+  ok     random 20816#0: composed and built (ulm twin inline biplane floats, empty 344 kg)
+  ok     random 20816#1: composed and built (eab nose inline low floats, empty 374 kg)
+  ok     random 20816#2: composed and built (n23 three inline high trike, empty 524 kg)
+  ok     random 20816#3: composed and built (ul1 nose electric parasol trike, empty 216 kg)
+  ok     random 20816#4: composed and built (ulm twin electric mid trike, empty 359 kg)
+  78 ok, 0 failed, 52.4 s
+GATE NEWPLANE: PASS
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (0.9 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 543 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 4214 of 14422 lots, away, low 13 of 514 props, 4214 of 14422 lots, toward, low 16 of 514 props, 11594 of 14422 lots, toward again 291 of 514 props, 11594 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 687 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 11042 of 28061 lots, away, low 69 of 2756 props, 11042 of 28061 lots, toward, low 66 of 2756 props, 23297 of 28061 lots, toward again 1635 of 2756 props, 23297 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.12 / near 0.08; kit ring far 0.08, ring idle 0.08
+  101 checks (15.9 s)
+GATE CITYHOST: PASS
+=== CITYCOOK ===
+GATE CITYCOOK
+1. the manifest
+  ok   src/core/city_packs.json names jolene/metlakatla, v 2 (tools/city_cook.js --island jolene)
+  ok   the grid (512 m, world) and the LOD distances are the format's (far 1000 m, the dial)
+  ok   13 cell files and the lot kit named, all on disk
+  ok   every MEANS map is a shipped file (31 maps)
+2. determinism
+     cooked twice: 20.5 s (with the compose) + 0.5 s
+  ok   two cooks, the same 13 cells and lot kit byte for byte (hash 8241b668fa5e08bc / 8241b668fa5e08bc)
+3. the pack is fresh
+  ok   the hash as committed (8241b668fa5e08bc / 8241b668fa5e08bc)
+  ok   every cell as committed, byte for byte (13 cells, 0 differ)
+  ok   the lot kit as committed, byte for byte (27 pieces, 107452 B)
+  ok   the manifest entry as committed (inputs fixture 89e66138, record 45128d24, places a20e1553, kitPack 2e8c3968, kitTable cb87d05b, cook da552056, means 6623a4a6, lotKit 078a44c2)
+4. coverage
+  ok   the town record has its plots (381 in the mk_ zones, less the town-OFF record)
+  ok   every plot of the record in exactly one cell (381 plots; 0 missing or twice, 0 not the record's)
+  ok   each plot in the cell of its anchor (0 elsewhere)
+  ok   every plot a row of the kit TABLE (381 of 381; 0 assigned by the cook - re-sow: node tools/town_kit.js --table)
+  ok   every town item (61, the uniques) and object (42, props) in exactly one cell
+  ok   nothing of the town-OFF record in the pack (568 default things; 0 leaked)
+5. the draw
+  ok   per cell: walls + roofs in order, ONE draw (13 far draws over 13 cells), the owners' ranges tiling each bucket; the shell within 14 tris a kit row / 10 a box; indices in range; at most 1770 far tris a cell
+6. the ids
+  ok   439 kit rows through townkit.js decodeInstances (WORLD, pack 2e8c3968b3e6): archetypes < 33, houses / outbuildings on their kind, finishes of the roof kind, the plots naming their rows; 3760 props, keys and owners in range; 36032 lot rows on the 27 pieces of the lot kit
+  ok   every cell's far vertices decode inside its box
+7. the lots
+  ok   13426 bays, each between two posts (0 not)
+  ok   414 owners' fences cover their plans' fenced edges, clipped to the land (41153 of 41146 m; 0 short, 0 over)
+  ok   every fence row on its plan's own edge, 5 cm (0 off)
+  ok   every lot row's corners on the composed ground, 2 cm (worst 0.88 cm, 0 off)
+  ok   no ground piece past 8 m (0), none a lawn: half a plot or more (0) - the terrain is the lot
+     36032 lot rows: post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031
+8. TOWN_OFF intact
+  ok   PREMISES_GEN.TOWN_OFF is the default variant's (drop ["mk_"], keep ["mk_sea","mk_mp_air","mk_mf_air"])
+  ok   the default places re-hash to their manifest hash from their own 78 files (944a1ce2af9c0d2a)
+  ok   none of the kept seaplane base (mk_sea, mk_mp_air, mk_mf_air) is in the pack
+  ok   the cooks left premises_packs.json, townkit_pack.json and city_packs.json byte-identical
+  ok   the cook writes neither premises_packs.json nor townkit_pack.json (its writes: media/city, city_packs.json)
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 193 ms, 20 s run 330 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 270 ms, 20 s run 336 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== MUDLADDER ===
+A. the rungs
+  ok   dirt (weather): dry dirt / firm mud / soft mud, the ruts x 0.85 / 1 / 1.3 (6 0 0.85 | 11 1 1 | 12 2 1.3)
+  ok   grass (weather): dry / wet (0 / 13)
+  ok   sand (weather): dry / wet (firmer: its ruts x 0.9) (7 0 1 | 14 1 0.9)
+  ok   the dirt climbs the ladder as the soil wets, never back
+  ok   the darkening at saturation: sand <= 10 %, grass <= 12 %, dirt <= 30 %
+  ok   a fixed code is itself, whatever the soil
+  ok   the rows: wet grass and wet sand; a weather code unresolved reads its dry rung
+  ok   wet grass brakes worse than dry, wet sand rolls easier than dry
+B. the island
+  ok   the New Community Runway and the Hiking Strip (the showcase) are dirt (weather) (dirtwx, dirtwx)
+  ok   the Old Community Runway is gravel (the user's AFB (30)) (gravel)
+  ok   world.setGround holds both on dirt / firm mud / soft mud; every other strip as it was (dry 6/6, firm 11/11, soft 12/12)
+  ok   the grass and sand (weather) strips stay on their rungs: nv_strip grasswx 0/13/13, w11 grasswx 0/13/13, w13 grasswx 0/13/13, w17 grasswx 0/0/0, w18 sandwx 7/14/14, w21 sandwx 7/14/14
+  ok   let go: the weather's (the sandbox day: dry)
+  ok   the plan has a storm day (2026-05-27)
+  ok   the storm day (2026-05-27) at 17:00: the New Community Runway is soft mud (surface 12, the dirt's water 0.90)
+  ok   the days after walk it back to dirt (within five) (+1d 6 (0.47), +2d 6 (0.09), +3d 6 (0.04), +4d 6 (0.01), +5d 6 (0.00), +6d 6 (0.00))
+       the walk: storm 17:00 12 (0.90), +1d 6 (0.47), +2d 6 (0.09), +3d 6 (0.04), +4d 6 (0.01), +5d 6 (0.00), +6d 6 (0.00)
+  ok   the pilot plans on the rung (world.surfaceNow: the weather code now, a fixed code itself)
+  ok   the pilot's three strip rows read the rung
+C. the wheels
+  ok   dirt (weather) on each rung rolls bit for bit as dirt / firm mud / soft mud
+       the Cub to 0.9 Vs: dirt 63 m, firm mud 65 m, soft mud 80 m
+  ok   dirt < firm mud < soft mud (soft at least 1.2 x dirt: soft ground costs 20-50 %) (63 m / 65 m / 80 m, x1.27)
+  ok   sand (weather) wet rolls as wet sand, shorter than dry sand (74 m dry / 64 m wet)
+  ok   grass (weather) wet brakes as wet grass, longer than dry (from 0.6 Vs to a stop) (10 m dry / 20 m wet)
+D. the bumps
+  ok   the ground on its box is the record's + (wear - 1) x the worn relief, exactly (soft 1.4e-14, dry 1.4e-14 m over 20370 points)
+  ok   the deepest trough: soft mud cuts it deeper, dry dirt firms it (worn 10.9 / 12.8 / 16.6 cm (dry / firm / soft))
+  ok   the ceiling holds the ground on every rung (300 rectangles a rung)
+  ok   off the box nothing moves
+  ok   sand (weather) on the same strip: wet, its worn relief x 0.9 (the trough fills a little) (1.32 mm where the relief is -1.3 cm)
+  ok   the field names its worn relief and the shader rows scale by it
+E. the colour
+  ok   the pavement names the rung's colour (groundWxMult, groundWxColor, setGroundWx)
+  ok   a soaked dirt strip is drawn - and throws - the mud's own colour (0.070 0.061 0.053 = mud 0.070 0.061 0.053)
+  ok   wet sand a shade darker, no more (<= 10 %) (10.0 %)
+  ok   firm mud drawn between the dirt and the mud (0.580 > 0.302 > 0.063)
+  ok   the projections take the strip's rung colour (app.js: world.wxAt -> PAVEMENT.groundWxColor -> the dust's setGround)
+  ok   a weather dirt strip on a mud rung throws mud
+  ok   the dust and the puddles read the world's soil (the override included)
+  ok   the drawn strip follows its rung (render_world: the row re-applied, a bumpy one re-draped)
+  ok   a weather look's pavement carries its code (PAVEMENT.resolve -> make's wx), a fixed one none (22 / 0)
+  ok   every pavement of a weather look is re-tinted on its rung - the strips by their owner (re-draped), the aprons, pads and roads by the tick
+F. the override reaches the worker
+  ok   setGround is replayed on the physics worker's world (as setDay)
+  ok   and handed at a flight's start
+  ok   a bad level lets go (the weather's)
+G. the world editor (A0 for the user, 16 Nov: every new world setting editable in the world rail)
+  ok   the ladder's 17 numbers, each with its range, the shipped ones inside it
+  ok   shipped: S 0.7 is firm mud
+  ok   world.setGroundLadder moves the rung (firm mud from 0.9: S 0.7 is dirt) and counts a version
+  ok   clamped: soft mud never under firm, an unknown key ignored, a value held to its range ({"mudFirm":0.9,"mudSoft":0.9,"darkSand":0.4})
+  ok   null: back to the shipped ladder
+  ok   the soft-mud ruts knob (1.3 -> 1.6) deepens the showcase's trough by 0.3 x its worn relief, at once (4.0 mm)
+  ok   the override's water is a knob ('soft' held at 0.7 instead: the strip is firm mud)
+  ok   the ladder reaches the physics worker: replayed, and handed at a flight's start
+  ok   the world rail's RUNWAYS carries a 'weather ladder' block, set through the world
+  ok   kept in THE LOOK (the delta against the shipped) and put back at boot / import
+  ok   exported (its changes and where they go) and reset
+  ok   the drawn strips and aprons re-apply when the numbers move (the version in their keys)
+  ok   the editor names a weather code (a wheels property on one no longer reads '?') and offers it
+  ok   a wet grass strip keeps its tufts (the cover's landBy takes GRASS_WET)
+  ok   the editor's save keeps the ladder on w7 and w8 (saved, composed, saved again) (dirtwx/20/0.4 dirtwx/20/0.6 | dirtwx/20/0.4 dirtwx/20/0.6)
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (41 s, 57 checks)
+GATE MUDLADDER: PASS
+=== CERTGATES ===
+selftest the need: a board job needs nothing: red (ok)
+  selftest the plane: a modified maker's plane keeps its certificate: red (ok)
+  selftest the plane: any fingerprint holds: red (ok)
+  selftest accept: no refusal: red (ok)
+  selftest the stop: no refusal: red (ok)
+  selftest the save: the signature kept on a new f3: red (ok)
+  selftest shady: pays the board rate: red (ok)
+  selftest shady: a passenger: red (ok)
+  selftest shady: no crash loss: red (ok)
+  selftest shady: offered at the first refresh: red (ok)
+  selftest the page: no sign at the roll-out: red (ok)
+  selftest the page: no certificate at the stop: red (ok)
+  selftest the page: no fleet card line: red (ok)
+  ok   need: a board job needs the commercial certificate (job:field:0:0)
+  ok   need: a board survey needs the commercial certificate (A)
+  ok   need: the Trust's loan job needs the commercial certificate
+  ok   need: a client order needs the commercial certificate
+  ok   need: a timed competition needs the commercial certificate
+  ok   need: an unpaid empty flight needs the airworthiness certificate
+  ok   need: an unpaid flight with a passenger needs the commercial certificate
+  ok   need: a shady job needs nothing
+  ok   plane: a maker's airframe holds both
+  ok   plane: a modified airframe with no signature holds none
+  ok   plane: the story's starter (pre-certified) holds both
+  ok   plane: the story's starter modified holds none
+  ok   plane: the client's Cub holds none until its bench
+  ok   plane: a signature pass + warn holds both (a warn is a certificate)
+  ok   plane: a signature with a commercial fail holds the airworthiness one only
+  ok   plane: a failed bench holds none
+  ok   plane: a signature on another fingerprint holds none
+  ok   plane: a signature on its own fingerprint holds both
+  ok   plane: the fleet card says "airworthy ✓ · commercial ✗ (doors)"
+  ok   plane: the fleet card of an unsigned plane says "run the bench"
+  ok   bench: no current check signs nothing
+  ok   bench: held + a commercial fail signs safe only, "doors" named
+  ok   bench: the airworthiness tests not held sign neither
+  ok   bench: careerSign writes a clone
+  ok   bench: the same signature leaves the same document
+  ok   accept: a job refused with no certified plane, the words name it (This job needs a commercial certificate, and none of your aeroplanes holds one: run the bench)
+  ok   accept: an airworthy-only fleet is refused a board job
+  ok   accept: a commercially certified plane takes the job
+  ok   accept: a maker's plane takes the job
+  ok   accept: a fleet with no plane at all (a new career before its voucher) is not refused
+  ok   stop: an uncertified plane moves nothing, the job stays accepted (not certified for this job (it needs a commercial certificate; no commercial certificate): nothing picked up, nothing delivered)
+  ok   stop: a certified plane is judged exactly as a stop with no certificate facts (moved)
+  ok   stop: the record carries the certificate only when handed one
+  ok   stop: careerOnStop keeps the job accepted (B)
+  ok   save: a new f3 drops the signature
+  ok   save: a signature on the saved build is kept
+  ok   shady: none at the first refresh (epoch 0)
+  ok   shady: exactly one per refresh from the second (40/40)
+  ok   shady: never a passenger
+  ok   shady: a parcel weighs 5-20 kg
+  ok   shady: a parcel, a survey, a ferry ({"survey":15,"parcel":18,"ferry":7})
+  ok   shady: leans to the short strips (33/40 to a strip of 400 m or less)
+  ok   shady: pays 1.5x the board's pay for the same record
+  ok   shady: no reputation
+  ok   shady: accepted with no certified plane
+  ok   shady: an uncertified plane is not refused at the stop (Cabin Strip was not overflown)
+  ok   shady: a crash fails it and costs every provider 0.5
+  ok   shady: a crashed one is not offered again
+  ok   page: app.js signs (careerSignNow)
+  ok   page: the bench's change signs (syncGoLabel)
+  ok   page: the roll-out signs and warns
+  ok   page: the next leg warns
+  ok   page: the stop record carries the flying plane's certificate
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+=== HEADING ===
+HEADING: 0 failure(s), 18 s
+GATE HEADING: PASS
+[run_gates] 11/12 jobs done · running DASH 14 s
+[run_gates] 11/12 jobs done · running DASH 44 s
+=== DASH ===
+cub: plate bottom -0.127 m, feet -0.127 m, forward edge 2.298 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  jodel: plate bottom 0.009 m, feet 0.009 m, forward edge 2.607 m; skin: box 58 @ 25.7 mm, arch 0 @ 0 mm
+  cessna172r: plate bottom -0.015 m, feet -0.015 m, forward edge 2.455 m; skin: box 116 @ 19 mm, arch 48 @ 9.3 mm
+  ls4 (birth): plate bottom -0.025 m, feet -0.296 m, forward edge 2.018 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  chinook (birth): plate bottom -0.170 m, feet -0.170 m, forward edge 2.823 m; skin: box 54 @ 8.1 mm, arch 0 @ 0 mm
+  spread jodel 0.5: 21 top points, 0 held under the glass, crown 50 mm
+  spread jodel 1: 29 top points, 2 held under the glass, crown 50 mm
+  spread c172 0.5: 29 top points, 0 held under the glass, crown 120 mm
+  spread c172 1: 37 top points, 0 held under the glass, crown 120 mm
+  cub tanks: box nose 37 L 1 pts / arch nose 37 L 0 pts
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+97 checks
+GATE DASH: PASS
+
+──────── summary ────────
+MIXLEAD   PASS    32.5 s
+SUNHZ     PASS     8.8 s
+SIMWORKER-START PASS    27.3 s
+ENGMESH   PASS    35.5 s
+NEWPLANE  PASS    52.5 s
+CITYHOST  PASS    26.1 s
+CITYCOOK  PASS    22.1 s
+MUDDEPOSIT PASS    47.4 s
+MUDLADDER PASS    41.2 s
+CERTGATES PASS    22.5 s
+HEADING   PASS    18.3 s
+DASH      PASS    69.9 s
+total            404.1 s
+wall             235.5 s  (jobs 2)
+
+BATTERY: PASS
