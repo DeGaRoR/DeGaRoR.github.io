@@ -19,3 +19,5 @@ W8: samebits-1 retry loop resumed 20:14:32 (tank-cure-1 ran in the gap, alone)
    plain shard 1/36 exit 0 20:14:32: GATE SAMEBITS: PASS;
 == plain shard 2/36 start 20:14:34
    plain shard 2/36 exit 0 20:50:14: GATE SAMEBITS: PASS;
+== self shard 0/4 start 20:50:16
+   self shard 0/4 exit 1 21:25:11: GATE SAMEBITS: FAIL;
