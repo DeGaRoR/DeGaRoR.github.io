@@ -1,1 +1,36 @@
 == GATE WORLDORIGIN: no world-space vertex rounds at the far strips (WS-794) [shard 0/3] ==
+  (cub-scan: 258 s, exit 0)
+  ok   the Cub at w7 (24019 m out): the world scene scanned (live true, 60 pictures, errors [], 86 keys, 588 ms)
+    over 2048 m: 282843 m  mesh x2  "water / sea / surface"
+    over 2048 m: 26024 m  mesh x1  "water / lakes / depth under the opaque water"  worst: lakes:under
+    over 2048 m: 25423 m  mesh x45  "pavement / runways and aprons / surface"  worst: road:merged
+    over 2048 m: 25413 m  mesh x29  "pavement / runways and aprons / depth under them"  worst: pavement:under
+    over 2048 m: 25322 m  mesh x143  "town / guard rails / rail"  worst: rail:r1:5
+    over 2048 m: 25104 m  mesh x24  "town / far lod / merged vertex colour"  worst: houses:far
+    over 2048 m: 25049 m  instanced x36 (481 items)  "props / prop library / texture array"  worst: propInst:pole_a_l2#0
+    over 2048 m: 25018 m  mesh x128  "town / houses / finish slots"
+    over 2048 m: 25014 m  mesh x1  "town / lots / concrete slab"
+    over 2048 m: 25002 m  mesh x34  "town / houses / texture-array walls"  worst: houses:far
+    over 2048 m: 24634 m  batched x16 (1979 items)  "cover / ring / rocks"  worst: cover:debris
+    over 2048 m: 24356 m  batched x5 (1745 items)  "scenery / alpine rocks / scatter"  worst: cover:rock
+    over 2048 m: 24317 m  instanced x279 (44853 items)  "forest / tree library / leaves and bark"
+    over 2048 m: 24277 m  instanced x164 (17306 items)  "cover / ring / cards (grass, flowers, shrubs)"
+    over 2048 m: 24052 m  batched x1 (64 items)  "town / life / procedural kit"  worst: life:pieces:cast
+    over 2048 m: 24025 m  instanced x23 (774 items)  "pavement / runway lights / fixtures"
+    over 2048 m: 24021 m  instanced x1 (4 items)  "fx / contact shadow / blobs"  worst: contact:blobs
+    over 2048 m: 23998 m  mesh x2  "world / plain lambert / site props and markers"  worst: kit:sock masts (near)
+    over 2048 m: 23998 m  mesh x2  "world / runway kit / windsock fabric"  worst: kit:sock fabrics (near)
+    over 2048 m: 23983 m  instanced x36 (241 items)  "props / prop library / baked record"  worst: animalFar:elk_l1
+    over 2048 m: 23961 m  instanced x2 (4 items)  "town / car prints / ground shadow"  worst: premises:carprints
+    over 2048 m: 23766 m  instanced x1 (27 items)  "town / life / mast beacon"  worst: life:beacons
+    over 2048 m: 23660 m  mesh x18  "town / power lines / cable"  worst: roads:batch
+    over 2048 m: 23643 m  mesh x2  "town / lots / ground patch"
+    over 2048 m: 21120 m  points x1  "pavement / runway lights / approach aids"  worst: kit:approach aids
+    over 2048 m: 20226 m  mesh x18  "water / buoys / body"  worst: kit:buoys w10:16052970
+    over 2048 m: 9725 m  batched x2 (1756 items)  "town / houses / kit walls"  worst: townkit:plain
+    over 2048 m: 8072 m  mesh x6  "town / trams / rope"
+    over 2048 m: 6365 m  mesh x1  "terrain / island ground / ring (coarse)"
+  FAIL every visible drawn object reaches <= 2048 m from its own origin, but the listed exceptions (29 over, 0 excepted; NEW: "water / sea / surface" 282843 m, "water / lakes / depth under the opaque water" 26024 m, "pavement / runways and aprons / surface" 25423 m, "pavement / runways and aprons / depth under them" 25413 m, "town / guard rails / rail" 25322 m, "town / far lod / merged vertex colour" 25104 m, "props / prop library / texture array" 25049 m, "town / houses / finish slots" 25018 m, "town / lots / concrete slab" 25014 m, "town / houses / texture-array walls" 25002 m, "cover / ring / rocks" 24634 m, "scenery / alpine rocks / scatter" 24356 m, "forest / tree library / leaves and bark" 24317 m, "cover / ring / cards (grass, flowers, shrubs)" 24277 m, "town / life / procedural kit" 24052 m, "pavement / runway lights / fixtures" 24025 m, "fx / contact shadow / blobs" 24021 m, "world / plain lambert / site props and markers" 23998 m, "world / runway kit / windsock fabric" 23998 m, "props / prop library / baked record" 23983 m, "town / car prints / ground shadow" 23961 m, "town / life / mast beacon" 23766 m, "town / power lines / cable" 23660 m, "town / lots / ground patch" 23643 m, "pavement / runway lights / approach aids" 21120 m, "water / buoys / body" 20226 m, "town / houses / kit walls" 9725 m, "town / trams / rope" 8072 m, "terrain / island ground / ring (coarse)" 6365 m)
+  1/2 checks
+GATE WORLDORIGIN: FAIL
+SHARD 0/3: 1 of 3 heavy jobs

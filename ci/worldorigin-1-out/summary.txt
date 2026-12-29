@@ -2,3 +2,4 @@ worldorigin-1 HEAD a41b8bfeb86d3cab8d87b197b3b0ccae6db51133
 RUNNING worldorigin-1
 CHECK | exit 0 | 0 s
 BUILD | exit 0 | 3 s
+SHARD0 | exit 1 | 258 s
