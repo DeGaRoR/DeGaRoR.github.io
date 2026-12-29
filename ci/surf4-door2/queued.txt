@@ -1,0 +1,1 @@
+QUEUED surf4-door2 (* A0 REDS, REGGRID alone, ~5 min) on WORKER-4 since 14:11:55Z: right after surf4-door (running). Ref claude/ci/surf4-door2 = 6d02b78dc4 (checked); from the repo root: bash ci/surf4-door2/run.sh "$PWD/ci/surf4-door2-out"; out pushed to ci/surf4-door2-out/.
