@@ -10043,6 +10043,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       sockFrame();
     }
     dayApply();
+    SHMOVE.cgNow = cg;   // WS-384: SHADOW_RATE.due() (PLANT-CALM, in the fill's step) decides on this frame's aeroplane
     if (FRw) FRw.push(FRw.S.fill);
     fillUpdate(cg);
     if (FRw) FRw.pop();
@@ -10087,7 +10088,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // drawn, so a map and its lookup never disagree. SHADOW_RATE.every = 1 is the old behaviour.
     if (sun.shadow) {
       sun.shadow.autoUpdate = false;
-      if (resized || !sun.shadow.map || SUNW.dirty || (SUNW.on && (++SHADOW_RATE.n % Math.max(1, SHADOW_RATE.every | 0)) === 0)) sun.shadow.needsUpdate = true;
+      const shDue = SUNW.on && shDecide(SHMOVE, Math.max(1, SHADOW_RATE.every | 0), SHADOW_RATE.n, cg, [SUN.x, SUN.y, SUN.z]);   // WS-384 (SHMOVE, below; off = the old count)
+      SHADOW_RATE.n++; SHMOVE.since++;
+      if (resized || !sun.shadow.map || SUNW.dirty || shDue) { sun.shadow.needsUpdate = true; SHMOVE.since = 0; SHMOVE.last = [cg[0], cg[2]]; SHMOVE.lastSun = [SUN.x, SUN.y, SUN.z]; SHMOVE.draws++; }
       SUNW.dirty = false;   // G655: an empty world map ('near' tier) is drawn once
     }
     if (sunNear && sunNear.shadow) { sunNear.shadow.autoUpdate = false; sunNear.shadow.needsUpdate = true; }
@@ -10120,7 +10123,32 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const SHADOW_RATE = { every: (typeof location !== 'undefined' && /[?&]shrate=(\d)(&|$)/.exec(location.search || '') || [])[1] | 0 || 3, n: 0 };   // the big sun map's cadence (worldUpdate, PERF 2026-09-23)
   const groundAt = (x, z) => world.terrainH(x, z);   // G1080: the ground under the drawn aeroplane (shadow_near.js follow)
   // due(): this frame's worldUpdate will redraw the big sun map (asked before it counts; false where no such map is drawn: PLANT-CALM)
-  SHADOW_RATE.due = () => !!(SUNW.on && sun && sun.shadow) && SHADOW_RATE.every > 1 && (SHADOW_RATE.n + 1) % SHADOW_RATE.every === 0;
+  // WS-384 SHADOW-MOVE (Perf Lead 29 Dec, A0's evenness study + the 3080's 5K pairs: the big map every 3rd frame is +4.6 ms on a third of the
+  // pictures - ?shrate=9 gave +2 to +4 points on time at home; while taxiing the aeroplane moves 0.35 m between two redraws, under a texel).
+  // ?shmove=1 (default OFF, the user's call after the stills): the big map is redrawn only when it has something new to show - the aeroplane
+  // (the map's centre) moved SHMOVE.m since the last draw, the sun turned SHMOVE.deg, a registered mover near (SHADOW_RATE.moving: the
+  // animals' near rigs) moved, or SHMOVE.maxN frames passed (new trees, anything unregistered) - and never more often than every
+  // SHADOW_RATE.every frames (today's cadence is the ceiling). The map's matrix is taken when it is drawn (above), so a still shadow never
+  // slides between draws. shDecide is cut whole by GATE SHMOVE.
+  const SHMOVE = { on: typeof location !== 'undefined' && /[?&]shmove=1(?:&|$)/.test(location.search || ''), m: 6, deg: 0.05, maxN: 30,
+    since: 0, last: null, lastSun: null, movers: {}, cgNow: null, draws: 0, why: '' };
+  // SHMOVE-DECIDE BEGIN
+  const shDecide = (S, every, n, cg, sun) => {
+    if (!S.on) return every > 1 ? (n + 1) % every === 0 : true;
+    if (S.since + 1 < every) return false;
+    if (!S.last || !S.lastSun || !cg) { S.why = 'first'; return true; }
+    if (Math.hypot(cg[0] - S.last[0], cg[2] - S.last[1]) >= S.m) { S.why = 'moved'; return true; }
+    const la = Math.hypot(S.lastSun[0], S.lastSun[1], S.lastSun[2]), lb = Math.hypot(sun[0], sun[1], sun[2]);
+    const c = la > 0 && lb > 0 ? (S.lastSun[0] * sun[0] + S.lastSun[1] * sun[1] + S.lastSun[2] * sun[2]) / (la * lb) : 1;
+    if (Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI >= S.deg) { S.why = 'sun'; return true; }
+    for (const k in S.movers) if (S.movers[k]) { S.why = 'mover:' + k; return true; }
+    if (S.since + 1 >= S.maxN) { S.why = 'maxN'; return true; }
+    return false;
+  };
+  // SHMOVE-DECIDE END
+  SHADOW_RATE.due = () => !!(SUNW.on && sun && sun.shadow) && SHADOW_RATE.every > 1 && shDecide(SHMOVE, Math.max(1, SHADOW_RATE.every | 0), SHADOW_RATE.n, SHMOVE.cgNow, [SUN.x, SUN.y, SUN.z]);
+  SHADOW_RATE.moving = (who, on) => { SHMOVE.movers[who] = !!on; };   // a module whose shadow casters near the aeroplane moved this frame
+  SHADOW_RATE.move = (on) => { if (on != null) { SHMOVE.on = !!on; SHMOVE.since = 0; SHMOVE.last = null; } return SHMOVE; };   // live A/B, and the readout
   if (typeof window !== 'undefined') window.SHADOW_RATE = SHADOW_RATE;
   const WARM_SUN = C(0xffa652);
   let dayVer = -1, dayEl = NaN, dayAz = NaN;

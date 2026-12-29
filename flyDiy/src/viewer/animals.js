@@ -859,7 +859,7 @@ function farGather(camera) {
   const T = FAR.T; if (!T || !camera) return;
   const M = FAR.M || (FAR.M = new T.Matrix4());
   for (const B of FAR.buckets.values()) B.n = 0;
-  let animals = 0;
+  let animals = 0, nearRigs = 0;   // (WS-384: the near rigs shown - their bones move every frame, a shadow caster the big sun map must follow)
   for (const root of FAR.lods) {
     if (!root.parent) continue;
     let vis = root.visible; for (let p = root.parent; vis && p; p = p.parent) if (!p.visible) vis = false;
@@ -880,6 +880,7 @@ function farGather(camera) {
       if (L0.visible) { if (L0.updateMatrixWorld === NO_WALK) { delete L0.updateMatrixWorld; L0.updateMatrixWorld(true); } }
       else if (L0.updateMatrixWorld !== NO_WALK) L0.updateMatrixWorld = NO_WALK;
     }
+    if (L0 && L0.visible && L0.castShadow !== false) nearRigs++;
     for (let i = 1; i < lv.length; i++) if (lv[i].object.visible) { g = lv[i].object; break; }
     if (!g || !g.userData.farKey) continue;
     const tpl = farTpl(T, g); if (!tpl) continue;
@@ -891,7 +892,9 @@ function farGather(camera) {
   }
   let inst = 0, draws = 0;
   for (const B of FAR.buckets.values()) { B.im.count = B.n; B.im.visible = B.n > 0; if (B.n) { const a = B.im.instanceMatrix; a.clearUpdateRanges(); a.addUpdateRange(0, B.n * 16); a.needsUpdate = true; inst += B.n; draws++; } }   // (AFB39, 10 Dec 2026: the instances drawn go up, not the bucket's whole room - every one of the B.n is written above, each render)
-  FAR.stats.animals = animals; FAR.stats.instances = inst; FAR.stats.draws = draws;
+  FAR.stats.animals = animals; FAR.stats.instances = inst; FAR.stats.draws = draws; FAR.stats.nearRigs = nearRigs;
+  // WS-384 (render_world SHMOVE, ?shmove=1): an animal's near rig moving is a reason to redraw the big sun map (read next frame)
+  const SR = typeof window !== 'undefined' ? window.SHADOW_RATE : null; if (SR && SR.moving) SR.moving('animals', nearRigs > 0);
 }
 // the animals' scene: its renders gather the far levels (idempotent; a second scene takes over)
 function farAttach(THREE, scene) {
