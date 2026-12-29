@@ -788,6 +788,7 @@
   const U_TONE1 = { value: V4(1, 0, 1, 0) }, U_GTONE = { value: V4(0.99, 0.01, 1, 0) };
   for (const k in PLANT) PLANT[k].tone = { value: V4(1, 0, 1, 0) };
   PLANT.shrub.tone.value.set(1.06, 0, 1, 0);   // (the user's look, above)
+  PLANT.tree.tone.value.set(1, 0, 1, 0);   // (the 3D trees' tone, its own line for the plant desk's values - neutral = as before, bit for bit; GATE COVER 24 reads it)
   // WS-798 (above FOOT_VS): the foot - x the share of the ground's colour and light at the root (0 = today), y up to which share of the tuft's top
   const U_GFOOT = { value: V4(0, 0.35, 0, 0) };
   // WS-798 THE DAYLIGHT MATCH: the grass's diffuse light x (1 + U_GDAYK x w), w = smoothstep over the sun's elevation from DAY_EL[0] (nothing at or
