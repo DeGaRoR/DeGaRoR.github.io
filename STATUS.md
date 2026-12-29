@@ -1,15 +1,14 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T06:08:19Z (UTC)
+- updated: 2026-12-29T06:26:01Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - seedfix-2-cloud (from * A0 REDS): RUNNING since 05:1xZ (BOOTLIFT,COMMITHYGIENE, side 1); then wallguard-p2 -> wallmirror-2 -> ws546-1
-- last progress: 06:08Z: c1delta-b then c1delta-i (A0) armed right after seedfix-2-cloud's side b; wallguard-p2 waits for both
+- running job: - c1delta-b (from * A0 REDS, BRUTUS-5 candidate 1 delta part b): RUNNING since 06:2xZ on 6597122ae (BUILD 0); then c1delta-i (TOW), then wallguard-p2 -> wallmirror-2 -> ws546-1
+- last progress: 06:26Z: seedfix-2-cloud DONE @ 71992af1a (BOOTLIFT FAIL (1) both sides, same row); c1delta-b running
 - queue: A0's list of 20:1xZ is done (liftoff-13s-c, savecyc-1, t29b-5, ws785-7, scuffpool-1a, ws785-2b). Now the older items, in their order:
-0. c1delta-b (from * A0 REDS, BRUTUS-5 candidate 1 delta part b, PRIORITY over all queued): claude/ci/c1delta-b 6597122ae on b65578381; 19 gates + SIMWORKER-EDGES each alone (ACCEPT SKIPPED-TIMING: a wall-clock limit); out claude/ci-results-c1delta-b; armed to start the moment seedfix-2-cloud's last side pushes (~06:1xZ), before wallguard-p2
+0. c1delta-b [RUNNING since 06:2xZ] (from * A0 REDS, BRUTUS-5 candidate 1 delta part b, PRIORITY over all queued): claude/ci/c1delta-b 6597122ae on b65578381; 19 gates + SIMWORKER-EDGES each alone (ACCEPT SKIPPED-TIMING: a wall-clock limit); out claude/ci-results-c1delta-b; armed to start the moment seedfix-2-cloud's last side pushes (~06:1xZ), before wallguard-p2
 0b. c1delta-i (from * A0 REDS, right after c1delta-b): claude/ci/c1delta-i 2fc769373 on b65578381; TOW, 3 shards one at a time (up to 90 min); out claude/ci-results-c1delta-i (TOW's PERF row is a RELATIVE timing - with vs without the line - so not skipped; a PERF red reads as box-dependent)
-1. seedfix-2-cloud (from * A0 REDS, earlier): BOOTLIFT,COMMITHYGIENE on two sides; RUNNING since 05:1xZ; out claude/ci-results-seedfix-2-cloud
 2. wallguard-p2 -> 3. wallmirror-2 -> 4. ws546-1 (waiter chain, each starts when the one before ends)
 Held: ws6352-1, ws632-6, probematch-1
 (ws652-3h-w8 DROPPED by A0 -> W3; liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2 DROPPED/replaced)
@@ -166,6 +165,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - ws785-7 (from * A0 REDS, airfields) DONE 02:5xZ @ f81cb52b9 on f8f851aec (a) and 53fa48975 (b): builds 0/0; GATE MISSIONFEAS FAIL (2) on both sides, the same two rows (3d no TAXI-HOME after the roll-out; does not stop on the stand: 920 m a / 916.8 m b); the flown paths differ (a: ...ENROUTE>DOWNWIND>BASE>FINAL; b: ...INBOUND>FINAL)
 - scuffpool-1a (from * A0 REDS) DONE 04:3xZ @ 3da7b526f on f1848304a: PASS 20 (COMMITHYGIENE + 19) / FAIL 2 / NO VERDICT 0 / SKIPPED-TIMING 1 (DMGSCUFF: its check 8 holds wall-clock limits); build 0, extra.sh 0; reds STILLMERGE (3: M5 'the crash breaks the same ... ON = OFF' on dc3, cessna172r, twin_otter_v2) and DMGSCAR (2 of 111: wheel drops at 10 ft/s and 6 m/s record nothing, no scar); no gate stopped for want of a browser
 - ws785-2b (from * A0 REDS, the owner's candidate 3) DONE 05:1xZ @ c4b2c2af5 on 8ddd6725e, a full rerun from the start: COMMITHYGIENE PASS, build 0, LINEUP FAIL (2) (jolene HOME cub stand to roll 259 s > 190 s), LABEND PASS, TESTFIELD PASS, TAXICLEAR PASS (4 GATE lines; KNOWN rows only), TAKEOFF PASS - 5 PASS / 1 FAIL / 0 NO VERDICT
+- seedfix-2-cloud (from * A0 REDS) DONE 06:2xZ @ 71992af1a: (a) 4c348c3e0 and (b) 04c4fbb3f, each BOOTLIFT FAIL (1) (the same row both sides: 'hard: hard = 1.5 s from the world on - never lifted while steps land ... hard timeout, 8 virtual s'), COMMITHYGIENE PASS
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
