@@ -1167,7 +1167,8 @@ console.log('18. THE EYE ORIGIN (WS-812) - the island-wide roads and aprons stan
     'the chunk opens the table\'s vertex body (the tag test at 1e-3), and the depth copy\'s program carries it');
   const tab = new THREE.MeshBasicMaterial(); tab.userData.pavTable = true;
   const sc = new THREE.Scene(), W0 = [23551.37, -23551.81];
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute([W0[0] - 20, 0, W0[1] - 20, W0[0] + 20, 0, W0[1] - 20, W0[0], 0, W0[1] + 20], 3)); geo.computeBoundingSphere();
+  // (wound to face UP, as a pavement does: the table is FrontSide, and a down-facing triangle is culled for a ray from above - ws812-3n)
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute([W0[0] - 20, 0, W0[1] - 20, W0[0], 0, W0[1] + 20, W0[0] + 20, 0, W0[1] - 20], 3)); geo.computeBoundingSphere();
   const road = new THREE.Mesh(geo, tab); road.name = 'road:t'; sc.add(road);
   const c0 = geo.boundingSphere.center.clone(), ray = new THREE.Raycaster(new THREE.Vector3(W0[0], 50, W0[1] - 5), new THREE.Vector3(0, -1, 0));
   sc.updateMatrixWorld(true); const h0 = ray.intersectObject(road)[0];
