@@ -8,3 +8,4 @@ DMGFABRIC | exit 0 | 103 s | GATE DMGFABRIC: PASS;
 LABEND | exit 0 | 88 s | GATE LABEND: the Lab test field, the take-off way from the stand;GATE LABEND: PASS;
 COMPSTEPS | exit 0 | 440 s | GATE COMPSTEPS: PASS;
 PREMCOOK | exit 0 | 520 s | GATE PREMCOOK: PASS;
+POSEBACK | exit 0 | 62 s | GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline;GATE POSEBACK: PASS;
