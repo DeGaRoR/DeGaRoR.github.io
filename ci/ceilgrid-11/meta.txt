@@ -2,3 +2,4 @@ job ceilgrid-11 (* A0 REDS, Engines WS-791, node only, not timing); WORKER-4 own
 git fetch --deepen=200 origin master: exit 0
 claude/ci/ceilgrid-11 = 124d914c92000ff1014579e5810f63b25064791c
 HEAD 124d914c92000ff1014579e5810f63b25064791c (fresh detached worktree); cmd from the repo root: bash ci/ceilgrid11/run.sh "$PWD/ci/ceilgrid-11-out"; its out pushed to ci/ceilgrid-11-out/ when the summary changes and every ~20 min; the build never committed
+run.sh exit 0 start 2026-12-29T07:57:26Z end 2026-12-29T08:33:04Z; kernel kills 0
