@@ -1,0 +1,5 @@
+drawcensus-1c HEAD 3d70558fc93f4e6d57c26f4ded62d68cef5bdea5
+RUNNING drawcensus-1c
+FETCH ok tree1
+CHECK | exit 0
+TREE tree1 3959b95e179234b6d344068cc38220ea4d14e385
