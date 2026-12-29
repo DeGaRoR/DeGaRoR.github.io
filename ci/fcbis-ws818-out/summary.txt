@@ -1,7 +1,12 @@
-RUNNING fcbis-ws818
+DONE ALL PASS fcbis-ws818
 JOB fcbis-ws818
 HEAD f998f37053ddb212780a33523101a3f2499e6a29
 node v22.23.5 nproc 4 start 2026-12-29T06:47:57Z
+end 2026-12-29T06:53:15Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FRAMECOST | exit 0 | 313 s | GATE FRAMECOST: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
