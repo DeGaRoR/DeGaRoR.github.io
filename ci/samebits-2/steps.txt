@@ -1,2 +1,3 @@
 14:04:01 HEAD ba26526b212fd30ccfeb49e03985ef48b55419b3
 14:04:04 build exit 0
+14:22:35 SAMEBITS list:11,list:95 exit 1

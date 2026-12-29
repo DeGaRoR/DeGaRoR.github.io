@@ -1,1 +1,15 @@
   GATE SAMEBITS: 2 cards, a process each
+== list:11 Camel-alike (builds/candidates/camel_2026-10.json)
+  FAIL  BUILT built twice: the scene, the export, the floor | scene object 478: Mesh # edVessel_0_shell # true # 0 # 0,0,1,0,0.21924,0.97567,0,0,-0.97567,0.21924,0,0,-2.02706,1.78233,0,1 # 495:2496:8.80804:35.56998:4071429:aCav,normal,posit || Mesh # edVessel_0_shell # true # 0 # 0,0,1,0,0.21924,0.97567,0,0,-0.97567,0.21924,0,0,-2.02706,1.78233,0,1 # 495:2496:8.81172:35.58597:4071429:aCav,normal,posit | export energy.vessels: [{"bay":"nose","capacity":100,"along":0.1282,"lv":0.6603,"rot":0,"form":"deck","dims":{"L":0.578,"W":0.586,"H":0.401,"profile":[1,0.995,0.977,0.945,0.899,0.822,0.779,0.704,0.606]},"finish":null,"hue":null,"tint":null,"fit":"auto"}] -> [{"bay":"nose","capacity":100,"along":0.1282,"lv":0.6603,"rot":0,"form":"deck","dims":{"L":0.578,"W":0.587,"H":0.401,"profile":[1,0.995,0.977,0.945,0.899,0.822,0.778,0.703,0.605]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  ANCHOR: no nose leg the anchor row applies to
+  FAIL list:11 Camel-alike
+== list:95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY) (tools/fixtures/test_copies/pc6_skis.json)
+  FAIL  BUILT built twice: the scene, the export, the floor | export energy.vessels: [{"bay":"nose","capacity":144,"along":-0.2736,"lv":0.5268,"rot":0,"form":"deck","dims":{"L":0.336,"W":1.131,"H":0.474,"profile":[1,0.993,0.986,0.969,0.952,0.928,0.905,0.878,0.851]},"finish":null,"hue":null,"tint":null,"fit":"auto"}] -> [{"bay":"nose","capacity":144,"along":-0.2736,"lv":0.5299,"rot":0,"form":"deck","dims":{"L":0.336,"W":1.131,"H":0.474,"profile":[1,0.993,0.986,0.969,0.952,0.928,0.905,0.878,0.851]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  ANCHOR: no nose leg the anchor row applies to
+  FAIL list:95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)
+  2 cards here: 0 give themselves back, 2 do not (list:11 (BUILT) list:95 (BUILT)), 0 without a verdict
+GATE SAMEBITS: FAIL
