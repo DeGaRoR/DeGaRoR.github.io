@@ -19740,6 +19740,7 @@
     const G = window.CAGE_GEAR, U = window.CAGE_UI, J = window.CAGE_JOIN, GS = window.GARAGE_SPEC;
     if (!inGarage || !showCage || !G || rig || rigLift || curKey !== 'gen') return false;
     if (U && (U.previewTick || U.viewOnlyNow)) return false;
+    if (window.FLYDIY_FLOOR_STALE) return false;   // (GATE SAMEBITS's mutant `stale`: the floor of 29 Dec, kept)
     const key = stanceKey();
     if (floorKey === null) { floorKey = key; return false; }
     if (key === floorKey) return false;
