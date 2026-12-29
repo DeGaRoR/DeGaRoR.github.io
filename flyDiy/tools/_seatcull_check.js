@@ -11,7 +11,7 @@
 //   M2 THE GATE CAN SEE: six broken copies (the vertex check gone; the camera's matrix not brought up to date; the aeroplane's matrices not (a door swung on this picture); left out by visible; the
 //      rig-written parts listed; the margin turned inward) each fail M1.
 //   S  THE SOURCE: seatCullApply(inShed) right before the main picture, seatCullRestore() in a finally right after it.
-//   P  THE PAGE (tools/_page_node.js, the C172 and the Cub, flydiy.wip): from the seat parts are left out of the main picture and every
+//   P  THE PAGE (tools/_page_node.js, the fixed sample of seven below, flydiy.wip): from the seat parts are left out of the main picture and every
 //      one of them is truly outside the view (its box tested again, ungrown, in the picture's own camera); no listed part is ever hidden by
 //      visible; every mask is back between pictures; in the chase view none is left out. (information) the parts and triangles left out.
 //   node tools/_seatcull_check.js [--build a.json,b.json] [--nopage]
@@ -19,7 +19,10 @@
 process.on('uncaughtException', e => { console.log('  ' + String(e && e.stack || e).split('\n').slice(0, 4).join(' | ')); console.log('GATE SEATCULL: FAIL'); process.exit(1); });
 const fs = require('fs'), path = require('path'), vm = require('vm'), os = require('os'), { spawn } = require('child_process');
 const ROOT = path.join(__dirname, '..'), argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
-const BUILDS = opt('build', 'builds/cessna172r_2026-11-08.json,builds/cub_2026-09-20_corrected.json').split(',');
+// THE FIXED SAMPLE (A0 28 Dec, for the user: "are the parts found procedurally, for all planes?"): the C172 and the Cub, the Twin Otter
+// (twin, long cabin), the Camel (biplane, open cockpit), the PA-18 on floats (the launch dialog answered 'water', as a player), the LS4
+// (glider) and the DC-3 (retracting gear, long cabin); two pages at a time. Every plane in the player's list: tools/perf/seat_sweep.js, by hand
+const BUILDS = opt('build', 'builds/cessna172r_2026-11-08.json,builds/cub_2026-09-20_corrected.json,builds/player/twin_otter_v2_2026-12-24.json,builds/candidates/camel_2026-10.json,builds/pa18_floats_2026-10-23.json,builds/candidates/ls4_2026-11.json,builds/candidates/dc3_2026-10.json').split(',');
 const APP = path.join(ROOT, 'src', 'viewer', 'app.js');
 const START = '  const SEAT_CULL = (() => {', END_RX = /  function seatCullRestore\(\) \{[^\n]*\n/;
 
@@ -78,7 +81,8 @@ async function page(build, outF) {
   const P = await openPage({ quiet: true, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, build), 'utf8') }, query: 'simw=0' });
   const W = P.win, rec = { build };
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
-  W.document.getElementById('bGo').click();
+  W.document.getElementById('bGo').click(); await P.frames(10);
+  { const ld = W.document.getElementById('edLaunch'), b = ld && !ld.hidden && ld.querySelector('button[data-k=water]'); if (b) b.click(); }   // (a float or hull build asks where to start)
   const tripDone = () => { const t = W.FLYDIY_TRIPS && W.FLYDIY_TRIPS[W.FLYDIY_TRIPS.length - 1]; return !!(t && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'); };
   await P.until(() => W.FLYDIY_TRIPS ? tripDone() : (W.BOOT.state === 'gone' && W.BOOT.set === 'rollout'), 900000);
   await P.frames(40);
@@ -131,7 +135,7 @@ const run = (build, out) => new Promise(res => { const c = spawn(process.execPat
     'app.js applies the seat cull right before the main picture and takes it back in a finally right after');
   if (argv.includes('--nopage')) { console.log('GATE SEATCULL: ' + (FAIL ? 'FAIL' : 'PASS') + ' (no page)'); process.exit(FAIL ? 1 : 0); }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'seatcull-')), jobs = BUILDS.map((b, i) => ({ b, out: path.join(tmp, 'p' + i + '.json') }));
-  const res = await Promise.all(jobs.map(j => run(j.b, j.out)));
+  const res = []; for (let i = 0; i < jobs.length; i += 2) res.push(...await Promise.all(jobs.slice(i, i + 2).map(j => run(j.b, j.out))));
   jobs.forEach((j, i) => {
     const tag = path.basename(j.b, '.json');
     if (res[i].code !== 0 || !fs.existsSync(j.out)) { check('P ' + tag, false, 'the page ran', res[i].e.split('\n').filter(Boolean).slice(-6).join(' | ')); return; }
