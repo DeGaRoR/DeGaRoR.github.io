@@ -24,6 +24,8 @@ KITHOST | exit 0 | 23 s | GATE KITHOST: PASS;
 GE | exit 1 | 46 s | GATE GE: FAIL;
 ELEC | exit 0 | 2 s | GATE ELEC: PASS;
 BOXCRAFT | exit 0 | 0 s | GATE BOXCRAFT: PASS;
+MUDDEPOSIT | exit 0 | 38 s | GATE MUDDEPOSIT: PASS;
+STORY | exit 0 | 3 s | GATE STORY: PASS;
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
