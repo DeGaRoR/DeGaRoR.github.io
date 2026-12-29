@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-29T03:43:51Z (UTC)
+- updated: 2026-12-29T04:10:02Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: worldorigin-1 HERE; then ws808 b1, dec16
-- last progress: 03:43Z ws812-4n DONE: 12 PASS, CONTACT + TERRAINMATCH FAIL (row names = ws794-1n's)
-- queue: worldorigin-1 (a41b8bfeb8): RUNNING HERE since 03:44Z
-ws808-programs-b1 (d10fd14b90): then
+- running job: ws808-programs-b1 HERE; then dec16
+- last progress: 04:10Z worldorigin-1 DONE: shard0 census FAIL as expected, shard1 PASS, shard2 FAIL (DC-3 w7 wobble max 0.632 > 0.6)
+- queue: ws808-programs-b1 (d10fd14b90): RUNNING HERE since 04:10Z
 ws808-programs-dec16 (74183b7cf6): then
 
 ## With helpers / alongside
@@ -215,6 +214,7 @@ ws808-programs-dec16 (74183b7cf6): then
 - ws812-3n (ea8938dc62): NOT RUN, replaced by ws812-4n (a 1-minute false start 22:24Z)
 - spbar-a2 (* A0 REDS, Brutus-5; 0ad257626e; 01:45-02:54Z 29 Dec): DONE ALL PASS 5/5; out e255e37d6 on claude/ci-results-spbar-1b
 - ws812-4n (* A0 REDS; d3dc1c8cc5; 02:54-03:43Z 29 Dec): DONE 12 PASS / CONTACT 7 + TERRAINMATCH 11 FAIL (= ws794-1n's counts); extra OK; out fa99f89bd
+- game-worldorigin-1 (* A0 REDS, Game WS-794; a41b8bfeb8; 03:44-04:09Z 29 Dec): DONE; shard0 census FAIL (29 over) as expected, shard1 PASS, shard2 FAIL (DC-3 w7 wobble max 0.632 px > 0.6); out 75dcb2cab
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
