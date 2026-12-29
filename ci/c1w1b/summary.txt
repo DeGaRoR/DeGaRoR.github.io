@@ -1,1 +1,15 @@
-RUNNING c1w1b (started 07:22:49): claude/ci/c1w1b aac16fc41, bash ci/c1w1b/run.sh "/workspace/wt-job-c1w1b/ci/c1w1b-out" as written, from the repo root, alone (one lane); run.sh writes ci/c1w1b-out/ itself (as the job says) and pushed after every gate
+DONE (reds: read against master d33acdc92a's base) c1w1b
+JOB c1w1b
+HEAD e1c9068ba93bb12a1a6294a0bb224f083a151e29
+node v22.23.5 nproc 4 start 2026-12-29T07:22:53Z
+end 2026-12-29T07:39:12Z
+== verdicts
+COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CLOUDSOFT | exit 0 | 835 s | GATE CLOUDSOFT: PASS;
+HBPHONE | exit 0 | 137 s | GATE HBPHONE: PASS;
+CARDS | exit 1 | 2 s | GATE CARDS: FAIL;
+EXTRA | exit 0
+== FAIL rows, word for word
+== extra.log (tail 80)
+app.js OK
