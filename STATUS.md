@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T02:13:41Z
+# WORKER-1 status, 2026-12-29T02:19:21Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -64,9 +64,12 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - spbar-1c  ref=0ad257626e63fd74d0d25a9385d748bccb7dc850
+- poselist-11  ref=b5e29970592156cb0532ceba25cff63e852ef1f1
+- poselist-11  ref=b5e29970592156cb0532ceba25cff63e852ef1f1
 - ctxloss-3  ref=8fdbf67b4fef3472f55f2ba21291f86777bf7ac5
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
-- insidetol-5  ref=bdadca12e37d99fa5f4e9035c662b91e821bb098
+- insidetol-6  ref=0349dd58afe025b879378a55defcfcd43311356e
+- keptlag-2  ref=bff83782904430fd0816a2fc788bcb2686483cb1
 - tabback-3  ref=480cf4fc3c473421b3dd795f8b00bca5b8600d44
 - poseroll-dc3  ref=f4fc793dfc169587163ed4ee1fedd2ae06cd8002
 - weakphone-1  ref=df4d74ea3ba4cf4237d6311d158a0f5da7f333de
@@ -1111,6 +1114,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:47Z A0 REDS + Garage: poselist-9a DONE ALL PASS (claude/ci-results-poselist-9 b653158b8, ci/poselist-9a-out/ with every log; 6c92ccc46, HEAD checked; 01:27-01:45Z, alone): node --check tools/_posetol_check.js exit 0 (first); COMMITHYGIENE PASS; BUILD exit 0; POSETOL | exit 0 | 441 s | GATE POSETOL: PASS; EXTRA | exit 0: node --check x2 OK; POSETOL-dc3 exit 0 (01:34-01:44Z), GATE POSETOL: PASS. (9c dropped, as said.) poselist-10a started 01:45Z.
 - 02:06Z A0 REDS + Garage: poselist-10a DONE (claude/ci-results-poselist-10 25db058a0, ci/poselist-10a-out/ with every log; ad85f75bd, HEAD checked; 01:45-02:05Z, alone): node --check tools/_posetol_check.js exit 0 (first); COMMITHYGIENE PASS; BUILD exit 0; POSETOL | exit 1 | 481 s | GATE POSETOL: 2 FAIL (the Cub) - FAIL 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors) [by 0.00046965, d 0.00233746 vs bound 0.00186781, mesh 83, why eye, frame 1]; FAIL 1 hard landing: same row [by 0.00075437, d 0.00453877 vs bound 0.00378440, mesh 30, why eye, frame 719]; EXTRA | exit 0: node --check x2 OK; POSETOL-dc3 exit 0 (01:53-02:05Z), GATE POSETOL: PASS. So on ad85f75bd the DC-3 passes but the Cub fails two eye-reason rows that 8a/9a passed. poselist-10c started 02:06Z (FRAMECOST UISMOKE).
 - 02:13Z A0 REDS + Garage: poselist-10c DONE ALL PASS (claude/ci-results-poselist-10 a80213779, ci/poselist-10c-out/ with every log, ci/poselist-10a-out/ kept; ad85f75bd, HEAD checked; 02:06-02:12Z, alone): COMMITHYGIENE PASS; BUILD exit 0; FRAMECOST | exit 0 | 234 s | GATE FRAMECOST: PASS; UISMOKE | exit 0 | 99 s | GATE UISMOKE: PASS. phone-freeze-2 started 02:12Z (17 gates).
+- 02:19Z A0 REDS: poselist-11 / insidetol-6 / keptlag-2 queued; refs fetched, FETCH_HEAD = the SHA you named; all standard REDS run.sh. poselist-11 (b5e299705) after spbar-b: FIRST (cd flyDiy and node --check src/viewer/app.js and node --check tools/_posetol_check.js), then 11a, then 11c in a fresh worktree -> ci/poselist-11a-out/ and ci/poselist-11c-out/ on claude/ci-results-poselist-11; ci/poselist-11-surf NOT run (W5's). insidetol-5 OUT (never started) -> insidetol-6 (0349dd58a; extra.sh = -5's; insidetol-6-surf NOT run). keptlag-2 (bff837829; POSETOL FRAMECOST UISMOKE + node --check x2; keptlag-2-surf NOT run) right after insidetol-6. Order: phone-freeze-2 (running) -> spbar-b -> 11a -> 11c -> ctxloss-3 -> ws794-1f -> insidetol-6 -> keptlag-2 -> tabback-3 -> DC-3 pair -> weakphone-1 -> weakphone-trace-1 -> water-ws828-1l.
+- 02:19Z A0 REDS + phone: phone-freeze-2 (140fbd408) so far: COMMITHYGIENE PASS; BUILD exit 0; BOOT | exit 0 | 0 s | PASS; WAKELOCK | exit 1 | 304 s | NO VERDICT - all 7 rows ok AND all 5 selftests (a-e) ok, then node died before its GATE line on an UNHANDLED rejection: Error [NotAllowedError]: Wake Lock permission request denied at Object.request (tools/_wakelock_check.js:51:52) at src/viewer/app.js:23860:55 (the fake lock's refusal for row 5 / the refusing browser - app.js wakeSync's Promise.resolve().then(() => navigator.wakeLock.request('screen')).then(...) chain lets a rejection escape); run_gates: WAKELOCK FAIL 304.1 s. GLLOSS | exit 0 | 0 s | PASS. The rest running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
