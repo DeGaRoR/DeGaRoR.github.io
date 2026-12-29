@@ -1,4 +1,4 @@
-RUNNING tv2pre-n on WORKER-4, 07:21Z; run.sh's summary so far (ci/tv2pre-n-out/summary.txt):
+RUNNING tv2pre-n on WORKER-4, 07:22Z; run.sh's summary so far (ci/tv2pre-n-out/summary.txt):
 RUNNING tv2pre-n
 JOB tv2pre-n
 HEAD 3cab14b0227992524f7bcdb097872f29312c0603
@@ -20,4 +20,9 @@ WAKELOCK | exit 0 | 371 s | GATE WAKELOCK: PASS;
 CTXRESTORE | exit 0 | 36 s | GATE CTXRESTORE: PASS;
 UISMOKE | exit 0 | 134 s | GATE UISMOKE: PASS;
 UISMOKE-PHONE | exit 0 | 16 s | GATE UISMOKE-PHONE: PASS;
+UISMOKE-PHONEFLY | exit 0 | 71 s | GATE UISMOKE-PHONEFLY: PASS;
+MATONCE | exit 1 | 0 s | GATE MATONCE: FAIL (3);
 == FAIL rows, word for word
+MATONCE |   FAIL 2d the release follows the main pass (both form: after its finally, only solidSort.cabin(null) between)  (broken copies: release moved before the pass NOT caught, a statement slipped between caught)
+MATONCE |   FAIL 2e no return between the walk and the release  (0 found)
+MATONCE |   FAIL 2h the shed's room is held after SHED_SHADOW.pre walked it, before the main pass
