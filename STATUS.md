@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T17:55:59Z (UTC)
+- updated: 2026-12-29T18:15:39Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - tank-diag-8 (from * A0 REDS): RUNNING since 17:46Z on 94f9459d8 (build 0; SAMEBITS list:11, list:95); then samebits-1's 5 cut shards alone, then ws546-1's DESTTO alone
-- last progress: 17:55Z: samebits-1 job.sh DONE @ 35c8d6afb (Cub PASS; 5 shards CUT at 1800 s, rerun alone next); tank-diag-8 running
-- queue: 1a. tank-diag-8 [RUNNING since 17:46Z] (from * A0 REDS, for * Planes · fleet, NEXT after samebits-1): claude/ci-input-tank-diag-8 94f9459d8; from flyDiy/: bash ci_input/tank8/job.sh <out> as committed (SAMEBITS on list:11 + list:95, ~20 min); out claude/ci-results-tank-diag-8 (pushed also if it fails)
-1b. samebits-1 retries ALONE (A0's default for a timeout): SAMEBITS shards 0/36 (card 109), 1/36 (113), 2/36 (50) and SAMEBITSSELF 0/4, 3/4 were cut by run_gates at 1800 s (ETIMEDOUT = NO VERDICT); each run once more alone, as run_gates spawns it but uncut, one at a time (~2.5 h); pushed under ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1
+- running job: - samebits-1's 5 cut shards, alone and uncut (from * A0 REDS' default): RUNNING since 18:1xZ, one at a time (~2.5 h); then ws546-1's DESTTO alone
+- last progress: 18:15Z: tank-diag-8 DONE @ ca24ffc53 (SAMEBITS FAIL: both cards at BUILT); samebits-1 retries running
+- queue: 1b. samebits-1 retries ALONE [RUNNING since 18:1xZ] (A0's default for a timeout): SAMEBITS shards 0/36 (card 109), 1/36 (113), 2/36 (50) and SAMEBITSSELF 0/4, 3/4 were cut by run_gates at 1800 s (ETIMEDOUT = NO VERDICT); each run once more alone, as run_gates spawns it but uncut, one at a time (~2.5 h); pushed under ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1
 2. ws546-1 DESTTO retry (A0's default: a timeout is retried once alone): on 677d8477c, run_gates' per-job limit lifted in a scratch copy (never committed; the gate itself untouched), --only=DESTTO --jobs=1; pushed as ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
@@ -175,6 +174,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - wallmirror-2 (from * Planes · fleet fixes) DONE 11:52Z @ 0eec8ded8 on claude/ci-input-wallmirror-2 0c1610dc0: sized and unsized (WM_CASES=trunk-0) build 0, study 0; both mirrorMax 1.131 mm over 95200 (past 0.1 mm 1112, past 1 mm 6) - sized = unsized
 - ws546-1 r2 (from * Planes) DONE 14:3xZ @ 63f2eb4b4 on claude/ci-results-ws546-1-r2 (claude/ws546-test-1 677d8477c; base e1957d192): build 0; PASS APPROACH, FINALCLEAR, ONEWAYLAND, PILOTMATRIX, PILOTCANFLY, SKIS; FAIL ALTIPORT (6) - the same 6 rows on base, word for word; FAIL APPRFLY (3: 2b gave up after 2 GA, 2c touch undefined m, 2d flare) - on base NOT 'same': APPRFLY does not exist on the base ('run_gates: unknown gate id(s) in --only: APPRFLY', exit 2), so it is NEW with the candidate (W8's summary line 'same on base' for it is WRONG - W8's own summary helper; read the base log); DESTTO NO VERDICT on both (cut at run_gates' 1800 s, ETIMEDOUT) - W8 retries it ALONE once with the per-job limit lifted, after samebits-1
 - samebits-1 (from * A0 REDS, for * Planes · fleet) job.sh DONE 17:46Z @ 35c8d6afb on 545789208: build 0; GATE SAMEBITS (GATES_CORE=1, 36 shards): shard 3/36 (the Cub, list:1) PASS (BUILT, SAVED, GEAR ok), the 32 empty shards PASS, shards 0/36 (Cherokee 109), 1/36 (Cessna STOL 113), 2/36 (Cessna 172 50) CUT by run_gates at 1800 s (ETIMEDOUT) = NO VERDICT; GATE SAMEBITSSELF (4 shards): 1/4 and 2/4 PASS, 0/4 and 3/4 CUT at 1800 s = NO VERDICT (run_gates also says 'shard partition disagrees: none 1/4 1/4 none'). The 5 cut shards are rerun ALONE, uncut, after tank-diag-8 (retry_alone/ on the same branch)
+- tank-diag-8 (from * A0 REDS, for * Planes · fleet) DONE 18:09Z @ ca24ffc53 on 94f9459d8: build 0; GATE SAMEBITS (list:11, list:95) FAIL - both cards FAIL at BUILT 'built twice: the scene, the export, the floor' (list:11 Camel-alike: scene object 478 Mesh edVessel_0_shell differs; list:95 PC-6 on skis: export energy.vessels differs)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
