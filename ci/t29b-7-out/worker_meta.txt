@@ -3,3 +3,4 @@ ref claude/ci/t29b-count 3da136bf97c80824049a78cbc869491af3f01831, HEAD 3da136bf
 start 2026-12-28T22:56:25Z; nproc 4; node v22.24.0
 command (repo root): bash ci/t29b/run.sh 7 "$PWD/out-t29b-7" (it builds the sources itself; nothing built is pushed)
 all 60 gates + DERIVED node-only (PAGERIG: its node half; Chrome only under --gpu, not asked)
+end 2026-12-29T02:12:34Z; run.sh exit 0

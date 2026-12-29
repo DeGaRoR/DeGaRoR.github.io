@@ -196,3 +196,83 @@ GATE WS156: PASS
 CAGEFIT   PASS     0.1 s
 WS156     PASS     0.1 s
 == line 18 start 01:56:06: for n in 131 53 6 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 18 exit 0 02:12:21
+## DERIVED list:131
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:53
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:6
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:13
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-7, 02:12:21)
+STANDYIELD PASS       1 PASS;
+STEERNEW PASS       4 PASS;
+DMGCRASHUI PASS       1 PASS;
+APSMOOTH PASS       1 PASS;
+TERRAINMATCH FAIL       1 FAIL;
+SKISARDENT FAIL       1 FAIL (1);
+WS109 PASS       1 PASS;
+PROFILE PASS       1 PASS;
+GEN PASS       1 PASS;
+DMGCOMPOSITE PASS       1 PASS;
+PREMCOOK PASS       1 PASS;
+COMPSTEPS PASS       1 PASS;
+STRIPINC PASS       1 PASS;
+WINGFLEX FAIL       1 FAIL (1);
+TREEHIT PASS       1 PASS;
+APHONEST PASS       1 PASS;
+BOATLAB PASS       1 PASS;
+TRAILER PASS       1 PASS;
+SKIS PASS       1 PASS;
+SPECFIX PASS       1 PASS;
+PILLAR PASS       1 PASS;
+ROLLSND PASS       1 PASS;
+MOUNTMATCH PASS       1 PASS;
+ROUGHWHEEL PASS       1 PASS;
+ENGTORQUE PASS       1 PASS;
+NAMES PASS       1 PASS;
+CARDCORPUS PASS       1 PASS;
+WATERRAMP PASS       1 PASS;
+ROLLANIM PASS       1 32 archetypes, the club shed; the eye planned in the works and field sheds too;      1 PASS;
+WEARPRICE PASS       1 PASS;
+FLOATSCLASSIC PASS       1 PASS;
+WETFX PASS       1 PASS;
+ECON PASS       1 PASS;
+PAGERIG PASS       1 PASS;
+SITE PASS       1 PASS;
+PRICE PASS       1 PASS;
+STRIPSURF PASS       1 PASS;
+SPITFIX PASS       1 PASS;
+ENGHEADS PASS       1 PASS;
+PLANELISTS PASS       1 PASS;
+RWYLIGHTS PASS       1 PASS;
+CONTRACTS PASS       1 PASS;
+STRIPGROUND PASS       1 PASS;
+FLAPS PASS       1 PASS;
+FMIST PASS       1 PASS;
+STORAGE PASS       1 PASS;
+CGBAND PASS       1 PASS;
+REALREFS PASS       1 PASS;
+GEO PASS       1 PASS;
+WIRES PASS       1 PASS;
+CARDESC PASS       1 PASS;
+NAVAID PASS       1 PASS;
+NODUMMY PASS       1 PASS;
+PACE PASS       1 PASS;
+SWAY PASS       1 PASS;
+REFBLOCK PASS       1 PASS;
+EVENWAIT PASS       1 PASS;
+WORKSHOP PASS       1 PASS;
+CAGEFIT PASS       1 PASS;
+WS156 PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:131 PASS
+list:53 PASS
+list:6 PASS
+list:13 PASS
+REDS T29B 7 DONE 02:12:21: PASS 57 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
