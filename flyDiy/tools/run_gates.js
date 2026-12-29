@@ -388,6 +388,8 @@ const GATES = [
   // HANDBOOK-7 (23 Dec): the real phone garage never stays on the loading screen - the handbook's file on time, missing, held
   // past the loading, throwing, and the lessons hidden; each: the screen lifts, nothing of it over the garage, a real touch reaches it
   { id: 'HBPHONE', file: '_hbphone_check.js', tier: 'core', wall: 900 },
+  // WS-775 part 2 (A0 28 Dec): a lesson slider's two end words never print on each other (every chapter; 1920x806, 1366x768, a phone)
+  { id: 'HBENDS', file: '_hbends_check.js', argv: ['--selftest'], tier: 'full', wall: 300 },
   // G3790-G3794 (PHONE-TESTFLIGHT): THE TEST FIELD - makeWorld's opts.flat (the ground 0, HOME alone, no water, town or
   // tree; small), the page's switches (the loader's pill, the boot, the worker, the phone's flight variant), and the Cub,
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the
@@ -399,6 +401,7 @@ const GATES = [
   // the loading screen's brain alone (LOADING S1): the step chain, the
   // readiness aggregator, the watchdogs, in the harness's synchronous shape
   { id: 'BOOT', file: 'test_boot.js', tier: 'core' },
+  { id: 'HBCLEAR', file: '_hbclear_check.js', tier: 'full', timeout: 900_000, wall: 300 },   // WS-775 (A0 28 Dec): the loading screen's lesson never falls on the progress panel (the HP's 1280 x 593: the legend over the ticker); the panel measured (boot_hb --hbPanelH); --selftest the fixed 112 px is red
   // G2251 (MAP-MENU): THE 2-D ISLAND MAP (tools/map_bake.js) - the committed picture and projection re-bake byte for byte,
   // every runway's pixels inside its footprint in the projection (and every footprint drawn), the 2 MB / 4096 px budget;
   // G2435 (MAP-INFRA): + the infrastructure (roads, zones, houses, site footprints, the tramway) against the record, which
@@ -415,6 +418,7 @@ const GATES = [
   // = 1 ms: never lifted while steps land), diag (?diag=quick to its report, the graphics restored). Four page runs ONE AT A
   // TIME (~4 GB each), ~2 min each and the diag ~6 min
   { id: 'BOOTLIFT', file: '_bootlift_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 720 },
+  { id: 'BOOTSTALL', file: '_bootstall_check.js', tier: 'full', timeout: 1800_000, weight: 2, wall: 900 },   // WS-770 (A0 28 Dec): a loading that has stopped before run() says so in plain words (the HP's 18 % in 'vendor'); the parser held on purpose, two pages; --selftest three mutants
   { id: 'WORLDRENDER', file: 'test_world_render.js', tier: 'core' },
   // the hangar prop library: baked payload vs the declared table
   { id: 'PROPS', file: '_prop_check.js', tier: 'core' },
@@ -736,6 +740,7 @@ const GATES = [
   { id: 'COMPSTEPS', file: '_compsteps_check.js', tier: 'core', wall: 300 },
   // PERF-LEAD (23 Nov): ?boot=garagefirst - the page without it boots as before; the background run's own logic on fakes
   { id: 'GARAGEFIRST', file: '_garagefirst_check.js', tier: 'core' },
+  { id: 'XRAYLATE', file: '_xraylate_check.js', argv: ['--selftest'], tier: 'full', timeout: 3600_000, weight: 2, wall: 1500 },   // WS-774 c (the user 28 Dec via A0: "chopping off the 100 seconds"): potato and laptop link the see-through twins at the switch's first use, under a note, the garage live
   { id: 'FETCHQUIET', file: '_fetchquiet_check.js', tier: 'core', wall: 600 },   // WS-566 (23 Dec): the asset door fails a silent request (15 s, the door quiet too), never a slow one; 3 tries, then the failure; the service worker's answers and the phone garage's pilot
   // FLY-TANK (PERF-FLYLOAD, 23 Dec): the flown aeroplane carries its nose tank however slow the machine - the field page
   // shapes it at once under its screen, every snapshot waits for a pending shaping (a stale one is taken again); the
@@ -1049,7 +1054,7 @@ const GATES = [
   { id: 'JOINPARITY', file: '_joinparity_check.js', tier: 'core', wall: 60 },
   // OPEN-ORDER (REDS for seaplanes, 10 Dec): an aeroplane is the same whatever was open before it - the official list opened in
   // order and in reverse in one page (the LS4 kept the last engine: refused after the Petrel, flown 2.2 kg heavier and its CG 12 mm forward after the Cub)
-  { id: 'OPENORDER', file: '_openorder_check.js', tier: 'full', shards: 4, wall: 1500 },
+  { id: 'OPENORDER', file: '_openorder_check.js', tier: 'full', shards: 4, shardAlone: true, timeout: 5400_000, wall: 1500 },   // REDS 28 Dec: --jobs=1 ran it whole and cut it at 1800 s (firstseed-4n NOT READ); whole it takes 2753-3258 s on the cloud (openorder-ab, openorder-shard-1b), so its 4 shards run one after the other, each with its own cap (5400 s, A0: workers differ by more than the 10 % of air 3600 left over the whole)
   // CREW-LOAD-BACKOFF (GPS-STALL, 2 Nov): a character that fails to load rebuilds the aeroplane ONCE (G1985's settle) and
   // then retries on a clock (2, 4 ... 60 s), not on every build - the old loop rebuilt it every ~280 ms in flight. The
   // page's crew + character layers headless, the user's Cub, an asset door that fails / lands late; a mutant self-test. ~20 s

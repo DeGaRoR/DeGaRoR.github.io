@@ -282,7 +282,9 @@
 /* the first boot's setup screen holds the top left (desktop): the chapter takes the rest of the screen */
 html:not(.phone) #boot.hbOn:has(#bootSetup:not([hidden])) #bootHb .bootHbPage { left:396px; }
 /* the roll-out's route sits under the bar (desktop): the legend keeps above it */
-html:not(.phone) #boot.hbOn:has(#bootRoute:not([hidden])) #bootHb .hb { padding-bottom:150px; }
+html:not(.phone) #boot.hbOn:has(#bootRoute:not([hidden])) #bootHb .hb { padding-bottom:max(150px, calc(var(--hbPanelH, 0px) + 16px)); }
+/* WS-775: the progress panel's measured height (boot_hb.js --hbPanelH) - the legend never falls on its lines when it grows */
+html:not(.phone) #boot.hbOn #bootHb .hb { padding-bottom:max(112px, calc(var(--hbPanelH, 0px) + 16px)); }
 @media (max-width:900px) {
   #bootHbPick { right:16px; bottom:12px; gap:6px; }
   #bootHbPick .hbTopic { display:none; }

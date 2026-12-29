@@ -25839,7 +25839,7 @@
   // atlases and the world's shaders. Only the tree bins are asked for now,
   // so they are in by the time the ring is grown.
   bootStep('treeBins', 'the tree models', 1, () => { if (!GARAGE_ONLY && !PHONE_PAGE && typeof treeWarm === 'function') treeWarm().catch(() => {}); });   // G2100: no trees in the phone garage
-  bootStep('aircraft', 'building your aeroplane', 6, () => {
+  const aircraftStep = () => {
     const sel = $('selAc');
     if (sel) sel.value = 'gen';
     // ---- THE AUTOSAVE IS READ BACK (2026-09-03) --------------------------
@@ -25883,6 +25883,16 @@
       return new Promise(res => setTimeout(() => { try { setAircraft('gen'); } finally { res(); } }, 0));
     }
     setAircraft('gen');
+  };
+  // WS-618 (25 Dec, the HP's first visit profiled: the default built here, then the list's Cub loaded over it in one 9.9 s task):
+  // ON A FIRST VISIT THE PLANE LIST'S CUB IS THE FIRST BUILD. garage.js asked for the list and the Cub's file at its start;
+  // GARAGE_BOOT_SEED waits for them (or for nothing: 8 s of the page's free time, no list, no Cub, a build saved) and stands
+  // the Cub as the garage's spec - then this step reads it as it reads a restored working build, and builds ONE aeroplane.
+  // Not a first visit (a saved build, a rig): no seed to wait for, as before
+  bootStep('aircraft', 'building your aeroplane', 6, () => {
+    const seedP = typeof window.GARAGE_BOOT_SEED === 'function' ? window.GARAGE_BOOT_SEED() : null;
+    if (!seedP) return aircraftStep();
+    return seedP.then(() => aircraftStep(), e => { console.error('first seed:', e); return aircraftStep(); });
   });
   bootStep('garage', 'raising the shed', 15, () => { enterGarage(); if (!GARAGE_ONLY && !PHONE_PAGE) setupOpen(); });   // (G2100: the phone garage has no flight to set up)   // B8: the setup screen from here (the shed and the aeroplane stand)
   // THE EDITOR IS HELD FROM ITS BOOT TO THE END OF THE SEED (G995; parked.js holdEditor's lesson, A4-FREEZE). The
@@ -26152,7 +26162,7 @@
       const t = performance.now();
       if (done !== lastDone) { lastDone = done; lastT = t; }
       if (!shown && seen.size > done && t - t0 >= showAt) shown = true;
-      if (shown) BOOT.shaders(done, total || null, warm, seen.size > done);   // WS-452: the total never grows during a load
+      if (shown) BOOT.shaders(done, total || null, warm, seen.size - done);   // WS-452: the total never grows during a load (WS-774: the count still linking - the line says it)
       else if (total && typeof BOOT.sub === 'function') BOOT.sub(Math.min(done / total, seen.size > done ? 0.99 : 1));   // G640: the step's own count moves the main bar (a known total only)
       if (stallMs && t - lastT > stallMs) {
         try { window.__SLOWPROGS = [...seen].filter(pr => !pr.isReady()).map(pr => pr.name + ' | ' + String(pr.cacheKey).slice(0, 160)); } catch (e) {}
@@ -26504,9 +26514,25 @@
   // doubleSided/flipSided - and a DoubleSide twin would warm a program the
   // flip never asks for (measured: the 9 new programs differed from the
   // room's in exactly opaque, doubleSided and flipSided).
+  // WS-774 c - THE SEE-THROUGH VIEW ON ITS FIRST USE, ON THE TWO WEAKEST PRESETS (the user 28 Dec via A0: "I agree with
+  // chopping off the 100 seconds"). The HP's first visit (HD 620, ANGLE on D3D11): these twins - PHYSICAL, CRAFT_NEAR_ONLY,
+  // ~25-50 s a program - were ~100 s of first light. On potato and laptop they are not linked before the garage opens, nor
+  // anywhere until the player asks for the view (B9 whole: nothing loads in the background); the see-through switch's first
+  // use links them with the same async compile under a short note, the garage live, and turns the view on when they are
+  // ready (xrayFirstUse below). Not ?latelinks=1's way: there the first draw links them one by one, the page frozen
+  // (minutes on the HP). Once asked for, every later call runs as before. ?xraylate=0: the boot links them, as before
+  // (var and a function declaration: compileXrayVariants is hoisted, and a call before this line runs must not meet a TDZ)
+  var xrayAsked = false, xrayDeferred = false, xrayPreparing = false;
+  // NOT ON THE SOFTWARE RUNG (SwiftShader, every headless gate and the cloud): its links are on the CPU, quick and
+  // synchronous - the cost was ANGLE's D3D compiler on a weak chip - and the rung's pages tick the switch and read it
+  // at once (GARAGEBUGS-PAGE). ?xraylate=1 forces the deferral (GATE XRAYLATE, on SwiftShader), ?xraylate=0 forbids it
+  function xrayLate() { if (xrayAsked || LABQ('xraylate=0')) return false; if (LABQ('xraylate=1')) return true; let p = '';
+    try { if (window.GFX && GFX.soft && GFX.soft()) return false; p = (window.GFX && GFX.get) ? (GFX.get().preset || '') : ''; } catch (e) {}
+    return p === 'potato' || p === 'laptop'; }
   function compileXrayVariants() {
     if (typeof renderer.compileAsync !== 'function' || !hangar) return Promise.resolve();
     if (LAB.lateLinks) { LAB.lateSkipped++; return Promise.resolve(); }   // (?latelinks=1: a MEASURE of the load without them - the first see-through view then links its twins itself)
+    if (xrayLate()) { xrayDeferred = true; return Promise.resolve(); }   // WS-774 c: at the switch's first use
     if (LAB.lateBg && !LAB.bg.xrayRun && !LAB.bg.done) { LAB.lateSkipped++; lateBgArm(); return Promise.resolve(); }   // (?latelinks=bg: in the background after the reveal - lateBgRun calls back here)
     const helper = new THREE.Group(), seen = new Set();
     let n = 0;
@@ -26559,6 +26585,41 @@
       .then(() => { if (window.FLYDIY_LOG_COMPILE) console.log('xray variants: ' + n + ' programs, ' + Math.round(performance.now() - t0) + ' ms'); })
       .catch(e => console.warn('xray compile:', e && e.message));
   }
+  // WS-774 c: the see-through switch (#xray, the cage panel's 'see inside', which the editor's INSIDE button ticks) on its
+  // first use with the twins deferred: the tick is held (captured before the panel's own handler), the twins link with
+  // the async compile under a note that counts and moves ('Preparing the see-through view · 2 still compiling · 40 s'),
+  // then the switch is ticked again for real. A tick while they link is held too (it would link them on the draw).
+  // window.FLYDIY_XRAYLATE: the state, for GATE XRAYLATE
+  function xrayFirstUse() {
+    if (typeof document === 'undefined' || !document.addEventListener) return;
+    const S = window.FLYDIY_XRAYLATE = { deferred: () => xrayDeferred, asked: () => xrayAsked, preparing: () => xrayPreparing, ms: null, held: 0 };
+    document.addEventListener('change', e => {
+      const c = e.target;
+      if (!c || c.id !== 'xray' || !c.checked || !(xrayPreparing || (xrayDeferred && !xrayAsked))) return;
+      e.stopImmediatePropagation(); e.stopPropagation(); c.checked = false; S.held++;
+      if (xrayPreparing) return;
+      xrayAsked = true; xrayPreparing = true;
+      const t0 = performance.now();
+      let el = document.getElementById('xrayPrep');
+      if (!el) { el = document.createElement('div'); el.id = 'xrayPrep'; el.setAttribute('role', 'status');
+        el.style.cssText = 'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147482000;pointer-events:none;' +
+          'padding:9px 16px;border-radius:8px;background:rgba(22,20,17,.92);border:1px solid rgba(255,255,255,.16);color:#f4efe6;' +
+          "font:500 13px/1.3 'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap";
+        document.body.appendChild(el); }
+      const fmt = ms => { const s = Math.floor(ms / 1000); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' s'; };
+      const tick = () => { if (!xrayPreparing) return; let n = 0;
+        try { for (const pr of renderer.info.programs) if (pr.isReady && !pr.isReady()) n++; } catch (x) {}
+        el.textContent = 'Preparing the see-through view' + (n ? ' \u00b7 ' + n + ' still compiling' : '') + ' \u00b7 ' + fmt(performance.now() - t0);
+        setTimeout(tick, 500); };
+      el.hidden = false; tick();
+      compileXrayVariants().then(() => {
+        xrayPreparing = false; el.hidden = true; S.ms = Math.round(performance.now() - t0);
+        const x = document.getElementById('xray');   // (the panel is rebuilt with each build: the switch of now)
+        if (x && !x.checked) { x.checked = true; x.dispatchEvent(new Event('change')); }
+      });
+    }, true);
+  }
+  xrayFirstUse();
   // A PLACEHOLDER ENVIRONMENT FIRST (the compile step's, below): a program's key says whether the scene has an
   // environment map (and its size) - G1085: also for the craft's shed compile, which the one loading starts earlier
   function shedEnvKey() {
@@ -26644,7 +26705,7 @@
       // depth/distance programs in the existing lit-scene state before that draw.
       .then(() => compileDepthVariants(hangarScene, true, probeCompileDress))
       .then(() => { done(); return pass(aa && aa.target ? aa.target() : null); })
-      .then(() => compileDepthVariants(hangarScene, true)), 'garage', 0, 'pmrem'))   // G680: its shadow pass and the full-screen passes too
+      .then(() => compileDepthVariants(hangarScene, true)), 'garage', 60000, 'pmrem'))   // G680: its shadow pass and the full-screen passes too (WS-774 b: 60 s with no program done = a stall, as every other site)
       .then(() => (typeof renderer.initTexture === 'function') ? uploadSliced(hangarScene, 'compile', 'uploading the textures') : null)   // G999: not in the first frame
       .then(() => GARAGE_WARM ? garageWarmDraw() : null)   // FREEZE A (?garagewarm=1): the first draws, under this screen
       .then(() => { tripKeys.shedCompile = gfxKey(); })   // B9: the graphics the shed was compiled for (the Fly press re-checks)
@@ -26660,7 +26721,9 @@
     // light, not on a 1.5 s timer - "no background loading in the garage" (B9), and the timer fired into the first
     // roll-out's shot when Roll out came quickly (22 links counted in roll-out 1 by the page in node)
     if (typeof renderer.compileAsync !== 'function' || !hangar || PHONE_FLY) return;   // (the harness: nothing to warm, the boot stays synchronous)
-    return new Promise(res => setTimeout(res, 0)).then(() => compileXrayVariants());
+    // WS-774: counted on the screen like every boot compile - on the HP's first visit these twins (PHYSICAL, CRAFT_NEAR_ONLY)
+    // were ~100 s of first light with the shaders' line frozen at the compile step's last count
+    return new Promise(res => setTimeout(res, 0)).then(() => shaderProgress(compileXrayVariants(), 'garage', 60000, 'xray'));
   });
   if (!GARAGE_ONLY && !GF_BOOT) bootTripStep('frames');   // B9: the world from the stand, drawn once under the overlay
   // ...and the aeroplane's programs in the world's light LAST: the parked batch's restore is followed by the editor's

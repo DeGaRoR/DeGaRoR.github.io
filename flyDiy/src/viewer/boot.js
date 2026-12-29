@@ -115,6 +115,7 @@
     }
   }
   const fmtMB = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB';
+  const fmtDur = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' s'; };   // WS-774
   function setPhase(label) { const el = $('bootPhase'); if (el) el.textContent = label; }
   // THE SHADERS' BLOCK (G567): a cold compile - the first launch, the first after an update, a cleared
   // cache - is the graphics driver's work and can take far longer than any step; the block says why, and
@@ -126,7 +127,7 @@
   // and its bar and the main bar's step creep on time. pending: programs still linking (the watchdogs' "alive" without a total)
   function shaders(done, total, warm, pending) {
     const box = $('bootShader');
-    if (done === null || done === undefined) { B._shaderT = 0; B._shaderN = -1; if (box) box.hidden = true; return; }
+    if (done === null || done === undefined) { B._shaderT = 0; B._shaderN = -1; B._shaderT0 = 0; if (box) box.hidden = true; return; }
     const known = total > 0;
     if (done !== B._shaderN) { if (B._shaderN === undefined || B._shaderN < 0) rec('shaders', { total: known ? total : null }); B._shaderN = done; }
     if (pending === undefined ? (known && done < total) : pending) { B._shaderT = now(); armWatch(); }   // the driver is still at it: alive (the caller's stall cap ends a hang)
@@ -135,7 +136,12 @@
     box.hidden = false;
     const bar = $('bootShaderBar'), fill = bar && bar.firstElementChild;
     if (fill) fill.style.width = (known ? Math.min(pending ? 99 : 100, done / total * 100) : 0).toFixed(1) + '%';
-    const n = $('bootShaderN'); if (n) n.textContent = known ? Math.min(done, total) + ' / ' + total + ' shaders ready' : done + ' shaders ready (the first time on this machine: the count is learnt now)';
+    // WS-774 (A0 28 Dec, the HP's first visit: "60 shaders ready" for minutes, the bar flat - "at least it should say what it
+    // does and move"): when the caller gives the COUNT still linking (app.js's shaderProgress), the line says how many and
+    // since when, ticking each second: '60 shaders ready · 1 still compiling · 2 min 05 s'. A true / false pending: as before
+    if (!B._shaderT0) B._shaderT0 = now();
+    const left = typeof pending === 'number' && pending > 0 ? ' \u00b7 ' + pending + ' still compiling \u00b7 ' + fmtDur(now() - B._shaderT0) : '';
+    const n = $('bootShaderN'); if (n) n.textContent = known ? Math.min(done, total) + ' / ' + total + ' shaders ready' + left : done + ' shaders ready' + left + ' (the first time on this machine: the count is learnt now)';
     // the words: the markup's (a first launch, an update), or - when this browser had compiled this very
     // build before - the cache it has lost
     const tx = $('bootShaderText');
@@ -739,6 +745,60 @@
   B.shift = ms => { if (!(ms > 0) || B._runT) return; T0 += ms; B.t0 = T0; B.lastEvent += ms; };
   B.rec = rec;   // G805: a line of the log from outside a step (parked.js: each parked aeroplane, cooked or captured, and its ms)
   B.ready = ready; B.fail = fail; B.hide = hide; B.show = show; B.whenReady = whenReady; B.pending = pending; B.settled = settled; B.hasUI = HAS_UI;
+
+  // ---- WS-770: THE STOPPED-LOADING NOTICE ---------------------------------
+  // The HP (Chrome 148, Intel HD 620, 28 Dec) stood at 18 % for ten minutes in 'vendor': the page read nothing more, no
+  // error, no word - the watchdogs above arm at run(), and before it (the scripts, the renderer, the island being read)
+  // nothing could speak. From the page's first script: when run() has not begun, the document has fully arrived, and the
+  // boot's log has had no new line for a fair time (45 s, and 60 s since the start) - the page visible, the welcome card
+  // and the menu answered - the screen says so in plain words, with a reload and the Lab (the lighter page; not offered in the Lab itself).
+  // A line arriving after it takes it away. Like every timer here it checks elapsed and does not re-arm when it fired
+  // early (the harness's immediate stub). ?bootstall=<s>: both times at s (GATE BOOTSTALL's short wait)
+  const STALL = (() => { let s = 0; try { const m = /[?&]bootstall=(\d+)/.exec((typeof location !== 'undefined' && location.search) || ''); if (m) s = +m[1]; } catch (e) {}
+    return s > 0 ? { quiet: s * 1000, min: s * 1000 } : { quiet: 45000, min: 60000 }; })();
+  let stallN = -1, stallT = T0, stallArmed = 0, stallShown = false;
+  // a line of the log is the boot moving - all but its own late ticks ('held': the page slow, not moving) and this notice's
+  const said = () => { let n = 0; for (const e of B.log) if (e.k !== 'held' && e.k !== 'stalled' && e.k !== 'unstalled') n++; return n; };
+  const arrived = () => { try { const n = performance.getEntriesByType('navigation')[0]; return !n || n.responseEnd > 0; } catch (e) { return true; } };
+  // the player reading the welcome card / the menu is no stall: welcome.js's own promise (window.FLYDIY_WELCOME, settled
+  // when the player has chosen) - boot.js touches only its #boot* ids
+  let wSeen = null, wDone = true;
+  const welcomeUp = () => { let w = null; try { w = typeof window !== 'undefined' ? window.FLYDIY_WELCOME : null; } catch (e) {}
+    if (!w || typeof w.then !== 'function') return false;
+    if (w !== wSeen) { wSeen = w; wDone = false; const end = () => { if (wSeen === w) wDone = true; }; try { w.then(end, end); } catch (e) { wDone = true; } }
+    return !wDone; };
+  const inLab = () => { try { return /\/lab\//.test(location.pathname || ''); } catch (e) { return false; } };
+  function stallOn(t) {
+    stallShown = true; rec('stalled', { quietMs: Math.round(t - stallT), at: B.current ? B.current.id : null }); stallN = said();
+    if (typeof console !== 'undefined') console.warn('boot: loading has stopped in "' + (B.current ? B.current.id : '?') + '": no word for ' + Math.round((t - stallT) / 1000) + ' s, the boot never began');
+    const p = $('bootPanel'); if (!p || !doc || !doc.createElement) return;
+    let el = $('bootStalled');
+    if (!el) {
+      el = doc.createElement('div'); el.id = 'bootStalled'; el.setAttribute('role', 'alert');
+      el.style.cssText = 'margin-top:8px;font-size:13px;line-height:1.45;color:#f0c8a8';
+      const msg = doc.createElement('div'); msg.id = 'bootStalledText';
+      msg.textContent = inLab() ? 'Loading has stopped. Try again.' : 'Loading has stopped. Try again, or play the Lab, which is lighter.'; el.appendChild(msg);
+      const row = doc.createElement('div'); row.style.cssText = 'display:flex;gap:10px;margin-top:6px;flex-wrap:wrap';
+      const link = (id, txt, href) => { const a = doc.createElement('a'); a.id = id; a.textContent = txt; a.href = href;
+        a.style.cssText = 'padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;background:rgba(255,255,255,.06)';
+        row.appendChild(a); return a; };
+      const again = link('bootStalledAgain', 'Try again', (typeof location !== 'undefined' && location.href) || '.');
+      if (again.addEventListener) again.addEventListener('click', e => { e.preventDefault(); try { location.reload(); } catch (x) {} });
+      if (!inLab()) link('bootStalledLab', 'Play the Lab', 'lab/');
+      el.appendChild(row); p.appendChild(el);
+    }
+    el.hidden = false;
+  }
+  function stallOff() { if (!stallShown) return; stallShown = false; const el = $('bootStalled'); if (el) el.hidden = true; rec('unstalled'); stallN = said(); }
+  function stallCheck() {
+    const t = now();
+    if (t - stallArmed < 1900) return;   // fired early: no verdict, no re-arm
+    if (B._runT || B.state !== 'loading') { stallOff(); return; }   // run() began: the watchdogs speak from here on
+    if (said() !== stallN || (doc && doc.hidden) || welcomeUp() || !arrived()) { stallN = said(); stallT = t; stallOff(); }
+    else if (!stallShown && t - stallT >= STALL.quiet && t - T0 >= STALL.min) stallOn(t);
+    stallArmed = t; if (hasTimer) setTimeout(stallCheck, 2000);
+  }
+  B.stalled = () => stallShown;
   if (typeof window !== 'undefined') window.BOOT = B;
   if (typeof module !== 'undefined') module.exports = B;
   { const b0 = $('boot'); if (b0 && !b0.hidden && !(b0.classList && b0.classList.contains('gone'))) upCls(true); }   // STORY-1: the page's first screen
@@ -746,4 +806,5 @@
   phase('scripts', 'reading the scripts');
   deal('garage');
   startTick();
+  if (HAS_UI && hasTimer) { stallArmed = now(); setTimeout(stallCheck, 2000); }   // WS-770: from the page's first script
 })();

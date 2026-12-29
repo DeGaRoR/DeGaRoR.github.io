@@ -369,6 +369,22 @@ Promise.resolve().then(() => Promise.resolve()).then(() => {
     ok('the shaders\' block counts without a total when none is known ("' + a.slice(0, 40) + '..."), and caps at a known one');
     B.hide();
   }
+  { // 13d (WS-774): given the COUNT still linking, the line says how many and since when, and moves with the clock; none left: no words
+    B.show('rollout', {});
+    B.shaders(60, null, false, 1); const c = els.bootShaderN.textContent;
+    sandbox.__t += 125000; B.shaders(60, null, false, 1); const d = els.bootShaderN.textContent;
+    B.shaders(50, 120, false, 3); const e = els.bootShaderN.textContent;
+    B.shaders(61, null, false, 0); const f = els.bootShaderN.textContent;
+    B.shaders(null); B.shaders(2, null, false, 2); const g = els.bootShaderN.textContent;
+    B.shaders(null);
+    if (!/^60 shaders ready \u00b7 1 still compiling \u00b7 0 s \(the first time/.test(c)) fail('WS-774: the line reads "' + c + '"');
+    if (!/^60 shaders ready \u00b7 1 still compiling \u00b7 2 min 05 s \(/.test(d)) fail('WS-774: 125 s later the line reads "' + d + '"');
+    if (!/^50 \/ 120 shaders ready \u00b7 3 still compiling \u00b7 2 min 05 s$/.test(e)) fail('WS-774: with a total the line reads "' + e + '"');
+    if (/still compiling/.test(f) || !/^61 shaders ready \(/.test(f)) fail('WS-774: none left still says "' + f + '"');
+    if (!/ \u00b7 0 s /.test(g)) fail('WS-774: the clock did not start again after the block was hidden: "' + g + '"');
+    ok('the shaders\' block says how many are still compiling and since when ("' + d.slice(0, 54) + '..."), moving with the clock');
+    B.hide();
+  }
   { // 14: app.js's shaderProgress - THE TOTAL NEVER GROWS DURING A LOAD. Run on a driver that is handed 20 programs, then 20 more
     // a poll up to 120 (compileSliced's groups): the first visit passes no total; its end keeps 120; the next load passes 120, fixed
     const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8').replace(/\r\n/g, '\n');

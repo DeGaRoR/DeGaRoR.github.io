@@ -55,6 +55,15 @@
   let back = $('bootHbShow');
   if (!back) { back = doc.createElement('button'); back.type = 'button'; back.id = 'bootHbShow'; back.textContent = 'show lessons'; back.hidden = true; host.after(back); }
   let hid = false; try { hid = !!store && store.getItem(OKEY) === '1'; } catch (e) {}
+  // WS-775 (A0 28 Dec, the HP at 1280 x 593): the chapter keeps clear of the progress panel by its MEASURED height - the
+  // panel grows (the shaders' count, two ticker lines, the music, CONTINUE ANYWAY) and a fixed 112 px let the legend
+  // ("mains first ... nose first") fall on its lines. #boot's --hbPanelH: the panel's top to the screen's bottom, in px
+  // (handbook.css reads it, desktop only); kept by a ResizeObserver and the window's resize
+  { const panel = $('bootPanel');
+    const fit = () => { try { const b = boot.getBoundingClientRect(), p = panel.getBoundingClientRect(); const h = Math.round(b.bottom - p.top);
+      if (h > 0 && h < b.height) boot.style.setProperty('--hbPanelH', h + 'px'); } catch (e) {} };
+    if (panel) { try { if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(panel); } catch (e) {}
+      if (W.addEventListener) W.addEventListener('resize', fit); fit(); } }
   let pageEl = host.firstElementChild; const topic = host.querySelector('.hbTopic'), count = host.querySelector('.hbN');
   let cur = -1, shownAt = 0, manual = false;
 

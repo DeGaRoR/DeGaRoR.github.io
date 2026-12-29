@@ -61,7 +61,7 @@ const CLASSES = {
   "Super Petrel LS": ["reproduction", "builds/candidates/superpetrel_V4_2.json", "PU-PTL"],
   "Ruckus Solo 103": ["reproduction", "builds/candidates/ruckus_std_2026-11-09.json", "103"],
   "Ruckus Back-Country": ["reproduction", "builds/candidates/ruckus_2026-11-09.json", "N103RB"],
-  "DC-3-alike": ["reproduction", "builds/candidates/dc3_2026-10.json", "NC-5604"],   // (DC3-V3, the user 22 Dec: "update the DC3 with the last one I uploaded": the card's own registration, and "Keep the NC number"; B-DAKO was the old card's)
+  "DC-3": ["reproduction", "builds/candidates/dc3_2026-10.json", "NC-5604"],   // (A0 26 Dec: named "DC-3", it is the user's v3) (DC3-V3, the user 22 Dec: "update the DC3 with the last one I uploaded": the card's own registration, and "Keep the NC number"; B-DAKO was the old card's)
   "Stearman-alike": ["reproduction", "builds/candidates/stearman_2026-10.json", "40-1749"],
   "Tiger Moth-alike": ["reproduction", "builds/candidates/tigermoth_2026-10.json", "T7230"],
   "Camel-alike": ["reproduction", "builds/candidates/camel_2026-10.json", "B6313"],
