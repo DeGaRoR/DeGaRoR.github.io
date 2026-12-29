@@ -1,0 +1,7 @@
+job floor-diag-7 (A0 REDS), WORKER-10, its own container, alone (a timing diagnostic: nothing beside it; no verdict from a wall-clock limit, the ms are for information)
+SHA 7b096962d777fd526a7551a55795495dc05582e3 (want 7b096962d777fd526a7551a55795495dc05582e3)
+UTC start 2026-12-29T16:39:17Z
+UTC end running
+nproc 4
+commands: git worktree add --detach /workspace/wt/fd7 7b096962d777fd526a7551a55795495dc05582e3; cd /workspace/wt/fd7/flyDiy; bash ci_input/floor7/job.sh /workspace/wt/smallout/floor-diag-7/out   (job.sh as committed; its master worktree is /workspace/wt/fd7/../../_floor7_master = /workspace/_floor7_master)
+exit 
