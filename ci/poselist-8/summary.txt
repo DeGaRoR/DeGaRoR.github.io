@@ -1,0 +1,1 @@
+RUNNING poselist-8 (started 01:07:04): claude/ci/poselist-8 f924bca09, bash ci/poselist-8a/run.sh "/workspace/wt-job-poselist-8/out-poselist-8a" as written, from the repo root, alone (one lane); out-poselist-8a/ copied to ci/poselist-8a-out/ (PNGs and JSONs included) and pushed after every gate

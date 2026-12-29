@@ -1,0 +1,9 @@
+job poselist-8
+ref f924bca09cd57dc9b1749d7d4ec8b4763224e584 -> f924bca09cd57dc9b1749d7d4ec8b4763224e584
+start 2026-12-29T01:07:03Z
+nproc 4
+build 0
+cwd /workspace/wt-job-poselist-8
+cmd:
+W=$PWD; ID=poselist-8; git fetch -q origin claude/ci-results-poselist-8 && for d in $(git ls-tree --name-only FETCH_HEAD ci/ | grep -- "-out$"); do git checkout -q FETCH_HEAD -- $d; done; O=$W/ci/$ID; X=$W/out-poselist-8a; C=$W/ci/poselist-8a-out; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $C; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/poselist-8 f924bca09, bash ci/poselist-8a/run.sh \"$X\" as written, from the repo root, alone (one lane); out-poselist-8a/ copied to ci/poselist-8a-out/ (PNGs and JSONs included) and pushed after every gate" > $O/summary.txt; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( mkdir -p $X; ( cd flyDiy && node --check tools/_posetol_check.js ) > $X/node_check_posetol.txt 2>&1; echo "node --check tools/_posetol_check.js exit $?" >> $X/node_check_posetol.txt; cp $X/node_check_posetol.txt $O/; bash ci/poselist-8a/run.sh "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(cat $X/verdicts.txt 2>/dev/null | wc -l); if [ "$M" -gt "$N" ]; then N=$M; rsync -a --delete $X/ $C/ 2>/dev/null || { rm -rf $C; cp -a $X $C; }; git add -f ci/poselist-8a-out; bash $FB $W $ID "after a gate ($M verdict rows)" > /dev/null 2>&1; fi; done; wait $P; tail -1 $O/run_sh.out; rm -rf $C; cp -a $X $C; git add -f ci/poselist-8a-out; git status --short | grep -vE "^\?\?|^A " | head -5
+HEADCHECK git rev-parse HEAD = f924bca09cd57dc9b1749d7d4ec8b4763224e584 = the job's ref f924bca09cd57dc9b1749d7d4ec8b4763224e584
