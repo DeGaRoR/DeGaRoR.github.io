@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T05:15:38Z (UTC)
+- updated: 2026-12-29T05:53:41Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-29T05:15:38Z t29b-11 DONE ALL PASS (16 of 16 run; 21 browser/timing not run); all queued jobs done; holding
+- running: c1delta-c (Brutus-5 candidate 1, alone)
+- last progress: 2026-12-29T05:53:41Z c1delta-c starts
 
 ## Queue (in order)
-HOLDING (since 05:15Z 29 Dec); STANDING BY for A0 (to stop at 14:00Z for the release count).
+RUNNING: c1delta-c (265a19cb2, Brutus-5 candidate 1: COMMITHYGIENE + build + 20 gates alone + extra) -> then HOLDING (stop at 14:00Z for the release count).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
