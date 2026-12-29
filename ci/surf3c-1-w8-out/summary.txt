@@ -77,3 +77,17 @@ dep:w8:builds/cessna172r_2026-11-08.json: IDENTICAL 20900 frames, hash 34c96040b
 home:builds/cessna172r_2026-11-08.json: IDENTICAL 30900 frames, hash a1ee7f22614954ff | phases parked@0 DEPART@900 TAXI@901 STOP@9980 HOLD@10017 ROLL@10138 LIFTOFF@11166 CLIMB@12460 CROSSWIND@15029 DOWNWIND@17552 BASE@25469 FINAL@28308 | INFO ms after/before: parked 4.693/4.69 ms (900), DEPART 26.887/28.941 ms (1), TAXI 5.344/5.333 ms (9079), STOP 5.463/5.361 ms (37), HOLD 4.8/4.827 ms (121), ROLL 5.285/5.07 ms (1028), LIFTOFF 3.075/3.074 ms (1294), CLIMB 2.928/3.209 ms (2569), CROSSWIND 2.91/2.
 off:builds/cessna172r_2026-11-08.json: IDENTICAL 1200 frames, hash 3b78e67f266f9f55 | phases glide@0 ground@120 | INFO ms after/before: glide 9.634/9.236 ms (120), ground 7.308/7.111 ms (1080)
 TRAJ SUMMARY IDENTICAL 8 of 8
+== PROFILE steps A (exit 0)
+== w8: 900 steps, 11.29 ms a step (wall, profiler on), 11.27 ms a step sampled
+    0.811 ms/step  regSurf flight_core.js:5598
+    0.762 ms/step  roadDist flight_core.js:11046
+    0.501 ms/step  giveWay flight_core.js:5663
+    0.343 ms/step  aeroSurfRaw flight_core.js:5674
+== w1: 900 steps, 7.28 ms a step (wall, profiler on), 7.28 ms a step sampled
+    0.292 ms/step  aeroSurfRaw flight_core.js:5674
+    0.198 ms/step  giveWay flight_core.js:5663
+== w8 - w1, ms a step (the largest first)
+    0.811  (0.811 / 0.000)  regSurf flight_core.js:5598
+    0.762  (0.762 / 0.000)  roadDist flight_core.js:11046
+    0.303  (0.501 / 0.198)  giveWay flight_core.js:5663
+    0.052  (0.343 / 0.292)  aeroSurfRaw flight_core.js:5674
