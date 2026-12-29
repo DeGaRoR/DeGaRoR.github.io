@@ -39,3 +39,9 @@ APSMOOTH  PASS   637.4 s
 GATE TERRAINMATCH: FAIL
 TERRAINMATCH FAIL   470.6 s
 == line 8 start 00:33:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISARDENT
+   line 8 exit 1 00:41:12
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 8825 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+SKISARDENT FAIL   465.4 s
+== line 9 start 00:41:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS109
