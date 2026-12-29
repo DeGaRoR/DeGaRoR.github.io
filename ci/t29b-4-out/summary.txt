@@ -171,3 +171,79 @@ SCENES    PASS     0.3 s
 GATE BLUEPRINT: PASS
 BLUEPRINT PASS     0.1 s
 == line 19 start 01:31:14: for n in 25 23 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 19 exit 0 01:44:00
+## DERIVED list:25
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:23
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:7
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-4, 01:44:00)
+POSETOL PASS       1 PASS;
+EDITFASTEQ PASS       4 PASS;
+CLOUD PASS       1 PASS;
+CABINFAR PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+SKIP-AMPHIB PASS       1 PASS;
+DRAGPAUSE PASS       1 PASS;      1 no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo;
+DMGWALL PASS       1 PASS;
+TAILWHEEL FAIL       1 FAIL (1);
+DMGTYRE FAIL       1 FAIL (3);
+QSPARITY PASS       1 PASS;
+FLIGHTSCRIPT PASS       1 PASS;
+SIMWORKER-FLOAT PASS       1 PASS;
+LOAD PASS       1 PASS;
+JOIN PASS       1 PASS;
+LINKFLEX PASS       1 PASS;
+ACCEPT PASS       1 PASS;
+ENGUNITS-SELFTEST PASS       1 PASS;
+WINCH PASS       1 PASS;
+DESIGNCHECK FAIL       1 FAIL;
+BEAMSIMD PASS       1 PASS;
+DMGINST PASS       1 PASS;
+SEAPLANE PASS       1 PASS;
+SNAPSAME PASS       1 PASS;
+NACELLE PASS       1 PASS;
+PANELRULES PASS       1 PASS;
+CREWSEATS PASS       1 PASS;
+INPUT PASS       1 PASS;
+GEARFALL PASS       1 PASS;
+GEOPARITY PASS       1 PASS;
+HULL PASS       1 PASS;
+WEIGHT PASS       1 PASS;
+STRUTOPT PASS       1 PASS;
+PILOTCANFLY PASS       1 PASS;
+LIVERYFRAME PASS       1 PASS;
+HONEST PASS       1 PASS;
+DRYHULL PASS       1 PASS;
+DRAFTING PASS       1 PASS;
+STRESS PASS       1 PASS;
+PICADDR PASS       1 PASS;      1 the lists' pictures, indexes and plane lists at an address no older cache has seen;
+LEAVES PASS       1 PASS;
+GARAGEVIEW PASS       1 2 packs (jolene_cabin, jolene_home);      1 PASS;
+DERELICT PASS       1 PASS;
+MUDCOAT PASS       1 PASS;
+ROCKDARK PASS       1 PASS;
+LIVERYSTROKE PASS       1 PASS;
+GROUNDLIB PASS       1 PASS;
+ELEC PASS       1 PASS;
+ASSETBUDGET PASS       1 PASS;
+HULLOVER PASS       1 PASS;
+SURF PASS       1 PASS;
+DEFAULT PASS       1 PASS;
+ROUTES PASS       1 PASS;
+ENERGYBASE PASS       1 PASS;
+GROUNDBOX PASS       1 PASS;
+CARDDRAG PASS       1 PASS;
+SCENES PASS       1 PASS;
+GLLOSS PASS       1 PASS;
+LIVERYREACH PASS       1 PASS;
+BLUEPRINT PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:25 PASS
+list:23 PASS
+list:7 PASS
+REDS T29B 4 DONE 01:44:00: PASS 57 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
