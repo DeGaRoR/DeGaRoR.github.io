@@ -10,3 +10,7 @@ TREE tree1-nomirror 3959b95e179234b6d344068cc38220ea4d14e385
 CENSUS_tree1-nomirror | exit 0
 02:17:04 DRAWCENSUS_OK
 DONE drawcensus-1c
+A0's checks:
+  fetch.txt: empty
+  CENSUS_tree1 | exit 0
+  CENSUS_tree1-nomirror | exit 0
