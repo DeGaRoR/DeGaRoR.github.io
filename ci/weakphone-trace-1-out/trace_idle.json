@@ -1,2 +1,149 @@
 [09:17:50] wpt-idle-block: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 [09:17:50] wpt-idle-block: load http://localhost:35105/flyDiy/index.html?profile=phone&audio=0&pblur=1
+[09:18:06] wpt-idle-block: boot gone after 16 s
+[09:18:06] wpt-idle-block: PAGE_RIG ok
+[09:18:47] wpt-idle-noblock: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[09:18:47] wpt-idle-noblock: load http://localhost:36393/flyDiy/index.html?profile=phone&audio=0&pblur=1
+[09:19:03] wpt-idle-noblock: boot gone after 16 s
+[09:19:03] wpt-idle-noblock: PAGE_RIG ok
+{
+ "at": "2026-12-29T09:17:49.625Z",
+ "cases": [
+  {
+   "name": "block",
+   "pblur": 1,
+   "block": true,
+   "sum": {
+    "taskMs": 5663,
+    "scriptMs": 2507,
+    "layoutMs": 0,
+    "layouts": 0,
+    "styleMs": 0,
+    "styles": 0,
+    "otherMs": 3156,
+    "drawn": 0,
+    "loaf": 361,
+    "loafMs": 24197,
+    "styleLayoutMs": 1090,
+    "renderMs": 1880,
+    "longTasks": 0,
+    "blurred": 1133,
+    "noblur": false
+   },
+   "page": {
+    "loaf": 361,
+    "loafMs": 24197,
+    "blockMs": 0,
+    "styleLayoutMs": 1090,
+    "renderMs": 1880,
+    "loafScripts": [
+     [
+      "TimerHandler:setInterval @",
+      89
+     ]
+    ],
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "drawn": 0,
+    "noLoaf": null,
+    "noblur": false,
+    "elements": 23666,
+    "buttons": 3088,
+    "blurred": 1133
+   },
+   "draws": null,
+   "why": {
+    "boot": "gone",
+    "body": "fl2 ph ph-props ph-fly mode-ws",
+    "holds": {
+     "holdRender": false,
+     "rollHold": false,
+     "craftAway": 0,
+     "inGarage": true,
+     "running": true
+    },
+    "uiHolds": [],
+    "visibility": "visible",
+    "rafPerS": 60,
+    "rafByName": {
+     "tick": 195,
+     "loop": 65
+    },
+    "rendererFramesPerS": 0,
+    "aaRenderPerS": 0,
+    "simT": -1,
+    "url": "http://localhost:35105/flyDiy/index.html?profile=phone&audio=0&pblur=1",
+    "errors": [],
+    "ageS": 57
+   }
+  },
+  {
+   "name": "noblock",
+   "pblur": 1,
+   "block": false,
+   "sum": {
+    "taskMs": 5075,
+    "scriptMs": 2294,
+    "layoutMs": 0,
+    "layouts": 0,
+    "styleMs": 0,
+    "styles": 0,
+    "otherMs": 2781,
+    "drawn": 0,
+    "loaf": 351,
+    "loafMs": 23570,
+    "styleLayoutMs": 986,
+    "renderMs": 1737,
+    "longTasks": 0,
+    "blurred": 1133,
+    "noblur": false
+   },
+   "page": {
+    "loaf": 351,
+    "loafMs": 23570,
+    "blockMs": 0,
+    "styleLayoutMs": 986,
+    "renderMs": 1737,
+    "loafScripts": [
+     [
+      "TimerHandler:setInterval @",
+      87
+     ]
+    ],
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "drawn": 0,
+    "noLoaf": null,
+    "noblur": false,
+    "elements": 23665,
+    "buttons": 3088,
+    "blurred": 1133
+   },
+   "draws": null,
+   "why": {
+    "boot": "gone",
+    "body": "fl2 ph ph-props ph-fly mode-ws",
+    "holds": {
+     "holdRender": false,
+     "rollHold": false,
+     "craftAway": 0,
+     "inGarage": true,
+     "running": true
+    },
+    "uiHolds": [],
+    "visibility": "visible",
+    "rafPerS": 59,
+    "rafByName": {
+     "tick": 192,
+     "loop": 64
+    },
+    "rendererFramesPerS": 0,
+    "aaRenderPerS": 0,
+    "simT": -1,
+    "url": "http://localhost:36393/flyDiy/index.html?profile=phone&audio=0&pblur=1",
+    "errors": [],
+    "ageS": 57
+   }
+  }
+ ]
+}
