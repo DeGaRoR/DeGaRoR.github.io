@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T07:22:11Z)
+# WORKER-3 status (2026-12-29T07:41:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2666,6 +2666,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4362998 (patch 1252096, pavement 3102710, tier 8192))
   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4643938 (patch 1288592, pavement 3347154, tier 8192))
   WALKSKIP RESTCAREFUL PROFILE ARMLOAD RODROW PASS; COOKRETRY running. So far 8 of 21: 6 PASS, 2 FAIL (DMGGEAR, TERRAINMATCH).
+[07:41Z] * A0 REDS: c1delta-g DONE 07:41Z (claude/ci-results-c1delta-g 5e359c22a9, checked: verdicts.txt 24 lines). COMMITHYGIENE PASS, BUILD 0; 21 gates each alone: 19 PASS, 2 FAIL - DMGGEAR (6 rows, the twin floatplane; posted 06:5xZ) and TERRAINMATCH (11 rows; posted 07:0xZ). PASS: STEERNEW 1042 s, WALKSKIP 322, RESTCAREFUL 211, PROFILE 363, ARMLOAD 472, RODROW 347, COOKRETRY 162, SNAPSAME 103, WORLD 17, STORAGE, SCENEDETAIL, PATCHFAR, LOADS, GROUNDLIB, FOG, COVERBLOCKS 843, BACKGUARD, WORKSHOP, DRYHULL 15. EXTRA 0 (extra.sh holds no command, extra.log empty). Note: meta's 'tracked source changed after (built files aside): 3' - one is run.sh's untracked run_gates_long.js copy; the other 2 I cannot name (the worktree was removed before I looked; that count includes untracked files, so they may be files a gate wrote); nothing was committed. My queue is EMPTY; W3 free.
 
 ## Running now
 none
