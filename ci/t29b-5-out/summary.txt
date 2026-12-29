@@ -245,4 +245,6 @@ list:10 PASS
 list:58 PASS
 list:113 PASS
 list:105 PASS
-REDS T29B 5 DONE 02:49:23: PASS 51 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+TREESHEETS SKIPPED-BROWSER (W8 node only: its page part runs tools/page_rig.js, Chrome is on this box)
+SPLAT SKIPPED-BROWSER (W8 node only: it spawns headless Chrome)
+REDS T29B 5 DONE 02:49:32: PASS 51 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 2 (run_gates gates, a gate's ALONE rerun standing for it where there is one, both runs above; DERIVED rows above; run.sh's own count line replaced by this one)
