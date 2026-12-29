@@ -42,7 +42,7 @@ if (require('v8').getHeapStatistics().heap_size_limit < 7e9 && !process.env.POSE
 }
 let fails = 0;
 const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '  FAIL ') + msg + (detail ? '  [' + detail + ']' : '')); };
-const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR;
+const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR, CANVAS_W = 1920, CANVAS_H = 1080;   // (the player's canvas: the page's own window)
 
 // 4 (static): the old path and the forced reasons, read off app.js as written
 { const src = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
@@ -77,7 +77,12 @@ async function open(tag, query, pre) {
   await P.until(tripDone, 900000);
   const FP = W.FLIGHT_PROBE; for (let i = 0; i < 600 && !(FP.sim() && !FP.over()); i++) await P.frames(1);
   for (let i = 0; i < 20; i++) await P.frames(1);
-  console.log('  (' + tag + ' page live: ' + !!(FP.sim() && !FP.over()) + ')');
+  // THE PLAYER'S CANVAS (REDS 29 Dec): the node page's canvas reports its own height as its layout height (tools/_page_dom.js),
+  // so the game's resize kept the browser's default 300 x 150 - every pixel here (the game's POSE_TOL and this gate alike) was
+  // 7x the player's. In play the canvas fills the window at full render scale (retro included): the page's own window, 1920 x
+  // 1080 at devicePixelRatio 1, is given to both pages here - the renderer, the canvas and the camera's aspect
+  const R = FP.renderer(), cam = FP.camera(); R.setSize(CANVAS_W, CANVAS_H, false); cam.aspect = CANVAS_W / CANVAS_H; cam.updateProjectionMatrix();
+  console.log('  (' + tag + ' page live: ' + !!(FP.sim() && !FP.over()) + '; canvas ' + R.domElement.width + ' x ' + R.domElement.height + ')');
   return P;
 }
 
@@ -184,7 +189,7 @@ async function open(tag, query, pre) {
   // each time, no frame drawn between. The pairs hold the MESHES of the first frame (T.seamMG / T.seamMR), never the indices of
   // a later list: a break hides and adds meshes and the indices shift (poselist-4a: the plant moved nothing). (The x30 taxi alone
   // is not one: row 1 holds each mesh within 1/4 px, so two neighbours stay within 1/2 px - its count is still printed.) The px
-  // are the page's own (the retro preset's canvas): the same pixels the game's tolerance is taken in
+  // are the player's canvas (1920 x 1080, given to both pages at boot): the same pixels the game's tolerance is taken in
   T.plant = { at2: null, atHalf: null };
   { const MG = T.seamMG || [], MR = T.seamMR || [], cam = FP('game').camera(), h = FP('game').renderer().domElement.height || 0, rad = cam.fov * Math.PI / 180;
     const wpt = (m, i) => { const a = m.geometry.attributes.position.array, M = m.matrixWorld.elements, x = a[i], y = a[i + 1], z = a[i + 2];
@@ -234,6 +239,8 @@ async function open(tag, query, pre) {
 
   console.log('  (frames ' + T.frames + '; the game page kept ' + seen.skipped + ' frames and ' + seen.rigS + ' rigs; damage moved on ' + dmgN + ' frames; structural ' + JSON.stringify(st && { damaged: st.damaged, broken: st.broken }) + ')');
   for (const [ph, R] of Object.entries(T.rows)) console.log('  (' + ph + ': ' + R.n + ' frames, largest gap ' + (R.maxM * 1000).toFixed(3) + ' mm / ' + R.maxPx.toFixed(3) + ' px past the floors; forced ' + R.forced + ' (largest ' + (R.forcedMaxM * 1000).toFixed(3) + ' mm); why ' + JSON.stringify(R.why) + '; negative ' + R.negOver + ' over, ' + R.negMaxPx.toFixed(2) + ' px)');
+  { const hg = FP('game').renderer().domElement.height, hr = FP('ref').renderer().domElement.height, hp = T.plant.at2 && T.plant.at2.h;
+    ok(hg === CANVAS_H && hr === CANVAS_H && hp === CANVAS_H, '  the player\'s canvas: both pages draw ' + CANVAS_W + ' x ' + CANVAS_H + ' at the plant and at the end (every px here is the player\'s, not the default 150)', 'game ' + hg + ', reference ' + hr + ', the plant read ' + hp); }
   ok(T.nodeGap === 0, '  the pages fly the same: their nodes agree to the bit every frame', 'largest node gap ' + T.nodeGap);
   ok(seen.skipped > 0 && seen.rigS > 0, 'SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)', 'kept ' + seen.skipped + ' frames, ' + seen.rigS + ' rigs');
   for (const ph of ['taxi', 'cockpit', 'back to orbit', 'hard landing']) { const R = T.rows[ph] || {}; ok(R.n > 0 && !R.over && !R.shape, '1 ' + ph + ': every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)', R.overW ? JSON.stringify(R.overW) : (R.n || 0) + ' frames, ' + ((R.maxPx || 0).toFixed(3)) + ' px'); }
