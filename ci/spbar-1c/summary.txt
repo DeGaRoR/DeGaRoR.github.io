@@ -1,0 +1,1 @@
+RUNNING spbar-1c (started 03:43:22): claude/ci/spbar-1 0ad257626, bash ci/spbar-b/run.sh "/workspace/wt-job-spbar-1c/out-spbar-b" as written, from the repo root, alone (one lane); out-spbar-b/ copied to ci/spbar-b-out/ (PNGs and JSONs included) and pushed after every gate
