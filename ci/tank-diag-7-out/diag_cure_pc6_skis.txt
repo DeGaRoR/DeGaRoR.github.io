@@ -1,1 +1,3 @@
 == CARD /tmp/claude-0/s/037449165271/scratchpad/tk7/wt/flyDiy/tools/fixtures/test_copies/pc6_skis.json
+  THREW: TypeError: Cannot read properties of undefined (reading 'slice') |     at cdiff (/tmp/claude-0/s/037449165271/scratchpad/tk7/wt/flyDiy/ci_input/tank7/tank_diag7.js:47:145) |     at cdiff (/tmp/claude-0/s/037449165271/scratchpad/tk7/wt/flyDiy/ci_input/tank7/tank_diag7.js:46:92) |     at /tmp/claude-0/s/037449165271/scratchpad/tk7/wt/flyDiy/ci_input/tank7/tank_diag7.js:49:62
+DIAG-END
