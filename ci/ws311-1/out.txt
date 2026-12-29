@@ -1,1 +1,18 @@
-RUNNING ws311-1 (WORKER-10, 10:16:08Z)
+DONE ws311-1 (WORKER-10, 10:17:00Z). SPLAT, CLOUD, PROGRAMS: SKIPPED-BROWSER on both sides (node-only worker).
+
+== b vs m, by name
+  ATMO  b: GATE ATMO: PASS   m: GATE ATMO: PASS
+  FMIST  b: GATE FMIST: PASS   m: GATE FMIST: PASS
+  RWYLIGHTS  b: GATE RWYLIGHTS: PASS   m: GATE RWYLIGHTS: PASS
+
+== failing rows word for word, b
+
+== failing rows word for word, m
+
+== steps
+b HEAD e5df59d4184d2d106d06388cc5d15bae96b0e4e8
+b build exit 0
+b gates exit 0 10:16:34
+m HEAD 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462
+m build exit 0
+m gates exit 0 10:16:58

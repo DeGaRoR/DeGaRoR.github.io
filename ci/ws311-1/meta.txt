@@ -2,3 +2,4 @@ ws311-1 (* World · rocks & ground), WORKER-10, its own container, alone
 b = e5df59d4184d2d106d06388cc5d15bae96b0e4e8 (claude/ws311-blend-1); m = 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462 (named claude/a0-brutus-3, whose tip has moved on: the SHA as written)
 start 2026-12-29T10:16:08Z; nproc 4; node v22.24.0
 commands from flyDiy/ in each side's own worktree: node tools/build.js; node tools/run_gates.js --no-build --jobs=2 --verbose --only=ATMO,FMIST,RWYLIGHTS. SPLAT, CLOUD, PROGRAMS NOT RUN: SKIPPED-BROWSER (they open a page; node-only worker)
+end 2026-12-29T10:17:00Z
