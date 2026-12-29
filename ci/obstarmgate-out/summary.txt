@@ -12,3 +12,5 @@ PASS 7 THE TURNING ROLL at 6 m/s, full rudder, a car on the arc, 600 frames: the
 PASS 8 THE MUTANT (params.obstArmMg0, no margin): in reach at the tip 0 / 600, on the roll 321 / 326, on the turn 199 / 298 (mutant / rule) - the margin is what 6 and 5 / 7 read; the bits the same (printed)
 (210.2 s)
 GATE OBSTARM: PASS
+run_gates --only=OBSTARM (exit 0): GATE OBSTARM: PASS BATTERY: PASS 
+DONE
