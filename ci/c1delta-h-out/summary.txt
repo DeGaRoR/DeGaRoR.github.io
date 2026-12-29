@@ -15,4 +15,5 @@ COOL | exit 0 | 188 s | GATE COOL: PASS;
 SKIS | exit 0 | 213 s | GATE SKIS: PASS;
 HITBOX | exit 0 | 555 s | GATE HITBOX: PASS;
 MUDLADDER | exit 0 | 50 s | GATE MUDLADDER: PASS;
+TREEHIT | exit 0 | 441 s | GATE TREEHIT: PASS;
 == FAIL rows, word for word
