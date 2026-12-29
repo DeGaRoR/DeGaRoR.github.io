@@ -1,0 +1,1 @@
+QUEUED tv2ws834 (* A0 REDS, test version 2 WS-834: NEWPLANE STORY STORAGE BOOT, ~10 min) on WORKER-4 since 07:24Z: right after tv2pre-n (running, on its last gates), before surfge-c1 and ceilgrid-11. Ref claude/ci/tv2ws834 = 846919a891 (checked); from the repo root: bash ci/tv2ws834/run.sh "$PWD/ci/tv2ws834-out"; out pushed to ci/tv2ws834-out/.
