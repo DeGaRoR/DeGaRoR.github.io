@@ -10,7 +10,6 @@
 //   1 A C172 STANDING with a car 8 m abeam (in the list, out of reach): the same bits as the old rule, 0 frames in reach (the old: all),
 //     armed as with no car at all
 //   2 A DC-3 STANDING with a car 16.5 m abeam (its half span ~14.5 m: in the list, out of reach): 0 frames in reach
-//     as with no car
 //     and the same bits as with no car (the old rule armed every frame and so ended the spawn grace: its bits may differ, by name,
 //     with the first frame they do)
 //   3 THE NARROW HANGAR (A0's row 8): a C172 taxiing out of a hangar 0.3 m wider than its span to a side - every frame within reach
