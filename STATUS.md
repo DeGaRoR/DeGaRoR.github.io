@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-29T05:58:54Z
+2026-12-29T06:05:23Z
 RUNNING: c1delta-d (A0 REDS) since 05:58Z
-QUEUE PLACES: 1 c1delta-d RUNNING since 05:58Z (A0 REDS, BRUTUS-5 cand 1 delta d, 1fabe35c7e, 21 gates each alone; no 07:25Z stop) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 c1delta-d RUNNING since 05:58Z (A0 REDS, BRUTUS-5 cand 1 delta d, 1fabe35c7e, 21 gates each alone; no 07:25Z stop) / 2 ceilgrid-10 (A0 REDS, ae52075e7b, ~5 min; right after c1delta-d) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
