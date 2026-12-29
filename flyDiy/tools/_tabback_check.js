@@ -169,14 +169,16 @@ async function chromeRows() {
     }
     // 10 (a): hidden, lost, given back, seen - no reload, the message gone, the picture as before
     await sleep(2000);
-    const A = decode(Buffer.from((await rig.cmd('Page.captureScreenshot', { format: 'png' })).data, 'base64')), t0 = await rig.J('Math.round(performance.timeOrigin)');
+    // (the drawn frame: page_rig's grab, RIG-PROCEDURE 3 - the idle hold woken first, it draws nothing until then)
+    const grab = async () => { await rig.ev('(() => { try { window.FLYDIY_IDLE && window.FLYDIY_IDLE.wake(); } catch (e) {} return true; })()'); return decode(await rig.grab({ settle: 4, craft: false, retryBlank: false })); };
+    const A = await grab(), t0 = await rig.J('Math.round(performance.timeOrigin)');
     await rig.ev(HIDE('hidden'));
     await rig.ev('(() => { window.__lc = window.FLYDIY_RENDERER.getContext().getExtension("WEBGL_lose_context"); window.__lc.loseContext(); return true; })()');
     await sleep(1500); const msgLost = await rig.J('(() => { const o = document.getElementById("welcome"); return o ? o.textContent.slice(0, 80) : null; })()');
     await rig.ev(HIDE('visible')); await rig.ev('(() => { window.__lc.restoreContext(); return true; })()');
     await sleep(8000);
     let t1 = null; try { t1 = await rig.J('Math.round(performance.timeOrigin)'); } catch (e) {}
-    const B = decode(Buffer.from((await rig.cmd('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+    const B = await grab();
     out.a = { msgLost, msgAfter: await rig.J('(() => { const o = document.getElementById("welcome"); return o ? o.textContent.slice(0, 80) : null; })()'), reloaded: t1 !== t0, diff: pdiff(A, B), auto: await rig.J('window.FLYDIY_GL_AUTO ? window.FLYDIY_GL_AUTO() : null') };
   } finally { await rig.close().catch(() => {}); }
   return out;
