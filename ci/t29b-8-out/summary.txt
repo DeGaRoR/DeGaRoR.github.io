@@ -20,3 +20,7 @@ GATE TAXICLEAR: PASS
 GATE TAXICLEAR: PASS
 TAXICLEAR PASS   747.7 s  [4 shards]
 == line 6 start 01:13:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDRIVE
+   line 6 exit 0 01:22:43
+GATE DMGDRIVE: PASS
+DMGDRIVE  PASS   528.5 s
+== line 7 start 01:22:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
