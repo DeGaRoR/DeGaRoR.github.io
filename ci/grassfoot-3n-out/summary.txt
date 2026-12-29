@@ -1,7 +1,8 @@
-RUNNING grassfoot-3n
+DONE ALL PASS grassfoot-3n
 JOB grassfoot-3n
 HEAD b07c93e1a59cb27d9f548ca369c8f45ae2633ab1
 node v22.23.5 nproc 4 start 2026-12-29T03:58:44Z
+end 2026-12-29T04:05:43Z
 == verdicts
 COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -11,4 +12,5 @@ GREENGRASS | exit 0 | 36 s | GATE GREENGRASS: PASS;
 LAWN | exit 0 | 40 s | GATE LAWN: PASS;
 FADES | exit 0 | 1 s | GATE FADES: PASS;
 GRASSSIDES | exit 0 | 14 s | GATE GRASSSIDES: PASS;
+COVERBOOT | exit 0 | 256 s | GATE COVERBOOT: PASS;
 == FAIL rows, word for word
