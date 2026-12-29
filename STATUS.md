@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-29T07:13:42Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-29T12:15:38Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 07:13Z c1delta-f DONE: 19 PASS, CABINFIRST (pa18_floats) + SKIP-AMPHIB (render_world.js:3710 null .next) FAIL, TREESHEETS SKIPPED-BROWSER; FREE for the 07:30Z delta
-- queue: (empty)
+- running job: tank-diag-6 HERE
+- last progress: 12:15Z tank-diag-6 started
+- queue: tank-diag-6 (Planes-fleet WS-752; 02609e2d90; read only, ~1-1.5 h): RUNNING HERE since 12:15Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
