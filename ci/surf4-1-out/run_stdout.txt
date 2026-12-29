@@ -98,3 +98,7 @@ STEPS w1: median 5.930 ms a step over 5 rounds of 900 (min 5.845, max 6.225; 6.2
     0.029  (0.029 / 0.000)  roadDist flight_core.js:11093
     0.015  (0.015 / 0.000)  regSurf flight_core.js:5651
     0.014  (0.014 / 0.000)  regList flight_core.js:5632
+== PROFILE A w20 (exit 0)
+== w20: 900 steps, 8.15 ms a step (wall, profiler on), 8.14 ms a step sampled
+    0.253 ms/step  roadDistNear flight_core.js:11130
+    0.155 ms/step  roadDist flight_core.js:11093
