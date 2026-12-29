@@ -24,6 +24,7 @@ DMGWRECK | exit 0 | 117 s | GATE DMGWRECK: PASS;
 DMGWALL | exit 0 | 480 s | GATE DMGWALL: PASS;
 DMGLOOK | exit 0 | 41 s | GATE DMGLOOK: PASS;
 DMGSCAR | exit 1 | 636 s | GATE DMGSCAR: FAIL (2 of 111);
+ROUNDTRIP | exit 0 | 1138 s | GATE ROUNDTRIP: PASS;
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
