@@ -741,6 +741,7 @@
               for (const o of OPTIONS) if (o.k in own && o.steps.some(t => t.v === own[o.k])) S[o.k] = own[o.k];
               S.fpsOwn = own.fpsOwn === true; S.preset = presetOf(); if (PRESETS[S.preset]) S.build = S.preset;
             } } } catch (e) {}
+    noBlurSync();   // WS-823: the buttons' blur, from the first picture on
     // HANDBOOK-4: the loading screen's own button may have changed it before this file ran, so its key is the one that counts
     try { S.lessons = W.localStorage.getItem('flydiy.hb.off') === '1' ? 'off' : 'on'; } catch (e) {}
   };
@@ -826,9 +827,26 @@
   // LADDER-1 (the user 8 Dec: "mown grass = advanced option, not a default rung"; 9 Dec: "turn it on for the ultra"): 'auto' is
   // dense on ultra alone, off on every other preset; the dense / lawn /
   // near steps stay in the row for a player who picks them (the 7 Dec matrix, gamer: off -2.4 ms at the taxi, -6.0 on the 360)
+  // WS-823 (A0 29 Dec, a weak phone's garage at 3-4 pictures a second, 90 % long tasks with no script named): THE BUTTONS' BLUR OFF
+  // ON THE TWO LIGHTEST PRESETS. style.css gives every button and select backdrop-filter: blur(18px) - each its own composited
+  // surface, blurred again over the canvas at every picture (the garage's slider rows alone carry two buttons each). On the
+  // lightest presets (laptop, potato - a custom mix by the preset it was built on) and on the phone profile, html.noblur takes
+  // it off (style.css); the buttons keep their own tinted background. ?pblur=0 takes it off on any preset, ?pblur=1 keeps it
+  // (the one switch for a phone's A/B log). GATE PBLUR
+  // (function declarations, hoisted: the preset's first read, above, calls noBlurSync before this line runs)
+  function noBlurOn() {
+    const BLURLESS = ['laptop', 'potato'], f = /[?&]pblur=([01])(&|$)/.exec((W.location && W.location.search) || '');
+    if (f) return f[1] === '0';
+    return BLURLESS.indexOf(S.build) >= 0 || BLURLESS.indexOf(S.preset) >= 0 || !!(W.PROFILE && W.PROFILE.name === 'phone');
+  }
+  function noBlurSync() {
+    try { const de = W.document && W.document.documentElement, on = noBlurOn();
+      if (de && de.classList && de.classList.contains('noblur') !== on) de.classList.toggle('noblur', on); } catch (e) {}
+  }
   const LAWN_OF = { ultra: 'D', gamer: 'off', current: 'off', retro: 'off', potato: 'off', laptop: 'off' };
   const apply = () => {
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
+    noBlurSync();
     if (W.CABIN_FAR) W.CABIN_FAR.S.mode = S.cabinOut === 'full' ? 'full' : 'simple';   // CABIN-FAR: read each frame
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
     if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.steady === 'function' && applied.steady !== S.steady) { W.FLYDIY_PACE.steady(S.steady !== 'off'); applied.steady = S.steady; }   // STEADY-20

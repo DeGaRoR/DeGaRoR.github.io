@@ -20786,6 +20786,12 @@
   let hudIasGs = null;   // G1016: which speed the readout shows (null: not written yet)
   function hud() {
     { const DM = driveOn(); if (DM) { DM.hud(); return; } }   // TOW-LAUNCH: the card says the car's numbers
+    // WS-823 (A0 29 Dec, a weak phone's garage at 3-4 pictures a second): THE GARAGE WRITES NO FLIGHT READOUT. #ui is only
+    // visibility:hidden in the shed (editor.css: the minimap keeps its box), so every readout written there (~70 a second: the
+    // airspeed, altitude, VS texts, the gear, the skip button, the hands) dirtied the whole page's layout ten times a second for
+    // nobody. In the garage only what a player can see is kept: the open flyout's live rows (the graphics flyout's frame rate,
+    // which the phone's rail opens in the garage). The first tick out of the garage writes them all (10 Hz). GATE HUDQUIET
+    if (inGarage) { if (instOn) hudFly(sim.out); return; }
     towHud();                                                  // (and the glider's tow, its words on the notice plate)
     parkHud();                                                 // PARK-TAG: the parking brake, said while it is set
     twHud();                                                   // DC3-HAND: the lockable tail wheel's words, by hand on the ground
@@ -20863,6 +20869,10 @@
     if (instOn.de && R.de) R.de.textContent = sgn(c.de);
     if (instOn.da && R.da) R.da.textContent = sgn(c.da);
     if (instOn.dr && R.dr) R.dr.textContent = sgn(-c.dr);   // shown as the pedal
+    hudFly(o);
+  }
+  // the open flyout's live rows (hud's, and the garage's alone: WS-823)
+  function hudFly(o) {
     // the air's own numbers, in the flyout that is about the air (G72's OAT
     // and density altitude, which were two of the twelve cells)
     // G760: on the SECTIONS built in the open flyout (flShown), not on the flyout's name - the air heads the weather
@@ -24131,7 +24141,7 @@
     const B = document.body.classList, W0 = window.innerWidth || 1280;
     const off = B.contains('shot') || B.contains('rollShot') || B.contains('premOpen') || !!$('welcome') || gmVis($('stIntro'));   // (the opening has its own Skip)
     const alt = !off && gmAt() !== gmBtn;   // G3728: the page's own icon opens it - the pill stands down
-    gmBtn.hidden = off || alt;
+    if (gmBtn.hidden !== (off || alt)) gmBtn.hidden = off || alt;   // (WS-823: written only on a change)
     if (off) { gmOpen(false); return; }
     const fl2 = FL2 && document.body.classList.contains('fl2') && !inGarage;   // G3645: the flight's corner
     const fr = $('frEntry'), row = (fl2 ? [gmBtn, $('flMapB'), $('flShotB'), $('flEyeB'), ($('flShedB') && !$('flShedB').hidden ? $('flShedB') : null)] : [alt ? null : gmBtn, $('mapEntry'), inGarage && fr && !fr.hidden ? fr : null]).filter(Boolean), gap = 8;   // (G3728: the burger stands in for the pill)
@@ -24147,7 +24157,8 @@
     let x = inGarage ? (bar ? Math.round(Math.max(12, Math.min(bar.left, W0 - tot - 12))) : Math.round((W0 - tot) / 2)) : fl2 ? (phone ? 12 : 22) : W0 - (phone ? 12 : 22) - tot;
     let an = null; try { an = gmAnchor && !fl2 ? gmAnchor() : null; } catch (e) {}   // (G3645: in flight the corner is the layout's)   // G3740: another layout's place for the row (the phone garage)
     if (an && isFinite(an.top) && isFinite(an.left)) { top = Math.round(an.top); x = Math.round(an.left); }
-    order.forEach((e, i) => { e.style.top = top + 'px'; e.style.left = Math.round(x) + 'px'; e.style.right = 'auto'; e.style.transform = 'none'; x += ow[i] + gap; });
+    const put = (s, k, v) => { if (s[k] !== v) s[k] = v; };   // (WS-823: written only on a change)
+    order.forEach((e, i) => { const s = e.style; put(s, 'top', top + 'px'); put(s, 'left', Math.round(x) + 'px'); put(s, 'right', 'auto'); put(s, 'transform', 'none'); x += ow[i] + gap; });
     if (!gmPanel.hidden) gmPlace();
   }
   if (typeof document.createElement === 'function' && document.body && document.body.appendChild) try {
@@ -24164,7 +24175,19 @@
     document.body.appendChild(b); document.body.appendChild(p);
     gmBtn = b; gmPanel = p;
     window.addEventListener('resize', gmLayout);
-    setInterval(() => { try { gmLayout(); } catch (e) {} }, 500);
+    // WS-823 (A0 29 Dec, a weak phone's garage: 100-ms blocks back to back even with nothing drawn): THE IDLE TIMER READS NO LAYOUT
+    // WITHOUT A CHANGE. gmLayout reads offsetWidth / getBoundingClientRect / getClientRects - each read after any write on the
+    // page is a whole-page style + layout pass (16 000 elements; with a blocking browser's cosmetic sheet ~100 ms on that
+    // phone). The 500-ms tick now runs it only when what it depends on changed - read without layout: the body's classes, the
+    // window's size, garage / flight, the menu open, the opener and the anchor, the row's members (there, hidden, their words) -
+    // and once every 5 s besides (a width a late font or another layout moved); a resize, anchor() and opener() still run it at
+    // once, and so does a loaded font. GATE IDLELAYOUT counts the layout reads of 30 idle seconds
+    let gmKeyWas = '', gmFullAt = -1e9;
+    const gmKey = () => { const B = document.body, el = id => { const e = $(id); return e ? (e.hidden ? 'h' : 's') + (e.textContent || '').length : '-'; };
+      return [B.className, window.innerWidth, window.innerHeight, inGarage ? 1 : 0, gmPanel.hidden ? 1 : 0, gmOpener ? (gmOpener.hidden ? 'h' : 'o') : '-', gmAnchor ? 1 : 0,
+        el('welcome'), el('stIntro'), el('mapEntry'), el('frEntry'), el('flMapB'), el('flShotB'), el('flEyeB'), el('flShedB'), ($('edTopBar') || {}).className || ''].join('|'); };
+    setInterval(() => { try { const k = gmKey(), t = performance.now(); if (k === gmKeyWas && t - gmFullAt < 5000) return; gmKeyWas = k; gmFullAt = t; gmLayout(); } catch (e) {} }, 500);
+    try { if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { try { gmLayout(); } catch (e) {} }); } catch (e) {}
     try { gmLayout(); } catch (e) {}
     // Esc and Tab, ahead of the page's other key handlers (the capture phase) and only when nothing else holds them
     window.addEventListener('keydown', e => {
