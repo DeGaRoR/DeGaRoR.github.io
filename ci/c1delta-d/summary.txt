@@ -1,1 +1,8 @@
-RUNNING c1delta-d (* A0 REDS) on WORKER-4 since 05:58Z; its out lands in ci/c1delta-d-out/ after every gate
+RUNNING c1delta-d on WORKER-4, 05:59Z; run.sh's summary so far (ci/c1delta-d-out/summary.txt):
+RUNNING c1delta-d
+JOB c1delta-d
+HEAD 1fabe35c7e976bdea873495262834b457b64d993
+node v22.23.5 nproc 4 start 2026-12-29T05:58:42Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
