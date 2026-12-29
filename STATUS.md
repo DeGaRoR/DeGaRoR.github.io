@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-29T04:19:27Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-29T04:51:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ceilgrid-7 HERE (stops at 07:25Z if still running)
-- last progress: 04:19Z ws808-programs dec16 DONE
-- queue: ceilgrid-7 (Engines WS-791; 7d18b2853e; 12 legs, <= 2 h; stop at 07:25Z if still running): next
+- running job: nothing
+- last progress: 04:51Z ceilgrid-7 DONE: leg 0 times out in cg and nocg, ends in exact (52 s); legs 1-3 end in all modes; FREE for the 07:30Z delta
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -216,6 +216,7 @@
 - game-worldorigin-1 (* A0 REDS, Game WS-794; a41b8bfeb8; 03:44-04:09Z 29 Dec): DONE; shard0 census FAIL (29 over) as expected, shard1 PASS, shard2 FAIL (DC-3 w7 wobble max 0.632 px > 0.6); out 75dcb2cab
 - ws808-programs-b1 (* A0 REDS, Garage-phone; d10fd14b90; 04:13Z 29 Dec): DONE check 0, programs 0 (222496 bytes); out 4a567780d
 - ws808-programs-dec16 (* A0 REDS, Garage-phone; 74183b7cf6; 04:19Z 29 Dec): DONE check 0, programs 0 (307974 bytes); out 4c26f2dbe
+- ceilgrid-7 (* A0 REDS, Engines WS-791; 7d18b2853e; 04:20-04:51Z 29 Dec): DONE 12 legs; leg 0 timeout in cg + nocg, exit 0 in exact; legs 1-3 exit 0 everywhere; out 00ebc4389
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
