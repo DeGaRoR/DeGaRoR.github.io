@@ -1,7 +1,8 @@
-RUNNING tv2b2-a
+DONE ALL PASS tv2b2-a
 JOB tv2b2-a
 HEAD 03500a6a62e21ec5d61b3cc12bde127a895bfdd4
 node v22.24.0 nproc 4 start 2026-12-29T12:08:25Z
+end 2026-12-29T13:14:11Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -23,4 +24,18 @@ OBSTARM | exit 0 | 191 s | GATE OBSTARM: PASS;
 WORKSHOP | exit 0 | 0 s | GATE WORKSHOP: PASS;
 SHADOWSKY | exit 0 | 1 s | GATE SHADOWSKY: PASS;
 TANKTAIL | exit 0 | 21 s | GATE TANKTAIL: PASS;
+MICRO | exit 0 | 125 s | GATE MICRO: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+27_premises.js OK
+28_island.js OK
+30_solver.js OK
+pavement.js OK
+render_premises.js OK
+garage.js OK
+_groundceil_check.js OK
+_pavement_check.js OK
+_workshop_check.js OK
+_floatbits_check.js OK
+run_gates.js OK
