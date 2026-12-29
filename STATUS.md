@@ -1,15 +1,15 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T09:11:45Z (UTC)
+- updated: 2026-12-29T11:17:17Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - surf3c-1 (from * A0 REDS): RUNNING since 08:5xZ (A0: if started, finish it); results to claude/ci-results-surf3c-1-w8; then wallguard-p2 -> wallmirror-2 -> ws546-1
-- last progress: 09:11Z: c1delta-i DONE @ df28eece2 (TOW FAIL: 1 of 3 shards, ALTIPORT row); surf3c-1 had already started when A0 dropped it, so it finishes (to claude/ci-results-surf3c-1-w8, not W3's branch)
-- queue: 1. surf3c-1 (from * A0 REDS; dropped to W3 but already started, so finishing per A0): RUNNING since 08:5xZ on e8ed0199e (TRAJ step); out claude/ci-results-surf3c-1-w8 (W3's branch claude/ci-results-surf3c-1 left alone)
-2. wallguard-p2 -> 3. wallmirror-2 -> 4. ws546-1 (waiter chain, each starts when the one before ends; wallguard-p2 after surf3c-1)
+- running job: - wallguard-p2 (from * Planes · fleet fixes): RUNNING since 11:1xZ; then wallmirror-2 -> ws546-1
+- last progress: 11:17Z: surf3c-1 DONE @ 63827514e on claude/ci-results-surf3c-1-w8 (PROBE SAME, TRAJ 8/8 IDENTICAL, NEGs NO VERDICT (script bug), gates 13 PASS / TAXICLEAR, TOW FAIL on A and B alike); wallguard-p2 running
+- queue: 1. wallguard-p2 (from * Planes · fleet fixes): RUNNING since 11:1xZ (claude/ci-input-wallguard-2 7af72b54c; bash ci_input/wallguard/job.sh); out claude/ci-results-wallguard-p2 (a rerun from the start: the 09:1xZ start was stopped by W8 within ~1 min)
+2. wallmirror-2 -> 3. ws546-1 (waiter chain, each starts when the one before ends)
 Held: ws6352-1, ws632-6, probematch-1
-(DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2)
+(DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -167,7 +167,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - c1delta-b (from * A0 REDS, BRUTUS-5 candidate 1 delta part b) DONE 07:3xZ @ 979c00f90 on 6597122ae (b65578381): PASS 19 (COMMITHYGIENE + 18, SIMWORKER-EDGES PASS in 1911 s) / FAIL 1 / NO VERDICT 0 / SKIPPED-TIMING 1 (ACCEPT: ok(ms < 50)); build 0, extra 0; red CONTACT (7 rows: Jolene strip gravel/grass surface vs terrainH p5 -10.2/-11.4 mm; apron edge 797 > 749, apron side 2050 > 1977, grass edge 100 > 20; 02/20's band 11449 of 38764; w5 stock tyres on the drawn ground)
 - tv2pre3 (from * A0 REDS, PRIORITY for the user's test version 2, due 11:30Z) DONE 08:51Z @ a64a22fc0 (meta corrected @ 14966cce9) on e7fd63f1b (e07b2f7ca): PASS 13 (COMMITHYGIENE + MATONCE, SEATCULL, SKIP-AMPHIB, CABINFIRST, WATER, MIRROWN, LAKEBED, TREEROOM, SHMOVE, SHADOWSKY, GFX) / FAIL 2 / NO VERDICT 0; build 0, extra 0; reds FRAMECOST (4: cub and cessna taxi texSubImage2D bytes 129852 -> 1347686 / 136252 -> 1395046, grow +37-40 %) and CONTACT (the same 7 rows as c1delta-b)
 - (W8 note 09:0xZ: the w8_meta.txt of ws785-7, scuffpool-1a, ws785-2b, c1delta-b, tv2pre3 carried a stale template line saying savecyc-1-6 was FROZEN beside them (it had ended 23:0xZ); c1delta-b's and tv2pre3's also named the wrong out dir; corrected by a new commit on each branch, verdicts untouched)
-- surf3c-1 (from * A0 REDS): A0 dropped it at 09:0xZ (to W3), but it had ALREADY STARTED (08:5xZ, right after c1delta-i); per A0 ("if started, just finish it") it runs to the end; W3 holds claude/ci-results-surf3c-1, so W8 pushes to claude/ci-results-surf3c-1-w8 (ci/surf3c-1-w8-out/). So far PROBE SAME (0 of 2961298 differ); NEG cut: its probe left no pN_cut.json (cmp threw ENOENT) = NO VERDICT for that NEG
+- surf3c-1 (from * A0 REDS; dropped to W3 at 09:0xZ after it had started, so finished per A0) DONE 11:1xZ @ 63827514e on claude/ci-results-surf3c-1-w8 (ci/surf3c-1-w8-out/; W3's branch claude/ci-results-surf3c-1 untouched), A e8ed0199e vs B d8be8ec11: builds 0/0; COMMITHYGIENE PASS; PROBE SAME (0 of 2961298 answers differ); NEG cut and NEG cache NO VERDICT (run.sh line 23 passes FLYDIY_STALE_OK=1 through "${@:3}" as a command: "command not found", so the doctored probe never ran - the script's own bug, not edited); TRAJ IDENTICAL 8 of 8; PROFILE (INFO) w8 11.29 A / 10.30 B ms a step, w1 7.28 / 7.13; gates on A (15; SCENERYED, DUST, TRAILER SKIPPED-TIMING): 13 PASS, TAXICLEAR FAIL and TOW FAIL, both red on B with the same rows (TAXICLEAR: footprint rows for list:128/129/131, 49 of 52 cards, rows for cards not shown; TOW: ALTIPORT landed off Glider Field, PERF 8.185 vs 4.157 ms A / 9.706 vs 4.062 ms B - a relative timing, box-dependent at --jobs=2)
 - c1delta-i (from * A0 REDS, BRUTUS-5 candidate 1 delta) DONE 09:0xZ @ df28eece2 on 2fc769373 (b65578381): COMMITHYGIENE PASS, build 0, extra 0; GATE TOW FAIL (its 3 shards: 1 FAIL, 2 PASS) - the one red row, word for word: 'FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (...); landed OFF it 334 m in, ...' (the summary's FAIL-row grep missed it: no indent; it is in gates/TOW.log line 9)
 - (W8 slip 09:1xZ: stopping surf3c's waiter also released wallguard-p2, which started beside surf3c's flights; W8 stopped its own wallguard-p2 tree within ~1 min (it had pushed only 'RUNNING' @ 354549bd2) and re-armed it after surf3c; it reruns from the start)
 
