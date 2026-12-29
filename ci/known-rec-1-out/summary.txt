@@ -1,0 +1,33 @@
+DONE known-rec-1
+20:27:53 HEAD a5d6e2dae5af96f425629fbb4a29e815357a374d
+20:27:56 build exit 0
+20:35:44 SAMEBITS list:11 --only SAVED exit 1
+20:44:08 SAMEBITS list:95 --only SAVED exit 1
+20:52:04 SAMEBITS list:109 --only SAVED exit 0
+
+#### list:11
+== list:11 Camel-alike (builds/candidates/camel_2026-10.json)
+  CREW drawn 151 / 151 / 151, ghost 0 / 0 / 0 (the boot / build 1 / build 2)
+  BUILT-DIFF list:11 {"scene":["478: Mesh # edVessel_0_shell # true # 0 # 0,0,1,0,0.21924,0.97567,0,0,-0.97567,0.21924,0,0,-2.02706,1.78233,0,1 # 495:2496:8.80804:35.56998:4071429:aCav,normal,position,uv: # MeshStandardMaterial||eef1f3|000000|1|false|0|true|true|false|0|true|1|1|0|{\"STANDARD\":\"\"}|tex::512x512|{aeroskin:1,env0:1,hue:0,progOwner:aircraft / fuel tanks and batteries / vessel finis
+  FAIL  BUILT built twice: the scene, the export, the floor | scene object 478: Mesh # edVessel_0_shell # true # 0 # 0,0,1,0,0.21924,0.97567,0,0,-0.97567,0.21924,0,0,-2.02706,1.78233,0,1 # 495:2496:8.80804:35.56998:4071429:aCav,normal,posit || Mesh # edVessel_0_shell # true # 0 # 0,0,1,0,0.21924,0.97567,0,0,-0.97567,0.21924,0,0,-2.02706,1.78233,0,1 # 495:2496:8.81172:35.58597:4071429:aCav,normal,p
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+GATE SAMEBITS: FAIL
+
+#### list:95
+== list:95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY) (tools/fixtures/test_copies/pc6_skis.json)
+  CREW drawn 397 / 397 / 397, ghost 0 / 0 / 0 (the boot / build 1 / build 2)
+  BUILT-DIFF list:95 {"export":["energy.vessels: [{\"bay\":\"nose\",\"capacity\":144,\"along\":-0.2736,\"lv\":0.5268,\"rot\":0,\"form\":\"deck\",\"dims\":{\"L\":0.336,\"W\":1.131,\"H\":0.474,\"profile\":[1,0.993,0.986,0.969,0.952,0.928,0.905,0.878,0.851]},\"finish\":null,\"hue\":null,\"tint\":null,\"fit\":\"auto\"}] -> [{\"bay\":\"nose\",\"capacity\":144,\"along\":-0.2736,\"lv\":0.5299,\"rot\":0,\
+  FAIL  BUILT built twice: the scene, the export, the floor | export energy.vessels: [{"bay":"nose","capacity":144,"along":-0.2736,"lv":0.5268,"rot":0,"form":"deck","dims":{"L":0.336,"W":1.131,"H":0.474,"profile":[1,0.993,0.986,0.969,0.952,0.928,0.905,0.878,0.851]},"finish":null,"hue":null,"tint":null,"fit":"auto"}] -> [{"bay":"nose","capacity":144,"along":-0.2736,"lv":0.5299,"rot":0,"form":"deck"
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+GATE SAMEBITS: FAIL
+
+#### list:109
+== list:109 PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
+  CREW drawn 370 / 370 / 370, ghost 0 / 0 / 0 (the boot / build 1 / build 2)
+  ok    BUILT built twice: the scene, the export, the floor
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+GATE SAMEBITS: PASS
+DONE-SUM

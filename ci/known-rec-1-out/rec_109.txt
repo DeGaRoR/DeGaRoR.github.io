@@ -1,1 +1,6 @@
 == list:109 PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
+  CREW drawn 370 / 370 / 370, ghost 0 / 0 / 0 (the boot / build 1 / build 2)
+  ok    BUILT built twice: the scene, the export, the floor
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+GATE SAMEBITS: PASS
