@@ -6,4 +6,6 @@ node v22.24.0 nproc 4 start 2026-12-29T03:00:18Z
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 STILLMERGE | exit 1 | 1110 s | GATE STILLMERGE: FAIL (3);
+LIVERY | exit 0 | 27 s | GATE LIVERY: PASS;
+LIVERYREACH | exit 0 | 0 s | GATE LIVERYREACH: PASS;
 == FAIL rows, word for word
