@@ -90,3 +90,42 @@ SAVE      PASS     1.1 s
 FENCES    PASS     5.6 s
 AERO      PASS     3.8 s
 == line 12 start 01:43:54: for n in 107 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 12 exit 0 01:53:33
+## DERIVED list:107
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:54
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-8, 01:53:33)
+GLARESEAT PASS       1 PASS;
+SIMWORKER-PLACE PASS       1 PASS;
+TAXICLEAR PASS       4 PASS;
+DMGDRIVE PASS       1 PASS;
+FLEX PASS       1 PASS;
+DMGPLOUGH PASS       1 PASS;
+DMGFLOATTO PASS       1 PASS;
+CONTACT FAIL       1 FAIL;
+FINALCLEAR PASS       1 PASS;
+POD PASS       1 PASS;
+LABEND PASS       1 PASS;      1 the Lab test field, the take-off way from the stand;
+KTX2 PASS       1 PASS;
+SIMWORKER PASS       1 PASS;
+BIPLANE PASS       1 PASS;
+MOUNT PASS       1 PASS;
+WINGROWS PASS       1 PASS;
+FIN PASS       1 PASS;
+PLANEFICHE PASS       1 PASS;
+RPM PASS       1 PASS;
+FENCES PASS       1 PASS;
+AERO PASS       1 PASS;
+ROADLOD PASS       1 PASS;
+SAVE PASS       1 PASS;
+CHARS PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+LIVERYTEXT PASS       1 PASS;
+CUTFOLD PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:107 PASS
+list:54 PASS
+REDS T29B 8 DONE 01:53:33: PASS 26 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
