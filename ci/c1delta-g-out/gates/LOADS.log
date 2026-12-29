@@ -1,0 +1,10 @@
+=== LOADS ===
+in-cabin levels: load_case_medical 3718->2000, load_fishbox 5840->2000, load_tote 2392->2392, load_tub 4070->2000, load_crate_samples 6576->2000, load_can_steel 4382->2000, load_bag_cement 844->844, load_generator 26419->2049, load_suitcase 8237->2000, load_lifejacket 8968->2000
+  14 props (89730 tris as-is), 26 levels, 25 catalogue items, 13 sources
+GATE LOADS: PASS
+
+──────── summary ────────
+LOADS     PASS     0.3 s
+total              0.3 s
+
+BATTERY: PASS
