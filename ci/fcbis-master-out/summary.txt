@@ -1,7 +1,12 @@
-RUNNING fcbis-master
+DONE ALL PASS fcbis-master
 JOB fcbis-master
 HEAD ce7636468e6acb76b3c16ed87f6852cbd6f9243d
 node v22.23.5 nproc 4 start 2026-12-29T07:24:33Z
+end 2026-12-29T07:29:32Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FRAMECOST | exit 0 | 295 s | GATE FRAMECOST: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
