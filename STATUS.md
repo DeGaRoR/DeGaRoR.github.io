@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T17:16:38Z
+2026-12-29T17:17:04Z
 RUNNING: idle
-QUEUE PLACES: 1 floatcraft-1 RUNNING since 17:00:42Z (A0 REDS gap job, 814bce2a81, FLOATBITS 27,58, node, ~1600 s) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-surfid-4d DONE 06:02Z (A0 REDS): run4d exit 0, 3 profiles exit 0; low50 HOME hash = A's (a1ee7f2261), marker low50 present; core restored; 0 ERROR (0afc9c5aee)
 surf3-1 STOPPED 06:18Z (A0 REDS: superseded, surf-3 rebased); PROBE + 2 NEGs ERROR (probe stack overflow on A and B), TRAJ IDENTICAL 5/5, PROFILE exit 0; gates not finished
 ptmemo-1a DONE 07:01Z (A0 REDS): COMMITHYGIENE PASS, build 0, COVERBLOCKS PASS (711 s); run.sh exit 1, its summary DONE ALL PASS (c65a7cfb9c)
 c28-2 DONE 10:02Z (A0 REDS release count, lines 1-9): PASS 7 / FAIL 1 (DMGSCAR 2 of 111) / NV 0 (4c07b53e4c)
@@ -56,3 +55,4 @@ grassvals-2c DONE 13:01Z (A0 REDS, World-rocks): DONE ALL PASS (build, 8 gates, 
 surf4-door DONE 14:15Z (A0 REDS): DONE ALL PASS (build, COMMITHYGIENE, REGGRID 66 s, extra) (9a42a87386)
 surf4-door2 DONE 14:17Z (A0 REDS): DONE ALL PASS (build, COMMITHYGIENE, REGGRID 72 s, extra) (cb845039e7)
 ws784-6-diag DONE 16:56Z (A0 REDS gap job): build 0, diag 0, DIAG DONE (1975df42d3)
+floatcraft-1 DONE 17:17Z (A0 REDS gap job): build 0; FLOATBITS 27,58 exit 1, GATE FLOATBITS: FAIL; LOADED rows: list:27 0 objects ok, list:58 2 objects FAIL (b7687c66ec)
