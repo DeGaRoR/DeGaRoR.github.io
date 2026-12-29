@@ -1270,6 +1270,11 @@ const WATER = (() => {
     // reflection, the floatplane's identical, HOME's taxi 239 -> 0 captures; app.js sets it, ?mirdots=0 or ?mirown=0 turns it off; the node page keeps it off): a capture only for the water that can read it - THE WATER
     // THAT READS THE CAPTURE, below. ownS: the seconds its last capture outlives the water, and the seconds a new one takes to come in
     own: false, ownS: 0.25, ownK: 1, ownSkip: 0, ownOff: false,
+    // THE WATER IN VIEW (A0 29 Dec: the mirror captured with the pond off screen): over a lake, a capture only while a lake that READS it (within
+    // OWN_M of the plane) is in the camera's frustum; a lake NEWLY in frame captures at once (fresh in its first picture, no fade); in frame, it is
+    // skipped only once an answered frame since its entry says that water drew no pixel (behind a hill, a hangar) - in doubt, a capture. The sea's
+    // plane is today's. nearOut / nearHid / nearIn: the pictures skipped out of frame / hidden, the entries. ?mirnear=1 = on (a measuring build)
+    near: false, nearOut: 0, nearHid: 0, nearIn: 0,
     // dots (?mirdots=1, with own; ON BY DEFAULT ON A REAL PAGE since 14 Dec, as own: ?mirdots=0 is the kill switch of both): no capture for a few dots of water - A FEW DOTS OF WATER, below.
     // dotsShare: the share of the canvas one grid point stands for; dotsS: the seconds its mean looks back over
     dots: false, dotsShare: 0.001, dotsS: 1, dotsSkip: 0,
@@ -1363,7 +1368,8 @@ const WATER = (() => {
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
     { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }
-    MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
+    MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S);
+    MIR.near = /[?&]mirnear=1(?:&|$)/.test(S); }   // THE WATER IN VIEW (a measuring build: off)
   let DOTS_PROG = null;   // (the grid's test is in the water's program only on a page that wants it: resolved at the first water material, after app.js's
   // real-page default - 14 Dec - set MIR.dots; null until then reads as off)
   // G2620 THE PRE-EXPOSURE: a capture holds the radiance of the P it was taken at - a switch re-captures at once
@@ -1507,6 +1513,24 @@ const WATER = (() => {
     MIR.ownSkip++; if (MIR.t - MIR.lastT > MIR.ownS) MIR.ownOff = true;
     return false;
   }
+  // THE WATER IN VIEW (see MIR.near): true = capture. The lakes within reach of the plane are the OWN groups (bit 2 of the answer), their boxes
+  // the drawn surfaces (lakeQuads, 2 m round); the frustum is this picture's, so a turn of the head back is caught with no lag
+  const NEAR = { fr: null, m: null, box: null, inPrev: false, enter: -1 };
+  function nearFrame(camera, waterY) {
+    const any = waterSeen();   // (the poll and the frame's count, as without the switch)
+    if (!OWN.quads || !T3) return !(MIR.last && !any);
+    ownGroups(MIR.planeT === null ? waterY : MIR.planeT); if (OWN.T === null) return !(MIR.last && !any);   // (no lake mesh to group: as without the switch)
+    const N = NEAR; if (!N.fr) { N.fr = new T3.Frustum(); N.m = new T3.Matrix4(); N.box = new T3.Box3(); }
+    camera.updateMatrixWorld(); N.m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); N.fr.setFromProjectionMatrix(N.m);
+    let inF = false; for (const qd of OWN.quads) { if (Math.abs(qd.y - OWN.T) >= OWN_M) continue;
+      N.box.min.set(qd.x0 - 2, qd.y - 1, qd.z0 - 2); N.box.max.set(qd.x1 + 2, qd.y + 1, qd.z1 + 2); if (N.fr.intersectsBox(N.box)) { inF = true; break; } }
+    const river = any && !seenDoubt() && !!(seen.mask & 8);   // (a river reads any plane's capture: as without the switch)
+    if (!inF && !river) { N.inPrev = false; if (MIR.last) { MIR.nearOut++; return false; } return true; }
+    if (inF && !N.inPrev) { N.inPrev = true; N.enter = seen.frame; MIR.nearIn++; return true; }   // newly in frame: at once
+    if (!MIR.last || !seenOk() || seenDoubt() || seen.lastAnswered <= N.enter || (any && ownNeed(seen.mask, waterY))) return true;
+    MIR.nearHid++; if (MIR.t - MIR.lastT > MIR.ownS) U.uWMirror4.value.x = 0;   // (hidden a while: a sliver that comes out shows the sky till the next picture, never a stale capture)
+    return false;
+  }
   // ringLandDist(eye, isLand): the eye's distance to the nearest land, out to MIR.ringD1 (Infinity past it) - 32 headings in 25 m
   // steps, cached until the eye has moved 40 m or 0.5 s went by (the weight it feeds is smooth over 300 m: a stale metre is nothing)
   const ringTmp = { at: null, t: -1e9 };
@@ -1642,6 +1666,7 @@ const WATER = (() => {
     // (G2830) no water in the newest answered frame: no capture (the last one stays bound, its texture and its matrix together)
     const pos = camera.position, q = camera.quaternion;
     if (live && MIR.own) { if (!ownFrame(pos, q, waterY)) { if (MIR.ownOff) U.uWMirror4.value.x = 0; return false; } }   // (?mirown=1)
+    else if (live && MIR.near && MIR.lake) { MIR.ownK = 1; if (!nearFrame(camera, waterY)) return false; }   // (THE WATER IN VIEW)
     else { MIR.ownK = 1; const vis = live ? waterSeen() : true; if (live && MIR.last && !vis) { MIR.skipped++; return false; } }
     const wK = MIR.w * MIR.ownK;
     let due = live || !MIR.last;
