@@ -4,3 +4,10 @@
 -- WORKER-2: part 3 end 2026-12-28T22:47:03Z; HEAD 2d04b3e33a56a054f9b49bdefd59bb1b5e1e0419 (checked = 2d04b3e33a56a054f9b49bdefd59bb1b5e1e0419); fresh env -i shell from the repo root; the parts are in w2_parts/; OOM kills: 0
 -- WORKER-2: part 4 end 2026-12-28T23:03:37Z; HEAD 2d04b3e33a56a054f9b49bdefd59bb1b5e1e0419 (checked = 2d04b3e33a56a054f9b49bdefd59bb1b5e1e0419); fresh env -i shell from the repo root; the parts are in w2_parts/; OOM kills: 0
 -- WORKER-2: part 5 end 2026-12-29T00:09:34Z; HEAD 2d04b3e33a56a054f9b49bdefd59bb1b5e1e0419 (checked = 2d04b3e33a56a054f9b49bdefd59bb1b5e1e0419); fresh env -i shell from the repo root; the parts are in w2_parts/; OOM kills: 0
+-- WORKER-2 reading (deform-obstarm, FAIL, fails 3):
+   * eqv: base build rc 0, cand build rc 0; every eqv shard rc 0 (base, cand, ctl 4 x ~113 lines; mut 4 x ~24).
+   * base/control: IDENTICAL (as it must be). cand/mutant: DIFFER (the mutant bites).
+   * base/cand: DIFFER. 4 rows outside nearcar (a breach by the script's rule): ls4 cert crashcar, spitfire_wip raw crashcar, spitfire_wip cert crashcar, blue_plane_4 cert crashcar (yields and breaks change; for two, not the same up to the first break). 1 nearcar row (ruckus cert nearcar: y 19 -> 0), a pure loss of yields (allowed).
+   * gates A: COMMITHYGIENE, OBSTACLE, ARMLOAD, RESTCAREFUL, HANGAR PASS. TREEHIT: THROW, NO VERDICT (no GATE line): "ReferenceError: v2 is not defined at trunkFrame (tools/flight_core.js:20418:45)" from step (23685). DMGNOSE: FAIL per run_gates' row, no GATE verdict line: its child runs die on the same ReferenceError (21 rows "the child ... ran:"), plus one "TypeError: Cannot read properties of undefined (reading 'U')".
+   * gates B: TREECRASH FAIL x3 shards (its ensembles: "16 members failed" at flight_core.js:23685, the same v2 ReferenceError, 4 times); STANDYIELD PASS x4 shards.
+   * So the candidate's trunkFrame reads a v2 it never declares (the code at flight_core.js:20418 near "propTrunk(Math.sqrt(v2) * dtFrame)"): every flight that reaches a tree trunk throws.
