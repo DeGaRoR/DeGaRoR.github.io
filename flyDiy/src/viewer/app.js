@@ -19712,6 +19712,10 @@
     // G1442 (GARAGE-INSTANT): a drag's PREVIEW tick keeps the orbit's centre (the box walks every part - the
     // crew's skinned meshes pose every vertex - ~10-15 ms a tick); the settle build re-centres it
     if (window.CAGE_UI && window.CAGE_UI.previewTick) return;
+    // WS-752: the build's chain fitted the nose tank where the mount stood before this placing (an old card's first build
+    // pitches and lifts it - samebits-2: the camel's and the pc6 skis' two builds a tank step apart): fitted again where it
+    // stands now, on a settle build only (a change that leaves the stance pays one matrix compare)
+    if (window.CAGE_ENERGY && window.CAGE_ENERGY.mountMoved) window.CAGE_ENERGY.mountMoved();
     const bb = new THREE.Box3().setFromObject(edSitP);
     if (isFinite(bb.min.x) && isFinite(bb.max.x))
       bb.getCenter(edTarget);
