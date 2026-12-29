@@ -5,3 +5,4 @@
 17:46:51 diag cure pa28 exit 0
 17:56:24 diag master pa28 exit 0
 18:01:14 diag cure dc3 exit 0
+18:06:00 diag master dc3 exit 0
