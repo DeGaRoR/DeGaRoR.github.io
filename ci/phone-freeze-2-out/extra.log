@@ -1,0 +1,11 @@
+src/viewer/app.js OK
+src/viewer/flight_recorder.js OK
+src/viewer/profile.js OK
+src/viewer/storage.js OK
+src/viewer/welcome.js OK
+tools/_backguard_check.js OK
+tools/_bootlift_check.js OK
+tools/_glloss_check.js OK
+tools/_pagepin_check.js OK
+tools/_wakelock_check.js OK
+tools/run_gates.js OK
