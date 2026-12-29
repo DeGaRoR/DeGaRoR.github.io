@@ -6,4 +6,6 @@ node v22.24.0 nproc 4 start 2026-12-29T12:01:30Z
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 PATCHWORKER | exit 0 | 643 s | GATE PATCHWORKER: PASS;
+STRIPINC | exit 0 | 573 s | GATE STRIPINC: PASS;
+ROADLOD | exit 0 | 2 s | GATE ROADLOD: PASS;
 == FAIL rows, word for word
