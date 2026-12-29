@@ -1,1 +1,7 @@
-RUNNING since 2026-12-29T01:28:16Z (WORKER-5)
+RUNNING ws785-2c
+JOB ws785-2c
+HEAD 0c565f69e7c9b8309dccef2fd3e1a960fba18dae
+node v22.23.5 nproc 4 start 2026-12-29T01:28:46Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
