@@ -1,0 +1,13 @@
+RUNNING pacetrap-2
+JOB pacetrap-2
+HEAD 0931c0a73e178e300710c9c0db1bd150cd36e860
+node v22.23.5 nproc 4 start 2026-12-29T09:14:22Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+PACETRAP | exit 0 | 0 s | GATE PACETRAP: PASS;
+EVENWAIT | exit 0 | 0 s | GATE EVENWAIT: PASS;
+PACE | exit 0 | 0 s | GATE PACE: PASS;
+STEADY20 | exit 0 | 0 s | GATE STEADY20: PASS;
+FLIGHTREC | exit 0 | 2 s | GATE FLIGHTREC: PASS;
+== FAIL rows, word for word
