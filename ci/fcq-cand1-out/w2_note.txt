@@ -1,1 +1,8 @@
 -- WORKER-2: HEAD dc75c9c60cb34df934144a07c7bb803316a5ecf9 (checked = dc75c9c60cb34df934144a07c7bb803316a5ecf9); fresh env -i shell from the repo root; the build not committed; end 2026-12-29T07:18:42Z; OOM kills: 0
+-- WORKER-2 reading (fcq-cand1): the head line 'DONE ALL PASS' reads only verdicts.txt (COMMITHYGIENE, BUILD, EXTRA exit 0); the five FRAMECOST runs are in extra.log / fc_q*.log:
+   q1 FRAMECOST_QUERY=[] 06:54:11 GATE FRAMECOST: FAIL (4)
+   q2 FRAMECOST_QUERY=[plantahead=0] 06:59:10 GATE FRAMECOST: PASS
+   q3 FRAMECOST_QUERY=[bedtab=0&ptmemo=0&meshpool=0] 07:04:03 GATE FRAMECOST: FAIL (4)
+   q4 FRAMECOST_QUERY=[mirreach=0&mirkeep=0] 07:08:49 GATE FRAMECOST: FAIL (4)
+   q5 FRAMECOST_QUERY=[plantahead=0&bedtab=0&ptmemo=0&meshpool=0&mirreach=0&mirk GATE FRAMECOST: PASS
+   q1 and q3/q4 FAIL rows: the texSubImage2D bytes/grow rows of the cub and the cessna taxi (as fcbis-cand1); every run with plantahead=0 (q2, q5) PASS.
