@@ -19,3 +19,7 @@ GATE DMGSCAR (358 s, 3 builds, the certificate stamped)
 GATE DMGSCAR: FAIL (2 of 111)
 DMGSCAR   FAIL   718.1 s
 == line 6 start 00:20:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ULTRALIGHT
+   line 6 exit 0 00:30:59
+GATE ULTRALIGHT: PASS
+ULTRALIGHT PASS   629.9 s
+== line 7 start 00:30:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
