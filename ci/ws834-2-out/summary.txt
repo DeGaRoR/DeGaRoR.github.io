@@ -1,9 +1,30 @@
-RUNNING ws834-2
+DONE ALL PASS ws834-2
 JOB ws834-2
 HEAD f9fcdb62a407352cdd72e2e810c9cb20d098db78
 node v22.23.5 nproc 4 start 2026-12-29T07:15:13Z
+end 2026-12-29T07:16:44Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 NEWPLANE | exit 0 | 63 s | GATE NEWPLANE: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+_newplane_check.js OK
+== NEWPLANE --selftest
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     selftest: a pusher allowed on a lofted body goes red
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     selftest: the aero nose with four rings goes red
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     selftest: a turbine without a cowl preset goes red
+           N4 - cards whose disc strikes the wing, greyed by the user's call: pusherPod:wing=high; mw5:engArch=wingTop
+           authored cards outside the chooser (kept as cards): chinook:wing=high/gear=tail; spitfire:engType=vee; roadster:engType=vee; archaeopteryx:wing=high/gear=mono
+  ok     selftest: an archetype unreachable goes red
+  ok     selftest: the 8 s counted on the wall clock (WS-450b / WS-834: a slow start) goes red
+  ok     selftest: the chooser over a standing aeroplane (WS-834: no empty-stand rule) goes red
+GATE NEWPLANE SELFTEST: PASS
+selftest exit 0
