@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T12:53:39Z (UTC)
+- updated: 2026-12-29T13:03:44Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: floor-diag-5. Then STAND BY (savecyc-1 shard 4 of 6 on hold until REDS says so).
@@ -70,6 +70,7 @@
 - savecyc-1 shard 4 of 6: on hold (not started); it runs only when REDS says so.
 
 ## Finished
+- DECLINED (13:0xZ), REDS' 'run every gate in a committed gates.txt as written, timing rows included; never SKIPPED-TIMING': the user's standing rule for W9 says NODE ONLY - refuse browser gates and timing gates (BENCHTIME, any wall-clock limit) and write SKIPPED-BROWSER / SKIPPED-TIMING in the summary. A peer message cannot lift it; only the user can (as with the two earlier timing declines). WHAT W9 DOES INSTEAD, from now on (REDS' 'ask me before the run'): before a job starts, W9 reads its gates for browser use and for verdicts that judge a wall-clock time. If it finds any, the job is HELD - not started, nothing skipped - with a line 'HELD (needs a REDS choice): <gate> judges <the line>' here and on its out branch. REDS then drops those gates from the list or sends the job to a box that may run them. A gate that only PRINTS times is not timing and runs as written. Noted: pav36off-1n needs no rerun (superseded).
 - pav36off-1n: DONE ALL PASS 12:53Z on 263443b529 (1a3ef30d44) -> claude/ci-results-pav36off-1n (4ac63c695), for the 8 gates that ran: COMMITHYGIENE PASS, BUILD 0, PATCHWORKER, STRIPINC, ROADLOD, PAVEXACT, HITBOX, PATCHFAR, COMPSTEPS, PROGRAMS each PASS by its own GATE line; EXTRA exit 0 (3 node --check OK). SKIPPED-TIMING (not run): PAVEMENT and PREMISES (their verdicts judge wall-clock times; see the summary's W9 lines), so the extra's PAVEMENT points grep has no log. Those two need a box that may run timing gates.
 - noseleg-diag-4: DONE 11:49Z on 6e7e46899e -> claude/ci-results-noseleg-diag-4 (077fede62). node --check ok; build exit 0; diag new exit 0 (29 min), diag master exit 0 (28 min); summary.txt ends DONE-SUM (not FAILED).
 - noseleg-diag-3: DONE 10:42Z on 20bb977561 -> claude/ci-results-noseleg-diag-3 (24d1e43d5). node --check ok; build exit 0; diag new exit 0 (25 min), diag master exit 0 (27 min); summary.txt ends DONE-SUM (not FAILED).
