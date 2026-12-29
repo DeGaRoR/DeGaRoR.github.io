@@ -14,3 +14,8 @@ GATE CRASHCAM
 GATE CRASHCAM: PASS
 CRASHCAM  PASS     0.8 s
 == line 5 start 04:19:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPAGEW
+   line 5 exit 0 04:23:26
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+GATE DMGPAGEW: PASS
+DMGPAGEW  PASS   264.2 s
+== line 6 start 04:23:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLYTANK
