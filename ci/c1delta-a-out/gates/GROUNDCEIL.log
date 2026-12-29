@@ -1,0 +1,37 @@
+=== GROUNDCEIL ===
+PASS the raster on in one world, off in the other
+PASS raster on: the ceiling bounds the ground: 1737 boxes, 4331099 points, 0 above it
+PASS raster on: the bound lowered by 1 cm is red on 321 boxes (the check sees a centimetre)
+PASS raster on: the new ceiling is never above the old one (1334 boxes lower, 403 the same)
+PASS raster on: the tight ceiling is lower on 1334 of 1737 boxes
+PASS raster off: the ceiling bounds the ground: 1737 boxes, 4331099 points, 0 above it
+PASS raster off: the bound lowered by 1 cm is red on 165 boxes (the check sees a centimetre)
+PASS raster off: the new ceiling is never above the old one (0 boxes lower, 1737 the same)
+PASS raster off: the ceiling is the old one to the bit on every box (nothing changes off the raster)
+PASS w15, a C172's box along the strip: the ceiling over the ground median 0.27 m (the old 3.65 m), at most 0.59 m
+PASS every bush strip's stoneMax bounds its stones: 26 strips, the tallest sampled 0.174 m, 0 over
+PASS a C172 at w15, raster on, 700 frames (stand + taxi): the cg every 10 frames and every node at the end the same bits with the tight ceiling as with the old (0 differ; cg 1109.9688, 281.3597, -9084.5274)
+PASS and it reads the ground less: 338850 node reads against 7003784 (5 %), 8013 ms against 14573 ms
+PASS a C172 at w15: full power, lift-off (frame 1397, 31.1 m/s), the throttle closed, touchdown (frame 1552, 29.7 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low: leaves it at frame 1844; the skip at the ceiling itself, no 3 cm: the same)
+PASS a Cub on skis at tw_ski: full power, lift-off (frame 944, 19.4 m/s), the throttle closed, touchdown (frame 1153, 20.2 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low, the skis never skipped: the same)
+PASS a C172 on w21, its wear at 2.5: rolled 738 m over the worn strip (no lift-off asked), full power, lift-off (frame 2154, 30.2 m/s), the throttle closed, touchdown (frame 2314, 29.0 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low, the tyres on the rough strip cams never skipped: the same)
+PASS the deliberately low bound (the skip 0.5 m under the ceiling) leaves the exact flight in 1 of the 1 cases whose tyres the skip can reach (the comparison is live)
+     (the skip at the ceiling with no 3 cm margin, the first version, on the first case: the same)
+     (ground reads and ms, the ceiling / the exact ground: a C172 at w15 1134143/0 reads, 18617/51655 ms; a Cub on skis at tw_ski 4185035/0 reads, 9608/16632 ms; a C172 on w21, its wear at 2.5 5351048/0 reads, 33821/104761 ms)
+PASS the wear at 2.5 and at 0.3 (w18, w7): 38400 points, 0 above the ceiling
+PASS hMaxRect: the lattice's ceiling only under the raster, the lower of the two, the off switch first
+PASS FLYDIY_GROUNDCEIL=0 (node) / FLYDIY_GROUNDCEIL = 0 (a page) turn it off
+PASS the solver: the skip 3 cm over the ceiling, never a ski node nor a tyre on the rough strip's cams
+PASS the world: the wear margin is the live scales' own, never under 0.35
+PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rockIn gives (0.07 + 0.2)
+(544.9 s)
+GATE GROUNDCEIL: PASS
+
+──────── summary ────────
+GROUNDCEIL PASS   545.3 s
+total            545.3 s
+
+BATTERY: PASS
