@@ -1,3 +1,5 @@
 RUNNING ws784-4-diag (W3; the job's own exit.txt below)
 HEAD d4093944ff189e064b68eb8014ca2d43c869279d
 build 0
+diag 0
+ALL DONE 2026-12-29T05:26:42Z

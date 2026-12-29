@@ -1,1 +1,191 @@
 list:27 Ultralight twin on floats  (builds/candidates/build_v7_ultralight_2026-09-05_floats.json)
+    loaded build 1 -> 2: 617 objects differ (of 683/683) {"matrix":598,"matrix+geo":19}  station 1.2084903852159634/-0.4570503215517262 (one-step (moving 1.12e-2 m)) -> 1.2067676690110822/-0.4573535288071505 (one-step (moving 1.72e-3 m))
+      #0 matrix
+        A Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11926,0,1 #  # 
+        B Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 #  # 
+      #1 matrix
+        A Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,1.11926,0,1 # 8787:22320:21311.38739:85249.26204:804958725:aCav,aStruct,normal,position:0/3264/0;3264/8928/1;12192/2064/2;14256/168/3;14424/7248/4;21672/648/5 # MeshPhysicalMaterial||a12f07|000000|1|f
+        B Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,1.11957,0,1 # 8787:22320:21311.38739:85249.26204:804958725:aCav,aStruct,normal,position:0/3264/0;3264/8928/1;12192/2064/2;14256/168/3;14424/7248/4;21672/648/5 # MeshPhysicalMaterial||a12f07|000000|1|f
+      #2 matrix
+        A Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11926,0,1 #  # 
+        B Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 #  # 
+      #3 matrix
+        A Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11926,0,1 #  # 
+        B Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 #  # 
+      #4 matrix
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11926,0,1 # 1012:5808:1661.66731:6654.60342:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtl
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 # 1012:5808:1661.66731:6654.60342:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtl
+      #5 matrix
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11926,0,1 # 808:4824:1379.09004:5514.38466:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 # 808:4824:1379.09004:5514.38466:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+      #6 matrix
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11926,0,1 # 340:1992:595.21338:2382.3666:2358845:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{va
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 # 340:1992:595.21338:2382.3666:2358845:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{va
+      #7 matrix
+        A Group # edCtl # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11926,0,1 #  # 
+        B Group # edCtl # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 #  # 
+    loaded build 2 -> 3: 617 objects differ (of 683/683) {"matrix":317,"matrix+mat":281,"matrix+geo+mat":19}  station 1.2067676690110822/-0.4573535288071505 (one-step (moving 1.72e-3 m)) -> 1.2064541557871107/-0.45740870880946927 (fixpoint g 0.1540)
+      #0 matrix
+        A Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 #  # 
+        B Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 #  # 
+      #1 matrix+mat
+        A Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,1.11957,0,1 # 8787:22320:21311.38739:85249.26204:804958725:aCav,aStruct,normal,position:0/3264/0;3264/8928/1;12192/2064/2;14256/168/3;14424/7248/4;21672/648/5 # MeshPhysicalMaterial||a12f07|000000|1|f
+        B Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,1.11962,0,1 # 8787:22320:21311.38739:85249.26204:804958725:aCav,aStruct,normal,position:0/3264/0;3264/8928/1;12192/2064/2;14256/168/3;14424/7248/4;21672/648/5 # MeshPhysicalMaterial||a12f07|000000|1|f
+      #2 matrix
+        A Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 #  # 
+        B Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 #  # 
+      #3 matrix
+        A Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 #  # 
+        B Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 #  # 
+      #4 matrix+mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 # 1012:5808:1661.66731:6654.60342:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtl
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 1012:5808:1661.66731:6654.60342:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtl
+      #5 matrix+mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 # 808:4824:1379.09004:5514.38466:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 808:4824:1379.09004:5514.38466:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+      #6 matrix+mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 # 340:1992:595.21338:2382.3666:2358845:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{va
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 340:1992:595.21338:2382.3666:2358845:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{va
+      #7 matrix
+        A Group # edCtl # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11957,0,1 #  # 
+        B Group # edCtl # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 #  # 
+    loaded build 3 -> 4: 300 objects differ (of 683/683) {"mat":300}  station 1.2064541557871107/-0.45740870880946927 (fixpoint g 0.1540) -> 1.2064541557871107/-0.45740870880946927 (settled)
+      #1 mat
+        A Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,1.11962,0,1 # 8787:22320:21311.38739:85249.26204:804958725:aCav,aStruct,normal,position:0/3264/0;3264/8928/1;12192/2064/2;14256/168/3;14424/7248/4;21672/648/5 # MeshPhysicalMaterial||a12f07|000000|1|f
+        B Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,1.11962,0,1 # 8787:22320:21311.38739:85249.26204:804958725:aCav,aStruct,normal,position:0/3264/0;3264/8928/1;12192/2064/2;14256/168/3;14424/7248/4;21672/648/5 # MeshPhysicalMaterial||a12f07|000000|1|f
+      #4 mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 1012:5808:1661.66731:6654.60342:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtl
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 1012:5808:1661.66731:6654.60342:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtl
+      #5 mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 808:4824:1379.09004:5514.38466:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 808:4824:1379.09004:5514.38466:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+      #6 mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 340:1992:595.21338:2382.3666:2358845:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{va
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 340:1992:595.21338:2382.3666:2358845:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{va
+      #9 mat
+        A Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 70:384:126.93122:507.26477:95972:aCav,normal,position: # MeshPhysicalMaterial||8e949a|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::409
+        B Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 70:384:126.93122:507.26477:95972:aCav,normal,position: # MeshPhysicalMaterial||8e949a|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex::409
+      #10 mat
+        A Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 198:1032:357.87321:1434.80958:697721:aCav,normal,position: # MeshPhysicalMaterial||dfe5ec|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex:
+        B Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 198:1032:357.87321:1434.80958:697721:aCav,normal,position: # MeshPhysicalMaterial||dfe5ec|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex:
+      #12 mat
+        A Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.53731,0,1 # 136:708:2.23699:8.97516:316541:aCav,normal,position: # MeshPhysicalMaterial||8e949a|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex
+        B Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.53731,0,1 # 136:708:2.23699:8.97516:316541:aCav,normal,position: # MeshPhysicalMaterial||8e949a|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex
+      #13 mat
+        A Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.53731,0,1 # 40:120:6.81723:27.58284:16057:aCav,normal,position: # MeshPhysicalMaterial||6f7a86|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex:
+        B Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.53731,0,1 # 40:120:6.81723:27.58284:16057:aCav,normal,position: # MeshPhysicalMaterial||6f7a86|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{value:tex:
+    loaded build 4 -> 5: 0 objects differ (of 683/683) {}  station 1.2064541557871107/-0.45740870880946927 (settled) -> 1.2064541557871107/-0.45740870880946927 (not published again)
+    loaded build 5 -> 6: 0 objects differ (of 683/683) {}  station 1.2064541557871107/-0.45740870880946927 (not published again) -> 1.2064541557871107/-0.45740870880946927 (not published again)
+    loaded build 6 -> 7: 0 objects differ (of 683/683) {}  station 1.2064541557871107/-0.45740870880946927 (not published again) -> 1.2064541557871107/-0.45740870880946927 (not published again)
+list:58 PC-6 on Wiplines  (builds/candidates/pc6_floats_2026-11-13.json)
+    loaded build 1 -> 2: 802 objects differ (of 868/868) {"matrix":761,"matrix+geo":39,"matrix+geo+mat":2}  station 0.8726044344156869/-1.751833026985709 (one-step (moving 1.57e-2 m)) -> 0.8697810231185263/-1.7518569528859829 (one-step (moving 2.82e-3 m))
+      #0 matrix
+        A Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86451,0,1 #  # 
+        B Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 #  # 
+      #1 matrix
+        A Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86451,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8;
+        B Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86453,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8;
+      #2 matrix
+        A Mesh #  # true # -1 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86451,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8
+        B Mesh #  # true # -1 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86453,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8
+      #3 matrix
+        A Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86451,0,1 #  # 
+        B Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 #  # 
+      #4 matrix
+        A Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86451,0,1 #  # 
+        B Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 #  # 
+      #5 matrix
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86451,0,1 # 1012:5808:1919.71702:7687.8946:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtla
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 # 1012:5808:1919.71702:7687.8946:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtla
+      #6 matrix
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86451,0,1 # 808:4824:1585.46143:6340.09023:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 # 808:4824:1585.46143:6340.09023:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+      #7 matrix
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86451,0,1 # 360:2112:720.71468:2881.82612:2646524:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{v
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 # 360:2112:720.71468:2881.82612:2646524:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{v
+    loaded build 2 -> 3: 684 objects differ (of 868/868) {"matrix":277,"matrix+mat":233,"mat":133,"geo+mat":1,"matrix+geo+mat":40}  station 0.8697810231185263/-1.7518569528859829 (one-step (moving 2.82e-3 m)) -> 0.8691623345819046/-1.7518621957212164 (fixpoint g 0.1797)
+      #0 matrix
+        A Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 #  # 
+        B Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 #  # 
+      #1 matrix+mat
+        A Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86453,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8;
+        B Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86454,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8;
+      #2 matrix+mat
+        A Mesh #  # true # -1 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86453,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8
+        B Mesh #  # true # -1 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86454,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8
+      #3 matrix
+        A Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 #  # 
+        B Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 #  # 
+      #4 matrix
+        A Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 #  # 
+        B Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 #  # 
+      #5 matrix+mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 # 1012:5808:1919.71702:7687.8946:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtla
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1012:5808:1919.71702:7687.8946:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtla
+      #6 matrix+mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 # 808:4824:1585.46143:6340.09023:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 808:4824:1585.46143:6340.09023:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+      #7 matrix+mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86453,0,1 # 360:2112:720.71468:2881.82612:2646524:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{v
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 360:2112:720.71468:2881.82612:2646524:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{v
+    loaded build 3 -> 4: 407 objects differ (of 868/868) {"mat":407}  station 0.8691623345819046/-1.7518621957212164 (fixpoint g 0.1797) -> 0.8691623345819046/-1.7518621957212164 (settled)
+      #1 mat
+        A Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86454,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8;
+        B Mesh #  # true # 0 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86454,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8;
+      #2 mat
+        A Mesh #  # true # -1 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86454,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8
+        B Mesh #  # true # -1 # 0,0,0.745,0,0,0.745,0,0,-0.745,0,0,0,0,2.86454,0,1 # 62360:185760:32584.95017:130512.83184:450502343:aCav,aStruct,normal,position:0/2748/0;2748/4056/1;6804/576/2;7380/9816/3;17196/1866/4;19062/2112/5;21174/1344/6;22518/4074/7;26592/1344/8
+      #5 mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1012:5808:1919.71702:7687.8946:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtla
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1012:5808:1919.71702:7687.8946:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtla
+      #6 mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 808:4824:1585.46143:6340.09023:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 808:4824:1585.46143:6340.09023:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+      #7 mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 360:2112:720.71468:2881.82612:2646524:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{v
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 360:2112:720.71468:2881.82612:2646524:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{v
+      #9 mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1012:5808:1454.19702:5826.27462:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtl
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1012:5808:1454.19702:5826.27462:20400935:aCav,normal,position: # MeshPhysicalMaterial||4a5056|000000|1|false|2|true|true|false|0|true|0.1|0.28|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtl
+      #10 mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 808:4824:1213.78143:4853.37024:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 808:4824:1213.78143:4853.37024:13638081:aCav,normal,position: # MeshPhysicalMaterial||7a4f33|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:
+      #11 mat
+        A Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 360:2112:555.11468:2219.42612:2646524:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{v
+        B Mesh # edSeatMesh # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 360:2112:555.11468:2219.42612:2646524:aCav,normal,position: # MeshPhysicalMaterial||d8cdb6|000000|1|false|2|true|true|false|0|true|0|0.52|0|{"STANDARD":"","PHYSICAL":""}||{aeroD:{tAtlas:{v
+    loaded build 4 -> 5: 2 objects differ (of 868/868) {"mat":2}  station 0.8691623345819046/-1.7518621957212164 (settled) -> 0.8691623345819046/-1.7518621957212164 (not published again)
+      #714 mat
+        A Mesh # edFloatWellR # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:-3098.652:-12383.73485:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTe
+        B Mesh # edFloatWellR # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:-3098.652:-12383.73485:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTe
+      #733 mat
+        A Mesh # edFloatWellL # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:969.74797:3887.06502:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTest
+        B Mesh # edFloatWellL # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:969.74797:3887.06502:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTest
+    loaded build 5 -> 6: 2 objects differ (of 868/868) {"mat":2}  station 0.8691623345819046/-1.7518621957212164 (not published again) -> 0.8691623345819046/-1.7518621957212164 (not published again)
+      #714 mat
+        A Mesh # edFloatWellR # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:-3098.652:-12383.73485:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTe
+        B Mesh # edFloatWellR # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:-3098.652:-12383.73485:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTe
+      #733 mat
+        A Mesh # edFloatWellL # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:969.74797:3887.06502:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTest
+        B Mesh # edFloatWellL # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:969.74797:3887.06502:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTest
+    loaded build 6 -> 7: 2 objects differ (of 868/868) {"mat":2}  station 0.8691623345819046/-1.7518621957212164 (not published again) -> 0.8691623345819046/-1.7518621957212164 (not published again)
+      #714 mat
+        A Mesh # edFloatWellR # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:-3098.652:-12383.73485:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTe
+        B Mesh # edFloatWellR # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:-3098.652:-12383.73485:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTe
+      #733 mat
+        A Mesh # edFloatWellL # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:969.74797:3887.06502:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTest
+        B Mesh # edFloatWellL # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 1453:3630:969.74797:3887.06502:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTest
+    edited TWICE A -> A2: 2 objects differ (of 870/870) {"mat":2}  station 0.8069424698481451/-1.7522196471922247 (canon) -> 0.8069424698481451/-1.7522196471922247 (canon)
+      #716 mat
+        A Mesh # edFloatWellR # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.8649,0,1 # 1453:3630:-3008.76608:-12024.18976:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaT
+        B Mesh # edFloatWellR # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.8649,0,1 # 1453:3630:-3008.76608:-12024.18976:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaT
+      #735 mat
+        A Mesh # edFloatWellL # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.8649,0,1 # 1453:3630:1059.63389:4246.61012:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTest
+        B Mesh # edFloatWellL # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.8649,0,1 # 1453:3630:1059.63389:4246.61012:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTest
+    edited A2 -> A3: 2 objects differ (of 870/870) {"mat":2}  station 0.8069424698481451/-1.7522196471922247 (canon) -> 0.8069424698481451/-1.7522196471922247 (canon)
+      #716 mat
+        A Mesh # edFloatWellR # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.8649,0,1 # 1453:3630:-3008.76608:-12024.18976:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaT
+        B Mesh # edFloatWellR # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.8649,0,1 # 1453:3630:-3008.76608:-12024.18976:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaT
+      #735 mat
+        A Mesh # edFloatWellL # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.8649,0,1 # 1453:3630:1059.63389:4246.61012:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTest
+        B Mesh # edFloatWellL # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.8649,0,1 # 1453:3630:1059.63389:4246.61012:18847388:normal,position: # MeshStandardMaterial||55585c|000000|1|false|2|true|true|false|0|true|0|0.85|0|{"STANDARD":""}||{cageUni:1,cageUniOf:{_alphaTest
+DIAG DONE
