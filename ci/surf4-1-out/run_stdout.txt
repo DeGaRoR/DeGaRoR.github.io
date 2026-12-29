@@ -144,3 +144,17 @@ TOW       FAIL   307.1 s  [3 shards]
 TRAILER   PASS   204.6 s
 VEHICLE   PASS     8.9 s
 WATERRAMP PASS    59.2 s
+gates B exit 1
+== reds on A (TAXICLEAR,TOW), the same gates on B:
+TAXICLEAR FAIL   757.4 s  [4 shards]
+TOW       FAIL   406.2 s  [3 shards]
+== git status at the end (tracked files changed by the job):
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+ M flyDiy/reports/evidence/TESTFIELD/flights.json
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+DONE
