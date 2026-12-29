@@ -17,6 +17,14 @@
 //            one of the tail's history fields (TAIL_HIST, named) and no larger than 1e-12; any other field, or a larger
 //            step, is red - a real drift with the anchor set does not hide behind "two inputs" (floor-diag-5, W9: the new
 //            Cherokee card, 5 tail fields at 1e-14; the old card [])
+//   FLOORWORKER  the floor of the session's save as the READOUTS' THREAD works it out (WS-752: floorSettle's floor off the
+//            page) - the built tools/flight_core.js evaluated in a context of its own as the worker evaluates it (no window,
+//            no module), genGarageFloorOf(spec, null) - is the page's own (the page's core, genGarageFloorOf(spec, null)) to
+//            the bit, and the two run the same code by the fingerprint the thread sends with its answer (CAGE_ENERGY.floorFp):
+//            a STALE CORE is red here, loudly, never a quiet fallback (A0 29 Dec)
+//   THREAD   (where GEAR runs) the same drop release on a page WITH the readouts' thread (_page_node's real worker): the
+//            floor was answered by the thread (FLYDIY_FLOOR_STAT.how 'thread', no stale core, no fallback), and it is the
+//            floor that release's save stands on when opened (a page without a thread), the save giving itself back
 //   GEAR     (the core cards, and every noseCowl card) the nose or tail station's drop (#p_s2Drop, else #p_s1Drop) +0.05 by
 //            its own range: the floor is the one its save stands on when opened, and that save gives itself back
 // --selftest: the Cherokee (list:109) with each mutant must go red on its row, and plain must pass:
@@ -27,6 +35,8 @@
 //          just outside the bound                                   -> ANCHOR (the bounded row; A0 29 Dec)
 //   other  the anchor switched in session: every export moves one field outside the tail (the first number of the first
 //          other block) one ulp                                     -> ANCHOR (the bounded row)
+//   stalecore  the thread's core text with genGarageFloor's skin 0.06 -> 0.0600001 (a core older than the page's)
+//                                                                   -> FLOORWORKER
 // (The float CG's own rows stay GATE FLOATBITS' until it folds in here, WS-784.)
 // The cards: the core four, in every battery (the Cherokee 109, the Cessna STOL 113, the Cessna 172 50, the Cub 1); --all every card
 // of builds/lists/plane_lists.json with a file (one row per file, the first listed): ~10 h of work, run by hand in 36 shards
@@ -47,7 +57,7 @@ const num = s => +String(s).replace(/^list:/, '');
 const ALL = (() => { const seen = new Set(), out = []; for (const p of LISTS) if (has(p) && !seen.has(p.file)) { seen.add(p.file); out.push(p); } return out; })();
 const want = opt('planes', null) ? opt('planes').split(',').map(num) : (argv.includes('--all') ? null : CORE);   // (A0 29 Dec: the count runs the core cards; --all once before a card lands and after a join change)
 const PLANES = want ? want.map(n => LISTS.find(p => p.n === n)).filter(has) : ALL;
-const ONE = argv.includes('--one'), MUT = opt('mutant', ''), STANCE_ALL = argv.includes('--stance'), ONLY = opt('only', '');   // --only SAVED|STANCE: the selftest's rows
+const ONE = argv.includes('--one'), MUT = opt('mutant', ''), STANCE_ALL = argv.includes('--stance'), ONLY = opt('only', '');   // --only SAVED|STANCE|FLOORW: the selftest's rows
 const log = s => console.log('  ' + s);
 const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), 'utf8').match(/const FP = `([\s\S]*?)`;\n/)[1];
 const ROTOR = '(() => { const S = window.CAGE_SCENE; if (S) S.traverse(o => { if (/^liRotor/.test(o.name || "")) { o.rotation.set(0, 0, 0); o.updateMatrix(); o.updateMatrixWorld(true); } }); return 1; })()';
@@ -89,7 +99,7 @@ async function selftest() {
   const p = LISTS.find(q => q.n === SELF);
   if (!has(p)) { log('FAIL selftest: list:' + SELF + ' has no file'); console.log('GATE ' + GATE + ': FAIL'); process.exit(1); }
   const SH = require('./_shard.js');
-  const EXPECT = [['', null, ''], ['tail', ['SAVED'], 'SAVED'], ['cycle', ['SAVED'], 'SAVED'], ['stale', ['ANCHOR', 'GEAR'], 'STANCE'], ['histbig', ['ANCHOR'], 'STANCE'], ['other', ['ANCHOR'], 'STANCE']];
+  const EXPECT = [['', null, ''], ['tail', ['SAVED'], 'SAVED'], ['cycle', ['SAVED'], 'SAVED'], ['stale', ['ANCHOR', 'GEAR'], 'STANCE'], ['histbig', ['ANCHOR'], 'STANCE'], ['other', ['ANCHOR'], 'STANCE'], ['stalecore', ['FLOORWORKER'], 'FLOORW']];
   let bad = 0;
   for (const [m, rows, only] of EXPECT) {
     if (!SH.take()) continue;   // (sharded: a mutant a shard)
@@ -126,10 +136,12 @@ else (async () => {
         'const kk = Object.keys(o).find(q => typeof o[q] === "number" && Number.isFinite(o[q])); if (kk) { o[kk] = ulp(o[kk]); break; } } ') +
       'return x; }; J.__sb = 1; })()');
   };
-  const boot = async wip => {
+  // (thread: the page gets the READOUTS' THREAD - _page_node's real Blob worker, its source matched - for THREAD's own
+  // boot; every other boot has none and takes the page's own paths, as the game where no Worker can be made)
+  const boot = async (wip, thread) => {
     if (P) { try { P.close(); } catch (e) {} }
     boots++;
-    P = await openPage({ quiet: true, storage: { 'flydiy.wip': wip }, query: 'fleet=0' });
+    P = await openPage(Object.assign({ quiet: true, storage: { 'flydiy.wip': wip }, query: 'fleet=0' }, thread ? { workers: /garage \/ readouts|computeBal/ } : {}));
     W = P.win; run = c => vm.runInContext(c, P.ctx);
     await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
     await P.until(() => !!W.CAGE_UI, 60000);
@@ -171,7 +183,7 @@ else (async () => {
     console.log('== list:' + card.n + ' ' + card.name + ' (' + card.file + ')' + (MUT ? ' MUTANT ' + MUT : ''));
     const txt = fs.readFileSync(path.join(ROOT, card.file), 'utf8');
     // BUILT + the session's save
-    if (ONLY !== 'STANCE') {
+    if (ONLY !== 'STANCE' && ONLY !== 'FLOORW') {
     await boot(txt);
     W.CAGE_UI.build(); await wait(WAIT); const f1 = fp(), e1 = exportNow(), fl1 = FLOOR();
     W.CAGE_UI.build(); await wait(WAIT); const f2 = fp(), e2 = exportNow(), fl2 = FLOOR();
@@ -185,6 +197,28 @@ else (async () => {
     ok(fR === f2 && sameF(flR, fl2), 'SAVED', 'opened again: the scene and the floor the session\'s' + (fR !== f2 ? ' | scene ' + fpDiff(f2, fR) : '') + (!sameF(flR, fl2) ? ' | floor ' + JSON.stringify(fl2) + ' / ' + JSON.stringify(flR) : ''));
     }
     if (ONLY === 'SAVED') throw 0;
+    // FLOORWORKER (the selftest's FLOORW: this row alone, on a fresh open)
+    if (ONLY !== 'STANCE') {
+      if (ONLY === 'FLOORW') await boot(txt);
+      const sp = saved();
+      const yP = JSON.parse(run('JSON.stringify((() => { try { return genGarageFloorOf(JSON.parse(JSON.stringify(window.GARAGE_SPEC.get())), null); } catch (e) { return String(e); } })())'));
+      const fpP = run('(window.CAGE_ENERGY && window.CAGE_ENERGY.floorFp) ? window.CAGE_ENERGY.floorFp() : "no floorFp"');
+      const fpSrc = run('(window.CAGE_ENERGY && window.CAGE_ENERGY.floorFp) ? String(window.CAGE_ENERGY.floorFp) : ""');
+      let yW = null, fpW = null;
+      try {
+        let core = fs.readFileSync(path.join(__dirname, 'flight_core.js'), 'utf8');
+        if (MUT === 'stalecore') { const i = core.indexOf('function genGarageFloor('), j = core.indexOf('const skin = 0.06;', i);
+          if (i >= 0 && j > i) core = core.slice(0, j) + 'const skin = 0.0600001;' + core.slice(j + 'const skin = 0.06;'.length); }
+        const C = vm.createContext({ console: { log() {}, warn() {}, error() {}, info() {} }, setTimeout, clearTimeout });
+        C.self = C;
+        vm.runInContext(core, C, { filename: 'flight_core.js (the readouts thread)' });
+        yW = vm.runInContext('genGarageFloorOf(' + JSON.stringify(sp) + ', null)', C);
+        fpW = fpSrc ? vm.runInContext('(' + fpSrc + ')()', C) : 'no floorFp';
+      } catch (e) { yW = 'THREW ' + String(e && e.message || e).slice(0, 200); }
+      ok(typeof yP === 'number' && yW === yP && fpW === fpP, 'FLOORWORKER', 'the thread\'s floor (the built core, as the worker runs it) the page\'s to the bit: ' + yP +
+        (yW === yP ? '' : ' / ' + yW) + ' | fingerprint ' + fpP + (fpW === fpP ? '' : ' / ' + fpW) + ' | the page stands on ' + run('window.FLYDIY_FLOOR ? window.FLYDIY_FLOOR.groundY() : null'));
+      if (ONLY === 'FLOORW') throw 0;
+    }
     if (ONLY === 'STANCE') await boot(txt);
     const noseCowl = !!(W.CAGE_GEAR && W.CAGE_GEAR.noseCowl);
     // ANCHOR
@@ -209,6 +243,13 @@ else (async () => {
         await boot(withSpec(txt, sG)); const flG2 = FLOOR(), dG = cdiff(sG, saved(), '', []);
         ok(sameF(flG, flG2), 'GEAR', how + ': the floor its save stands on when opened ' + JSON.stringify(flG) + (sameF(flG, flG2) ? '' : ' / ' + JSON.stringify(flG2)));
         ok(!dG.length, 'GEAR', 'that save opened again gives itself back' + (dG.length ? ' | ' + first(dG) : ''));
+        // THREAD
+        await boot(txt, true); const howT = dropUi(); await wait(WAIT);
+        const st = JSON.parse(run('JSON.stringify(window.FLYDIY_FLOOR_STAT || null)')), flT = FLOOR(), sT = saved();
+        ok(!!st && st.how === 'thread' && !st.coreMismatch && !st.fallback && !st.late, 'THREAD', howT + ' with the readouts\' thread: the floor answered there ' + JSON.stringify(st));
+        ok(sameF(flT, flG), 'THREAD', 'the floor the page-only release found ' + JSON.stringify(flT) + (sameF(flT, flG) ? '' : ' / ' + JSON.stringify(flG)));
+        const dT = cdiff(sG, sT, '', []);
+        ok(!dT.length, 'THREAD', 'the save the page-only release saved' + (dT.length ? ' | ' + first(dT) : ''));
       }
     }
   } catch (e) { if (e !== 0) { fails++; console.log('  FAIL  THREW ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); } }
