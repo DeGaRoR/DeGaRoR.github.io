@@ -76,3 +76,7 @@ TRAJ SUMMARY IDENTICAL 8 of 8
 STEPS w8: median 6.352 ms a step over 5 rounds of 900 (min 6.333, max 7.279; 6.75 6.33 6.34 7.28 6.35)
 STEPS w20: median 7.381 ms a step over 5 rounds of 900 (min 6.532, max 8.978; 6.53 7.93 8.98 6.68 7.38)
 STEPS w1: median 6.668 ms a step over 5 rounds of 900 (min 6.078, max 7.894; 6.67 7.89 6.08 6.68 6.28)
+== STEPS B (exit 0)
+STEPS w8: median 8.272 ms a step over 5 rounds of 900 (min 7.981, max 8.422; 8.39 8.24 7.98 8.42 8.27)
+STEPS w20: median 7.535 ms a step over 5 rounds of 900 (min 7.437, max 7.963; 7.47 7.44 7.96 7.76 7.53)
+STEPS w1: median 5.806 ms a step over 5 rounds of 900 (min 5.712, max 5.862; 5.86 5.86 5.76 5.71 5.81)
