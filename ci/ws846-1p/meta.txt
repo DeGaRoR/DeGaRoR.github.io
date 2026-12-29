@@ -1,2 +1,3 @@
 job ws846-1p (* A0 REDS, WS-846: COMMITHYGIENE, build, PREMISES alone, extra; the job list as committed); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T12:46:25Z
 ref claude/ci/ws846-1p = aae981455de1b90a5178296cca1311475777c1dd, HEAD aae981455de1b90a5178296cca1311475777c1dd (fresh detached worktree); cmd from the repo root: bash ci/ws846-1p/run.sh "$PWD/ci/ws846-1p-out"; its out copied whole to ci/ws846-1p-out/
+run.sh exit 0 start 2026-12-29T12:48:20Z end 2026-12-29T12:50:02Z; kernel kills 0

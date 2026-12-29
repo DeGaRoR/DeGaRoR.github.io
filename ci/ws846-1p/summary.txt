@@ -1,8 +1,14 @@
-RUNNING ws846-1p on WORKER-4, 12:48Z; run.sh's summary so far (ci/ws846-1p-out/summary.txt):
-RUNNING ws846-1p
+run.sh exit 0; its summary word for word (also ci/ws846-1p-out/summary.txt):
+DONE ALL PASS ws846-1p
 JOB ws846-1p
 HEAD aae981455de1b90a5178296cca1311475777c1dd
 node v22.23.5 nproc 4 start 2026-12-29T12:48:20Z
+end 2026-12-29T12:50:02Z
 == verdicts
 COMMITHYGIENE | exit 0 | 7 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+PREMISES | exit 0 | 91 s | GATE PREMISES: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+pavement.js OK
