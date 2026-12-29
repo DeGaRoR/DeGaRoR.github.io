@@ -2166,7 +2166,7 @@ function makeSim(def, world) {
   // WS-768 FRAME-BOX: the nodes' box this frame, grown by what the fastest node moves in two frames and 1 m (G1330's law,
   // TREE-HITBOX) - worked once a frame on first use, shared by the obstacles' reach (obstFrame) and the trunks (trunkFrame)
   const _fb = new Float64Array(6), _fbRaw = new Float64Array(6);   // x0 x1 y0 y1 z0 z1, padded and (the mutant's) unpadded
-  let _fbOk = false, _fbMg = 0;
+  let _fbOk = false, _fbMg = 0, _fbV = 0;   // _fbV: the fastest node's speed (propTrunk's travel)
   function frameBox(dtFrame) {
     if (_fbOk) return _fb;
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity, v2 = 0;
@@ -2178,7 +2178,7 @@ function makeSim(def, world) {
     const mg = 1 + 2 * Math.sqrt(v2) * dtFrame;
     _fb[0] = x0 - mg; _fb[1] = x1 + mg; _fb[2] = y0 - mg; _fb[3] = y1 + mg; _fb[4] = z0 - mg; _fb[5] = z1 + mg;
     _fbRaw[0] = x0; _fbRaw[1] = x1; _fbRaw[2] = y0; _fbRaw[3] = y1; _fbRaw[4] = z0; _fbRaw[5] = z1;
-    _fbMg = mg; _fbOk = true;
+    _fbMg = mg; _fbV = Math.sqrt(v2); _fbOk = true;
     return _fb;
   }
   // WS-768 OBST-NEAR: an obstacle ARMS the frame only when it is IN REACH - its footprint (the grid's rectangle or its pieces'
@@ -2280,7 +2280,7 @@ function makeSim(def, world) {
         _pr[_prN * 2] = bi; _pr[_prN * 2 + 1] = k; _prN++;
       }
     }
-    if (_tkN && DMG_ON) propTrunk(Math.sqrt(v2) * dtFrame);
+    if (_tkN && DMG_ON) propTrunk(_fbV * dtFrame);   // (WS-768: the speed frameBox worked out, as this loop's own v2 was)
   }
   // G1470: A PROP STRIKE - a trunk in an engine's disc stops it (graded by DMG-DRIVE, driveStrike). G2035 (DMG-DRIVE2):
   // THE DISC IS WHERE THE BLADES ARE. The disc (diameter PR.D) stands at the engine's thrust nodes (the flange) across the
