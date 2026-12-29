@@ -7,6 +7,7 @@ COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 FLOATBITS shard 0/4 | exit 1 | 1267 s | GATE FLOATBITS: FAIL;
 FLOATBITS shard 1/4 | exit 0 | 1446 s | GATE FLOATBITS: PASS;
+FLOATBITS shard 2/4 | exit 0 | 1482 s | GATE FLOATBITS: PASS;
 == FAIL rows, word for word
 FLOATBITS.shard0 |   FAIL  list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)
 FLOATBITS.shard0 |   FAIL  list:58 edited: the same rows built twice are the same bits (2 objects differ)
