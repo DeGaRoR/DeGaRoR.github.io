@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T02:30:20Z)
+# WORKER-3 status (2026-12-29T02:30:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2636,6 +2636,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [00:48Z] * A0 REDS: t29b-1 first red, line 9: 'GATE UNIFY: FAIL', 1071 s (run_gates_long, alone). Its one FAIL row, word for word from line9.log (run.sh's summary grep '^\s+FAIL' misses it: the row starts at column 0): 'FAIL TAIL the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.3,"need":288,"needShort":242,"room":175,"grade":0.067}' - the same row, the same numbers, as c28-1's one red (ceaa830eee, 28 Dec 11:05Z). Lines 1-8 PASS (DMGWIND PASS 645 s). Line 10 PILOTMATRIX running.
 [00:49Z] * A0 REDS: ws818-1 corrected: it now runs 1c3c4ac095af2b9b89fdbc3f90e81374f0b8721c (claude/ci/ws818-1b, fetched; vs 0d7b799a78 only gates.txt changed: + MUDFLY, MUDLADDER, so 6 gates). Same command, same out (ci/ws818-1-out/ on claude/ci-results-ws818-1), same place: after t29b-1, before the ws784-3-fix resume. Its waiter was stopped and relaunched (it had not started).
 [02:30Z] * A0 REDS: t29b-1 DONE 02:29Z: 'REDS T29B 1 DONE 02:29:03: PASS 76 / FAIL 1 / NO VERDICT 0'; the one red is UNIFY (line 9, the C172 list:50 HOME>tw_ski off-strip row, the same as c28-1's); DERIVED list:11 18 104 57 21 all PASS; no alone re-runs needed (none without a verdict). Line 15's ~180 indented FAIL rows (brakes on 8"/6.00-6/26" tundra) are BRAKEDRAW's self-test mutants going red as they must ('the unbroken copy is green (0 failures)'), not reds. Final push on claude/ci-results-t29b-count 6a9c6902eb (checked: summary.txt holds the DONE line; the other workers' folders intact). ws818-1 STARTED 02:29Z ALONE, fresh detached worktree HEAD 1c3c4ac095 checked; the ws784-3-fix resume waits behind it.
+[02:30Z] * A0 REDS: ws818-1 first red: 'GATE DEPOSITCOST: FAIL (2)' (5 s, exit 1), its two rows word for word: 'FAIL the drying spread: 32 steps for 32 layers at a budget of 0 ms, the wetness texture sent mid' and 'FAIL the control, the factor squared: 55 bytes more than a step off - the comparison does see it'. COMMITHYGIENE PASS, BUILD 0, MUDCOAT PASS; MUDDEPOSIT running, then BOOT MUDFLY MUDLADDER. Pushed per gate to ci/ws818-1-out/ on claude/ci-results-ws818-1.
 
 ## Running now
 none
