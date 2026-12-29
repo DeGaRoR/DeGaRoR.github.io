@@ -30,3 +30,5 @@ PASS (b2) the gather holds its budget on the OLD test's load too: 28 slices, the
 PASS CONTROL: the ask WITHOUT the gather (one frame, the old test) breaks the same law - 112.7 ms in 1 slice > 2 + 19.376 ms (the one-frame build: 121.5 ms)
 PASS the slicer stops at the first road past the budget: roads a slice 3 3 3 1, each once in order
 PASS (c) the wiring: sideTick gathers a slice a picture and posts the next, ?sidegather=0 builds and posts in the one frame with the old test
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
