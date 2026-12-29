@@ -1,3 +1,8 @@
 free -g available 15 GB (>= 7) at 12:08:27
 -- WORKER-2: part 1 end 2026-12-29T12:56:10Z; HEAD 9214414f89d0fd5b130ac125ebf81d7345389f49 (checked = 9214414f89d0fd5b130ac125ebf81d7345389f49); fresh env -i shell from the repo root; the parts are in w2_parts/; OOM kills: 0
 -- WORKER-2: part 2 end 2026-12-29T13:34:54Z; HEAD 9214414f89d0fd5b130ac125ebf81d7345389f49 (checked = 9214414f89d0fd5b130ac125ebf81d7345389f49); fresh env -i shell from the repo root; the parts are in w2_parts/; OOM kills: 0
+-- WORKER-2 reading (tv2b2-f): COMMITHYGIENE PASS, build 0, extra OK. FLOATBITS (each shard relaunched at 6144 MB, no heap crash; each with its own GATE line):
+   shard 0/4 FAIL (1267 s): list:58 as loaded (407 objects differ); list:58 edited, built twice (2 differ); three walks (A/B 2, A/C 2 differ).
+   shard 1/4 PASS (1446 s). shard 2/4 PASS (1482 s).
+   shard 3/4 FAIL (816 s): list:27 as loaded: the third and fourth builds are the same bits (300 objects differ).
+   The same rows, the same counts, as ws784-7 (32da8c92b). FLOATBITS as a whole: FAIL (2 of 4 shards). Run in 2 parts in one kept worktree (w2_parts/).
