@@ -212,6 +212,8 @@
     DM.vanInfo = { parts: parts.length, hubs, matched: Object.keys(wheels) };   // (the page rigs' probe)
     return { mesh: holder, wheels: Object.keys(wheels).length === ids.length ? wheels : null, nWheels: Object.keys(wheels).length };
   }
+  // WS-384: a moving shadow caster's root handed to the big sun map's watch (render_world SHMOVE, ?shmove=1)
+  function shTrack(o, tag) { const SR = typeof window !== 'undefined' ? window.SHADOW_RATE : null; if (SR && SR.track) SR.track(o, tag); }
   function isAncestor(a, o) { for (let q = o; q; q = q.parent) if (q === a) return true; return false; }
   async function useCar(ctx) {
     let sh = ctx.sheet || null;
@@ -295,6 +297,7 @@
     if (!start) throw new Error('no place on the roads');
     car = makeVehicle(def, world_);
     if (!rig) rig = buildRig(); if (!rig.g.parent) scene_.add(rig.g);
+    shTrack(rig.g, 'car');
     DM.on = true; DM.paused = false; DM.manual = false;
     // (CAR, 13 Nov: with no To asked and no town at this budget the car waits at its start for the player's pick - it
     // drove to its own stand, round the block, before)
@@ -560,7 +563,7 @@
     const L = makeTrailerLaunch(sim, car1, world_, { def: ctx.def });
     TW.kind = 'trailer'; TW.launch = L; TW.car = car1; TW.to = to; TW.go = false; TW.why = null; TW.t = 0; TW.sim = sim;
     TW.D = makeDriver(car1, G, { vCruise: L.vCar });
-    TW.model = buildTrailerModel(THREE_, L.trailer); scene_.add(TW.model.group);
+    TW.model = buildTrailerModel(THREE_, L.trailer); scene_.add(TW.model.group); shTrack(TW.model.group, 'trailer');
     if (!rig) { rig = buildRig(); } if (!rig.g.parent) scene_.add(rig.g);
     TW.hitch = buildTowHitch(THREE_); TW.hitch.position.set(L.trailer.ball[0], L.trailer.ball[1], L.trailer.ball[2]); rig.g.add(TW.hitch);
     TW.hands = ctx.hands || /[?&]towhands=1/.test(location.search || '') ? makeTrailerHands(sim, L) : null;

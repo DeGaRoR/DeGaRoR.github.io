@@ -11,6 +11,8 @@
 //   4. THE SUN AND THE MOVERS - a sun turned 0.05 deg, or an animal's near rig (SHADOW_RATE.moving), redraws at the next allowed frame
 //   5. THE WIRING - the redraw site asks shDecide with this frame's aeroplane and sun, resets its count on a draw (a resize too); due()
 //      (PLANT-CALM) asks the same; ?shmove=1 read, default off; animals.js reports its near rigs
+//   5b. THE MOVERS' WATCH - a tracked root (a tram's cabin, the tow car, its trailer) shown within SHMOVE.near that moved or turned is a
+//      mover; a far one, a still one, a hidden one are not; one taken out of the scene is forgotten; the crowd reports its walkers
 //   6. THE CONTROLS - today's every-3rd (ignores the rules), a rule that forgets the distance, and one that redraws before `every`: all caught
 //
 // node tools/_shmove_check.js
@@ -40,28 +42,54 @@ const rows = dec => {
   const off3 = run(dec, false, 3, 30, still), off1 = run(dec, false, 1, 10, still);
   let old = []; { let n = 0; for (let f = 0; f < 30; f++) if ((++n % 3) === 0) old.push(f); }
   r.off = off3.join() === old.join() && off1.length === 10;
-  const st = run(dec, true, 3, 200, still); r.still = st[0] === 2 && gaps(st).every(g => g === 30);   // (the first once the ceiling allows it: frame 2) r.stillN = st.length;
+  const st = run(dec, true, 3, 200, still); r.still = st[0] === 2 && gaps(st).every(g => g === 30); r.stillN = st.length;   // (the first once the ceiling allows it: frame 2)
   const taxi = run(dec, true, 3, 300, f => [100 + f * 0.35, 50, 200]), tg = gaps(taxi);   // 10.5 m/s at 30 fps: 6 m in 18 frames
   r.taxi = tg.length > 5 && tg.every(g => g === 18); r.taxiGap = tg[1];
   const fly = run(dec, true, 3, 120, f => [f * 1.7, 300, 0]), fg = gaps(fly);          // 51 m/s: 1.7 m a frame -> 6 m in 4 frames
   r.fly = fg.every(g => g === 4); r.flyGap = fg[1];
   const fast = run(dec, true, 3, 60, f => [f * 30, 300, 0]); r.ceil = gaps(fast).every(g => g >= 3);   // 900 m/s: still never under every 3rd
-  const sunR = run(dec, true, 3, 100, still, f => f >= 40 ? turn(SUN0, 0.06) : SUN0); r.sun = sunR.includes(40) && !sunR.includes(39);
+  const sunR = run(dec, true, 3, 100, still, f => f >= 40 ? turn(SUN0, 0.1) : SUN0);   // (0.1 deg of azimuth = 0.08 deg of arc at this elevation: over the 0.05 line) r.sun = sunR.includes(40) && !sunR.includes(39);
   const mv = run(dec, true, 3, 60, still, null, f => f >= 10 && f < 20); r.mover = [10, 13, 16, 19].every(f => mv.includes(f)) && !mv.some(f => f > 2 && f < 10) && mv.includes(49) && !mv.some(f => f > 19 && f < 49);
   return r;
 };
 const r = rows(real);
 verdict(r.off, 'off is today: the switch off draws on exactly the old count (frames 2, 5, 8 ... at every 3rd), every frame at shrate 1');
-verdict(r.still, 'standing still: the first draw, then one every maxN (30) frames - ' + r.stillN + ' in 200 frames (today: 66)');
+verdict(r.still && r.stillN === 7, 'standing still: the first draw, then one every maxN (30) frames - ' + r.stillN + ' in 200 frames (want 7; today: 66)');
 verdict(r.taxi && r.fly && r.ceil, 'moving: taxiing at 10.5 m/s a draw every ' + r.taxiGap + ' frames (6 m), flying at 51 m/s every ' + r.flyGap + ' (today\'s 3 is the ceiling: never under it at any speed)');
-verdict(r.sun && r.mover, 'the sun turned 0.05 deg redraws at once; an animal\'s near rig moving keeps today\'s every 3rd while it moves, and only then');
+verdict(r.sun && r.mover, 'the sun turned 0.08 deg of arc redraws at once; an animal\'s near rig moving keeps today\'s every 3rd while it moves, and only then');
 // 5. the wiring
-const site = /const shDue = SUNW\.on && shDecide\(SHMOVE, Math\.max\(1, SHADOW_RATE\.every \| 0\), SHADOW_RATE\.n, cg, \[SUN\.x, SUN\.y, SUN\.z\]\);/.test(RW)
-  && /if \(resized \|\| !sun\.shadow\.map \|\| SUNW\.dirty \|\| shDue\) \{ sun\.shadow\.needsUpdate = true; SHMOVE\.since = 0; SHMOVE\.last = \[cg\[0\], cg\[2\]\]; SHMOVE\.lastSun = /.test(RW)
+const site = /const shDue = shDecide\(SHMOVE, Math\.max\(1, SHADOW_RATE\.every \| 0\), SHADOW_RATE\.n, cg, \[SUN\.x, SUN\.y, SUN\.z\]\);/.test(RW)
+  && /if \(resized \|\| !sun\.shadow\.map \|\| SUNW\.dirty \|\| \(SUNW\.on && shDue\)\) \{ sun\.shadow\.needsUpdate = true; SHMOVE\.since = 0; SHMOVE\.last = \[cg\[0\], cg\[2\]\]; SHMOVE\.lastSun = /.test(RW)
   && /SHADOW_RATE\.due = \(\) => [^\n]*shDecide\(SHMOVE,[^\n]*SHMOVE\.cgNow/.test(RW) && /SHMOVE\.cgNow = cg;/.test(RW)
   && /on: typeof location !== 'undefined' && \/\[\?&\]shmove=1/.test(RW) && !/SHMOVE = \{ on: true/.test(RW)
   && /SR\.moving\('animals', nearRigs > 0\)/.test(AN);
 verdict(site, 'the wiring: the redraw site and due() ask shDecide with this frame\'s aeroplane and sun, a draw (a resize too) resets the count; ?shmove=1, default off; animals.js reports its near rigs');
+// 5b. the movers' watch (A0 29 Dec: a car, a tram, another plane close by must not step at 1 Hz): shWatch cut whole
+const wi = RW.indexOf('// SHMOVE-WATCH BEGIN'), wj = RW.indexOf('// SHMOVE-WATCH END');
+let watchOk = false, watchMsg = 'the SHMOVE-WATCH markers not found';
+if (wi > 0 && wj > wi) {
+  const shWatch = new Function(RW.slice(wi, wj) + '\nreturn shWatch;')();
+  const root = { visible: true, parent: null }, scene = { visible: true, parent: null }; root.parent = scene;
+  const obj = (x, z) => ({ visible: true, parent: root, matrixWorld: { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, 0, z, 1] } });
+  const S = { near: 300, eps: 0.03, watch: [], movers: {} }, cg = [0, 50, 0];
+  const add = (o, tag) => S.watch.push({ o, tag, p: [NaN, NaN, NaN, NaN, NaN, NaN] });
+  const tram = obj(100, 0), far = obj(900, 0), car = obj(50, 50); add(tram, 'tram'); add(far, 'far'); add(car, 'car');
+  shWatch(S, cg); const first = S.movers.track;                                          // first sight: a redraw (they have just appeared)
+  shWatch(S, cg); const still = S.movers.track;                                          // nobody moved
+  far.matrixWorld.elements[12] += 5; shWatch(S, cg); const farMoved = S.movers.track;    // a far one moved: stays at 1 Hz
+  tram.matrixWorld.elements[12] += 0.2; shWatch(S, cg); const near = S.movers.track, tag = S.trackHit;   // the tram moved 0.2 m near
+  car.matrixWorld.elements[0] = 0.99; car.matrixWorld.elements[2] = 0.14; shWatch(S, cg); const turned = S.movers.track;   // the car turned on the spot
+  root.visible = false; tram.matrixWorld.elements[12] += 1; shWatch(S, cg); const hidden = S.movers.track; root.visible = true;
+  tram.parent = null; shWatch(S, cg); const dropped = S.watch.length === 2 && !S.watch.some(w => w.o === tram);
+  watchOk = first && !still && !farMoved && near && tag === 'tram' && turned && !hidden && dropped;
+  watchMsg = 'first sight ' + first + ', still ' + still + ', far moved ' + farMoved + ', the tram 0.2 m near ' + near + ' (' + tag + '), the car turned ' + turned + ', hidden ' + hidden + ', taken out forgotten ' + dropped;
+}
+const regs = /if \(SHMOVE\.on && SHMOVE\.watch\.length\) shWatch\(SHMOVE, cg\);/.test(RW)
+  && /SR\.track\(c, 'tram'\)/.test(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8'))
+  && /shTrack\(rig\.g, 'car'\)/.test(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'drive_mode.js'), 'utf8'))
+  && /shTrack\(TW\.model\.group, 'trailer'\)/.test(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'drive_mode.js'), 'utf8'))
+  && /SR\.moving\('crowd', walkers > 0\)/.test(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'crowd.js'), 'utf8'));
+verdict(watchOk && regs, 'the movers\' watch: ' + watchMsg + '; tracked: the trams\' cabins, the tow car, its trailer; reported: the crowd\'s walkers' + (regs ? '' : ' - A REGISTRATION IS MISSING'));
 // 6. the controls
 const every3 = (S, e, n) => (n + 1) % e === 0;
 const noDist = (S, e, n, cg, sun) => { const c = Object.assign({}, S, { m: Infinity }); const v = real(c, e, n, cg, sun); S.why = c.why; return v; };
