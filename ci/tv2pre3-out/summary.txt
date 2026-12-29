@@ -11,6 +11,8 @@ SEATCULL | exit 0 | 1412 s | GATE SEATCULL: PASS;
 SKIP-AMPHIB | exit 0 | 755 s | GATE SKIP-AMPHIB: PASS;
 CABINFIRST | exit 0 | 1410 s | GATE CABINFIRST: PASS;
 CONTACT | exit 1 | 434 s | GATE CONTACT: FAIL;
+WATER | exit 0 | 8 s | GATE WATER: PASS;
+MIRROWN | exit 0 | 11 s | GATE MIRROWN: PASS;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
