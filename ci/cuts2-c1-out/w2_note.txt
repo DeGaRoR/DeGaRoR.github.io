@@ -1,0 +1,1 @@
+-- WORKER-2: HEAD b952d71efba9021df79bbfa14ee5f1c4984d2a0b (checked = b952d71efba9021df79bbfa14ee5f1c4984d2a0b); fresh env -i shell from the repo root; the build not committed; end 2026-12-29T08:30:59Z; OOM kills: 0
