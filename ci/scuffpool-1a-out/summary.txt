@@ -1,0 +1,7 @@
+RUNNING scuffpool-1a
+JOB scuffpool-1a
+HEAD f1848304a3d4c8b014d9bdd05a04f04b1c89057c
+node v22.24.0 nproc 4 start 2026-12-29T03:00:18Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
