@@ -1,0 +1,34 @@
+=== STILLMERGE ===
+ok   M0: the source: scuffMat keeps one copy per source material (?scuffpool=0 off), and G576 still keys on the material
+-- dc3_2026-10: still merge ON 3 -> 1 / OFF 0 -> 0; aeroplane draws at the chase ON 200 (1 still) / OFF 202 (0 still), shadow 128 / 128; skipped {"moves":49,"clear":7,"lamp":10}
+ok   M1 dc3_2026-10: the still merge folds more buckets ON than OFF, and one at least - ON 2, OFF 0
+ok   M2 dc3_2026-10: the chase saves exactly the extra buckets folded - saved 2, folded 2
+ok   M3 dc3_2026-10: every triangle the aeroplane draws, by material and owner, ON = OFF - 24 materials
+ok   M4 dc3_2026-10: no program ON that OFF does not hold - 343 / 343
+FAIL M5 dc3_2026-10: the crash breaks the same members, the scuff layer the same records, the wreck the same triangles by material ON = OFF - broke 124/124, records 44/44, aeroskin:scuff:cut | aircraft / skin / structure (alclad) + scuff 16033/16593
+ok   M6 dc3_2026-10: the guard bites: the copy per bucket judged as ON fails M1
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-12-26: still merge ON 18 -> 4 / OFF 5 -> 2; aeroplane draws at the chase ON 151 (4 still) / OFF 162 (2 still), shadow 88 / 88; skipped {"clear":7,"lamp":10,"moves":17}
+ok   M1 cessna172r_2026-12-26: the still merge folds more buckets ON than OFF, and one at least - ON 14, OFF 3
+ok   M2 cessna172r_2026-12-26: the chase saves exactly the extra buckets folded - saved 11, folded 11
+ok   M3 cessna172r_2026-12-26: every triangle the aeroplane draws, by material and owner, ON = OFF - 23 materials
+ok   M4 cessna172r_2026-12-26: no program ON that OFF does not hold - 369 / 369
+FAIL M5 cessna172r_2026-12-26: the crash breaks the same members, the scuff layer the same records, the wreck the same triangles by material ON = OFF - broke 162/162, records 49/49, aeroskin:scuff:cut | aircraft / skin / structure (alclad) + scuff 8988/18401, aeroskin:scuff:cut | aircraft / skin / surface (bareAlu) + scuff 1088/3659
+ok   M6 cessna172r_2026-12-26: the guard bites: the copy per bucket judged as ON fails M1
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- twin_otter_v2_2026-12-24: still merge ON 12 -> 3 / OFF 4 -> 2; aeroplane draws at the chase ON 141 (3 still) / OFF 148 (2 still), shadow 100 / 100; skipped {"clear":9,"lamp":13,"crew":4,"moves":22}
+ok   M1 twin_otter_v2_2026-12-24: the still merge folds more buckets ON than OFF, and one at least - ON 9, OFF 2
+ok   M2 twin_otter_v2_2026-12-24: the chase saves exactly the extra buckets folded - saved 7, folded 7
+ok   M3 twin_otter_v2_2026-12-24: every triangle the aeroplane draws, by material and owner, ON = OFF - 26 materials
+ok   M4 twin_otter_v2_2026-12-24: no program ON that OFF does not hold - 386 / 386
+FAIL M5 twin_otter_v2_2026-12-24: the crash breaks the same members, the scuff layer the same records, the wreck the same triangles by material ON = OFF - broke 142/142, records 45/45, aeroskin:scuff:cut | aircraft / skin / structure (alclad) + scuff 2559/9826
+ok   M6 twin_otter_v2_2026-12-24: the guard bites: the copy per bucket judged as ON fails M1
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+GATE STILLMERGE: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+STILLMERGE FAIL  1110.2 s
+total           1110.2 s
+
+BATTERY: FAIL — never deliver red.

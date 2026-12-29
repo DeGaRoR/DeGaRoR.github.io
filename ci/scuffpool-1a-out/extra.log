@@ -1,0 +1,5 @@
+CHECK ok src/viewer/app.js
+CHECK ok tools/_stillmerge_check.js
+-- dc3_2026-10: still merge ON 3 -> 1 / OFF 0 -> 0; aeroplane draws at the chase ON 200 (1 still) / OFF 202 (0 still), shadow 128 / 128; skipped {"moves":49,"clear":7,"lamp":10}
+-- cessna172r_2026-12-26: still merge ON 18 -> 4 / OFF 5 -> 2; aeroplane draws at the chase ON 151 (4 still) / OFF 162 (2 still), shadow 88 / 88; skipped {"clear":7,"lamp":10,"moves":17}
+-- twin_otter_v2_2026-12-24: still merge ON 12 -> 3 / OFF 4 -> 2; aeroplane draws at the chase ON 141 (3 still) / OFF 148 (2 still), shadow 100 / 100; skipped {"clear":9,"lamp":13,"crew":4,"moves":22}

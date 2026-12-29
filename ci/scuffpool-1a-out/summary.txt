@@ -1,7 +1,8 @@
-RUNNING scuffpool-1a
+DONE (reds: read against master d33acdc92a's base) scuffpool-1a
 JOB scuffpool-1a
 HEAD f1848304a3d4c8b014d9bdd05a04f04b1c89057c
 node v22.24.0 nproc 4 start 2026-12-29T03:00:18Z
+end 2026-12-29T04:28:57Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -25,6 +26,14 @@ DMGWALL | exit 0 | 480 s | GATE DMGWALL: PASS;
 DMGLOOK | exit 0 | 41 s | GATE DMGLOOK: PASS;
 DMGSCAR | exit 1 | 636 s | GATE DMGSCAR: FAIL (2 of 111);
 ROUNDTRIP | exit 0 | 1138 s | GATE ROUNDTRIP: PASS;
+JOINPARITY | exit 0 | 147 s | GATE JOINPARITY: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+== extra.log (tail 80)
+CHECK ok src/viewer/app.js
+CHECK ok tools/_stillmerge_check.js
+-- dc3_2026-10: still merge ON 3 -> 1 / OFF 0 -> 0; aeroplane draws at the chase ON 200 (1 still) / OFF 202 (0 still), shadow 128 / 128; skipped {"moves":49,"clear":7,"lamp":10}
+-- cessna172r_2026-12-26: still merge ON 18 -> 4 / OFF 5 -> 2; aeroplane draws at the chase ON 151 (4 still) / OFF 162 (2 still), shadow 88 / 88; skipped {"clear":7,"lamp":10,"moves":17}
+-- twin_otter_v2_2026-12-24: still merge ON 12 -> 3 / OFF 4 -> 2; aeroplane draws at the chase ON 141 (3 still) / OFF 148 (2 still), shadow 100 / 100; skipped {"clear":9,"lamp":13,"crew":4,"moves":22}
