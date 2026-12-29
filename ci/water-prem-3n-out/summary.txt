@@ -13,4 +13,5 @@ MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
 IMPHOLD | exit 0 | 1 s | GATE IMPHOLD: PASS;
 PREMISES | exit 0 | 69 s | GATE PREMISES: PASS;
 PREMCOOK | exit 0 | 472 s | GATE PREMCOOK: PASS;
+PREMRASTER | exit 0 | 267 s | GATE PREMRASTER: PASS;
 == FAIL rows, word for word
