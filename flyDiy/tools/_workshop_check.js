@@ -94,14 +94,15 @@ ok(/if \(name === 'phone' && P\.wsStyle\) P\.wsStyle\(\);/.test(prof), '3l the p
   // never a whole quad under it (the two at one height in one draw, the sheet writing depth: the band won in moving patches). The page's own
   // builders (quad, ring, from the code above with its comments out) run on stubs: the band's inner corners are the water's own, bit for bit, no
   // band triangle lies inside the water, and the band's area is the frame's (outer minus inner) ----
-  const a5 = code.indexOf('const quad = ('), e5 = code.indexOf('quad(hl - 3, hw - 3, 1.0);', a5);
-  ok(a5 > 0 && e5 > a5 && /else ring\(hl \+ 1\.5, hw \+ 1\.5, hl - 3, hw - 3, 0\.62\);/.test(code) && /if \(BAND_OLD\) quad\(hl \+ 1\.5, hw \+ 1\.5, 0\.62\);/.test(code)
+  const Q5 = 'const quad = (l, w, k) =>', a5 = code.indexOf(Q5), e5 = code.indexOf('quad(hl - 3, hw - 3, 1.0);', a5), one5 = a5 > 0 && code.indexOf(Q5, a5 + 1) < 0;   // (the WATER's builder: boxAt has a quad of its own above - REDS 29 Dec)
+  ok(one5 && e5 > a5 && /else ring\(hl \+ 1\.5, hw \+ 1\.5, hl - 3, hw - 3, 0\.62\);/.test(code) && /if \(BAND_OLD\) quad\(hl \+ 1\.5, hw \+ 1\.5, 0\.62\);/.test(code)
     && (code.match(/quad\(hl \+ 1\.5, hw \+ 1\.5, 0\.62\)/g) || []).length === 1, '5a render_field.js draws the water lane\'s band as a ring (the whole quad under the water only on ?labband=0) - in code');
   let g5 = null;
   try { const body = code.slice(a5, e5 + 'quad(hl - 3, hw - 3, 1.0);'.length);
     g5 = new Function('sea', 'location', 'const c = Math.cos(sea.hdg), sn = Math.sin(sea.hdg), hl = sea.len / 2 + 20, hw = sea.wid / 2 + 6, REP = 30, P = [], C = [], U = [], N3 = [], I = [];\n'
       + body + '\nreturn { P, I, c, sn, hl, hw };')({ x: 1234.5, z: -876.25, hdg: 0.37, len: 400, wid: 60 }, { search: '' }); } catch (e) { g5 = { err: String(e && e.message || e) }; }
-  if (!g5 || g5.err) ok(false, '5b the band and water builders run on stubs', g5 && g5.err);
+  if (!one5 || e5 < a5) ok(false, '5b the water lane builders found once (the anchor)', 'at ' + a5 + ', end ' + e5);
+  else if (!g5 || g5.err) ok(false, '5b the band and water builders run on stubs', g5 && g5.err);
   else { const { P, I, c, sn, hl, hw } = g5, nV = P.length / 3, w0 = nV - 4, sea = { x: 1234.5, z: -876.25 };
     const same = [0, 1, 2, 3].every(k => P[(4 + k) * 3] === P[(w0 + k) * 3] && P[(4 + k) * 3 + 1] === P[(w0 + k) * 3 + 1] && P[(4 + k) * 3 + 2] === P[(w0 + k) * 3 + 2]);
     const loc = v => { const dx = P[v * 3] - sea.x, dz = P[v * 3 + 2] - sea.z; return [dx * c + dz * sn, -dx * sn + dz * c]; };
