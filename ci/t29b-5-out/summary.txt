@@ -38,3 +38,8 @@ DMGNOSE   PASS   416.7 s
 GATE GLIDE: PASS
 GLIDE     PASS   705.7 s
 == line 9 start 00:58:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFALL
+   line 9 exit 0 01:01:33
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+GATE DMGFALL: PASS
+DMGFALL   PASS   174.8 s
+== line 10 start 01:01:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTACT
