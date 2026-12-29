@@ -1210,5 +1210,67 @@ console.log('18. THE EYE ORIGIN (WS-812) - the island-wide roads and aprons stan
   P.EYE.set.clear(); P.EYE.O = [NaN, NaN];
 }
 
+console.log('19. THE BORDER\'S ASK GATHERED (SIDEGATHER) - a slice of the roads a picture under its budget, the refine test the same booleans, the same list');
+{
+  // A0 29 Dec, Perf's profile on candidate 1: WS-369's sideAsk built every late road's spec in ONE worldUpdate (~360 ms, the refine test
+  // ~267 of it). render_premises.js's SIDE GATHER block (lifted by its two lines) and the page's own old test (nearRunwayOld, lifted):
+  // (a) the refine test through the boxes built once = the old test, answer for answer, on the composed island's every road and paved
+  //     polygon and on points either side of the reach (+ the metre the bounds keep); (b) the gather: no slice past its budget by more
+  //     than its last road, the gathered list (the far first, its distance and refine) = the one-frame list built with the OLD test;
+  //     CONTROL: that one-frame build takes more than the budget (the freeze the row would see); (c) the wiring: the states, the switch
+  const now = () => Number(process.hrtime.bigint()) / 1e6;
+  const RP = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8');
+  const a = RP.indexOf('// ---- SIDE GATHER (SIDEGATHER) BEGIN'), b = RP.indexOf('// ---- SIDE GATHER (SIDEGATHER) END');
+  const SG = a > 0 && b > a ? new Function(RP.slice(a, b) + '\nreturn { refineBoxes, refineNear, gatherSlice, SIDEGATHER };')() : null;
+  const mOld = RP.match(/const nearRunwayOld = (pts => [^\n]*);\n/), REFINE_NEAR = 150;
+  verdict(!!SG && !!mOld && /const REFINE_NEAR = 150;/.test(RP), 'the SIDE GATHER block and the old refine test lift from render_premises.js (REFINE_NEAR 150)');
+  if (SG && mOld) {
+    const j = require('./fixtures/island_jolene.json'), rec = PG.unwrap(j).rec, O = PG.compose(rec, CORE.makeWorld(0), {});
+    const oldNear = new Function('PG', 'O', 'REFINE_NEAR', 'return ' + mOld[1])(PG, O, REFINE_NEAR);
+    const B = SG.refineBoxes(O.runways, PG, REFINE_NEAR), newNear = pts => SG.refineNear(B, pts, PG, REFINE_NEAR);
+    const sets = (O.roads || []).map(rd => rd.pts).concat((O.pavePolys || []).map(pp => pp.poly));
+    let diff = 0, yes = 0; for (const s of sets) { const u = oldNear(s), v = newNear(s); if (u !== v) diff++; if (u) yes++; }
+    // points either side of the reach about every land runway's box: off each edge's middle and each corner, at R - 1e-9 .. R + 1 + 1e-6
+    const probe = []; for (const r of O.runways || []) { if (PG.runwayIsWater && PG.runwayIsWater(r)) continue; const poly = PG.runwayBox(r, 0), cx = poly.reduce((s, q) => s + q[0], 0) / 4, cz = poly.reduce((s, q) => s + q[1], 0) / 4;
+      for (let k = 0; k < 4; k++) { const p0 = poly[k], p1 = poly[(k + 1) % 4], mx = (p0[0] + p1[0]) / 2, mz = (p0[1] + p1[1]) / 2;
+        for (const [px, pz] of [[mx, mz], p0]) { const ux = px - cx, uz = pz - cz, L = Math.hypot(ux, uz);
+          let nx = ux / L, nz = uz / L; if (px === mx) { const ex = p1[0] - p0[0], ez = p1[1] - p0[1], el = Math.hypot(ex, ez); nx = ez / el; nz = -ex / el; if (nx * ux + nz * uz < 0) { nx = -nx; nz = -nz; } }
+          for (const dd of [REFINE_NEAR - 1e-9, REFINE_NEAR, REFINE_NEAR + 1e-9, REFINE_NEAR + 0.5, REFINE_NEAR + 1, REFINE_NEAR + 1 + 1e-6, REFINE_NEAR + 40]) probe.push([[px + nx * dd, pz + nz * dd]]); } } }
+    probe.push([], null, [[NaN, 0]], [[0, NaN]]);
+    let pdiff = 0, pyes = 0; for (const s of probe) { const u = oldNear(s), v = newNear(s); if (u !== v) pdiff++; if (u) pyes++; }
+    verdict(diff === 0 && pdiff === 0 && yes > 0 && pyes > 0 && pyes < probe.length,
+      `(a) the refine test through the boxes built once answers as the old one: ${sets.length} roads and polygons (${yes} near a runway), ${probe.length} points about the reach (${pyes} in) - ${diff + pdiff} differ`);
+    // (b) the gather: the page's item (its distance to the eye and its refine), the eye a fixed point by the home strip
+    const E = { x: 220, z: 600 }, F = O.frame, roads = (O.roads || []).filter(rd => rd.pts && rd.pts.length);
+    const item = (rd, near) => { let d = Infinity; for (const p of rd.pts) { const w = F.toWorld(p[0], p[1]); d = Math.min(d, Math.hypot(w[0] - E.x, w[1] - E.z)); } return { id: rd.id, d, refine: near(rd.pts) }; };
+    const ord = L => L.slice().sort((x, y) => y.d - x.d).map(J => [J.id, J.d, J.refine]);
+    const tc = now(); const one = roads.map(rd => item(rd, oldNear)); const oneMs = now() - tc;
+    // THE LAW, one function for the cure and its control: a slicer run over every road with a step's test; it holds when no slice
+    // passes the budget by more than the worst single road (+ 0.25 ms of clock) and every road came once
+    const BUD = SG.SIDEGATHER.budget;
+    const law = (slicer, near) => { let worst = 0; for (const rd of roads) { const t = now(); item(rd, near); worst = Math.max(worst, now() - t); }
+      const G = { i: 0, n: roads.length }, list = [], slices = []; let guard = 0;
+      while (guard++ < 1e6) { const t = now(); const done = slicer(G, i => list.push(item(roads[i], near)), BUD, now); slices.push(now() - t); if (done) break; }
+      const max = Math.max.apply(null, slices); return { ok: max <= BUD + worst + 0.25 && list.length === roads.length, max, worst, n: slices.length, list }; };
+    const oneShot = (G, step) => { while (G.i < G.n) step(G.i++); return true; };   // (the mutant: the ask without the gather, today's one frame)
+    const L1 = law(SG.gatherSlice, newNear), L2 = law(SG.gatherSlice, oldNear), LM = law(oneShot, oldNear);
+    const same = JSON.stringify(ord(one)) === JSON.stringify(ord(L1.list));
+    verdict(L1.ok && same, `(b) the gather: ${roads.length} roads in ${L1.n} slice(s), the worst ${L1.max.toFixed(2)} ms (budget ${BUD} ms + the worst road ${L1.worst.toFixed(3)} ms); the list = the one-frame list built with the old test, far first: ${same}`);
+    verdict(L2.ok, `(b2) the gather holds its budget on the OLD test's load too: ${L2.n} slices, the worst ${L2.max.toFixed(2)} ms (the worst road ${L2.worst.toFixed(3)} ms)`);
+    verdict(!LM.ok && oneMs > BUD, `CONTROL: the ask WITHOUT the gather (one frame, the old test) breaks the same law - ${LM.max.toFixed(1)} ms in ${LM.n} slice > ${BUD} + ${LM.worst.toFixed(3)} ms (the one-frame build: ${oneMs.toFixed(1)} ms)`);
+    // a slicer law the clock alone decides: a fake clock, 0.7 ms a road -> 3 roads a slice, every road once, in order
+    { let T = 0; const G2 = { i: 0, n: 10 }, seen = [], per = []; let k = 0;
+      while (k++ < 50) { const t0 = T; const d = SG.gatherSlice(G2, i => { seen.push(i); T += 0.7; }, 2, () => T); per.push(Math.round((T - t0) / 0.7)); if (d) break; }
+      verdict(per.join() === '3,3,3,1' && seen.join() === '0,1,2,3,4,5,6,7,8,9', `the slicer stops at the first road past the budget: roads a slice ${per.join(' ')}, each once in order`); }
+  }
+  verdict(/if \(S\.state === 'gather'\) \{ sideGather\(\); return; \}/.test(RP)
+    && /S\.state = 'gather'; S\.g = \{ i: 0, n: O\.roads\.length, roads: O\.roads, e: e0 \? \{ x: e0\.x, z: e0\.z \} : null, list: \[\] \};/.test(RP)
+    && /const done = gatherSlice\(G, i => \{ const J = sideItem\(G\.roads\[i\], G\.e\); if \(J\) G\.list\.push\(J\); \}, SIDEGATHER\.budget, \(\) => performance\.now\(\)\);/.test(RP)
+    && (RP.match(/sidePost\(/g) || []).length === 3 && /if \(S\.state === 'post'\) \{ const G = S\.g,[^\n]*sidePost\(G\.list\);/.test(RP)
+    && /if \(!SIDEG\.on\) \{ const e = o\.eye \? o\.eye\(\) : null, list = \[\]; for \(const rd of O\.roads\) \{ const J = sideItem\(rd, e\); if \(J\) list\.push\(J\); \} sidePost\(list\); return; \}/.test(RP)
+    && /if \(!SIDEG\.on\) return nearRunwayOld\(pts\);/.test(RP) && /return refineNear\(B, pts, PG, REFINE_NEAR\);/.test(RP) && /\/\[\?&\]sidegather=0\(\?:&\|\$\)\//.test(RP),
+    '(c) the wiring: sideTick gathers a slice a picture and posts the next, ?sidegather=0 builds and posts in the one frame with the old test');
+}
+
 console.log('GATE PAVEMENT: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
