@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T20:52:09Z
+2026-12-29T20:52:35Z
 RUNNING: idle
-QUEUE PLACES: 1 known-rec-1 RUNNING since 20:26:03Z (A0 REDS, a5d6e2dae5, SAMEBITS --only SAVED on list:11, 95, 109, node, ~60 min) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-surf3-1 STOPPED 06:18Z (A0 REDS: superseded, surf-3 rebased); PROBE + 2 NEGs ERROR (probe stack overflow on A and B), TRAJ IDENTICAL 5/5, PROFILE exit 0; gates not finished
 ptmemo-1a DONE 07:01Z (A0 REDS): COMMITHYGIENE PASS, build 0, COVERBLOCKS PASS (711 s); run.sh exit 1, its summary DONE ALL PASS (c65a7cfb9c)
 c28-2 DONE 10:02Z (A0 REDS release count, lines 1-9): PASS 7 / FAIL 1 (DMGSCAR 2 of 111) / NV 0 (4c07b53e4c)
 deform-ws681h-rc-a DONE 12:48Z (A0 REDS, Deform H on the RC part A): STANDYIELD NO VERDICT (1800 s cap; -> ws681h-sy4); damage gates 17 PASS / 7 FAIL; DMGCERT, COMMITHYGIENE, ARMLOAD, FLATPOST PASS; JOINPARITY FAIL (the 3 base rogues) (d6826d5cee)
@@ -56,3 +55,4 @@ surf4-door DONE 14:15Z (A0 REDS): DONE ALL PASS (build, COMMITHYGIENE, REGGRID 6
 surf4-door2 DONE 14:17Z (A0 REDS): DONE ALL PASS (build, COMMITHYGIENE, REGGRID 72 s, extra) (cb845039e7)
 ws784-6-diag DONE 16:56Z (A0 REDS gap job): build 0, diag 0, DIAG DONE (1975df42d3)
 floatcraft-1 DONE 17:17Z (A0 REDS gap job): build 0; FLOATBITS 27,58 exit 1, GATE FLOATBITS: FAIL; LOADED rows: list:27 0 objects ok, list:58 2 objects FAIL (b7687c66ec)
+known-rec-1 DONE 20:52Z (A0 REDS, recording run): build 0; SAMEBITS --only SAVED list:11 FAIL (BUILT, edVessel shell), list:95 FAIL (BUILT, export energy.vessels lv), list:109 PASS (68ea353212)
