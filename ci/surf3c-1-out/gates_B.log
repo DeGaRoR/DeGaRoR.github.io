@@ -1,0 +1,47 @@
+[run_gates] 0/7 jobs done · running TOW/0 30 s, TOW/1 30 s
+[run_gates] 0/7 jobs done · running TOW/0 60 s, TOW/1 60 s
+[run_gates] 0/7 jobs done · running TOW/0 90 s, TOW/1 90 s
+[run_gates] 0/7 jobs done · running TOW/0 120 s, TOW/1 120 s
+[run_gates] 0/7 jobs done · running TOW/0 150 s, TOW/1 150 s
+[run_gates] 0/7 jobs done · running TOW/0 180 s, TOW/1 180 s
+[run_gates] 1/7 jobs done · running TOW/0 210 s, TOW/2 14 s
+[run_gates] 1/7 jobs done · running TOW/0 240 s, TOW/2 44 s
+[run_gates] 1/7 jobs done · running TOW/0 270 s, TOW/2 74 s
+[run_gates] 2/7 jobs done · running TOW/2 104 s, TAXICLEAR/0 22 s
+[run_gates] 2/7 jobs done · running TOW/2 134 s, TAXICLEAR/0 52 s
+[run_gates] 2/7 jobs done · running TOW/2 164 s, TAXICLEAR/0 82 s
+[run_gates] 2/7 jobs done · running TOW/2 194 s, TAXICLEAR/0 112 s
+[run_gates] 2/7 jobs done · running TOW/2 224 s, TAXICLEAR/0 142 s
+[run_gates] 2/7 jobs done · running TOW/2 254 s, TAXICLEAR/0 172 s
+[run_gates] 2/7 jobs done · running TOW/2 284 s, TAXICLEAR/0 202 s
+[run_gates] 2/7 jobs done · running TOW/2 314 s, TAXICLEAR/0 232 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 262 s, TAXICLEAR/1 11 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 292 s, TAXICLEAR/1 41 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 322 s, TAXICLEAR/1 71 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 352 s, TAXICLEAR/1 101 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 382 s, TAXICLEAR/1 131 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 412 s, TAXICLEAR/1 161 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 443 s, TAXICLEAR/1 191 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 473 s, TAXICLEAR/1 221 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 503 s, TAXICLEAR/1 251 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 533 s, TAXICLEAR/1 281 s
+[run_gates] 4/7 jobs done · running TAXICLEAR/0 563 s, TAXICLEAR/2 30 s
+[run_gates] 4/7 jobs done · running TAXICLEAR/0 593 s, TAXICLEAR/2 60 s
+[run_gates] 4/7 jobs done · running TAXICLEAR/0 623 s, TAXICLEAR/2 90 s
+[run_gates] 4/7 jobs done · running TAXICLEAR/0 653 s, TAXICLEAR/2 120 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 150 s, TAXICLEAR/3 5 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 180 s, TAXICLEAR/3 35 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 210 s, TAXICLEAR/3 65 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 240 s, TAXICLEAR/3 95 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 270 s, TAXICLEAR/3 125 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 155 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 185 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 215 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 245 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 275 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 305 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 335 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 365 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 395 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 425 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 455 s
