@@ -2362,6 +2362,12 @@
   // Put the aeroplane in the chosen room and give the renderer the settings
   // that room was lit for. Exposure is a RENDERER setting, not a scene one, so
   // it has to be handed back when we leave or the world inherits the hangar's.
+  // the room and the studio's pool on the floor (applyEnv's; WS-752's floorSettle moves the floor alone - the kit, its
+  // shadow's bake and the room's look stay, they stand in the room's own frame)
+  function roomOnFloor() {
+    if (hangar) hangar.group.position.y = groundY + rigLift;
+    if (studio) studio.setY(groundY + rigLift);   // G3726: the studio's pool stays under the wheels as the room did
+  }
   function applyEnv() {
     const s = garageScene();
     if (craft.parent !== s) s.add(craft);
@@ -2375,8 +2381,7 @@
     // that is the point — so the rig still reads exactly as before. (A9: the
     // room may ride a little LESS than the hop, so its floor stays a trestle
     // under the inverted aeroplane's lowest node — see LOAD_FLOOR_CLEAR.)
-    if (hangar) hangar.group.position.y = groundY + rigLift;
-    if (studio) studio.setY(groundY + rigLift);   // G3726: the studio's pool stays under the wheels as the room did
+    roomOnFloor();
     const inRoom = inGarage && garageIsHangar() && hangar;
     // THE MOBILE KIT stands next to whatever aeroplane is in the room, so it
     // is re-placed from the aeroplane's own footprint every time we come
@@ -19748,16 +19753,24 @@
     floorKey = key;
     if (!J || !J.export || !GS || !GS.preview || typeof buildGen !== 'function') return false;
     let y;
+    const T = FLOOR_STAT.last = {}, now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now()), t0 = now();
     try {
-      const D = buildGen(GS.preview(J.export())), S = makeSim(D, world);
-      S.reset(0); standOnWheels(D, S); y = floorOf(D, S);
+      const sp = GS.preview(J.export()); T.exportMs = now() - t0;
+      const D = buildGen(sp); T.genMs = now() - t0 - T.exportMs;
+      const S = makeSim(D, world); S.reset(0); standOnWheels(D, S); y = floorOf(D, S); T.simMs = now() - t0 - T.exportMs - T.genMs;
     } catch (e) { console.error('floor settle:', e); return false; }
-    if (!Number.isFinite(y) || y === groundY) return false;
+    FLOOR_STAT.n++;
+    if (!Number.isFinite(y) || y === groundY) { T.ms = now() - t0; return false; }
     groundY = y;
-    applyEnv();       // the room, the studio, the kit: on the new floor, as enterGarage stands them
-    sitOnFloor();     // ...and the editor's aeroplane (its orbit, the craft frame measured again)
+    const t1 = now();
+    roomOnFloor();    // the room and the studio on the new floor
+    sitOnFloor();     // ...and the editor's aeroplane (its orbit, the craft frame measured again, the nose tank fitted again)
+    T.sitMs = now() - t1; T.ms = now() - t0;
     return true;
   }
+  // (WS-752) floorSettle's work: how many stances it worked a floor out for, the last one's parts in ms (the export, buildGen,
+  // the scratch sim and its stand, the room and the plane put on the floor) - read by the timing rigs, nothing else
+  const FLOOR_STAT = window.FLYDIY_FLOOR_STAT = { n: 0, last: null };
   // Every editor rebuild re-places the build AND invalidates its certificate:
   // the numbers on the plaque were measured off an aeroplane that no longer
   // exists the instant a slider moves.
