@@ -1,0 +1,10 @@
+SAME 0 of 8110468 answers differ | mut null / null
+  base: 1964270 points, 0 differ | ms 9094.8 / 24405.2
+  roads: 380340 points, 0 differ | ms 11409.9 / 14567.9
+  E1_moved: 175520 points, 0 differ | ms 1105.5 / 1790.5
+  E2_reaimed: 108942 points, 0 differ | ms 665.4 / 1294
+  E3_resized: 305180 points, 0 differ | ms 694.3 / 2767.1
+  E4_added: 79072 points, 0 differ | ms 332.7 / 1146.5
+  E5_hdg_back: 108942 points, 0 differ | ms 649.5 / 1352.4
+  E6_replaced: 632644 points, 0 differ | ms 1805.4 / 7335.3
+  E7_setPremises: 4355558 points, 0 differ | ms 45610.2 / 84804.4
