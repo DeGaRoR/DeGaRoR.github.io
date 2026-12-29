@@ -91,6 +91,7 @@ const GATES = [
   { id: 'BEAMSIMD', file: '_beamsimd_check.js', tier: 'core', wall: 150 },
   { id: 'FLATPOST', file: '_flatpost_check.js', tier: 'core', wall: 240 },   // WS-681: the flat members' loop after a break, to the bit
   { id: 'ARMLOAD', file: '_armload_check.js', tier: 'core', wall: 600 },   // WS-681 part 2: a damaged airframe armed by its members' own caps, every member's state to the bit
+  { id: 'RESTCAREFUL', file: '_restcareful_check.js', tier: 'core', wall: 900 },   // WS-733's guard (WS-681): three hard crashes' wrecks lying still are never flown careful
   // G580: the integrator's step on the springs, the dampers it can carry - never above the old rule,
   // every cut damper overdamped, the network inside the stability margin (4 000-pass eigenvalues); ~15 s
   { id: 'SUBSTEP', file: '_substep_check.js', tier: 'core' },
