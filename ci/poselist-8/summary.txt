@@ -1,1 +1,18 @@
-RUNNING poselist-8 (started 01:07:04): claude/ci/poselist-8 f924bca09, bash ci/poselist-8a/run.sh "/workspace/wt-job-poselist-8/out-poselist-8a" as written, from the repo root, alone (one lane); out-poselist-8a/ copied to ci/poselist-8a-out/ (PNGs and JSONs included) and pushed after every gate
+DONE ALL PASS poselist-8a
+JOB poselist-8a
+HEAD 1a9368724e50140ec4ca8ac52c3fdd3c84cdc3a6
+node v22.23.5 nproc 4 start 2026-12-29T01:07:07Z
+end 2026-12-29T01:26:31Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+POSETOL | exit 0 | 492 s | GATE POSETOL: PASS;
+EXTRA | exit 0
+== FAIL rows, word for word
+== extra.log (tail 80)
+== node --check
+app.js OK
+_posetol_check.js OK
+== _posetol_check.js --build dc3 start 01:15:21
+POSETOL-dc3 exit 0 01:26:31
+GATE POSETOL: PASS
