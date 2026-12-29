@@ -24,3 +24,7 @@ TAXICLEAR PASS   747.7 s  [4 shards]
 GATE DMGDRIVE: PASS
 DMGDRIVE  PASS   528.5 s
 == line 7 start 01:22:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
+   line 7 exit 0 01:29:45
+GATE FLEX: PASS
+FLEX      PASS   422.0 s
+== line 8 start 01:29:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
