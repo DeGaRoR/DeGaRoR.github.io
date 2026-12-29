@@ -1,5 +1,10 @@
-RUNNING seedfix-2-cloud (WORKER-8, from * A0 REDS for * Garage · phone UI): (a) 4c348c3e02508f84e270a863aa068950386e4b7f then (b) 04c4fbb3f8def593bbda19a39b4924eb04451568 (checkout -f first, then build)
+DONE seedfix-2-cloud (W8): (a) 4c348c3e02508f84e270a863aa068950386e4b7f, (b) 04c4fbb3f8def593bbda19a39b4924eb04451568
 == side a: 4c348c3e02508f84e270a863aa068950386e4b7f
+  GATE BOOTLIFT: FAIL (1)
+  GATE COMMITHYGIENE: PASS
+  FAIL rows (word for word):
+      FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+== side b: 04c4fbb3f8def593bbda19a39b4924eb04451568
   GATE BOOTLIFT: FAIL (1)
   GATE COMMITHYGIENE: PASS
   FAIL rows (word for word):
