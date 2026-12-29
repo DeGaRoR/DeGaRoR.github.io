@@ -84,8 +84,9 @@ ok(iWalk > iClouds && iWalk > iAur && iWalk > iVis && iWalk > iHull && iClouds >
 // only CABIN-FIRST's "solidSort.cabin(null);" allowed between, nothing else; two broken copies must fail it.
 const mainLine = '    else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);\n';
 const mainTry = '      else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);\n';   // (inside SEAT-CULL's try)
+const atLine = (src, line, from) => { const k = src.indexOf('\n' + line, from || 0); return k < 0 ? -1 : k + 1; };   // (at a line's start: the 4-space line is a substring of the 6-space one - REDS 29 Dec)
 const releaseAfter = src => {
-  const iP = src.indexOf(mainLine), iT = src.indexOf(mainTry);
+  const iP = atLine(src, mainLine), iT = atLine(src, mainTry);
   if ((iP >= 0) === (iT >= 0)) return { i: -1, ok: false, form: iP >= 0 ? 'both' : 'none' };   // exactly one main pass
   const form = iT >= 0 ? 'try' : 'plain', i = form === 'try' ? iT : iP, rest = src.slice(i + (form === 'try' ? mainTry : mainLine).length);
   const re = form === 'try' ? /^    \} finally \{ seatCullRestore\(\); \}\n(    solidSort\.cabin\(null\);\n)?    matOnceRelease\(\);/
@@ -95,7 +96,7 @@ const releaseAfter = src => {
 const r2d = releaseAfter(app), iMain = r2d.i;
 // the broken copies: the release moved before the try (or before the pass), and a statement slipped in between
 const relLine = '    matOnceRelease();   // MATONCE: the scene walks again from the next frame\'s walk\n';
-const iRel = app.indexOf(relLine, iMain), iTry = r2d.form === 'try' ? app.lastIndexOf('    try {\n', iMain) : app.lastIndexOf('\n', iMain - 1) + 1;
+const iRel = iMain >= 0 ? atLine(app, relLine, iMain) : -1, iTry = r2d.form === 'try' ? app.lastIndexOf('    try {\n', iMain) : app.lastIndexOf('\n', iMain - 1) + 1;
 const moved = iRel > iMain && iTry > 0 ? app.slice(0, iTry) + relLine + app.slice(iTry, iRel) + app.slice(iRel + relLine.length) : null;
 const iAfter = iRel > iMain ? iRel : -1;
 const slipped = iAfter > 0 ? app.slice(0, iAfter) + '    seatCullApply(inShed);\n' + app.slice(iAfter) : null;
