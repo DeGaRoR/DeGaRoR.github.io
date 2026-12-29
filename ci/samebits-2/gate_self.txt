@@ -1,1 +1,31 @@
 tools/flight_core.js (5459.5 KB), index.html (22324.7 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.d79f29c5.js (184.1 KB) — syntax OK, build 7cafc09e362a (575 named inputs), 3981 ms
+=== SAMEBITSSELF ===
+--- shard 0/4 (1800.1 s) ---
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 1/4 (591.8 s) ---
+ok    selftest tail: FAIL on SAVED (must fail on SAVED)
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+(exit code 0)
+--- shard 2/4 (586.0 s) ---
+ok    selftest cycle: FAIL on SAVED (must fail on SAVED)
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+(exit code 0)
+--- shard 3/4 (1604.0 s) ---
+ok    selftest stale: FAIL on ANCHOR,GEAR (must fail on ANCHOR or GEAR)
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(exit code 0)
+(shard partition disagrees: none 1/4 1/4 1/4 — a heavy job was dropped or flown twice)
+
+──────── summary ────────
+SAMEBITSSELF FAIL  1800.1 s  [4 shards]
+total           1800.1 s
+
+BATTERY: FAIL — never deliver red.
