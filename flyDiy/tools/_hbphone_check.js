@@ -99,6 +99,11 @@ async function one(c, fail) {
       else O.landedAfterLift = await ev('window.__hbLanded > 0 && BOOT.state === "gone"');
     }
     await rig.frames(10);
+    // the lift ENDS with the boot's own fade: style.css #boot opacity .6 s, boot.js hide() sets hidden 700 ms after 'gone' - judged once that
+    // fade had its time (up to 3 s), not inside it (REDS c1 on the 1060: "boot gone after 14 s" then "#boot still shows" in the same second);
+    // a boot that stays up is red as before, with its class / hidden / opacity and the seconds since its lift
+    O.fadeEnded = await until('the boot\'s fade', '(() => { const b = document.getElementById("boot"); if (!b || b.hidden || !b.isConnected) return true; const c = getComputedStyle(b); return c.display === "none" || c.visibility === "hidden" || +c.opacity === 0; })()', 3, 250);
+    if (!O.fadeEnded) O.bootLeft = await ev('(() => { const b = document.getElementById("boot"), c = b && getComputedStyle(b); return b ? { cls: b.className, hidden: b.hidden, opacity: c.opacity, display: c.display, state: window.BOOT && BOOT.state } : null; })()').catch(() => null);
     const R = await rig.J(`(() => {
       const b = document.getElementById('boot'), h = document.getElementById('bootHb'), show = document.getElementById('bootHbShow');
       const gone = el => !el || el.hidden || !el.isConnected || getComputedStyle(el).display === 'none' || getComputedStyle(el).visibility === 'hidden' || +getComputedStyle(el).opacity === 0;
@@ -116,7 +121,7 @@ async function one(c, fail) {
         finish: q && q.width ? [q.left + q.width / 2, q.top + q.height / 2] : null };
     })()`);
     O.state = R;
-    if (!R.bootGone) bad('#boot still shows after the lift');
+    if (!R.bootGone) bad('#boot still shows after the lift (and its fade) ' + JSON.stringify(O.bootLeft || null));
     if (!R.hbGone) bad('#bootHb still shows after the lift');
     if (!R.showGone) bad("'show lessons' still shows after the lift");
     if (R.over.length) bad('the loading screen still covers the garage at ' + R.over.length + ' of 35 points: ' + JSON.stringify(R.over.slice(0, 5)));
