@@ -4,3 +4,4 @@ petrel part a on the base rc 0 01:56:38 (read, not judged)
 cand build rc 0 01:57:08 solver d5e1e45a5e
   eqv cand 1/4 rc 0 02:10:27 113 lines
   eqv cand 0/4 rc 0 02:12:26 113 lines
+  eqv cand 3/4 rc 0 02:23:53 111 lines
