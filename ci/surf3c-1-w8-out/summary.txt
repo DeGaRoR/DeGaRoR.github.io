@@ -1,0 +1,69 @@
+A e8ed0199e971f9b8d5ef176679ad5bd9485a4465
+COMMITHYGIENE exit 0
+COMMITHYGIENE PASS     1.0 s
+B d8be8ec1126a76e634fbf522144c82db8021a2b8
+build A exit 0
+build B exit 0
+probe ok mut null | base 1892990 pts 26224.8 ms, E1_moved 171200 pts 1940 ms, E2_reaimed 104622 pts 1144.1 ms, E3_resized 300860 pts 2423.9 ms, E4_added 74752 pts 974.7 ms, E5_hdg_back 104622 pts 1327 ms, E6_replaced 312252 pts 3438.4 ms | edits E1_moved: w2; E2_reaimed: xw_rough; E3_resized: HOME; E4_added: SURF3_NEW; E5_hdg_back: xw_rough; E6_replaced: HOME
+probe ok mut null | base 1892990 pts 29531.9 ms, E1_moved 171200 pts 1779 ms, E2_reaimed 104622 pts 1435.4 ms, E3_resized 300860 pts 2995.9 ms, E4_added 74752 pts 1157.3 ms, E5_hdg_back 104622 pts 1386.8 ms, E6_replaced 312252 pts 3860.3 ms | edits E1_moved: w2; E2_reaimed: xw_rough; E3_resized: HOME; E4_added: SURF3_NEW; E5_hdg_back: xw_rough; E6_replaced: HOME
+PROBE exit 0 (0 = SAME)
+SAME 0 of 2961298 answers differ | mut null / null
+  base: 1892990 points, 0 differ | ms 26224.8 / 29531.9
+  E1_moved: 171200 points, 0 differ | ms 1940 / 1779
+  E2_reaimed: 104622 points, 0 differ | ms 1144.1 / 1435.4
+  E3_resized: 300860 points, 0 differ | ms 2423.9 / 2995.9
+  E4_added: 74752 points, 0 differ | ms 974.7 / 1157.3
+  E5_hdg_back: 104622 points, 0 differ | ms 1327 / 1386.8
+  E6_replaced: 312252 points, 0 differ | ms 3438.4 / 3860.3
+NEG cut: doctored + marker cut
+NEG cut exit 1 (0 = CAUGHT)
+node:fs:560
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '/workspace/wt-surf3c-1/out-surf3c-1/pN_cut.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at Object.<anonymous> (/workspace/wt-surf3c-1/ci/surf3c/cmp.js:6:25)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/wt-surf3c-1/out-surf3c-1/pN_cut.json'
+}
+
+Node.js v22.24.0
+ERROR NEG cut: marker not read
+NEG cache: doctored + marker cache
+NEG cache exit 1 (0 = CAUGHT)
+node:fs:560
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '/workspace/wt-surf3c-1/out-surf3c-1/pN_cache.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at Object.<anonymous> (/workspace/wt-surf3c-1/ci/surf3c/cmp.js:6:25)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/wt-surf3c-1/out-surf3c-1/pN_cache.json'
+}
+
+Node.js v22.24.0
+ERROR NEG cache: marker not read
+NEG cache by phase: base  differ, E2 + E6 ? differ -> CHECK: expected base 0 and E2+E6 > 0
+A's core restored (233e0f92a3cb5173467991a86c30014bd5b6fa3c)

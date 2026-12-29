@@ -1,0 +1,8 @@
+SAME 0 of 2961298 answers differ | mut null / null
+  base: 1892990 points, 0 differ | ms 26224.8 / 29531.9
+  E1_moved: 171200 points, 0 differ | ms 1940 / 1779
+  E2_reaimed: 104622 points, 0 differ | ms 1144.1 / 1435.4
+  E3_resized: 300860 points, 0 differ | ms 2423.9 / 2995.9
+  E4_added: 74752 points, 0 differ | ms 974.7 / 1157.3
+  E5_hdg_back: 104622 points, 0 differ | ms 1327 / 1386.8
+  E6_replaced: 312252 points, 0 differ | ms 3438.4 / 3860.3

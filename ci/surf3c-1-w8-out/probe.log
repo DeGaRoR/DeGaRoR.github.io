@@ -1,0 +1,4 @@
+probe ok mut null | base 1892990 pts 26224.8 ms, E1_moved 171200 pts 1940 ms, E2_reaimed 104622 pts 1144.1 ms, E3_resized 300860 pts 2423.9 ms, E4_added 74752 pts 974.7 ms, E5_hdg_back 104622 pts 1327 ms, E6_replaced 312252 pts 3438.4 ms | edits E1_moved: w2; E2_reaimed: xw_rough; E3_resized: HOME; E4_added: SURF3_NEW; E5_hdg_back: xw_rough; E6_replaced: HOME
+probe ok mut null | base 1892990 pts 29531.9 ms, E1_moved 171200 pts 1779 ms, E2_reaimed 104622 pts 1435.4 ms, E3_resized 300860 pts 2995.9 ms, E4_added 74752 pts 1157.3 ms, E5_hdg_back 104622 pts 1386.8 ms, E6_replaced 312252 pts 3860.3 ms | edits E1_moved: w2; E2_reaimed: xw_rough; E3_resized: HOME; E4_added: SURF3_NEW; E5_hdg_back: xw_rough; E6_replaced: HOME
+ci/surf3c/run.sh: line 23: FLYDIY_STALE_OK=1: command not found
+ci/surf3c/run.sh: line 23: FLYDIY_STALE_OK=1: command not found
