@@ -71,7 +71,7 @@ if (!process.env.POSEROLL_CHILD) {
     const c = J && J.census; if (!c) continue;
     L.push('== DRAWS ' + w.tag + ' ' + w.name + ': ' + c.craftMain + ' craft draws in the colour renders, ' + c.craftShadow + ' in the shadow passes, ' + c.sceneMain + ' for the rest of the scene, ' + c.renders + ' renders');
     L.push('   by top part: ' + c.tops.map(t => t.k + ' ' + t.n).join(', '));
-    L.push('   render:camera | top part | object | type | progOwner (Perf's class) | material | group or whole | draws | indices | userData keys');
+    L.push('   render:camera | top part | object | type | progOwner (Perf\'s class) | material | group or whole | draws | indices | userData keys');
     for (const r of c.rows.slice(0, 60)) L.push('   ' + r.k + ' | ' + r.n + ' | ' + r.idx + ' | ' + r.ud);
   }
   const txt = L.join('\n');
