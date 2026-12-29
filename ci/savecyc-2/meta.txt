@@ -1,0 +1,7 @@
+id: savecyc-2 (from * A0 REDS, Planes-fleet WS-752, read only)
+ref: f915a72a1f8926007e0d185c5470fad784604751, fresh detached worktree, HEAD f915a72a1f8926007e0d185c5470fad784604751
+start UTC: 2026-12-29T05:41:51Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+commands (from flyDiy/): node --check ci_input/savecyc/census.js; bash ci_input/savecyc/job.sh "$PWD/../out-savecyc-2" 1 1 builds/player/beaver_c-iyuk_2026-12-10.json
+out: ci/savecyc-2/out/ = the outdir; ci/savecyc-2/summary.txt = its summary.txt (ends DONE-SUM)
