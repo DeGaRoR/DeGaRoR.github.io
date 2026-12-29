@@ -1,1 +1,7 @@
-RUNNING water-prem-3n (WORKER-10, 04:02:48Z): HEAD f3b15a6ea3bfb56da5a4d7ead861a14868b4b3f9
+RUNNING water-prem-3n
+JOB water-prem-3n
+HEAD f3b15a6ea3bfb56da5a4d7ead861a14868b4b3f9
+node v22.24.0 nproc 4 start 2026-12-29T04:02:50Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
