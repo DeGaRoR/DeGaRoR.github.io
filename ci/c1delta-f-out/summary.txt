@@ -17,4 +17,5 @@ SIMWORKER | exit 0 | 47 s | GATE SIMWORKER: PASS;
 SWAY | exit 0 | 0 s | GATE SWAY: PASS;
 SCENERYED | exit 0 | 45 s | GATE SCENERYED: PASS;
 PIERS | exit 0 | 5 s | GATE PIERS: PASS;
+METKIT | exit 0 | 38 s | GATE METKIT: PASS;
 == FAIL rows, word for word

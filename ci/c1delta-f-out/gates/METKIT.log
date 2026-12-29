@@ -1,0 +1,16 @@
+=== METKIT ===
+composed with the town (13.2 s)
+  A 381 kit plots of 381 sown; the village 46 plots, 195 site items unique (13.2 s)
+  B/C 381 lots generated in 15.1 s (39.5 ms a lot, the dressing included); kept 3236 of the plans' 414757 triangles
+  B REPORT: the sample's unique houses carry 19 wall lamps / porch lights (0.4 a house); a kit lot none (the kit house's windows glow by its lights byte)
+  D the harbour's water 0; 12 water plots: 10 jetties (the other stairs land on the beach), 10 piers | REPORT the unique path's tide (world.waterH(0, 0)): -Infinity - kept for every place but Metlakatla
+  F 58 outbuildings in the table for Metlakatla: {"outhouse":12,"storage shed":42,"garage":4} (37.0 s)
+  G the host: 439 instances, 307 geometries, 36.8 MB, 433 looks, built in 568 ms; the obstacles: 429972 lod-1 triangles rasterised in 279 ms, 47029 cells of 1 m (38.1 s)
+  45 checks, 38.1 s
+GATE METKIT: PASS
+
+──────── summary ────────
+METKIT    PASS    38.2 s
+total             38.2 s
+
+BATTERY: PASS
