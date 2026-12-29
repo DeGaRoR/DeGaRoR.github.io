@@ -5,3 +5,5 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, alone
 command: cd flyDiy && bash ci_input/ws772/job11.sh ../ci/ws772-11
 out: ci/ws772-11/ = that outdir (build.txt, survey2.txt, exit.txt) + this file
+end UTC: 2026-12-29T17:17:55Z
+job11.sh exit 0
