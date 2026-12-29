@@ -1,0 +1,1 @@
+RUNNING tabback-6 (started 06:37:21): claude/ci/tabback-6 ad0f8ffb9, bash ci/tabback-6/run.sh "/workspace/wt-job-tabback-6/ci/tabback-6-out" as written, from the repo root, alone (one lane); run.sh writes ci/tabback-6-out/ itself (as the job says) and pushed after every gate
