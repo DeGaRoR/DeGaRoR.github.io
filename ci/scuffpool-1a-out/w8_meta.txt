@@ -4,3 +4,4 @@ cmd (worktree root): bash ci/scuffpool-1a/run.sh "$PWD/out-scuffpool-1a"
 22 gates listed; a gate that stops for want of a browser is left red as it is (A0)
 W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
 W8 SKIPPED-TIMING: DMGSCUFF (its check 8 fails on wall-clock limits: a place under 3 us, a 2000-place tick under 25 ms) taken out of this worktree's gates.txt (never committed); the other 21 run as listed
+end 2026-12-29T04:29:06Z; run.sh exit 0
