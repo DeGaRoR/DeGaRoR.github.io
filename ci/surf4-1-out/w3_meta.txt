@@ -1,2 +1,3 @@
 11:26:01 fresh detached worktree /workspace/wt-surf4-1 HEAD 6deba9fde67788ee32d7a66e4bf342db0fd024d8 (A0: a fresh detached worktree, as for surf3c); B by run.sh at /workspace/surf4_B 2dcf9ff219; out: claude/ci-results-surf4-1, files under ci/surf4-1-out/ (txt/log/lines; the probe/traj JSON not pushed)
 11:26:01 cmd from the root: bash ci/surf4/run.sh "$PWD/ci/surf4-1-out" (read first: COMMITHYGIENE, B tree, builds A/B, PROBE A vs B, 3 NEGs (grid, reach, road) on A's built core in place + restore check, TRAJ x8 A/B 3 at a time, STEPS A B A B + PROFILE, 19 gates incl. REGGRID on A --jobs=2, reds on B)
+13:47:08 run.sh exit 0; tracked source changed after (built files aside, untracked aside): 1; B tree left: no
