@@ -1506,8 +1506,9 @@ const GATES = [
   { id: 'NOSELEG', file: '_noseleg_check.js', tier: 'core', shardAlone: true, wall: 2400 },
   // WS-752 (29 Dec): A SAVE GIVES BACK ITS OWN INPUT - per card, built twice, its save opened again (s1 = s0), the nose leg put on
   // the cowl and a station's drop moved by their own controls (the floor and the save a fresh open's: app.js floorSettle); a page a
-  // card, sharded (the core tier's four cards; the whole list ~10 h of work: 36 shards). SAMEBITSSELF: its three mutants red, a shard each
-  { id: 'SAMEBITS', file: '_samebits_check.js', tier: 'core', shards: 36, shardAlone: true, wall: 1700 },
+  // card, a card a shard (the four core cards; the whole list, --all, ~10 h of work, by hand in 36 shards before a card lands and after a
+  // join change - A0 29 Dec, never in the count). SAMEBITSSELF: plain green and its three mutants red, a shard each
+  { id: 'SAMEBITS', file: '_samebits_check.js', tier: 'core', shards: 4, shardAlone: true, wall: 1700 },
   { id: 'SAMEBITSSELF', file: '_samebits_check.js', argv: ['--selftest'], tier: 'core', shards: 4, shardAlone: true, wall: 1700 },
   { id: 'PETRELTRIM', file: '_petrel_trim_check.js', tier: 'core', wall: 90 },   // SEAPLANES: the Super Petrel LS (V4.2) on the water - rest, run, level, away
   // LOOKS-ROUND2 (the user 4 Nov): a float keeps its paint and takes no letters: the table, the shader, the join, the three doors. ~1 s

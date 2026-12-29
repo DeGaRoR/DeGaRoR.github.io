@@ -20,8 +20,9 @@
 //   cycle  odd boots nudge it up, even boots down (a two-point cycle) -> SAVED
 //   stale  window.FLYDIY_FLOOR_STALE: floorSettle off (the floor of 29 Dec) -> ANCHOR / GEAR (the floor rows)
 // (The float CG's own rows stay GATE FLOATBITS' until it folds in here, WS-784.)
-// The list: every card of builds/lists/plane_lists.json with a file (one row per file, the first listed); GATES_CORE=1 (the
-// runner's core tier) the core cards: the Cherokee 109, the Cessna STOL 113, the Cessna 172 50, the Cub 1 - --all every card.
+// The cards: the core four, in every battery (the Cherokee 109, the Cessna STOL 113, the Cessna 172 50, the Cub 1); --all every card
+// of builds/lists/plane_lists.json with a file (one row per file, the first listed): ~10 h of work, run by hand in 36 shards
+// (--all --shard=i/36) once before a card lands and after any change to the join - never in a release's count (A0, 29 Dec).
 // One process a card (GATE DERIVED's fan-out: a page per process, its verdict line read back, an ended process a FAIL);
 // sharded by tools/_shard.js (take() once a card). A card's row that fails prints its first differences.
 // Usage: node --max-old-space-size=6144 tools/_samebits_check.js [--planes list:109,list:1 | --all] [--selftest]
@@ -36,7 +37,7 @@ const LISTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lis
 const has = p => p && p.file && !p.deleted && fs.existsSync(path.join(ROOT, p.file));
 const num = s => +String(s).replace(/^list:/, '');
 const ALL = (() => { const seen = new Set(), out = []; for (const p of LISTS) if (has(p) && !seen.has(p.file)) { seen.add(p.file); out.push(p); } return out; })();
-const want = opt('planes', null) ? opt('planes').split(',').map(num) : (argv.includes('--all') ? null : (process.env.GATES_CORE === '1' ? CORE : null));
+const want = opt('planes', null) ? opt('planes').split(',').map(num) : (argv.includes('--all') ? null : CORE);   // (A0 29 Dec: the count runs the core cards; --all once before a card lands and after a join change)
 const PLANES = want ? want.map(n => LISTS.find(p => p.n === n)).filter(has) : ALL;
 const ONE = argv.includes('--one'), MUT = opt('mutant', ''), STANCE_ALL = argv.includes('--stance'), ONLY = opt('only', '');   // --only SAVED|STANCE: the selftest's rows
 const log = s => console.log('  ' + s);
