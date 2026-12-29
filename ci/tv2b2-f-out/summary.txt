@@ -1,1 +1,7 @@
-RUNNING tv2b2-f: started 12:10 UTC on 9214414f89d0fd5b130ac125ebf81d7345389f49 (HEAD checked)
+RUNNING tv2b2-f
+JOB tv2b2-f
+HEAD 9214414f89d0fd5b130ac125ebf81d7345389f49
+node v22.23.5 nproc 4 start 2026-12-29T12:10:39Z
+== verdicts
+COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
