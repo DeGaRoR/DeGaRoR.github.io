@@ -1,10 +1,19 @@
-RUNNING poselist-11a
+DONE (reds: read against master d33acdc92a's base) poselist-11a
 JOB poselist-11a
 HEAD 72533821c3f075d42226b8e78eba29a60c510a78
 node v22.23.5 nproc 4 start 2026-12-29T04:01:16Z
+end 2026-12-29T04:21:29Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 POSETOL | exit 1 | 527 s | GATE POSETOL: 1 FAIL;
+EXTRA | exit 0
 == FAIL rows, word for word
 POSETOL |   FAIL 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.000469650643591744,"d":0.002337459474802017,"bound":0.0018678088312102732,"mesh":83,"why":"eye","frame":1}]
+== extra.log (tail 80)
+== node --check
+app.js OK
+_posetol_check.js OK
+== _posetol_check.js --build dc3 start 04:10:07
+POSETOL-dc3 exit 0 04:21:29
+GATE POSETOL: PASS
