@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-29T05:55:54Z (UTC)
+- updated: 2026-12-29T06:16:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws384-2 HERE; then c1delta-f
-- last progress: 05:55Z c1delta-f queued: TREESHEETS SKIPPED-BROWSER (page_rig.js)
-- queue: ws384-2 (Perf SHADOW-MOVE 2; 2095c4833e; 13 gates incl. TOW; ~90 min; NOT stopped at 07:25Z): RUNNING HERE since 05:34Z
-c1delta-f (Brutus-5 cand 1 delta f; 4b720226a4; 20 node gates, TREESHEETS SKIPPED-BROWSER): next
+- running job: c1delta-f HERE (TREESHEETS SKIPPED-BROWSER)
+- last progress: 06:16Z ws384-2 DONE: 12 PASS, SHMOVE (sun row) + TOW shard 0 FAIL
+- queue: c1delta-f (Brutus-5 cand 1 delta f; 4b720226a4; 20 node gates, TREESHEETS SKIPPED-BROWSER): RUNNING HERE since 06:16Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -220,6 +219,7 @@ c1delta-f (Brutus-5 cand 1 delta f; 4b720226a4; 20 node gates, TREESHEETS SKIPPE
 - ceilgrid-7 (* A0 REDS, Engines WS-791; 7d18b2853e; 04:20-04:51Z 29 Dec): DONE 12 legs; leg 0 timeout in cg + nocg, exit 0 in exact; legs 1-3 exit 0 everywhere; out 00ebc4389
 - ws384-1 (* A0 REDS, Perf; da0f802859; 05:00-05:24Z 29 Dec): DONE 6 PASS / SHMOVE + SHADOWSKY FAIL; superseded by ws384-2 (order came after it ended)
 - scuffpool-2 (* A0 REDS, Garage; 6a80815d58): DROPPED on order at 05:34Z (COMMITHYGIENE PASS, build 0, no gate verdicts)
+- ws384-2 (* A0 REDS, Perf; 2095c4833e; 05:34-06:15Z 29 Dec): DONE 12 PASS / SHMOVE (sun row) + TOW shard 0 (ALTIPORT, PERF) FAIL; out c75acf9be
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
