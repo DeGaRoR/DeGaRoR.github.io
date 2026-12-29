@@ -71,3 +71,5 @@ PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rock
 (1029.5 s)
 GATE GROUNDCEIL: PASS
 long copy: 1 line(s) differ
+run_gates_long --only=GROUNDCEIL (exit 0): GROUNDCEIL PASS  1094.8 s BATTERY: PASS 
+DONE
