@@ -29,3 +29,8 @@ leg 2 nocg: exit 0, 50 s | leg 2: SEA Petrel (nocg) thr 0.33 v0 0 off 35 shore 4
     f 875 | box 39.3 x 25.8 m | vmax 0.51 | bad 0 | cg 813.85,-0.43,-3827.20 | cells 0 | reads 36800 | broken - | 49104 ms
     f 900 | box 39.3 x 25.8 m | vmax 0.61 | bad 0 | cg 813.79,-0.43,-3827.24 | cells 0 | reads 36800 | broken - | 50359 ms
     END leg 2 (nocg): 900 frames, near -0.001 m, 50359 ms
+leg 3 nocg: exit 0, 28 s | leg 3: SEA float Cub (nocg) thr 0 v0 3 off 20 shore 495 m, bearing -0.349 (8334 ms) 
+    f 850 | box 194570.6 x 237368.7 m | vmax 69363.40 | bad 0 | cg 202614.28,956920.00,-26529.81 | cells 0 | reads 0 | broken - | 26365 ms
+    f 875 | box 194587.9 x 237407.4 m | vmax 69301.09 | bad 0 | cg 208557.76,985064.15,-27198.76 | cells 0 | reads 0 | broken - | 26898 ms
+    f 900 | box 194599.3 x 237439.1 m | vmax 69249.75 | bad 0 | cg 214501.23,1013206.60,-27867.72 | cells 0 | reads 0 | broken - | 27340 ms
+    END leg 3 (nocg): 900 frames, near -138.493 m, 27340 ms

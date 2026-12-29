@@ -1,0 +1,41 @@
+world 8326 ms, raster true
+leg 3: SEA float Cub (nocg) thr 0 v0 3 off 20
+shore 495 m, bearing -0.349 (8334 ms)
+f 0 | box 7.3 x 10.3 m | vmax 3.00 | bad 0 | cg 806.85,-4.77,-3823.45 | cells 0 | reads 0 | broken - | 8682 ms
+f 25 | box 35256.2 x 42959.3 m | vmax 373167.13 | bad 0 | cg 6496.34,27173.39,-4458.98 | cells 0 | reads 0 | broken - | 10855 ms
+f 50 | box 65386.9 x 79553.7 m | vmax 315782.46 | bad 0 | cg 12423.27,55407.24,-5123.39 | cells 0 | reads 0 | broken - | 12025 ms
+f 75 | box 89752.3 x 109266.1 m | vmax 269332.34 | bad 0 | cg 18366.46,83606.39,-5792.26 | cells 0 | reads 0 | broken - | 12754 ms
+f 100 | box 109571.6 x 133391.8 m | vmax 231568.37 | bad 0 | cg 24309.94,111803.35,-6461.22 | cells 0 | reads 0 | broken - | 13257 ms
+f 125 | box 125658.3 x 152978.7 m | vmax 200908.65 | bad 0 | cg 30253.42,139998.61,-7130.17 | cells 0 | reads 0 | broken - | 13665 ms
+f 150 | box 138714.6 x 168883.0 m | vmax 176072.17 | bad 0 | cg 36196.90,168192.15,-7799.12 | cells 0 | reads 0 | broken - | 14055 ms
+f 175 | box 149312.6 x 181796.7 m | vmax 155895.62 | bad 0 | cg 42140.37,196384.00,-8468.08 | cells 0 | reads 0 | broken - | 14335 ms
+f 200 | box 157914.3 x 192280.9 m | vmax 139504.97 | bad 0 | cg 48083.85,224574.14,-9137.03 | cells 0 | reads 0 | broken - | 14629 ms
+f 225 | box 164894.2 x 200794.4 m | vmax 126240.76 | bad 0 | cg 54027.33,252762.58,-9805.98 | cells 0 | reads 0 | broken - | 14944 ms
+f 250 | box 170559.0 x 207707.2 m | vmax 115464.16 | bad 0 | cg 59970.81,280949.31,-10474.94 | cells 0 | reads 0 | broken - | 15350 ms
+f 275 | box 175154.7 x 213319.6 m | vmax 106719.94 | bad 0 | cg 65914.29,309134.35,-11143.89 | cells 0 | reads 0 | broken - | 15790 ms
+f 300 | box 178885.1 x 217876.7 m | vmax 99620.39 | bad 0 | cg 71857.76,337317.68,-11812.84 | cells 0 | reads 0 | broken - | 16214 ms
+f 325 | box 181909.8 x 221578.3 m | vmax 93875.16 | bad 0 | cg 77801.24,365499.30,-12481.79 | cells 0 | reads 0 | broken - | 16599 ms
+f 350 | box 184363.2 x 224581.7 m | vmax 89200.49 | bad 0 | cg 83744.72,393679.22,-13150.75 | cells 0 | reads 0 | broken - | 17001 ms
+f 375 | box 186351.1 x 227021.5 m | vmax 85419.19 | bad 0 | cg 89688.20,421857.44,-13819.70 | cells 0 | reads 0 | broken - | 17404 ms
+f 400 | box 187964.7 x 229003.9 m | vmax 82345.14 | bad 0 | cg 95631.68,450033.96,-14488.65 | cells 0 | reads 0 | broken - | 17801 ms
+f 425 | box 189271.2 x 230611.9 m | vmax 79848.39 | bad 0 | cg 101575.15,478208.77,-15157.61 | cells 0 | reads 0 | broken - | 18205 ms
+f 450 | box 190328.6 x 231917.3 m | vmax 77823.89 | bad 0 | cg 107518.63,506381.88,-15826.56 | cells 0 | reads 0 | broken - | 18614 ms
+f 475 | box 191184.3 x 232978.6 m | vmax 76181.36 | bad 0 | cg 113462.11,534553.29,-16495.51 | cells 0 | reads 0 | broken - | 19022 ms
+f 500 | box 191877.4 x 233840.2 m | vmax 74847.06 | bad 0 | cg 119405.59,562722.99,-17164.47 | cells 0 | reads 0 | broken - | 19425 ms
+f 525 | box 192437.8 x 234540.6 m | vmax 73763.08 | bad 0 | cg 125349.07,590890.99,-17833.42 | cells 0 | reads 0 | broken - | 19838 ms
+f 550 | box 192890.1 x 235109.4 m | vmax 72882.37 | bad 0 | cg 131292.54,619057.29,-18502.37 | cells 0 | reads 0 | broken - | 20345 ms
+f 575 | box 193254.6 x 235571.2 m | vmax 72166.74 | bad 0 | cg 137236.02,647221.88,-19171.33 | cells 0 | reads 0 | broken - | 20870 ms
+f 600 | box 193547.9 x 235946.2 m | vmax 71585.10 | bad 0 | cg 143179.50,675384.77,-19840.28 | cells 0 | reads 0 | broken - | 21396 ms
+f 625 | box 193783.5 x 236250.7 m | vmax 71112.21 | bad 0 | cg 149122.98,703545.96,-20509.23 | cells 0 | reads 0 | broken - | 21899 ms
+f 650 | box 193972.1 x 236498.2 m | vmax 70727.59 | bad 0 | cg 155066.46,731705.44,-21178.19 | cells 0 | reads 0 | broken - | 22435 ms
+f 675 | box 194122.6 x 236699.2 m | vmax 70414.61 | bad 0 | cg 161009.93,759863.22,-21847.14 | cells 0 | reads 0 | broken - | 22966 ms
+f 700 | box 194242.2 x 236862.6 m | vmax 70159.78 | bad 0 | cg 166953.41,788019.30,-22516.09 | cells 0 | reads 0 | broken - | 23497 ms
+f 725 | box 194336.8 x 236995.4 m | vmax 69952.16 | bad 0 | cg 172896.89,816173.68,-23185.04 | cells 0 | reads 0 | broken - | 23987 ms
+f 750 | box 194411.0 x 237103.5 m | vmax 69782.85 | bad 0 | cg 178840.37,844326.35,-23854.00 | cells 0 | reads 0 | broken - | 24406 ms
+f 775 | box 194468.6 x 237191.3 m | vmax 69644.64 | bad 0 | cg 184783.85,872477.31,-24522.95 | cells 0 | reads 0 | broken - | 24827 ms
+f 800 | box 194512.8 x 237262.9 m | vmax 69531.68 | bad 0 | cg 190727.32,900626.58,-25191.90 | cells 0 | reads 0 | broken - | 25295 ms
+f 825 | box 194546.1 x 237321.2 m | vmax 69439.22 | bad 0 | cg 196670.80,928774.14,-25860.86 | cells 0 | reads 0 | broken - | 25831 ms
+f 850 | box 194570.6 x 237368.7 m | vmax 69363.40 | bad 0 | cg 202614.28,956920.00,-26529.81 | cells 0 | reads 0 | broken - | 26365 ms
+f 875 | box 194587.9 x 237407.4 m | vmax 69301.09 | bad 0 | cg 208557.76,985064.15,-27198.76 | cells 0 | reads 0 | broken - | 26898 ms
+f 900 | box 194599.3 x 237439.1 m | vmax 69249.75 | bad 0 | cg 214501.23,1013206.60,-27867.72 | cells 0 | reads 0 | broken - | 27340 ms
+END leg 3 (nocg): 900 frames, near -138.493 m, 27340 ms
