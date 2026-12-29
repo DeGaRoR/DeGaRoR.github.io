@@ -1,0 +1,243 @@
+t29b-6 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T22:28:33Z
+== line 1 start 22:28:33: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
+   line 1 exit 0 22:28:37
+== line 2 start 22:28:37: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 22:28:37
+== line 3 start 22:28:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+   line 3 exit 0 23:14:32
+GATE SIMWORKER-EDGES: PASS
+SIMWORKER-EDGES PASS  2755.2 s
+== line 4 start 23:14:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+   line 4 exit 1 00:01:28
+  FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+GATE BOOTLIFT: FAIL (1)
+BOOTLIFT  FAIL  2815.8 s
+== line 5 start 00:01:28: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DESTTO
+   line 5 exit 0 01:04:06
+GATE DESTTO: PASS
+DESTTO    PASS  3757.8 s
+== line 6 start 01:04:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+   line 6 exit 0 01:22:40
+GATE SKISEL: PASS
+SKISEL    PASS  1113.5 s
+== line 7 start 01:22:40: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+   line 7 exit 0 01:37:31
+GATE STRIPWORKER
+GATE STRIPWORKER: PASS
+STRIPWORKER PASS   890.8 s
+== line 8 start 01:37:31: echo "SOFTGPU SKIPPED-BROWSER at [CLOUD] WORKER-9: the gate boots the real page in headless Chromium through tools/soft_still.js (playwright) - the user rule is node only; not run"
+   line 8 exit 0 01:37:31
+SOFTGPU SKIPPED-BROWSER at [CLOUD] WORKER-9: the gate boots the real page in headless Chromium through tools/soft_still.js (playwright) - the user rule is node only; not run
+== line 9 start 01:37:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
+   line 9 exit 0 01:42:12
+GATE DMGHULL: PASS
+DMGHULL   PASS   280.9 s
+== line 10 start 01:42:12: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,ENGINELESS,PHONETRIP,STOL,CLOCKBAKE,AUDIO,SNOWFLY,ENGN,SLOPE,STAGES,HOTHIGH,CABINLAMP
+   line 10 exit 0 02:24:57
+GATE AUDIO: PASS
+GATE CLOCKBAKE: PASS
+GATE STOL: PASS
+GATE SLOPE: PASS
+GATE ENGINELESS: PASS
+GATE PHONETRIP: PASS
+GATE COVERGROW
+GATE COVERGROW: PASS
+GATE CABINLAMP: PASS
+GATE ENGN: PASS
+GATE SNOWFLY: PASS
+GATE STAGES
+GATE STAGES: PASS
+GATE HH-GEN: PASS
+GATE HOTHIGH: PASS
+AUDIO     PASS   388.1 s
+CLOCKBAKE PASS   360.0 s
+STOL      PASS   450.2 s
+SLOPE     PASS   233.0 s
+ENGINELESS PASS   631.2 s
+PHONETRIP PASS   546.6 s
+COVERGROW PASS   698.5 s
+CABINLAMP PASS   142.9 s
+ENGN      PASS   281.1 s
+SNOWFLY   PASS   442.3 s
+STAGES    PASS   292.7 s
+HOTHIGH   PASS   123.9 s
+== line 11 start 02:24:57: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,DMGPOD,GROUNDCEIL,MATLIB,AIDS,FLIGHTQ,ANGLEDLEG,SUBSTEP,HOUSE,CREWSYM,DRAG,HUB
+   line 11 exit 1 02:42:22
+GATE SUBSTEP: PASS
+GATE HUB: PASS
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+GATE FLIGHTQ: FAIL (1)
+GATE DRAG: PASS
+GATE MATLIB
+GATE MATLIB: PASS
+GATE DESIGNSIM: PASS
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+GATE CREWSYM: PASS
+GATE AIDS: PASS
+GATE HOUSE: PASS
+GATE GROUNDCEIL: PASS
+GATE ANGLEDLEG: PASS
+GATE DMGPOD: PASS
+SUBSTEP   PASS    52.4 s
+HUB       PASS    46.4 s
+FLIGHTQ   FAIL    89.3 s
+DRAG      PASS    35.1 s
+MATLIB    PASS    85.5 s
+DESIGNSIM PASS   152.4 s
+CREWSYM   PASS    38.0 s
+AIDS      PASS    97.5 s
+HOUSE     PASS    57.1 s
+GROUNDCEIL PASS   632.3 s
+ANGLEDLEG PASS    65.9 s
+DMGPOD    PASS    75.2 s
+== line 12 start 02:42:22: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PODEDITOR,QSCUT,CLOCK,WEATHER,VEHICLE,WATER,LIVERYSTICKERS,PIERS,PLOTQUERY,GROUNDQUERY,CARDFUTURE,DAY
+   line 12 exit 0 02:43:34
+GATE GROUNDQUERY: PASS
+GATE PLOTQUERY: PASS
+GATE DAY: PASS
+GATE CLOCK: PASS
+GATE VEHICLE: PASS
+GATE LIVERYSTICKERS: PASS
+GATE WEATHER: PASS
+GATE QSCUT - quickshot --cut side draws the Cub's pilot, seats, controls and dash whole
+GATE QSCUT: PASS
+GATE CARDFUTURE - format 10 reading a format 11 file and 8 unknown parts
+GATE CARDFUTURE: PASS
+GATE PIERS: PASS
+GATE WATER: PASS
+GATE PODEDITOR: PASS
+GROUNDQUERY PASS     3.7 s
+PLOTQUERY PASS     5.2 s
+DAY       PASS     1.9 s
+CLOCK     PASS    17.8 s
+VEHICLE   PASS    14.1 s
+LIVERYSTICKERS PASS    11.1 s
+WEATHER   PASS    17.1 s
+QSCUT     PASS    18.4 s
+CARDFUTURE PASS     3.7 s
+PIERS     PASS     8.5 s
+WATER     PASS    11.7 s
+PODEDITOR PASS    24.8 s
+== line 13 start 02:43:34: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TARR,HANGAR,PANEL,CABIN,SCENERY,PILOTS,POSTFX,CLOUDGHOST,ENGID,FLIGHTEVIDENCE,TOTEM,HANGARVIEW
+   line 13 exit 0 02:43:39
+GATE FLIGHTEVIDENCE: PASS
+GATE POSTFX: PASS
+GATE CLOUDGHOST: PASS
+GATE TOTEM: PASS
+GATE SCENERY: PASS
+GATE CABIN: PASS
+GATE HANGARVIEW: PASS
+GATE ENGID: PASS
+GATE TARR: PASS
+GATE PILOTS: PASS
+GATE HANGAR: PASS
+GATE PANEL: PASS
+FLIGHTEVIDENCE PASS     0.2 s
+POSTFX    PASS     0.2 s
+CLOUDGHOST PASS     0.3 s
+TOTEM     PASS     0.1 s
+SCENERY   PASS     0.6 s
+CABIN     PASS     1.1 s
+HANGARVIEW PASS     0.2 s
+ENGID     PASS     0.2 s
+TARR      PASS     2.2 s
+PILOTS    PASS     1.0 s
+HANGAR    PASS     2.2 s
+PANEL     PASS     1.6 s
+== line 14 start 02:43:39: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=IMPHOLD
+   line 14 exit 0 02:43:39
+GATE IMPHOLD: PASS
+IMPHOLD   PASS     0.1 s
+== line 15 start 02:43:39: for n in 111 106 124 129 9 1 22 61; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 15 exit 0 03:57:13
+## DERIVED list:111
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:106
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:124
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:129
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:9
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:1
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:22
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:61
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-6, 03:57:13)
+SIMWORKER-EDGES PASS       1 PASS;
+BOOTLIFT FAIL       1 FAIL (1);
+DESTTO PASS       1 PASS;
+SKISEL PASS       1 PASS;
+STRIPWORKER PASS       1 PASS;
+DMGHULL PASS       1 PASS;
+COVERGROW PASS       1 PASS;
+ENGINELESS PASS       1 PASS;
+PHONETRIP PASS       1 PASS;
+STOL PASS       1 PASS;
+CLOCKBAKE PASS       1 PASS;
+AUDIO PASS       1 PASS;
+SNOWFLY PASS       1 PASS;
+ENGN PASS       1 PASS;
+SLOPE PASS       1 PASS;
+STAGES PASS       1 PASS;
+HOTHIGH PASS       1 PASS;
+CABINLAMP PASS       1 PASS;
+DESIGNSIM PASS       1 PASS;
+DMGPOD PASS       1 PASS;
+GROUNDCEIL PASS       1 PASS;
+MATLIB PASS       1 PASS;
+AIDS PASS       1 PASS;
+FLIGHTQ FAIL       1 FAIL (1);
+ANGLEDLEG PASS       1 PASS;
+SUBSTEP PASS       1 PASS;
+HOUSE PASS       1 PASS;
+CREWSYM PASS       1 PASS;
+DRAG PASS       1 PASS;
+HUB PASS       1 PASS;
+PODEDITOR PASS       1 PASS;
+QSCUT PASS       1 PASS;
+CLOCK PASS       1 PASS;
+WEATHER PASS       1 PASS;
+VEHICLE PASS       1 PASS;
+WATER PASS       1 PASS;
+LIVERYSTICKERS PASS       1 PASS;
+PIERS PASS       1 PASS;
+PLOTQUERY PASS       1 PASS;
+GROUNDQUERY PASS       1 PASS;
+CARDFUTURE PASS       1 PASS;
+DAY PASS       1 PASS;
+TARR PASS       1 PASS;
+HANGAR PASS       1 PASS;
+PANEL PASS       1 PASS;
+CABIN PASS       1 PASS;
+SCENERY PASS       1 PASS;
+PILOTS PASS       1 PASS;
+POSTFX PASS       1 PASS;
+CLOUDGHOST PASS       1 PASS;
+ENGID PASS       1 PASS;
+FLIGHTEVIDENCE PASS       1 PASS;
+TOTEM PASS       1 PASS;
+HANGARVIEW PASS       1 PASS;
+IMPHOLD PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:111 PASS
+list:106 PASS
+list:124 PASS
+list:129 PASS
+list:9 PASS
+list:1 PASS
+list:22 PASS
+list:61 PASS
+REDS T29B 6 DONE 03:57:13: PASS 53 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh exit 0
