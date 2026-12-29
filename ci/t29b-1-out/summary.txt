@@ -294,3 +294,105 @@ CERTGATES PASS    22.5 s
 HEADING   PASS    18.3 s
 DASH      PASS    69.9 s
 == line 17 start 02:00:16: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LAKEBED,PARTS,TUTORLOCK,WIPLINE,SHOULDER,PROGRAMS,PROCURE,STRUT,ATMOS,SEATS,QUADWIN,RAYINDEX
+   line 17 exit 0 02:00:45
+GATE ATMOS: PASS
+GATE SEATS: PASS
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+GATE LAKEBED
+GATE LAKEBED: PASS
+GATE RAYINDEX: PASS
+GATE QUADWIN: PASS
+GATE PARTS: PASS
+GATE SHOULDER: PASS
+GATE STRUT: PASS
+GATE WIPLINE: PASS
+GATE TUTORLOCK: PASS
+GATE PROCURE: PASS
+ATMOS     PASS     1.4 s
+SEATS     PASS     1.1 s
+PROGRAMS  PASS     4.9 s
+LAKEBED   PASS    12.7 s
+RAYINDEX  PASS     0.8 s
+QUADWIN   PASS     1.2 s
+PARTS     PASS    11.5 s
+SHOULDER  PASS     8.3 s
+STRUT     PASS     3.1 s
+WIPLINE   PASS     7.9 s
+TUTORLOCK PASS     0.6 s
+PROCURE   PASS     3.9 s
+== line 18 start 02:00:45: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PERFBENCH,STOREDRAW,SCENEDETAIL,LOADS,EXPERIENCE,BC7,STEADY20,TREEPACKJS,BENCHREPORT,COVERIDLE,EDITFAST
+   line 18 exit 0 02:00:47
+GATE COVERIDLE: PASS
+GATE EDITFAST: PASS
+GATE SCENEDETAIL: PASS
+GATE STEADY20
+GATE STEADY20: PASS
+GATE LOADS: PASS
+GATE EXPERIENCE: PASS
+GATE TREEPACKJS - the page's tree pack is the json's
+GATE TREEPACKJS: PASS
+GATE BENCHREPORT: PASS
+GATE BC7: PASS
+GATE STOREDRAW: PASS
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  FAIL 6 cold AND warm: a second launch with the cache kept
+GATE PERFBENCH: PASS
+GATE MISSIONLIVE: PASS
+COVERIDLE PASS     0.0 s
+EDITFAST  PASS     0.0 s
+SCENEDETAIL PASS     0.5 s
+STEADY20  PASS     0.1 s
+LOADS     PASS     0.4 s
+EXPERIENCE PASS     0.2 s
+TREEPACKJS PASS     0.2 s
+BENCHREPORT PASS     0.1 s
+BC7       PASS     0.2 s
+STOREDRAW PASS     0.5 s
+PERFBENCH PASS     0.9 s
+MISSIONLIVE PASS     0.8 s
+== line 19 start 02:00:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,INTROSTATE,PACKINPUTS,HULLWARM,WINDRASTER,SCENERYLIGHTS,FOG,PHONELAND,BOOT,CERTPACE,BACKGUARD,HISTPENDING
+   line 19 exit 0 02:00:47
+GATE INTROSCENE: PASS
+GATE INTROSTATE: PASS
+GATE PACKINPUTS: PASS
+GATE HULLWARM: PASS
+GATE WINDRASTER: PASS
+GATE SCENERYLIGHTS: PASS
+GATE FOG
+GATE FOG: PASS
+GATE PHONELAND: PASS
+GATE BOOT: PASS
+GATE CERTPACE: PASS
+GATE BACKGUARD
+GATE BACKGUARD: PASS
+GATE HISTPENDING: PASS
+INTROSCENE PASS     0.1 s
+INTROSTATE PASS     0.0 s
+PACKINPUTS PASS     0.0 s
+HULLWARM  PASS     0.0 s
+WINDRASTER PASS     0.0 s
+SCENERYLIGHTS PASS     0.1 s
+FOG       PASS     0.1 s
+PHONELAND PASS     0.0 s
+BOOT      PASS     0.1 s
+CERTPACE  PASS     0.0 s
+BACKGUARD PASS     0.0 s
+HISTPENDING PASS     0.0 s
+== line 20 start 02:00:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=REFLOCK,WORKBENCH,VIEW,FLOATLETTERS,SNAPSHOTS
+   line 20 exit 0 02:00:48
+GATE REFLOCK: PASS
+GATE WORKBENCH: PASS
+GATE VIEW: PASS
+GATE FLOATLETTERS: PASS
+GATE SNAPSHOTS: PASS
+REFLOCK   PASS     0.1 s
+WORKBENCH PASS     0.0 s
+VIEW      PASS     0.0 s
+FLOATLETTERS PASS     0.0 s
+SNAPSHOTS PASS     0.0 s
+== line 21 start 02:00:48: for n in 11 18 104 57 21; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
