@@ -121,3 +121,31 @@ TOUR      PASS  3009.3 s  [4 shards]
 TOW       FAIL   355.9 s  [3 shards]
 VEHICLE   PASS     9.4 s
 WATERRAMP PASS    57.0 s
+gates B exit 1
+== reds on A (TAXICLEAR,TOW), the same gates on B:
+TAXICLEAR FAIL   704.0 s  [4 shards]
+TOW       FAIL   389.9 s  [3 shards]
+== TAXICLEAR FAIL rows A / B
+-- A
+  FAIL 1 list:128 (Twin Otter v2) has a footprint row
+  FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+  FAIL 1 list:131 (race Jojo) has a footprint row
+  FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+  FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+-- B
+  FAIL 1 list:128 (Twin Otter v2) has a footprint row
+  FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+  FAIL 1 list:131 (race Jojo) has a footprint row
+  FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+  FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+== TOW FAIL rows A / B
+-- A
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+FAIL PERF     the glider's frame 4.157 ms without the line, 8.185 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+-- B
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+FAIL PERF     the glider's frame 4.062 ms without the line, 9.706 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+TAXICLEAR FAIL   704.0 s  [4 shards]
+TOW       FAIL   389.9 s  [3 shards]
+BATTERY: FAIL — never deliver red.
+DONE

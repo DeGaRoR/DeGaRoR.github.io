@@ -1,0 +1,115 @@
+[run_gates] 0/7 jobs done · running TOW/0 30 s, TOW/1 30 s
+[run_gates] 0/7 jobs done · running TOW/0 60 s, TOW/1 60 s
+[run_gates] 0/7 jobs done · running TOW/0 90 s, TOW/1 90 s
+[run_gates] 0/7 jobs done · running TOW/0 120 s, TOW/1 120 s
+[run_gates] 0/7 jobs done · running TOW/0 150 s, TOW/1 150 s
+[run_gates] 0/7 jobs done · running TOW/0 180 s, TOW/1 180 s
+[run_gates] 0/7 jobs done · running TOW/0 210 s, TOW/1 210 s
+[run_gates] 1/7 jobs done · running TOW/0 240 s, TOW/2 7 s
+[run_gates] 1/7 jobs done · running TOW/0 270 s, TOW/2 38 s
+[run_gates] 1/7 jobs done · running TOW/0 300 s, TOW/2 68 s
+[run_gates] 1/7 jobs done · running TOW/0 330 s, TOW/2 98 s
+[run_gates] 2/7 jobs done · running TOW/2 128 s, TAXICLEAR/0 24 s
+[run_gates] 2/7 jobs done · running TOW/2 158 s, TAXICLEAR/0 54 s
+[run_gates] 2/7 jobs done · running TOW/2 188 s, TAXICLEAR/0 84 s
+[run_gates] 2/7 jobs done · running TOW/2 218 s, TAXICLEAR/0 114 s
+[run_gates] 2/7 jobs done · running TOW/2 248 s, TAXICLEAR/0 144 s
+[run_gates] 2/7 jobs done · running TOW/2 278 s, TAXICLEAR/0 174 s
+[run_gates] 2/7 jobs done · running TOW/2 308 s, TAXICLEAR/0 204 s
+[run_gates] 2/7 jobs done · running TOW/2 338 s, TAXICLEAR/0 234 s
+[run_gates] 2/7 jobs done · running TOW/2 368 s, TAXICLEAR/0 264 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 294 s, TAXICLEAR/1 8 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 324 s, TAXICLEAR/1 38 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 354 s, TAXICLEAR/1 68 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 384 s, TAXICLEAR/1 98 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 414 s, TAXICLEAR/1 128 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 444 s, TAXICLEAR/1 158 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 474 s, TAXICLEAR/1 188 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 504 s, TAXICLEAR/1 218 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 534 s, TAXICLEAR/1 248 s
+[run_gates] 3/7 jobs done · running TAXICLEAR/0 564 s, TAXICLEAR/1 278 s
+[run_gates] 4/7 jobs done · running TAXICLEAR/0 594 s, TAXICLEAR/2 23 s
+[run_gates] 4/7 jobs done · running TAXICLEAR/0 624 s, TAXICLEAR/2 53 s
+[run_gates] 4/7 jobs done · running TAXICLEAR/0 654 s, TAXICLEAR/2 83 s
+[run_gates] 4/7 jobs done · running TAXICLEAR/0 684 s, TAXICLEAR/2 113 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 143 s, TAXICLEAR/3 10 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 173 s, TAXICLEAR/3 40 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 203 s, TAXICLEAR/3 70 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 233 s, TAXICLEAR/3 100 s
+[run_gates] 5/7 jobs done · running TAXICLEAR/2 263 s, TAXICLEAR/3 130 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 160 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 190 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 220 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 250 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 280 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 310 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 341 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 371 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 401 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 431 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 461 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 491 s
+[run_gates] 6/7 jobs done · running TAXICLEAR/3 521 s
+=== TAXICLEAR ===
+--- shard 0/4 (704.0 s) ---
+KNOWN list:12 parks on no tie-down spot: 14.5 / 0.3 / 17.2 over 8 / 2.1 / 7.1 (the DC-3-alike: 29 m span, 17.2 m tail)
+  KNOWN list:57 parks on no tie-down spot: 8 / 3 / 7.5 over 8 / 2.1 / 7.1 (the PC-6: nose 3.0 m, tail 7.5 m)
+  KNOWN list:58 parks on no tie-down spot: 8 / 3.7 / 7.5 over 8 / 2.1 / 7.1 (the PC-6 on Wiplines: nose 3.7 m (its floats), tail 7.5 m)
+  KNOWN list:106 parks on no tie-down spot: 5.7 / 2.8 / 5.6 over 8 / 2.1 / 7.1 (the Spitfire (WIP): nose 2.8 m)
+  FAIL 1 list:128 (Twin Otter v2) has a footprint row
+  FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+  FAIL 1 list:131 (race Jojo) has a footprint row
+  FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+  FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 94 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest 0.32 m over its need (mn_strip end1 -15 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.19 m off (item mn_s_mine/clinic at (7255.1, -15352.7) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 52 s
+GATE TAXICLEAR: FAIL (5)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (285.7 s) ---
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 267 s
+GATE TAXICLEAR: PASS
+--- shard 2/4 (288.5 s) ---
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 87 s, the wing 5.15 m off (prop ob:tw_o19 at (313.9, -7808.6) in TAXI, t 58 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  11 the turn-around [shard 2/4] in 116 s
+GATE TAXICLEAR: PASS
+--- shard 3/4 (542.4 s) ---
+  11 the turn-around [shard 3/4] in 485 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+=== TOW ===
+--- shard 0/3 (336.6 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 370 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.4 m/s, bank 0.7 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 302 m up at 25.3 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+FAIL PERF     the glider's frame 4.062 ms without the line, 9.706 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (232.7 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.6: burn 358 m, downwind 191 m, base 103 m, final 67 m; landed on the runway, 870 m in (356 past the aim), 0.8 m off the centreline, sink 0.55 m/s, 1071 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+--- shard 2/3 (389.9 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 16.7: burn 347 m, downwind 116 m, base 73 m, final 60 m; landed on the runway, 942 m in (428 past the aim), 0.0 m off the centreline, sink 0.39 m/s, 1294 m left (completed)
+GATE TOW: PASS
+
+──────── summary ────────
+TAXICLEAR FAIL   704.0 s  [4 shards]
+TOW       FAIL   389.9 s  [3 shards]
+total           1093.9 s
+wall            1583.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
