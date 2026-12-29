@@ -4,4 +4,9 @@ HEAD 9214414f89d0fd5b130ac125ebf81d7345389f49
 node v22.23.5 nproc 4 start 2026-12-29T12:10:39Z
 == verdicts
 COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FLOATBITS shard 0/4 | exit 1 | 1267 s | GATE FLOATBITS: FAIL;
 == FAIL rows, word for word
+FLOATBITS.shard0 |   FAIL  list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)
+FLOATBITS.shard0 |   FAIL  list:58 edited: the same rows built twice are the same bits (2 objects differ)
+FLOATBITS.shard0 |   FAIL  list:58 edited: three walks to the same rows are the same bits (A/B 2, A/C 2 objects differ)
