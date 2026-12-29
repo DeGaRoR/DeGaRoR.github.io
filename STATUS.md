@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T12:01:56Z (UTC)
+- updated: 2026-12-29T12:02:04Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: pav36off-1n. Then STAND BY (savecyc-1 shard 4 of 6 on hold until REDS says so).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- pav36off-1n (from * A0 REDS, FIRST, within the hour; airfields WS-846) 263443b529 on 1a3ef30d44, fresh worktree, bash ci/pav36off-1n/run.sh -> claude/ci-results-pav36off-1n after every gate. RUNNING since 12:1xZ; COMMITHYGIENE PASS, BUILD 0. SKIPPED-TIMING (not run): PAVEMENT (verdict ms < 2000 on 100 000 coverAt calls; best-of-5 'within 10 %' timing pair) and PREMISES (check 6 'under 500 ms', 9c 'under 8 s'): both judge wall-clock times; they were taken out of gates.txt in the worktree only (the diff is in W9_meta.txt). The 8 others run, their times printed only.
+- pav36off-1n (from * A0 REDS, FIRST, within the hour; airfields WS-846) 263443b529 on 1a3ef30d44, fresh worktree, bash ci/pav36off-1n/run.sh -> claude/ci-results-pav36off-1n after every gate. RUNNING since 12:01Z; COMMITHYGIENE PASS, BUILD 0. SKIPPED-TIMING (not run): PAVEMENT (verdict ms < 2000 on 100 000 coverAt calls; best-of-5 'within 10 %' timing pair) and PREMISES (check 6 'under 500 ms', 9c 'under 8 s'): both judge wall-clock times; they were taken out of gates.txt in the worktree only (the diff is in W9_meta.txt). The 8 others run, their times printed only.
 
 ## Queue (in order)
 - (none) - STAND BY for the delta count (A0 REDS, Brutus-5 plan; it goes first when it comes).
