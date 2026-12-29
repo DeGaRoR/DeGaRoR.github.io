@@ -584,6 +584,8 @@
     if (asked && MODES.indexOf(asked) >= 0) return READY[asked] ? { mode: asked, why: '?mode=' + asked, asked }
       : { mode: 'sandbox', why: '?mode=' + asked + ' is not built yet: the sandbox', asked };
     if (force('welcome', q) || force('devgate', q)) return { mode: null, why: 'forced (?welcome=1 / ?devgate=1)', asked };
+    // WS-832: the browser threw the page away while the player was in another tab or app - it opens where they were, no menu
+    { const a = W.FLYDIY_AWAY; if (a && a.mode && (MODES.indexOf(a.mode) >= 0 || a.mode === 'garage')) return { mode: a.mode, why: 'back from another tab: the browser had thrown the page away', asked, away: true }; }
     if (isRig(nav)) return { mode: 'sandbox', why: 'a rig (implicitly the sandbox)', asked };
     if (isLocal(host)) return { mode: 'sandbox', why: 'localhost (a rig or a dev server; implicitly the sandbox)', asked };
     // LAB-TRIP (the user 25 Dec): the Lab's test flight, out and back, is one visit - its page loads show no menu (profile.js inTrip)
@@ -812,13 +814,53 @@
   // the reload keeps the aeroplane on the bench, saved or not (garage.js's autosave, written now: the Update pill's own door)
   const reloadGame = preset => {
     try { if (W.UPDATE_NOW && W.UPDATE_NOW.saveAll) W.UPDATE_NOW.saveAll(); } catch (e) {}
+    try { if (W.BACK_GUARD && W.BACK_GUARD.release) W.BACK_GUARD.release(); } catch (e) {}   // the game's own reload: no "leave site?" (WS-831)
     if (preset) { try { const u = new URL(W.location.href); u.searchParams.set('gfx', preset); W.location.href = u.toString(); return; } catch (e) {} }
     W.location.reload();
   };
+  // WS-832 (the user 29 Dec: "I look things up in other tabs and apps, come back, and most of the time have to reload the game"):
+  // A LOSS WHILE THE PAGE WAS AWAY IS THE GAME'S TO MEND, NOT THE PLAYER'S. Lost while hidden, or within AWAY_MS of being seen
+  // again (the browser tells late), the game comes back by itself: a short plain message (never the page's bare blue), then
+  //   - the phone's garage, made whole by the restore (studio.js): the message goes with it, as before;
+  //   - a page with a world (its CPU copies given back once uploaded, it cannot be made whole): the reload, at once on the restore;
+  //   - a context NEVER given back: the reload after NEVER_MS seen;
+  // the reload saves the work, marks where the player is (app.js FLYDIY_AWAY_MARK: the next load opens there, no menu, the eye kept;
+  // a test flight flies again, profile.js awayFly) and asks no "leave site?". A second loss within AGAIN_MS is the card below,
+  // the player's choice, the lighter preset offered: never a loop. A loss in view (the card's memory ran out in play) is the card.
+  const AWAY_MS = 3000, NEVER_MS = 8000;
+  let shownAt = -1e12;
+  try { if (W.document && W.document.addEventListener) W.document.addEventListener('visibilitychange', () => { if (W.document.visibilityState !== 'hidden') shownAt = Date.now(); }); } catch (e) {}
+  const lostAway = () => { try { const D = W.document; return !!D && (D.visibilityState === 'hidden' || Date.now() - shownAt < AWAY_MS); } catch (e) { return false; } };
+  const AUTO = { on: false, seenMs: 0, t: null, reloads: 0 };
+  const autoReload = () => {
+    if (AUTO.reloads++) return;
+    try { if (W.UPDATE_NOW && W.UPDATE_NOW.saveAll) W.UPDATE_NOW.saveAll(); } catch (e) {}
+    try { if (W.FLYDIY_AWAY_MARK) W.FLYDIY_AWAY_MARK(); W.FLYDIY_AWAY_KEEP = true; } catch (e) {}
+    try { if (W.PROFILE && W.PROFILE.flight && W.PROFILE.awayFly) W.PROFILE.awayFly(true); } catch (e) {}
+    try { if (W.BACK_GUARD && W.BACK_GUARD.release) W.BACK_GUARD.release(); } catch (e) {}
+    try { W.location.reload(); } catch (e) {}
+  };
+  const autoMsg = back => {
+    AUTO.on = true;
+    if (!back) { holdGame(); if (!holdT && W.setInterval) holdT = W.setInterval(holdGame, 500); }
+    if (!(W.document.getElementById('welcome') && !W.FLIGHT_PROBE)) {
+      const { card } = open();
+      try { W.document.getElementById('welcome').style.zIndex = '2147483647'; } catch (e) {}
+      card.appendChild(el('h1', null, 'The game is coming back'));
+      card.appendChild(el('p', null, 'The browser put the graphics away while the game was in the background. One moment: your aeroplane is saved.'));
+    }
+    // a context never given back: the reload, once the page has been seen NEVER_MS (hidden, the browser may yet give it back)
+    if (W.setInterval && !AUTO.t) AUTO.t = W.setInterval(() => {
+      try { if (W.document.visibilityState !== 'hidden') AUTO.seenMs += 500; } catch (e) {}
+      if (AUTO.seenMs >= NEVER_MS) { W.clearInterval(AUTO.t); AUTO.t = null; autoReload(); }
+    }, 500);
+  };
+  W.FLYDIY_GL_AUTO = () => ({ on: AUTO.on, seenMs: AUTO.seenMs, reloads: AUTO.reloads });
   const lostMsg = () => {
     const back = glComesBack();
     const again2 = lostAt0 > 0 && Date.now() - lostAt0 < AGAIN_MS;
     try { W.sessionStorage.setItem(GLAGAIN, String(Date.now())); } catch (e) {}
+    if (!again2 && lostAway()) return autoMsg(back);   // WS-832
     // held again twice a second: lost while the world loads, the flight begins later, under the message
     if (!back) { holdGame(); if (!holdT && W.setInterval) holdT = W.setInterval(holdGame, 500); }
     if (W.document.getElementById('welcome') && !W.FLIGHT_PROBE) return;   // a start screen, nothing built yet
@@ -865,14 +907,23 @@
     },
   };
   if (W.addEventListener) {
-    W.addEventListener('webglcontextlost', e => { if (!API.RIG && isGameCanvas(e.target)) lostMsg(); }, true);
+    W.addEventListener('webglcontextlost', e => { if ((!API.RIG || /[?&]glaway=1(&|$)/.test(search())) && isGameCanvas(e.target)) lostMsg(); }, true);
     W.addEventListener('webglcontextrestored', e => {
+      if (AUTO.on && isGameCanvas(e.target)) {   // WS-832: the page away mended - made whole (the studio), or reloaded
+        if (AUTO.t) { W.clearInterval(AUTO.t); AUTO.t = null; }
+        if (!glComesBack()) { autoReload(); return; }
+        AUTO.on = false; const o = W.document.getElementById('welcome'); if (o && /coming back/.test(o.textContent)) o.remove(); return;
+      }
       if (!isGameCanvas(e.target) || !glComesBack()) return;   // GL-LOSS: the world is not whole again, the message stays
       const o = W.document.getElementById('welcome'); if (o && /stopped drawing/.test(o.textContent)) o.remove();
     }, true);
   }
   // G2210: THE MODE, decided before anything else can fail: a rig, localhost and ?mode= know it now, the menu later
   const host = W.location && W.location.hostname;
+  // WS-832: THE MARK OF A PAGE AWAY (app.js writes it at hide, takes it back when seen or unloaded): still there, this load replaces
+  // a page the browser threw away. Taken once (read and removed), for a day at most; W.FLYDIY_AWAY for decideMode, app.js's eye
+  // (garageCamera) and the flight log's header (back)
+  try { const S = W.sessionStorage, t = S && S.getItem('flydiy.away'); if (t) { S.removeItem('flydiy.away'); const a = JSON.parse(t); if (a && a.at && Date.now() - a.at < 864e5) W.FLYDIY_AWAY = a; } } catch (e) {}
   let md;
   try { md = API.mode = decideMode(search(), nav, host); } catch (e) { md = API.mode = { mode: 'sandbox', why: 'the decision failed' }; }
   W.FLYDIY_MODE = md.mode;

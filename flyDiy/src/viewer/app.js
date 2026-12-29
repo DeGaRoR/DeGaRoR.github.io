@@ -17261,8 +17261,36 @@
     const F = garageFraming();
     az = azT = F.az; el = elT = F.el; dist = distT = F.dist;
     if (RES) RES.frame = { az: F.az, el: F.el, dist: F.dist };   // G2319.1: the framing a moved room may redo (residentsReframe)
+    // WS-832: a page the browser threw away while hidden opens on the eye the player left (welcome.js FLYDIY_AWAY, once)
+    const A = window.FLYDIY_AWAY, ac = A && !A.camUsed && A.cam;
+    if (ac && [ac.az, ac.el, ac.dist].every(Number.isFinite) && ac.dist > 0) {
+      A.camUsed = true; az = azT = ac.az; el = elT = ac.el; dist = distT = ac.dist;
+      if (Array.isArray(ac.pan) && ac.pan.every(Number.isFinite)) edPan.fromArray(ac.pan);
+      if (RES) RES.frame = null;   // the player's eye, not the framing: a moved room leaves it alone
+    }
     flReveal = 0;
     camera.fov = garageFov; camera.updateProjectionMatrix();
+  }
+  // WS-832 (the user 29 Dec: "I look things up in other tabs and apps, come back, and most of the time have to reload the game"):
+  // THE MARK OF A PAGE AWAY. Hidden, the page writes where the player is (the mode, the garage or the flight, the garage's eye) in
+  // the tab's own store; seen again, or unloaded for real (a reload, a link: pagehide not persisted), it takes it back. A page the
+  // browser throws away while hidden gets no event: its mark is still there at the next load, and welcome.js opens that load where
+  // the player was (no menu), garageCamera the eye. The aeroplane is the working build (garage.js flydiy.wip), the tab its own
+  // (phone.js flydiy.phTab, editor.js flydiy.edView). window.FLYDIY_AWAY_MARK() writes it now (welcome.js, before its own reload)
+  {
+    const AK = 'flydiy.away';
+    const mark = () => {
+      try {
+        const o = { at: Date.now(), mode: window.FLYDIY_MODE || null, career: window.FLYDIY_CAREER_ID || null, garage: !!inGarage,
+          flight: !!(window.PROFILE && window.PROFILE.flight) };
+        if (inGarage && !edEyeOn()) o.cam = { az: azT, el: elT, dist: distT, pan: [edPan.x, edPan.y, edPan.z] };
+        if (o.mode) window.sessionStorage.setItem(AK, JSON.stringify(o));
+      } catch (e) {}
+    };
+    const unmark = () => { try { window.sessionStorage.removeItem(AK); } catch (e) {} };
+    window.FLYDIY_AWAY_MARK = mark;
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') mark(); else unmark(); });
+    window.addEventListener('pagehide', e => { if (!(e && e.persisted) && !window.FLYDIY_AWAY_KEEP) unmark(); });
   }
   // G3507 (DC3-BUILD, the user 23 Oct: "use the large hangar for now ... just for now and the sandbox"): A BUILD THE
   // SANDBOX'S DOOR CANNOT TAKE - the full-size DC-3's 29 m against the club's 25 m door (71_player_bases hangarDoorWhy) -

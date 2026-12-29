@@ -371,6 +371,8 @@ const GATES = [
   // MOBILE-LOOP 3 (WS-086 + WS-096): the phone's one-page trip (?phtrip=1) - the garage page on the test field, two Tests
   // and two ways back in the page, nothing reloaded; the default (reload) trip unchanged
   { id: 'PHONETRIP', file: '_phonetrip_check.js', tier: 'core', wall: 900 },
+  // WS-832 (the user 29 Dec: back from another tab, most of the time a reload): a context lost while away is mended by the game (the studio made whole, a world reloaded by itself, never given back -> reloaded); a page thrown away opens where the player was (no menu, the same eye, aeroplane and tab); a test flight flies again; the log says which
+  { id: 'TABBACK', file: '_tabback_check.js', argv: ['--selftest'], tier: 'full', timeout: 3600_000, wall: 900 },
   // MOBILE-LOOP 6 (the user via A0, 30 Nov): the garage at full resolution on the desktop too - every preset's scale the flight's only
   { id: 'GARAGERES', file: '_garageres_check.js', tier: 'full', wall: 600 },
   // WS-097 (MOBILE-LOOP 4, 29 Nov, the user: landscape is the phone's way): the manifest asks for landscape; the portrait hint lets

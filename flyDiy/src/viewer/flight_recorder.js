@@ -1084,7 +1084,12 @@
         gpuData: { frames: UPT[0], texCalls: UPT[1], texMs: Math.round(UPT[2]), megapixels: Math.round(UPT[3]), compressedMB: Math.round(UPT[4] / 1048576), bufferCalls: UPT[5], bufferMs: Math.round(UPT[6]),
           bufferMB: Math.round(UPT[7] / 1048576), updateCalls: UPT[8], updateMB: Math.round(UPT[9] / 1048576) },
         glLoss: typeof GLL !== 'undefined' && (GLL.lost.length || GLL.restored.length || GLL.before) ? { lost: GLL.lost.slice(), restored: GLL.restored.slice(), before: GLL.before } : null,   // GL-LOSS
-        seen: typeof VIS !== 'undefined' ? { start: VIS.start, now: seenNow(), hidden: VIS.hidden, blurs: VIS.blur } : null,   // PERF-TRACE: the page's visibility and focus
+        seen: typeof VIS !== 'undefined' ? { start: VIS.start, now: seenNow(), hidden: VIS.hidden, blurs: VIS.blur, away: VIS.away.slice() } : null,   // PERF-TRACE: the page's visibility and focus; WS-832: each time away (ms, the graphics kept or lost / restored)
+        // WS-832: THIS PAGE IS NEW AFTER A TAB AWAY - the browser threw the last one away while hidden (welcome.js FLYDIY_AWAY: the
+        // mark written at hide and still there at this load; wasDiscarded is Chrome's own word, navType the load's kind)
+        back: (() => { try { const a = W.FLYDIY_AWAY, n = W.performance && W.performance.getEntriesByType && W.performance.getEntriesByType('navigation')[0];
+          return { thrownAway: !!a, awayS: a ? Math.round((Date.now() - a.at) / 1000) : null, wasIn: a ? (a.flight ? 'flight' : a.garage ? 'garage' : a.mode) : null,
+            wasDiscarded: W.document && 'wasDiscarded' in W.document ? !!W.document.wasDiscarded : null, navType: n ? n.type : null }; } catch (e) { return null; } })(),
         workers: typeof WK !== 'undefined' && WK.on ? wkRows(false) : null,   // PERF-TRACE: every Worker made, by name, with its traffic's totals (the buckets are the log's `workers`)
         // SND-LOG (the user 22 Dec: 'the logs should account for the sound as well'): the sound's whole state at its start (the
         // gesture's unlock) and now - the context, the worklet (and why not), every volume and switch, the music, the station
@@ -1208,7 +1213,10 @@
   if (W.document && W.document.addEventListener) {
     W.document.addEventListener('visibilitychange', () => {
       const h = !!W.document.hidden;
-      if (h) VIS.hidden++;
+      if (h) { VIS.hidden++; VIS.at = Date.now(); VIS.gl0 = GLL.lost.length + '/' + GLL.restored.length; }
+      // WS-832: each time away, how long and what came back (the graphics lost / given back while away, or after)
+      else if (VIS.at) { const ms = Date.now() - VIS.at, gl = GLL.lost.length + '/' + GLL.restored.length;
+        if (VIS.away.length < 40) VIS.away.push({ ms, gl: gl === VIS.gl0 ? 'kept' : 'lost/restored ' + VIS.gl0 + ' -> ' + gl }); VIS.at = 0; }
       REC.event('vis', null, null, h ? 'hidden' : 'visible');
       if (h && STORE) STORE.flush(true);
     });
@@ -1218,7 +1226,7 @@
   // frames mean nothing. The page's visibility and focus at this script, and now (the header's `seen`), with how often
   // it was hidden and lost the focus in between ('vis' and 'focus' events say when).
   const seenNow = () => { try { const d = W.document; return d ? { state: d.visibilityState || null, focus: typeof d.hasFocus === 'function' ? !!d.hasFocus() : null } : null; } catch (e) { return null; } };
-  const VIS = { start: seenNow(), hidden: 0, blur: 0 };
+  const VIS = { start: seenNow(), hidden: 0, blur: 0, at: 0, gl0: '', away: [] };
   // GL-LOSS (10 Dec): the graphics card lost and given back, in the header (read without the events). `before`: a loss in the
   // session BEFORE this one - the player reloads after a loss, so the log they then save is the next session's
   const GLL = { lost: [], restored: [], before: null }, GLKEY = 'flydiy.gl.lost';
