@@ -1,9 +1,11 @@
 pav36off-1n at [CLOUD] WORKER-9, HEAD 263443b5292e2281cc0f8032d2c8240299f49ab9.
 
-RUNNING pav36off-1n
+DONE ALL PASS pav36off-1n
+W9: 8 of the 10 listed gates ran; PAVEMENT and PREMISES are SKIPPED-TIMING (see the verdicts; the extra's PAVEMENT grep has no log to read)
 JOB pav36off-1n
 HEAD 263443b5292e2281cc0f8032d2c8240299f49ab9
 node v22.24.0 nproc 4 start 2026-12-29T12:01:30Z
+end 2026-12-29T12:52:45Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -14,4 +16,15 @@ PAVEXACT | exit 0 | 647 s | GATE PAVEXACT: PASS;
 HITBOX | exit 0 | 584 s | GATE HITBOX: PASS;
 PATCHFAR | exit 0 | 0 s | GATE PATCHFAR: PASS;
 COMPSTEPS | exit 0 | 611 s | GATE COMPSTEPS: PASS;
+PROGRAMS | exit 0 | 7 s | GATE PROGRAMS: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+pavement.js OK
+render_premises.js OK
+_pavement_check.js OK
+== PAVEMENT points lines
+grep: /tmp/claude-0/s/877877209957/scratchpad/w_pav36off-1n/ci/pav36off-1n-out/gates/PAVEMENT.log: No such file or directory
+== W9 skips
+PAVEMENT | SKIPPED-TIMING at [CLOUD] WORKER-9 (not run): tools/_pavement_check.js judges wall-clock times - verdict(ms < 2000, '100 000 coverAt calls in N ms') and the best-of-5 interleaved pair 'bestP <= bestF * 1.1' - the user rule is node only, no timing gates
+PREMISES | SKIPPED-TIMING at [CLOUD] WORKER-9 (not run): tools/_premises_check.js judges wall-clock times - check 6 'two hundred thousand terrainH calls under 500 ms' and 9c 'the built solve is under 8 s' - the user rule is node only, no timing gates

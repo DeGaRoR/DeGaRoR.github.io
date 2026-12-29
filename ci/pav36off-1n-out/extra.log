@@ -1,0 +1,5 @@
+pavement.js OK
+render_premises.js OK
+_pavement_check.js OK
+== PAVEMENT points lines
+grep: /tmp/claude-0/s/877877209957/scratchpad/w_pav36off-1n/ci/pav36off-1n-out/gates/PAVEMENT.log: No such file or directory

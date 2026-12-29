@@ -7,3 +7,7 @@ PAVEXACT | exit 0 | 647 s | GATE PAVEXACT: PASS;
 HITBOX | exit 0 | 584 s | GATE HITBOX: PASS;
 PATCHFAR | exit 0 | 0 s | GATE PATCHFAR: PASS;
 COMPSTEPS | exit 0 | 611 s | GATE COMPSTEPS: PASS;
+PROGRAMS | exit 0 | 7 s | GATE PROGRAMS: PASS;
+EXTRA | exit 0
+PAVEMENT | SKIPPED-TIMING at [CLOUD] WORKER-9 (not run): tools/_pavement_check.js judges wall-clock times - verdict(ms < 2000, '100 000 coverAt calls in N ms') and the best-of-5 interleaved pair 'bestP <= bestF * 1.1' - the user rule is node only, no timing gates
+PREMISES | SKIPPED-TIMING at [CLOUD] WORKER-9 (not run): tools/_premises_check.js judges wall-clock times - check 6 'two hundred thousand terrainH calls under 500 ms' and 9c 'the built solve is under 8 s' - the user rule is node only, no timing gates
