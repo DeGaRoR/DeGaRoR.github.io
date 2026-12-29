@@ -6,4 +6,5 @@ node v22.24.0 nproc 4 start 2026-12-29T06:16:17Z
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 CABINFIRST | exit 1 | 1186 s | GATE CABINFIRST: FAIL;
+SIMDIVERGE | exit 0 | 477 s | GATE SIMDIVERGE: PASS;
 == FAIL rows, word for word
