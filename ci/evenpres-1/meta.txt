@@ -1,0 +1,2 @@
+job evenpres-1 (* A0 REDS, WS-847, Garage GATE EVENPRES piece 1 on TV2b, node only: syntax check, selftest (must pass), the gate and run_gates --only=EVENPRES (both expected FAIL: no switch yet); run as committed); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T23:50:11Z
+ref claude/ci/evenpres-1 = 9164c0b6165d1db5cdf9789babfc6087b7910c63, HEAD 9164c0b6165d1db5cdf9789babfc6087b7910c63 (fresh detached worktree); cmd from the repo root: bash ci/evenpres-1/run.sh "$PWD/out-evenpres-1"; its out copied whole to ci/evenpres-1/out-evenpres-1/
