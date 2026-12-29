@@ -21,3 +21,11 @@ DESTTO    PASS  3757.8 s
 GATE SKISEL: PASS
 SKISEL    PASS  1113.5 s
 == line 7 start 01:22:40: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+   line 7 exit 0 01:37:31
+GATE STRIPWORKER
+GATE STRIPWORKER: PASS
+STRIPWORKER PASS   890.8 s
+== line 8 start 01:37:31: echo "SOFTGPU SKIPPED-BROWSER at [CLOUD] WORKER-9: the gate boots the real page in headless Chromium through tools/soft_still.js (playwright) - the user rule is node only; not run"
+   line 8 exit 0 01:37:31
+SOFTGPU SKIPPED-BROWSER at [CLOUD] WORKER-9: the gate boots the real page in headless Chromium through tools/soft_still.js (playwright) - the user rule is node only; not run
+== line 9 start 01:37:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
