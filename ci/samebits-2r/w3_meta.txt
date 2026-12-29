@@ -3,3 +3,4 @@
 17:46:48 long copy exit 0
 19:49:03 SAMEBITS (long) exit 1 7332 s
 21:11:12 SAMEBITSSELF (long) exit 1 4927 s
+21:11:14 git status at the end (tracked, built aside): 
