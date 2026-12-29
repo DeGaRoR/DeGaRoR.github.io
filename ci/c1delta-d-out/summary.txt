@@ -6,6 +6,7 @@ node v22.23.5 nproc 4 start 2026-12-29T05:58:42Z
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 TREECRASH | exit 1 | 1286 s | GATE TREECRASH: PASS;GATE TREECRASH: FAIL;GATE TREECRASH: FAIL;
+DMGDRIVE | exit 0 | 567 s | GATE DMGDRIVE: PASS;
 == FAIL rows, word for word
 TREECRASH |   FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
 TREECRASH |   FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
