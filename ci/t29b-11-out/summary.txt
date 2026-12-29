@@ -23,3 +23,7 @@ DMGPAGEW  PASS   264.2 s
 GATE FLYTANK: PASS
 FLYTANK   PASS   555.3 s
 == line 7 start 04:32:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGERES
+   line 7 exit 0 04:34:46
+GATE GARAGERES: PASS
+GARAGERES PASS   124.4 s
+== line 8 start 04:34:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HANDBOOK
