@@ -1103,6 +1103,26 @@ function garageInit(api) {
     settleFloatCg.why = 'settled';
     for (let it = 0; it < 8; it++) {
       const J = join(); if (!J) { settleFloatCg.why = 'no join'; break; }
+      // WS-784: AN EDITED FLOATPLANE STANDS ON ITS SPEC'S CANON (_cage_float.js floatCgSolve): the canon of the spec as the
+      // join now reads it, and the float layer's key of it against the key the step stood on - another key builds once
+      // more, the same key is the same station to the bit. The float layer answers null as loaded: the 2 cm loop below
+      {
+        const KEY = window.CAGE_FLOAT_CGKEY, EN = window.CAGE_ENERGY;
+        let K = null, k = null;
+        if (typeof KEY === 'function' && EN && typeof EN.floatCanon === 'function') {
+          try { K = EN.floatCanon(JSON.parse(JSON.stringify(merge(spec, J.export()))), { buildGen }); k = K ? KEY(K) : null; }
+          catch (e) { k = null; }
+        }
+        if (k != null) {
+          window.FLYDIY_CG_CANON = K;
+          const F0 = window.CAGE_FLOAT;
+          if (F0 && F0.cgKey === k) break;
+          try { UI.buildWhy = 'cg'; E.build(); builds++; } catch (e) { settleFloatCg.why = 'build: ' + e.message; break; }
+          const F1 = window.CAGE_FLOAT;
+          if (!F1 || F1.cgKey !== k) { settleFloatCg.why = 'the build kept its CG'; break; }
+          continue;
+        }
+      }
       let cx = 0, cy = 0, mm = 0;
       try { const d = buildGen(JSON.parse(JSON.stringify(merge(spec, J.export()))));   // (a copy: the merge is shallow, buildGen clamps)
             for (const n of d.nodes) { cx += n.p[0] * n.m; cy += n.p[1] * n.m; mm += n.m; } } catch (e) { settleFloatCg.why = 'buildGen: ' + e.message; break; }
