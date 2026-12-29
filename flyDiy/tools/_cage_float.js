@@ -315,7 +315,58 @@ PAGE.load = spec => {
   const f = spec && spec.gear && spec.gear.floats;
   held = f && typeof f.x === 'number' && isFinite(f.x) ? { x: f.x, rows: null } : null;
   fcgHist = [];                                   // (FLOATCG-FIX: a new aeroplane starts its own pairs)
+  // (WS-784: a new aeroplane is as loaded until a row moves, and the canon published was the last aeroplane's)
+  fcgEdited = false; fcgLoadRows = null;
+  if (typeof window !== 'undefined') window.FLYDIY_CG_CANON = null;
 };
+// WS-784 (A0 + * Planes 28 Dec, GATE DERIVED list:27): AFTER AN EDIT THE STEP STANDS ON THE SPEC'S OWN CONVERGED CG. Every
+// rule before this one stood the step on a CG some earlier build published (the 2 cm handshake, FLOATCG-FIX's pairs), so
+// two walks to the same rows stood the floats apart (0.19 mm on the Ultralight twin, ci-results-planes-derprobe-1: 617 of
+// 683 objects differed, the crew's stick with them). Once a row has moved since the load (fcgEdited, sticky until the next
+// load: an edit taken back is still an aeroplane the builder touched), the step stands on floatCgSolve's CG: the fixpoint
+// of this very rule on the spec's CANON (_cage_energy.js floatCanon: the airframe's and the floats' masses of the spec
+// with its station taken out - a function of the spec alone), the CG(station) line through the floats' rigid ride, put
+// on a 2 cm grid (CG_GRID - the handshake's 2 cm, a grid instead of a deadband: a deadband remembers where it started,
+// a grid does not). The station is then a function of the rows, the canon and the datum - the same aeroplane, the same
+// bits, whatever the walk. The canon's key (the grid CG and the datum the rule read) is the handshake's: another key
+// builds again (balanceApply, garage.js settleFloatCg, the load door's 3c). A floatplane AS LOADED keeps every rule it had,
+// to the bit (the hold, the load door's rounds, FLOATCG-FIX's pairs: GATE SKIS, JOINPARITY, FLOATCG): what a player
+// flies off a saved card does not move.
+let fcgEdited = false, fcgLoadRows = null, fcgAF = null, fcgP = null;
+const CG_GRID = 50;                               // 1 / 0.02 m
+// the rule's station (the build's own lines below, the same arithmetic) of a model-frame CG: { zc, keelY } in the cage frame
+function floatRuleStand(CGM, AF, DAT, P) {
+  const cgZ = DAT.zFw - CGM[0], cgY = CGM[1] + DAT.yD;
+  const keelY0 = AF.keelAt(cgZ) - +P.fltDrop;
+  const zStep = cgZ - Math.tan(12 * D2R) * Math.max(0.2, cgY - keelY0) + +P.fltZ;
+  const twin = !!+P.boomTwin, AFT_REACH = 0.6;
+  const zc = Math.max(AF.z0 + (twin ? -AFT_REACH : 0.3), Math.min(AF.z1 - 0.3, zStep));
+  return { zc, keelY: AF.keelAt(Math.max(AF.z0 + 0.05, zc)) - +P.fltDrop };
+}
+// the canon's converged CG on the grid (model frame), or null: CG(station) = (Ma ca + Mf (cf + station - s)) / M, the
+// station the rule's of that CG (the join's x = zFw - zc, y = keelY - yD; the lattice adds the gear row's dx to x)
+function floatCgSolve(K, AF, DAT, P) {
+  if (!K || !AF || !DAT || !DAT.fwOk || !(K.Ma > 0) || !(K.Mf > 0) || !K.ca || !K.cf || !K.s) return null;
+  const M = K.Ma + K.Mf, ox = K.cf[0] - K.s[0], oy = K.cf[1] - K.s[1], dx = +K.dx || 0;
+  let c = [(K.Ma * K.ca[0] + K.Mf * K.cf[0]) / M, (K.Ma * K.ca[1] + K.Mf * K.cf[1]) / M];
+  for (let it = 0; it < 64; it++) {
+    const st = floatRuleStand(c, AF, DAT, P);
+    const n = [(K.Ma * K.ca[0] + K.Mf * (DAT.zFw - st.zc + dx + ox)) / M, (K.Ma * K.ca[1] + K.Mf * (st.keelY - DAT.yD + oy)) / M];
+    if (!isFinite(n[0]) || !isFinite(n[1])) return null;
+    const same = n[0] === c[0] && n[1] === c[1];
+    c = n;
+    if (same) break;
+  }
+  return [Math.round(c[0] * CG_GRID) / CG_GRID, Math.round(c[1] * CG_GRID) / CG_GRID];
+}
+const floatCgKeyOf = (q, DAT) => q[0] + ',' + q[1] + ',' + DAT.zFw + ',' + DAT.yD;
+if (typeof window !== 'undefined')
+  // the handshake's question: the key the step would stand on for this canon now (null: as loaded, held, or not measurable)
+  window.CAGE_FLOAT_CGKEY = K => {
+    if (!fcgEdited || held || !fcgAF || !fcgP) return null;
+    const DAT = window.CAGE_DATUM, q = floatCgSolve(K, fcgAF, DAT, fcgP);
+    return q ? floatCgKeyOf(q, DAT) : null;
+  };
 // FLOATCG-FIX (A0 25 Dec, WS-404's sister: GATE DERIVED list:58, the PC-6 on Wiplines): THE STEP STANDS ON THE CG IT WILL
 // MAKE. The station is put 12 deg aft of the CG the PREVIOUS build published (app.js FLYDIY_CG_MODEL), and the floats'
 // own weight then moves that CG - so the station was a fixpoint reached one build at a time: measured on Brutus-3
@@ -1199,7 +1250,16 @@ PAGE.post = ctx => {
   // publishes it, the join's datums bring it into the cage frame); the gear
   // page's hand-set cgZ is the fallback before the first build, and it was
   // 0.5 m off on the user's ultralight
-  const DAT = window.CAGE_DATUM, CGM = window.FLYDIY_CG_MODEL;
+  const DAT = window.CAGE_DATUM;
+  // WS-784: as loaded until a row moves (the rows recorded on the first build after the load, as the hold's are), then
+  // the spec's own converged CG (floatCgSolve on the canon the last answer published), the rows' and the datum's alone
+  {
+    const rowsNow = rowsOf(P);
+    if (fcgLoadRows === null) fcgLoadRows = rowsNow; else if (rowsNow !== fcgLoadRows) fcgEdited = true;
+  }
+  fcgAF = AF; fcgP = P;
+  const fcgQ = (fcgEdited && !held && DAT && DAT.fwOk) ? floatCgSolve(window.FLYDIY_CG_CANON, AF, DAT, P) : null;
+  const CGM = fcgQ || window.FLYDIY_CG_MODEL;
   const cgZ = (DAT && DAT.fwOk && CGM) ? DAT.zFw - CGM[0] : +P.cgZ;
   const cgY = (DAT && CGM) ? CGM[1] + DAT.yD : +P.cgY;
   // WS-270: THE HEIGHT, on the builds that follow a kit change (never on a load, never on the builder's own move after):
@@ -1224,8 +1284,9 @@ PAGE.post = ctx => {
   let zStep = cgZ - Math.tan(12 * D2R) * Math.max(0.2, cgY - keelY0) + +P.fltZ;
   // FLOATCG-FIX(-2): the station the floats' own weight leaves standing - floatCgStand above, a secant on this very rule's
   // station once a configuration has two pairs (fewer: this station, as it always was). A held station is the load's own
-  let fcgHow = null;
-  if (DAT && DAT.fwOk && CGM && !held) {
+  // (WS-784: on the canon the rule's own station of the grid CG - no pairs, no history)
+  let fcgHow = fcgQ ? 'canon' : null;
+  if (DAT && DAT.fwOk && CGM && !held && !fcgQ) {
     const zOf = C2 => { const cz = DAT.zFw - C2[0]; return cz - Math.tan(12 * D2R) * Math.max(0.2, (C2[1] + DAT.yD) - (AF.keelAt(cz) - +P.fltDrop)) + +P.fltZ; };
     zStep = floatCgStand(CGM, rowsOf(P), zOf); fcgHow = floatCgStand.how;
   }
@@ -1276,6 +1337,8 @@ PAGE.post = ctx => {
                 cgFrom: (DAT && CGM) ? 'flown' : 'page', preset: HP.preset || null,
                 // FLOAT-CG (2 Nov): the model-frame CG this step was stood on - the CG handshake's reference (balanceApply)
                 cgM: (DAT && DAT.fwOk && CGM) ? [CGM[0], CGM[1]] : null,
+                // (WS-784: the canon's key this step stood on - the grid CG and the datum - for the handshakes; null off it)
+                cgKey: fcgQ ? floatCgKeyOf(fcgQ, DAT) : null,
                 // (FLOATCG-FIX: how the station was found - floatCgStand's rule, or the load's hold)
                 cgHow: held ? 'held' : fcgHow };
   const exG = Math.max(0, P.explodeD || 0) * FS;

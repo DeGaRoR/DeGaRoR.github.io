@@ -323800,3 +323800,23 @@ ONLY THE TIME LIMIT AND shardAlone CHANGE: no row, no bound, no file of the gate
 - IDEA (no work now, A0; NOT MEASURED): each shard boots one node page and opens its ~10 rows twice (in order, then reversed),
   each visit waiting until it settles. A split of the 50 minutes (boot / open / settle) would show whether the in-order visits
   repeat work another gate already does (any gate opening every listed row through openListed), and so could be shared.
+
+## WS-784: AN EDITED FLOATPLANE STANDS ITS FLOATS ON ITS OWN SPEC'S CONVERGED CG - HISTORY-FREE (29 Dec 2026, * Planes · seaplanes; claude/ready/ws784-1)
+- the fault (GATE DERIVED list:27, then a fleet census): the float step stood on the CG of the build BEFORE (a one-step walk, a
+  deadband on the move), so the same rows reached by two walks gave two stations, and a rebuild of the same rows moved them again.
+  A deadband remembers history; a grid does not. Master's FLOATBITS (the before column, 4d5ce1961a): 33 FAIL rows, list:27 617 of
+  683 objects differing build to build.
+- the cure: ONCE EDITED, the float step stands on floatCgSolve(canon) - the spec's own converged CG, quantized to a 2 cm grid - so
+  the station is a function of the rows only. The handshakes compare CAGE_FLOAT_CGKEY. AS LOADED, the old rules are kept to the bit
+  (a card's saved station never moves on load). floatCanon (tools/_cage_energy.js) is serialised into the energy worker beside
+  readoutCompute and balanceCompute (GATE TANKTAIL 3z now counts three).
+- GATE FLOATBITS (new, tools/_floatbits_check.js; run_gates: 4 shards, shardAlone, 7200 s each): every floatplane on the plane list,
+  rows LOADED (builds 3 vs 4 the same bits), TWICE (the same rows built twice), EDITED (the step on the canon; three walks to the same
+  rows the same bits). ~25-30 min a shard on the cloud, ~95-115 min in all. It relaunches itself at 6144 MB (run_gates' default
+  ~2 GB killed every shard at ~700 s, ws784-5).
+- after (ws784-7, W2, 796bede87c): TANKTAIL, COMMITHYGIENE PASS; FLOATBITS shards 1, 2 PASS; 29 of master's 33 rows CURED (every
+  "edited: the step stands on the canon"; the edited twice / three-walks rows on list:4 6 25 33 34 49 51 64 91). 4 BASE rows stay,
+  word for word master's (REDS's comm): list:58 as loaded (407 objects), list:58 edited twice (2), list:58 three walks (A/B 2,
+  A/C 2), list:27 as loaded (300). Their cause is NOT the station (identical to the bit, builds 3-4): list:27's seats' materials
+  (userData aeroD) settle one build late; list:58's edFloatWellL/R material (userData cageUniOf) differs on EVERY build. Master reds
+  until a named cure (ws784-6-diag prints the text; Fleet's SAMEBITS takes both as cases). The bar stays at builds 3 vs 4 (REDS).

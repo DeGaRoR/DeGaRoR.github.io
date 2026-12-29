@@ -275,6 +275,21 @@ if (require.main === module && process.argv.includes('--child')) (async () => {
   // (WS-552: FLYDIY_LOAD_HANDSHAKE=page leaves it to the page's own - the energy layer's balanceAnswer, driven by a
   // probe with a stand-in worker: tools/_floatcg_race_probe.js, GATE JOINPARITY's worker-timing rows)
   for (let it = 0; it < 8 && +r.P.gearFloats > 0 && process.env.FLYDIY_LOAD_HANDSHAKE !== 'page'; it++) {
+    // (WS-784: a floatplane whose rows moved since its load - a door's AFTERS, a probe - stands on its spec's canon, as
+    // the page's handshake does: the float layer's key against the one its step stood on. As loaded it answers null and
+    // the 2 cm handshake below stands where it always stood, to the bit)
+    const KEYF = W.CAGE_FLOAT_CGKEY, ENF = W.CAGE_ENERGY;
+    if (typeof KEYF === 'function' && ENF && typeof ENF.floatCanon === 'function') {
+      let K = null, k = null;
+      try { K = ENF.floatCanon(clone(spec), C); k = K ? KEYF(K) : null; } catch (e) { k = null; }
+      if (k != null) {
+        if (W.CAGE_FLOAT && W.CAGE_FLOAT.cgKey === k) break;
+        W.FLYDIY_CG_CANON = K;
+        steps.push('build ' + (it + 3) + ' (the canon moved)');
+        buildAndJoin();
+        continue;
+      }
+    }
     const prev = W.FLYDIY_CG_MODEL, now = cgModel(), d = Math.hypot(now[0] - prev[0], now[1] - prev[1]);
     if (!(d > 0.02)) break;
     W.FLYDIY_CG_MODEL = now;

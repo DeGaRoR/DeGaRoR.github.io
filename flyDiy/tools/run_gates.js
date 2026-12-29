@@ -1096,6 +1096,9 @@ const GATES = [
   // FLOATCG-FIX (A0 25 Dec): a floatplane's station stands still - the PC-6 on Wiplines identical from its third plain build,
   // saved and opened again where it stood, a saved station (the PA-18) never moved; three editor pages (~5 GB each, alone)
   { id: 'FLOATCG', file: '_floatcg_check.js', tier: 'core', shardAlone: true, wall: 1800 },
+  // WS-784 (A0 + * Planes 28 Dec): a floatplane built twice is the same bits - every floatplane of the plane list, as loaded
+  // (the third and fourth builds) and after an edit reached three ways (the canon); one editor page a card (~5 GB, alone)
+  { id: 'FLOATBITS', file: '_floatbits_check.js', tier: 'core', shards: 4, shardAlone: true, timeout: 7200_000, wall: 3600 },   // (11 pages, ~800 s each on the cloud: 4 shards one after the other under --jobs=1, each capped at 7200 s - REDS 28 Dec, the master column cut at 4000 s after 5 cards)
   // 2026-09-03: what you SAVE is what is on the stand. The shelf's spec was
   // a cache of the editor that only a roll-out refreshed.
   { id: 'SAVE', file: '_save_check.js', tier: 'core' },
