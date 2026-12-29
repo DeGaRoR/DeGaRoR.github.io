@@ -1,0 +1,3 @@
+  ok    selftest stalecore: FAIL on FLOORWORKER (must fail on FLOORWORKER)
+GATE SAMEBITS: PASS
+SHARD 6/7: 1 of 7 heavy jobs

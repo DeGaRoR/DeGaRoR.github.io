@@ -1,0 +1,43 @@
+DONE floorthread-1
+18:42:26 HEAD 35f61af52563f9ecba6c2fa6ad90ec7afe06aff9
+18:42:29 build exit 0
+19:49:22 SAMEBITS list:109,list:50 exit 0
+19:53:12 SAMEBITS selftest shard 6/7 (stalecore) exit 0
+
+#### core2
+  GATE SAMEBITS: 2 cards, a process each
+== list:109 PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
+  ok    BUILT built twice: the scene, the export, the floor
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  ok    FLOORWORKER the thread's floor (the built core, as the worker runs it) the page's to the bit: 0.13662576683227057 | fingerprint -1085620965:420815 | the page stands on 0.13662576683227057
+  ok    ANCHOR on the cowl by the checkbox: the floor a fresh open's {"sitY":0.8336958113042368,"pitch":-0.26125885820396,"gy":-0.6209033877831536}
+  ok    ANCHOR the save a fresh open's but the tail's history fields (<= 1e-12): 5 of those
+  ok    ANCHOR the session's save opened again stands on the session's floor
+  ok    ANCHOR the session's save opened again gives itself back
+  ok    GEAR p_s2Drop 0.68 -> 0.7300000000000001: the floor its save stands on when opened {"sitY":1.0706563455275906,"pitch":-0.08941134755854035,"gy":-0.8840618921863289}
+  ok    GEAR that save opened again gives itself back
+  ok    THREAD p_s2Drop 0.68 -> 0.7300000000000001 with the readouts' thread: the floor answered there {"n":1,"how":"thread","fallback":0,"late":0,"coreMismatch":0}
+  ok    THREAD the floor the page-only release found {"sitY":1.0706563455275906,"pitch":-0.08941134755854035,"gy":-0.8840618921863289}
+  ok    THREAD the save the page-only release saved
+== list:50 Cessna 172 (builds/cessna172r_2026-12-26.json)
+  ok    BUILT built twice: the scene, the export, the floor
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  ok    FLOORWORKER the thread's floor (the built core, as the worker runs it) the page's to the bit: 0.18355677294490155 | fingerprint -1085620965:420815 | the page stands on 0.18355677294490155
+  ok    ANCHOR on the cowl by the checkbox: the floor a fresh open's {"sitY":0.98421766987932,"pitch":-0.09620017110424298,"gy":-0.8006608969344184}
+  ok    ANCHOR the save a fresh open's but the tail's history fields (<= 1e-12): 0 of those
+  ok    ANCHOR the session's save opened again stands on the session's floor
+  ok    ANCHOR the session's save opened again gives itself back
+  ok    GEAR p_s2Drop 0.456 -> 0.506: the floor its save stands on when opened {"sitY":0.982167892657583,"pitch":-0.1263960353921474,"gy":-0.7487643265429301}
+  ok    GEAR that save opened again gives itself back
+  ok    THREAD p_s2Drop 0.456 -> 0.506 with the readouts' thread: the floor answered there {"n":1,"how":"thread","fallback":0,"late":0,"coreMismatch":0}
+  ok    THREAD the floor the page-only release found {"sitY":0.982167892657583,"pitch":-0.1263960353921474,"gy":-0.7487643265429301}
+  ok    THREAD the save the page-only release saved
+  2 cards here: 2 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+
+#### stalecore
+  ok    selftest stalecore: FAIL on FLOORWORKER (must fail on FLOORWORKER)
+GATE SAMEBITS: PASS
+DONE-SUM
