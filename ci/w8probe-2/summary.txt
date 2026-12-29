@@ -1,1 +1,5 @@
-RUNNING w8probe-2 (* A0 REDS) on WORKER-4 since 06:53Z, alone
+RUNNING w8probe-2 on WORKER-4, 06:53Z; run.sh's summary so far (also ci/w8probe2-out/summary.txt):
+master 4d5ce1961a
+master build exit 0
+#### w8,w1
+straight.log:  lines; last: 
