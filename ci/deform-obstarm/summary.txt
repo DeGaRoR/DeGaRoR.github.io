@@ -1,4 +1,4 @@
-PARTIAL (eqv done, gates running) deform-obstarm
+FAIL deform-obstarm
 HEAD 2d04b3e33a parent 11642f2ba2 solver ea40bea9b0 base solver 5631555007
 base build rc 0 21:19:15 solver 5631555007
   eqv base 1/4 rc 0 21:35:24 113 lines
@@ -23,6 +23,9 @@ cmp base/control rc 0 EQV: IDENTICAL (must be IDENTICAL)
 cmp cand/mutant rc 1 EQV: DIFFER (must be DIFFER)
   base/cand: 4 differing rows outside nearcar
   base/cand: 1 nearcar rows differ, 0 of them NOT a pure loss of yields
+gates A rc 1 23:14:25
+gates B rc 1 00:09:11
+fails 3
 == cmp_base_cand
   DIFFER ls4_2026-11.json cert crashcar: y 850 / 3160, b 124 / 173, h 2389110c0643d439 / fe89ceac55668e05 | broken S0TL-S0TR,S0BR-S0TR,S0BL-S0TR,S0BR-S0TL,S1BL-S1BR,S1BL-S1TL / S0TL-S0TR,S0BR-S0TR,S0BL-S0TR,S0BR-S0TL,S1BL-S1BR,S1BL-S1TL | NOT the same up to the first break (f 11 / 19)
   DIFFER spitfire_wip_2026-12-04.json raw crashcar: y 5043 / 4775, b 16 / 16, h ab1b461006d0e21b / 4912b85898b88ace | NOT the same up to the first break (f 11 / 11)
@@ -69,3 +72,51 @@ EQV: IDENTICAL
   armed divecar: 4752 / 4607 frames over 3 rows
 rows 91 / 91, identical 75, differ 16, errors 0
 EQV: DIFFER
+== gates_a.txt
+GATE ARMLOAD: PASS
+GATE RESTCAREFUL: PASS
+  FAIL  the child sweep cub 3.6 0 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep cub 3.6 2.5 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep cub 3.6 5 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep cub 3.6 7.5 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep cub 3.6 10 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep jodel 3.6 0 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep jodel 3.6 2.5 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep jodel 3.6 5 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep jodel 3.6 7.5 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep jodel 3.6 10 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep metal 3.6 0 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep metal 3.6 2.5 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep metal 3.6 5 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep metal 3.6 7.5 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child sweep metal 3.6 10 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child offset cub 3.6 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child offset jodel 3.6 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child offset metal 3.6 ran: _ON) propTrunk(Math.sqrt(v2) * dtFrame);
+  FAIL  the child crash cub ran:  * dtFrame);
+  FAIL  the child crash jodel ran:  * dtFrame);
+  FAIL  the child crash metal ran:  * dtFrame);
+GATE COMMITHYGIENE: PASS
+GATE OBSTACLE: PASS
+GATE HANGAR: PASS
+TREEHIT   FAIL    24.6 s
+DMGNOSE   FAIL   188.7 s
+== gates_b.txt
+  FAIL  the child ran (b):  dtFrame);
+  FAIL  cub trunk0: the ensemble ran - cub/trunk0: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+  FAIL  jodel trunk25: the ensemble ran - jodel/trunk25: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+GATE TREECRASH: FAIL
+  FAIL  the child ran (b):  dtFrame);
+  FAIL  cub trunk25: the ensemble ran - cub/trunk25: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+  FAIL  metal trunk0: the ensemble ran - metal/trunk0: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+GATE TREECRASH: FAIL
+  FAIL  the child ran (b):  dtFrame);
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+  FAIL  the child ran (b):  dtFrame);
+  FAIL  jodel trunk0: the ensemble ran - jodel/trunk0: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+  FAIL  metal trunk25: the ensemble ran - metal/trunk25: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+GATE TREECRASH: FAIL
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS

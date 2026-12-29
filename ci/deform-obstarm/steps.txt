@@ -23,3 +23,5 @@ cmp cand/mutant rc 1 EQV: DIFFER (must be DIFFER)
   base/cand: 4 differing rows outside nearcar
   base/cand: 1 nearcar rows differ, 0 of them NOT a pure loss of yields
 gates A rc 1 23:14:25
+gates B rc 1 00:09:11
+fails 3

@@ -1,0 +1,581 @@
+[run_gates] 0/7 jobs done · running TREECRASH/0 30 s
+[run_gates] 0/7 jobs done · running TREECRASH/0 60 s
+[run_gates] 0/7 jobs done · running TREECRASH/0 90 s
+[run_gates] 0/7 jobs done · running TREECRASH/0 120 s
+[run_gates] 0/7 jobs done · running TREECRASH/0 150 s
+[run_gates] 0/7 jobs done · running TREECRASH/0 180 s
+[run_gates] 0/7 jobs done · running TREECRASH/0 210 s
+[run_gates] 0/7 jobs done · running TREECRASH/0 240 s
+[run_gates] 0/7 jobs done · running TREECRASH/0 270 s
+[run_gates] 0/7 jobs done · running TREECRASH/0 300 s
+[run_gates] 0/7 jobs done · running TREECRASH/0 330 s
+[run_gates] 1/7 jobs done · running TREECRASH/1 2 s
+[run_gates] 1/7 jobs done · running TREECRASH/1 33 s
+[run_gates] 1/7 jobs done · running TREECRASH/1 63 s
+[run_gates] 1/7 jobs done · running TREECRASH/1 93 s
+[run_gates] 1/7 jobs done · running TREECRASH/1 123 s
+[run_gates] 1/7 jobs done · running TREECRASH/1 153 s
+[run_gates] 1/7 jobs done · running TREECRASH/1 183 s
+[run_gates] 1/7 jobs done · running TREECRASH/1 213 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 25 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 55 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 85 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 115 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 146 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 176 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 206 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 236 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 266 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 296 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 326 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 356 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 386 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 416 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 446 s
+[run_gates] 2/7 jobs done · running TREECRASH/2 476 s
+=== TREECRASH ===
+--- shard 0/3 (357.8 s) ---
+(284 s, 6 of 18 build parts of 2 builds [shard 0/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Cub (a 20 s, c 64 s, b 10 s):
+1. the table
+  ok    404 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
+  ok    a flown pull from 42 m/s to the limit (the wing's load 3.87 W; the CG then reading 2.77 g): nothing yields; the worst member 0.82 (fus, tension)
+  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.71 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.93 g, nothing yields; the worst member 0.84 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.23 (gear, compression)
+  FAIL  the child ran (b):  dtFrame);
+                                            ^
+
+ReferenceError: v2 is not defined
+    at trunkFrame (/workspace/dfo/flyDiy/tools/flight_core.js:20418:45)
+    at Object.step (/workspace/dfo/flyDiy/tools/flight_core.js:23685:5)
+    at flyRun (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:237:9)
+    at Object.atTrunk (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:205:13)
+    at Object.<anonymous> (/workspace/dfo/flyDiy/tools/_treecrash_check.js:102:18)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+
+Node.js v22.23.5
+
+Cessna floats (a 66 s, c 284 s, b 29 s):
+1. the table
+  ok    543 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD, 16 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.47 (wing, tension)
+  ok    a flown pull from 64 m/s to the limit (the wing's load 3.81 W; the CG then reading 2.55 g): nothing yields; the worst member 0.84 (wing, tension)
+  ok    a drop at 2.49 m/s (8.17 ft/s, FAR 23.473): 1.66 g, nothing yields; the worst member 0.36 (wing, tension)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.71 g, nothing yields; the worst member 0.45 (wing, tension)
+  ok    a circuit with the pilot (null, 340 s, 1.24 g at the most): nothing yields; the worst member 0.30 (wing, tension)
+   (a floatplane: the trunk runs are the land builds')
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  FAIL  cub trunk0: the ensemble ran - cub/trunk0: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+    at flyRun (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:237:9)
+    at atTrunk (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:205:13)
+    at member (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:359:13)
+    at Object.<anonymous> (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:403:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+
+Node.js v22.23.5
+
+  FAIL  jodel trunk25: the ensemble ran - jodel/trunk25: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+    at flyRun (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:237:9)
+    at atTrunk (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:205:13)
+    at member (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:359:13)
+    at Object.<anonymous> (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:403:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+
+Node.js v22.23.5
+
+        (the ensembles: 74 s)
+  12/15 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 0/3: 8 of 24 heavy jobs
+(exit code 1)
+--- shard 1/3 (217.3 s) ---
+(138 s, 6 of 18 build parts of 2 builds [shard 1/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Jodel (a 41 s, c 137 s, b 17 s):
+1. the table
+  ok    502 members, every one with a section and a GEN_CRASH material (wood, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
+  ok    a flown pull from 49 m/s to the limit (the wing's load 3.95 W; the CG then reading 2.25 g): nothing yields; the worst member 0.63 (gear, tension)
+  ok    a drop at 2.18 m/s (7.15 ft/s, FAR 23.473): 1.84 g, nothing yields; the worst member 0.64 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.19 g, nothing yields; the worst member 0.84 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.16 (gear, tension)
+  FAIL  the child ran (b):  dtFrame);
+                                            ^
+
+ReferenceError: v2 is not defined
+    at trunkFrame (/workspace/dfo/flyDiy/tools/flight_core.js:20418:45)
+    at Object.step (/workspace/dfo/flyDiy/tools/flight_core.js:23685:5)
+    at flyRun (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:237:9)
+    at Object.atTrunk (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:205:13)
+    at Object.<anonymous> (/workspace/dfo/flyDiy/tools/_treecrash_check.js:102:18)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+
+Node.js v22.23.5
+
+twin floatplane (a 36 s, c 138 s, b 34 s):
+1. the table
+  ok    500 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.56 (wing, compression)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.83 (wing, compression)
+  ok    a flown pull from 43 m/s to the limit (the wing's load 3.84 W; the CG then reading 2.85 g): nothing yields; the worst member 0.70 (tail, compression)
+  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.26 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.86 g, nothing yields; the worst member 0.37 (wing, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.44 g at the most): nothing yields; the worst member 0.25 (tail, compression)
+   (a floatplane: the trunk runs are the land builds')
+6. the water - twin floatplane
+  ok    a float nose-in (90 km/h, 5 m/s, 20 deg): the worst member 1.26 (gear, tension); 0 set, 1 broken, 4.96 g, CRASHED (a gear member broke); the damage follows the beams' own loads
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst member 21.55 (gear, tension); 99 set {"fus":39,"wing":44,"tail":14,"gear":2}, 90 broken, 23.79 g, CRASHED (broke up: the fuselage parted (TPB off the core)) - must yield, break and crash; the damage follows the beams' own loads
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  FAIL  cub trunk25: the ensemble ran - cub/trunk25: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+    at flyRun (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:237:9)
+    at atTrunk (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:205:13)
+    at member (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:359:13)
+    at Object.<anonymous> (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:403:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+
+Node.js v22.23.5
+
+  FAIL  metal trunk0: the ensemble ran - metal/trunk0: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+    at flyRun (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:237:9)
+    at atTrunk (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:205:13)
+    at member (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:359:13)
+    at Object.<anonymous> (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:403:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+
+Node.js v22.23.5
+
+        (the ensembles: 80 s)
+  14/17 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 1/3: 8 of 24 heavy jobs
+(exit code 1)
+--- shard 2/3 (494.3 s) ---
+(401 s, 6 of 18 build parts of 2 builds [shard 2/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+metal Cessna (a 46 s, c 164 s, b 21 s):
+1. the table
+  ok    495 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD — over yield, 32 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.48 (wing, tension)
+  ok    a flown pull from 69 m/s to the limit (the wing's load 4.13 W; the CG then reading 1.59 g): nothing yields; the worst member 0.94 (tail, compression)
+  ok    a drop at 2.56 m/s (8.41 ft/s, FAR 23.473): 2.13 g, nothing yields; the worst member 0.71 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.33 g, nothing yields; the worst member 0.85 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.21 g at the most): nothing yields; the worst member 0.25 (gear, compression)
+  FAIL  the child ran (b):  dtFrame);
+                                            ^
+
+ReferenceError: v2 is not defined
+    at trunkFrame (/workspace/dfo/flyDiy/tools/flight_core.js:20418:45)
+    at Object.step (/workspace/dfo/flyDiy/tools/flight_core.js:23685:5)
+    at flyRun (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:237:9)
+    at Object.atTrunk (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:205:13)
+    at Object.<anonymous> (/workspace/dfo/flyDiy/tools/_treecrash_check.js:102:18)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+
+Node.js v22.23.5
+
+Super Petrel (a 119 s, c 401 s, b 52 s):
+1. the table
+  ok    845 members, every one with a section and a GEN_CRASH material (carbon, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+  ok    a flown pull from 53 m/s to the limit (the wing's load 3.82 W; the CG then reading 3.01 g): nothing yields; the worst member 0.85 (wing, compression)
+  ok    a drop at 2.27 m/s (7.44 ft/s, FAR 23.473): 1.56 g, nothing yields; the worst member 0.17 (fus, tension)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.68 g, nothing yields; the worst member 0.32 (wing, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.20 g at the most): nothing yields; the worst member 0.41 (tail, compression)
+  FAIL  the child ran (b):  dtFrame);
+                                            ^
+
+ReferenceError: v2 is not defined
+    at trunkFrame (/workspace/dfo/flyDiy/tools/flight_core.js:20418:45)
+    at Object.step (/workspace/dfo/flyDiy/tools/flight_core.js:23685:5)
+    at flyRun (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:237:9)
+    at Object.atTrunk (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:205:13)
+    at Object.<anonymous> (/workspace/dfo/flyDiy/tools/_treecrash_check.js:102:18)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+
+Node.js v22.23.5
+
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  FAIL  jodel trunk0: the ensemble ran - jodel/trunk0: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+    at flyRun (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:237:9)
+    at atTrunk (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:205:13)
+    at member (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:359:13)
+    at Object.<anonymous> (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:403:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+
+Node.js v22.23.5
+
+  FAIL  metal trunk25: the ensemble ran - metal/trunk25: 16 members failed: fo/flyDiy/tools/flight_core.js:23685:5)
+    at flyRun (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:237:9)
+    at atTrunk (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:205:13)
+    at member (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:359:13)
+    at Object.<anonymous> (/workspace/dfo/flyDiy/tools/_treecrash_lib.js:403:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+
+Node.js v22.23.5
+
+        (the ensembles: 93 s)
+  11/16 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 2/3: 8 of 24 heavy jobs
+(exit code 1)
+[run_gates] 3/7 jobs done · running STANDYIELD/0 12 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 42 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 72 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 102 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 132 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 162 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 192 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 222 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 252 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 282 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 312 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 342 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 372 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 402 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 432 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 462 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 492 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 522 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 552 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 582 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 612 s
+[run_gates] 3/7 jobs done · running STANDYIELD/0 642 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 30 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 60 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 90 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 120 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 150 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 180 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 210 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 240 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 270 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 300 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 330 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 360 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 390 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 420 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 450 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 480 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 510 s
+[run_gates] 4/7 jobs done · running STANDYIELD/1 540 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 28 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 58 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 88 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 118 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 148 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 178 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 208 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 238 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 268 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 298 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 328 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 358 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 388 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 418 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 448 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 478 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 508 s
+[run_gates] 5/7 jobs done · running STANDYIELD/2 538 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 13 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 43 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 73 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 103 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 133 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 163 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 193 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 223 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 253 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 283 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 313 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 343 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 373 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 403 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 433 s
+[run_gates] 6/7 jobs done · running STANDYIELD/3 463 s
+=== STANDYIELD ===
+--- shard 0/4 (642.2 s) ---
+STANDYIELD: 52 listed planes (the player lists, files present, not rides) [shard 0/4]
+  ok     list:1 cub_2026-09-20_corrected.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:1 cub_2026-09-20_corrected.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:1 cub_2026-09-20_corrected.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:1 cub_2026-09-20_corrected.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     NEG list:1 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (16665 yields after frame 240, first at frame 251 TW-TPT (gear, fitting))
+  ok     list:10 tigermoth_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:10 tigermoth_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.76 m/s) - 0 yields, 0 breaks
+  ok     list:10 tigermoth_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:10 tigermoth_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.76 m/s) - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.24 m/s) - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.24 m/s) - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-12-26.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-12-26.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.83 m/s) - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-12-26.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-12-26.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.83 m/s) - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.57 m/s) - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.57 m/s) - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.98 m/s) - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.98 m/s) - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [raw]: a normal landing (1.0 m/s sink at V_S0 27.84 m/s) - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [certificate]: a normal landing (1.0 m/s sink at V_S0 27.84 m/s) - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.36 m/s) - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.36 m/s) - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 30.90 m/s) - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 30.90 m/s) - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.28 m/s) - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.28 m/s) - 0 yields, 0 breaks
+  ok     list:117 be103.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:117 be103.json [raw]: a normal landing (1.0 m/s sink at V_S0 25.67 m/s) - 0 yields, 0 breaks (first HTL-S6TL (tail, fitting) at 14.93 s)
+  ok     list:117 be103.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:117 be103.json [certificate]: a normal landing (1.0 m/s sink at V_S0 25.67 m/s) - 0 yields, 0 breaks (first HTL-S6TL (tail, fitting) at 14.93 s)
+  ok     list:121 fourBare.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:121 fourBare.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first HB-HB (tail) at 12.93 s)
+  ok     list:121 fourBare.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:121 fourBare.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first HB-HB (tail) at 12.93 s)
+  ok     list:126 baron_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.92 m/s) - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.92 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 13 of 13 [shard 0/4]
+GATE STANDYIELD: PASS
+[stderr]
+SHARD 0/4: 13 of 52 heavy jobs
+--- shard 1/4 (542.4 s) ---
+STANDYIELD: 52 listed planes (the player lists, files present, not rides) [shard 1/4]
+  ok     list:2 jodel_2026-09-20_corrected.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [raw]: a normal landing (1.0 m/s sink at V_S0 17.14 m/s) - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [certificate]: a normal landing (1.0 m/s sink at V_S0 17.14 m/s) - 0 yields, 0 breaks
+  ok     NEG list:2 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (49872 yields after frame 240, first at frame 247 AXLEL-S0BR (gear, fitting))
+  ok     list:11 camel_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.99 m/s) - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.99 m/s) - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.49 m/s) - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.49 m/s) - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.97 m/s) - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.97 m/s) - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.80 m/s) - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.80 m/s) - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [raw]: a normal landing (1.0 m/s sink at V_S0 18.77 m/s) - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.77 m/s) - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.58 m/s) - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.58 m/s) - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.34 m/s) - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.34 m/s) - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.96 m/s) - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.96 m/s) - 0 yields, 0 breaks
+  ok     list:114 aftBlade.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:114 aftBlade.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first CGE-WR (fus, fitting) at 12.9 s)
+  ok     list:114 aftBlade.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:114 aftBlade.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first CGE-WR (fus, fitting) at 12.9 s)
+  ok     list:118 tandem.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:118 tandem.json [raw]: a normal landing (1.0 m/s sink at V_S0 19.27 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.02 s)
+  ok     list:118 tandem.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:118 tandem.json [certificate]: a normal landing (1.0 m/s sink at V_S0 19.27 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.02 s)
+  ok     list:123 blue_plane_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.83 m/s) - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.83 m/s) - 0 yields, 0 breaks
+  ok     list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:128 twin_otter_v2_2026-12-24.json [raw]: a normal landing (1.0 m/s sink at V_S0 25.02 m/s) - 0 yields, 0 breaks
+  ok     list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:128 twin_otter_v2_2026-12-24.json [certificate]: a normal landing (1.0 m/s sink at V_S0 25.02 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 13 of 13 [shard 1/4]
+GATE STANDYIELD: PASS
+[stderr]
+SHARD 1/4: 13 of 52 heavy jobs
+--- shard 2/4 (555.9 s) ---
+STANDYIELD: 52 listed planes (the player lists, files present, not rides) [shard 2/4]
+  ok     list:8 chinook_modified_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.80 m/s) - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.80 m/s) - 0 yields, 0 breaks
+  ok     NEG list:8 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (1714 yields after frame 240, first at frame 254 S1BL-S2TL (fus, opening))
+  ok     list:12 dc3_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 30.69 m/s) - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 30.69 m/s) - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [raw]: a normal landing (1.0 m/s sink at V_S0 12.70 m/s) - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [certificate]: a normal landing (1.0 m/s sink at V_S0 12.70 m/s) - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.88 m/s) - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.88 m/s) - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.98 m/s) - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.98 m/s) - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.59 m/s) - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.59 m/s) - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.10 m/s) - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.10 m/s) - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.39 m/s) - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.39 m/s) - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.13 m/s) - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.13 m/s) - 0 yields, 0 breaks
+  ok     list:115 seawind.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:115 seawind.json [raw]: a normal landing (1.0 m/s sink at V_S0 23.77 m/s) - 0 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 12.92 s)
+  ok     list:115 seawind.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:115 seawind.json [certificate]: a normal landing (1.0 m/s sink at V_S0 23.77 m/s) - 0 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 12.92 s)
+  ok     list:119 rodBoat.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [raw]: a normal landing (1.0 m/s sink at V_S0 19.15 m/s) - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [certificate]: a normal landing (1.0 m/s sink at V_S0 19.15 m/s) - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 29.29 m/s) - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 29.29 m/s) - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.68 m/s) - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.68 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 13 of 13 [shard 2/4]
+GATE STANDYIELD: PASS
+[stderr]
+SHARD 2/4: 13 of 52 heavy jobs
+--- shard 3/4 (475.5 s) ---
+STANDYIELD: 52 listed planes (the player lists, files present, not rides) [shard 3/4]
+  ok     list:9 stearman_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 22.00 m/s) - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 22.00 m/s) - 0 yields, 0 breaks
+  ok     NEG list:9 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (64320 yields after frame 240, first at frame 250 AXLEL-S0BL (gear, fitting))
+  ok     list:25 pa18_floats_2026-10-23.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [raw]: a normal landing (1.0 m/s sink at V_S0 17.71 m/s) - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [certificate]: a normal landing (1.0 m/s sink at V_S0 17.71 m/s) - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.28 m/s) - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.28 m/s) - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.93 m/s) - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.93 m/s) - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.10 m/s) - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.10 m/s) - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [raw]: a normal landing (1.0 m/s sink at V_S0 23.44 m/s) - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [certificate]: a normal landing (1.0 m/s sink at V_S0 23.44 m/s) - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 16.62 m/s) - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 16.62 m/s) - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.07 m/s) - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.07 m/s) - 0 yields, 0 breaks
+  ok     list:116 pylonTractor.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:116 pylonTractor.json [raw]: a normal landing (1.0 m/s sink at V_S0 19.96 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.03 s)
+  ok     list:116 pylonTractor.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:116 pylonTractor.json [certificate]: a normal landing (1.0 m/s sink at V_S0 19.96 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.03 s)
+  ok     list:120 twoStep.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:120 twoStep.json [raw]: a normal landing (1.0 m/s sink at V_S0 22.06 m/s) - 0 yields, 0 breaks (first CGE-WF (fus, fitting) at 12.02 s)
+  ok     list:120 twoStep.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:120 twoStep.json [certificate]: a normal landing (1.0 m/s sink at V_S0 22.06 m/s) - 0 yields, 0 breaks (first CGE-WF (fus, fitting) at 12.02 s)
+  ok     list:125 the_bee_2026-12-21.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.91 m/s) - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.91 m/s) - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.83 m/s) - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.83 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 13 of 13 [shard 3/4]
+GATE STANDYIELD: PASS
+[stderr]
+SHARD 3/4: 13 of 52 heavy jobs
+
+──────── summary ────────
+TREECRASH FAIL   494.3 s  [3 shards]
+STANDYIELD PASS   642.2 s  [4 shards]
+total           1136.5 s
+wall            3285.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
