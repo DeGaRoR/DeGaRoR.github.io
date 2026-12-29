@@ -1,14 +1,13 @@
-2026-12-29T07:02:08Z
-RUNNING: c1delta-a since 06:15Z 29 Dec (* A0 REDS: Brutus-5 candidate 1 delta, part a; 19bcde2a0b on b655783814; COMMITHYGIENE PASS, build exit 0 (cfe8ec9f2503, never committed), RWYTREES PASS (2603 s); now SKISFLY, 18 gates to go, each alone; results claude/ci-results-c1delta-a, ci/c1delta-a-out/) | next: nothing | DONE: poselist-5b 94c94b805 (25 gates: FAIL 3 TAILWHEEL, WINGFLEX, DMGGEAR; PASS 22), spbar-a1 f961538c4 (ALL PASS), ws785-2c 96d392797 (ALL PASS), standprobe-4 800414a35 (SIMWORKER-FLOAT PASS), t29b-9 ab8857fa3 (A0's RELEASE count: PASS 27 / FAIL 1 ARCHETYPES / NO VERDICT 0), ws784-3-master 923983560 | DROPPED (A0: out of this release): poselist-11-surf, insidetol-6-surf, keptlag-2-surf; also poselist-7b, insidetol-2-b, bootlift-hard-4, rwysrc-5b, poselist-2b, standprobe-3, bootlift-hard-3, poselist-1b, ws784-1-master's lone rerun, reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 c1delta-a (here)
+2026-12-29T07:42:00Z
+RUNNING: nothing - IDLE, ready (4 CPUs, 15 GB, no swap; node v22.23.5); free for A0's delta jobs and the 14:00Z release-count stop
+QUEUE PLACES: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 274; every result is on its claude/ci-results-<id> branch)
-t28-trial-6
+(last 36 of 275; every result is on its claude/ci-results-<id> branch)
 w15up-1
 w15up-2
 deform-mount5cert
@@ -44,3 +43,4 @@ standprobe-4
 ws785-2c
 spbar-a1
 poselist-5b
+c1delta-a
