@@ -1,0 +1,541 @@
+[run_gates] 0/12 jobs done · running WALKSKIP 30 s
+[run_gates] 0/12 jobs done · running WALKSKIP 60 s
+[run_gates] 0/12 jobs done · running WALKSKIP 90 s
+[run_gates] 0/12 jobs done · running WALKSKIP 120 s
+[run_gates] 0/12 jobs done · running WALKSKIP 150 s
+[run_gates] 0/12 jobs done · running WALKSKIP 180 s
+[run_gates] 0/12 jobs done · running WALKSKIP 210 s
+[run_gates] 0/12 jobs done · running WALKSKIP 240 s
+[run_gates] 0/12 jobs done · running WALKSKIP 270 s
+[run_gates] 0/12 jobs done · running WALKSKIP 300 s
+[run_gates] 0/12 jobs done · running WALKSKIP 330 s
+[run_gates] 0/12 jobs done · running WALKSKIP 360 s
+[run_gates] 0/12 jobs done · running WALKSKIP 390 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 8 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 38 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 68 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 98 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 128 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 158 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 188 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 218 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 248 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 278 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 308 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 339 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 369 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 399 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 429 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 459 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 489 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 519 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 549 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 579 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 609 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 639 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 669 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 699 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 729 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 759 s
+[run_gates] 1/12 jobs done · running SIMDIVERGE 789 s
+[run_gates] 2/12 jobs done · running LIGHTWING 9 s, AUDIOENG 9 s
+[run_gates] 2/12 jobs done · running LIGHTWING 39 s, AUDIOENG 39 s
+[run_gates] 2/12 jobs done · running LIGHTWING 69 s, AUDIOENG 69 s
+[run_gates] 2/12 jobs done · running LIGHTWING 99 s, AUDIOENG 99 s
+[run_gates] 2/12 jobs done · running LIGHTWING 129 s, AUDIOENG 129 s
+[run_gates] 2/12 jobs done · running LIGHTWING 159 s, AUDIOENG 159 s
+[run_gates] 2/12 jobs done · running LIGHTWING 189 s, AUDIOENG 189 s
+[run_gates] 2/12 jobs done · running LIGHTWING 219 s, AUDIOENG 219 s
+[run_gates] 2/12 jobs done · running LIGHTWING 249 s, AUDIOENG 249 s
+[run_gates] 2/12 jobs done · running LIGHTWING 279 s, AUDIOENG 279 s
+[run_gates] 3/12 jobs done · running LIGHTWING 309 s, WATERTANK 18 s
+[run_gates] 3/12 jobs done · running LIGHTWING 339 s, WATERTANK 48 s
+[run_gates] 3/12 jobs done · running LIGHTWING 369 s, WATERTANK 78 s
+[run_gates] 3/12 jobs done · running LIGHTWING 399 s, WATERTANK 108 s
+[run_gates] 4/12 jobs done · running WATERTANK 138 s, DMGNOSEOVER 10 s
+[run_gates] 4/12 jobs done · running WATERTANK 168 s, DMGNOSEOVER 40 s
+[run_gates] 4/12 jobs done · running WATERTANK 198 s, DMGNOSEOVER 70 s
+[run_gates] 4/12 jobs done · running WATERTANK 228 s, DMGNOSEOVER 100 s
+[run_gates] 5/12 jobs done · running WATERTANK 258 s, SHEDSHADOW 28 s
+[run_gates] 5/12 jobs done · running WATERTANK 288 s, SHEDSHADOW 58 s
+[run_gates] 5/12 jobs done · running WATERTANK 318 s, SHEDSHADOW 88 s
+[run_gates] 5/12 jobs done · running WATERTANK 349 s, SHEDSHADOW 118 s
+[run_gates] 5/12 jobs done · running WATERTANK 379 s, SHEDSHADOW 148 s
+[run_gates] 5/12 jobs done · running WATERTANK 409 s, SHEDSHADOW 178 s
+[run_gates] 5/12 jobs done · running WATERTANK 439 s, SHEDSHADOW 208 s
+[run_gates] 5/12 jobs done · running WATERTANK 469 s, SHEDSHADOW 238 s
+[run_gates] 7/12 jobs done · running WXMENU 30 s, TUTORWALK 6 s
+[run_gates] 7/12 jobs done · running WXMENU 60 s, TUTORWALK 36 s
+[run_gates] 8/12 jobs done · running WXMENU 90 s, VILLAGE 23 s
+[run_gates] 8/12 jobs done · running WXMENU 120 s, VILLAGE 53 s
+=== WXMENU ===
+TABLE: 26 presets in 5 groups, 26 rows
+PRESET / ROUND TRIP / RELOAD / JSON: 26 presets; SLIDERS: 556 rows moved
+JSON: clamps and refusals held
+STORY DAY: grey-drizzle shown, kept over a reload, taken over by a slider
+GAME DAY: the showcase preset = GAME_DAY at 20.5 h on 2026-06-21
+2855 checks, 0 failed
+GATE WXMENU: PASS
+=== LIGHTWING ===
+A. THE ROW AND THE TILE
+  ok   A the Wing structure tile's 9th option (wgCons 8) writes 'dtube'; the row is built for 250 kg, carbon's phys, no floor
+B. LIGHT
+  ok   B the Archaeopteryx's wing 44.99 kg moulded -> 31.17 kg D-tube, its empty 97.13 -> 81.14 kg; its gauge 0.94 under its cap 1.14
+C. CERTIFIED WHERE IT BELONGS
+  ok   C the Archaeopteryx (W0 166 kg) on its D-tube wing holds the ultimate: BROKE AT 6.21 g (moulded: BROKE AT 6.12 g)
+D. IT BREAKS ON HEAVIER AEROPLANES
+  ok   D cub (W0 494 kg) on the D-tube wing (30.25 kg): BROKE AT 4.92 g, at wing0R:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D c172 (W0 779 kg) on the D-tube wing (30.92 kg): BROKE AT 2.73 g, at wing0L:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D caravan (W0 1631 kg) on the D-tube wing (44.68 kg): BROKE AT 1.09 g, at wing0R:strut - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D the heavier the sooner: archaeopteryx 6.21 g, cub 4.92 g, c172 2.73 g, caravan 1.09 g
+E. SOFTER
+  ok   E on the C172 its wing springs average 3500 kN/m against the moulded carbon's 6448 (x0.54)
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+=== WATERTANK ===
+A. LATENT
+  ok   A only the Archaeopteryx and the LS4-alike carry water (none other)
+B. THE BILL
+  ok   B the shell 1.602 kg, the airframe's (genVesselResolve: 1.602)
+  ok   B the water 10.00 kg a payload at 0.300 m (20 L at half, at 0.3)
+  ok   B the empty mass +4.32 kg (the shell and the structure for 20 kg more)
+  ok   B the clamps: {"bay":"cabin","capacity":400,"fill":1} (one tank kept: the empty one dropped)
+  ok   B nothing listed: no water key
+C. THE DUMP
+  ok   C the params: 10.00 kg, 1 outlet, 1.670 L/s (a 40 mm hole, Torricelli)
+  ok   C the valve's key on a build with water, shut, the tanks full
+  ok   C shut 2 s: 0.000 kg gone
+  ok   C open 3 s: 5.010 kg out (the rate says 5.010); the aeroplane 5.010 kg lighter; the flow 1.670 kg/s
+  ok   C empty: 0.000 kg left, the flow 0, 10.000 kg gone
+  ok   C a burn after the dump (the Cub, 4 nodes holding both): 10.121 kg lighter = 10.000 kg of water + 0.121 kg of fuel
+  ok   C reset: the tanks full, the valve shut, the mass to the bit
+  ok   C the snapshot carries the dump (8.330 kg, back: 8.330)
+  ok   C a build without water: no valve key, no water state
+D. THE CARD
+  ok   D the Archaeopteryx through the join: {"bay":"nose","capacity":5,"fill":1,"along":-0.06}
+  ok   D 5 kg of water at -0.060 m, ahead of the pilot (1.117)
+  ok   D the dump empties it (0.000 kg left after 10 s)
+E. THE GARAGE
+  ok   E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+  ok   E seeded with the spec: 3 vessels (the water tank among them), the energy's own 2
+  ok   E toWater: [["nose",5,1]]
+  ok   E drawn: the shell, the water, the outlet and its valve (edVessel_2_shell edVessel_2_hard edVessel_2_seal edVessel_2_mark edFuel_2 edVessel_2_outlet edVessel_2_valve)
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3955:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1512:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3955:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1512:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== DMGNOSEOVER ===
+1. THE ALLOWANCE BY SURFACE (the user: 10 cm on grass and trees, 1 cm over hard ground)
+  ok    GRASS (0): 10 cm (want 10)
+  ok    ROCK (1): 1 cm (want 1)
+  ok    SCREE (2): 5 cm (want 5)
+  ok    FOREST_FLOOR (3): 10 cm (want 10)
+  ok    WATER (4): 0 cm (want 0)
+  ok    PAVED (5): 1 cm (want 1)
+  ok    GRAVEL (6): 5 cm (want 5)
+  ok    SAND (7): 10 cm (want 10)
+  ok    no surface known: the soft default 10 cm
+2. PARKED (10 s, brakes on, idle)
+  ok    cub home: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    cub flat: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    stol home: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    stol flat: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    metal home: no strike, no nose contact, not damaged - the disc 0.22 m clear (surface 0, allowance 10 cm)
+  ok    metal flat: no strike, no nose contact, not damaged - the disc 0.22 m clear (surface 0, allowance 10 cm)
+  ok    jodel home: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+  ok    jodel flat: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+3. THE HELD BRAKE (the user's repro: idle, full brake held to the stop, the stick neutral)
+  cub flat 12 m/s: pitch 7.22 -> min -88.00 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 12 m/s: it noses over
+  ok    cub flat 12 m/s: the propeller strikes
+  ok    cub flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub home 12 m/s: pitch 7.22 -> min -88.00 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub home 12 m/s: it noses over
+  ok    cub home 12 m/s: the propeller strikes
+  ok    cub home 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub home 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub home 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub home 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub flat 18 m/s: pitch 7.22 -> min -88.65 deg, past 12 deg below parked at 4.68 s; strike stoppage; noseAt prop @4.93 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 18 m/s: it noses over
+  ok    cub flat 18 m/s: the propeller strikes
+  ok    cub flat 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 18 m/s: a nose contact at or before the strike (noseAt prop @4.93, propAt @5.03)
+  stol flat 12 m/s: pitch 9.88 -> min -88.53 deg, past 12 deg below parked at 5.08 s; strike stoppage; noseAt prop @5.90 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol flat 12 m/s: it noses over
+  ok    stol flat 12 m/s: the propeller strikes
+  ok    stol flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.82 s after the pitch passed 12 deg below parked)
+  ok    stol flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.90, propAt @5.97)
+  stol home 18 m/s: pitch 9.88 -> min -89.72 deg, past 12 deg below parked at 4.63 s; strike stoppage; noseAt prop @5.38 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol home 18 m/s: it noses over
+  ok    stol home 18 m/s: the propeller strikes
+  ok    stol home 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.75 s after the pitch passed 12 deg below parked)
+  ok    stol home 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol home 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol home 18 m/s: a nose contact at or before the strike (noseAt prop @5.38, propAt @5.45)
+4. THE NEGATIVES
+  REPORT cub flat 18 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -51.82 deg, past 12 deg below parked at 8.13 s; strike stoppage; noseAt prop @8.38 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -47.05 deg
+  REPORT cub flat 18 m/s, brake 0.8 (taildragger, stick back): pitch 7.22 -> min 6.59 deg; strike -; noseAt -; structural {"damaged":false,"why":null} - margin above the tip point 11.37 deg
+  REPORT cub flat 15 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -60.26 deg, past 12 deg below parked at 6.28 s; strike stoppage; noseAt prop @6.57 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -55.48 deg
+  cub flat 18 m/s at 0.8 brake (taildragger, stick back): pitch 7.22 -> min 6.59 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): no strike, no nose contact, not damaged
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): clear of the tip point by 11.37 deg (at least 6)
+  stol flat 18 m/s (taildragger, stick back): pitch 9.88 -> min 9.18 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    stol flat 18 m/s (taildragger, stick back): no strike, no nose contact, not damaged
+  metal flat 18 m/s (the 172 on its nosewheel): pitch 1.12 -> min -0.38 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal flat 18 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  metal home 12 m/s (the 172 on its nosewheel): pitch 1.12 -> min -0.40 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal home 12 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  52/52 checks
+GATE DMGNOSEOVER: PASS
+=== SHEDSHADOW ===
+PASS the page has SHED_SHADOW
+  PASS 1 at rest: 30 frames, no bake  [bakes 2 -> 2, light bakes 0 -> 0, why joined]
+  PASS 1 at rest: the shed's casters baked, the movers live  [baked 631, live 5 (room:polish-out, room:polish-out, char:ch20:Ch20, liRotor_beacon, liRotor_beacon)]
+  PASS 1 at rest: a map takes the movers only  [most live draws into one map 5]
+  PASS 1 at rest: each map takes its static depth's copy  [180 copies over 30 frames, 0 lights]
+  PASS 2 release frees depth references while keeping copy shader materials
+  PASS 2 the full pass: retro's shed casts six maps (five lamps and the key)  [6 maps; casters 457/519/254/516/507/633]
+  PASS 2 the cache on again bakes within 60 frames
+  PASS 2 EXACT: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 2 returning to the cache reuses every copy material instead of relinking
+  PASS 3 a shed prop to move  [prop:jerrycan]
+  PASS 3 before: the prop is in the static depth
+  PASS 3 the prop moved: re-baked at once (moved)  [{"joined":3,"moved":1}]
+  PASS 3 the moved prop draws live  [prop:jerrycan, char:ch20:Ch20, liRotor_beacon, liRotor_beacon]
+  PASS 3 EXACT on the frame the prop moved: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 3 still again, the prop is in the static depth (joined)
+  PASS 3 moved twice, it joins after the doubled stillness  [16 frames]
+  PASS 4 a prop hidden: re-baked at once ('gone')  [{"joined":5,"moved":2,"gone":1}]
+  PASS 4 the hidden prop is drawn into no map  [0 draws]
+  PASS 4 shown again: it draws live at once  [6 live draws]
+  PASS 4 ...and joins the static depth
+  PASS 10 a full-screen scene rendered before the shed in every frame: the cache still bakes  [12 such renders]
+  PASS 10 EXACT with another scene drawn first: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 5 the shed's lamps cast  [5 spot lights]
+  PASS 5 a lamp moved: that light re-baked alone ('light')  [light bakes 0 -> 1, bakes 10 -> 10]
+  PASS 5 the lamp's map bound twice (bake, frame), every other map once  [lamp 2, others 1,1,1,1,1]
+  PASS 5 EXACT for the moved lamp: every light's bake + live pass == the full pass, each caster once (1 lights)
+  PASS 6 the day moved 2 s: the key's pose and static depth kept  [light bakes 1 -> 1]
+  PASS 6 the day moved 30 min: the key moved and its depth re-baked  [light bakes 1 -> 1, bakes 11 -> 12 {"joined":8,"moved":2,"gone":2,"light":1}]
+  PASS 7 off: the full pass every frame, the static depths released  [4192 shadow draws, 0 copies, held false]
+  PASS 9 the shed hands its room (its group)
+  PASS 9 the shed hands its window glass
+  PASS 9 retro's plain shed glass: nothing drawn into the transmission target  [transmission 0, 0 draws]
+  PASS 9 the glass pass: what no pane shows left out of the transmission target  [638 -> 33 draws (skipped 605, 19 panes, why "")]
+  PASS 9 no object left out lies behind a pane (rays from the eye through every pane triangle)  [0 behind: ]
+  PASS 9 the outdoors still drawn into the target (the sky, the field through the door)  [33 draws]
+  PASS 9 a pane in the room: what lies behind it drawn again, nothing behind any pane left out  [638 draws (was 33), 0 behind, why ""]
+  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [792 vs 4052 draws (20 %)]
+GATE SHEDSHADOW: PASS
+=== WALKSKIP ===
+GATE WALKSKIP - ?mwfix=1: the standing scenery out of the matrix walk, everything else as it was (the page in node)
+  ok   1a  ?mwfix=1 turns the switch on
+  ok   1b  the garage: 2406 objects drawn from, stops 0
+  ok   2  HOME: 174 stops, 6043 objects under them, 3536 visited of 10475, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 10484 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":8,"premises:animals":968,"craft":462}, on {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":462}
+  ok   3c  on again: 174 stops, 6043 objects under them, 3577 visited of 10523, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 173 stops, 5913 objects under them, 4448 visited of 11272, wrong 0, elsewhere 0
+  ok   4b  back at HOME: 174 stops, 6058 objects under them, 4018 visited of 10944, wrong 0, elsewhere 0
+  ok   5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 37 frames
+  ok   5c  after: 173 stops, 4275 objects under them, 5795 visited of 10939, wrong 0, elsewhere 0
+  ok   6  a wing torn off (19 breaks): wrong or stray stops on any frame 0; after 174 stops, 6059 objects under them, 3983 visited of 10910, wrong 0, elsewhere 0
+  ok   7a  rolling in: stray stops 0
+  ok   7b  the garage: 2422 objects drawn from, stops 0
+  ok   7c  out again: 174 stops, 6059 objects under them, 3969 visited of 10896, wrong 0, elsewhere 0
+  ok   8  the page's own check agrees: 174 stops, 6059 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+GATE WALKSKIP: PASS
+[run_gates] 9/12 jobs done · running VILLAGE 83 s, INTERIORCUT 18 s
+=== INTERIORCUT ===
+ok   list:50 Cessna 172: the lining meets the drawn windows - 4 window sides, 2513 rays through the skin round them, 0 met bare skin
+  ok   list:50 Cessna 172: no headliner slab under the glass (WS-125) - lowest slab face 0.815, the cabin's mid height 0.686
+  ok   list:61 Electric trainer (the Velis type): the lining meets the drawn windows - 2 window sides, 1912 rays through the skin round them, 0 met bare skin
+  ok   list:8 Chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+  ok   stock chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+GATE INTERIORCUT: PASS
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+[stderr]
+[A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  [B] garage up
+  [B] rolled out
+[run_gates] 10/12 jobs done · running VILLAGE 113 s, LODS 14 s
+[run_gates] 11/12 jobs done · running LODS 44 s
+=== LODS ===
+GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5
+  open structures, no closure rows: 19 (marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/landing float, marine/net pens, marine/net pens, large, marine/seaplane float, marine/seaplane ramp, marine/trestle pier, marine/trestle pier, long, marine/wharf deck, marine/wharf deck, small, sport/ball park, lit, sport/baseball diamond, sport/gravel pitch, sport/hard court, sport/running track, sport/soccer field, sport/soccer, turf, lit)
+  ledger (shipped today, held at its number): 2
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+=== VILLAGE ===
+seed 3: 9 plots, 9 houses, 5 piers, 29 fence runs
+seed 11: 13 plots, 13 houses, 5 piers, 43 fence runs
+seed 27: 10 plots, 10 houses, 5 piers, 31 fence runs
+seed 5: 13 plots, 13 houses, 6 piers, 43 fence runs
+seed 8: 11 plots, 11 houses, 5 piers, 36 fence runs
+seed 20: 10 plots, 10 houses, 6 piers, 31 fence runs
+seed 44: 13 plots, 13 houses, 6 piers, 42 fence runs
+seed 61: 13 plots, 13 houses, 6 piers, 43 fence runs
+13237 checks
+GATE VILLAGE: PASS
+=== TUTORWALK ===
+ok   0 the run ended well  (8 beats)
+  ok   1 the eight beats, in order  (T0,T1,T2,T3,T4,T5,T6,T7)
+  ok   1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | open,checkpoint)
+  ok   1 the end is the checkpoint: 17 July, 12 000, the one seed  ({"day":{"date":"2026-07-17","utc":57600},"wallet":12000,"seed":"jolene"})
+  ok   1 ...the same state as "New career, no tutorial"
+  ok   1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([["Rufus"],["field.02"],1])
+  ok   2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+  ok   2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},{"safe":"warn","comm":"warn","commFail":[]}])
+  ok   2 the upgraded Cub is signed before the job: both certificates  ({"safe":true,"comm":true,"why":""})
+  ok   3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:ok | T7_floats:ok)
+  ok   3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+  ok   4 the tutorial is played with the story pack in use and adopted at the career's birth (the page since the switch-over)  ([{"id":"story","n":91,"held":0},["HOME: starts without metal, wood","w1: starts without metal, wood"]])
+  ok   4 after the tutorial: the board is the pack's, nothing drawn, projects open  ({"n":34,"drawn":0,"projectsOpen":7})
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+=== AUDIOENG ===
+§1 CONFIG
+  ok     cessna by its custom name (the sound row set aside): 4 cyl flat, 2 firings/rev, from custom.name
+  ok     cub[0]: 4 cyl flat four-stroke, gear 1, 2 firings/rev, from table
+  ok     cub[0]: firing order 1-3-2-4 even (offsets 0, 0.5, 0.75, 0.25)
+  ok     jodel[0]: 4 cyl flat four-stroke, gear 1, 2 firings/rev, from table
+  ok     jodel[0]: firing order 1-3-2-4 even (offsets 0, 0.5, 0.75, 0.25)
+  ok     cessna[0]: 4 cyl flat four-stroke, gear 1, 2 firings/rev, from spec.sound
+  ok     cessna[0]: firing order 1-3-2-4 even (offsets 0, 0.5, 0.75, 0.25)
+  ok     cessnaFloats[0]: 6 cyl flat four-stroke, gear 1, 3 firings/rev, from table
+  ok     cessnaFloats[0]: firing order 1-4-5-2-3-6 even (offsets 0, 0.5, 0.3333, 0.8333, 0.6667, 0.1667)
+  ok     twin582[0]: 2 cyl inline two-stroke, gear 2.62, 2 firings/rev, from table
+  ok     twin582[0]: firing order 1-2 even (offsets 0, 0.5)
+  ok     twin582[1]: 2 cyl inline two-stroke, gear 2.62, 2 firings/rev, from table
+  ok     twin582[1]: firing order 1-2 even (offsets 0, 0.5)
+  ok     radial orders: 7 -> 1-3-5-7-2-4-6; 14 -> 1-10-5-14-9-4-13-8-3-12-7-2-11-6 (the R-1830's)
+  ok     an electric row has no piston voice
+  ok     the declared table matches the editor's 56 piston presets
+  ok     the join's sound row (CAGE_ENG_SOUND) equals the table on all 56
+  ok     the two fantasy presets get their OWN cylinders from the join (the table says A-65)
+§2 FIRING
+  ok     cub @48 kHz: firing peak within 0.02 % (<= 3), prominence >= 45 dB (>= 10) [644:21.5->21.5 975:32.5->32.5 1306:43.5->43.5 1638:54.6->54.6 1969:65.6->65.6 2300:76.7->76.7]
+  ok     cub @44.1 kHz: firing peak within 0.01 % (<= 3), prominence >= 45 dB (>= 10) [644:21.5->21.5 975:32.5->32.5 1306:43.5->43.5 1638:54.6->54.6 1969:65.6->65.6 2300:76.7->76.7]
+  ok     jodel @48 kHz: firing peak within 0.02 % (<= 3), prominence >= 45 dB (>= 10) [644:21.5->21.5 975:32.5->32.5 1306:43.5->43.5 1638:54.6->54.6 1969:65.6->65.6 2300:76.7->76.7]
+  ok     cessna @48 kHz: firing peak within 0.01 % (<= 3), prominence >= 43 dB (>= 10) [686:22.9->22.9 1039:34.6->34.6 1392:46.4->46.4 1744:58.1->58.1 2097:69.9->69.9 2450:81.7->81.7]
+  ok     cessnaFloats @48 kHz: firing peak within 0.01 % (<= 3), prominence >= 37 dB (>= 10) [721:36.1->36.0 1092:54.6->54.6 1463:73.1->73.1 1833:91.7->91.7 2204:110.2->110.2 2575:128.8->128.7]
+  ok     twin582 @48 kHz: firing peak within 0.00 % (<= 3), prominence >= 53 dB (>= 10) [1820:60.7->60.7 2756:91.9->91.9 3692:123.1->123.1 4628:154.3->154.3 5564:185.5->185.5 6500:216.7->216.7]
+  ok     twin582 @44.1 kHz: firing peak within 0.00 % (<= 3), prominence >= 47 dB (>= 10) [1820:60.7->60.7 2756:91.9->91.9 3692:123.1->123.1 4628:154.3->154.3 5564:185.5->185.5 6500:216.7->216.7]
+§3 HYGIENE
+  ok     26 renders: finite, peak 0.356 (< 0.9), DC: mean 6.1e-5 (< 1e-3), worst 1-s mean 4.4e-3 (< 1e-2), no subnormal output
+  ok     a free ring-down, 20 s, sleep off: 0 subnormals in 1762 pipe cells x 80 scans + the output (the bias holds them off)
+  ok     40 s after a hot shutdown: asleep, 0 subnormals in 1762 pipe cells + the output
+  ok     NaN / Infinity / negative parameters and a NaN in a pipe: finite, and the voice recovers
+§4 ALLOC
+  ok     process() over 20 000 blocks (run, crank, run-down, ticks): 0 GCs, heap 22.5 kB (0 GCs, < 64 kB)
+§5 SEED
+  ok     seed 7 twice: bit-identical renders
+  ok     seed 8: a different render
+§6 LIFE
+  ok     the crank (setEngine's 1.5 s, 1.18 s seen): voice 195-266 rpm (100-300) while the solver reads 4.4 rpm (a cranking engine is not turning, to the solver)
+  ok     the catch at 2.10 s: surge to 904 rpm over the solver's idle 644 (> +15 %), within 5 % of it by 4 s
+  ok     the run-down from 638 rpm: under 30 % of idle after 1.00 s (> 0.8; the solver: at once), stopped after 1.98 s (< 4.5)
+  ok     after-shutdown ticking, 10-24 s, 2-8 kHz: hot 31 dB vs cold -300 dB (> 40 dB apart)
+  ok     misfires: 84 % of 320 cycles starving (> 30), 0.0 % in cruise (< 3)
+  ok     combustion jitter: sd 0.328 at idle vs 0.050 in cruise (idle > 2x)
+  ok     control output: engine 5000 rpm, prop 1908 rpm (gear 2.62)
+  ok     the blower: the M-14P whistles at 3200 Hz (+45 dB), the O-540 does not (+9 dB)
+§7 CPU
+  ok     cub: 0.119 ms per 128-frame block (< 1.0; real time is 2.67 ms)
+  ok     cessna: 0.118 ms per 128-frame block (< 1.0; real time is 2.67 ms)
+  ok     cessnaFloats: 0.119 ms per 128-frame block (< 1.0; real time is 2.67 ms)
+  ok     twin582: 0.044 ms per 128-frame block (< 1.0; real time is 2.67 ms)
+§8 INERT
+  ok     cub: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
+  ok     jodel: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
+  ok     cessna: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
+  ok     cessnaFloats: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.7 MB compared, the row carried through the resolve)
+  ok     twin582: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row carried through the resolve)
+§9 REVIEW
+  ok     cub starter: centroid 347 Hz (< 600; was 1076), strongest bin 2.5 dB over its third octave (< 12: no tone)
+  ok     cub starter: -61.8 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -60.7 dB(A) over the starter's -67.6 (>= it)
+  ok     cub the catch -53.4 dB(A) over the cranking -59.4 (>= +4: the first firings louder)
+  ok     jodel starter: centroid 347 Hz (< 600; was 1076), strongest bin 2.5 dB over its third octave (< 12: no tone)
+  ok     jodel starter: -61.8 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -60.7 dB(A) over the starter's -67.6 (>= it)
+  ok     jodel the catch -53.4 dB(A) over the cranking -59.4 (>= +4: the first firings louder)
+  ok     cessna starter: centroid 273 Hz (< 600; was 926), strongest bin 3.0 dB over its third octave (< 12: no tone)
+  ok     cessna starter: -62.0 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -59.9 dB(A) over the starter's -69.6 (>= it)
+  ok     cessna the catch -51.7 dB(A) over the cranking -59.2 (>= +4: the first firings louder)
+  ok     cessnaFloats starter: centroid 256 Hz (< 600; was 785), strongest bin 3.5 dB over its third octave (< 12: no tone)
+  ok     cessnaFloats starter: -62.6 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -63.1 dB(A) over the starter's -70.6 (>= it)
+  ok     cessnaFloats the catch -47.8 dB(A) over the cranking -62.3 (>= +4: the first firings louder)
+  ok     twin582 starter: centroid 468 Hz (< 600; was 670), strongest bin 2.9 dB over its third octave (< 12: no tone)
+  ok     twin582 starter: -66.2 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -68.6 dB(A) over the starter's -70.0 (>= it)
+  ok     twin582 the catch -50.8 dB(A) over the cranking -65.6 (>= +4: the first firings louder)
+  ok     cessna ticks: 80, median 2.25 ms to -20 dB (< 5; was 36): dry, no ring
+  ok     cessna ticks: spectral flatness 1.5-8 kHz 0.984 (> 0.35; was 0.25): broadband, no pitch
+  ok     cessna ticks: loudest -10.8 dB re the idle's RMS (<= -6; was +10.1)
+  ok     the tick hook: 70 messages for 70 ticks; synth 0 leaves -600 dB (< -150)
+  ok     cub/starve clicks: the loudest cough -6.4 dB re the running RMS (<= -3.7: 6 under the old +2.3; > -17.7: still heard)
+  ok     twin582/runup clicks: the loudest cough -4.9 dB re the running RMS (<= -1.8: 6 under the old +4.2; > -15.8: still heard)
+  ok     twin582/sweep clicks: the loudest cough -9.8 dB re the running RMS (<= -3.6: 6 under the old +2.4; > -17.6: still heard)
+  ok     twin582: both summed -1.0 dB re one (<= +1; was +6); piston voices: twin 2, Cub 1; each at -3.01 dB
+§P1 PCONFIG
+  ok     cub: piston, 2 blades, D 1.91 m, gear 1, no gear teeth, = the block
+  ok     jodel: piston, 2 blades, D 1.83 m, gear 1, no gear teeth, = the block
+  ok     cessna: piston, 2 blades, D 1.905 m, gear 1, no gear teeth, = the block
+  ok     cessnaMetal: piston, 2 blades, D 1.905 m, gear 1, no gear teeth, = the block
+  ok     cessnaFloats: piston, 2 blades, D 2.06 m, gear 1, no gear teeth, = the block
+  ok     twin582: piston, 2 blades, D 1.91 m, gear 2.62, 21 gear teeth, = the block
+  ok     pt6: turbine, 3 blades, D 2.69 m, gear 1, no gear teeth, = the block
+  ok     electric: electric, 2 blades, D 1.91 m, gear 1, no gear teeth, = the block
+§P2 BPF
+  ok     cub: BPF within 0.01 % (<= 3), prominence >= 53 dB (>= 20) [920:30.7->30.7 1380:46.0->46.0 1840:61.3->61.3 2300:76.7->76.7]
+  ok     jodel: BPF within 0.01 % (<= 3), prominence >= 53 dB (>= 20) [920:30.7->30.7 1380:46.0->46.0 1840:61.3->61.3 2300:76.7->76.7]
+  ok     cessna: BPF within 0.01 % (<= 3), prominence >= 54 dB (>= 20) [980:32.7->32.7 1470:49.0->49.0 1960:65.3->65.3 2450:81.7->81.7]
+  ok     cessnaMetal: BPF within 0.01 % (<= 3), prominence >= 54 dB (>= 20) [980:32.7->32.7 1470:49.0->49.0 1960:65.3->65.3 2450:81.7->81.7]
+  ok     cessnaFloats: BPF within 0.01 % (<= 3), prominence >= 50 dB (>= 20) [1030:34.3->34.3 1545:51.5->51.5 2060:68.7->68.7 2575:85.8->85.8]
+  ok     twin582: BPF within 0.01 % (<= 3), prominence >= 49 dB (>= 20) [992:33.1->33.1 1489:49.6->49.6 1985:66.2->66.2 2481:82.7->82.7]
+  ok     pt6: BPF within 0.01 % (<= 3), prominence >= 53 dB (>= 20) [760:38.0->38.0 1140:57.0->57.0 1520:76.0->76.0 1900:95.0->95.0]
+  ok     electric: BPF within 0.00 % (<= 3), prominence >= 52 dB (>= 20) [1000:33.3->33.3 1500:50.0->50.0 2000:66.7->66.7 2500:83.3->83.3]
+§P3 GEARBOX
+  ok     582 full static: firing 199.3 -> 199.3 Hz (+56 dB), BPF 76.1 -> 76.1 Hz (+55 dB): both, distinct (x2.62)
+  ok     582 gear mesh (21 teeth): 2093 -> 2093 Hz (+75 dB, >= 20)
+  ok     the Cub (direct drive): firing = BPF = 70.5 -> 70.5 Hz; no gear whine at 741 Hz (+10 dB, < 12)
+§P4 SNARL
+  ok     upper-harmonic share (>= 3.5 BPF over the fundamental) rises with tip Mach [0.7: -12.1 (+0.0), 0.8: -7.1 (+0.0), 0.9: 0.8 (+2.5), 0.95: 4.8 (+3.6), 1: 8.0 (+4.0)] dB
+  ok     the snarl: 0.0 dB below Mh 0.8 (<= 0.5), +3.6 dB at Mh 0.95-1.0 (>= 3) over the Gutin-only voice
+§P5 PHYGIENE
+  ok     23 engine+prop renders: finite, peak 0.417 (< 0.9), DC mean 3.9e-4 (< 1e-3), worst 1-s mean 5.6e-3 (< 1e-2), no subnormal in the output or the voices' states (0)
+  ok     30 s after a shutdown (Cub, PT6, electric): the prop asleep, 0 subnormals in the states
+  ok     NaN / Infinity / negative parameters and a NaN in a filter state: finite, and the prop recovers
+§P6 PALLOC
+  ok     prop (driven + fallback), turbine, electric process() over 20 000 blocks through every state: 0 GCs, heap 12.9 kB (0 GCs, < 64 kB)
+§P7 PLIFE
+  ok     the Cub's crank: the prop turns with the engine voice (BPF 8.8 Hz) while the solver says 0 rpm
+  ok     the run-down: 0.4 s after the key off the BPF is 65 % of idle (> 30), at 5.5 s 0 % (< 5)
+  ok     PT6: Ng 52.0 % at idle (52), 101.0 % at full power (101), 69 % 2 s after shutdown (> 30: the whine down)
+  ok     PT6 idle: the first compressor stage at Ng x 26 = 8450 -> 8450 Hz (+57 dB)
+  ok     PT6 beta buzz: 1.00 at taxi (> 0.5), 0.00 in the climb (0)
+  ok     E-811 at 2000 rpm: the torque ripple 6 x 10 pole pairs = 2000 -> 2000 Hz (+121 dB), x4.2 louder at full current
+  ok     the chop at BPF (76.7 Hz) in the broadband's envelope: +32 dB climbing, 8.5 dB deeper than level (>= 6)
+§P8 PCPU
+  ok     cub: prop 0.015 ms per 128-frame block (< 0.5) — real time is 2.67 ms
+  ok     twin582: prop 0.020 ms per 128-frame block (< 0.5) — real time is 2.67 ms
+  ok     pt6: prop 0.018 ms per 128-frame block (< 0.5), turbine 0.009 ms (< 0.3) — real time is 2.67 ms
+  ok     electric: prop 0.014 ms per 128-frame block (< 0.5), electric 0.012 ms (< 0.3) — real time is 2.67 ms
+§P9 SOURCE
+  ok     the Cub: 1 engine voice, 1 prop, the engine's output 1 -> the prop's input 0 (1 edge), the prop module loaded first
+  ok     a new aeroplane (the twin 582): 2 engines, 2 props, each prop on its own engine's output 1; the old prop's edges 0 (0)
+  ok     pt6: 1 turbine voice, 1 prop, 0 piston voices, driver output 1 -> prop (1)
+  ok     electric: 1 electric voice, 1 prop, 0 piston voices, driver output 1 -> prop (1)
+  ok     a steady frame: the prop and driver params scheduled 0 times over 120 frames (0)
+  ok     AUDIO.update with the engine + prop sources, the twin 582 then the PT6 (rpm and thrust moving): 0 GCs over 2 x 10 000 frames, heap 5.3 kB (the smaller window, < 256), 940 schedules, 9.5 us a frame
+NEGATIVE CONTROLS (each sabotage must turn its section red)
+  ok     §1 CONFIG / drift: red — cessnaFloats[0]: 4 cyl flat four-stroke, gear 1, 2 firings/rev, from table
+  ok     §1 CONFIG / parse: red — cessna by its custom name (the sound row set aside): 4 cyl flat, 2 firings/rev, from table
+  ok     §1 CONFIG / firing: red — cub[0]: firing order 1-3-2-4 even (offsets 0, 0.55, 0.75, 0.25)
+  ok     §2 FIRING / cyl: red — cub @48 kHz: firing peak within 24.75 % (<= 3), prominence >= 13 dB (>= 10) [644:21.5->16.2 1638:54.6->54.6 23
+  ok     §2 FIRING / stroke: red — cub @48 kHz: firing peak within 8.38 % (<= 3), prominence >= 6 dB (>= 10) [644:21.5->20.0 1638:54.6->59.2 2300
+  ok     §3 HYGIENE / nan: red — 1 renders: finite, peak 0.108 (< 0.9), DC: mean NaN (< 1e-3), worst 1-s mean NaN (< 1e-2), no subnormal output
+  ok     §3 HYGIENE / clip: red — 1 renders: finite, peak 1.302 (< 0.9), DC: mean 2.0e-11 (< 1e-3), worst 1-s mean 6.9e-3 (< 1e-2), no subnormal
+  ok     §3 HYGIENE / dc: red — 1 renders: finite, peak 0.118 (< 0.9), DC: mean 1.0e-2 (< 1e-3), worst 1-s mean 1.1e-2 (< 1e-2), no subnormal 
+  ok     §3 HYGIENE / denormal: red — a free ring-down, 20 s, sleep off: 8565 subnormals in 1762 pipe cells x 80 scans + the output (the bias holds 
+  ok     §3 HYGIENE / nanguard: red — a NaN left in the output is caught
+  ok     §4 ALLOC / alloc: red — process() over 20 000 blocks (run, crank, run-down, ticks): 0 GCs, heap 5968.8 kB (0 GCs, < 64 kB)
+  ok     §5 SEED / seed: red — seed 7 twice: bit-identical renders
+  ok     §6 LIFE / crank: red — the crank (setEngine's 1.5 s, 1.18 s seen): voice 440-600 rpm (100-300) while the solver reads 4.4 rpm (a cran
+  ok     §6 LIFE / nocatch: red — the catch at 2.10 s: surge to 644 rpm over the solver's idle 644 (> +15 %), within 5 % of it by 4 s
+  ok     §6 LIFE / rundown: red — the run-down from 0 rpm: under 30 % of idle after 0.02 s (> 0.8; the solver: at once), stopped after 0.02 s (<
+  ok     §6 LIFE / ticks: red — after-shutdown ticking, 10-24 s, 2-8 kHz: hot -300 dB vs cold -300 dB (> 40 dB apart)
+  ok     §6 LIFE / misfire: red — misfires: 0 % of 414 cycles starving (> 30), 0.0 % in cruise (< 3)
+  ok     §6 LIFE / ctl: red — control output: engine 5000 rpm, prop 5000 rpm (gear 2.62)
+  ok     §6 LIFE / blower: red — the blower: the M-14P whistles at 3118 Hz (+9 dB), the O-540 does not (+9 dB)
+  ok     §7 CPU / cpu: red — cub: 2.000 ms per 128-frame block (< 1.0; real time is 2.67 ms)
+  ok     §8 INERT / physics: red — cub: resolveSpec + buildGen + 4 s of the solver bit-identical with the sound row (0.2 MB compared, the row car
+  ok     §9 REVIEW / whine: red — cub starter: centroid 1074 Hz (< 600; was 1076), strongest bin 29.0 dB over its third octave (< 12: no tone)
+  ok     §9 REVIEW / loudstarter: red — cub starter: -40.2 dB RMS (<= -46.4: 10 under the whine's -36.4); the cranking engine -60.7 dB(A) over the sta
+  ok     §9 REVIEW / flatcatch: red — cub the catch -60.2 dB(A) over the cranking -53.1 (>= +4: the first firings louder)
+  ok     §9 REVIEW / ring: red — cessna ticks: 99, median 41.75 ms to -20 dB (< 5; was 36): dry, no ring
+  ok     §9 REVIEW / tone: red — cessna ticks: spectral flatness 1.5-8 kHz 0.068 (> 0.35; was 0.25): broadband, no pitch
+  ok     §9 REVIEW / loudtick: red — cessna ticks: loudest 8.5 dB re the idle's RMS (<= -6; was +10.1)
+  ok     §9 REVIEW / hook: red — the tick hook: 0 messages for 70 ticks; synth 0 leaves -78 dB (< -150)
+  ok     §9 REVIEW / crack: red — cub/starve clicks: the loudest cough 14.0 dB re the running RMS (<= -3.7: 6 under the old +2.3; > -17.7: still
+  ok     §9 REVIEW / locked: red — twin582: both summed +6.0 dB re one (<= +1; was +6); piston voices: twin 2, Cub 1; each at -3.01 dB
+  ok     §P1 PCONFIG / blades: red — cub: piston, 3 blades, D 1.91 m, gear 1, no gear teeth, = the block — blades 3 (want 2)
+  ok     §P1 PCONFIG / pinion: red — twin582: piston, 2 blades, D 1.91 m, gear 2.62, 23 gear teeth, = the block — pinion 23 (want 21), pinion 23 (w
+  ok     §P2 BPF / blades: red — cub: BPF within 8.93 % (<= 3), prominence >= 8 dB (>= 20) [1150:38.3->41.6 2300:76.7->69.8]
+  ok     §P3 GEARBOX / gear: red — 582 full static: firing 199.3 -> 206.2 Hz (+28 dB), BPF 76.1 -> 72.1 Hz (+8 dB): both, distinct (x2.86)
+  ok     §P3 GEARBOX / whine: red — 582 gear mesh (21 teeth): 2093 -> 2054 Hz (+19 dB, >= 20)
+  ok     §P4 SNARL / snarl: red — the snarl: 0.0 dB below Mh 0.8 (<= 0.5), +0.0 dB at Mh 0.95-1.0 (>= 3) over the Gutin-only voice
+  ok     §P5 PHYGIENE / nan: red — 1 engine+prop renders: finite, peak 0.156 (< 0.9), DC mean NaN (< 1e-3), worst 1-s mean NaN (< 1e-2), no subno
+  ok     §P5 PHYGIENE / clip: red — 1 engine+prop renders: finite, peak 1.867 (< 0.9), DC mean 1.0e-3 (< 1e-3), worst 1-s mean 1.4e-2 (< 1e-2), no
+  ok     §P5 PHYGIENE / dc: red — 1 engine+prop renders: finite, peak 0.166 (< 0.9), DC mean 9.9e-3 (< 1e-3), worst 1-s mean 1.0e-2 (< 1e-2), no
+  ok     §P5 PHYGIENE / sleep: red — 30 s after a shutdown (Cub, PT6, electric): the prop NOT ASLEEP, 0 subnormals in the states
+  ok     §P5 PHYGIENE / nanguard: red — NaN / Infinity / negative parameters and a NaN in a filter state: finite, and the prop recovers
+  ok     §P6 PALLOC / alloc: red — prop (driven + fallback), turbine, electric process() over 20 000 blocks through every state: 0 GCs, heap 2825
+  ok     §P7 PLIFE / unwired: red — the Cub's crank: the prop turns with the engine voice (BPF 0.0 Hz) while the solver says 0 rpm
+  ok     §P7 PLIFE / ngidle: red — PT6: Ng 70.0 % at idle (52), 101.0 % at full power (101), 69 % 2 s after shutdown (> 30: the whine down)
+  ok     §P7 PLIFE / poles: red — E-811 at 2000 rpm: the torque ripple 6 x 10 pole pairs = 2000 -> 2058 Hz (+13 dB), x4.2 louder at full current
+  ok     §P7 PLIFE / chop: red — the chop at BPF (76.7 Hz) in the broadband's envelope: +6 dB climbing, 0.0 dB deeper than level (>= 6)
+  ok     §P8 PCPU / cpu: red — cub: prop 2.000 ms per 128-frame block (< 0.5) — real time is 2.67 ms
+  ok     §P9 SOURCE / wire: red — the Cub: 1 engine voice, 1 prop, the engine's output 1 -> the prop's input 0 (0 edges), the prop module loaded
+  ok     §P9 SOURCE / sched: red — a steady frame: the prop and driver params scheduled 960 times over 120 frames (0)
+  ok     §P9 SOURCE / rebuild: red — a new aeroplane (the twin 582): 2 engines, 0 props, each prop on its own engine's output 1; the old prop's edg
+  ok     §P9 SOURCE / hook: red — the Cub: 1 engine voice, 1 prop, the engine's output 1 -> the prop's input 0 (0 edges), the prop module loaded
+  ok     §P9 SOURCE / srcalloc: red — AUDIO.update with the engine + prop sources, the twin 582 then the PT6 (rpm and thrust moving): 0 GCs over 2 x
+(289 s)
+GATE AUDIOENG: PASS
+
+──────── summary ────────
+WXMENU    PASS   131.8 s
+LIGHTWING PASS   419.7 s
+WATERTANK PASS   468.8 s
+DMGNOSEOVER PASS   102.2 s
+SHEDSHADOW PASS   262.2 s
+WALKSKIP  PASS   412.2 s
+INTERIORCUT PASS    34.4 s
+SIMDIVERGE PASS   810.0 s
+LODS      PASS    55.0 s
+VILLAGE   PASS   130.0 s
+TUTORWALK PASS    42.4 s
+AUDIOENG  PASS   290.9 s
+total           3159.6 s
+wall            2203.1 s  (jobs 2)
+
+BATTERY: PASS

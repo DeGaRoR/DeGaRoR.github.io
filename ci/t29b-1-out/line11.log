@@ -1,0 +1,66 @@
+=== ROUTE ===
+model: ok
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 978 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:cub: ok (123 s)
+  fly:jodel: WP1 48 m of 150, +3.0 m
+  fly:jodel: WP2 134 m of 225, -5.9 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 19 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 794 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-644 s, min 151 m agl, reversals 1.7/1.9
+  fly:jodel: ok (152 s)
+  fly:metal: WP1 103 m of 174, +4.9 m
+  fly:metal: WP2 307 m of 414, -9.3 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 728 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.58 m/s past); route 84-446 s, min 151 m agl, reversals 2.2/3.5
+  fly:metal: ok (185 s)
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 1018 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:dest: ok (110 s)
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 1018 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:dest-air: ok (112 s)
+  fly:cub/club: WP1 52 m of 150, +3.0 m
+  fly:cub/club: WP2 121 m of 209, -5.5 m
+  fly:cub/club: WP3 27 m of 150, -0.4 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 981 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-665 s, min 151 m agl, reversals 5.3/4.3
+  persona:club: ok (104 s)
+  fly:cub/student: WP1 62 m of 150, +3.5 m
+  fly:cub/student: WP2 157 m of 249, -5.6 m
+  fly:cub/student: WP3 33 m of 150, +0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.1 m
+  fly:cub/student: WP5 0 m of 150, +1.5 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 989 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.18 m/s past); route 80-669 s, min 151 m agl, reversals 53.5/45.0
+  persona:student: ok (108 s)
+  fly:cub/hamfist: WP1 52 m of 150, +1.5 m
+  fly:cub/hamfist: WP2 109 m of 195, -5.5 m
+  fly:cub/hamfist: WP3 24 m of 150, -1.1 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.9 m
+  fly:cub/hamfist: WP5 0 m of 150, +0.7 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 980 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.36 m/s past); route 82-666 s, min 149 m agl, reversals 104.7/87.5
+  persona:hamfist: ok (108 s)
+ROUTE: 0 failure(s), 1017 s
+GATE ROUTE: PASS
+
+──────── summary ────────
+ROUTE     PASS  1017.0 s
+total           1017.0 s
+
+BATTERY: PASS
