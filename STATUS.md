@@ -1,14 +1,15 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T06:26:01Z (UTC)
+- updated: 2026-12-29T07:14:48Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - c1delta-b (from * A0 REDS, BRUTUS-5 candidate 1 delta part b): RUNNING since 06:2xZ on 6597122ae (BUILD 0); then c1delta-i (TOW), then wallguard-p2 -> wallmirror-2 -> ws546-1
-- last progress: 06:26Z: seedfix-2-cloud DONE @ 71992af1a (BOOTLIFT FAIL (1) both sides, same row); c1delta-b running
+- last progress: 07:14Z: c1delta-b at SIMWORKER-EDGES, its last gate (CONTACT FAIL, the rest PASS so far); then c1delta-i, surf3c-1 (A0), then wallguard-p2
 - queue: A0's list of 20:1xZ is done (liftoff-13s-c, savecyc-1, t29b-5, ws785-7, scuffpool-1a, ws785-2b). Now the older items, in their order:
 0. c1delta-b [RUNNING since 06:2xZ] (from * A0 REDS, BRUTUS-5 candidate 1 delta part b, PRIORITY over all queued): claude/ci/c1delta-b 6597122ae on b65578381; 19 gates + SIMWORKER-EDGES each alone (ACCEPT SKIPPED-TIMING: a wall-clock limit); out claude/ci-results-c1delta-b; armed to start the moment seedfix-2-cloud's last side pushes (~06:1xZ), before wallguard-p2
 0b. c1delta-i (from * A0 REDS, right after c1delta-b): claude/ci/c1delta-i 2fc769373 on b65578381; TOW, 3 shards one at a time (up to 90 min); out claude/ci-results-c1delta-i (TOW's PERF row is a RELATIVE timing - with vs without the line - so not skipped; a PERF red reads as box-dependent)
+0c. surf3c-1 (from * A0 REDS, after c1delta-i): claude/ci-surf3c e8ed0199e; bash ci/surf3c/run.sh (probe, NEGs, TRAJ, PROFILE, 15 gates; B built at ../surf3c_B and removed); out claude/ci-results-surf3c-1; SKIPPED-TIMING SCENERYED, DUST, TRAILER (ms limits) taken out of the worktree copy's list L; run alone (3 flights at a time)
 2. wallguard-p2 -> 3. wallmirror-2 -> 4. ws546-1 (waiter chain, each starts when the one before ends)
 Held: ws6352-1, ws632-6, probematch-1
 (ws652-3h-w8 DROPPED by A0 -> W3; liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2 DROPPED/replaced)
