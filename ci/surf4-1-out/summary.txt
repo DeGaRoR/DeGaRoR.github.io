@@ -124,3 +124,47 @@ STEPS w1: median 5.930 ms a step over 5 rounds of 900 (min 5.845, max 6.225; 6.2
     0.307 ms/step  aeroSurfRaw flight_core.js:5663
     0.187 ms/step  giveWay flight_core.js:5652
     0.105 ms/step  inRunBox flight_core.js:5645
+gates A exit 1
+DMGDRIVE  PASS   563.0 s
+DMGNOSEOVER PASS    65.3 s
+DUST      PASS     6.1 s
+FLOATSCLASSIC PASS    24.0 s
+GRASSSIDES PASS    13.5 s
+LIGHT     PASS     9.7 s
+LOOKS     PASS     7.4 s
+MUDLADDER PASS    33.2 s
+PREMISES  PASS    82.7 s
+PREMRASTER PASS   296.2 s  [1 row PARKED]
+REGGRID   FAIL    56.8 s
+SCENERYED PASS    52.2 s
+TAXICLEAR FAIL   730.9 s  [4 shards]
+TESTFIELD PASS   119.0 s
+TOUR      PASS  2900.2 s  [4 shards]
+TOW       FAIL   307.1 s  [3 shards]
+TRAILER   PASS   204.6 s
+VEHICLE   PASS     8.9 s
+WATERRAMP PASS    59.2 s
+  ok   0 premisesDrop and premisesTake bump the registry's version; registryChanged() too
+  ok   0 surfaceAt and excludeAt ask roadDistNear; their scans keep roadDist
+  ok   1 the island, world.registryQueries, world.registryChanged, the premises' set
+  ok   2 the registry holds 33 records, 33 with a surface
+  ok   2 the shipped registry: grid = scan at 589192 points (0 differ)
+  ok   2 a strip's own centre answers its declared surface through the grid
+  ok   3 the fixture has at least 3 runways to edit
+  ok   3 the editor's move (setPremises: moved, re-aimed, resized, one added) - the new and the old places: grid = scan at 1189038 points (0 differ)
+  ok   3 the editor's move with the registry's length unchanged (34 -> 33 records): grid = scan at 1158384 points (0 differ)
+  ok   3 the stepped composition (setSteps): grid = scan at 589192 points (0 differ)
+  ok   3 PREMISES_GEN.stageView answers
+  FAIL 3 the stage view composes (not a flyDiy premises)
+  FAIL 3 the stage view composes (not a flyDiy premises)
+  ok   3 back to the shipped record: grid = scan at 589192 points (0 differ)
+  ok   4 a record moved in place + registryChanged(): grid = scan at 58772 points (0 differ)
+  ok   4 a record re-aimed in place + registryChanged(): grid = scan at 37176 points (0 differ)
+  ok   4 a record resized in place + registryChanged(): grid = scan at 89012 points (0 differ)
+  ok   4 a record pushed + registryChanged(): grid = scan at 26806 points (0 differ)
+  ok   4 a record replaced by a new object + registryChanged(): grid = scan at 180560 points (0 differ)
+  ok   4 a record pushed WITHOUT the call (the length moved: followed): grid = scan at 14403 points (0 differ)
+  ok   5 THE CONTROL: a record moved 300 m in place WITHOUT registryChanged() - the grid differs from the scan at 63 of 35176 points (the gate sees it)
+  ok   5 ... and registryChanged() mends it: grid = scan at 35176 points (0 differ)
+  ok   6 the overlay's surfaceAt / excludeAt and their scans
+  ok   6 the roads (138): surfaceAt = surfaceAtScan and excludeAt = excludeAtScan at 452340 points across their edges (172303 on a surface; 0 differ)
