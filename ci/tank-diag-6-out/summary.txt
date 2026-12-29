@@ -1,3 +1,8 @@
+DONE tank-diag-6 (Planes-fleet WS-752; 02609e2d90 = planes-floor-1 a111530965 + ci_input/tank6; WORKER-7, one lane; 12:15-13:08Z 29 Dec; job.sh exit 0; 0 OOM kills; read only, the builds never committed; its master worktree (4d5ce1961a) removed by job.sh): every step exit 0 - check, build cure, master worktree, build master, and the 4 diags (camel_2026-10 and pc6_skis, on the cure and on master).
+  camel_2026-10: the cure's diag and master's are IDENTICAL line for line (the CARD path line aside; 0 differing lines). In both: 'T6 s0 opened vs card session' differs (inv.13, inv.14, the cageLayer sums), and 'T6 s1 opened vs s0 opened: SAME'.
+  pc6_skis: the cure's diag and master's are IDENTICAL line for line (the CARD path line aside; 0 differing lines). In both: 'T6 s0 opened vs card session' differs (inv.13, inv.14, the cageLayer sums), and 'T6 s1 opened vs s0 opened: SAME'.
+
+== job.sh's own summary (word for word):
 DONE tank-diag-6
 12:15:41 HEAD 02609e2d9000b779abfcf70d39a33fdf2ccf3f02
 12:15:46 build cure exit 0
