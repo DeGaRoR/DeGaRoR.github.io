@@ -107,7 +107,7 @@
     const want = { left: px(q.x - o[0]), top: px(q.y - o[1]), right: 'auto', bottom: 'auto', transform: 'none', margin: '0px' };
     if (p.w) want.width = px(p.w);
     for (const k of Object.keys(want)) if (s[k] !== want[k]) s[k] = want[k];
-    el.__cdSet = true; el.__cdWant = want; el.__cdP = p;
+    el.__cdSet = true; el.__cdWant = want; el.__cdP = p; el.__cdVW = vw() + 'x' + vh();
   }
   function unapply(el) {
     if (!el.__cdSet) return;
@@ -197,9 +197,10 @@
   }
   // WS-823 (A0 29 Dec, a weak phone's idle garage): the scan re-measures a placed card (getBoundingClientRect, its containing
   // block: layout reads, a whole-page pass after any write) only when its place no longer holds - another place asked, or the
-  // card's own code wrote its inline position over ours. A resize re-applies them all (below)
+  // card's own code wrote its inline position over ours, or the window is another size (the scan, not only the resize event, keeps
+  // every card on screen: REDS weakphone-1, CARDDRAG G - innerWidth / innerHeight are no layout read). A resize re-applies them all
   function holds(el, p) {
-    const w = el.__cdWant; if (!w || el.__cdP !== p) return false;
+    const w = el.__cdWant; if (!w || el.__cdP !== p || el.__cdVW !== vw() + 'x' + vh()) return false;
     const s = el.style; for (const k of Object.keys(w)) if (s[k] !== w[k]) return false;
     return true;
   }
