@@ -156,3 +156,93 @@ PATCHFAR  PASS     0.1 s
 PLAYER    PASS     0.5 s
 MISSIONPROPS PASS     0.7 s
 == line 17 start 01:28:02: for n in 41 12 123 128 10 58 113 105; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED re
+   line 17 exit 0 02:49:23
+## DERIVED list:41
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:12
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:123
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:128
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:10
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:58
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:113
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:105
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-5, 02:49:23)
+RWYTREES PASS       1 PASS;
+RADIALDIV PASS       1 PASS;
+ALTIPORT FAIL       1 FAIL (4);
+TREECRASH FAIL       2 FAIL;      1 PASS;
+DMGNOSE PASS       1 PASS;
+GLIDE PASS       1 PASS;
+DMGFALL PASS       1 PASS;
+PILOTACT PASS       1 PASS;
+DMGINTEGRITY PASS       1 PASS;
+POSEBACK PASS       1 PASS;      1 the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline;
+HITBOX PASS       1 PASS;
+MUDFLY PASS       1 PASS;
+AFB0220 PASS       1 PASS;
+MONOWHEEL PASS       1 PASS;
+STICKERFIT PASS       1 PASS;
+COOKRETRY PASS       1 PASS;
+PHONEFX PASS       1 PASS;
+DMGDAMP FAIL       1 FAIL (4);
+ONEWAYLAND PASS       1 PASS;
+HYDROTRIM PASS       1 PASS;
+SMALLSKIN PASS       1 PASS;
+COVER PASS       1 PASS;
+LAWN PASS       1 PASS;
+TANKBAYS PASS       1 PASS;
+MAPBAKE PASS       1 PASS;
+SAILPLANE PASS       1 PASS;
+LIVERY PASS       1 PASS;
+KITHOST PASS       1 PASS;
+ROCKS PASS       1 PASS;
+FITMANUAL PASS       1 PASS;
+DESIGN PASS       1 PASS;
+SPAWNSEAT PASS       1 PASS;
+MIRROWN PASS       1 PASS;
+ZONES PASS       1 PASS;
+WEATHERPLAN PASS       1 PASS;
+MISSIONS PASS       1 PASS;
+MASS PASS       1 PASS;
+SKINMAT PASS       1 PASS;
+SKIN PASS       1 PASS;
+STARTCHOOSER PASS       1 PASS;
+BUILD PASS       1 PASS;
+OBSTFRAME PASS       1 PASS;
+PROPFIT PASS       1 PASS;
+ENGINE PASS       1 PASS;
+PROPS PASS       1 PASS;
+SOILWET PASS       1 PASS;
+MISSIONPROPS PASS       1 PASS;
+PLAYER PASS       1 PASS;
+SHADOWSKY PASS       1 PASS;
+NIGHTVISIBILITY PASS       1 PASS;
+NIGHTEXPOSURE PASS       1 PASS;
+HWCOV PASS       1 PASS;
+HISTORY PASS       1 PASS;
+PATCHFAR PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:41 PASS
+list:12 PASS
+list:123 PASS
+list:128 PASS
+list:10 PASS
+list:58 PASS
+list:113 PASS
+list:105 PASS
+REDS T29B 5 DONE 02:49:23: PASS 51 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
