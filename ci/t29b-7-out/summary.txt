@@ -20,3 +20,7 @@ GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev
 GATE DMGCRASHUI: PASS
 DMGCRASHUI PASS  1083.9 s
 == line 6 start 00:14:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH
+   line 6 exit 0 00:25:36
+GATE APSMOOTH: PASS
+APSMOOTH  PASS   637.4 s
+== line 7 start 00:25:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TERRAINMATCH
