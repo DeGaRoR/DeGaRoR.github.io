@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 commands (from flyDiy/): node --check ci_input/savecyc/census.js; bash ci_input/savecyc/job.sh "$PWD/../out-savecyc-2" 1 1 builds/player/beaver_c-iyuk_2026-12-10.json
 out: ci/savecyc-2/out/ = the outdir; ci/savecyc-2/summary.txt = its summary.txt (ends DONE-SUM)
+end UTC: 2026-12-29T05:53:55Z

@@ -1,0 +1,10 @@
+DONE savecyc-1 shard 1 of 1
+05:41:53 HEAD f915a72a1f8926007e0d185c5470fad784604751, shard 1 of 1, one card builds/player/beaver_c-iyuk_2026-12-10.json
+05:41:57 build exit 0
+05:53:40 census exit 0
+
+== classes (fus / cowl)
+      1 fus STABLE
+== every card not STABLE, or with an error
+== the save lists of those
+DONE-SUM
