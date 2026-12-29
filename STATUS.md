@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T16:31:50Z (UTC)
+- updated: 2026-12-29T16:41:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - samebits-1 (from * A0 REDS): RUNNING since 14:3xZ; then its cut shards alone, then the ws546-1 DESTTO retry; then the queue is empty (3 held)
-- last progress: 16:31Z: samebits-1: SAMEBITS shards 0-2 (cards 109, 113, 50) CUT at 1800 s = NO VERDICT, shard 3 (Cub) PASS; SAMEBITSSELF running; the cut shards then rerun alone uncut
+- running job: - samebits-1 (from * A0 REDS): RUNNING since 14:3xZ; then tank-diag-8, then samebits-1's cut shards alone, then the ws546-1 DESTTO retry; then the queue is empty (3 held)
+- last progress: 16:41Z: tank-diag-8 (A0) armed right after samebits-1's job.sh (SAMEBITSSELF running), before its cut-shard retries
 - queue: 1. samebits-1 (from * A0 REDS, for * Planes · fleet): RUNNING since 14:3xZ on 545789208 (build 0; SAMEBITS core, then SAMEBITSSELF); out claude/ci-results-samebits-1
+1a. tank-diag-8 (from * A0 REDS, for * Planes · fleet, NEXT after samebits-1): claude/ci-input-tank-diag-8 94f9459d8; from flyDiy/: bash ci_input/tank8/job.sh <out> as committed (SAMEBITS on list:11 + list:95, ~20 min); out claude/ci-results-tank-diag-8 (pushed also if it fails)
 1b. samebits-1 retries ALONE (A0's default for a timeout): SAMEBITS shards 0/36 (card 109), 1/36 (113), 2/36 (50) were cut by run_gates at 1800 s (ETIMEDOUT = NO VERDICT); each run once more alone, as run_gates spawns it but uncut, one at a time; any SAMEBITSSELF shard cut too; pushed under ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1
 2. ws546-1 DESTTO retry (A0's default: a timeout is retried once alone): on 677d8477c, run_gates' per-job limit lifted in a scratch copy (never committed; the gate itself untouched), --only=DESTTO --jobs=1; pushed as ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2
 Held: ws6352-1, ws632-6, probematch-1
