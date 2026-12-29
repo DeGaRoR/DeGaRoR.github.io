@@ -39,3 +39,5 @@ _pavement_check.js OK
 _workshop_check.js OK
 _floatbits_check.js OK
 run_gates.js OK
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
