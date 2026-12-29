@@ -7,18 +7,21 @@
 // (obstarm-1: the same bits every second, tw_ski 93 % armed -> 3.6 %, HOME 34 % -> 0, w20 17.5 % -> 0). This gate holds the edges,
 // on a flat strip with obstacles placed by hand, every case flown twice on the same core: the rule, and params.obstArmOld (the old
 // rule: any record arms - the control).
-//   1 A C172 STANDING with a car 8 m abeam (in the list, out of reach): the same bits as the old rule, 0 frames armed (the old: all)
-//   2 A DC-3 STANDING with a car 16.5 m abeam (its half span ~14.5 m: in the list, out of reach): 0 frames armed and 0 yields
+//   1 A C172 STANDING with a car 8 m abeam (in the list, out of reach): the same bits as the old rule, 0 frames in reach (the old: all),
+//     armed as with no car at all
+//   2 A DC-3 STANDING with a car 16.5 m abeam (its half span ~14.5 m: in the list, out of reach): 0 frames in reach, armed and yields
+//     as with no car
 //     (the old rule armed every frame and so ended the spawn grace: its yields printed - the one case whose bits may differ, by name)
 //   3 THE NARROW HANGAR (A0's row 8): a C172 taxiing out of a hangar 0.3 m wider than its span to a side - every frame within reach
 //     of a wall, so armed as before: the same bits as the old rule, and it got out (its tail past the door)
-//   4 THE WIDE HANGAR: the same out of a hangar 4 m wider a side - in its middle out of reach: the same bits, fewer frames armed
+//   4 THE WIDE HANGAR: the same out of a hangar 4 m wider a side - in its middle out of reach: the same bits, fewer frames in reach
 //   5 THE ROLL INTO THEM: a C172 at 20 m/s into a car and on into the narrow hangar's back wall - the same bits to the first break
 //     (the user's rule: identical before the first break), and it broke
-//   6 THE WING TIP AT 0.3 m: a C172 rolling at 1.4 m/s past a car, its tip 0.3 m off the car's flank - the same bits, armed
+//   6 THE WING TIP AT 0.3 m: a C172 rolling at 1.4 m/s past a car, its tip 0.3 m off the car's flank - the same bits, in reach
 //   7 THE TURNING ROLL: a C172 at 6 m/s, full rudder, a car on the arc - the same bits to the first break (or to the end, unbroken)
-//   8 THE MUTANT: params.obstArmMg0 (no margin, no travel) must leave the old rule's bits on 5 or 7 - the margin is what 5 / 7 read
-// Printed: per case the frames armed (rule / old), the first break's frame, and the ms a step of 1 (rule / old: one run, a reading).
+//   8 THE MUTANT: params.obstArmMg0 (no margin, no travel) must see fewer frames in reach than the rule on 5 or 7
+// "In reach" is the solver's own count (sim.out.obstNear, obstFrame's _obNearN); "armed" (armedN: every arming) is printed only.
+// Printed: per case the frames in reach and armed (rule / old), the first break's frame, and the ms a step of 1 (rule / old: one run, a reading).
 'use strict';
 const path = require('path'), crypto = require('crypto');
 const TL = require(path.join(__dirname, '_treecrash_lib.js')), C = TL.core(), { loadBuild } = require(path.join(__dirname, '_load_build.js'));
@@ -63,32 +66,38 @@ function fly(spec, extra, setup, N) {
   C.placeAtAerodrome(sim, Object.assign({}, strip, { elev: 0, spawn: 0 }), null, () => 0, def.refs);
   const fx = Math.cos(strip.hdg || 0), fz = Math.sin(strip.hdg || 0);
   const S = setup(W, sim, fx, fz) || {};
-  const a0 = sim.damage().armedN || 0, tr = []; let fb = -1, hb = null, ms = 0;
+  const a0 = sim.damage().armedN || 0, tr = []; let fb = -1, hb = null, ms = 0, near = 0, seen = false;
   for (let f = 0; f < N; f++) {
     if (S.each) S.each(sim, f);
     const t = process.hrtime.bigint(); sim.step(1 / 60); ms += Number(process.hrtime.bigint() - t) / 1e6;
+    const on = sim.out && sim.out.obstNear; if (on !== undefined) seen = true; if (on > 0) near++;
     if (f % 30 === 29) tr.push(hash(sim));
     if (fb < 0 && sim.damage().breaks > 0) { fb = f; hb = hash(sim); }
   }
   const D = sim.damage(), e = extent(sim, fx, fz);
-  return { tr, fb, hb, end: hash(sim), armed: (D.armedN || 0) - a0, y: D.yields, b: D.breaks, ms: +(ms / N).toFixed(3), cg: e.g, S, fx, fz, ext: e };
+  if (!seen) throw new Error("no sim.out.obstNear: the solver does not answer the in-reach count (WS-768 obstFrame)");
+  return { tr, fb, hb, end: hash(sim), near, armed: (D.armedN || 0) - a0, y: D.yields, b: D.breaks, ms: +(ms / N).toFixed(3), cg: e.g, S, fx, fz, ext: e };
 }
 const OLD = { obstArmOld: true }, MG0 = { obstArmMg0: true };
 const sameAll = (A, B) => A.end === B.end && A.tr.length === B.tr.length && A.tr.every((h, i) => h === B.tr[i]);
 // to the first break: every hash before it (and the break's own frame and hash) the same; unbroken = sameAll
 const sameToBreak = (A, B) => { if (A.fb < 0 && B.fb < 0) return sameAll(A, B); if (A.fb !== B.fb || A.hb !== B.hb) return false;
   const k = Math.floor((A.fb + 1) / 30); for (let i = 0; i < k; i++) if (A.tr[i] !== B.tr[i]) return false; return true; };
-const said = (A, B) => `armed ${A.armed} / ${B.armed} (rule / old), yields ${A.y} / ${B.y}, breaks ${A.b} / ${B.b}${A.fb >= 0 || B.fb >= 0 ? ', first break frame ' + A.fb + ' / ' + B.fb : ''}`;
+// (in reach = frames with sim.out.obstNear > 0, the rule's own count - what these rows judge; armed = the damage layer's armedN, every
+//  arming: the members' load, the scrape, the ground... - printed, never judged: obstarmgate-2, a C172 / DC-3 standing on the brake in
+//  flatWorld armed 600 / 600 under both rules with a car out of reach, by something else than the car)
+const said = (A, B) => `in reach ${A.near} / ${B.near}, armed ${A.armed} / ${B.armed} (rule / old), yields ${A.y} / ${B.y}, breaks ${A.b} / ${B.b}${A.fb >= 0 || B.fb >= 0 ? ', first break frame ' + A.fb + ' / ' + B.fb : ''}`;
 const both = (spec, setup, N) => [fly(spec, {}, setup, N), fly(spec, OLD, setup, N)];
 
 // 1 the C172 standing, a car 8 m abeam
 const abeam = d => (W, sim, fx, fz) => { const e = extent(sim, fx, fz); car(W, e.g[0] - fz * d, e.g[2] + fx * d, fx, fz); Object.assign(sim.ctl, { thr: 0, brake: 1 }); };
-{ const [A, B] = both(C172, abeam(8), 600);
-  verdict(sameAll(A, B) && A.armed === 0 && B.armed > 500, `1 a C172 standing, a car 8 m abeam, 600 frames: ${sameAll(A, B) ? 'the same bits' : 'DIFFER'} as the old rule; ${said(A, B)}`);
+const noCar = (W, sim) => { Object.assign(sim.ctl, { thr: 0, brake: 1 }); };
+{ const [A, B] = both(C172, abeam(8), 600), Z = fly(C172, {}, noCar, 600);
+  verdict(sameAll(A, B) && A.near === 0 && B.near > 500 && A.armed === Z.armed, `1 a C172 standing, a car 8 m abeam, 600 frames: ${sameAll(A, B) ? 'the same bits' : 'DIFFER'} as the old rule; ${said(A, B)}; armed with no car ${Z.armed} (the car adds ${A.armed - Z.armed})`);
   console.log(`     (1: ms a step ${A.ms} / ${B.ms}, rule / old)`); }
 // 2 the DC-3 standing, a car 16.5 m abeam
-{ const [A, B] = both(DC3, abeam(16.5), 600);
-  verdict(A.armed === 0 && A.y === 0 && A.b === 0 && B.armed > 500, `2 a DC-3 standing, a car 16.5 m abeam (half span ${A.ext.sp.toFixed(1)} m), 600 frames: ${said(A, B)}; the bits ${sameAll(A, B) ? 'the same' : 'differ (the old rule ended the spawn grace: its ' + B.y + ' yields)'}`); }
+{ const [A, B] = both(DC3, abeam(16.5), 600), Z = fly(DC3, {}, noCar, 600);
+  verdict(A.near === 0 && A.y === Z.y && A.b === 0 && B.near > 500 && A.armed === Z.armed, `2 a DC-3 standing (armed with no car ${Z.armed}, yields ${Z.y}), a car 16.5 m abeam (half span ${A.ext.sp.toFixed(1)} m), 600 frames: ${said(A, B)}; the bits ${sameAll(A, B) ? 'the same' : 'differ (the old rule ended the spawn grace: its ' + B.y + ' yields)'}`); }
 // 3 / 4 out of a hangar: the C172 inside, its nose 0.5 m inside the door, the hangar `side` m wider than the span a side and 1 m deeper
 // than the airframe behind it; a third of the throttle, the brake off, 1200 frames
 const outOf = side => (W, sim, fx, fz) => { const e = extent(sim, fx, fz), wIn = 2 * (e.sp + side), dIn = e.fw - e.bk + 1.5;
@@ -99,7 +108,7 @@ const outOf = side => (W, sim, fx, fz) => { const e = extent(sim, fx, fz), wIn =
 const gotOut = R => { const along = (R.cg[0] - R.S.g0[0]) * R.fx + (R.cg[2] - R.S.g0[2]) * R.fz; return along + R.ext.bk > R.S.door; };
 { const [A, B] = both(C172, outOf(0.3), 1200), [P, Q] = both(C172, outOf(4), 1200);
   verdict(sameAll(A, B) && gotOut(A) && A.b === 0, `3 THE NARROW HANGAR (0.3 m a side): a C172 taxiing out, 1200 frames: ${sameAll(A, B) ? 'the same bits' : 'DIFFER'} as the old rule, ${gotOut(A) ? 'out (the tail past the door)' : 'NOT OUT'}; ${said(A, B)}`);
-  verdict(sameAll(P, Q) && gotOut(P) && P.armed < Q.armed, `4 THE WIDE HANGAR (4 m a side): ${sameAll(P, Q) ? 'the same bits' : 'DIFFER'}, ${gotOut(P) ? 'out' : 'NOT OUT'}, fewer frames armed in its middle - ${said(P, Q)}`); }
+  verdict(sameAll(P, Q) && gotOut(P) && P.near < Q.near, `4 THE WIDE HANGAR (4 m a side): ${sameAll(P, Q) ? 'the same bits' : 'DIFFER'}, ${gotOut(P) ? 'out' : 'NOT OUT'}, fewer frames in reach in its middle - ${said(P, Q)}`); }
 // 5 the roll at 20 m/s into a car 15 m ahead and on into the narrow hangar's back wall (the hangar facing the plane, its back wall 40 m on)
 const roll = (W, sim, fx, fz) => { const e = extent(sim, fx, fz), wIn = 2 * (e.sp + 0.3), dIn = 12;
   car(W, e.g[0] + fx * (e.fw + 15), e.g[2] + fz * (e.fw + 15), fx, fz);
@@ -107,26 +116,28 @@ const roll = (W, sim, fx, fz) => { const e = extent(sim, fx, fz), wIn = 2 * (e.s
   hangar(W, e.g[0] + fx * ca, e.g[2] + fz * ca, -fx, -fz, wIn, dIn);
   for (let i = 0; i < sim.n; i++) { sim.v[i*3] = 20 * fx; sim.v[i*3+2] = 20 * fz; } Object.assign(sim.ctl, { thr: 0, brake: 0 }); };
 let R5 = null;
-{ const [A, B] = both(C172, roll, 360); R5 = B;
+{ const [A, B] = both(C172, roll, 360); R5 = A;
   verdict(sameToBreak(A, B) && A.b > 0, `5 THE ROLL at 20 m/s into a car and a hangar's back wall, 360 frames: ${sameToBreak(A, B) ? 'the same bits to the first break' : 'DIFFER before the first break'}; ${said(A, B)}`); }
 // 6 the wing tip 0.3 m off a car's flank, rolling at 1.4 m/s: the car's near flank (half-width 0.9) at the tip + 0.3, alongside the path
 const tip = (W, sim, fx, fz) => { const e = extent(sim, fx, fz), off = e.sp + 0.3 + 0.9;
   car(W, e.g[0] + fx * 2 - fz * off, e.g[2] + fz * 2 + fx * off, fx, fz);   // (alongside from the start, 2 m ahead of the CG)
   for (let i = 0; i < sim.n; i++) { sim.v[i*3] = 1.4 * fx; sim.v[i*3+2] = 1.4 * fz; } Object.assign(sim.ctl, { thr: 0, brake: 0 }); };
 { const [A, B] = both(C172, tip, 600);
-  verdict(sameAll(A, B) && A.armed > 0 && A.b === 0, `6 THE WING TIP 0.3 m off a car at 1.4 m/s, 600 frames: ${sameAll(A, B) ? 'the same bits' : 'DIFFER'}, armed where in reach; ${said(A, B)}`); }
+  verdict(sameAll(A, B) && A.near > 0 && A.b === 0, `6 THE WING TIP 0.3 m off a car at 1.4 m/s, 600 frames: ${sameAll(A, B) ? 'the same bits' : 'DIFFER'}, in reach; ${said(A, B)}`); }
 // 7 the turning roll: 6 m/s, full rudder, a car each side 12 m ahead and 3 m off (the arc meets one)
 const turn = (W, sim, fx, fz) => { const e = extent(sim, fx, fz);
   for (const s of [-1, 1]) car(W, e.g[0] + fx * 12 - fz * 3 * s, e.g[2] + fz * 12 + fx * 3 * s, fx, fz);   // (one each side: the arc meets one, whichever way the rudder turns it)
   for (let i = 0; i < sim.n; i++) { sim.v[i*3] = 6 * fx; sim.v[i*3+2] = 6 * fz; } Object.assign(sim.ctl, { thr: 0.3, brake: 0, dr: 1 });
   if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true }); };
 let R7 = null;
-{ const [A, B] = both(C172, turn, 600); R7 = B;
+{ const [A, B] = both(C172, turn, 600); R7 = A;
   verdict(sameToBreak(A, B), `7 THE TURNING ROLL at 6 m/s, full rudder, a car on the arc, 600 frames: ${sameToBreak(A, B) ? 'the same bits' + (A.fb >= 0 ? ' to the first break' : '') : 'DIFFER'}; ${said(A, B)}`); }
 // 8 the mutant: no margin, no travel
 { const M5 = fly(C172, MG0, roll, 360), M7 = fly(C172, MG0, turn, 600);
-  const live = !sameToBreak(M5, R5) || !sameAll(M7, R7);
-  verdict(live, `8 THE MUTANT (params.obstArmMg0, no margin): the roll ${sameToBreak(M5, R5) ? 'the same' : 'leaves the old rule\'s bits'}, the turn ${sameAll(M7, R7) ? 'the same' : 'leaves them'} - ${live ? 'the margin is what 5 / 7 read' : 'NOT LIVE: 5 / 7 do not see the margin'}`); }
+  // (the rolling rows stay armed by the ground and the scrape, so the margin cannot show in their bits - obstarmgate-2: the bits the
+  //  same; it shows in the frames in reach: without it the rule sees an obstacle only once the nodes' raw box meets it)
+  const live = M5.near < R5.near || M7.near < R7.near;
+  verdict(live, `8 THE MUTANT (params.obstArmMg0, no margin): in reach on the roll ${M5.near} / ${R5.near}, on the turn ${M7.near} / ${R7.near} (mutant / rule) - ${live ? 'the margin is what 5 / 7 read' : 'NOT LIVE: 5 / 7 do not see the margin'}; the bits ${sameToBreak(M5, R5) && sameAll(M7, R7) ? 'the same' : 'leave the rule\'s'} (printed)`); }
 console.log(`(${((Date.now() - t0) / 1000).toFixed(1)} s)`);
 console.log('GATE OBSTARM: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
