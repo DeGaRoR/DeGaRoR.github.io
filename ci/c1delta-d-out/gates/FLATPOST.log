@@ -1,0 +1,22 @@
+=== FLATPOST ===
+ok   Cub, crash + 30 s on the ground: the flat loop after the break 8087ece669531784, the old rule 8087ece669531784; the damage the same (30 breaks, 4189 yields, 25 floors)
+  ok   Cub, crash: the post passes live after the impact (floors + ties + tethers 50) - the case the rule is for
+         (ms a step over the 30 s: 1.73 new, 4.78 old - one run each, not a measurement)
+  ok   Cub, drop + 30 s on the ground: the flat loop after the break 03cf54ef873980c6, the old rule 03cf54ef873980c6; the damage the same (0 breaks, 152 yields, 0 floors)
+         (Cub, drop: floors + ties + tethers 0 after the impact)
+         (ms a step over the 30 s: 2.27 new, 5.09 old - one run each, not a measurement)
+  ok   Cessna 172, crash + 30 s on the ground: the flat loop after the break b503c4bc41ef5b96, the old rule b503c4bc41ef5b96; the damage the same (54 breaks, 15315 yields, 16 floors)
+  ok   Cessna 172, crash: the post passes live after the impact (floors + ties + tethers 36) - the case the rule is for
+         (ms a step over the 30 s: 4.50 new, 10.67 old - one run each, not a measurement)
+  ok   Cessna 172, drop + 30 s on the ground: the flat loop after the break 69957dcb586da229, the old rule 69957dcb586da229; the damage the same (10 breaks, 288 yields, 0 floors)
+         (Cessna 172, drop: floors + ties + tethers 0 after the impact)
+         (ms a step over the 30 s: 5.57 new, 12.16 old - one run each, not a measurement)
+  ok   beamBreak hands the rest of its frame back to the old loop (bmFlat = false)
+  ok   the flat loop runs under the post passes; params.flatPost false is the old rule
+GATE FLATPOST: PASS
+
+──────── summary ────────
+FLATPOST  PASS   144.2 s
+total            144.2 s
+
+BATTERY: PASS
