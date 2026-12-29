@@ -23,6 +23,14 @@
 //               the game page at 2 x the bound at its own point (over) and at 1/2 (not over) - row 1 already bounds each mesh
 //               to 1/4 px, so the x30 taxi seldom parts two neighbours;
 //   EYE         the chase eye 9 m out, or the card's viewDist when 9 m stands inside the aeroplane's box (the DC-3);
+//   5 INSIDE    (WS-771 part 3, A0 29 Dec) an inside piece (a liner, the cabin's leather: material aeroInside) seen from outside
+//               ('eye') may lag 1 px, capped per piece by the game (half its gap to the outer skin, the gap less 5 mm, <= 12 mm):
+//               row 1 holds such a mesh to min(cap, 1 px) + the floors. The gate MEASURES THE GAP ITSELF (its own point-to-
+//               triangle, every vertex of each capped piece to every outer triangle within 30 mm, on the exact page): every cap
+//               within half the gate's gap (+ 1 mm), and every frame no capped piece's largest move off the exact pose plus the
+//               outer skin's largest reaches the gate's gap (no inside point through the skin). Its negative control: a vertex
+//               of the capped piece planted on the game page AT the gap is a crossing, at 1/4 of it is not. --build dc3 / otter
+//               / c172: the DC-3 must use the looser tolerance (SEES); a glazed or open cabin uses none (why glass / open);
 //   NEGATIVE CONTROL  a last taxi on the game page with window.FLYDIY_POSE_TOLX = 30 (the tolerance widened past its bound) must
 //               break row 1's bound (two pages, not three: a page in node boots in ~6 min).
 // The pages are the page in node (tools/_page_node.js, a seeded Math.random, a virtual clock), inline (?simw=0: one sim, the
@@ -34,7 +42,8 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); if (a) return a.slice(k.length + 3); const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
-const BUILDS = { cub: 'builds/cub_2026-09-20_corrected.json', dc3: 'builds/candidates/dc3_2026-10.json' };   // (dc3: WS-771 part 2's big twin, by --build dc3)
+const BUILDS = { cub: 'builds/cub_2026-09-20_corrected.json', dc3: 'builds/candidates/dc3_2026-10.json',   // (dc3: WS-771 part 2's big twin, by --build dc3)
+  otter: 'builds/player/twin_otter_v2_2026-12-24.json', c172: 'builds/cessna172r_2026-12-26.json' };      // (WS-771 part 3's other cabins)
 const BK = arg('build', 'cub'), TAXI = +arg('frames', 240) || 240;
 if (require('v8').getHeapStatistics().heap_size_limit < 7e9 && !process.env.POSETOL_CHILD) {
   const r = require('child_process').spawnSync(process.execPath, ['--max-old-space-size=8192', __filename].concat(argv), { stdio: 'inherit', env: Object.assign({}, process.env, { POSETOL_CHILD: '1' }) });
@@ -42,7 +51,19 @@ if (require('v8').getHeapStatistics().heap_size_limit < 7e9 && !process.env.POSE
 }
 let fails = 0;
 const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '  FAIL ') + msg + (detail ? '  [' + detail + ']' : '')); };
-const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR;
+const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR, PX_IN = 1, IN_C = 0.03;
+// (row 5) the distance from p to the triangle a b c: the plane's when p projects inside it, else the nearest of the three edges
+function segD(px, py, pz, ax, ay, az, bx, by, bz) { const ux = bx - ax, uy = by - ay, uz = bz - az, L = ux * ux + uy * uy + uz * uz;
+  const t = L > 0 ? Math.max(0, Math.min(1, ((px - ax) * ux + (py - ay) * uy + (pz - az) * uz) / L)) : 0; return Math.hypot(px - ax - t * ux, py - ay - t * uy, pz - az - t * uz); }
+function triDist(px, py, pz, T, o) {
+  const ax = T[o], ay = T[o + 1], az = T[o + 2], bx = T[o + 3], by = T[o + 4], bz = T[o + 5], cx = T[o + 6], cy = T[o + 7], cz = T[o + 8];
+  const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az, nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, nn = nx * nx + ny * ny + nz * nz;
+  if (nn > 1e-24) { const t = ((px - ax) * nx + (py - ay) * ny + (pz - az) * nz) / nn, qx = px - t * nx, qy = py - t * ny, qz = pz - t * nz;
+    const s = (x0, y0, z0, x1, y1, z1) => { const ex = x1 - x0, ey = y1 - y0, ez = z1 - z0, wx = qx - x0, wy = qy - y0, wz = qz - z0; return (ey * wz - ez * wy) * nx + (ez * wx - ex * wz) * ny + (ex * wy - ey * wx) * nz; };
+    if (s(ax, ay, az, bx, by, bz) >= 0 && s(bx, by, bz, cx, cy, cz) >= 0 && s(cx, cy, cz, ax, ay, az) >= 0) return Math.abs(t) * Math.sqrt(nn); }
+  return Math.min(segD(px, py, pz, ax, ay, az, bx, by, bz), segD(px, py, pz, bx, by, bz, cx, cy, cz), segD(px, py, pz, cx, cy, cz, ax, ay, az)); }
+// (row 5) a crossing: the piece's largest move off the exact pose plus the outer skin's reaches the gate's own gap
+const crosses = (eIn, eSkin, gap) => eIn + eSkin >= gap;
 
 // 4 (static): the old path and the forced reasons, read off app.js as written
 { const src = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
@@ -64,6 +85,8 @@ const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR;
     '  the negative control\'s widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1');
   ok(/const POSE_LIST_OFF = typeof window !== 'undefined' && \/\[\?&\]poselist=0/.test(src) && (src.match(/!listForce && !POSE_LIST_OFF && /g) || []).length >= 5 && /listForce = !!rigWhy && rigWhy !== 'net';/.test(src),
     '4 POSE-LIST: every other list keeps an item only when the rigs may (listForce: ?posetol=0, held, dmg, a break...; the 1 s net at the floor) and not with ?poselist=0');
+  ok(/const inCap = S\.why === 'eye' \? inCapOf\(r\) : 0;/.test(src) && /Math\.min\(INSIDE_CAP, e\.g \/ 2, e\.g - POSE_TOL_MAX - INSIDE_M\)/.test(src) && /if \(!POSE_TOL_OFF\) inStep\(\);/.test(src) && /aeroCabinCoverage\(true, curDef && curDef\.spec\) === 0/.test(src),
+    '5 INSIDE: the looser tolerance only on the eye\'s frames, capped by the measured gap (half, and less 5 mm), measured only with the tolerance on, never in an open cabin');
 }
 
 async function open(tag, query, pre) {
@@ -99,22 +122,34 @@ async function open(tag, query, pre) {
     const MG = meshes('game'), MR = meshes('ref'), neg = T.phase === 'negative', R = row(T.phase); R.n++; R.why[why] = (R.why[why] || 0) + 1;
     if (MG.length !== MR.length) { R.shape = (R.shape || 0) + 1; return; }
     const e = cam.position;
+    // (row 5) the game's caps on this frame (the eye's frames only, once measured), and each mesh's largest vertex move (metres)
+    const mg = FP('game').model(), capOf = new Map(), wantE = !!T.inGap, eIn = []; let eSkin = 0;
+    if (why === 'eye' && mg && mg.rigs && mg._in && mg._in.st === 'done' && mg._in.ok) for (const r of mg.rigs) if (r && r._inCap > 0 && r.posAttr) capOf.set(r.posAttr, r._inCap);
     for (let k = 0; k < MG.length; k++) {
       const a = MG[k].geometry.attributes.position.array, b = MR[k].geometry.attributes.position.array;
       if (a.length !== b.length) { R.shape = (R.shape || 0) + 1; continue; }
       let d = 0; for (let i = 0; i < a.length; i++) { const x = Math.abs(a[i] - b[i]); if (x > d) d = x; }
+      if (wantE && !MR[k].isInstancedMesh && !MR[k].isSkinnedMesh) { let e2 = 0; for (let i = 0; i + 2 < a.length; i += 3) { const dx = a[i] - b[i], dy = a[i + 1] - b[i + 1], dz = a[i + 2] - b[i + 2], s = dx * dx + dy * dy + dz * dz; if (s > e2) e2 = s; }
+        if (T.inGap.has(MR[k])) eIn.push([MR[k], Math.sqrt(e2), MG[k].name || k]); else if (!T.inMesh.has(MR[k])) eSkin = Math.max(eSkin, Math.sqrt(e2)); }
       // the mesh's nearest point to the eye (world metres), from every 7th vertex
       const M = MG[k].matrixWorld.elements; let dm = Infinity;
       for (let i = 0; i + 2 < a.length; i += 21) { const x = a[i], y = a[i + 1], z = a[i + 2];
         V.x = M[0] * x + M[4] * y + M[8] * z + M[12]; V.y = M[1] * x + M[5] * y + M[9] * z + M[13]; V.z = M[2] * x + M[6] * y + M[10] * z + M[14];
         const q = Math.hypot(V.x - e.x, V.y - e.y, V.z - e.z); if (q < dm) dm = q; }
       const mpp = h > 0 && dm < Infinity ? rad / h * Math.max(dm, 0.05) : 0;   // world metres a pixel at that point
-      const px = mpp > 0 ? (d - FLOORS) / mpp : 0, bound = mpp > 0 ? PX * mpp + FLOORS : MAX + FLOORS;
+      const px = mpp > 0 ? (d - FLOORS) / mpp : 0, bound0 = mpp > 0 ? PX * mpp + FLOORS : MAX + FLOORS, cap = capOf.get(MG[k].geometry.attributes.position) || 0;
+      const bound = cap > 0 && mpp > 0 ? Math.max(bound0, Math.min(cap, PX_IN * mpp) + FLOORS) : bound0;   // (row 5: a capped inside piece, min(cap, 1 px))
+      if (cap > 0 && !neg && d > bound0 + 1e-6) T.inUsed = (T.inUsed || 0) + 1;
       if (d > R.maxM) R.maxM = d; if (px > R.maxPx) R.maxPx = px;
       if (d > bound + 1e-6) { R.over++; if (!R.overW || d - bound > R.overW.by) R.overW = { by: d - bound, d, bound, mesh: MG[k].name || k, why, frame: T.frames }; }
       if (forced) { if (d > R.forcedMaxM) R.forcedMaxM = d; if (d > FLOORS + 1e-6) R.forcedOver++; }
       if (neg && d > bound + 1e-6) R.negOver++; if (neg && px > R.negMaxPx) R.negMaxPx = px;
     }
+    // (row 5) no inside point through the skin: each capped piece's largest move + the outer skin's largest, against the gate's gap
+    for (const [m, ek, nm] of eIn) { const gap = T.inGap.get(m), q = (ek + eSkin) / gap;
+      if (neg) { if (crosses(ek, eSkin, gap)) T.inCrossNeg = (T.inCrossNeg || 0) + 1; continue; }
+      if (q > (T.inRatio || 0)) T.inRatio = q;
+      if (crosses(ek, eSkin, gap)) { T.inCross = (T.inCross || 0) + 1; if (!T.inCrossW || q > T.inCrossW.q) T.inCrossW = { q: +q.toFixed(3), mesh: nm, inMm: +(ek * 1000).toFixed(3), skinMm: +(eSkin * 1000).toFixed(3), gapMm: +(gap * 1000).toFixed(3), phase: T.phase, why, frame: T.frames }; } }
     // SEAMS (A0 28 Dec, WS-771 part 2): two meshes that share an edge (a strip and its rib, a strut and its fitting) keep their
     // buffers on different pictures, so the gap BETWEEN them is checked too, not only each against the exact page: the pairs of
     // vertices of two different meshes, ONE OF THEM POSED (a skin rig, a strut, a gear leg, a surface, a float, a tail part: the
@@ -140,18 +175,53 @@ async function open(tag, query, pre) {
     seamScan(T.seamMG, T.seamMR, e, h, rad, (px, ex, over) => {
       if (neg) { if (over) T.seamNeg = (T.seamNeg || 0) + 1; return; }
       if (px > T.seamMax) T.seamMax = px;
-      if (over) { T.seamOver++; if (!T.seamW || px > T.seamW.px) T.seamW = { px: +px.toFixed(3), mm: +(ex * 1000).toFixed(3), phase: T.phase, why, frame: T.frames }; } });
+      if (over) { T.seamOver++; if (!T.seamW || px > T.seamW.px) T.seamW = { px: +px.toFixed(3), mm: +(ex * 1000).toFixed(3), phase: T.phase, why, frame: T.frames }; } }, null, capOf.size ? capOf : null);
     if (forced) R.forced++;
   }
   // every seam pair whose gap opened against the exact page: each(px past the floors, the gap's excess in metres, over the bound?)
-  function seamScan(MG, MR, e, h, rad, each, list) {
+  function seamScan(MG, MR, e, h, rad, each, list, skip) {   // (skip: row 5's capped inside pieces this frame, by position attribute)
     const wp = (m, i) => { const a = m.geometry.attributes.position.array, M = m.matrixWorld.elements, x = a[i], y = a[i + 1], z = a[i + 2];
       return [M[0] * x + M[4] * y + M[8] * z + M[12], M[1] * x + M[5] * y + M[9] * z + M[13], M[2] * x + M[6] * y + M[10] * z + M[14]]; };
     const gap = (L, p) => { const A = wp(L[p[0]], p[1]), B = wp(L[p[2]], p[3]); return [Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), A]; };
-    for (const p of list || T.seams || []) { if (!MG[p[0]] || !MG[p[2]] || !MG[p[0]].visible || !MG[p[2]].visible || !MR[p[0]].visible || !MR[p[2]].visible || p[1] + 2 >= MG[p[0]].geometry.attributes.position.array.length || p[3] + 2 >= MG[p[2]].geometry.attributes.position.array.length) continue;
+    for (const p of list || T.seams || []) { if (skip && MG[p[0]] && MG[p[2]] && (skip.has(MG[p[0]].geometry.attributes.position) || skip.has(MG[p[2]].geometry.attributes.position))) continue; if (!MG[p[0]] || !MG[p[2]] || !MG[p[0]].visible || !MG[p[2]].visible || !MR[p[0]].visible || !MR[p[2]].visible || p[1] + 2 >= MG[p[0]].geometry.attributes.position.array.length || p[3] + 2 >= MG[p[2]].geometry.attributes.position.array.length) continue;
       const [g, A] = gap(MG, p), [r] = gap(MR, p), ex = g - r; if (!(ex > 0)) continue;
       const dm = Math.max(Math.hypot(A[0] - e.x, A[1] - e.y, A[2] - e.z), 0.05), mpp = h > 0 ? rad / h * dm : 0, px = mpp > 0 ? (ex - 2 * FLOORS) / mpp : 0;
       each(px, ex, mpp > 0 && ex > 2 * PX * mpp + 2 * FLOORS + 1e-6); }
+  }
+  // (row 5) THE GATE'S OWN GAP, once, on the exact page as it stands: the capped pieces (the game's rigs with a cap) and every
+  // other visible mesh not inside as the outer skin (a mesh of several materials by its groups; instanced and skinned meshes left
+  // out, as the game does), in world metres; every vertex of a piece to every outer triangle in the 27 cells round it (30 mm
+  // cells: a triangle within 30 mm is always among them; none = past 30 mm, the gap taken as 30 mm)
+  function measureIn() {
+    const mg = FP('game').model() || {}, MG = meshes('game'), MR = meshes('ref'), caps = new Map(), C = IN_C, q = v => Math.floor(v / C), H = C * 0.8661;
+    const fin = m => Array.isArray(m) ? m : [m], inMat = m => { const L = fin(m); return L.length > 0 && L.every(x => x && x.userData && x.userData.aeroInside); };
+    for (const r of mg.rigs || []) if (r && r._inCap > 0 && r.posAttr) caps.set(r.posAttr, r);
+    T.inGap = new Map(); T.inMesh = new Set(); T.inPieces = []; if (MG.length !== MR.length) return;
+    const pieces = []; for (let k = 0; k < MR.length; k++) { if (inMat(MR[k].material)) T.inMesh.add(MR[k]); const r = caps.get(MG[k].geometry.attributes.position); if (r) pieces.push({ k, r }); }
+    if (!pieces.length) return;
+    const wpos = m => { const a = m.geometry.attributes.position.array, M = m.matrixWorld.elements, w = new Float64Array(a.length);
+      for (let i = 0; i + 2 < a.length; i += 3) { const x = a[i], y = a[i + 1], z = a[i + 2]; w[i] = M[0] * x + M[4] * y + M[8] * z + M[12]; w[i + 1] = M[1] * x + M[5] * y + M[9] * z + M[13]; w[i + 2] = M[2] * x + M[6] * y + M[10] * z + M[14]; } return w; };
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const p of pieces) { p.w = wpos(MR[p.k]); for (let i = 0; i + 2 < p.w.length; i += 3) for (let c = 0; c < 3; c++) { lo[c] = Math.min(lo[c], p.w[i + c]); hi[c] = Math.max(hi[c], p.w[i + c]); } }
+    const G = new Map(), TT = [];
+    for (let k = 0; k < MR.length; k++) { const m = MR[k]; if (T.inMesh.has(m) || m.isInstancedMesh || m.isSkinnedMesh) continue;
+      const w = wpos(m), ix = m.geometry.index ? m.geometry.index.array : null, n = ix ? ix.length : w.length / 3;
+      const gr = Array.isArray(m.material) && m.geometry.groups && m.geometry.groups.length ? m.geometry.groups.map(g => ({ s: g.start, e: g.start + g.count, ins: inMat(m.material[g.materialIndex]) })) : null;
+      for (let t = 0; t + 2 < n; t += 3) {
+        if (gr) { const g = gr.find(g => t >= g.s && t < g.e); if (!g || g.ins) continue; }
+        const o = TT.length; for (let v = 0; v < 3; v++) { const j = (ix ? ix[t + v] : t + v) * 3; TT.push(w[j], w[j + 1], w[j + 2]); }
+        const mn = [0, 1, 2].map(c => Math.min(TT[o + c], TT[o + 3 + c], TT[o + 6 + c])), mx = [0, 1, 2].map(c => Math.max(TT[o + c], TT[o + 3 + c], TT[o + 6 + c]));
+        if ([0, 1, 2].some(c => mx[c] < lo[c] - C || mn[c] > hi[c] + C)) { TT.length = o; continue; }
+        const x0 = q(mn[0]), x1 = q(mx[0]), y0 = q(mn[1]), y1 = q(mx[1]), z0 = q(mn[2]), z1 = q(mx[2]), many = (x1 - x0 + 1) * (y1 - y0 + 1) * (z1 - z0 + 1) > 64;
+        for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) {
+          if (many && triDist((x + 0.5) * C, (y + 0.5) * C, (z + 0.5) * C, TT, o) > H) continue;
+          const key = x + ',' + y + ',' + z; let L = G.get(key); if (!L) G.set(key, L = []); L.push(o); } } }
+    for (const p of pieces) { let g = Infinity; const w = p.w;
+      for (let i = 0; i + 2 < w.length; i += 3) { const cx = q(w[i]), cy = q(w[i + 1]), cz = q(w[i + 2]);
+        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) { const L = G.get((cx + dx) + ',' + (cy + dy) + ',' + (cz + dz)); if (!L) continue;
+          for (let j = 0; j < L.length; j++) { const d = triDist(w[i], w[i + 1], w[i + 2], TT, L[j]); if (d < g) g = d; } } }
+      const gap = Math.min(g, C); T.inGap.set(MR[p.k], gap);
+      T.inPieces.push({ name: p.r.name || MG[p.k].name || p.k, k: p.k, mg: MG[p.k], mr: MR[p.k], cap: p.r._inCap, gap, gameGap: p.r._inGap, capMm: +(p.r._inCap * 1000).toFixed(2), gapMm: +(gap * 1000).toFixed(2), gameGapMm: isFinite(p.r._inGap) ? +(p.r._inGap * 1000).toFixed(2) : null }); }
   }
   // THE CHASE EYE: 9 m out, unless 9 m stands inside the aeroplane's own box (poseTolNow's 'inside': the floor every frame, no frame
   // ever kept - posetol on the DC-3, 29 m of span, 28 Dec); then the card's own chase distance (viewDist, the game's orbit eye),
@@ -163,6 +233,11 @@ async function open(tag, query, pre) {
     return Rb > 0 && Rb < 1e8 && 9 < 1.2 * Rb ? Math.max(+vd || 0, 1.2 * Rb) : 9; })();
   console.log('  (the chase eye ' + EYED.toFixed(1) + ' m out)');
   all((n, w, fp) => { w.FLYDIY_SKINBREAK = true; w.FLYDIY_WRECK = true; fp.setManual(true); fp.camMode('orbit'); fp.camSet(2.4, 0.25, EYED); });
+  // (row 5) the game page measures its inside pieces a slice a picture (FLYDIY_INSIDE_MS 40 here, the virtual clock): wait for it,
+  // then the gate measures its own gap on the exact page
+  T.phase = 'inside'; W('game').FLYDIY_INSIDE_MS = 40; await step(2); for (let i = 0; i < 3000 && !W('game').POSE_TOL.S.inside; i++) await step(1);
+  T.inRep = W('game').POSE_TOL.S.inside || null; { const t0 = Date.now(); measureIn(); console.log('  (inside: the game says ' + JSON.stringify(T.inRep && { why: T.inRep.why, n: T.inRep.n, share: T.inRep.share, err: T.inRep.err })
+    + '; the gate measured ' + T.inPieces.length + ' capped pieces in ' + (Date.now() - t0) + ' ms: ' + JSON.stringify(T.inPieces.slice(0, 12).map(p => [p.name, p.capMm, p.gapMm, p.gameGapMm])) + ')'); }
   const S0 = { ...W('game').POSE_TOL.S }, R0 = { ...W('ref').POSE_TOL.S }; S0.lst = JSON.parse(JSON.stringify(S0.lst || {})); R0.lst = JSON.parse(JSON.stringify(R0.lst || {}));   // (the counters' arrays copied, not shared)
   // A the taxi: a quarter throttle, the chase eye EYED out (9 m on the Cub)
   T.phase = 'taxi'; all((n, w, fp) => { fp.sim().ctl.thr = 0.35; }); await step(Math.round(TAXI * 0.6));
@@ -209,6 +284,13 @@ async function open(tag, query, pre) {
         finally { E[12] = keep[0]; E[13] = keep[1]; E[14] = keep[2]; }
         return Object.assign({ over: false, mm: 0 }, seen || {}, { pair: pi, aimMm: +(k * bound * 1000).toFixed(3), movedMm: +(ex1 * 1000).toFixed(3), boundMm: +(bound * 1000).toFixed(3), mpp: +(mpp * 1000).toFixed(3), h, sameArr, sameObj }); };
       T.plant.at2 = plant(2); T.plant.atHalf = plant(0.5); } }
+  // G row 5's NEGATIVE CONTROL: on the game page, a vertex of the piece with the largest cap moved off by its gate gap (plus the
+  // piece's lag now) is a crossing by the row's own test, at 1/4 of the gap it is not; the vertex put back, no frame drawn between
+  T.inPlant = null;
+  if ((T.inPieces || []).length) { const P0 = T.inPieces.reduce((a, b) => b.cap > a.cap ? b : a), arr = P0.mg.geometry.attributes.position.array, ref = P0.mr.geometry.attributes.position.array, keep = arr[0];
+    const eOf = () => { let e2 = 0; for (let i = 0; i + 2 < arr.length; i += 3) { const dx = arr[i] - ref[i], dy = arr[i + 1] - ref[i + 1], dz = arr[i + 2] - ref[i + 2], s = dx * dx + dy * dy + dz * dz; if (s > e2) e2 = s; } return Math.sqrt(e2); };
+    const e0 = eOf(), at = f => { arr[0] = keep + f * P0.gap + (f >= 1 ? e0 : 0); try { const e = eOf(); return { crosses: crosses(e, 0, P0.gap), eMm: +(e * 1000).toFixed(3) }; } finally { arr[0] = keep; } };
+    const a1 = at(1), aq = at(0.25); T.inPlant = { piece: P0.name, gapMm: P0.gapMm, capMm: P0.capMm, lagMm: +(e0 * 1000).toFixed(3), sameArr: arr === ref, at1: a1.crosses, at1Mm: a1.eMm, atQ: aq.crosses, atQMm: aq.eMm }; }
   // D a hard landing: DMGCRASHUI's staging - 1 m up, 12 m/s down (past its first gear-breaking sink), the throttle closed - on every page at once
   T.phase = 'hard landing';
   const placed = names.map(n => { const fp = FP(n), sim = fp.sim(), world = fp.world(), c = sim.cgPos(), g = world.terrainH(c[0], c[2]); let yMin = Infinity; for (let i = 1; i < sim.p.length; i += 3) yMin = Math.min(yMin, sim.p[i]);
@@ -228,11 +310,20 @@ async function open(tag, query, pre) {
   for (const [ph, R] of Object.entries(T.rows)) console.log('  (' + ph + ': ' + R.n + ' frames, largest gap ' + (R.maxM * 1000).toFixed(3) + ' mm / ' + R.maxPx.toFixed(3) + ' px past the floors; forced ' + R.forced + ' (largest ' + (R.forcedMaxM * 1000).toFixed(3) + ' mm); why ' + JSON.stringify(R.why) + '; negative ' + R.negOver + ' over, ' + R.negMaxPx.toFixed(2) + ' px)');
   ok(T.nodeGap === 0, '  the pages fly the same: their nodes agree to the bit every frame', 'largest node gap ' + T.nodeGap);
   ok(seen.skipped > 0 && seen.rigS > 0, 'SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)', 'kept ' + seen.skipped + ' frames, ' + seen.rigS + ' rigs');
-  for (const ph of ['taxi', 'cockpit', 'back to orbit', 'hard landing']) { const R = T.rows[ph] || {}; ok(R.n > 0 && !R.over && !R.shape, '1 ' + ph + ': every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)', R.overW ? JSON.stringify(R.overW) : (R.n || 0) + ' frames, ' + ((R.maxPx || 0).toFixed(3)) + ' px'); }
+  for (const ph of ['inside', 'taxi', 'cockpit', 'back to orbit', 'hard landing']) { const R = T.rows[ph] || {}; ok(R.n > 0 && !R.over && !R.shape, '1 ' + ph + ': every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)', R.overW ? JSON.stringify(R.overW) : (R.n || 0) + ' frames, ' + ((R.maxPx || 0).toFixed(3)) + ' px'); }
   ok(skipPx > 0 && skipPx <= PX + 1e-9, '1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)', skipPx && skipPx.toFixed(3) + ' px');
   ok(T.seams && T.seams.length > 0 && T.seamPosed > 0 && T.seamOver === 0, '1 SEAMS: no edge a posed mesh shares with a neighbour opens past 1/4 px a side (0.5 px + the floors) against the exact page', (T.seams ? T.seams.length : 0) + ' pairs (' + (T.seamPosed || 0) + ' posed meshes, ' + (T.seamMeshPairs || 0) + ' mesh pairs), largest ' + (T.seamMax || 0).toFixed(3) + ' px' + (T.seamW ? ', worst ' + JSON.stringify(T.seamW) : ''));
   ok(!!(T.plant.at2 && T.plant.at2.over), 'NEGATIVE CONTROL (seams): a crack planted at 2 x the bound at its own point is over (the seam row catches a seam just past 1/2 px)', JSON.stringify(T.plant.at2) + '; the x30 taxi: ' + (T.seamNeg || 0) + ' pair-frames over (info)');
   ok(!!(T.plant.atHalf && !T.plant.atHalf.over), '  a crack planted at 1/2 the bound is not over (the bound is the row\'s, not a hair trigger)', JSON.stringify(T.plant.atHalf));
+  { const rep = T.inRep || {}, P = T.inPieces || [], nm = p => [p.name, p.capMm, p.gapMm, p.gameGapMm];
+    ok(!!T.inRep && !rep.err, '5 INSIDE: the game measures its inside pieces on its own, a slice a picture (POSE_TOL.S.inside)', JSON.stringify({ why: rep.why, ok: rep.ok, n: rep.n, share: rep.share, err: rep.err }));
+    if (BK === 'dc3') ok(P.length > 0 && (T.inUsed || 0) > 0, '5 SEES (DC-3): inside pieces capped, and kept past 1/4 px on the eye\'s frames (the looser tolerance is used)', P.length + ' capped, ' + (T.inUsed || 0) + ' mesh-frames past 1/4 px');
+    else console.log('  (5 ' + BK + ': ' + P.length + ' capped, ' + (T.inUsed || 0) + ' mesh-frames past 1/4 px, why ' + rep.why + ')');
+    const bad = P.filter(p => !(p.cap <= p.gap / 2 + 1e-3 && p.cap <= p.gap - MAX - 2 * FLOORS));
+    ok(bad.length === 0, '5 every capped piece\'s cap within half the gate\'s own gap (+ 1 mm) and under the gap less the skin\'s 3 mm and the floors', bad.length ? JSON.stringify(bad.slice(0, 6).map(nm)) : P.length + ' pieces' + (P.length ? ', smallest gap ' + Math.min(...P.map(p => p.gapMm)).toFixed(2) + ' mm' : ''));
+    ok(!T.inCross, '5 no inside point through the skin: every frame, each capped piece\'s largest move off the exact pose + the outer skin\'s stays under the gate\'s gap', T.inCrossW ? JSON.stringify(T.inCrossW) : 'largest share of the gap ' + (T.inRatio || 0).toFixed(3) + '; the x30 taxi: ' + (T.inCrossNeg || 0) + ' crossings (info)');
+    if (P.length) { ok(!!(T.inPlant && T.inPlant.at1 === true), 'NEGATIVE CONTROL (inside): a vertex of a capped piece planted AT the gate\'s gap is a crossing', JSON.stringify(T.inPlant));
+      ok(!!(T.inPlant && T.inPlant.atQ === false), '  planted at 1/4 of the gap it is not', JSON.stringify(T.inPlant)); } }
   ok(dmgN > 0 && st && st.broken > 0, '2 the hard landing breaks the gear and moves the damage state; those frames are forced (why dmg)', 'dmg frames ' + dmgN + ', broken ' + (st && st.broken));
   { let over = 0; for (const [ph, R] of Object.entries(T.rows)) if (ph !== 'negative') over += R.forcedOver; ok(over === 0, '2/3 every forced frame (dmg, held, net) within the two floors of the exact pose', over + ' mesh-frames over'); }
   for (const ph of ['pause', 'photo']) { const R = T.rows[ph] || {}; ok(R.n > 0 && (R.why.held || 0) >= 25, '3 ' + ph + ': its frames are held (forced exact)', JSON.stringify(R.why || {})); }

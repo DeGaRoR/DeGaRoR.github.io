@@ -5648,8 +5648,108 @@
       let B = r._tolBox; if (B === undefined) { B = null; const a = r.base; if (a && a.length >= 3) { B = new THREE.Box3(); for (let i = 0; i + 2 < a.length; i += 3) { POSE_V.set(a[i], a[i + 1], a[i + 2]); B.expandByPoint(POSE_V); } B.expandByScalar(0.25); } r._tolBox = B; }
       const h = (renderer.domElement && renderer.domElement.height) || 0; if (!B || !(h > 0)) return base;
       const d = B.distanceToPoint(RIG_EYE.v); if (!(d > 0)) return base;
+      const inCap = S.why === 'eye' ? inCapOf(r) : 0;   // (WS-771 part 3: an inside piece, the eye outside the aeroplane's box)
+      if (inCap > 0) return Math.min(inCap * poseTolX(), Math.max(base, INSIDE_PX * (camera.fov * Math.PI / 180) / h * d / (gain || 1) * poseTolX()));
       return Math.min(POSE_TOL_MAX * poseTolX(), Math.max(base, POSE_TOL_PX * (camera.fov * Math.PI / 180) / h * d / (gain || 1) * poseTolX()));
     } catch (er) { return base; } }
+  // WS-771 part 3 (A0 29 Dec, the DC-3's roll: the cabin liners - 185k, 136k, 126k, 108k vertices - written on every posed picture,
+  // a fuselage-long rig's bound seeing the largest station move): AN INSIDE PIECE SEEN FROM OUTSIDE needs less precision. A rig
+  // whose material is inside (userData.aeroInside: the liner, the cabin's leather and bare metal) takes, while the eye is OUTSIDE the
+  // aeroplane's box ('eye'), 1 px at its nearest point instead of 1/4, capped at HALF ITS MEASURED GAP to the outer skin and at the
+  // gap less 5 mm (the skin's own 3 mm, both floors and INSIDE_M), never above 12 mm: the skin may be late one way and the liner
+  // the other, the gap is the room. Today's tolerance (1/4 px, 3 mm) wherever that cap is under 3 mm, in the cockpit, on held /
+  // dmg / cam / net frames (rigForce), with the eye inside the box, until the piece is measured, and for the whole aeroplane when
+  // its cabin is open (an open pit or frame: aeroCabinCoverage 0) or its glazing is large (glass over a tenth of glass + the outer
+  // skin round the inside pieces, by area: the cabin is seen through it). No rhythm: a tolerance only. THE GAP IS MEASURED ON THE
+  // BUILD, in the rest pose (the rigs' base rows; the other meshes at their place, in the group's frame): every vertex of the
+  // piece to the nearest outer-skin triangle (a grid of 24 mm cells; past 24 mm the cap is 12 mm anyway). Never at load:
+  // INSIDE_MS a picture from the flown model's first pose on, until done (seconds on the DC-3). Read-outs: POSE_TOL.S.inside
+  const INSIDE_PX = 1, INSIDE_CAP = 0.012, INSIDE_GLASS_MAX = 0.1, INSIDE_MS = 1, INSIDE_C = 0.024, INSIDE_M = 0.002;
+  function inCapOf(r) { const I = model && model._in; if (!I || I.st !== 'done' || !I.ok) return 0; const c = r._inCap; return c > 0 ? c : 0; }
+  function inKey(x, y, z) { return ((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) | 0; }
+  function inTriD(px, py, pz, T, o) {   // the distance from a point to the triangle T[o..o+8] (the closest point, Ericson 5.1.5)
+    const ax = T[o], ay = T[o + 1], az = T[o + 2], abx = T[o + 3] - ax, aby = T[o + 4] - ay, abz = T[o + 5] - az, acx = T[o + 6] - ax, acy = T[o + 7] - ay, acz = T[o + 8] - az;
+    const apx = px - ax, apy = py - ay, apz = pz - az, d1 = abx * apx + aby * apy + abz * apz, d2 = acx * apx + acy * apy + acz * apz;
+    let qx, qy, qz;
+    if (d1 <= 0 && d2 <= 0) { qx = ax; qy = ay; qz = az; }
+    else { const bpx = px - T[o + 3], bpy = py - T[o + 4], bpz = pz - T[o + 5], d3 = abx * bpx + aby * bpy + abz * bpz, d4 = acx * bpx + acy * bpy + acz * bpz;
+      if (d3 >= 0 && d4 <= d3) { qx = T[o + 3]; qy = T[o + 4]; qz = T[o + 5]; }
+      else { const vc = d1 * d4 - d3 * d2;
+        if (vc <= 0 && d1 >= 0 && d3 <= 0) { const v = d1 / (d1 - d3); qx = ax + v * abx; qy = ay + v * aby; qz = az + v * abz; }
+        else { const cpx = px - T[o + 6], cpy = py - T[o + 7], cpz = pz - T[o + 8], d5 = abx * cpx + aby * cpy + abz * cpz, d6 = acx * cpx + acy * cpy + acz * cpz;
+          if (d6 >= 0 && d5 <= d6) { qx = T[o + 6]; qy = T[o + 7]; qz = T[o + 8]; }
+          else { const vb = d5 * d2 - d1 * d6;
+            if (vb <= 0 && d2 >= 0 && d6 <= 0) { const w = d2 / (d2 - d6); qx = ax + w * acx; qy = ay + w * acy; qz = az + w * acz; }
+            else { const va = d3 * d6 - d5 * d4;
+              if (va <= 0 && (d4 - d3) >= 0 && (d5 - d6) >= 0) { const w = (d4 - d3) / ((d4 - d3) + (d5 - d6)); qx = T[o + 3] + w * (T[o + 6] - T[o + 3]); qy = T[o + 4] + w * (T[o + 7] - T[o + 4]); qz = T[o + 5] + w * (T[o + 8] - T[o + 5]); }
+              else { const den = 1 / (va + vb + vc), v = vb * den, w = vc * den; qx = ax + abx * v + acx * w; qy = ay + aby * v + acy * w; qz = az + abz * v + acz * w; } } } } } }
+    return Math.hypot(px - qx, py - qy, pz - qz); }
+  function inStep() { inStep0(); const I = model && model._in;
+    if (I && I.st === 'done' && !I.rep) { I.rep = 1; poseTolS.inside = { why: I.why, ok: I.ok, share: I.share != null ? +I.share.toFixed(4) : null, glassA: +I.glassA.toFixed(3), skinA: +I.skinA.toFixed(3),
+      n: I.ins.length, err: I.err || null, caps: I.ins.map(e => [e.r.name, e.g != null && isFinite(e.g) ? +(e.g * 1000).toFixed(1) : null, +((e.r._inCap || 0) * 1000).toFixed(1)]) }; } }
+  function inStep0() {   // one slice of the measurement, at most INSIDE_MS (window.FLYDIY_INSIDE_MS: a test's larger slice)
+    if (!model || !model.rigs || model.gen) return;
+    let I = model._in; if (I && I.st === 'done') return;
+    const ms = +window.FLYDIY_INSIDE_MS > 0 ? +window.FLYDIY_INSIDE_MS : INSIDE_MS, t0 = performance.now(), out = () => performance.now() - t0 > ms;
+    const finOf = m => (Array.isArray(m) ? m : [m]);
+    try {
+      if (!I) {
+        // the inside pieces: rigs whose every material is inside; the OUTER skin: every other mesh of the aeroplane (the rigs at their
+        // rest rows, the still merge and the rest at their place in the group's frame), glass counted apart for its area
+        I = model._in = { st: 'grid', ok: false, ins: [], outs: [], k: 0, i: 0, c: 0, G: new Map(), T: [], skinA: 0, glassA: 0, lo: [1e9, 1e9, 1e9], hi: [-1e9, -1e9, -1e9] };
+        const rigOf = new Map(); for (const r of model.rigs) if (r && r.posAttr && r.base) rigOf.set(r.posAttr, r);
+        const inMat = m => { const L = finOf(m); return L.length > 0 && L.every(x => x && x.userData && x.userData.aeroInside); };
+        const glMat = m => finOf(m).some(x => x && x.userData && /^glass/.test(String(x.userData.aeroFinish || '')));
+        model.grp.updateMatrixWorld(true); const Gi = new THREE.Matrix4().copy(model.grp.matrixWorld).invert();
+        model.grp.traverse(o => { if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || o.isInstancedMesh || o.isSkinnedMesh) return;
+          const pa = o.geometry.attributes.position, r = rigOf.get(pa), ix = o.geometry.index ? o.geometry.index.array : null;
+          if (inMat(o.material)) { if (r) I.ins.push({ r, idx: ix }); return; }   // (an inside mesh that is no rig: neither piece nor skin)
+          if (!o.visible && !r) return;
+          const M = r ? null : new THREE.Matrix4().multiplyMatrices(Gi, o.matrixWorld).elements;
+          // a mesh of several materials (the still merge): each triangle by its own group's material - inside skipped, glass apart
+          const gr = Array.isArray(o.material) && o.geometry.groups && o.geometry.groups.length ? o.geometry.groups.map(g => { const m = o.material[g.materialIndex];
+            return { s: g.start, e: g.start + g.count, ins: inMat(m), gl: glMat(m) }; }).sort((x, y) => x.s - y.s) : null;
+          I.outs.push({ a: r ? r.base : pa.array, idx: ix, M, glass: glMat(o.material), gr, gi: 0 }); });
+        for (const e of I.ins) { const a = e.r.base; for (let i = 0; i + 2 < a.length; i += 3) for (let c = 0; c < 3; c++) { if (a[i + c] < I.lo[c]) I.lo[c] = a[i + c]; if (a[i + c] > I.hi[c]) I.hi[c] = a[i + c]; } }
+        let open = false; try { open = !!(window.AEROSKIN && AEROSKIN.aeroCabinCoverage && AEROSKIN.aeroCabinCoverage(true, curDef && curDef.spec) === 0); } catch (er) {}
+        if (!I.ins.length || open) { I.st = 'done'; I.why = !I.ins.length ? 'none' : 'open'; return; }
+      }
+      const C = INSIDE_C, q = v => Math.floor(v / C), H = C * 0.8661, P = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+      while (I.st === 'grid') {   // the outer skin's triangles near the inside pieces, into 24 mm cells (and the areas, glass and skin, there)
+        if (I.k >= I.outs.length) { I.st = 'meas'; I.k = 0; I.i = 0; I.share = I.glassA / Math.max(1e-9, I.glassA + I.skinA);
+          if (I.share > INSIDE_GLASS_MAX) { I.st = 'done'; I.why = 'glass'; I.G = null; I.T = null; return; } break; }
+        const e = I.outs[I.k], a = e.a, ix = e.idx, n = ix ? ix.length : a.length / 3, M = e.M;
+        for (; I.i + 2 < n; I.i += 3) {
+          if (((++I.c) & 63) === 0 && out()) return;
+          let gl = e.glass; if (e.gr) { while (e.gi < e.gr.length && e.gr[e.gi].e <= I.i) e.gi++; const g = e.gr[e.gi]; if (!g || I.i < g.s || g.ins) continue; gl = g.gl; }
+          for (let v = 0; v < 3; v++) { const j = (ix ? ix[I.i + v] : I.i + v) * 3, x = a[j], y = a[j + 1], z = a[j + 2];
+            if (M) { P[v * 3] = M[0] * x + M[4] * y + M[8] * z + M[12]; P[v * 3 + 1] = M[1] * x + M[5] * y + M[9] * z + M[13]; P[v * 3 + 2] = M[2] * x + M[6] * y + M[10] * z + M[14]; }
+            else { P[v * 3] = x; P[v * 3 + 1] = y; P[v * 3 + 2] = z; } }
+          const mn0 = Math.min(P[0], P[3], P[6]), mx0 = Math.max(P[0], P[3], P[6]), mn1 = Math.min(P[1], P[4], P[7]), mx1 = Math.max(P[1], P[4], P[7]), mn2 = Math.min(P[2], P[5], P[8]), mx2 = Math.max(P[2], P[5], P[8]);
+          if (!(mx0 >= I.lo[0] - C && mn0 <= I.hi[0] + C && mx1 >= I.lo[1] - C && mn1 <= I.hi[1] + C && mx2 >= I.lo[2] - C && mn2 <= I.hi[2] + C)) continue;
+          const ux = P[3] - P[0], uy = P[4] - P[1], uz = P[5] - P[2], vx = P[6] - P[0], vy = P[7] - P[1], vz = P[8] - P[2];
+          const ar = 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx); if (gl) I.glassA += ar; else I.skinA += ar;
+          const o = I.T.length; for (let v = 0; v < 9; v++) I.T.push(P[v]);
+          const x0 = q(mn0), x1 = q(mx0), y0 = q(mn1), y1 = q(mx1), z0 = q(mn2), z1 = q(mx2), many = (x1 - x0 + 1) * (y1 - y0 + 1) * (z1 - z0 + 1) > 64;
+          for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) {
+            if (many && inTriD((x + 0.5) * C, (y + 0.5) * C, (z + 0.5) * C, I.T, o) > H) continue;   // (a big panel: only the cells it crosses)
+            const k = inKey(x, y, z); let L = I.G.get(k); if (!L) I.G.set(k, L = []); L.push(o); }
+        }
+        I.k++; I.i = 0;
+      }
+      while (I.st === 'meas') {   // every vertex of each inside piece to the nearest skin triangle within 24 mm (none: past 24 mm)
+        if (I.k >= I.ins.length) { I.st = 'done'; I.ok = true; I.why = 'ok'; I.G = null; I.T = null; return; }
+        const e = I.ins[I.k], a = e.r.base; if (I.i === 0) e.g = Infinity;
+        for (; I.i + 2 < a.length; I.i += 3) {
+          if (((++I.c) & 63) === 0 && out()) return;
+          const px = a[I.i], py = a[I.i + 1], pz = a[I.i + 2], cx = q(px), cy = q(py), cz = q(pz);
+          for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) { const L = I.G.get(inKey(cx + dx, cy + dy, cz + dz)); if (!L) continue;
+            for (let j = 0; j < L.length; j++) { const g = inTriD(px, py, pz, I.T, L[j]); if (g < e.g) e.g = g; } }
+        }
+        e.r._inGap = e.g; const cp = Math.min(INSIDE_CAP, e.g / 2, e.g - POSE_TOL_MAX - INSIDE_M); e.r._inCap = cp > POSE_TOL_MAX ? cp : 0;
+        I.k++; I.i = 0;
+      }
+    } catch (er) { if (model._in) { model._in.st = 'done'; model._in.ok = false; model._in.why = 'error'; model._in.err = String(er && er.message || er); } } }
   // (GATE POSETOL's NEGATIVE CONTROL only: window.FLYDIY_POSE_TOLX > 1 widens the eye's tolerance past its bound - the gate must catch it; 1 in the game)
   function poseTolX() { const k = typeof window !== 'undefined' ? +window.FLYDIY_POSE_TOLX : 0; return k > 1 ? k : 1; }
   function rigWrote(r, dl, gain, surfaces, ctl) { const W = r._pw || (r._pw = { dl: null, gain: 0, P: null, N: null, ang: [] });
@@ -5956,6 +6056,7 @@
       // (G1869: a WRECK is re-posed past WRECK_STILL - a lying wreck's nodes jitter past 0.3 mm for ever, and every frame
       // re-posed the whole snapshot riding: 25-29 ms a frame on the box; 3 mm is not seen at a wreck's distances)
       const tolS = (BRK.recs.length && brkFast()) ? WRECK_STILL : poseTolNow(gain);   // (TWIN-OTTER PERF: the eye's tolerance, 0.3 mm at the floor)
+      if (!POSE_TOL_OFF) inStep();   // (WS-771 part 3: the inside pieces' gap, a slice a picture until measured)
       // (the rigs' structure only - the water rudder's pedal state in `same` moves every autopilot frame and is the float rigs' input, not the skin's)
       const rigStruct = !!P && P.nb.length === n3 && P.gain === gain && rows.every((a, i) => a === P.rows[i]);
       rigTol = tolS; const rigWhy = !rigStruct ? 'struct' : BRK.recs.length > 0 ? 'break' : window.FLYDIY_POSE_PERMESH === false ? 'switch' : /^(net|off|garage|held|dmg|cam)$/.test(String(poseTolS.why || '')) ? String(poseTolS.why) : '';
