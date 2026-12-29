@@ -1,0 +1,10 @@
+=== FLOATKIT ===
+
+FLOATKIT: 60/60 ok
+GATE FLOATKIT: PASS
+
+──────── summary ────────
+FLOATKIT  PASS   118.0 s
+total            118.0 s
+
+BATTERY: PASS

@@ -1,0 +1,10 @@
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1187 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+
+──────── summary ────────
+SAVE      PASS     1.1 s
+total              1.1 s
+
+BATTERY: PASS
