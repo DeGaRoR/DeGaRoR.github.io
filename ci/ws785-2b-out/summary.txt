@@ -1,7 +1,8 @@
-RUNNING ws785-2b
+DONE (reds: read against master d33acdc92a's base) ws785-2b
 JOB ws785-2b
 HEAD 8ddd6725e91c56b73b3e3e6d5458654602d40f29
 node v22.24.0 nproc 4 start 2026-12-29T04:29:37Z
+end 2026-12-29T05:14:23Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -9,6 +10,7 @@ LINEUP | exit 1 | 304 s | GATE LINEUP: FAIL (2);
 LABEND | exit 0 | 98 s | GATE LABEND: the Lab test field, the take-off way from the stand;GATE LABEND: PASS;
 TESTFIELD | exit 0 | 120 s | GATE TESTFIELD: PASS;
 TAXICLEAR | exit 0 | 1843 s | GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;
+TAKEOFF | exit 0 | 317 s | GATE TAKEOFF: PASS;
 == FAIL rows, word for word
 LINEUP |   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 259 s
 TAXICLEAR | KNOWN list:12 parks on no tie-down spot: 14.5 / 0.3 / 17.2 over 8 / 2.1 / 7.1 (the DC-3-alike: 29 m span, 17.2 m tail)
