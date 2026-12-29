@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-29T07:48:21Z
-RUNNING: tv2ws834 (A0 REDS) since 07:48Z
+2026-12-29T07:49:42Z
+RUNNING: idle
 QUEUE PLACES: 1 tv2ws834 RUNNING since 07:48Z (A0 REDS, NEWPLANE STORY STORAGE BOOT, 846919a891) / 2 surfge-c1 (A0 REDS, GE, 8e462fe4b6, ~1 min after its build) / 3 ceilgrid-11 again from the start (stopped at 07:0xZ for tv2pre-n) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
