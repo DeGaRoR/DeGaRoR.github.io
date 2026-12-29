@@ -1,0 +1,3 @@
+job drawcensus-1d (* A0 REDS, rerun of drawcensus-1c, tree 1 now on origin: the draw census on tree 1 (3959b95e17) and tree 1 with the mirror switches off; run.sh fetches tree 1 itself); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T02:03:31Z
+clone shallow: false; tree 1 ref on origin: 3959b95e17
+ref claude/ci/drawcensus-1c = 3d70558fc93f4e6d57c26f4ded62d68cef5bdea5, HEAD 3d70558fc93f4e6d57c26f4ded62d68cef5bdea5 (fresh detached worktree); cmd from the repo root: bash ci/drawcensus-1c/run.sh "$PWD/ci/drawcensus-1d-out"; its out copied whole to ci/drawcensus-1d-out/
