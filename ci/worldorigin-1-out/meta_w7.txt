@@ -1,0 +1,1 @@
+job game-worldorigin-1 (* A0 REDS); ref a41b8bfeb86d3cab8d87b197b3b0ccae6db51133 (claude/game/worldorigin-1); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/worldorigin-1/run.sh "$PWD/out-worldorigin-1" (read first, node only); one lane; WORKER-7 start 2026-12-29T03:44:15Z
