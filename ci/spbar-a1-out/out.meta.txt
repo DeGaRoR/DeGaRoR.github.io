@@ -1,4 +1,4 @@
 JOB spbar-a1 (* A0 REDS, a Brutus-5 piece: SIMWORKER-EDGES, SIMWORKER-PLACE); out claude/ci-results-spbar-1, ci/spbar-a1-out/ (out.meta.txt is WORKER-5's)
-start 2026-12-29T02:18:30Z; RUNNING
+start 2026-12-29T02:18:30Z; end 2026-12-29T03:16:58Z
 fresh detached worktree at 0ad257626e63fd74d0d25a9385d748bccb7dc850, HEAD 0ad257626e63fd74d0d25a9385d748bccb7dc850; from its root: bash ci/spbar-a1/run.sh $PWD/out-spbar-a1; nothing committed by WORKER-5
-nproc 4; 15 GB, no swap; node v22.23.5; 1.28 1.47 1.53 load at start; alone
+nproc 4; 15 GB, no swap; node v22.23.5; 1.18 1.44 1.52 load at start; alone
