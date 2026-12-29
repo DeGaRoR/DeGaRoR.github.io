@@ -1,0 +1,8 @@
+== CARD master/dc3 /tmp/claude-0/s/877877209957/scratchpad/w_floor-diag-6/flyDiy/builds/candidates/dc3_2026-10.json
+RES B.ms [0,0,0,0,0]
+RES X.ms [0,0,0,0,0]
+RES noseCowl false
+RES G.how "p_s2Drop 1.04 -> 1.09"
+RES G.ms [2.225038,6.628553,4.055067]
+RES G.stat null
+DIAG-END

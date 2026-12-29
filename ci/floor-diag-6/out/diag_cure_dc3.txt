@@ -3,3 +3,6 @@ RES B.ms [0,0,0,0,0]
 RES X.ms [0,0,0,0,0]
 RES noseCowl false
 RES G.how "p_s2Drop 1.04 -> 1.09"
+RES G.ms [1.867457,7.351306,6.92348]
+RES G.stat {"n":0,"last":null}
+DIAG-END
