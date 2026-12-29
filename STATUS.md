@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-29T02:54:27Z (UTC)
+- updated: 2026-12-29T03:43:43Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws812-4n HERE; then worldorigin-1, ws808 b1, dec16
-- last progress: 02:54Z spbar-a2 DONE ALL PASS 5/5
-- queue: ws812-4n (d3dc1c8cc5, 13 node gates + node --check; replaces ws812-3n, never run): then
-worldorigin-1 (a41b8bfeb8): then
+- running job: worldorigin-1 HERE; then ws808 b1, dec16
+- last progress: 03:43Z ws812-4n DONE: 12 PASS, CONTACT + TERRAINMATCH FAIL (as ws794-1n)
+- queue: worldorigin-1 (a41b8bfeb8): then
 ws808-programs-b1 (d10fd14b90): then
 ws808-programs-dec16 (74183b7cf6): then
 
@@ -215,6 +214,7 @@ ws808-programs-dec16 (74183b7cf6): then
 - t29b-4 (* A0 REDS, A0 release count; 3da136bf97; third start 22:27-01:44Z): DONE PASS 57 / FAIL 3 (TAILWHEEL 1, DMGTYRE 3, DESIGNCHECK 1) / NV 0; DERIVED 3/3; out e2e845607 on claude/ci-results-t29b-count
 - ws812-3n (ea8938dc62): NOT RUN, replaced by ws812-4n (a 1-minute false start 22:24Z)
 - spbar-a2 (* A0 REDS, Brutus-5; 0ad257626e; 01:45-02:54Z 29 Dec): DONE ALL PASS 5/5; out e255e37d6 on claude/ci-results-spbar-1b
+- ws812-4n (* A0 REDS; d3dc1c8cc5; 02:54-03:43Z 29 Dec): DONE 12 PASS / CONTACT 7 + TERRAINMATCH 11 FAIL (= ws794-1n's counts); extra OK; out fa99f89bd
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
