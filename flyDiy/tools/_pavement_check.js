@@ -225,6 +225,33 @@ const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
   }
 }
 
+// 1e. WS-846, THE PACKED FORM'S READERS (A0 29 Dec): PAVE-UNDER's depth copy (underSteps) reads a vertex's depth and u. A coarse strip's
+// copy is built after make() packed it (render_world: underStrip on pgeo), so under POINTS36 it meets a 2-wide aPav, its depth in
+// aPavT .z. The same strip, bare and tagged as make tags it: the copy must keep the same triangles (but for a vertex within the 2 mm
+// step of the depth's pack of the copy's edge) at the same heights (within the pack's step). THE CONTROL: the reader before WS-846 (aPav
+// read 4 apart) on the tagged points keeps another set (under POINTS36; on the 56-byte points the two readers are the same). Wiring:
+// underMerged finds a vertex's row in aPavT .w where there is no aPavId (its copy was never made under POINTS36)
+{
+  const o = { len: 300, wid: 20, hdg: 0.6, cx: 50, cz: -30, shoulderW: 8, cls: 'concrete', seed: 3, lift: 0.07, resU: 6, resV: 3, sinkD0: 1, refine: false, heightAt: hAt };
+  const gA = P.stripGeometry(THREE, o), gB = P.tagRow(THREE, P.stripGeometry(THREE, o), 3), d0 = 4, Q = { d0, from: d0 + 2, a: -Infinity, b: 0, len: 0 };
+  const run = g => { const src = [], it = P.underSteps(THREE, g, () => Q, src); let r; do r = it.next(); while (!r.done); return { G: r.value, src }; };
+  const A = run(gA), B = run(gB), I = gA.index.array, pt = P.point(gA), near = v => Math.abs(pt.d(v) - Q.from) < 0.0021;
+  const sA = new Set(A.src), sB = new Set(B.src); let flip = 0, flipFar = 0;
+  for (const t of new Set([...A.src, ...B.src])) if (sA.has(t) !== sB.has(t)) { flip++; if (![0, 1, 2].some(k => near(I[t * 3 + k]))) flipFar++; }
+  let dy = 0; if (A.G && B.G) { const vA = new Map(), PA = A.G.attributes.position.array, PB = B.G.attributes.position.array, IA = A.G.index.array, IB = B.G.index.array;
+    A.src.forEach((t, j) => { for (let k = 0; k < 3; k++) vA.set(I[t * 3 + k], IA[j * 3 + k]); });
+    B.src.forEach((t, j) => { for (let k = 0; k < 3; k++) { const a = vA.get(I[t * 3 + k]), b = IB[j * 3 + k]; if (a !== undefined) dy = Math.max(dy, Math.abs(PA[a * 3 + 1] - PB[b * 3 + 1]), Math.abs(PA[a * 3] - PB[b * 3]), Math.abs(PA[a * 3 + 2] - PB[b * 3 + 2])); } }); }
+  verdict(!!A.G && !!B.G && A.src.length > 100 && flipFar === 0 && flip <= A.src.length * 0.02 && dy < 0.005,
+    `depth copy on the game's points (${P.P36.on ? 'POINTS36' : '56-byte'}): ${B.src.length} of ${A.src.length} triangles as on the bare points, ${flip} at the pack's step of its edge, ${flipFar} elsewhere, heights within ${(dy * 1000).toFixed(2)} mm`);
+  if (P.P36.on) {   // the reader before WS-846: aPav 4 apart (2-wide here), on the same tagged points
+    const pa = gB.attributes.aPav.array, IB = gB.index.array, ok = v => { const dE = pa[v * 4 + 2], u = pa[v * 4]; return dE >= Q.from && !(u < Q.a); };
+    let kept = 0; for (let t = 0; t < IB.length; t += 3) if (ok(IB[t]) && ok(IB[t + 1]) && ok(IB[t + 2])) kept++;
+    verdict(Math.abs(kept - A.src.length) > A.src.length * 0.05, `depth copy: CONTROL - the reader before WS-846 on the same points keeps ${kept} triangles against ${A.src.length}: the row is live`);
+  }
+  const PS = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'pavement.js'), 'utf8');
+  verdict(/rowOf = ia \? v => ia\[v\] : v => t4\[v \* 4 \+ 3\]/.test(PS) && /underSteps\(THREE, g, v => by\.get\(rowOf\(v\)\) \|\| null, src\)/.test(PS), `depth copy: underMerged reads a vertex's row from aPavT .w where there is no aPavId`);
+}
+
 { // a paved polygon (the port): an L-shaped apron, faces up, dEdge + inside / - out, the band beyond it
   const poly = [[-30, -20], [30, -20], [30, 10], [0, 10], [0, 30], [-30, 30]];
   const g = P.polyGeometry(THREE, { poly, cls: 'concrete', shoulderW: 5, heightAt: hAt, res: 2, yaw: 0.4 });

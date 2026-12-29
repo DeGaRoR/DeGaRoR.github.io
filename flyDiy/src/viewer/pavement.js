@@ -3608,8 +3608,13 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // depth copied, a / b the road's faded ends in metres, len its length) or null for none
   function* underSteps(THREE, g, of, src) {
     const A = g.attributes.aPav, P = g.attributes.position, I = g.index && g.index.array; if (!A || !P || !I || !P.array || !A.array) return null;
+    // WS-846 (A0 29 Dec, the packed form's readers): a point is either kind - 56 bytes (aPav u, v, dEdge, shoulder: 4 a vertex) or
+    // POINTS36 (aPav u, v: 2 a vertex; dEdge in aPavT .z, int16 / P36.N x P36.D - point()'s d, the shader's). Read 4 apart from a
+    // 2-wide aPav, a coarse strip's copy (built after make() packed it) took another vertex's u for its depth and dropped every
+    // vertex past the first half
+    const w4 = A.itemSize === 4, T = g.attributes.aPavT, ta = !w4 && T && T.itemSize === 4 ? T.array : null; if (!w4 && !ta) return null;
     const pa = A.array, pp = P.array, map = new Int32Array(P.count).fill(-1), pos = [], idx = [];
-    const take = v => { if (map[v] !== -1) return map[v]; const Q = of(v), dE = pa[v * 4 + 2], u = pa[v * 4];
+    const take = v => { if (map[v] !== -1) return map[v]; const Q = of(v), dE = w4 ? pa[v * 4 + 2] : ta[v * 4 + 2] / P36.N * P36.D, u = w4 ? pa[v * 4] : pa[v * 2];
       if (!Q || !(dE >= Q.from) || u < Q.a || (Q.b > 0 && u > Q.len - Q.b)) return (map[v] = -2);
       map[v] = pos.length / 3; pos.push(pp[v * 3], pp[v * 3 + 1] - UNDER.share * sinkAt(dE, Q.d0), pp[v * 3 + 2]); return map[v]; };
     for (let t = 0; t < I.length; t += 3) {
@@ -3716,9 +3721,12 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   // a merged mesh (mergeSteps): each vertex by its row - the part's own under depth (make's o.under)
   function* underMerged(THREE, mesh) {
-    const g = mesh.geometry, rows = g.userData.pavRows, id = g.attributes.aPavId; if (!UNDER.on || !rows || !id) return null;
+    // (WS-846: under POINTS36 the row is aPavT .w, there is no aPavId - the merged aprons and taxiways had no copy at all)
+    const g = mesh.geometry, rows = g.userData.pavRows, id = g.attributes.aPavId, T = g.attributes.aPavT, t4 = !id && T && T.itemSize === 4 ? T.array : null;
+    if (!UNDER.on || !rows || !(id || t4)) return null;
     const by = new Map(); for (const R of rows) if (R.under) by.set(R.row, R.under); if (!by.size) return null;
-    const ia = id.array, src = ROADLOD_BY_G.has(g) ? [] : null, m = underStand(THREE, mesh, yield* underSteps(THREE, g, v => by.get(ia[v]) || null, src));
+    const ia = id ? id.array : null, rowOf = ia ? v => ia[v] : v => t4[v * 4 + 3];
+    const src = ROADLOD_BY_G.has(g) ? [] : null, m = underStand(THREE, mesh, yield* underSteps(THREE, g, v => by.get(rowOf(v)) || null, src));
     if (m && src) roadCullUnderLink(g, m, m.geometry, src);   // ROAD-CULL: the road's under copy is cut with it
     return m;
   }
@@ -4076,7 +4084,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex, pavTile }, UNDER, underStrip, underMerged, EYE, eyeAdd, eyeTick, eyeAudit, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodPrep, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
+    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex, pavTile }, UNDER, underStrip, underMerged, underSteps, EYE, eyeAdd, eyeTick, eyeAudit, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodPrep, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
