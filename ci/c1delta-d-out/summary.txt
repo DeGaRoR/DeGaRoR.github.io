@@ -10,6 +10,7 @@ DMGDRIVE | exit 0 | 567 s | GATE DMGDRIVE: PASS;
 DMGSCAR | exit 1 | 521 s | GATE DMGSCAR: FAIL (2 of 111);
 ENGN | exit 0 | 146 s | GATE ENGN: PASS;
 PAGEPIN | exit 1 | 41 s | GATE PAGEPIN: FAIL;
+SEAPLANE | exit 0 | 111 s | GATE SEAPLANE: PASS;
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar

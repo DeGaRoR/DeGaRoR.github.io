@@ -1,4 +1,4 @@
-RUNNING c1delta-d on WORKER-4, 06:41Z; run.sh's summary so far (ci/c1delta-d-out/summary.txt):
+RUNNING c1delta-d on WORKER-4, 06:43Z; run.sh's summary so far (ci/c1delta-d-out/summary.txt):
 RUNNING c1delta-d
 JOB c1delta-d
 HEAD 1fabe35c7e976bdea873495262834b457b64d993
@@ -11,6 +11,7 @@ DMGDRIVE | exit 0 | 567 s | GATE DMGDRIVE: PASS;
 DMGSCAR | exit 1 | 521 s | GATE DMGSCAR: FAIL (2 of 111);
 ENGN | exit 0 | 146 s | GATE ENGN: PASS;
 PAGEPIN | exit 1 | 41 s | GATE PAGEPIN: FAIL;
+SEAPLANE | exit 0 | 111 s | GATE SEAPLANE: PASS;
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
