@@ -1,2 +1,3 @@
 W8 DESTTO retry, alone (A0's default: a timeout is retried once alone): worktree /workspace/wt-ws546 HEAD 677d8477c4bb985cce7deffce812ef41635791e9 (want 677d8477c4bb985cce7deffce812ef41635791e9); start 2026-12-29T21:54:04Z
 cmd (from flyDiy/): node tools/build.js; a scratch copy tools/run_gates_w8long.js = run_gates.js with 'job.gate.timeout || 1800_000' -> 10800_000 (never committed; the gate file untouched); node tools/run_gates_w8long.js --no-build --only=DESTTO --jobs=1 --verbose
+build exit 0
