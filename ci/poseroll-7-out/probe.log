@@ -5,3 +5,9 @@ fit check: flex 1.487 mm (1.5), follow slip 0.0160 mm (0), unturned slip 31.04 m
    page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
    exit 0, 481 s
 == n12-w7 DC-3-alike at w7 (builds/candidates/dc3_2026-10.json)
+   census: 204 craft draws (main + mirror), 128 craft shadow draws, 979 others, 148 renders
+   n12-w7: park0 120 pics, flag 11838 KB mean, body 3.816 / flex 2.772 mm; park30 120 pics, flag 306 KB mean, body 0.082 / flex 0.053 mm; park60 120 pics, flag 163 KB mean, body 0.012 / flex 0.005 mm; stand 40 pics, flag 486 KB mean, body 0.107 / flex 0.049 mm; slow 52 pics, flag 9819 KB mean, body 4.634 / flex 3.052 mm; moving 248 pics, flag 4872 KB mean, body 2.621 / flex 2.401 mm
+   page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+   exit 0, 460 s
+== n50 Cessna 172 at home (builds/cessna172r_2026-12-26.json)
+   census: 162 craft draws (main + mirror), 88 craft shadow draws, 679 others, 23 renders
