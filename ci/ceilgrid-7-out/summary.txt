@@ -7,3 +7,8 @@ leg 1 cg: exit 0, 135 s | leg 1: mk_sea float Cub (cg) thr 0 v0 3 off 20 shore 5
     f 875 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 131674 ms
     f 900 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 135240 ms
     END leg 1 (cg): 900 frames, near Infinity m, 135240 ms
+leg 2 cg: exit 0, 53 s | leg 2: SEA Petrel (cg) thr 0.33 v0 0 off 35 shore 495 m, bearing -0.349 (9402 ms) 
+    f 850 | box 39.4 x 25.8 m | vmax 0.84 | bad 0 | cg 813.93,-0.43,-3827.15 | cells 64 | reads 36800 | broken - | 50555 ms
+    f 875 | box 39.3 x 25.8 m | vmax 0.51 | bad 0 | cg 813.85,-0.43,-3827.20 | cells 64 | reads 36800 | broken - | 51830 ms
+    f 900 | box 39.3 x 25.8 m | vmax 0.61 | bad 0 | cg 813.79,-0.43,-3827.24 | cells 64 | reads 36800 | broken - | 52903 ms
+    END leg 2 (cg): 900 frames, near -0.001 m, 52904 ms
