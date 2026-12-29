@@ -187,6 +187,41 @@ const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
   let d2 = 0; for (let k = 0; k < oP.length; k++) if (oP[k] !== want.attributes.position.array[k] || oN[k] !== want.attributes.normal.array[k]) d2++;
   const bad = mk(road2, 5, false), badOk = P.sideCheck(bad.attributes.position.array, 0, bad.userData.pav.rows, bad.attributes.position.count, pk.xz, false);
   verdict(okOwn && d2 === 0 && !badOk, `border laid later: a road's own mesh the side-on bytes (${d2} off); another road's answer ${badOk ? 'TAKEN' : 'refused'}`);
+
+  // 1d. WS-846 (A0 29 Dec, the user's black roads on the 3080, candidate 1): THE BORDER LAID INTO THE GAME'S POINTS. 1c merged bare
+  // builds; the game merges parts that took their row (make -> tagRow), whose normal under POINTS36 is 4 x int16 normalized, while the
+  // worker's answer stays the bare side-on build's 3 x float. The parts tagged as make tags them, merged, the bare answer laid: every
+  // position and normal must be the TAGGED side-on build's, every normal unit length. THE CONTROL: the writer before WS-846 (floats 3
+  // apart into the Int16Array) on the same mesh must break both (under POINTS36; on the 56-byte points the two writers are the same). Wiring:
+  // the drawn normal's upload range is counted by its item size (4 a vertex under POINTS36)
+  {
+    const tag = (g, row) => P.tagRow(THREE, g, row);
+    const tOn = merge([tag(mk(road, 6, true), 1), tag(mk(road2, 5, true), 2)]), mkOff = () => merge([tag(mk(road, 6, false), 1), tag(mk(road2, 5, false), 2)]);
+    const oldApply = (Pp, N, vo, nV, y, nrm, q0, q1, mapped) => { for (let q = q0; q < q1; q++) { const v = mapped ? P.sideSlot(q, nV) : q, d = (vo + q) * 3, e = v * 3; Pp[d + 1] = y[v]; N[d] = nrm[e]; N[d + 1] = nrm[e + 1]; N[d + 2] = nrm[e + 2]; } };
+    const lay = (out, fn) => {
+      const g = out[0].geo, Pa = g.attributes.position.array, NA = g.attributes.normal, Na = NA.array; let laid = 0;
+      for (const [i, r, w] of [[0, road, 6], [1, road2, 5]]) {
+        const pk = P.sidePack(mk(r, w, true)).r, W = g.userData.pavParts.find(p => p.key === 'road:r' + i);
+        if (!W || !W.rows || W.n !== pk.n || !P.sideCheck(Pa, W.vo, W.rows, W.n, pk.xz, true)) continue;
+        laid++; for (let q = 0; q < pk.n; q += 1000) fn(Pa, Na, W.vo, W.rows, pk.y, pk.nrm, q, Math.min(pk.n, q + 1000), true);
+      }
+      const Pb = tOn[0].geo.attributes.position.array, Nb = tOn[0].geo.attributes.normal.array, sc = NA.normalized && Na instanceof Int16Array ? P.P36.N : 1, k = NA.itemSize;
+      let diff = 0, nonUnit = 0, worst = 0;
+      for (let j = 0; j < Pa.length; j++) if (Pa[j] !== Pb[j]) diff++;
+      for (let j = 0; j < Na.length; j++) if (Na[j] !== Nb[j]) diff++;
+      for (let v = 0; v < NA.count; v++) { if (!(Math.abs(Math.hypot(Nb[v * k] / sc, Nb[v * k + 1] / sc, Nb[v * k + 2] / sc) - 1) < 1e-3)) continue;   // (only where the reference is a unit normal)
+        const L = Math.hypot(Na[v * k] / sc, Na[v * k + 1] / sc, Na[v * k + 2] / sc), e = Math.abs(L - 1); if (e > worst) worst = e; if (!(e < 1e-3)) nonUnit++; }
+      return { laid, diff, nonUnit, worst, int16: Na instanceof Int16Array, k, n: NA.count };
+    };
+    const okT = tOn.length === 1, A = okT ? lay(mkOff(), P.sideApply) : null, C = okT && P.P36.on ? lay(mkOff(), oldApply) : null;
+    verdict(okT && A.laid === 2 && A.diff === 0 && A.nonUnit === 0 && (!P.P36.on || (A.int16 && A.k === 4)),
+      `border laid into the game's points (${P.P36.on ? 'POINTS36: 4 x int16' : '56-byte points: 3 x float'} normals, ${A ? A.n : '?'} vertices): every position and normal the tagged side-on build's (${A ? A.diff : '?'} off), ${A ? A.nonUnit : '?'} normals off unit length (worst ${A ? A.worst.toExponential(1) : '?'})`);
+    if (P.P36.on) verdict(!!C && C.laid === 2 && C.diff > 0 && C.nonUnit > 0,
+      `border laid: CONTROL - the writer before WS-846 on the same points breaks it (${C ? C.diff : '?'} off, ${C ? C.nonUnit : '?'} of ${C ? C.n : '?'} normals off unit length): the row is live`);
+    const RPw = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8');
+    verdict(/na\.addUpdateRange\(\(A\.vo \+ J\.q\) \* na\.itemSize, \(q1 - J\.q\) \* na\.itemSize\)/.test(RPw) && /PAV\.sideApply\(pa\.array, na\.array,/.test(RPw),
+      `border laid: render_premises lays it through PAV.sideApply and uploads the normal by its item size`);
+  }
 }
 
 { // a paved polygon (the port): an L-shaped apron, faces up, dEdge + inside / - out, the band beyond it
