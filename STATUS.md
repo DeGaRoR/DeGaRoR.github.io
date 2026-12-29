@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T07:57:07Z
+2026-12-29T07:57:24Z
 RUNNING: ceilgrid-11 (A0 REDS) since 07:57Z
-QUEUE PLACES: 1 surfge-c1 RUNNING since 07:50Z (A0 REDS, GE, 8e462fe4b6) / 2 ceilgrid-11 again from the start (stopped at 07:0xZ for tv2pre-n) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 ceilgrid-11 RUNNING again from the start since 07:57Z (A0 REDS, GROUNDCEIL, 124d914c92, ~30 min) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-glareseat-1 MOVED 22:26Z to W2 (A0 REDS), never started
 surfid-2 MOVED 22:26Z to W2 (A0 REDS), never started
 planes-dc3name-g1 both sides run 23:46Z: B = M on 19 gates (DERIVED, MISSIONFEAS FAIL on both, same rows); OPENORDER rerun pending
 pickmeasure-1 DONE 23:55Z (A0 REDS; a measurement): build 0, pickhover exit 0, 2 PICKHOVER lines (same 192/192 both builds; hitPts 0)
@@ -56,3 +55,4 @@ w8probe-2 DONE 06:56Z (A0 REDS, timed, alone): master build 0; w8,w1 / w1,w8 / w
 ceilgrid-11 STOPPED 07:00Z for tv2pre-n (A0 priority): built 0, straight run cut: NO VERDICT; requeued (430aed0d1d)
 tv2pre-n DONE 07:48Z (A0 REDS, test version 2): COMMITHYGIENE+build 0; 18 gates 15 PASS, 3 FAIL (MATONCE 3, SEATCULL 1 - impostor cone sheet EMPTY, FRAMECOST 4 - texSubImage2D bytes/grow rose); EXTRA 0 (91e38487f2)
 tv2ws834 DONE 07:50Z (A0 REDS): DONE ALL PASS (COMMITHYGIENE, build, NEWPLANE STORY STORAGE BOOT, extra) (b7e19b4a46)
+surfge-c1 DONE 07:57Z (A0 REDS): COMMITHYGIENE+build 0; GE FAIL (410 s); extra 0 (4dd39887ea)
