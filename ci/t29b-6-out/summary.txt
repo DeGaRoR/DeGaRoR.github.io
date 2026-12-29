@@ -29,3 +29,7 @@ STRIPWORKER PASS   890.8 s
    line 8 exit 0 01:37:31
 SOFTGPU SKIPPED-BROWSER at [CLOUD] WORKER-9: the gate boots the real page in headless Chromium through tools/soft_still.js (playwright) - the user rule is node only; not run
 == line 9 start 01:37:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
+   line 9 exit 0 01:42:12
+GATE DMGHULL: PASS
+DMGHULL   PASS   280.9 s
+== line 10 start 01:42:12: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,ENGINELESS,PHONETRIP,STOL,CLOCKBAKE,AUDIO,SNOWFLY,ENGN,SLOPE,STAGES,HOTHIGH,CABINLAMP
