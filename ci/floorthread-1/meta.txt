@@ -1,0 +1,7 @@
+job floorthread-1 (A0 REDS), WORKER-10, its own container, alone
+SHA 35f61af52563f9ecba6c2fa6ad90ec7afe06aff9 (want 35f61af52563f9ecba6c2fa6ad90ec7afe06aff9)
+UTC start 2026-12-29T18:42:06Z
+UTC end running
+nproc 4
+commands: git worktree add --detach /workspace/wt/ft1 35f61af52563f9ecba6c2fa6ad90ec7afe06aff9; cd /workspace/wt/ft1/flyDiy; bash ci_input/floorthread1/job.sh /workspace/wt/smallout/floorthread-1/out   (job.sh as committed)
+exit 
