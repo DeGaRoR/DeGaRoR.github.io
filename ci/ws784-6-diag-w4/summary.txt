@@ -1,2 +1,45 @@
-RUNNING ws784-6-diag on WORKER-4, 16:54Z; jobdiag6.sh's exit.txt so far (ci/ws784-6-diag/exit.txt):
+jobdiag6.sh exit 0; its exit.txt word for word (also ci/ws784-6-diag/exit.txt):
 build 0
+diag 0
+ALL DONE 2026-12-29T16:55:42Z
+== diag.txt (tail 40)
+        B ...value:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]},uCrackQ:{value:[[0,0,1,0],[0,0,1,0],[0,0,1,0],[0,0,1,0]]},uCraftInv:{value:[0,1,0,0,0,0,1,0,1,0,0,0,0,0,-2.86454,1]},uDecA:{value:[[0.3,-0.3,5.3,0.4],[-3.5,-0.04,0.75969,0.75969],[2.55,0.18,0.69767,0.69767],[0,0,0,0],[0,0,0,0],[0,0,0,0],[
+      #11 mat (first difference at char 608 of 3780/3780)
+        A ...value:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]},uCrackQ:{value:[[0,0,1,0],[0,0,1,0],[0,0,1,0],[0,0,1,0]]},uCraftInv:{value:[0,1,0,0,0,0,1,0,1,0,0,0,0,0,-2.86453,1]},uDecA:{value:[[0.3,-0.3,5.3,0.4],[-3.5,-0.04,0.75969,0.75969],[2.55,0.18,0.69767,0.69767],[0,0,0,0],[0,0,0,0],[0,0,0,0],[
+        B ...value:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]},uCrackQ:{value:[[0,0,1,0],[0,0,1,0],[0,0,1,0],[0,0,1,0]]},uCraftInv:{value:[0,1,0,0,0,0,1,0,1,0,0,0,0,0,-2.86454,1]},uDecA:{value:[[0.3,-0.3,5.3,0.4],[-3.5,-0.04,0.75969,0.75969],[2.55,0.18,0.69767,0.69767],[0,0,0,0],[0,0,0,0],[0,0,0,0],[
+    loaded build 4 -> 5: 2 objects differ (of 868/868) {"mat":2}  station 0.8691623345819046/-1.7518621957212164 (settled) -> 0.8691623345819046/-1.7518621957212164 (not published again)
+      #714 mat (first difference at char 1527 of 1740/1740)
+        A ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:50820f1b-5c71-43f6-b233-32171694a4ce,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+        B ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:6ddf648b-1c07-4b89-a7f2-07d448c50e0d,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+      #733 mat (first difference at char 1525 of 1738/1738)
+        A ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:e7226582-a3a9-4a33-9ac1-6149734f5433,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+        B ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:5fea918d-5bcc-4cc8-a061-c2fdbc4bea61,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+    loaded build 5 -> 6: 2 objects differ (of 868/868) {"mat":2}  station 0.8691623345819046/-1.7518621957212164 (not published again) -> 0.8691623345819046/-1.7518621957212164 (not published again)
+      #714 mat (first difference at char 1527 of 1740/1740)
+        A ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:6ddf648b-1c07-4b89-a7f2-07d448c50e0d,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+        B ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:da9d8b2c-57e4-45f2-8baa-d1b52f2794dc,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+      #733 mat (first difference at char 1525 of 1738/1738)
+        A ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:5fea918d-5bcc-4cc8-a061-c2fdbc4bea61,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+        B ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:17d4d11e-d857-41b9-a697-6040fc54148e,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+    loaded build 6 -> 7: 2 objects differ (of 868/868) {"mat":2}  station 0.8691623345819046/-1.7518621957212164 (not published again) -> 0.8691623345819046/-1.7518621957212164 (not published again)
+      #714 mat (first difference at char 1527 of 1740/1740)
+        A ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:da9d8b2c-57e4-45f2-8baa-d1b52f2794dc,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+        B ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:4fde1fdc-d45a-4d91-b950-db0ef8d1025a,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+      #733 mat (first difference at char 1525 of 1738/1738)
+        A ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:17d4d11e-d857-41b9-a697-6040fc54148e,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+        B ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:bd40d8db-8015-4960-a7a4-80102891c974,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+    edited TWICE A -> A2: 2 objects differ (of 870/870) {"mat":2}  station 0.8069424698481451/-1.7522196471922247 (canon) -> 0.8069424698481451/-1.7522196471922247 (canon)
+      #716 mat (first difference at char 1529 of 1741/1741)
+        A ...k:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:750b2b94-5342-4df4-88ac-2f39d61dd6da,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframeL
+        B ...k:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:78313213-4d9f-4a06-bb1c-386538173139,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframeL
+      #735 mat (first difference at char 1525 of 1738/1738)
+        A ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:5435df51-7417-4084-93fb-6a4a23c004cd,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+        B ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:cfe2c741-7f46-41f8-a494-e8753ccb4431,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+    edited A2 -> A3: 2 objects differ (of 870/870) {"mat":2}  station 0.8069424698481451/-1.7522196471922247 (canon) -> 0.8069424698481451/-1.7522196471922247 (canon)
+      #716 mat (first difference at char 1528 of 1741/1741)
+        A ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:78313213-4d9f-4a06-bb1c-386538173139,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+        B ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:88ddc331-e6ee-48f6-a33f-8ab19a190679,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+      #735 mat (first difference at char 1525 of 1738/1738)
+        A ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:cfe2c741-7f46-41f8-a494-e8753ccb4431,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+        B ...sk:255,stencilZFail:7680,stencilZPass:7680,toneMapped:true,transparent:false,type:MeshStandardMaterial,userData:{progOwner:aircraft / floats / wheel well},uuid:ddf3226c-7de2-486f-9904-377472abd0eb,version:0,vertexColors:false,visible:true,wireframe:false,wireframeLinecap:round,wireframe
+DIAG DONE
