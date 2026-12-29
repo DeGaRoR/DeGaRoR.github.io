@@ -15,3 +15,8 @@ GATE STEERNEW: PASS
 GATE STEERNEW: PASS
 STEERNEW  PASS   409.9 s  [4 shards]
 == line 5 start 23:56:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+   line 5 exit 0 00:14:59
+GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev.html, the user's Cub; worker and inline)
+GATE DMGCRASHUI: PASS
+DMGCRASHUI PASS  1083.9 s
+== line 6 start 00:14:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH
