@@ -2526,6 +2526,9 @@ function* noseAutoGen(ctx, inv, bay, v, zFw, cache) {
   // objects' ids (a layer built again is new objects over the same numbers: TANK-TAIL 4's soup, kept) - the poses
   // (matSig's 1e-5) and the counts
   const key = BODY_SIG + '|' + noIds(S.sig) + ':' + S.n + '|' + noIds(CREW_PTS.sig || '') + ':' + CREW_PTS.n + '|' + gap.toFixed(3) + '|' + (v.room != null ? (+v.room).toFixed(3) : 'r') + '|' + EN.kind + '|' + vesselKey();
+  try { const hh = x => { const t = String(x); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h + ':' + t.length; };   // TANK-DIAG-9 (ci input only)
+    (window.__NOSEKEY = window.__NOSEKEY || []).push({ hit: NOSE_AUTO.has(key), parts: [BODY_SIG, noIds(S.sig), S.n, noIds(CREW_PTS.sig || ''), CREW_PTS.n, gap.toFixed(3), v.room, EN.kind, vesselKey()].map(hh),
+      sSeg: noIds(S.sig).split('|').map(hh), cSeg: noIds(CREW_PTS.sig || '').split('|').map(hh), inv: inv ? Array.from(inv.elements).map(x => +x.toFixed(9)) : null, keyH: hh(key) }); } catch (e) {}
   if (NOSE_AUTO.has(key)) return NOSE_AUTO.get(key);
   NOSE_KEY_LAST = key;
   const zOfA = a => zFw * FS - a;
