@@ -165,3 +165,91 @@ FLOWNBAKE PASS     0.2 s
 GATE BAY: PASS
 BAY       PASS     0.1 s
 == line 15 start 00:27:37: for n in 97 125 8 17 85 109 47; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 15 exit 0 01:04:52
+## DERIVED list:97
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:125
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:8
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:17
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:85
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:109
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:47
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-3, 01:04:52)
+OPENORDER PASS       4 40 rows;      4 PASS;
+DMGGEAR FAIL       1 FAIL;
+FLOATCG PASS       1 PASS;
+STORESPOT PASS       1 PASS;
+ENGHEADS-PAGE PASS       1 PASS;
+DMGCLUSTERS FAIL       1 FAIL;
+COVERBOOT PASS       1 PASS;
+PARKED PASS       1 PASS;
+MISSIONFEAS FAIL       1 FAIL (2);
+PROPCLEAR PASS       1 38 cards, each disc >= 0.1 m over the ground braked at rest;      1 PASS;
+PLAN PASS       1 PASS;
+TANKMOUNT PASS       1 PASS;
+RECDIVERGE PASS       1 PASS;
+GE PASS       1 PASS;
+ROOMMERGE PASS       1 PASS;
+FLOATSCLASSIC-WATER FAIL       1 FAIL;
+BENCHTORN PASS       1 PASS;
+PHYSPAGES PASS       1 PASS;
+NEWPLANE-BUILDS PASS       1 PASS;
+PETRELTRIM PASS       1 PASS;
+FREIGHT PASS       1 PASS;
+OBSTACLE PASS       1 PASS;
+METKIT PASS       1 PASS;
+SCENERYED PASS       1 PASS;
+HINGE PASS       1 PASS;
+GREENGRASS PASS       1 PASS;
+CTXRESTORE PASS       1 PASS;
+PANELGEAR PASS       1 PASS;
+ENERGY PASS       1 PASS;
+CLIP PASS       1 PASS;
+BATTPLACE PASS       1 PASS;
+STORYPACK PASS       1 PASS;
+GAMEPREM PASS       1 PASS;
+GRASSSIDES PASS       1 PASS;
+WORLDRENDER PASS       1 PASS;
+WINGSTRUCT PASS       1 PASS;
+FRAMES PASS       1 PASS;
+STABILATOR PASS       1 PASS;
+TREE PASS       1 PASS;
+LIVERY10 PASS       1 PASS;
+STORY PASS       1 PASS;
+IDLEPROP PASS       1 PASS;
+ATMO PASS       1 PASS;
+UILAYER PASS       1 PASS;
+CARDNAME PASS       1 PASS;
+STARTER PASS       1 PASS;
+HYPOT PASS       1 PASS;
+PATCHBOUNDS PASS       1 PASS;
+FADES PASS       1 PASS;
+CARS PASS       1 PASS;
+PWA PASS       1 PASS;
+GARAGEFIRST PASS       1 PASS;
+FLOWNBAKE PASS       1 PASS;
+AA PASS       1 PASS;
+SMALLFAR PASS       1 PASS;
+BAY PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:97 PASS
+list:125 PASS
+list:8 PASS
+list:17 PASS
+list:85 PASS
+list:109 PASS
+list:47 PASS
+REDS T29B 3 DONE 01:04:52: PASS 52 / FAIL 4 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
