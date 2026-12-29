@@ -399,32 +399,42 @@ lap('row 9');
     const shore = (spec, id, thr, v0, off) => {
       const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
       const W = gcWorld();
-      const a = W.aerodromes.find(q => q.id === id), st = C.siteOf(id), S = shoreOf(W, a);
+      const a = W.aerodromes.find(q => q.id === id), S = shoreOf(W, a);
       if (!S) return { err: 'no shore within 800 m of ' + id };
-      const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
-      C.placeStart(sim, a, st && st.stand ? st.stand : null, W.terrainH, def.refs);
-      // turned about its cg to head in (its nose: +x of the build, as placeStart's heading reads it), moved to `off` m off the shore
+      // placed as the game starts a hydro aeroplane on a water lane (sim_host place: placeAtAerodrome alone - no stance, no seat:
+      // ceilgrid-7 found placeStart with terrainH seating them on the sea bed 5-12 m down, the water throwing them out at 1e5 m/s)
+      const sim = C.makeSim(def, W); sim.reset(0);
+      C.placeAtAerodrome(sim, a);
+      // turned about its cg to head in (its nose: +x of the build, as placeAtAerodrome's heading reads it), moved to `off` m off the shore
       const c0 = sim.cgPos(), hd = Math.atan2(S.uz, S.ux), h0 = a.hdg || 0, dth = hd - h0, cs = Math.cos(dth), sn = Math.sin(dth);
       const tx = a.x + S.ux * (S.d - off), tz = a.z + S.uz * (S.d - off);
       for (let i = 0; i < sim.n; i++) { const dx = sim.p[i*3] - c0[0], dz = sim.p[i*3+2] - c0[2];
         sim.p[i*3] = tx + dx * cs - dz * sn; sim.p[i*3+2] = tz + dx * sn + dz * cs; sim.v[i*3] = v0 * S.ux; sim.v[i*3+1] = 0; sim.v[i*3+2] = v0 * S.uz; }
       Object.assign(sim.ctl, { thr, brake: 0 });
       if (thr > 0 && sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
-      const cg = []; let reads = 0, near = Infinity; const t = Date.now();
+      // the start ON the water: the cg's height over the surface there (ceilgrid-7: -12.4 m at mk_sea, -5.5 m at SEA)
+      const wl = typeof W.waterH === 'function' ? W.waterH(tx, tz) : 0, cgUp = sim.cgPos()[1] - (Number.isFinite(wl) ? wl : 0);
+      const cg = []; let reads = 0, near = Infinity, vmax = 0, thrown = -1; const t = Date.now();
       for (let k = 0; k < 900; k++) { sim.step(1 / 60); reads += sim.out.gndSampled || 0; const e = sim.cgPos(); cg.push(e[0], e[1], e[2]);
-        if (k % 10 === 9) for (let i = 0; i < sim.n; i++) { const g = sim.p[i*3+1] - W.terrainH(sim.p[i*3], sim.p[i*3+2]); if (g < near) near = g; } }
-      return { cg: Float64Array.from(cg), P: Float64Array.from(sim.p), reads, near, ms: Date.now() - t, shore: S.d };
+        if (k % 10 === 9) for (let i = 0; i < sim.n; i++) { const g = sim.p[i*3+1] - W.terrainH(sim.p[i*3], sim.p[i*3+2]); if (g < near) near = g; }
+        // a thrown aeroplane (a node over 150 m/s or not a number) ends the leg red here: its next frame's box would span kilometres
+        // and the ceiling's walk (grLatticeMax, up to 4096 m a side) took the gate past its cap (ceilgrid-4/6: 11e never ended)
+        for (let i = 0; i < sim.n; i++) { const s2 = sim.v[i*3] * sim.v[i*3] + sim.v[i*3+1] * sim.v[i*3+1] + sim.v[i*3+2] * sim.v[i*3+2]; if (!(s2 <= vmax * vmax)) vmax = Math.sqrt(s2); }
+        if (!(vmax <= 150)) { thrown = k; break; } }
+      return { cg: Float64Array.from(cg), P: Float64Array.from(sim.p), reads, near, ms: Date.now() - t, shore: S.d, cgUp, vmax, thrown };
     };
+    const sane = N => N.thrown < 0 && N.cgUp > -2 && N.cgUp < 3;
+    const saneTxt = N => `the cg ${N.cgUp.toFixed(2)} m over the water at the start (-2..3), the fastest node ${Number.isFinite(N.vmax) ? N.vmax.toFixed(1) : N.vmax} m/s (${N.thrown < 0 ? '<= 150' : 'THROWN at frame ' + N.thrown})`;
     for (const id of ['mk_sea', 'SEA']) for (const [name, spec, thr, v0, off] of [['the Petrel taxiing out onto the beach', PETREL, 0.33, 0, 35], ['the float Cub drifting into the shore', FLOATS, 0, 3, 20]]) {
       const N = shore(spec, id, thr, v0, off);
       if (N.err) { verdict(false, `11e ${id}: ${N.err}`); continue; }
       const X = ENV('FLYDIY_EXACT_GROUND', '1', () => shore(spec, id, thr, v0, off));   // (ceilgrid-4b: against the exact ground alone, 900 frames - A0's ask; the gate passed 3000 s)
-      verdict(same(N, X) && N.near < 0.3, `11e ${id}, ${name} (the shore ${N.shore} m from the lane), 900 frames: the bits of the exact ground (${same(N, X) ? "the same" : "DIFFER"}); the nodes came within ${N.near.toFixed(2)} m of the ground (< 0.3: the shore reached); ${N.reads} reads, ${N.ms} / ${X.ms} ms`);
+      verdict(sane(N) && same(N, X) && N.near < 0.3, `11e ${id}, ${name} (the shore ${N.shore} m from the lane), 900 frames: ${saneTxt(N)}; the bits of the exact ground (${same(N, X) ? "the same" : "DIFFER"}); the nodes came within ${N.near.toFixed(2)} m of the ground (< 0.3: the shore reached); ${N.reads} reads, ${N.ms} / ${X.ms} ms`);
     }
     // 12a THE SHARED WORLD'S CONTROL, after every run on it (rows 1-11e): a C172 standing at w17 and the Petrel onto the beach at mk_sea on
     // the shared world, each against a world of its own, to the bit
     { const S1 = run('w17', 600, false), F1 = FRESHW(() => run('w17', 600, false)), S2 = shore(PETREL, 'mk_sea', 0.33, 0, 35), F2 = FRESHW(() => shore(PETREL, 'mk_sea', 0.33, 0, 35));
-      verdict(same(S1, F1) && !S2.err && same(S2, F2), '12a SHARED WORLD: after every run on it, a C172 standing at w17 (' + (same(S1, F1) ? 'the same bits' : 'DIFFER') + ') and the Petrel onto the beach at mk_sea (' + (S2.err ? S2.err : same(S2, F2) ? 'the same bits' : 'DIFFER') + ') against a world of its own; ' + S1.ms + ' / ' + F1.ms + ' ms'); }
+      verdict(same(S1, F1) && !S2.err && sane(S2) && same(S2, F2),'12a SHARED WORLD: after every run on it, a C172 standing at w17 (' + (same(S1, F1) ? 'the same bits' : 'DIFFER') + ') and the Petrel onto the beach at mk_sea (' + (S2.err ? S2.err : same(S2, F2) ? 'the same bits' : 'DIFFER') + ') against a world of its own; ' + S1.ms + ' / ' + F1.ms + ' ms'); }
   }
 }
 // ---- 7 the source
