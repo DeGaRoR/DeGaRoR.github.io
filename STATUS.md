@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T23:59:11Z
+2026-12-29T23:59:47Z
 RUNNING: tv3def-W4 (A0 REDS, TV3 defaults, smoothness) since 23:59Z
-QUEUE PLACES: 1 evenpres-2 RUNNING since 23:58:26Z (A0 REDS, WS-847 row-2 fix, 3ebc3e9864, seconds) / 2 tv3def-W4 (A0 REDS, TV3 defaults, 7f1b2b9a8d, 19 lines, ~1.5-2 h) right after / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 tv3def-W4 RUNNING since 23:59Z (A0 REDS, TV3 defaults, 7f1b2b9a8d, 19 lines, ~1.5-2 h) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-deform-ws681h-rc-a DONE 12:48Z (A0 REDS, Deform H on the RC part A): STANDYIELD NO VERDICT (1800 s cap; -> ws681h-sy4); damage gates 17 PASS / 7 FAIL; DMGCERT, COMMITHYGIENE, ARMLOAD, FLATPOST PASS; JOINPARITY FAIL (the 3 base rogues) (d6826d5cee)
 ws681h-sy4 DONE 13:14Z (A0 REDS, STANDYIELD in 4 shards): COMMITHYGIENE PASS, build 0, STANDYIELD PASS (4 shards, 1506 s); run.sh exit 1 though its summary says DONE ALL PASS (c285625e22)
 deform-gwhy-2 DONE 14:09Z (A0 REDS, Deform analysis): DONE, builds 0/0, plain and diag rc 0, all 4 end hashes SAME (f6b9c90bd1)
 deform-cutms-2 DONE 14:15Z (A0 REDS, Deform analysis): DONE, builds 0/0, 3 runs rc 0 (35eaa8aba3)
@@ -56,3 +55,4 @@ floatcraft-1 DONE 17:17Z (A0 REDS gap job): build 0; FLOATBITS 27,58 exit 1, GAT
 known-rec-1 DONE 20:52Z (A0 REDS, recording run): build 0; SAMEBITS --only SAVED list:11 FAIL (BUILT, edVessel shell), list:95 FAIL (BUILT, export energy.vessels lv), list:109 PASS (68ea353212)
 c30tv-W4 DROPPED 23:51Z (A0 REDS: moved to another worker; never started here, 0 lines)
 evenpres-1 DONE 23:52Z (A0 REDS, WS-847): node --check 0; SELFTEST FAIL (1) - must PASS: 'NEGATIVE for row 2 ... row 2 goes GREEN'; gate + run_gates EVENPRES FAIL as expected (d62bf0b3d6)
+evenpres-2 DONE 23:59Z (A0 REDS, WS-847 row-2 fix): see summary (15e531b67f)
