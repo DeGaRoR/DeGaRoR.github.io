@@ -23327,7 +23327,9 @@
       stats() { return { on: this.on, parts: this.list.length, tested: this.last.tested, hidden: this.last.hidden, dropped: this.list.filter(e => e.gone).length }; } };
   })();
   if (typeof window !== 'undefined') window.SEAT_CULL = SEAT_CULL;
-  const scM = new THREE.Matrix4(), scV = new THREE.Vector3(), scP = [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()];
+  // (scP made on first use - REDS 29 Dec, UISMOKE on Brutus-5 candidate 1: the smoke page's three stub has no Vector4, and a top-level
+  //  allocation of one stopped the page there; the four frustum planes are only needed once the cockpit view culls)
+  const scM = new THREE.Matrix4(), scV = new THREE.Vector3(); let scP = null;
   function seatCullList(m) {
     const written = new Set();
     for (const r of m.rigs || []) if (r.posAttr) written.add(r.posAttr);
@@ -23354,6 +23356,7 @@
     camera.updateMatrixWorld(); m.grp.updateMatrixWorld(true);
     scM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse.copy(camera.matrixWorld).invert());
     const e = scM.elements;   // (column-major: row r is e[r], e[4 + r], e[8 + r], e[12 + r])
+    if (!scP) scP = [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()];
     for (let i = 0; i < 4; i++) { const r = i >> 1, s = i & 1 ? -1 : 1; scP[i].set(e[3] + s * e[r], e[7] + s * e[4 + r], e[11] + s * e[8 + r], e[15] + s * e[12 + r]); }
     const G = 0.05;
     for (const E of S.list) {
