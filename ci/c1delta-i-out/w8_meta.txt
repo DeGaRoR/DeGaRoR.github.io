@@ -4,3 +4,4 @@ cmd (worktree root): bash ci/c1delta-i/run.sh "$PWD/ci/c1delta-i-out"
 on b655783814; TOW, 3 shards one at a time (up to 90 min); build never committed
 W8: nothing else of W8's runs beside this job (savecyc-1-6 ended 23:0xZ 28 Dec); this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
 W8 note: TOW runs whole as listed (its 3 shards one at a time, shardAlone, by run_gates itself); its PERF row compares two timings in the same process (with the line vs without: b < 1.5 a + 0.3 ms) - a relative timing, not an absolute wall-clock limit, so it was not skipped; read a PERF red as box-dependent
+end 2026-12-29T09:06:28Z; run.sh exit 0
