@@ -1,2 +1,7 @@
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
+NEWPLANE | exit 0 | 67 s | GATE NEWPLANE: PASS;
+STORY | exit 0 | 3 s | GATE STORY: PASS;
+STORAGE | exit 0 | 1 s | GATE STORAGE: PASS;
+BOOT | exit 0 | 1 s | GATE BOOT: PASS;
+EXTRA | exit 0

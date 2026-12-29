@@ -1,8 +1,19 @@
-RUNNING tv2ws834 on WORKER-4, 07:48Z; run.sh's summary so far (ci/tv2ws834-out/summary.txt):
-RUNNING tv2ws834
+run.sh exit 0; its summary word for word (also ci/tv2ws834-out/summary.txt):
+DONE ALL PASS tv2ws834
 JOB tv2ws834
 HEAD 846919a891c58c18fc6cc13bae0f087041659b4f
 node v22.23.5 nproc 4 start 2026-12-29T07:48:20Z
+end 2026-12-29T07:49:37Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+NEWPLANE | exit 0 | 67 s | GATE NEWPLANE: PASS;
+STORY | exit 0 | 3 s | GATE STORY: PASS;
+STORAGE | exit 0 | 1 s | GATE STORAGE: PASS;
+BOOT | exit 0 | 1 s | GATE BOOT: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+design_flow.js OK
+_newplane_check.js OK
+_story_check.js OK
