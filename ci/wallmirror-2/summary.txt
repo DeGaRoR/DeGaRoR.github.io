@@ -1,1 +1,7 @@
-QUEUED wallmirror-2 on WORKER-8 (2026-12-26T21:54:28Z): not dropped, HELD. A0 REDS put Brutus-4's items first: reds-rrf-3 (running), reds-plk-3, seedfix-2-cloud, then GROUND-CEIL-2 (A0 asked this worker to stay free for it). Order after those: wallguard-p2, wallmirror-2, ws546-1. Earlier time guesses no longer hold.
+RUNNING wallmirror-2 (WORKER-8, from * Planes · fleet fixes): claude/ci-input-wallmirror-2, HEAD 0c1610dc0b71908e2061b3d859040e1c2e127193 (want 0c1610dc0b71908e2061b3d859040e1c2e127193); from flyDiy/: WM_SIZED=1 WM_CASES=trunk-0 bash ci_input/wallmirror/job.sh /tmp/wm2s, then WM_CASES=trunk-0 bash ci_input/wallmirror/job.sh /tmp/wm2u; sized/ and unsized/ beside this
+
+== sized (/tmp/wm2s/summary.txt)
+(not yet)
+
+== unsized (/tmp/wm2u/summary.txt)
+(not yet)
