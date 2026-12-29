@@ -59,7 +59,7 @@ It writes:
 ## How a fitting session used it (moved here from REF_MATCH.md section 13 on 24 Dec 2026, word for word)
 
 crew_cut checks the cockpit of ANY card through the load chain; it stays when the 3D-reference fitting tools were retired
-(archive/2026-12-24-retired/). GATE CREWSKIN holds its poke rule in node.
+(archive/2026-12-24-retired/). Until GATE CREWSKIN returns (brutus-1 reverted it), `check.sh` is the only check of the poke rule.
 
 ### The cockpit, checked with the pilot in it (16 Nov 2026, the LS4)
 
