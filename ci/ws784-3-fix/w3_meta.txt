@@ -2,3 +2,4 @@
 21:20:54 cmd from flyDiy/: bash ci_input/ws784/job.sh ../ci/ws784-3-fix fix (read first: build never committed; 16 gates --jobs=1 under timeout 4000, FLOATBITS under 30000 (4 shards in a row); tools/_derived_check.js --planes (11 floatplanes) under timeout 9000)
 22:57:09 PAUSED after FLOATBITS (A0 REDS 22:55Z, the release deadline: t29b-1 first): 'FLOATBITS 1 GATE FLOATBITS: FAIL'; own process groups killed (wrapper 19275, the next gate's group 29578, its partial FLOATCG log dropped); worktree KEPT built for the resume: the other 15 gates + DERIVED after t29b-1
 02:39:14 RESUME in the kept worktree, HEAD a93a0d45be33f5dd2b99d8549133ad1867b2a6f7 (the build of 21:20Z: build 0); tree: 0 tracked source paths changed
+04:49:27 resume exit 0; tracked source changed: 0
