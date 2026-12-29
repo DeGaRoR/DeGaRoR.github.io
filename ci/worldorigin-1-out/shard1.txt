@@ -1,1 +1,14 @@
 == GATE WORLDORIGIN: no world-space vertex rounds at the far strips (WS-794) [shard 1/3] ==
+  (the C172-home: 297 s, exit 0)
+  ok   the C172 at home: idling in the chase view, 600 pictures, no page error (live true, 600 pictures, errors [], 637 m from the origin)
+  ok   the C172 at home, 5 m ahead: the f32 wobble 0.00285 / 0.0076 / 0.0104 px (med / p95 / max) <= 0.05 (the true step 0.000636 px p95)
+  ok   the C172 at home, 20 m ahead: the f32 wobble 0.000387 / 0.000778 / 0.00107 px (med / p95 / max) <= 0.02 (the true step 0.000245 px p95)
+  ok   the C172 at home, 100 m ahead: the f32 wobble 0.0000937 / 0.000199 / 0.000293 px (med / p95 / max) <= 0.01 (the true step 0.000394 px p95)
+  (the C172-w7: 305 s, exit 0)
+  ok   the C172 at w7: idling in the chase view, 600 pictures, no page error (live true, 600 pictures, errors [], 24020 m from the origin)
+  ok   the C172 at w7, 5 m ahead: the f32 wobble 0.0187 / 0.235 / 0.467 px (med / p95 / max) <= 0.6 (the true step 0.0153 px p95)
+  ok   the C172 at w7, 20 m ahead: the f32 wobble 0.00199 / 0.0618 / 0.124 px (med / p95 / max) <= 0.15 (the true step 0.00226 px p95)
+  ok   the C172 at w7, 100 m ahead: the f32 wobble 0.0006 / 0.0127 / 0.0254 px (med / p95 / max) <= 0.04 (the true step 0.000637 px p95)
+  8/8 checks
+GATE WORLDORIGIN: PASS
+SHARD 1/3: 1 of 3 heavy jobs

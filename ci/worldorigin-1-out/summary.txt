@@ -3,3 +3,4 @@ RUNNING worldorigin-1
 CHECK | exit 0 | 0 s
 BUILD | exit 0 | 3 s
 SHARD0 | exit 1 | 258 s
+SHARD1 | exit 0 | 602 s

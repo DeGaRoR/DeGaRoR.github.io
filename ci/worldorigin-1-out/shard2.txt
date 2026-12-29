@@ -1,0 +1,1 @@
+== GATE WORLDORIGIN: no world-space vertex rounds at the far strips (WS-794) [shard 2/3] ==
