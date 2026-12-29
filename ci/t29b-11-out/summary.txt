@@ -19,3 +19,7 @@ GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.ht
 GATE DMGPAGEW: PASS
 DMGPAGEW  PASS   264.2 s
 == line 6 start 04:23:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLYTANK
+   line 6 exit 0 04:32:42
+GATE FLYTANK: PASS
+FLYTANK   PASS   555.3 s
+== line 7 start 04:32:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGERES
