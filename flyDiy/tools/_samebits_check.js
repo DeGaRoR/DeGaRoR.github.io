@@ -11,8 +11,9 @@
 //   SAVED    the card's save s0 opened again saves s1 = s0, field by field to the bit (s1 = s0, never only s2 = s1: a card
 //            that settles once is a red), and the reopened page's fingerprint and floor are the session's
 //   ANCHOR   (a nose leg the anchor row applies to: CAGE_GEAR.noseCowl) the row put on the cowl by its own control
-//            (#p_s2Anchor): the floor and the save are a fresh open's (the card with s2Anchor 1), and that save opened again
-//            gives itself back
+//            (#p_s2Anchor): the floor is a fresh open's (the card with s2Anchor 1), and the session's save opened again gives
+//            itself back - floor and save. (Not "the save a fresh open's": the card with s2Anchor 1 is another input than the
+//            session's save - a card's own fields, not the save's - and the measure is the stance's: floor-diag-5, W9.)
 //   GEAR     (the core cards, and every noseCowl card) the nose or tail station's drop (#p_s2Drop, else #p_s1Drop) +0.05 by
 //            its own range: the floor is the one its save stands on when opened, and that save gives itself back
 // --selftest: the Cherokee (list:109) with each mutant must go red on its row, and plain must pass:
@@ -167,11 +168,11 @@ else (async () => {
       await boot(txt); const how = anchorUi(); await wait(WAIT);
       const flU = FLOOR(), sU = saved();
       const cF = JSON.parse(txt); cF.spec.cage = Object.assign({}, cF.spec.cage, { s2Anchor: 1 });
-      await boot(JSON.stringify(cF)); const flF = FLOOR(), sF = saved(), dUF = cdiff(sF, sU, '', []);
+      await boot(JSON.stringify(cF)); const flF = FLOOR();
       ok(sameF(flU, flF), 'ANCHOR', 'on the cowl by ' + how + ': the floor a fresh open\'s ' + JSON.stringify(flU) + (sameF(flU, flF) ? '' : ' / ' + JSON.stringify(flF)));
-      ok(!dUF.length, 'ANCHOR', 'the save a fresh open\'s' + (dUF.length ? ' | ' + first(dUF) : ''));
-      await boot(withSpec(txt, sU)); const dR = cdiff(sU, saved(), '', []);
-      ok(!dR.length, 'ANCHOR', 'that save opened again gives itself back' + (dR.length ? ' | ' + first(dR) : ''));
+      await boot(withSpec(txt, sU)); const flR = FLOOR(), dR = cdiff(sU, saved(), '', []);
+      ok(sameF(flU, flR), 'ANCHOR', 'the session\'s save opened again stands on the session\'s floor' + (sameF(flU, flR) ? '' : ' | ' + JSON.stringify(flU) + ' / ' + JSON.stringify(flR)));
+      ok(!dR.length, 'ANCHOR', 'the session\'s save opened again gives itself back' + (dR.length ? ' | ' + first(dR) : ''));
     } else log('ANCHOR: no nose leg the anchor row applies to');
     // GEAR
     if (STANCE_ALL || noseCowl) {
