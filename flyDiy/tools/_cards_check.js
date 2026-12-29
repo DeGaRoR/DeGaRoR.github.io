@@ -55,7 +55,7 @@ const check = (ok, label, extra) => {
 // ---- THE ALLOW-LIST: user-opened panels, each with its reason (a key is matched against the rule's selector) ---------
 const ALLOW = {
   '#ctlPanel': 'controls.css: the controls panel - the player opens it; a document, not a result',
-  '#welcome': 'welcome.js: the first-launch screen - before any aeroplane exists',
+  // ('#welcome' left the list with WS-833: the main menu's card is centred by its own auto margins now, not by a centring host)
   'music.js#musicCredits': 'audio/music.js: the music & sound credits - opened from the sound menu',
   '#flReticle': 'flight.css: the 10 px aiming reticle - the centre IS its meaning, not a card',
   // HB-FLY ALLOW (A0 27 Dec; THE USER'S YES, 28 Dec about 01:30, passed on word for word by A0: asked whether the plane drawing on the
