@@ -19,8 +19,10 @@ const OUT = opt('out', 'ws828_out'), REPS = +opt('reps', 4), W = 560, H = 931;
 // (ws828-4) the views of the lane (its own camera, the page's lens): d m from the centre, h m over the sheet, az radians - grazing far to near
 const VIEWS = [];
 for (const az of [0.3, 1.9, 3.6]) for (const [d, h] of [[600, 3], [300, 2], [150, 1.5], [80, 6], [40, 25]]) VIEWS.push({ d, h, az });
+// (the key of a view; the page's own camera is not a view here: in the cloud it taxis far from the lane)
 const PH = 'profile=phone&testflight=1&gfx=laptop&pscale=0.5', DK = 'profile=phone&testflight=1&gfx=gamer&pscale=1';
 const ARMS = { phone_old: PH + '&labband=0', phone_fix: PH, desk_old: DK + '&labband=0', desk_fix: DK };
+for (const k in ARMS) ARMS[k] += '&keepframe=1';   // (ws828-5: the canvas keeps the frame we read)
 const LIST = opt('arms', 'phone_old,phone_fix,desk_old,desk_fix').split(',').filter(a => ARMS[a]);
 const ROOT = path.resolve(__dirname, '..', '..'), PORT = 8600 + (process.pid % 300), CDP = 9600 + (process.pid % 300);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png',
@@ -33,29 +35,35 @@ if (!CHROME) { console.error('ws828_lane: no Chrome'); process.exit(2); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const getJSON = url => new Promise((res, rej) => { http.get(url, r => { let b = ''; r.on('data', d => b += d); r.on('end', () => { try { res(JSON.parse(b)); } catch (e) { rej(e); } }); }).on('error', rej); });
 // the page's half: the specks of one frame (the sheet alone, the page's camera), and where the aeroplane is
-const PAGE = `(() => { const R = window.FLYDIY_RENDERER; if (!R || window.__ws828) return !!R; window.__ws828 = { s: null, c: null };
-  const r0 = R.render; R.render = function (s, c) { if (s && s.getObjectByName && s.getObjectByName('field:water')) { window.__ws828.s = s; window.__ws828.c = c; } return r0.apply(this, arguments); };
-  window.__ws828specks = (V, shot) => new Promise(done => requestAnimationFrame(() => { const S = window.__ws828; if (!S.s) return done({ err: 'no scene with field:water' });
-    const s = S.s, wm = s.getObjectByName('field:water'), keep = new Set(); for (let o = wm; o; o = o.parent) keep.add(o);
-    // (ws828-4, REDS 29 Dec: the flight never framed the lane in the cloud) A VIEW OF THE LANE: the page's camera cloned and stood V.d m from the
-    // lane's centre at V.az, V.h m over it, looking at the centre - the grazing views where two coplanar quads fight; no view = the page's own
-    let c = S.c; if (V) { if (!wm.geometry.boundingBox) wm.geometry.computeBoundingBox(); const b = wm.geometry.boundingBox.clone().applyMatrix4(wm.matrixWorld);
-      const cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2, cy = b.max.y; c = S.c.clone();
-      c.position.set(cx + V.d * Math.cos(V.az), cy + V.h, cz + V.d * Math.sin(V.az)); c.up.set(0, 1, 0); c.lookAt(cx, cy, cz); c.updateMatrixWorld(true); }   // (the lens as cloned: no updateProjectionMatrix - the page may build its own, the reversed buffer)
+// (ws828-5, REDS 29 Dec: ws828-3l and -4l read 0 lane pixels in EVERY sample - the sheet drawn by hand onto the canvas and read back with
+// gl.readPixels never reached what was read) THE SHEET ALONE THROUGH THE PAGE'S OWN FRAME: the hook swaps, for ONE frame of the page, the
+// scene pass's camera for a view's (the page's camera cloned and stood over the lane; no view = the page's own) and hides everything but the
+// lane's chain; the page draws and presents that frame itself (its AA, its depth: reversed or logarithmic), and the canvas - kept by
+// ?keepframe=1 (preserveDrawingBuffer) - is read after it through a 2D canvas. A view that shows under 50 lane pixels gives no verdict.
+const PAGE = `(() => { const R = window.FLYDIY_RENDERER; if (!R || window.__ws828) return !!R; const S = window.__ws828 = { s: null, c: null, want: null, got: 0 };
+  const r0 = R.render; R.render = function (s, c) { const isF = s && s.getObjectByName && s.getObjectByName('field:water'); if (isF) { S.s = s; S.c = c; }
+    if (!isF || !S.want || S.want.done) return r0.apply(this, arguments);
+    const W8 = S.want, wm = s.getObjectByName('field:water'), keep = new Set(); for (let o = wm; o; o = o.parent) keep.add(o);
+    let cam = c; if (W8.V) { if (!wm.geometry.boundingBox) wm.geometry.computeBoundingBox(); const b = wm.geometry.boundingBox.clone().applyMatrix4(wm.matrixWorld);
+      const cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2, cy = b.max.y, V = W8.V; cam = c.clone();
+      cam.position.set(cx + V.d * Math.cos(V.az), cy + V.h, cz + V.d * Math.sin(V.az)); cam.up.set(0, 1, 0); cam.lookAt(cx, cy, cz); cam.updateMatrixWorld(true); }
     const was = []; s.traverse(o => { if (!keep.has(o) && o.parent && keep.has(o.parent) && o.visible) { o.visible = false; was.push(o); } });
-    const bg = s.background, fog = s.fog, ac = R.autoClear, rt = R.getRenderTarget(); s.background = null; s.fog = null; R.autoClear = true; R.setRenderTarget(null);
-    const cc = { r: 0, g: 0, b: 0, isColor: true, copy(k) { this.r = k.r; this.g = k.g; this.b = k.b; return this; } }; R.getClearColor(cc); const ca = R.getClearAlpha();
-    R.setClearColor(0x000000, 1); let px = null, w = 0, h = 0;
-    try { r0.call(R, s, c); const gl = R.getContext(); w = gl.drawingBufferWidth; h = gl.drawingBufferHeight; px = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); }
-    finally { for (const o of was) o.visible = true; s.background = bg; s.fog = fog; R.autoClear = ac; R.setRenderTarget(rt); R.setClearColor(cc, ca); }
+    const bg = s.background, fog = s.fog; s.background = null; s.fog = null;
+    const cc = { r: 0, g: 0, b: 0, isColor: true, copy(k) { this.r = k.r; this.g = k.g; this.b = k.b; return this; } }; R.getClearColor(cc); const ca = R.getClearAlpha(); R.setClearColor(0x000000, 1);
+    try { return r0.call(this, s, cam); } finally { for (const o of was) o.visible = true; s.background = bg; s.fog = fog; R.setClearColor(cc, ca); W8.done = true; S.got++; } };
+  const raf = () => new Promise(r => requestAnimationFrame(() => r()));
+  window.__ws828specks = async (V, shot) => { if (!S.s) return { err: 'no scene with field:water' };
+    S.want = { V, done: false }; for (let k = 0; k < 60 && !S.want.done; k++) await raf();   // the page's next frame of the field, drawn our way
+    if (!S.want.done) { S.want = null; return { err: 'no field frame in 60 refreshes' }; }
+    await raf();   // (presented: the canvas holds it, preserveDrawingBuffer)
+    const cv = R.domElement, w = cv.width, h = cv.height, c2 = document.createElement('canvas'); c2.width = w; c2.height = h;
+    const g = c2.getContext('2d', { willReadFrequently: true }); g.drawImage(cv, 0, 0); const px = g.getImageData(0, 0, w, h).data; S.want = null;
     const L = new Float32Array(w * h), lv = []; for (let i = 0; i < w * h; i++) { const l = 0.3 * px[4 * i] + 0.59 * px[4 * i + 1] + 0.11 * px[4 * i + 2]; L[i] = l; if (l > 8) lv.push(l); }
-    if (lv.length < 50) return done({ w, h, lane: lv.length, specks: 0 });
+    const png = shot ? c2.toDataURL('image/png') : null;
+    if (lv.length < 50) return { w, h, lane: lv.length, specks: null, png, why: 'under 50 lane pixels: no verdict from this view' };
     lv.sort((a, b) => a - b); const med = lv[lv.length >> 1]; let sp = 0;
     for (let y = 0; y < h; y++) for (let x = 2; x < w - 2; x++) { const i = y * w + x; if (L[i] > 8 && L[i] < 0.8 * med && L[i - 2] > 0.9 * med && L[i + 2] > 0.9 * med) sp++; }
-    const p = window.FLYDIY_SIM && window.FLYDIY_SIM.cgPos ? window.FLYDIY_SIM.cgPos() : null; let png = null;
-    if (shot) try { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'), im = g.createImageData(w, h);
-      for (let yy = 0; yy < h; yy++) im.data.set(px.subarray((h - 1 - yy) * w * 4, (h - yy) * w * 4), yy * w * 4); g.putImageData(im, 0, 0); png = cv.toDataURL('image/png'); } catch (e) {}
-    done({ w, h, lane: lv.length, med: Math.round(med), specks: sp, y: p ? +p[1].toFixed(1) : null, png }); }));
+    return { w, h, lane: lv.length, med: Math.round(med), specks: sp, png }; };
   return true; })()`;
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); const res = { when: new Date().toISOString(), size: [W, H], arms: {} };
@@ -89,7 +97,9 @@ const PAGE = `(() => { const R = window.FLYDIY_RENDERER; if (!R || window.__ws82
         if (shot && A.shots.length < 9) { const f = arm + '_' + key.replace(/\./g, '_') + '.png'; fs.writeFileSync(path.join(OUT, f), Buffer.from(shot.split(',')[1], 'base64')); A.shots.push(f); } }
       { const s = await cmd('Page.captureScreenshot', { format: 'png' }); const f = arm + '_page.png'; fs.writeFileSync(path.join(OUT, f), Buffer.from(s.result.data, 'base64')); A.shots.push(f); }
       const sp = Object.values(A.views || {}).flatMap(v => v.specks).filter(v => typeof v === 'number').sort((a, b) => a - b);
-      A.summary = { n: sp.length, median: sp.length ? sp[sp.length >> 1] : null, max: sp.length ? sp[sp.length - 1] : null, framesWithSpecks: sp.filter(v => v > 0).length };
+      const seen = Object.values(A.views || {}).filter(v => v.lane >= 50).length;
+      A.summary = { n: sp.length, median: sp.length ? sp[sp.length >> 1] : null, max: sp.length ? sp[sp.length - 1] : null, framesWithSpecks: sp.filter(v => v > 0).length, viewsWithLane: seen, views: Object.keys(A.views || {}).length };
+      if (!seen) A.notes.push('NO VIEW DREW THE LANE: this arm says nothing');
       ws.close();
     } catch (e) { A.notes.push('arm failed: ' + e.message); }
     try { ch.kill(); } catch (e) {} await sleep(1500);
@@ -97,5 +107,7 @@ const PAGE = `(() => { const R = window.FLYDIY_RENDERER; if (!R || window.__ws82
     for (const k in (A.views || {})) console.log('  ' + arm + ' ' + k + ' lane px ' + A.views[k].lane + ' specks ' + JSON.stringify(A.views[k].specks));
   }
   fs.writeFileSync(path.join(OUT, 'ws828.json'), JSON.stringify(res, null, 1)); srv.close();
-  console.log('ws828_lane: wrote ' + path.join(OUT, 'ws828.json')); process.exit(0);
+  const blind = LIST.filter(a => !(res.arms[a].summary && res.arms[a].summary.viewsWithLane > 0));
+  console.log('ws828_lane: wrote ' + path.join(OUT, 'ws828.json') + (blind.length ? ' - BLIND ARMS (no view drew the lane: no verdict): ' + blind.join(',') : ''));
+  process.exit(blind.length ? 3 : 0);
 })().catch(e => { console.error('ws828_lane: ' + e.message); srv.close(); process.exit(1); });
