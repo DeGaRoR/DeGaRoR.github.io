@@ -88,3 +88,13 @@ STEPS w1: median 5.266 ms a step over 5 rounds of 900 (min 5.183, max 5.911; 5.2
 STEPS w8: median 8.656 ms a step over 5 rounds of 900 (min 8.067, max 9.086; 8.66 9.09 8.79 8.07 8.33)
 STEPS w20: median 8.031 ms a step over 5 rounds of 900 (min 7.427, max 8.101; 8.10 8.06 8.03 8.00 7.43)
 STEPS w1: median 5.930 ms a step over 5 rounds of 900 (min 5.845, max 6.225; 6.22 5.88 5.85 6.12 5.93)
+== PROFILE A w8,w1 (exit 0)
+== w8: 900 steps, 7.00 ms a step (wall, profiler on), 6.99 ms a step sampled
+    0.352 ms/step  roadDistNear flight_core.js:11130
+== w1: 900 steps, 5.75 ms a step (wall, profiler on), 5.74 ms a step sampled
+    0.037 ms/step  giveWay flight_core.js:5707
+== w8 - w1, ms a step (the largest first)
+    0.352  (0.352 / 0.000)  roadDistNear flight_core.js:11130
+    0.029  (0.029 / 0.000)  roadDist flight_core.js:11093
+    0.015  (0.015 / 0.000)  regSurf flight_core.js:5651
+    0.014  (0.014 / 0.000)  regList flight_core.js:5632
