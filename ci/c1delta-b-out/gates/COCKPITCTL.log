@@ -1,0 +1,73 @@
+=== COCKPITCTL ===
+A. the picks (app.js, the join)
+  ok    the ctlMove pick: its regex and its key, as app.js writes them
+  ok    every lever the hand should take is a pick, with its own key (engines 2-4, the blue handle); nothing else
+  ok    the static controls' grips (data.ctlSpots) become unseen pick pads with their key
+  ok    the join carries CAGE_CREW.spots into the payload (no row when there is none: old payloads as they were)
+B. the picks fire their actions (cockpit.js, input.js)
+  ok    engine levers untouched: every engine on the main throttle | [1,1,1,1]
+  ok    engine 2's lever: a click takes hold of it
+  ok    engine 2's lever dragged back half way: ctl.eng[1].thr 0.5, engine 1 still the main throttle's | [1,0.5,1,1]
+  ok    engine 4's lever dragged to idle: ctl.eng[3].thr 0, engines 2 and 3 as they were | [1,0.5,1,0]
+  ok    the blue handle: a click a fifth out | 0.2
+  ok    the blue handle: five clicks full out, the sixth back in | 1 -> 0
+  ok    the blue handle dragged 90 px up: 0.6 out, and ctl.airbrake carries it | 0.6
+  ok    the hand brake lever: a click sets the parking brake
+  ok    the hand brake lever: ...and the frame holds the mains (ctl.brake 1) | 1
+  ok    the hand brake lever: a second click releases it
+  ok    a fuel build: the selector at OFF stops the engine (the valve, as before)
+  ok    a battery build: the fuel selector's key does nothing (no valve) | did false, fuel 3 -> 3
+  ok    a battery build: a selector at OFF never stops the motor | []
+E. the options' knobs fire the keys' steps (cockpit.js, input.js, the linkage, the solver)
+  ok    the water rudders' knob: AUTO -> UP (ctl.wr 0) | 0
+  ok    the water rudders' knob again: DOWN (ctl.wr 1) | 1
+  ok    the tailwheel lock's knob: unlocked (ctl.twLock 0) | 0
+  ok    the water dump's knob: open (ctl.dump 1) | 1
+  ok    the emergency extension's knob: blown down (ctl.gearEmg 1, the handle DOWN) | {"gearEmg":1,"gear":1}
+  ok    the tow release's knob: the towRelease step fires
+  ok    a fixed gear: the emergency step writes nothing (no gear key, none given) | ["thr","brake","eng","airbrake","de","da","dr","brakeD","wr","twLock","flap"]
+  ok    the emergency extension has its own key (Digit5, no other action on it)
+  ok    the tow release is a bindable step
+  ok    the page lets go of the tow line on the towRelease step (app.js)
+  ok    the linkage carries the knobs' readings (wrDown, twFree, dump, gearEmg) | [1,1,1,1,0,0]
+  ok    the solver blows the gear down on ctl.gearEmg (and a reset clears it)
+C. the brakes' counterpart (brakeModel)
+  ok    the headless layers load (the crew and the panel included)
+  ok    a pure hull (s1On 0) brakes nothing
+  ok    plain floats brake nothing
+  ok    a wheeled hull, amphibious floats, a landplane (and one with no rows) and a car keep their brakes
+  ok    brakes off on the mains stay off
+D. the cards as built
+  ok    the Cub (fuel): its fuel selector | 1
+  ok    the Cub (disc brakes): its parking brake knob | 1
+  ok    the Electric trainer (a battery build): no fuel selector | 0
+  ok    the Archaeopteryx-alike (a battery build): no fuel selector | 0
+  ok    Boat lab: Aft blade pusher (a pure hull): no parking brake knob (no wheels to brake) | 0
+  ok    the C172 on plain floats: no parking brake knob (no wheels to brake) | 0
+  ok    the PC-6 on amphibious Wiplines: its parking brake knob (wheels in the floats) | 1
+  ok    the Cub with the hand lever (brkCtl 2): its grip published (CAGE_CREW.spots hbrake), in the cabin | spot 0.000 m off the crew
+  ok    the DC-3-alike: its second engine lever (the pick regex takes it) | 1
+  ok    the LS4-alike (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow ["tacho","vsi","volts","clock","com"]
+  ok    the LS4-alike (the sailplane's drum, the blue handle's brake): no parking brake knob | 0
+  ok    the Risen (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow []
+  ok    the Cub (none of the options): no option knob | []
+  ok    the C172 on floats: the water rudders' knob | 1
+  ok    the DC-3-alike (a lockable tailwheel): the tailwheel lock's knob | 1
+  ok    the LS4-alike (water ballast): the water dump's knob | 1
+  ok    the Risen (retracts): the emergency extension's knob | 1
+  ok    the C172 with its console, rows absent: the old 21 cm box | 0.21
+  ok    the console fitted to the cabin (conFit 1): its own width (12-45 cm), or none where the seats leave under 15 cm | gap 0.050, box none
+  ok    a width set outright (conW 0.30) draws the box at that width, fitted or not | 0.300
+  (no fitted box between these seats: the flap lever on the console is checked on conW 0.30)
+  ok    the flap lever on the console (flapCon 1): its pin on the box's top | pin -0.166, top -0.206
+  ok    the Cub switched to a battery: no fuel selector; switched back to fuel: the selector again | battery 0, fuel 1
+  ok    the garage's energy row builds the cage again after its commit (the cockpit follows the kind)
+  ok    a size row (trimS 1.5) grows the trim wheel by half | 1.500
+  (cards built in 149 s)
+GATE COCKPITCTL: PASS
+
+──────── summary ────────
+COCKPITCTL PASS   149.8 s
+total            149.8 s
+
+BATTERY: PASS
