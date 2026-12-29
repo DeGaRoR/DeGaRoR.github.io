@@ -304,7 +304,7 @@ html.phone .bKeyR i { display:inline; margin-left:6px; }
 #bReport { position:fixed; z-index:61; top:var(--bx-top, 72px);
   left:var(--bx-left, calc(var(--ws-left, 0px) + 18px)); right:var(--bx-right, calc(var(--ws-right, 0px) + 18px));
   max-width:940px; margin:0 auto; box-sizing:border-box;
-  max-height:calc(100vh - var(--bx-top, 72px) - 120px); overflow-y:auto;
+  max-height:calc(100vh - var(--bx-top, 72px) - 120px); max-height:calc(100dvh - var(--bx-top, 72px) - 120px); overflow-y:auto;
   background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:14px;
   box-shadow:0 18px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,248,236,.05);
   color:var(--ed-ink); font:400 12px/1.45 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;

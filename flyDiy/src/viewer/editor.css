@@ -866,7 +866,7 @@ body.mode-ws.info-off #edInfoTab { display:flex; }
      inaccessible"). The bar sits 18 px down and the name is ~34 px tall, so
      this is the estate left under the menu on a short window; past it the
      verbs scroll rather than fall off the bottom. */
-  max-height:calc(100vh - 90px); overflow-y:auto; }
+  max-height:calc(100vh - 90px); max-height:calc(100dvh - 90px); overflow-y:auto; }
 
 #edFleet #edShelf[hidden] { display:none; }
 
@@ -1510,7 +1510,7 @@ body.shot #c { margin-left:0 !important; width:100% !important; cursor:grab; }
    element stay for GATE VIEW, the rigs and the gates' stub DOM */
 #edBotBar { display:none !important; }
 /* THE TOP BAR'S CARD (G3722): the explode slider - the rail flyout's plate, fixed under its button, a FLYDIY_DRAG card */
-#edPopCard { position:fixed; z-index:58; width:280px; max-width:calc(100vw - 16px); max-height:calc(100vh - 80px); overflow-y:auto;
+#edPopCard { position:fixed; z-index:58; width:280px; max-width:calc(100vw - 16px); max-height:calc(100vh - 80px); max-height:calc(100dvh - 80px); overflow-y:auto;
   padding:10px 12px 12px; background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:9px;
   box-shadow:0 10px 28px rgba(0,0,0,.35); font-style:normal; }
 #edPopCard[hidden] { display:none; }
@@ -2133,7 +2133,7 @@ html.phone #edRows .edRoot .r > :is(span.k, input[type=checkbox]) + span.v {
    the middle of the view, a crash's least of all); the garage's look: the --ed-* tokens, IBM Plex Sans upright, no serif,
    no italics. Its head folds it to one line (the step and the beat's title), kept folded for that beat. In the garage at
    1280 px it stands over the bench column's head (every edge of the garage carries a column there). */
-#stCard { position:fixed; left:12px; top:72px; z-index:40; width:min(296px, calc(100vw - 24px)); max-height:calc(100vh - 160px); overflow:auto; box-sizing:border-box;
+#stCard { position:fixed; left:12px; top:72px; z-index:40; width:min(296px, calc(100vw - 24px)); max-height:calc(100vh - 160px); max-height:calc(100dvh - 160px); overflow:auto; box-sizing:border-box;
   background:var(--ed-plate); border:1px solid var(--ed-border); border-radius:10px; padding:8px 12px 10px;
   font:400 12px/1.4 'IBM Plex Sans', sans-serif; font-style:normal; color:var(--ed-ink); box-shadow:0 6px 18px rgba(0,0,0,.35); }
 #stCard[hidden] { display:none; }
@@ -2143,7 +2143,7 @@ body.gEmpty :is(#edWrap, #edInfo, #edRoll) { display:none !important; }
 body.mode-ws.gEmpty, body.mode-ws.gEmpty.info-off { --ws-left:0px !important; --ws-right:0px !important; }   /* the columns gone, the view takes their room (!important: the editor writes --ws-right inline, EMPTY-STAND-RELOOK R1) */
 html.npOffer :is(#stTim, #stSkip, #stCard, #gmMenu, #gmPanel, #mapEntry, #frEntry, #gEmptyCard) { display:none !important; }   /* the empty stand's choice: nothing over it */
 #gEmptyCard { position:fixed; left:max(12px, calc(50% - 170px)); top:96px; z-index:40; width:min(340px, calc(100vw - 24px));
-  max-height:calc(100vh - 180px); overflow:auto; box-sizing:border-box; background:var(--ed-plate); border:1px solid var(--ed-border);
+  max-height:calc(100vh - 180px); max-height:calc(100dvh - 180px); overflow:auto; box-sizing:border-box; background:var(--ed-plate); border:1px solid var(--ed-border);
   border-radius:10px; padding:10px 14px 12px; font:400 12px/1.4 'IBM Plex Sans', sans-serif; font-style:normal; color:var(--ed-ink);
   box-shadow:0 6px 18px rgba(0,0,0,.35); }
 #gEmptyCard[hidden] { display:none; }
@@ -2255,7 +2255,7 @@ body.stNoBench #edBench { display: none !important; }
 /* G3520 (GAME-MENUS, the 24 Oct playtest): THE MENU - one small panel under the MENU pill at the screen's top edge (the
    right in flight, under the pills in the shed), never a card in the centre. The garage's plate, its sans, no italics;
    every row a 48 px target (R1). Under the input panel (60) it opens, over the story's band and card (40). */
-#gmPanel { position:fixed; z-index:59; width:260px; max-width:calc(100vw - 24px); max-height:calc(100vh - 90px); overflow:auto;
+#gmPanel { position:fixed; z-index:59; width:260px; max-width:calc(100vw - 24px); max-height:calc(100vh - 90px); max-height:calc(100dvh - 90px); overflow:auto;
   box-sizing:border-box; padding:8px; display:flex; flex-direction:column; gap:4px;
   background:var(--ed-plate); color:var(--ed-ink); border:1px solid var(--ed-border); border-radius:10px;
   box-shadow:0 10px 28px rgba(0,0,0,.45); font:400 13px/1.3 'IBM Plex Sans', system-ui, sans-serif; font-style:normal; }

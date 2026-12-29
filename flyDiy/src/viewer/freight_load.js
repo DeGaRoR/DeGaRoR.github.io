@@ -253,7 +253,7 @@
   // ---- THE BAR --------------------------------------------------------------------------------------------------
   const CSS = `
 body.fr-loading #c{margin-left:0 !important;width:100% !important;height:100% !important;transition:none !important}
-html.phone body.fr-loading #c{position:fixed;left:0;top:0;width:100vw !important;height:100vh !important}
+html.phone body.fr-loading #c{position:fixed;left:0;top:0;width:100vw !important;height:100vh !important;height:100dvh !important}
 #frLoad{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147481000;width:min(760px,calc(100vw - 24px));box-sizing:border-box;
  background:rgba(22,20,17,.9);color:#efe6d6;border:1px solid rgba(255,178,87,.45);border-radius:10px;padding:10px 14px;font:13px/1.35 'IBM Plex Sans',system-ui,sans-serif}
 #frLoad .frHead{display:flex;align-items:center;gap:10px;justify-content:space-between}

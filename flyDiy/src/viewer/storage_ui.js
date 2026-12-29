@@ -100,7 +100,7 @@
 #hsStore .hsAskBox select { font:400 12px/1.3 'IBM Plex Sans'; color:var(--ed-ink); background:var(--ed-btn-bg);
   border:1px solid var(--ed-btn-bd); border-radius:6px; padding:6px 8px; min-height:32px; }
 @media (max-width: 760px), (pointer: coarse) {
-  #hsStore .hsBox { width:100vw; max-height:100vh; height:100%; border-radius:0; padding:14px 12px; }
+  #hsStore .hsBox { width:100vw; max-height:100vh; max-height:100dvh; height:100%; border-radius:0; padding:14px 12px; }
   #hsStore .hsCols { grid-template-columns:1fr; }
   #hsStore .hsSlot { min-height:56px; }
   #hsStore .hsCard { min-height:52px; }

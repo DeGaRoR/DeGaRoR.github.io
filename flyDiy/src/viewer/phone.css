@@ -57,7 +57,7 @@ html.phone:where(:not(.phfly)) #edFly { position:fixed !important; left:var(--ph
   width:var(--ph-sw) !important; bottom:var(--ph-tab) !important; max-height:none !important; height:auto !important;
   border-radius:0; border-width:1px 0 0; z-index:46; padding:14px 16px 18px; touch-action:pan-y; overscroll-behavior:contain;
   background:#201d1a; }
-html.phone:where(:not(.phfly)) :is(#edFlyBody, #gmPage, #edPopCard) select { font-size:12px !important; max-width:58%; }
+html.phone:where(:not(.phfly)) :is(#edFlyBody, #gmPage, #edPopCard) select { font-size:16px !important; max-width:58%; }   /* WS-827: 16 px, iOS's zoom floor (was 12) */
 
 /* ---- THE SHEET: the properties column, the parts column, the information panel - one at a time ---- */
 html.phone:where(:not(.phfly)) #edWrap, html.phone:where(:not(.phfly)) #edInfo { position:fixed; top:var(--ph-st) !important; left:var(--ph-sl) !important;
@@ -134,7 +134,7 @@ html.phone:where(:not(.phfly)) #edRows .r { height:auto; min-height:40px; flex-w
 html.phone:where(:not(.phfly)) #edRows .r > span.k { flex:1 1 auto; width:auto; min-width:0; white-space:normal; overflow:visible;
   font-size:13px; line-height:1.3; color:var(--ed-dim); }
 html.phone:where(:not(.phfly)) #edRows .r.tog > span.k { width:auto; }
-html.phone:where(:not(.phfly)) #edWrap .r input[type=text] { font-size:15px !important; }
+html.phone:where(:not(.phfly)) #edWrap .r input[type=text] { font-size:16px !important; }   /* WS-827: 16 px, iOS's zoom floor (was 15) */
 html.phone:where(:not(.phfly)) #edRows .r > .rn { flex-basis:100%; }
 html.phone:where(:not(.phfly)) #edRows .r > button { min-height:36px; min-width:36px; }
 /* THE SLIDER ROW IS ONE FIXED GRID, the same for every control (G3900; the user's stills 2 Nov 13:02-13:03, "rubbish
@@ -284,9 +284,9 @@ html.phone:where(:not(.phfly)) #phGhost { position:fixed; z-index:49; pointer-ev
   box-shadow:0 0 0 1px rgba(0,0,0,.4); }
 html.phone:where(:not(.phfly)) #phGhost[hidden] { display:none; }
 @media (orientation:landscape) {
-  html.phone:where(:not(.phfly)) #phDiv { top:0; height:100vh; left:calc(var(--ph-sl) - 22px); width:44px; }
+  html.phone:where(:not(.phfly)) #phDiv { top:0; height:100vh; height:100dvh; left:calc(var(--ph-sl) - 22px); width:44px; }
   html.phone:where(:not(.phfly)) #phDiv::before { width:4px; height:40px; }
-  html.phone:where(:not(.phfly)) #phGhost { top:0; left:0; height:100vh; width:2px; }
+  html.phone:where(:not(.phfly)) #phGhost { top:0; left:0; height:100vh; height:100dvh; width:2px; }
 }
 .phStep { display:none; }
 

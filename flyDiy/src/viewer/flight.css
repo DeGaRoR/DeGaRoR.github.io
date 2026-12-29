@@ -710,7 +710,7 @@ html.phone #ctlStrip .csNum, html.phone #ctlStrip #csTrimT { display:none; }
    plate, as wide as the map. ---- */
 #ui #mmp.draw { cursor:default; }
 #ui #mmp.draw #mm { cursor:crosshair; touch-action:none; }
-#rtp { width:min(74vmin, 520px); margin-top:6px; max-height:calc(100vh - min(74vmin, 520px) - 120px); overflow-y:auto; display:flex; flex-direction:column; gap:5px;
+#rtp { width:min(74vmin, 520px); margin-top:6px; max-height:calc(100vh - min(74vmin, 520px) - 120px); max-height:calc(100dvh - min(74vmin, 520px) - 120px); overflow-y:auto; display:flex; flex-direction:column; gap:5px;
   font:400 11px/1.3 'IBM Plex Sans', sans-serif; color:var(--ed-ink, #f4efe6); cursor:default; }
 #rtp[hidden] { display:none; }
 #rtp .rtHead { display:flex; align-items:center; gap:8px; }
@@ -973,7 +973,7 @@ html.phone #ctlStrip .csNum, html.phone #ctlStrip #csTrimT { display:none; }
   #mmp { right:12px; }
   #mmp.big #mm { width:min(82vmin, calc(100vw - 40px));
     height:min(82vmin, calc(100vw - 40px)); }
-  #rtp { width:min(82vmin, calc(100vw - 40px)); max-height:calc(100vh - min(82vmin, calc(100vw - 40px)) - 110px); }
+  #rtp { width:min(82vmin, calc(100vw - 40px)); max-height:calc(100vh - min(82vmin, calc(100vw - 40px)) - 110px); max-height:calc(100dvh - min(82vmin, calc(100vw - 40px)) - 110px); }
   /* G3060: a narrow window's card is a bottom sheet over the verbs, its top below the middle (the aeroplane stays seen),
      beside the rail (12 px + a 56 px plate) */
   #arrCard, #arrCard.wreck { left:76px; right:12px; width:auto; max-width:none; bottom:78px;
@@ -1226,7 +1226,7 @@ body.fl2.mode-fly #shotBack { display:none !important; }
 /* G3742 THE PHOTO BAR: bottom left (never the centre), the garage's plate; the camera's own rows (styled as the flyout's),
    Done and a round shutter. The flash is a blink of the page, not of the picture */
 #photoBar { position:fixed; left:22px; bottom:22px; z-index:2147481000; width:300px; max-width:calc(100vw - 24px); box-sizing:border-box;
-  max-height:calc(100vh - 44px); display:flex; flex-direction:column; padding:10px 12px 12px; border-radius:10px;
+  max-height:calc(100vh - 44px); max-height:calc(100dvh - 44px); display:flex; flex-direction:column; padding:10px 12px 12px; border-radius:10px;
   background:var(--ed-plate); color:var(--ed-ink); border:1px solid var(--ed-border); box-shadow:0 10px 28px rgba(0,0,0,.45);
   font:400 12px/1.3 'IBM Plex Sans', sans-serif; }
 #photoBar[hidden] { display:none; }
