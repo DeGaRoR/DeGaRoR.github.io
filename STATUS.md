@@ -1,13 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T12:16:58Z (UTC)
+- updated: 2026-12-29T14:42:53Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - ws546-1 (r2): RUNNING since 11:5xZ; then samebits-1, then the queue is empty (3 held)
-- last progress: 12:16Z: samebits-1 (A0) armed after ws546-1
-- queue: 1. ws546-1 (r2, from * Planes): RUNNING since 11:5xZ (build, then APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS --jobs=1; reds re-run on the base); the last job in W8's queue
-2. samebits-1 (from * A0 REDS, for * Planes · fleet): claude/ci-input-samebits-1 545789208; from flyDiy/: bash ci_input/samebits1/job.sh <out> (GATE SAMEBITS core cards + SAMEBITSSELF; node only, ~1.5-2 h); out ci/samebits-1-out/ on claude/ci-results-samebits-1 (pushed even if FAILED); after ws546-1
+- running job: - samebits-1 (from * A0 REDS): RUNNING since 14:3xZ; then the ws546-1 DESTTO retry; then the queue is empty (3 held)
+- last progress: 14:42Z: ws546-1 r2 DONE @ 63f2eb4b4 (6 PASS; ALTIPORT FAIL (6) same on base; APPRFLY FAIL (3), NEW (no such gate on base); DESTTO cut on both); samebits-1 running
+- queue: 1. samebits-1 (from * A0 REDS, for * Planes · fleet): RUNNING since 14:3xZ on 545789208 (build 0; SAMEBITS core, then SAMEBITSSELF); out claude/ci-results-samebits-1
+2. ws546-1 DESTTO retry (A0's default: a timeout is retried once alone): on 677d8477c, run_gates' per-job limit lifted in a scratch copy (never committed; the gate itself untouched), --only=DESTTO --jobs=1; pushed as ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -172,6 +172,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - (W8 slip 09:1xZ: stopping surf3c's waiter also released wallguard-p2, which started beside surf3c's flights; W8 stopped its own wallguard-p2 tree within ~1 min (it had pushed only 'RUNNING' @ 354549bd2) and re-armed it after surf3c; it reruns from the start)
 - wallguard-p2 (from * Planes · fleet fixes) DONE 11:50Z @ 600a15d6f on claude/ci-input-wallguard-2 7af72b54c: steps sized / unsized / wallmirror trunk-2.5 / trunk-0 / gates all exit 0; wallride-1 noride: cm over the gate limit 16/24 (DOOR-PAD-OUT 16/24), ride: the leak near 0 (see summary); gates DMGWALL FAIL, DMGSKINGPU PASS, DMGSKIN FAIL
 - wallmirror-2 (from * Planes · fleet fixes) DONE 11:52Z @ 0eec8ded8 on claude/ci-input-wallmirror-2 0c1610dc0: sized and unsized (WM_CASES=trunk-0) build 0, study 0; both mirrorMax 1.131 mm over 95200 (past 0.1 mm 1112, past 1 mm 6) - sized = unsized
+- ws546-1 r2 (from * Planes) DONE 14:3xZ @ 63f2eb4b4 on claude/ci-results-ws546-1-r2 (claude/ws546-test-1 677d8477c; base e1957d192): build 0; PASS APPROACH, FINALCLEAR, ONEWAYLAND, PILOTMATRIX, PILOTCANFLY, SKIS; FAIL ALTIPORT (6) - the same 6 rows on base, word for word; FAIL APPRFLY (3: 2b gave up after 2 GA, 2c touch undefined m, 2d flare) - on base NOT 'same': APPRFLY does not exist on the base ('run_gates: unknown gate id(s) in --only: APPRFLY', exit 2), so it is NEW with the candidate (W8's summary line 'same on base' for it is WRONG - W8's own summary helper; read the base log); DESTTO NO VERDICT on both (cut at run_gates' 1800 s, ETIMEDOUT) - W8 retries it ALONE once with the per-job limit lifted, after samebits-1
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
