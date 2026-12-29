@@ -12,8 +12,11 @@
 //            that settles once is a red), and the reopened page's fingerprint and floor are the session's
 //   ANCHOR   (a nose leg the anchor row applies to: CAGE_GEAR.noseCowl) the row put on the cowl by its own control
 //            (#p_s2Anchor): the floor is a fresh open's (the card with s2Anchor 1), and the session's save opened again gives
-//            itself back - floor and save. (Not "the save a fresh open's": the card with s2Anchor 1 is another input than the
-//            session's save - a card's own fields, not the save's - and the measure is the stance's: floor-diag-5, W9.)
+//            itself back - floor and save. The session's save against a fresh open's (the card with s2Anchor 1: another input,
+//            the card's own fields, not the save's) is a BOUNDED row (A0 29 Dec): it passes only while every difference is
+//            one of the tail's history fields (TAIL_HIST, named) and no larger than 1e-12; any other field, or a larger
+//            step, is red - a real drift with the anchor set does not hide behind "two inputs" (floor-diag-5, W9: the new
+//            Cherokee card, 5 tail fields at 1e-14; the old card [])
 //   GEAR     (the core cards, and every noseCowl card) the nose or tail station's drop (#p_s2Drop, else #p_s1Drop) +0.05 by
 //            its own range: the floor is the one its save stands on when opened, and that save gives itself back
 // --selftest: the Cherokee (list:109) with each mutant must go red on its row, and plain must pass:
@@ -134,6 +137,14 @@ else (async () => {
   const fpDiff = (A, B) => { if (A === B) return ''; try { const a = JSON.parse(A), b = JSON.parse(B); if (a.length !== b.length) return a.length + ' / ' + b.length + ' objects';
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return 'object ' + i + ': ' + a[i].slice(0, 160) + ' || ' + b[i].slice(0, 160); } catch (e) {} return 'differs'; };
   const sameF = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // the tail's history fields: the fin the join fits from the history it was opened with (the tail's (b), left alone by
+  // A0 28 Dec) - the only fields ANCHOR's session-vs-fresh-open compare may differ in, by 1e-12 at most
+  const TAIL_HIST = new Set(['tail.vSweep', 'tail.stabH', 'tail.vHeight', 'tail.vChord', 'tail.vX']), HIST_EPS = 1e-12;
+  const ndiff = (a, b, pre, out) => { const ks = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
+    for (const k of ks) { const x = a ? a[k] : undefined, y = b ? b[k] : undefined;
+      if (x && y && typeof x === 'object' && typeof y === 'object' && !Array.isArray(x)) ndiff(x, y, pre + k + '.', out);
+      else if (JSON.stringify(x) !== JSON.stringify(y)) out.push({ k: pre + k, x, y, txt: pre + k + ': ' + JSON.stringify(x) + ' -> ' + JSON.stringify(y) }); } return out; };
+  const histOnly = d => d.filter(e => !(TAIL_HIST.has(e.k) && typeof e.x === 'number' && typeof e.y === 'number' && Math.abs(e.x - e.y) <= HIST_EPS));
   const ui = js => run('(() => { ' + js + ' })()');
   const anchorUi = () => ui('const el = document.getElementById("p_s2Anchor"); if (!el) return "NO p_s2Anchor"; if (el.type !== "checkbox") return "NOT A CHECKBOX " + el.type; ' +
     'el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); return "the checkbox";');
@@ -168,8 +179,10 @@ else (async () => {
       await boot(txt); const how = anchorUi(); await wait(WAIT);
       const flU = FLOOR(), sU = saved();
       const cF = JSON.parse(txt); cF.spec.cage = Object.assign({}, cF.spec.cage, { s2Anchor: 1 });
-      await boot(JSON.stringify(cF)); const flF = FLOOR();
+      await boot(JSON.stringify(cF)); const flF = FLOOR(), dUF = ndiff(sU, saved(), '', []), bad = histOnly(dUF);
       ok(sameF(flU, flF), 'ANCHOR', 'on the cowl by ' + how + ': the floor a fresh open\'s ' + JSON.stringify(flU) + (sameF(flU, flF) ? '' : ' / ' + JSON.stringify(flF)));
+      ok(!bad.length, 'ANCHOR', 'the save a fresh open\'s but the tail\'s history fields (<= ' + HIST_EPS + '): ' + (dUF.length - bad.length) + ' of those'
+        + (bad.length ? ' | ' + bad.length + ' other: ' + bad.slice(0, 3).map(e => e.txt.slice(0, 200)).join(' ; ') : ''));
       await boot(withSpec(txt, sU)); const flR = FLOOR(), dR = cdiff(sU, saved(), '', []);
       ok(sameF(flU, flR), 'ANCHOR', 'the session\'s save opened again stands on the session\'s floor' + (sameF(flU, flR) ? '' : ' | ' + JSON.stringify(flU) + ' / ' + JSON.stringify(flR)));
       ok(!dR.length, 'ANCHOR', 'the session\'s save opened again gives itself back' + (dR.length ? ' | ' + first(dR) : ''));
