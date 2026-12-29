@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T10:52:54Z (UTC)
+- updated: 2026-12-29T11:50:03Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: noseleg-diag-4. Then STAND BY (savecyc-1 shard 4 of 6 on hold until REDS says so).
+- state: ALIVE, IDLE, STAND BY. savecyc-1 shard 4 of 6 stays on hold until REDS says so.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,13 +64,14 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- noseleg-diag-4 (from * A0 REDS, Planes-fleet WS-752, read only) 6e7e46899e -> claude/ci-results-noseleg-diag-4. RUNNING since 10:52Z (two cards, cap 3600 s each).
+- (none) - IDLE, STAND BY (since 11:50Z).
 
 ## Queue (in order)
 - (none) - STAND BY for the delta count (A0 REDS, Brutus-5 plan; it goes first when it comes).
 - savecyc-1 shard 4 of 6: on hold (not started); it runs only when REDS says so.
 
 ## Finished
+- noseleg-diag-4: DONE 11:49Z on 6e7e46899e -> claude/ci-results-noseleg-diag-4 (077fede62). node --check ok; build exit 0; diag new exit 0 (29 min), diag master exit 0 (28 min); summary.txt ends DONE-SUM (not FAILED).
 - noseleg-diag-3: DONE 10:42Z on 20bb977561 -> claude/ci-results-noseleg-diag-3 (24d1e43d5). node --check ok; build exit 0; diag new exit 0 (25 min), diag master exit 0 (27 min); summary.txt ends DONE-SUM (not FAILED).
 - noseleg-diag-2: DONE 09:38Z on f6560db65e -> claude/ci-results-noseleg-diag-2 (00bfa9484). node --check ok; build exit 0; diag new exit 0 (34 min), diag master exit 0 (36 min); summary.txt (116 lines, both cards' blocks) ends DONE-SUM.
 - c1delta-h: DONE ALL PASS 08:27Z on b4ab5c1f06 (cand1-src b655783814) -> claude/ci-results-c1delta-h (8908a6b3e). COMMITHYGIENE PASS, BUILD 0, then each gate alone, every one PASS by its own GATE line: STANDYIELD (4494 s, whole at --jobs=1), DMGNOSE, COVERBOOT, PHONETRIP, PARKED, STRIPWORKER, COOL, SKIS, HITBOX, MUDLADDER, TREEHIT, SITE, ROADLOD, NIGHTVISIBILITY, LAKEBED, GRASSSIDES, ENERGY, CABINFOLD, SIMWORKER-START, HANGARVIEW, GARAGEVIEW (21 of 21); EXTRA exit 0. No FAIL rows. (The branch got its first push only at 07:25Z, W9's out-clone slip; after every gate from then on.)
