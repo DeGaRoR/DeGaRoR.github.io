@@ -1,0 +1,5 @@
+water-prem-3n (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci/water-prem-3n f3b15a6ea3bfb56da5a4d7ead861a14868b4b3f9, HEAD f3b15a6ea3bfb56da5a4d7ead861a14868b4b3f9
+start 2026-12-29T04:02:48Z; nproc 4; node v22.24.0
+command (repo root): bash ci/water-prem-3n/run.sh "$PWD/out-water-prem-3n"
+all 12 gates (FRAMECOST: counted on a recording fake GL and a virtual clock, node only) and the node --check extra node-only; the repo is a full clone (no deepen needed)
