@@ -1,4 +1,4 @@
-RUNNING ws772-9 (W3; the job's own exit.txt below)
+DONE ws772-9 (W3; the job's own exit.txt below)
 HEAD a82a4967f04b457ebe910720cfcbdfe007549b1f
 build 0
 probe9 0

@@ -1,1 +1,2 @@
 05:00:09 fresh detached worktree /workspace/wt-ws772-9 HEAD a82a4967f04b457ebe910720cfcbdfe007549b1f; cmd: cd flyDiy && bash ci_input/ws772/job9.sh ../ci/ws772-9 (read first: node only, reads only; built files never committed)
+05:11:19 job end (DONE); tracked source changed (built files aside): 0
