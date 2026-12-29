@@ -16,3 +16,5 @@ GROUNDBOX | exit 0 | 0 s | GATE GROUNDBOX: PASS;
 FARSLOTS | exit 0 | 8 s | GATE FARSLOTS: PASS;
 CONTACT | exit 1 | 408 s | GATE CONTACT: FAIL;
 ASSETBUDGET | exit 0 | 1 s | GATE ASSETBUDGET: PASS;
+MIRROWN | exit 0 | 12 s | GATE MIRROWN: PASS;
+PICADDR | exit 0 | 2 s | GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen;GATE PICADDR: PASS;

@@ -1,0 +1,20 @@
+=== PICADDR ===
+GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen
+  ok  ADDR: mapped -> ?h= (an asset base too), unmapped -> ?v=<build>, unbuilt -> plain, data:/blob:/query untouched
+  ok  STALE: the grown index and the re-baked picture miss the old cache (the network answers on visit 1); the unchanged picture keeps its address
+  ok  BUILDERS: 200 files read: every picture / index / list address through PLANE_THUMB.addr
+  ok  BUILD: 690 files hashed (thumbs 92, heroes 86, fiches 421, scenery 1, garage_view 38, handbook 52), 8 hex each, matching the bytes; in the BOOT slot's line
+  ok  WORKER: the garage idle -> registration.update(); the worker tells its build; one 'worker' log line (page / before / after)
+  selftest: "addr that leaves every path plain (the old address)" -> red (ADDR, STALE)
+  selftest: "the scenery index read raw" -> red (BUILDERS)
+  selftest: "no idle update of the worker" -> red (WORKER)
+  selftest: "the thumbs index fetched raw again" -> red (BUILDERS)
+  selftest: "a fiche picture built raw" -> red (BUILDERS)
+  selftest: "build.js without the map in the pages" -> red (BUILD)
+GATE PICADDR: PASS
+
+──────── summary ────────
+PICADDR   PASS     1.6 s
+total              1.6 s
+
+BATTERY: PASS
