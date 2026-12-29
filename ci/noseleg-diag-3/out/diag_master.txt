@@ -7,3 +7,5 @@
   SAVE F vs SAVE C(s1): []
   P3 R reopen of s1: vs C mntWorld.13: 0.7578060492922327 / 0.8339619930455149 ; chainUp.1.local.13: 0.7578060492922327 / 0.8339619930455149 ; chainUp.1.pos.1: 0.7578060492922327 / 0.8339619930455149 ; layers.cageLayer:stab.invWorld.y0: 0.04760035127401353 / 0.04760035127401359 ; layers.cageLayer:stab.localChain.y0: 0.04760035127401352 / 0.04760035127401351
   P3 R vs F: vs F SAME
+  P3 B fuselage after a cowl trip: vs A layers.cageLayer:stab.invWorld.y0: 0.04760035127401352 / 0.04760035127401355 ; layers.cageLayer:stab.localChain.y0: 0.04760035127401352 / 0.04760035127401343
+DIAG-END

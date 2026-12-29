@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 commands (from flyDiy/): node --check ci_input/nldiag3/noseleg_diag3.js; bash ci_input/nldiag3/job.sh "$PWD/../out-noseleg-diag-3" 
 out: ci/noseleg-diag-3/out/ = the outdir; ci/noseleg-diag-3/summary.txt = its summary.txt (ends DONE-SUM)
+end UTC: 2026-12-29T10:41:50Z
