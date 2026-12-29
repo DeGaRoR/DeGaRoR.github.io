@@ -1,0 +1,1 @@
+RUNNING ws828-4l (started 10:00:56): claude/ci/ws828-4l 4a964e9d5, bash ci/ws828-4l/run.sh "/workspace/wt-job-ws828-4l/out-ws828-4l" as written, from the repo root, alone (one lane); out-ws828-4l/ copied to ci/ws828-4l-out/ (PNGs and JSONs included) and pushed after every gate
