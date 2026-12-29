@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 06:01Z
+# WORKER-2 status, 2026-12-29 06:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -22,6 +22,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **ws772-6**, started 04:07Z
 - **ws772-7**, started 04:09Z
 - **ws784-5**, started 05:02Z: DONE (reds: read against master d33acdc92a's base) ws784-5; JOB ws784-5; HEAD 33c5f85799a246a97b8c79b1a7e5f09ae7421e1f; node v22.23.5 nproc 4 start 2026-12-29T05:03:10Z; end 2026-12-29T05:51:36Z; COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; TANKTAIL | exit 0 | 21 s | GAT
+- **w8probe-1**, started 06:01Z: B 268163bfa454c657bf445b4a2d3f17394be4e9d1 (probe merge; HEAD 7f72eeba9 = + ci); build exit 0; master 4d5ce1961; master build exit 0; master w8 stand: step 7.36 / 8.00 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 4450.2,208.5,-
+- **c1delta-j**, started 06:11Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1297,6 +1299,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:33 ws784-5: FLOATBITS shard 0 done (~10 min), now shard=2/4
 - 05:52 DONE ws784-5: COMMITHYGIENE, TANKTAIL PASS, build 0, extra OK; FLOATBITS NO VERDICT: every shard hit node's ~2 GB heap limit (JS heap out of memory) at ~700 s, run_gates spawns it without the gate's --max-old-space-size=6144; one shard printed FAIL list:27 as loaded (300 objects differ). Now running the 4 shards directly with the gate's own heap flag (floatbits_direct/)
 - 06:01 A0 NEW ORDER: w8probe-1 (alone) -> c1delta-j -> ws784-7 (needs ~7 GB free) -> planes-boomprobe-1. My FLOATBITS-direct extra STOPPED (NO VERDICT, cut; superseded by ws784-7). w8probe-1 (7f72eeba9) STARTED, alone
+- 06:11 DONE w8probe-1 (7f72eeba9), run alone, 10 min: builds 0 (B and master 4d5ce1961), 2 rounds x 5 variants x w8/w1/w20, CPU profiles (master, both) gzipped and pushed. w8 median step ms, rounds 1/2: master stand 7.36/6.49 taxi 8.03/8.02; base 7.08/7.21, 8.17/8.00; +obstarm 7.45/7.33, 7.21/7.84; +ceilgrid 7.27/7.24, 8.10/7.80; both 7.50/7.53, 8.21/8.02; careful 0 and breaks 0 everywhere; +ceilgrid/both w20 taxi ground reads 539 vs 1132. c1delta-j (eec389e85 on b65578381) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
