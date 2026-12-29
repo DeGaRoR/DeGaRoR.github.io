@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T13:33:04Z (UTC)
+- updated: 2026-12-29T14:52:21Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: floor-diag-5. Then STAND BY (savecyc-1 shard 4 of 6 on hold until REDS says so).
@@ -67,6 +67,7 @@
 - floor-diag-5 (from * A0 REDS, Planes-fleet WS-752, read only, node pages) a669f0057f -> claude/ci-results-floor-diag-5. RUNNING since 12:53Z; 4 diags of ~33 min: ends ~15:05Z.
 
 ## Queue (in order)
+- floor-diag-6 (from * A0 REDS, Planes-fleet WS-752, read only, node page, ~60-90 min) 4b9b5e1e2d: cd flyDiy && bash ci_input/floor6/job.sh -> claude/ci-results-floor-diag-6 (auto-starts after floor-diag-5)
 - savecyc-1 shard 4 of 6: on hold (not started); it runs only when REDS says so.
 
 ## Finished
