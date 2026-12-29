@@ -166,6 +166,78 @@ var COVER_RING = (() => {
   // FLOWER-CLUMPS (the user 8 Nov: "the flowers ... lack variation, in size, in value, in spread, in the way they clump"):
   // bedKeep's last outskirts reading (0 .. 1 out to about twice a bed's radius), for the strays the planting loop lets out
   const BED = { near: 0 };
+  // BED-TABLE (A0 28 Dec, the user's first objective; the take-off climb's profile: bedKeep 16 % of all the planting, nine beds' hashes
+  // and an oval each, asked again for every candidate of a flowering species): a cell's beds are drawn once - each bed of the patch
+  // lattice round the cell, its centre, size, reach, axis and outline phase, the very expressions bedKeep evaluates - and a candidate
+  // reads the nine round it from the table. The same numbers to the bit (the same operations on the same values, in the same order:
+  // only the per-bed constants move out of the candidate's loop), so the same flowers. ?bedtab=0 = bedKeep per candidate (the A/B;
+  // GATE COVERBLOCKS row 10 holds the two plantings to the byte)
+  const BEDTAB = { on: true };
+  try { if (/[?&]bedtab=0(?:&|$)/.test(location.search)) BEDTAB.on = false; } catch (e) {}
+  const bedTable = (patch, seed, frac, x0, z0, C) => {
+    const sp = patch * Math.sqrt(Math.PI / frac), i0 = Math.floor(x0 / sp) - 1, j0 = Math.floor(z0 / sp) - 1;
+    const ni = Math.floor((x0 + C) / sp) + 2 - i0, nj = Math.floor((z0 + C) / sp) + 2 - j0, beds = new Array(ni * nj);
+    for (let j = 0; j < nj; j++) for (let i = 0; i < ni; i++) {
+      const ci = i0 + i, cj = j0 + j;
+      const bx = (ci + 0.15 + 0.7 * hsh(ci * 3 + seed, cj * 5 - seed)) * sp;
+      const bz = (cj + 0.15 + 0.7 * hsh(ci * 7 - seed, cj * 11 + seed)) * sp;
+      const sc = 0.7 + 0.6 * hsh(ci * 13 + seed * 3, cj * 17 + 1);
+      const psi = hsh(ci * 29 + 3, cj * 31 - seed) * 3.1416, el = 1 + 0.6 * hsh(ci * 37 - 5, cj * 41 + seed), ph = hsh(ci * 19 + 7, cj * 23 + seed * 5) * 6.2832;
+      beds[j * ni + i] = { bx, bz, R2: (patch * sc * 2.4) * (patch * sc * 2.4), cs: Math.cos(psi), sn: Math.sin(psi), se: Math.sqrt(el), k0: patch * sc * BED_NORM, ph, ph17: ph * 1.7, ph23: ph * 2.3 };
+    }
+    return { sp, i0, j0, ni, beds, patch, seed };
+  };
+  // PT-MEMO (A0 28 Dec, the cure's step 2b; the climb's profile: the sub-grid's world reads 28 % of the planting): a lattice point's
+  // answers - the land test (each ring's own), the type code, the pond, the strips' bush clearance, the premises' cover, the field's
+  // ground mean - asked ONCE while they are kept, whoever asks: a 16 m field cell asks its edges again (25 nodes for its 16) and its 1 m
+  // pavement lattice holds its own 4 m nodes, and the cover's 32 m cells read the very 4 m points the field reads ~3 s later in a climb.
+  // Only whole-metre points (the lattices'), keyed per read function; the same answer (each read is a pure function of the point while the
+  // world stands - kept no longer than the sub-grid's own keep, cleared whole every SG_KEEP_MS and by any ring's replant / replantBox).
+  // ?ptmemo=0 = every read asked (the A/B; GATE COVERBLOCKS row 11 holds the two plantings to the byte)
+  const PTM = { on: true, maps: new Map(), t: 0, hits: 0, miss: 0 };
+  const MESHPOOL = { off: false };
+  // PLANT-AHEAD (WS-767, A0 28 Dec; the airstrip test: the cover 0.5 -> 5.4-6.2 ms a picture on the take-off roll, every strip, 9-10.4 ms for
+  // the big planes at the Plateau): while the aeroplane STANDS, the cells along its nose past the reach are planted in the picture's spare
+  // time, so the roll finds them ready. The direction is the aeroplane's own (render_world passes the CG and the nose each world update:
+  // COVER_RING.ahead) - any strip, a taxi start, a hand-flown take-off; nothing by name. Standing = under AHEAD.still m/s (the speed from the
+  // hints) with the nose steady for AHEAD.steadyMs (a plane that turns at the line-up: the corridor follows the new nose once it holds, the
+  // old one is let go). The corridor: every cell within the ring's reach of the segment from the CG AHEAD.len m past the reach along the
+  // nose; planted after every cell in reach, on AHEAD.ms of the ring's budget a picture (and the ledger), at the tier the pass will give it
+  // (the field: its tier for the cell's distance to the segment - near the line the whole stream, what the swaps would make of it). Held
+  // while the aeroplane rolls along it (not dropped past the reach), let go past its end, off its line, or with no hint for 1 s; at most
+  // AHEAD.maxCells a ring. EXACT: the same cells, planted sooner (GATE COVERBLOCKS row 13). The roll and the climb-out keep THE LEAD (G671):
+  // what lies ahead is planted first. ?plantahead=0 = before
+  const AHEAD = { on: true, len: 300, still: 1.5, steadyMs: 1000, steadyRad: 0.035, ms: 1, maxCells: 600, x: NaN, z: NaN, fx: 0, fz: 0, v: 0, at: -1e9, sx: 0, sz: 0, steadyAt: 0 };
+  try { if (/[?&]plantahead=0(?:&|$)/.test(location.search)) AHEAD.on = false; } catch (e) {}
+  const setAhead = (x, z, fx, fz) => { const n = Math.hypot(fx, fz), t = performance.now(); if (!(n > 1e-6) || !isFinite(x) || !isFinite(z)) return;
+    const dt = (t - AHEAD.at) / 1000; if (dt > 0 && dt < 0.5 && isFinite(AHEAD.x)) { const v = Math.hypot(x - AHEAD.x, z - AHEAD.z) / dt, a = Math.min(1, dt / 0.3); AHEAD.v += (v - AHEAD.v) * a; } else if (!(dt > 0 && dt < 0.5)) { AHEAD.v = 0; AHEAD.steadyAt = t; }
+    const ux = fx / n, uz = fz / n; if (Math.acos(Math.max(-1, Math.min(1, ux * AHEAD.sx + uz * AHEAD.sz))) > AHEAD.steadyRad) { AHEAD.sx = ux; AHEAD.sz = uz; AHEAD.steadyAt = t; }
+    AHEAD.x = x; AHEAD.z = z; AHEAD.fx = ux; AHEAD.fz = uz; AHEAD.at = t; };   // (GATE COVERBLOCKS rows 5 and 12: the rings made after this is set pool their meshes or not)
+  try { if (/[?&]ptmemo=0(?:&|$)/.test(location.search)) PTM.on = false; } catch (e) {}
+  const ptClear = () => { PTM.maps.clear(); };
+  const pt = (fn, x, z, a3) => {
+    if (!Number.isInteger(x) || !Number.isInteger(z)) return a3 === undefined ? fn(x, z) : fn(x, z, a3);
+    let m = PTM.maps.get(fn); if (!m) PTM.maps.set(fn, m = new Map());
+    const k = x * 8388608 + z; if (m.has(k)) { PTM.hits++; return m.get(k); }
+    const v = a3 === undefined ? fn(x, z) : fn(x, z, a3); m.set(k, v); PTM.miss++; return v; };
+  const bedKeepT = (T, x, z) => {   // bedKeep(x, z, T.patch, T.seed, frac) from the cell's table
+    const sp = T.sp, cx0 = Math.floor(x / sp), cz0 = Math.floor(z / sp), patch = T.patch, seed = T.seed;
+    let best = 0, near = 0;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+      const b = T.beds[(cz0 + j - T.j0) * T.ni + (cx0 + i - T.i0)];
+      const dx = x - b.bx, dz = z - b.bz;
+      if (dx * dx + dz * dz > b.R2) continue;
+      const cs = b.cs, sn = b.sn, u = (dx * cs + dz * sn) / b.se, v = (dz * cs - dx * sn) * b.se;
+      const d = Math.hypot(u, v), th = Math.atan2(v, u), ph = b.ph;
+      const r = b.k0 * (1 + 0.20 * Math.sin(2 * th + ph) + 0.12 * Math.sin(3 * th + b.ph17) + 0.07 * Math.sin(5 * th + b.ph23));
+      const rim = r * (1 + 0.5 * (vnoise(x, z, patch * 0.55, seed + 91) - 0.5));
+      const k = 1 - smooth(rim * 0.8, rim * 1.12, d);
+      if (k > best) best = k;
+      const nr = 1 - smooth(rim * 1.1, rim * 2.2, d);
+      if (nr > near) near = nr;
+    }
+    BED.near = near;
+    return best; };
 
   // ---- THE GRASS FIELD'S TABLES (GRASS-DENSE G2563; GRASS-STUDY §4.4) ---------------------------------------------------
   // the species the field plants (the reed, the one grass of every biome since G551) and, per MIX, the tuft's length: `h` its
@@ -479,8 +551,14 @@ var COVER_RING = (() => {
     // string each, and split every live cell's key back into numbers to test its reach
     const cellKey = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
     const protos = new Map();           // species key -> [{ key, w, parts:[{geo, mat}], h, kind }]
+    let segA = null; const AHK = new Set();   // (PLANT-AHEAD: the corridor held - { x, z, fx, fz, L } - and the squares planted for it)
     let pend = null;   // cover-split-1: the cell in the making { key, g } (the cover's main ring; null in the field / the lawn)
     const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0, shared: 0 };   // (nodes: the lattice points asked, ROCK-GRID; shared: the frames that planted on ROCK-SHARE)
+    const HM4 = new THREE.Matrix4(), HV4 = new THREE.Vector4();   // (hashInst's own: a cell's batched instances, matrix and colour, for hash() / cellHashes())
+    const hashInst = (c, mix) => { for (let k = 0; k < c.inst.length; k += 2) { const bm = c.inst[k], id = c.inst[k + 1]; bm.getMatrixAt(id, HM4); bm.getColorAt(id, HV4);
+      mix(new Uint8Array(Float32Array.from(HM4.elements).buffer)); mix(new Uint8Array(new Float32Array([HV4.x, HV4.y, HV4.z, HV4.w]).buffer)); } };
+    const MPOOL = { on: !(typeof location !== 'undefined' && /[?&]meshpool=0(&|$)/.test(location.search || '')), maxMB: 24, by: new Map(), mb: 0, n: 0, pooled: 0, reused: 0 };   // (MESH-POOL, per ring)
+    if (MESHPOOL.off) MPOOL.on = false;
     const ALP = { cells: 0, worstMs: 0, sets: 0, ops: 0, hits: 0, logged: '', t: 0 };   // the alpine rocks' counter (PERF-LEAD's line)
     let flowerTex = new Map();
     const root = new THREE.Group(); root.name = LAWN ? 'coverRingLawn' : 'coverRing'; scene.add(root);   // (water.js skips /^coverRing/: both)
@@ -900,6 +978,10 @@ var COVER_RING = (() => {
     }
     function subGridNow(x0, z0, C, far, sg) {
       const SG = sg || SG0;
+      // (PT-MEMO: the reads through the memo while it is on and the keep is - ?sgkeep=0 asks everything, as before)
+      const PM = PTM.on && SG_KEEP; if (PM) { const t = performance.now(); if (t - PTM.t > SG_KEEP_MS) { PTM.t = t; ptClear(); } }
+      const okA = (x, z) => PM ? pt(ctx.okAt, x, z) : ctx.okAt(x, z), poolA = (x, z) => PM ? pt(ctx.poolAt, x, z) : ctx.poolAt(x, z);
+      const covA = (x, z) => PM ? pt(ctx.coverAt, x, z) : ctx.coverAt(x, z), bushA = (x, z) => PM ? pt(bushOff, x, z) : bushOff(x, z);
       const N = Math.round(C / SG) + 1, mix = new Array(N * N), code = new Int16Array(N * N), ok = new Uint8Array(N * N), col = new Float32Array(N * N * 3);
       const bush = new Uint8Array(N * N);   // G1385: inside a strip's own clearance that keeps the bushes out
       const kill = new Float32Array(N * N), boost = new Float32Array(N * N), kind = new Uint8Array(N * N), lawnH = new Float32Array(N * N), lawnD = new Float32Array(N * N), cls = new Uint8Array(N * N);
@@ -909,23 +991,23 @@ var COVER_RING = (() => {
       // something stands on it (G.need), its ground colour only for a stone that takes it (G.needCol); the ring's own cells ask every node as before
       const node = (i, j) => {
         const x = x0 + i * SG, z = z0 + j * SG, k = j * N + i, r = hsh(Math.round(x * 3.7), Math.round(z * 5.3));
-        let cd = ctx.codeAt ? ctx.codeAt(x, z, r) : -1;
+        let cd = ctx.codeAt ? (PM ? pt(ctx.codeAt, x, z, r) : ctx.codeAt(x, z, r)) : -1;
         // THE LAKE'S 10 m CELLS (G2572): the island's type grid marks a cell LAKE (1) though its edge is dry bank - no mix, no grass
         // to a cell's width from the water. Dry land (the land test passes) under a lake code takes the nearest land code round it
         // (6 then 12 m, eight ways); the sea (0) keeps its own. The grass field's alone (the first ring's flowers, bushes and
         // stones on a lake's bank are another call - A0)
-        if (FIELD && cd === 1 && ctx.codeAt && ctx.okAt(x, z)) {
+        if (FIELD && cd === 1 && ctx.codeAt && okA(x, z)) {
           find: for (const rr of [6, 12]) for (let a = 0; a < 8; a++) { const c2 = ctx.codeAt(x + Math.cos(a * 0.7854) * rr, z + Math.sin(a * 0.7854) * rr, r); if (c2 >= 2) { cd = c2; break find; } }
         }
-        code[k] = cd; mix[k] = BIO.mixHere ? BIO.mixHere(cd, x, z) : (cd < 0 ? null : BIO.mixAt(cd)); bush[k] = bushOff && bushOff(x, z) ? 1 : 0; ok[k] = (ctx.okAt(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && ctx.poolAt(x, z) > 0.5)) ? 1 : 0;   // no tuft in a puddle (the shader's pools, in JS)
+        code[k] = cd; mix[k] = BIO.mixHere ? BIO.mixHere(cd, x, z) : (cd < 0 ? null : BIO.mixAt(cd)); bush[k] = bushOff && bushA(x, z) ? 1 : 0; ok[k] = (okA(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && poolA(x, z) > 0.5)) ? 1 : 0;   // no tuft in a puddle (the shader's pools, in JS)
         if (!FIELD && !far && ok[k] && BIO.shoreHere && BIO.shoreHere(x, z)) { shore[k] = 1; nShore++; }
         // the grass field on the lake's band takes the lakeshore's own type (17 Nov, the user's lush lake borders: tall, dense, green)
         if (FIELD && ok[k] && BIO.SHORE !== undefined && BIO.shoreHere && BIO.shoreHere(x, z)) { const sm = BIO.mixAt(BIO.SHORE); if (sm) mix[k] = sm; }
-        let cv = null; try { cv = ctx.coverAt ? ctx.coverAt(x, z) : null; } catch (e) { cv = null; }
+        let cv = null; try { cv = ctx.coverAt ? covA(x, z) : null; } catch (e) { cv = null; }
         if (cv) { kill[k] = cv.kill || 0; boost[k] = cv.boost || 0; kind[k] = KIND[cv.kind] || 0; cls[k] = cv.cls ? 1 : 0; cut[k] = cv.cut || 0; surf[k] = cv.surf ? 1 : 0; tall[k] = cv.tall || 0;
           if (cv.grass) { lawnH[k] = cv.grass.h || 0.12; lawnD[k] = cv.grass.density === undefined ? 1 : cv.grass.density; }
           // a plot is the biome's ground with a lawn on it: the tuft stands, the mix does not
-          if (kind[k] && !mix[k]) mix[k] = 'lawn'; if (kind[k] && !ok[k] && ctx.okAt(x, z)) ok[k] = 1; }
+          if (kind[k] && !mix[k]) mix[k] = 'lawn'; if (kind[k] && !ok[k] && okA(x, z)) ok[k] = 1; }
         // THE FIELD'S COLOUR IS THE GROUND AS DRAWN (G2562): the splat's mean at the point (splat_ground meanAt, through
         // ctx.groundMeanAt) - except ON a grass pavement, which draws its own (cv.col: the class's set as graded)
         // (G3430) A SHORE node on the lake's 10 m cells (code 1) takes the colour of the land round it, as the grass field's code
@@ -989,9 +1071,9 @@ var COVER_RING = (() => {
           const NF = C + 1, F = { NF, kill: new Float32Array(NF * NF), cut: new Float32Array(NF * NF), surf: new Uint8Array(NF * NF), tall: new Float32Array(NF * NF), boost: new Float32Array(NF * NF), kind: new Uint8Array(NF * NF), ok: new Uint8Array(NF * NF) };
           for (let j = 0; j < NF; j++) for (let i = 0; i < NF; i++) {
             const x = x0 + i, z = z0 + j, k = j * NF + i, cd = code[at(x, z)];
-            let cv = null; try { cv = ctx.coverAt(x, z); } catch (e) { cv = null; }
+            let cv = null; try { cv = covA(x, z); } catch (e) { cv = null; }
             if (cv) { F.kill[k] = cv.kill || 0; F.cut[k] = cv.cut || 0; F.surf[k] = cv.surf ? 1 : 0; F.tall[k] = cv.tall || 0; F.boost[k] = cv.boost || 0; F.kind[k] = KIND[cv.kind] || 0; }
-            F.ok[k] = (ctx.okAt(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && ctx.poolAt(x, z) > 0.5)) || (cv && cv.surf) ? 1 : 0;
+            F.ok[k] = (okA(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && poolA(x, z) > 0.5)) || (cv && cv.surf) ? 1 : 0;
           }
           F.at = (x, z) => Math.round(z - z0) * NF + Math.round(x - x0);
           G.fine = F;
@@ -1769,6 +1851,7 @@ var COVER_RING = (() => {
           const n = Math.round(per * C * C * (patch ? 1 / bedFrac : 1) * (1 + G.bmax));   // (1 + bmax): the border's boost is drawn from this envelope
           const lift = place.lift === undefined ? 1 : place.lift, noTint = !!place.noTint || !!c.maps;
           const vary = place.vary === undefined ? 0.05 : place.vary;
+          const BT = patch && BEDTAB.on ? bedTable(patch, sSeed % 1000, bedFrac, x0, z0, C) : null;   // (BED-TABLE)
           for (let i = 0; i < n; i++) {
             const x = x0 + R() * C, z = z0 + R() * C, r1 = R(), r2 = R(), r3 = R();
             // the bed (see bedKeep): its own hash for the draw, so the cell's stream R() - and every
@@ -1779,7 +1862,7 @@ var COVER_RING = (() => {
             // master's: a flower master keeps draws from R() exactly as before (and is dropped only at the end, after its draws),
             // a stray master would not keep draws from its own position hash (RR) - so every other species' positions are untouched.
             let keepMine = true, mKeep = true, local = 1, hc = 0;
-            if (patch) { const kp = bedKeep(x, z, patch, sSeed % 1000, bedFrac), near = BED.near, hv = hsh(Math.round(x * 13.7) + 5, Math.round(z * 11.3) - 3);
+            if (patch) { const kp = BT ? bedKeepT(BT, x, z) : bedKeep(x, z, patch, sSeed % 1000, bedFrac), near = BED.near, hv = hsh(Math.round(x * 13.7) + 5, Math.round(z * 11.3) - 3);
               mKeep = kp > 0 && hv <= kp;
               const kc = smooth(0.18, 0.6, vnoise(x, z, patch * 0.45, sSeed % 1000 + 307));
               keepMine = mKeep && hv <= kp * (0.1 + 0.9 * kc); local = kp * kc;
@@ -2014,11 +2097,29 @@ var COVER_RING = (() => {
     // the block's wrapper and its instance buffers let go. The prototype's attributes and index are SHARED by every block: three's
     // dispose frees each buffer the geometry names, so they were uploaded again at the next draw of every rebuilt block. They are taken
     // out of the wrapper first; `all` (a replant: the prototypes themselves may go) frees them too
+    // MESH-POOL (A0 28 Dec, the cure's step 2c; the climb's profile: freeMesh 8 % of the planting - three's dispose, the GL deletes - and
+    // as many buffers made and sent whole again by the blocks ahead): a mesh a block lets go waits in the ring's pool (its wrapper and
+    // instance buffers whole, out of every group) and the next block that draws the same part takes it if its buffers have the room - by the
+    // keep's own rule (cap from n to 4 n + 256, the colour buffer or not) - and writes it as a kept mesh is written. What is drawn is what
+    // the block writes, every time. The pool holds at most MPOOL.maxMB of buffers (past that a mesh is freed as before) and lets go of all
+    // of them at a replant (the prototypes may go). ?meshpool=0 = every mesh freed (the A/B; GATE COVERBLOCKS row 12)
     function freeMesh(b, m, all) {
-      b.group.remove(m); const g = m.geometry;
+      b.group.remove(m);
+      if (MPOOL.on && !all && m.userData.part) { const mb = meshMB(m);
+        if (MPOOL.mb + mb <= (S.poolMB !== undefined ? S.poolMB : MPOOL.maxMB)) {   // (S.poolMB: ring.set's cap, the gate's small pool)
+          let L = MPOOL.by.get(m.userData.part); if (!L) MPOOL.by.set(m.userData.part, L = []); L.push(m); MPOOL.mb += mb; MPOOL.n++; MPOOL.pooled++; return; } }
+      dropMesh(m, all);
+    }
+    function dropMesh(m, all) {
+      const g = m.geometry;
       if (!all) { g.index = null; for (const k of Object.keys(g.attributes)) if (k !== 'aRand' && k !== 'aBorn') delete g.attributes[k]; }
       g.dispose(); if (m.dispose) m.dispose();
     }
+    const meshMB = m => { let b = 0; for (const a of [m.instanceMatrix, m.instanceColor, m.geometry.attributes.aRand, m.geometry.attributes.aBorn]) if (a) b += a.array.byteLength; return b / 1048576; };
+    const poolTake = (part, n, hasCol) => { const L = MPOOL.on && MPOOL.by.get(part); if (!L) return null;
+      for (let q = L.length - 1; q >= 0; q--) { const c = L[q]; if (c.userData.cap >= n && c.userData.cap <= 4 * n + 256 && !!c.instanceColor === hasCol) { L.splice(q, 1); MPOOL.mb -= meshMB(c); MPOOL.n--; MPOOL.reused++; return c; } }
+      return null; };
+    const poolDrop = all => { for (const L of MPOOL.by.values()) for (const m of L) dropMesh(m, all); MPOOL.by.clear(); MPOOL.mb = 0; MPOOL.n = 0; };
     function buildBlock(b, all) {
       b.dirty = false; b.stale = false;
       const parts = new Map(); let box = null, live = 0;
@@ -2060,8 +2161,9 @@ var COVER_RING = (() => {
         const hasCol = list.some(d => d.col);
         let m = old.get(part);
         if (m && (m.userData.cap < n || m.userData.cap > 4 * n + 256 || !!m.instanceColor !== hasCol)) m = null;
-        const kept = !!m;
+        let kept = !!m;
         if (kept) old.delete(part);
+        else if ((m = poolTake(part, n, hasCol))) { kept = true; b.group.add(m); }   // (MESH-POOL: written as a kept mesh is; into this block's group now)
         else {
           const cap = Math.ceil(n * 1.25), ia = (k, N) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * k), N); a.setUsage(THREE.DynamicDrawUsage); return a; };
           m = new THREE.InstancedMesh(part.geo, part.mat, 0);
@@ -2073,7 +2175,7 @@ var COVER_RING = (() => {
           const geo = part.geo, g2 = new THREE.BufferGeometry(); g2.index = geo.index; for (const k in geo.attributes) g2.setAttribute(k, geo.attributes[k]);
           g2.setAttribute('aRand', ia(1, 1));
           g2.setAttribute('aBorn', ia(1, 1));   // G670: each instance its cell's birth (trees.js FADE_VS)
-          m.geometry = g2; m.userData.cap = cap;
+          m.geometry = g2; m.userData.cap = cap; m.userData.part = part;
         }
         m.count = n; m.visible = true;
         const M1 = m.instanceMatrix.array, C1 = hasCol ? m.instanceColor.array : null, R1 = m.geometry.attributes.aRand.array, B1 = m.geometry.attributes.aBorn.array;
@@ -2268,6 +2370,16 @@ var COVER_RING = (() => {
         if (!cells.has(cellKey(cx, cz))) { const ax = mx - lx, az = mz - lz; queue.push([Math.min(d2, ax * ax + az * az), cx, cz]); }
       }
       queue.sort((a, b) => a[0] - b[0]);
+      // (PLANT-AHEAD) the corridor: taken while standing with the nose steady, held while rolling along it, let go past its end, off its line,
+      // with no hint, or for a new nose
+      const tA = performance.now(), AH = AHEAD.on && !LAWN && !ROCKS && !hidden && tA - AHEAD.at < 1000, still = AH && AHEAD.v < AHEAD.still && tA - AHEAD.steadyAt >= AHEAD.steadyMs;
+      if (!AH) segA = null;
+      else if (still) { if (!segA || segA.fx !== AHEAD.fx || segA.fz !== AHEAD.fz || Math.hypot(segA.x - AHEAD.x, segA.z - AHEAD.z) > 1) segA = { x: AHEAD.x, z: AHEAD.z, fx: AHEAD.fx, fz: AHEAD.fz, L: reachP + AHEAD.len }; }
+      else if (segA) { const u = AHEAD.x - segA.x, w = AHEAD.z - segA.z, s = u * segA.fx + w * segA.fz, lat = Math.abs(u * segA.fz - w * segA.fx), tw = segA.fx * AHEAD.fx + segA.fz * AHEAD.fz;
+        if (s > segA.L || lat > reachP || (AHEAD.v < AHEAD.still && tw < Math.cos(AHEAD.steadyRad))) segA = null; }
+      if (!segA && AHK.size) AHK.clear();
+      const segD = segA ? (px, pz) => { const u = px - segA.x, w = pz - segA.z, s = Math.max(0, Math.min(segA.L, u * segA.fx + w * segA.fz)); return Math.hypot(u - s * segA.fx, w - s * segA.fz); } : null;
+      for (const k of AHK) if (!cells.has(k) && !(pend && pend.key === k)) AHK.delete(k); STAT.aheadHeld = AHK.size;
       const t0 = performance.now(), calm = CALM.on && !hidden && !!queue.length && Math.hypot(EYE.vx, EYE.vz) > CALM.speed && queue[0][0] > (CALM.far * S.reach) ** 2, rest = calm && sunMapFrame();
       const budget = rest ? 0 : (hidden ? S.preBudgetMs : S.budgetMs) * (calm && !ROCKS ? CALM.k : 1); if (calm) CALM.n++; if (rest) CALM.held++;   // (PLANT-CALM)
       // THE FIELD'S TIERS (G2563): a cell is planted for the nearest the eye now is to it (3-D: across the ground to its square,
@@ -2298,8 +2410,24 @@ var COVER_RING = (() => {
         up.sort((a, b) => a[0] - b[0]); STAT.tierUp = up.length;
         for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz), 'swap'); buildCell(cell.cx, cell.cz, tierFor(d), born, cell); }
       }
+      // (PLANT-AHEAD) standing, everything in reach planted and nothing in the making: the corridor's next cells, nearest along the nose first,
+      // on AHEAD.ms of the budget (and the ledger); each at the tier its distance to the segment gives (the cover's cells: no tier)
+      if (segD && still && !queue.length && !pend && AHK.size < AHEAD.maxCells && performance.now() - t0 < Math.min(budget, AHEAD.ms)) {
+        const ahead = [], RR = reachP + C, x0 = Math.min(segA.x, segA.x + segA.fx * segA.L) - RR, x1 = Math.max(segA.x, segA.x + segA.fx * segA.L) + RR,
+          z0 = Math.min(segA.z, segA.z + segA.fz * segA.L) - RR, z1 = Math.max(segA.z, segA.z + segA.fz * segA.L) + RR;
+        for (let cz = Math.floor(z0 / C); cz <= Math.floor(z1 / C); cz++) for (let cx = Math.floor(x0 / C); cx <= Math.floor(x1 / C); cx++) {
+          const px = (cx + 0.5) * C, pz = (cz + 0.5) * C, mx = px - ex, mz = pz - ez; if (mx * mx + mz * mz <= R2) continue;
+          const d = segD(px, pz); if (d > RR || cells.has(cellKey(cx, cz))) continue;
+          ahead.push([(px - segA.x) * segA.fx + (pz - segA.z) * segA.fz + d, cx, cz, d]); }
+        ahead.sort((a, b) => a[0] - b[0]); STAT.aheadLeft = ahead.length;
+        const until = Math.min(budget, AHEAD.ms), roomA = () => performance.now() - t0 < until && ledgerOpen();
+        for (const [, cx, cz, d] of ahead) { if (!roomA() || cells.size >= S.maxCells || AHK.size >= AHEAD.maxCells) break;
+          const key = cellKey(cx, cz);
+          if (!FIELD) { pend = { key, g: cellGen(cx, cz) }; step(); } else buildCell(cx, cz, tierFor(Math.max(0, d - C * 0.7072)));
+          AHK.add(key); STAT.aheadN = (STAT.aheadN || 0) + 1; STAT.aheadHeld = AHK.size; if (pend) break; }
+      }
       STAT.plantMs = performance.now() - t0; ledgerAdd(STAT.plantMs); STAT.pending = pend ? pend.key : null;
-      for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop) dropCell(k, 'far'); }
+      for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop && !(segD && segD(mx + ex, mz + ez) <= reachP + 2 * C)) dropCell(k, 'far'); }   // (PLANT-AHEAD: the held corridor's cells stay)
       for (const cell of waiting) if (!S.wait || !root.visible || dueCell(cell)) { waiting.delete(cell); markBlock(cell.cx, cell.cz); }
       // A CELL PAST THE REACH DRAWS NOTHING (PERF 2026-09-23): the fade collapses every instance whose
       // 3D distance to the eye is past `reach` (trees.js FADE_VS), so a cell whose NEAREST point is past
@@ -2431,7 +2559,7 @@ var COVER_RING = (() => {
       lakeMargin: () => (FIELD ? Math.max(0, +S.lakeMargin || 0) : 0.3),   // G2572: render_world okAt reads it (both rings), no copy a call
       field: FIELD, lawn: LAWN, alp: ALP_ON, alpStat: () => Object.assign({ cells: cells.size }, ALP),
       fieldAt: LAWN ? lawnAt : fieldAt, fieldAtReset: () => FA.clear(),   // (16 Nov) the instrument: what the field plants at a point, and why
-      replant: () => { FA.clear(); SGC.clear(); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
+      replant: () => { FA.clear(); SGC.clear(); ptClear(); poolDrop(true); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
       // WORLD-RAIL-VEG: a shaped species re-built (the world editor's alpine shrub rows moved its pack row's place - size, aspect,
       // bend, lean, tilt, upright - or its cut, tint.alpha): its prototypes dropped (geometry and material; the picture is kept),
       // the ring replanted. A shaped card is a per-block InstancedMesh (kind cover, never batched), so nothing else holds them
@@ -2446,7 +2574,7 @@ var COVER_RING = (() => {
         return Object.assign({}, CARD_DEF); },   // the shaped cards' defaults where a species' place says nothing
       // SHED-FLOOR: only the cells a box touches (a shed stood or came down: render_world floorsChanged) - dropped, so the
       // ring plants them again on its budget, nearest first, with what the land test now says
-      replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0; SGC.clear(); markStale();   // (perf-lead-30: the kept samples too - the box's answers moved)
+      replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0; SGC.clear(); ptClear(); markStale();   // (perf-lead-30: the kept samples too - the box's answers moved)
         for (const [k, cell] of [...cells]) { const ax = cell.cx * C, az = cell.cz * C; if (ax <= x1 && ax + C >= x0 && az <= z1 && az + C >= z0) { dropCell(k); n++; } }
         return n; },
       rockPlan,                                                           // the rock map's read (above)
@@ -2469,6 +2597,23 @@ var COVER_RING = (() => {
       rockProtos: () => speciesOf().filter(c => rockish(c) || (S.farBush > 0 && shapedOf(c))).map(c => ({ c, P: protosOf(c) })),   // (+ the shaped shrub cards: the bushes' far tier, 17 Nov)   // the sprites' subjects (rocks and debris)
       gaps,   // GRASS-GAPS (what the flight log's 'grass' event says)
       stat: () => Object.assign({}, STAT, { by: Object.assign({}, STAT.by), growing: growing.length }),   // (growing: the cells still in their grow - FRAMECOST's steady views wait for 0)   // a copy of the tally too (a shallow copy shared it)
+      // the planting's checks (GATE COVERBLOCKS rows 10-13): hash() = FNV-1a over every whole cell (sorted by square): its square, tier,
+      // count and each part's matrices, colours and rands, byte for byte - the same planting with a switch off and on must give the same
+      hash: () => { let h = 0x811c9dc5; const mix = u8 => { for (let i = 0; i < u8.length; i++) { h ^= u8[i]; h = Math.imul(h, 0x01000193) >>> 0; } };   // (the batched ones too: hashInst)
+        const keys = [...cells.keys()].sort(); let n = 0, making = 0;
+        for (const k of keys) { const c = cells.get(k); if (c.making || c.lent) { making++; continue; } n++;
+          mix(new Uint8Array(new Float64Array([c.cx, c.cz, c.dTier || 0, c.n]).buffer));
+          for (const d of c.parts.values()) for (const a of [d.mats, d.col, d.rand]) if (a && a.buffer) mix(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)); hashInst(c, mix); }
+        return { hash: h.toString(16), cells: n, making }; },
+      // per cell, for an on/off pair that flew (the eye's path differs by a picture or two, so the field's tiers may too): only the cells planted
+      // whole (the cover's and the rocks' rings have no tiers; the field's tier 0) - { square: hash }, compared on the squares both loads hold
+      cellHashes: () => { const out = {};
+        for (const [k, c] of cells) { if (c.making || c.lent || (c.dTier || 0) > 0) continue; let h = 0x811c9dc5; const mix = u8 => { for (let i = 0; i < u8.length; i++) { h ^= u8[i]; h = Math.imul(h, 0x01000193) >>> 0; } };
+          mix(new Uint8Array(new Float64Array([c.n]).buffer)); for (const d of c.parts.values()) for (const a of [d.mats, d.col, d.rand]) if (a && a.buffer) mix(new Uint8Array(a.buffer, a.byteOffset, a.byteLength));
+          hashInst(c, mix); out[k] = h.toString(16); }
+        return out; },
+      aheadKeys: () => [...AHK].map(k => [Math.floor(k / 65536) - 32768, (k % 65536) - 32768]), cellKeys: () => [...cells.keys()].map(k => [Math.floor(k / 65536) - 32768, (k % 65536) - 32768]),   // (PLANT-AHEAD: GATE COVERBLOCKS row 13)
+      poolStat: () => ({ on: MPOOL.on, n: MPOOL.n, mb: +MPOOL.mb.toFixed(2), maxMB: S.poolMB !== undefined ? S.poolMB : MPOOL.maxMB, pooled: MPOOL.pooled, reused: MPOOL.reused }),   // (MESH-POOL)
       dispose: () => { api.replant(); dropBatches(); wideFree(0); scene.remove(root); },
     };
     return api;
@@ -2480,6 +2625,6 @@ var COVER_RING = (() => {
     for (const g of rings) if (g && g.scar) { const a = g.scar(prims); for (const k in r) r[k] += a[k]; }
     return r;
   }
-  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, BEDTAB, PTM, MESHPOOL, AHEAD, ahead: setAhead };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;
