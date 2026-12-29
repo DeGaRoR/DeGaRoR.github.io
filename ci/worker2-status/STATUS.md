@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 03:58Z
+# WORKER-2 status, 2026-12-29 04:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -17,7 +17,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **water-keep-6-on-4d5c**, started 14:11Z: DONE ALL PASS water-keep-6-on-4d5c; JOB water-keep-6-on-4d5c; HEAD ea516e25a0656f416e2862b6791ba4660cbf727d; node v22.23.5 nproc 4 start 2026-12-28T14:12:14Z; end 2026-12-28T14:13:04Z; COMMITHYGIENE | exit 0 | 7 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; WATER | exit 0 | 9 s | GATE WATER: PASS;;
 - **openorder-shard-1b**, started 18:34Z: DONE ALL PASS openorder-shard-1b; JOB openorder-shard-1b; HEAD 4e411d63251c6cf133e1fbfdff831d9aa6b3e0da; node v22.23.5 nproc 4 start 2026-12-28T18:34:43Z; end 2026-12-28T19:29:12Z; COMMITHYGIENE | exit 0 | 8 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; OPENORDER | exit 0 | 3258 s | GATE OPENORDER:
 - **terrainmatch-master-1**, started 03:47Z: DONE (reds: read against master d33acdc92a's base) terrainmatch-master-1; JOB terrainmatch-master-1; HEAD 6b394fa32592c296e740e44d6a594826d9ab369d; node v22.23.5 nproc 4 start 2026-12-29T03:48:15Z; end 2026-12-29T03:57:57Z; COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; TE
-- **grassfoot-3n**, started 03:58Z
+- **grassfoot-3n**, started 03:58Z: DONE ALL PASS grassfoot-3n; JOB grassfoot-3n; HEAD b07c93e1a59cb27d9f548ca369c8f45ae2633ab1; node v22.23.5 nproc 4 start 2026-12-29T03:58:44Z; end 2026-12-29T04:05:43Z; COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVER | exit 0 | 57 s | GATE COVER: PASS;; TREES | exit 0
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1283,6 +1283,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 02:49 deform-obstarm2-3 part 3 done: COMMITHYGIENE PASS; gates A (jobs=1): OBSTACLE, TREEHIT, ARMLOAD, RESTCAREFUL, DMGNOSE, HANGAR all PASS (round 1's v2 crash gone). Part 4 (TREECRASH, STANDYIELD) STARTED
 - 03:48 DONE deform-obstarm2-3: FAIL (fails 1): only TREECRASH red (cub/trunk25 and metal/trunk0 moved vs the reference; the Petrel load test BROKE UP, as on the base); round-1 IDENTICAL; gates A all PASS; STANDYIELD PASS. terrainmatch-master-1 STARTED
 - 03:58 DONE terrainmatch-master-1 (6b394fa32): COMMITHYGIENE PASS, build exit 0, TERRAINMATCH FAIL (11 rows: strip |drawn - terrainH| p95 over 5 mm at w16/w17/w18 for both profiles; 0 plane parks marked; HOME stand/taxi patch+pavement over master's d1a754b94). grassfoot-3n (b07c93e1a) STARTED
+- 04:06 DONE grassfoot-3n: DONE ALL PASS (COVER TREES GREENGRASS LAWN FADES GRASSSIDES COVERBOOT, COMMITHYGIENE, build). Next the earlier queue: ws808-programs-2, ws772-6, ws772-7, deform-quietcut2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
