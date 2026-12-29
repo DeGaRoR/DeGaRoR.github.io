@@ -1,3 +1,65 @@
 JOB poseroll-7 HEAD e39cbd2dbaadc6112b76167663522de9807efe6c node v22.24.0 nproc 4 start 2026-12-29T22:20:45Z
 CHECK | exit 0
 BUILD | exit 0
+PROBE | exit 0 23:03:08
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / skin | MeshPhysicalMaterial | whole | 7 | 127458 | craft,foldCast
+   r137:PerspectiveCamera | Group | (no name) | Mesh | aircraft / lights | MeshStandardMaterial | whole | 5 | 5088 | craft
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / model | MeshStandardMaterial | whole | 4 | 23397 | craft,foldCast
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / glass | ShaderMaterial transparent | whole | 3 | 9666 | aeroCompanion,edHi,craft
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / glass | aeroskin:scuff transparent | whole | 3 | 9666 | craft
+   r137:PerspectiveCamera | craftStill | craftStill | Mesh | aircraft / skin | MeshPhysicalMaterial | whole | 2 | 95448 | still,craft,foldCast
+   r137:PerspectiveCamera | Group | propDisc | Mesh | aircraft / propeller | MeshStandardMaterial transparent | whole | 2 | 6912 | propDisc,craft
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / model | MeshStandardMaterial transparent | whole | 2 | 2688 | craft
+   r137:PerspectiveCamera | crewFrame | char:ch20:Ch20 | SkinnedMesh | aircraft / characters | char:ch20:Ch20_body | whole | 1 | 149601 | smallSkinRoot,craft
+   r137:PerspectiveCamera | crewFrame | char:ch22:Ch22_Body | SkinnedMesh | aircraft / characters | char:ch22:Ch22_body | whole | 1 | 57516 | smallSkinRoot,craft
+   r137:PerspectiveCamera | crewFrame | char:ch22:Ch22_Pants | SkinnedMesh | aircraft / characters | char:ch22:Ch22_body | whole | 1 | 23946 | smallSkinRoot,craft
+   r137:PerspectiveCamera | crewFrame | char:ch22:Ch22_Shirt | SkinnedMesh | aircraft / characters | char:ch22:Ch22_body | whole | 1 | 26070 | smallSkinRoot,craft
+   r137:PerspectiveCamera | crewFrame | char:ch22:Ch22_Sneakers | SkinnedMesh | aircraft / characters | char:ch22:Ch22_body | whole | 1 | 24024 | smallSkinRoot,craft
+   r137:PerspectiveCamera | crewFrame | char:ch22:Ch22_Hair | SkinnedMesh | aircraft / characters | char:ch22:Ch22_hair | whole | 1 | 31215 | smallSkinRoot,craft
+   r137:PerspectiveCamera | crewFrame | char:ch22:Ch22_Eyelashes | SkinnedMesh | aircraft / characters | char:ch22:Ch22_hair | whole | 1 | 2112 | smallSkinRoot,craft
+   r137:PerspectiveCamera | cabinFar | cabinFar | Mesh | aircraft / instrument panel | cabinFar | whole | 1 | 92358 | cabinFar
+== DRAWS n128 Twin Otter v2: 148 craft draws in the colour renders, 100 in the shadow passes, 689 for the rest of the scene, 23 renders
+   by top part: Group 72, Mesh 72, craftStill 2, crewFrame 1, cabinFar 1
+   render:camera | top part | object | type | progOwner (Perf's class) | material | group or whole | draws | indices | userData keys
+   r6:PerspectiveCamera | Group | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 60 | 185460 | craft
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 23 | 497148 | craft,foldCast
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / lights | MeshStandardMaterial | whole | 19 | 74400 | craft
+   r6:PerspectiveCamera | Group | (no name) | Mesh | aircraft / landing gear | MeshStandardMaterial | whole | 6 | 59508 | craft,foldCast
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / skin | MeshPhysicalMaterial | whole | 6 | 219135 | craft,foldCast
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / model | MeshStandardMaterial | whole | 4 | 36576 | craft,foldCast
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / fuel tanks and batteries | MeshStandardMaterial | whole | 4 | 5940 | craft,foldCast
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / glass | ShaderMaterial transparent | whole | 4 | 11580 | aeroCompanion,edHi,craft
+   r6:PerspectiveCamera | Group | propDisc | Mesh | aircraft / propeller | MeshStandardMaterial transparent | whole | 4 | 13824 | propDisc,craft
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / model | MeshStandardMaterial transparent | whole | 4 | 6144 | craft
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / glass | aeroskin:scuff transparent | whole | 4 | 11580 | craft
+   r6:PerspectiveCamera | craftStill | craftStill | Mesh | aircraft / skin | MeshPhysicalMaterial | whole | 2 | 156861 | still,craft,foldCast
+   r6:PerspectiveCamera | Group | (no name) | Mesh | aircraft / lights | MeshStandardMaterial | whole | 2 | 1548 | craft
+   r6:PerspectiveCamera | crewFrame | char:ch20:Ch20 | SkinnedMesh | aircraft / characters | char:ch20:Ch20_body | whole | 1 | 149601 | smallSkinRoot,craft
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / characters | char:ch22:Ch22_body | whole | 1 | 131556 | craft,foldCast
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / characters | char:ch22:Ch22_hair | whole | 1 | 33327 | craft
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / characters | char:ch01:Ch01_body | whole | 1 | 125958 | craft
+   r6:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / characters | char:ch01:Ch01_hair | whole | 1 | 2496 | craft
+   r6:PerspectiveCamera | cabinFar | cabinFar | Mesh | aircraft / instrument panel | cabinFar | whole | 1 | 201030 | cabinFar
+== DRAWS n128-w7 Twin Otter v2: 148 craft draws in the colour renders, 100 in the shadow passes, 957 for the rest of the scene, 149 renders
+   by top part: Group 72, Mesh 72, craftStill 2, crewFrame 1, cabinFar 1
+   render:camera | top part | object | type | progOwner (Perf's class) | material | group or whole | draws | indices | userData keys
+   r137:PerspectiveCamera | Group | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 60 | 185460 | craft
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 23 | 497148 | craft,foldCast
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / lights | MeshStandardMaterial | whole | 19 | 74400 | craft
+   r137:PerspectiveCamera | Group | (no name) | Mesh | aircraft / landing gear | MeshStandardMaterial | whole | 6 | 59508 | craft,foldCast
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / skin | MeshPhysicalMaterial | whole | 6 | 219135 | craft,foldCast
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / model | MeshStandardMaterial | whole | 4 | 36576 | craft,foldCast
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / fuel tanks and batteries | MeshStandardMaterial | whole | 4 | 5940 | craft,foldCast
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / glass | ShaderMaterial transparent | whole | 4 | 11580 | aeroCompanion,edHi,craft
+   r137:PerspectiveCamera | Group | propDisc | Mesh | aircraft / propeller | MeshStandardMaterial transparent | whole | 4 | 13824 | propDisc,craft
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / model | MeshStandardMaterial transparent | whole | 4 | 6144 | craft
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / glass | aeroskin:scuff transparent | whole | 4 | 11580 | craft
+   r137:PerspectiveCamera | craftStill | craftStill | Mesh | aircraft / skin | MeshPhysicalMaterial | whole | 2 | 156861 | still,craft,foldCast
+   r137:PerspectiveCamera | Group | (no name) | Mesh | aircraft / lights | MeshStandardMaterial | whole | 2 | 1548 | craft
+   r137:PerspectiveCamera | crewFrame | char:ch20:Ch20 | SkinnedMesh | aircraft / characters | char:ch20:Ch20_body | whole | 1 | 149601 | smallSkinRoot,craft
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / characters | char:ch22:Ch22_body | whole | 1 | 131556 | craft,foldCast
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / characters | char:ch22:Ch22_hair | whole | 1 | 33327 | craft
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / characters | char:ch01:Ch01_body | whole | 1 | 125958 | craft
+   r137:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / characters | char:ch01:Ch01_hair | whole | 1 | 2496 | craft
+   r137:PerspectiveCamera | cabinFar | cabinFar | Mesh | aircraft / instrument panel | cabinFar | whole | 1 | 201030 | cabinFar
+DONE poseroll-7 2026-12-29T23:03:08Z
