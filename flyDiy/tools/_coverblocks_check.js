@@ -23,7 +23,7 @@
 //      fresh planting shows; the pool was used, stayed under its cap, and a mesh it frees past the cap or at a replant frees its own
 //      buffers alone (row 5 reads the free path itself, the pool off)
 //  13. PLANT-AHEAD (WS-767, 28 Dec): the game's plants and budgets on the ledger; standing 400 pictures nose +z, then a roll at 20 m/s for
-//      8 s and a settle - with the corridor planted ahead and without (?plantahead=0): the corridor planted while standing (cover, grass),
+//      8 s and a settle - with the corridor planted ahead and without (OFF by default since 29 Dec, ?plantahead=1 = on; 13c pins it): the corridor planted while standing (cover, grass),
 //      at the end what is drawn is what a fresh planting shows (both), the whole cells the same on the squares both hold, the roll's cells
 //      waiting in reach no more with it; the standing planting ms and MB printed. 13b: standing askew then turned at the line-up - the
 //      corridor follows the new nose, the old one is let go. Both on the cover and the grass field (the lawn plants no corridor and has none
@@ -328,6 +328,12 @@ if (want('12')) {
   ok(gone > 0 && shared === 0 && P.every(p => p.mb <= 0.05), '12 what the pool lets go past its cap frees its own buffers alone', gone + ' wrappers freed, ' + shared + ' with the prototype\'s; pooled ' + P.map(p => p.pooled).join('/') + ', reused ' + P.map(p => p.reused).join('/'));
 }
 if (want('13')) {
+  // 13c (A0 29 Dec, candidate 1): PLANT-AHEAD is OFF by default (FRAMECOST's taxi: ~1.3 MB of texture a picture with it, no gain on the DC-3's
+  // roll) - the page with no query and with ?plantahead=0 plants no corridor, ?plantahead=1 does; rows 13 / 13b set it themselves
+  { const src = path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), G = 'Math, Map, Set, Array, Object, Number, Float32Array, Uint32Array, Uint8Array, Int32Array, isFinite';
+    const onFor = q => { const { ctx } = boot(); ctx.location = { search: q }; vm.runInContext('var COVER_RING = (function (' + G + ') {' + fs.readFileSync(src, 'utf8').replace(/^'use strict';/m, '') + '\nreturn COVER_RING; })(' + G + ');', ctx, { filename: src }); return ctx.COVER_RING.AHEAD.on; };
+    const a = onFor(''), b = onFor('?plantahead=0'), c = onFor('?plantahead=1'), d = onFor('?x=1&plantahead=1');
+    ok(a === false && b === false && c === true && d === true, '13c PLANT-AHEAD is off by default; ?plantahead=1 turns it on', 'no query ' + a + ', ?plantahead=0 ' + b + ', ?plantahead=1 ' + c + ', ?x=1&plantahead=1 ' + d); }
   console.log('13. PLANT-AHEAD: the corridor along the nose planted while standing - the same plants, sooner');
   const run = (on, turn) => { const T = stage(null, true); T.K.AHEAD.on = on; const W = T.set(false, true);
     let nose = [0, 1]; const tick = (z, eye) => { T.frame(DT); T.CK.ledger = true; T.K.ahead(10, z, nose[0], nose[1]); if (eye) W.eye(10, 2.5, z); W.update(); T.CK.ledger = false; };
