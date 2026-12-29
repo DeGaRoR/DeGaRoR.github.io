@@ -1,1 +1,13 @@
 == CARD cure/c172 /workspace/wt/fd7/flyDiy/builds/cessna172r_2026-12-26.json
+RES B.ms (buildGen alone) [233.6,115.8,113.4]
+RES X.ms (export + preview) [16.3,15.7,12.1]
+RES M.ms (buildGen + makeSim + reset) [116.3,111,142.2]
+RES pre.stat {"floor":{"n":0,"last":null},"T":{"makeSim":[46.37973599880934,21],"buildGen":[818.8489230000414,6],"export":[41.85100100003183,3],"preview":[1.9598630000837147,3]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [38.626188]
+RES U.stat {"floor":{"n":0,"last":null},"T":{"makeSim":[121.11004600161687,67],"buildGen":[1030.3774500004947,8],"export":[16.583562000188977,1],"preview":[0,0],"mountMoved":[0.037773000076413155,1]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES G.how "p_s2Drop 0.456 -> 0.506"
+RES G.ms [1.372639,298.900804]
+RES G.stat {"floor":{"n":1,"last":{"exportMs":0.010000000002037268,"genMs":0.010000000002037268,"simMs":0.010000000002037268,"sitMs":0.010000000002037268,"ms":0.06000000001222361}},"T":{"mountMoved":[0.06727499980479479,2],"export":[29.381546000484377,2],"preview":[0.9061580002307892,1],"makeSim":[257.1077270009555,71],"buildGen":[1547.7367849997245,9],"sitMoved":[0.19780500000342727,1]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+DIAG-END
