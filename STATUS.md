@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T17:18:17Z (UTC)
+- updated: 2026-12-29T23:44:59Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, IDLE, STAND BY. savecyc-1 shard 4 of 6 stays on hold until REDS says so.
+- state: ALIVE, IDLE. c30tv-W9 HELD (needs a REDS choice: timing gates). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -67,9 +67,11 @@
 - (none) - IDLE, STAND BY (since 17:18Z).
 
 ## Queue (in order)
+- c30tv-W9 (from * A0 REDS, 30 Dec catch-up count on TV2b, 9fa6d83302): HELD (needs a REDS choice), NOT STARTED. The list holds timing gates (REDS: five; W9 read DMGSCUFF, CLIMATE, SOILWET as judging wall-clock times) and asks for no skipped line; the user's rule for W9 forbids timing gates. Choices and details in ci/c30tv-W9/HELD.txt on claude/ci-results-c30tv-W9: (a) a list without the timing gates and W9 starts at once, (b) another box, (c) the user lifts the rule.
 - savecyc-1 shard 4 of 6: on hold (not started); it runs only when REDS says so.
 
 ## Finished
+- t29b-6 PUSH FIX (30 Dec): its results had NOT reached claude/ci-results-t29b-count (REDS was right). 4ce3223985 (another run, 22:09Z 28 Dec) dropped W9's queued note, so each later W9 push stopped on a merge conflict, and the runner hid the failure. Now merged with W9's files kept and pushed: 362ab641b, ci/t29b-6-out/ (18 files), 'REDS T29B 6 DONE 03:57:13: PASS 53 / FAIL 2 / NO VERDICT 0'. The merge only adds files under ci/t29b-6-out/.
 - ws772-11b: DONE 17:17Z on b4ff690cde, as committed -> ci/ws772-11 on claude/ci-results-ws772-11 (007fb7652). build 0, survey2 0, 'ALL DONE'; SURVEY2 21 cards, every card IDLE and CTL yields 0 / breaks 0 (the thin-member counts are in survey2.txt).
 - floor-diag-6: DONE 16:35Z on 4b9b5e1e2d -> claude/ci-results-floor-diag-6 (f10177a65). node --check ok; builds cure/master 0; the 6 diags (cure/master x pa28, dc3, c172) each exit 0, no THREW; summary.txt ends DONE-SUM (not FAILED).
 - floor-diag-5: DONE 15:13Z on a669f0057f -> claude/ci-results-floor-diag-5 (cae50adc2). node --check ok; builds cure/master 0; the 4 diags (cure/master x new/master card) each exit 0 (33-38 min each); compare exit 0; summary.txt ends DONE-SUM (not FAILED).
