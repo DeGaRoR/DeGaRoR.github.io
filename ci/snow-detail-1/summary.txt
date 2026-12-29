@@ -18,3 +18,5 @@ SPLAT        SKIPPED-BROWSER   SKIPPED-BROWSER   its file loads a browser rig; t
 GFX          PASS              PASS
 totals: branch 11 PASS / 1 FAIL / 0 NO VERDICT / 1 SKIPPED; master the same.
 Part 3, the core tier on 89a7803452: 425 node-only core gates (31 SKIPPED-BROWSER, CARDS among them because its part D is a browser; 3 SKIPPED-TIMING). It runs after the PILOTMATRIX bisect for A0 REDS (started 17:54Z, ~3 h), in chunks; core.txt and core_gates.txt grow with each push.
+
+Part 3 DONE 15:12Z 29 Dec (WORKER-10): GATE lines PASS 423 / FAIL 55 (a sharded gate counts a line per shard; the full list in core_gates.txt, the logs in core.txt). The heavy tail run today: INSTANT FAIL (4 rows differ), ROUNDTRIP FAIL (5), PARKED PASS, DERIVED FAIL (17 of 18 shards PASS; shard 17: list:106 Spitfire (WIP)), DMGWALL FAIL (metal nosein: the wall out past 1 mm 16.657 % <= 2 % (the base 0.77 %); past 1 cm 1341 of 869786 (<= 0.1 %)). BOOTLIFT is not in this tree's core list.
