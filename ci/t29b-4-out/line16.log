@@ -1,0 +1,253 @@
+=== STRESS ===
+GEN   full-deflection abuse: flap 3.0..3.4 deg  strain 0%  NaN=false  OK
+GATE STRESS: PASS
+=== LEAVES ===
+GATE LEAVES: PASS
+[run_gates] 7/12 jobs done · running HONEST 3 s, PICADDR 0 s
+=== HONEST ===
+-- S1: the undercarriage has drag --
+  ok     gear: the stock build is the reference — its drag delta is ~zero (0.0000 m²)
+  ok     gear: spats BUY drag back (0.380 < 0.475 m² axial)
+  ok     gear: doubling the tyres COSTS drag (0.676 m²)
+  ok     gear: dropping the lift struts shows up (0.442 m²)
+  ok     gear: a nosewheel spat buys drag on a trike (0.475 < 0.488 m²)
+  ok     gear: a tailwheel spat buys drag now the castor draws one (0.470 < 0.475 m²)
+  ok     gear: a leg fairing alone buys drag (0.429 < 0.475 m²)
+  ok     gear: the tail droplet shades the spat's own Cd (0.432 < 0.436 m²)
+  ok     gear: spats weigh (465.0 vs 459.9 kg) and carbon is lighter (463.0)
+-- S2: the ground has a surface --
+  ok     surface: the same aeroplane accelerates further on pavement (69 m vs 64 m grass in 8 s)
+  ok     surface: all eight ground classes, the five soft ones and the two wet rungs carry a row (15), the weather codes their dry rung's (true)
+  ok     surface: scree rolls hard, water harder, and brakes do NOTHING in water
+  ok     surface: the same run over scree falls short of the grass datum (42 m vs 64 m)
+  ok     surface: and a lakebed run barely moves at all (2 m) — ditching decelerates like it means it
+  ok     surface: HOME rolls like its declared grass, not like the forest (64 m vs stub 64 m)
+-- S4: the fin is real --
+  ok     fin: its own lift slope, off its own AR (3.03 < the stab's 3.34)
+  ok     fin: a taller fin has the steeper slope (3.80)
+  ok     fin: the stock weathervane number is in the fleet's band (0.114)
+  ok     fin: halving the fin area weakens the weathervane (0.066 < 0.114)
+-- S9: the truss pays (G185) --
+  ok     brace: a wired biplane pays its truss (0.194 m² > 0.10)
+  ok     brace: no wires, less drag (0.098 < 0.194 - 0.05)
+  ok     brace: an I-strut is cleaner than an N (0.075 < 0.098)
+  ok     brace: the sesquiplane's short plane flies its own lower slope (4.18 < 4.25)
+  ok     brace: a monoplane pays nothing here (0)
+-- S7/S8: the plaque agrees with itself --
+  ok     plaque: TORun IS roll + air, no padding factor (148 + 68 = 216)
+  ok     plaque: a weak climber pays a LONGER air segment (178 m vs 68 m)
+  ok     plaque: the displayed stall IS the measured one
+  ok     plaque: Vs, VsFlap and VsRatio are one instrument (0.856 vs 0.862)
+GATE HONEST: PASS
+=== PICADDR ===
+GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen
+  ok  ADDR: mapped -> ?h= (an asset base too), unmapped -> ?v=<build>, unbuilt -> plain, data:/blob:/query untouched
+  ok  STALE: the grown index and the re-baked picture miss the old cache (the network answers on visit 1); the unchanged picture keeps its address
+  ok  BUILDERS: 200 files read: every picture / index / list address through PLANE_THUMB.addr
+  ok  BUILD: 690 files hashed (thumbs 92, heroes 86, fiches 421, scenery 1, garage_view 38, handbook 52), 8 hex each, matching the bytes; in the BOOT slot's line
+  ok  WORKER: the garage idle -> registration.update(); the worker tells its build; one 'worker' log line (page / before / after)
+  selftest: "addr that leaves every path plain (the old address)" -> red (ADDR, STALE)
+  selftest: "the scenery index read raw" -> red (BUILDERS)
+  selftest: "no idle update of the worker" -> red (WORKER)
+  selftest: "the thumbs index fetched raw again" -> red (BUILDERS)
+  selftest: "a fiche picture built raw" -> red (BUILDERS)
+  selftest: "build.js without the map in the pages" -> red (BUILD)
+GATE PICADDR: PASS
+=== GROUNDLIB ===
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+PASS 1 every file the table names is on disk (67 sets)
+PASS 1 every cooked file (58) is one gzip stream of two 512^2 RGBA planes, named by the raw bytes' hash
+PASS 2 splat: every key's two cooked planes are the texels the old code packed in Chrome (23 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-12-22); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 pavement: every key's two cooked planes are the texels the old code packed in Chrome (35 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-12-22); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 lot: every map file is byte for byte the old manifest's (15 maps; bound as plain textures)
+PASS 2 site: every map file is byte for byte the old manifest's (30 maps; bound as plain textures)
+PASS 2 splat: every map file is byte for byte the old manifest's (92 maps; the previews)
+PASS 2 pavement: every map file is byte for byte the old manifest's (140 maps; the bench)
+PASS 3 splat: the same 23 keys, in the same order
+PASS 3 pavement: the same 35 keys, in the same order
+PASS 3 lot: the same 5 keys, in the same order
+PASS 3 site: the same 10 keys, in the same order
+PASS 3 the splat's rows are RECIPE.library's order (a row's index is its layer)
+PASS 3 every set the splat's codes name has a cooked layer (15)
+PASS 3 every set the pavement's classes name has a cooked layer (24)
+PASS 4 every cooked file is what the cook makes from the table's maps now (58 re-cooked in memory)
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  67 sets (58 cooked), aliases: splat 23, pavement 35, lot 5, site 10; 2.8 s
+GATE GROUNDLIB: PASS
+=== LIVERYSTROKE ===
+livery stroke: 109 passed, 0 failed
+GATE LIVERYSTROKE: PASS
+=== GARAGEVIEW ===
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+  PASS 1 jolene_cabin: its site file names the same world, field and sheds
+  PASS 2a jolene_cabin: every shed stands where the scene was cooked (w1)
+  PASS 2b jolene_cabin: cooked from today's record (rev 23)
+  PASS 3a jolene_cabin: every file the scene names is there (17)
+  PASS 3b jolene_cabin: every array lies inside scene.bin
+  PASS 3c jolene_cabin: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_cabin: under the budget - 109753 triangles (160000), scene.bin 5.69 MB (6), pictures 10.38 MB (24) and about 57 MB on the GPU (96), 7 meshes (10)
+  PASS 4a jolene_cabin: the scene's origin within 300 m of every shed (0 m)
+  INFO 4b jolene_cabin: the ground 2-12 m out of each door against its sill: w1 -0.00 m
+  PASS 4c jolene_cabin: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [w1 (22 x 18 m): cooked -0.01 m, stood -0.01 m (64 held under)]
+  PASS 4d jolene_cabin: the shed's outdoor shadow has no part over the room's floor, and keeps all of itself outdoors  [w1: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %]
+  PASS 4d CONTROL jolene_cabin: the same measure sees the uncut shadow over the floor  [396 m2 at the least]
+  PASS 4e jolene_cabin: no part of the apron's near picture over the room's floor, all of it kept outdoors  [w1 ground:near:w1: 108 -> 0.000 m2 over the floor of 1560]
+  PASS 4e CONTROL jolene_cabin: the same measure sees the cooked picture over the floor  [108 m2]
+  PASS 1 jolene_home: its site file names the same world, field and sheds
+  PASS 2a jolene_home: every shed stands where the scene was cooked (HOME, HOME.2)
+  PASS 2b jolene_home: cooked from today's record (rev 23)
+  PASS 3a jolene_home: every file the scene names is there (19)
+  PASS 3b jolene_home: every array lies inside scene.bin
+  PASS 3c jolene_home: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_home: under the budget - 110885 triangles (160000), scene.bin 5.58 MB (6), pictures 12.63 MB (24) and about 58 MB on the GPU (96), 9 meshes (10)
+  PASS 4a jolene_home: the scene's origin within 300 m of every shed (35, 35 m)
+  INFO 4b jolene_home: the ground 2-12 m out of each door against its sill: HOME 0.00 m; HOME.2 -0.07 m
+  PASS 4c jolene_home: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [HOME (25 x 30 m): cooked -0.01 m, stood -0.01 m (104 held under); HOME.2 (60 x 50 m): cooked +0.20 m, stood -0.02 m (129 held under)]
+  PASS 4d jolene_home: the shed's outdoor shadow has no part over the room's floor, and keeps all of itself outdoors  [HOME: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %; HOME.2: 0.000 m2 over the floor, the shadow outdoors kept to 0.0000 %]
+  PASS 4d CONTROL jolene_home: the same measure sees the uncut shadow over the floor  [750 m2 at the least]
+  PASS 4e jolene_home: no part of the apron's near picture over the room's floor, all of it kept outdoors  [HOME ground:near:HOME: 180 -> 0.000 m2 over the floor of 2340; HOME ground:near:HOME.2: 0 -> 0.000 m2 over the floor of 2770; HOME.2 ground:near:HOME: 0 -> 0.000 m2 over the floor of 2340; HOME.2 ground:near:HOME.2: 292 -> 0.000 m2 over the floor of 2770]
+  PASS 4e CONTROL jolene_home: the same measure sees the cooked picture over the floor  [292 m2]
+  PASS 5a the build manifest carries garage_view.js after hangar_view.js
+  PASS 5b the room stands a scene by its shed's place in the world (gviewFrom, SHED_W)
+  PASS 5c the hand-drawn outdoors stay down while a scene stands (outdoorsShow)
+  PASS 5d the scene is placed by the shed's TRUE yaw (no siteToLocal quarter turn)
+  PASS 5e the scene's materials carry the WORLD's light themselves (unlit for three: no room lamp, no probe, no room fog), two program keys at most
+  PASS 5o the sheet the page draws is that shape, cut to the same floor the ground is held under (shadowShape, roomFloor)
+  PASS 5p the page cuts every decal of the scene by the room's floor (cutFloor)
+  PASS 5g a scene that lands takes the last day of the room at once (it stood black at the boot hour until the clock moved)
+  PASS 5h the world hands its light for a day on stand-in lights, with no renderer (WORLD_RIG.lightFor: nothing of the world moves)
+  PASS 5i the room asks the world's light BEFORE its own applyDay, and only while a scene stands (the dome's scale and the night grade are written back for the room)
+  PASS 5j the clouds through the door are the game's own pass, from the room's eye stood in the world (the world's branch of the hook unchanged)
+  PASS 5k the room's probe is shot at the room's level and the frame's draw puts the day back; the game's composite material is never disposed with a room
+  PASS 5l the programs of a scene link OFF the frame (built held down, compileSliced, then shown), behind one entry point (GARAGE_VIEW.prelink, GARAGE_VIEW.ready)
+  PASS 5m the first scene of a session waits for the garage to have run (never inside a boot step); the boot list may ask earlier through prelink()
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+=== DRAFTING ===
+GATE DRAFTING
+  ok   every editor file is loaded or left out on purpose
+  ok   the editor files load in build.js order
+  ok   the core files exist and load in build.js order
+  ok   the table's files load (1725 ms)
+  ok   the PC-6 builds with no layer error (1056 ms)
+  ok   every part is drawn
+  ok   the PC-6 on Wiplines draws its floats (80264 triangles)
+  ok   the PC-6: 133 / 175 key measurements and line checks inside tolerance (floor 120)
+  ok   the PC-6's skin has no fold (0.02 m)
+  ok   the PC-6's inside never shows
+  ok   the PC-6 span: +0.007
+  ok   the PC-6 wing.le: -0.005
+  ok   the PC-6 tailpost: -0.000
+  ok   the PC-6 cowl.back: +0.007
+  ok   the PC-6 body.front: +0.001
+  ok   the PC-6 wheel.a: -0.004
+  ok   the PC-6 track: +0.000
+  ok   the PC-6 stab.span: +0.013
+  ok   the PC-6 prop.dia: +0.000
+  ok   the PC-6 fin.top: -0.028
+  ok   the PC-6 stab.top: +0.002
+  ok   the PC-6 line.fin.le.fin LE.slope: +0.927
+  ok   the PC-6 line.dorsal.dorsal.slope: +0.130
+  ok   the PC-6's A-pillar stands at 45 deg in side view (43.2)
+  ok   the PC-6 cowl's top falls to the nose as drawn (slope within 2 deg: -1.14)
+  ok   the view mapping round-trips every turn and mirror (worst 0.0e+0)
+  ok   two sheet scales round-trip every turn, the vertical one along the page (-97.0 px)
+  ok   a free tilt round-trips (every pivot, mirror, two scales; worst 2.7e-15), runs at 4.80 deg, and keeps its mark
+  ok   the PC-6 on a sheet turned 4.8 deg: 133 / 175 (level 133)
+  ok   the key measurements carry the nose wheel and the tail wheel rows
+  ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
+GATE DRAFTING: PASS
+=== DRYHULL ===
+PASS the Super Petrel V4.2 has its hull record (table 13 + 7 rows, tetra 157,151,158,159)
+   the hull: 4.02 m, stations -2.59 .. 1.43 m (aft of the step), beam 1.25 m, gunwale 0.51 m over the step keel; inset 0.02 m, 16 stations
+
+1-3. THE BOAT AT REST (the frame builder's nodes)
+PASS rest: setHullMask took the hull
+PASS rest INSIDE: 45 of 45 cabin points dropped
+PASS rest OUTSIDE: 250 of 250 sea points kept
+PASS rest COVER: 92.5 % of the hull's waterline footprint at 0.25 m dropped (3731 of 4032; >= 85 %)
+
+4. MOVED (heeled 20 deg, pitched 10, turned 37, 12 km off)
+PASS moved: setHullMask took the hull
+PASS moved INSIDE: 45 of 45 cabin points dropped
+PASS moved OUTSIDE: 250 of 250 sea points kept
+PASS moved COVER: 92.5 % of the hull's waterline footprint at 0.25 m dropped (3731 of 4032; >= 85 %)
+
+5. OFF
+PASS a null table from another owner leaves it (true), the owner's own clears it (true -> false)
+PASS an owner silent for 2 s is dropped by frame()
+PASS a degenerate tetra (all nodes on one point) is refused
+
+6. THE DRAWN SKIN
+PASS the drawn sheet registers on the table's keel (37172 triangles, z0 0.825, y0 -0.456, rms 3.2 mm < 6)
+PASS no sea outside the drawn skin is dropped (207504 points, over 5 mm outside: 0)
+PASS and the hull is still dry: 99.9 % of the points 4 cm and more inside the drawn skin dropped (>= 95 %)
+PASS CONTROL: the straight V of hotfix 56 put back drops 5334 points of sea outside the skin, the worst by 258 mm - this row sees it
+PASS the table keeps its bow rows without a ridge (the mask fills them in its own copy, the hydro's table is untouched)
+
+7. THE CABIN ON REAL WATERPLANES
+PASS heeled 6 deg to one side: the cabin's bottom is dry to the pilot's eye, the worst film 8 cm2 at heel 6 trim -6 depth 0.12 (<= 40; 135436 points)
+PASS heeled 6 deg to one side: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS heeled 6 deg to the other: the cabin's bottom is dry to the pilot's eye, the worst film 4 cm2 at heel -6 trim -6 depth 0.12 (<= 40; 135440 points)
+PASS heeled 6 deg to the other: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS level: the cabin's bottom is dry to the pilot's eye, the worst film 8 cm2 at heel 0 trim 6 depth 0.16 (<= 40; 138038 points)
+PASS level: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS CONTROL: with the outside eye's margin the cabin shows a film of 2692 cm2 at heel 6 trim -3 depth 0.16 - this row sees it
+
+8. A PLAIN V (the ridges taken out of the table)
+PASS the bottom is the straight V: 0 of 20284 points under it dropped, 10711 of 10711 over it by 20 mm dropped
+
+9. RULES
+PASS the fragment declares the dry hull's uniforms at DRY_N 16
+PASS the shader's station range is DRY_N's
+PASS the shader and its CPU twin hold the same bottom margins: an inset down for an eye aboard, three quarters of one up from outside
+PASS and round the ridge alike
+PASS and call the same eye aboard
+PASS the water pass discards on wDryIn(vWP) (the drawn, displaced point)
+PASS the uniforms are made at DRY_N
+PASS app.js feeds the flown hull every frame and clears it when there is none
+
+GATE DRYHULL: PASS
+=== MUDCOAT ===
+(5 s)
+GATE MUDCOAT: PASS
+=== ROCKDARK ===
+ok   1 the ground's read of the far stones is the one this gate computes
+  ok   1 a far stone is drawn as the grey mark, not as its picture, and the read knows it  (grey 0.220,0.200,0.175, known 1.000)
+  ok   1 its outline is broken by a noise fixed to the ground
+  ok   1 the ground gets the strength rock_map.js sets  (brightness x0.85, 0.8 of the way)
+  ok   1 a far stone's mark is at most 15 % darker than the ground round it, on any ground  (the most 12.0 % on dark forest)
+  ok   2 a bush's sprite is mixed as before
+  ok   3 every strip stone has its shade  (1820 shades, 1820 stones)
+  ok   3 WS-577: a stone cell draws one set of shades - no far level (per stone, the far copy is in the same batch), or one holding the same shades as its near level  (0 far shades, 1820 near)
+  ok   3 the ground under a strip's stones is at most 15 % darker, shades over one another counted  (the most 12.0 %, 39509 points under two or more)
+  ok   4 each shade lies on its stone's outline at the ground, as long and as wide  (off centre 0.0 %, size x1.35 - 1.35 of the outline, 1820 stones paired)
+  ok   SELF-TEST the far tone at half the ground's brightness is seen  (40.0 %)
+  ok   SELF-TEST the old 0.5 shade is seen  (the most 50.0 %, size to x1.35)
+  ok   SELF-TEST shades that do not share are seen  (the most 40.0 %, size to x1.35)
+  ok   SELF-TEST a shade of another shape than its stone is seen  (the most 12.0 %, size to x4.91)
+GATE ROCKDARK: PASS
+=== DERELICT ===
+DERELICT: stage 0 lod 0 121092 tris 13 draws | lod 1 12804 / 9 | lod 2 3648 / 5 | stage 1 126564 / 16 | stage 2 103592 / 15
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+
+──────── summary ────────
+STRESS    PASS    10.5 s
+LEAVES    PASS     9.6 s
+HONEST    PASS    17.0 s
+PICADDR   PASS     1.8 s
+GROUNDLIB PASS     2.9 s
+LIVERYSTROKE PASS     2.9 s
+GARAGEVIEW PASS     6.5 s
+DRAFTING  PASS    11.7 s
+DRYHULL   PASS    10.1 s
+MUDCOAT   PASS     5.3 s
+ROCKDARK  PASS     3.5 s
+DERELICT  PASS     5.1 s
+total             86.9 s
+wall              43.6 s  (jobs 2)
+
+BATTERY: PASS
