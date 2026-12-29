@@ -23,6 +23,10 @@
 //   tail   every export nudges tail.vHeight one ulp up             -> SAVED
 //   cycle  odd boots nudge it up, even boots down (a two-point cycle) -> SAVED
 //   stale  window.FLYDIY_FLOOR_STALE: floorSettle off (the floor of 29 Dec) -> ANCHOR / GEAR (the floor rows)
+//   histbig  the anchor switched in session: every export moves tail.vHeight (one of the allowed history fields) by 1e-11,
+//          just outside the bound                                   -> ANCHOR (the bounded row; A0 29 Dec)
+//   other  the anchor switched in session: every export moves one field outside the tail (the first number of the first
+//          other block) one ulp                                     -> ANCHOR (the bounded row)
 // (The float CG's own rows stay GATE FLOATBITS' until it folds in here, WS-784.)
 // The cards: the core four, in every battery (the Cherokee 109, the Cessna STOL 113, the Cessna 172 50, the Cub 1); --all every card
 // of builds/lists/plane_lists.json with a file (one row per file, the first listed): ~10 h of work, run by hand in 36 shards
@@ -85,7 +89,7 @@ async function selftest() {
   const p = LISTS.find(q => q.n === SELF);
   if (!has(p)) { log('FAIL selftest: list:' + SELF + ' has no file'); console.log('GATE ' + GATE + ': FAIL'); process.exit(1); }
   const SH = require('./_shard.js');
-  const EXPECT = [['', null, ''], ['tail', ['SAVED'], 'SAVED'], ['cycle', ['SAVED'], 'SAVED'], ['stale', ['ANCHOR', 'GEAR'], 'STANCE']];
+  const EXPECT = [['', null, ''], ['tail', ['SAVED'], 'SAVED'], ['cycle', ['SAVED'], 'SAVED'], ['stale', ['ANCHOR', 'GEAR'], 'STANCE'], ['histbig', ['ANCHOR'], 'STANCE'], ['other', ['ANCHOR'], 'STANCE']];
   let bad = 0;
   for (const [m, rows, only] of EXPECT) {
     if (!SH.take()) continue;   // (sharded: a mutant a shard)
@@ -112,6 +116,15 @@ else (async () => {
     if (MUT === 'tail' || MUT === 'cycle') run('(() => { const J = window.CAGE_JOIN, up = ' + (MUT === 'tail' || boots % 2 ? 'true' : 'false') + '; if (!J || J.__sb) return; const e0 = J.export; ' +
       'const ulp = (x, u) => { const f = new Float64Array([x]), b = new BigInt64Array(f.buffer); b[0] += ((x > 0) === u ? 1n : -1n); return f[0]; }; ' +
       'J.export = function () { const x = e0.apply(this, arguments); if (x && x.tail && typeof x.tail.vHeight === "number") x.tail.vHeight = ulp(x.tail.vHeight, up); return x; }; J.__sb = 1; })()');
+    // (the bounded row's two: only a page that switched the anchor itself - opened with it off, now on - drifts; a fresh
+    // open with the anchor on, and the reopen of a save, export as they are)
+    if (MUT === 'histbig' || MUT === 'other') run('(() => { const J = window.CAGE_JOIN, UI = window.CAGE_UI; if (!J || !UI || J.__sb) return; const e0 = J.export, a0 = +UI.P.s2Anchor || 0; ' +
+      'const ulp = x => { const f = new Float64Array([x]), b = new BigInt64Array(f.buffer); b[0] += 1n; return f[0]; }; ' +
+      'J.export = function () { const x = e0.apply(this, arguments); if (!x || a0 || !(+UI.P.s2Anchor)) return x; ' +
+      (MUT === 'histbig' ? 'if (x.tail && typeof x.tail.vHeight === "number") x.tail.vHeight += 1e-11; ' :
+        'for (const k of Object.keys(x)) { const o = x[k]; if (k === "tail" || !o || typeof o !== "object" || Array.isArray(o)) continue; ' +
+        'const kk = Object.keys(o).find(q => typeof o[q] === "number" && Number.isFinite(o[q])); if (kk) { o[kk] = ulp(o[kk]); break; } } ') +
+      'return x; }; J.__sb = 1; })()');
   };
   const boot = async wip => {
     if (P) { try { P.close(); } catch (e) {} }
