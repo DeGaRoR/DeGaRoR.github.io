@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-29T06:56:16Z
+2026-12-29T06:56:23Z
 RUNNING: idle
 QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -55,4 +55,4 @@ ceilgrid-8 STOPPED BY REDS 05:27Z (superseded by ceilgrid-9): straight GROUNDCEI
 ceilgrid-9 DONE 05:58Z (A0 REDS): build 0; GROUNDCEIL FAIL in both the straight run and run_gates_long (1 row: 11e mk_sea Petrel, 6.02 m from the shore) (a49aec3c75)
 c1delta-d DONE 06:50Z (A0 REDS, BRUTUS-5 cand 1 delta d): COMMITHYGIENE+build 0; 21 gates: 17 PASS, 4 FAIL (TREECRASH, DMGSCAR 2/111, PAGEPIN - Chrome never opened its port, GE island ceiling); EXTRA 0 (7302354728)
 ceilgrid-10 DONE ~06:57Z (A0 REDS): build 0; 3 path runs exit 0 (Petrel mk_sea veers to 139 deg; Petrel SEA ends 0.01 m over the ground 10 m across; PA-18 floats mk_sea straight, 13.5 m along, stops 6.5 m short)
-w8probe-2 DONE ~07:2xZ (A0 REDS, timed, alone): master build 0; w8,w1 / w1,w8 / w20 each exit 0 (w8 8.5-8.9 ms a step, w1 6.3-6.4, w20 8.4)
+w8probe-2 DONE 06:56Z (A0 REDS, timed, alone): master build 0; w8,w1 / w1,w8 / w20 each exit 0 (w8 8.5-8.9 ms a step, w1 6.3-6.4, w20 8.4)
