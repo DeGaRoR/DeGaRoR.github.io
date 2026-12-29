@@ -1,0 +1,1 @@
+QUEUED c1delta-e on WORKER-10 (05:54Z 29 Dec): Brutus-5 candidate 1 delta, part e (A0 REDS, priority over anything else queued); runs right after savecyc-1 shard 4 pushes; its out goes to ci/c1delta-e-out/.
