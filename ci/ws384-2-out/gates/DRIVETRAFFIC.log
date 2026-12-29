@@ -1,0 +1,18 @@
+=== DRIVETRAFFIC ===
+ok   ABSENT    no traffic read vs an empty road: the same drive to the bit (2573 steps, ARRIVED)
+ok   FOLLOW    a car at 8 m/s 120 m ahead in the lane: the van behind it at 8.0 m/s, 23.1 m bumper to bumper (2 s + 6 m = 22 m) from 45 to 60 s; the nearest 23.1 m (> 1)
+ok   STOP      a car standing in the lane at x 300: the van stopped 7.7 m short of it (1.5 - 9), waited 39 s (not STUCK), the car gone at 60 s: ARRIVED at 93 s
+ok   ONCOMING  a car at 15 m/s in the other lane coming at the van: no slowing, the trip 0.00 s longer than alone
+ok   YIELD     a car on the crossing road reaching the junction at 19.5 s, as the van would: the van yielded: down to 13.4 m/s (< 15) with its nose 22.9 m short of the junction's centre, at the crossing once the car was through it, the nearest the two came 15.7 m (> 4); ARRIVED
+ok   MEET      a single-track road (3.6 m), a car coming at 6 m/s: the van passed it at 3.4 m/s (<= 4), 1.06 m right of the middle (> 0.5), the bodies 0.11 m apart at the nearest (> 0); ARRIVED
+ok   OVERTAKE  a car at 8 m/s on a straight two-way road, nothing coming: 1 pass(es), the van out to -1.81 m (the other lane -1.60), past it, back at 1.60 m (its lane 1.60), the nearest 1.41 m (> 0.5), the body on the road; ARRIVED in 91 s vs 231 s behind it
+ok   NOPASS    a car at 8 m/s ahead, two coming the other way at 15 m/s: 0 samples in the other lane with one of them within 2 s (0), the nearest to them 1.4 m (> 1: two lanes side by side), to the car ahead 1.32 m (> 0.5); 1 pass(es), first out at 16 s (the first one by at 15 s: it waited for it), aborted 0; ARRIVED
+ok   GUEST     the van stopped in its lane: a car behind it at 14 m/s stops 2.0 m short (0.5 - 6); the van in the other lane's line: its car coming at it stops 2.0 m short; the van in its own lane holds no car of the other: yes; the drive mode hands the van to the traffic and takes it back, reads trafficNear: yes
+ok   HANDS     the player drives the van: forward 19.1 m/s after 6 s (> 8), steering right turns it right 78.8 deg, the brake stops it in 2.3 s, held there it backs up -5.9 m/s (gear -1), the throttle then goes forward 16.3 m/s (gear 1), nothing pressed creeps 0.000 m in 3 s; the drive mode steps the hands, app.js hands it the Cars tab's actions (INP.car: a remap drives, the plane's keys act not - GATE INPUT CARS), a hand takes the car, its key gives it back, its view key cycles, the plane's dash and autopilot keys stay out: yes
+GATE DRIVETRAFFIC: PASS
+
+──────── summary ────────
+DRIVETRAFFIC PASS     1.1 s
+total              1.1 s
+
+BATTERY: PASS
