@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T04:38:34Z
+# WORKER-1 status, 2026-12-29T04:53:58Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,7 +63,9 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- keptlag-2  ref=bff83782904430fd0816a2fc788bcb2686483cb1
+- poselist-12  ref=26f0aad0fee0892f84227d79e84a0f3db6f3cc9b
+- insidetol-7  ref=899cd9c048955fcfd4ff12a4dbacbce56ea28738
+- keptlag-3  ref=e548adc8c3f3e9a64bc10546040cdc6ef9215635
 - tabback-3  ref=480cf4fc3c473421b3dd795f8b00bca5b8600d44
 - poseroll-dc3  ref=f4fc793dfc169587163ed4ee1fedd2ae06cd8002
 - weakphone-1  ref=df4d74ea3ba4cf4237d6311d158a0f5da7f333de
@@ -1119,6 +1121,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:30Z A0 REDS + Garage: poselist-11c DONE ALL PASS (claude/ci-results-poselist-11 284d52a78, ci/poselist-11c-out/ with every log, ci/poselist-11a-out/ kept; b5e299705, HEAD checked; 04:22-04:28Z, alone): COMMITHYGIENE PASS; BUILD exit 0; FRAMECOST | exit 0 | 255 s | GATE FRAMECOST: PASS; UISMOKE | exit 0 | 105 s | GATE UISMOKE: PASS. ctxloss-3 started 04:29Z.
 - 04:33Z A0 REDS + Garage-phone: ctxloss-3 DONE, DATA IN (claude/ci-results-ctxloss-3 e01b6194d, ci/ctxloss-3-out/: summary, check, probe.json, probe.err + 14 PNGs (phone_/desktop_ A, Apage, L, B, B0page, Bpage, N); claude/garage-ctxloss-data-1 8fdbf67b4, HEAD checked; no build; 04:29-04:32Z, alone). CHECK exit 0; PROBE exit 0, 8738 bytes. run.sh's CASE step failed AGAIN, new cause: probe.json starts with page_rig's log lines (they go to stdout), then the JSON - SyntaxError Unexpected number in JSON at position 2; I read the JSON part myself: CASE phone: AvsB mean 0 changedPct 0 thirds [0,0,0]; pageAvsB mean 0 / 0; lostMean 125.7 (A/B mean 20); notHeld 2 (both PMREM.cubeUv render targets 768: scene.environment and a MeshPhysicalMaterial.envMap); overlayLost null; overlayAfter null; studioRestores 1 (bakes 1 -> 2); skinGpu err null; framesAfter -74; never (no restore): mean 125.8, overlay null, lost true. CASE desktop: AvsB mean 0 changedPct 0 thirds [0,0.01,0]; pageAvsB 0; lostMean 83.2 (A/B 32); notHeld 2 (the same two); overlays null; studioRestores 1; framesAfter -139; never: mean 83.2, overlay null, lost true. (programs 19 before -> 17 after; textures 41, geometries 432 kept.) ws794-1f started 04:33Z.
 - 04:38Z A0 REDS + Game: ws794-1f DONE ALL PASS (claude/ci-results-ws794-1f 8b7ecbced, ci/ws794-1f-out/ with every log; 7566d4c6f, HEADCHECK in run.log; 04:33-04:37Z, alone): COMMITHYGIENE PASS; BUILD exit 0; FRAMECOST | exit 0 | 278 s | GATE FRAMECOST: PASS. (meta.txt's HEAD 3fa0918c7 is my RUNNING commit on top of 7566d4c6f, as on the other kv jobs.) insidetol-6 started 04:38Z.
+- 04:53Z A0 REDS: three swaps taken; each ref fetched, its tip starts with the short SHA you sent: insidetol-7 899cd9c048955fcf, keptlag-3 e548adc8c3f3e9a6, poselist-12 26f0aad0fee0892f; all standard REDS run.sh. insidetol-6 had STARTED (04:38Z: COMMITHYGIENE PASS, BUILD exit 0, FRAMECOST PASS 286 s, UISMOKE PASS 102 s; extra.sh's POSETOL-dc3 --frames 300 since 04:45Z), so it finishes and insidetol-7 runs after it. keptlag-2 had NOT started -> keptlag-3 in its place (extra.sh differs only in its comment). poselist-12 (POSETOL + the dc3 twin via extra.sh = poselist-11a's) - its slot after ctxloss-3 / before ws794-1f had already passed (both done), so it runs right after insidetol-6, still ahead of insidetol-7 as in your order. Order: insidetol-6 (running) -> poselist-12 -> insidetol-7 -> keptlag-3 -> tabback-3 -> DC-3 pair -> weakphone-1 -> weakphone-trace-1 -> water-ws828-1l.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
