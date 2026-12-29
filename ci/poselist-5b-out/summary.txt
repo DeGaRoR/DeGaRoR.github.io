@@ -7,4 +7,7 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 FLYPOSE | exit 0 | 104 s | GATE FLYPOSE: PASS;
 POSEHIDDEN | exit 0 | 824 s | GATE POSEHIDDEN: PASS;
+POSEBACK | exit 0 | 101 s | GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline;GATE POSEBACK: PASS;
+SCENEDETAIL | exit 0 | 1 s | GATE SCENEDETAIL: PASS;
+SURF | exit 0 | 1 s | GATE SURF: PASS;
 == FAIL rows, word for word

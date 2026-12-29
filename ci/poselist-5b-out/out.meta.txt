@@ -1,4 +1,4 @@
 JOB poselist-5b (* A0 REDS for Garage (the swap for poselist-2b, which never started): ci/poselist-1b's 25 gates on the new tree); out claude/ci-results-poselist-5b, ci/poselist-5b-out/ (out.meta.txt is WORKER-5's)
 start 2026-12-29T03:17:15Z; RUNNING
 fresh detached worktree at 1854252d4f9fe4a4653492b1effdd8b04037ae29, HEAD 1854252d4f9fe4a4653492b1effdd8b04037ae29; from its root: bash ci/poselist-1b/run.sh $PWD/out-poselist-5b; nothing committed by WORKER-5
-nproc 4; 15 GB, no swap; node v22.23.5; 1.51 1.51 1.49 load at start; alone
+nproc 4; 15 GB, no swap; node v22.23.5; 3.63 2.29 1.78 load at start; alone
