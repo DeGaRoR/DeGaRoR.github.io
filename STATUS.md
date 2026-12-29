@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T00:54:58Z (UTC)
+- updated: 2026-12-29T01:06:52Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: t29b-3 (A0's release count): line 15 DERIVED
-- last progress: 2026-12-29T00:54:58Z t29b-3's pushes were rejected 21:49Z-00:54Z (the branch is shared: other workers' lists on it); now published on top of its tip (no force): f5b68f30; obstarmgate-1 swapped for -2; liftoff-16prof was DONE 20:58Z (nothing to drop)
+- running: obstarmgate-1 (alone)
+- last progress: 2026-12-29T01:06:52Z t29b-3 ended; obstarmgate-1 starts
 
 ## Queue (in order)
 RUNNING: t29b-3 (3da136bf9, A0's release count, ~3.2 h; line 4 at 22:59Z) -> obstarmgate-1 (4251f04f5, ~15 min) -> ceilgrid-6 (4957055b9, up to 9000 s + long run_gates) -> t29b-11 (16 of 37 gates; 21 browser/timing not run) -> then HOLDING.
