@@ -11,6 +11,12 @@
 //   STAND  the engines STARTED (key both, running - a strip spawn can stand cold) at idle, the controls still  (--stand, 40)
 //   (each engine's running / key state is logged before and after the park, at the stand and after the roll)
 //   ROLL   full throttle, brakes off, the controls still; SLOW (body origin under 1 m/s) and MOVING apart   (--roll, 300)
+//   THE LEVERS GO THROUGH THE HAND (poseroll-6: at w7 nothing moved with the engines running, at home the "full throttle" rolls
+//   crept at 2-8 m/s): under setManual(true) the page writes the player's hand into sim.ctl every step (input.js write:
+//   thr, brake), and the cockpit's parking brake writes brake 1 (cockpit.js) - a probe's sim.ctl.thr = 1 never reached the
+//   solver. The throttle is now set as the player's lever (FLIGHT_PROBE.input().setAxis('throttle', v)), the parking brake
+//   let off as the player's P key (input fire('park')) when the stand still reads a brake with the hand off it, and every
+//   picture logs what the solver SAW (sim.ctl.thr / brake after the step: 'thr/brake seen')
 // and per picture it counts:
 //   gl      bufferSubData / bufferData bytes and calls, texSubImage2D / texImage2D bytes, uniformMatrix* bytes, draws by pass
 //   three   BufferAttribute.needsUpdate = true (count, bytes: the update ranges, else the whole array), twice in one picture,
@@ -88,7 +94,7 @@ if (!process.env.POSEROLL_CHILD) {
   L.push('POSE-ROLL: per picture, by segment (park0 / park30 / park60 = engines off, from the settle / 30 s / 60 s after the cut; stand = idle; slow = roll under 1 m/s; moving = roll over it). KB, mm, mrad, ms (node CPU)');
   L.push('plane@site seg | pics | flag KB med/mean | upload KB med/mean (calls med) | pose asked/kept/link | tol mm med'
     + ' | STEP body mm med/p95/max | flex med/p95/max | slip med/p95/max | ang mrad med/max | ref mm med/max'
-    + ' | DRIFT body/flex/slip max | picture ms med | deform ms med/mean (calls/pic)');
+    + ' | DRIFT body/flex/slip max | picture ms med | deform ms med/mean (calls/pic) | thr/brake seen med');
   for (const { w, J } of results) {
     if (!J || J.error) { L.push(w.tag + ' ' + w.name + ' | NO RESULT ' + (J && J.error ? J.error.split('\n')[0] : '')); continue; }
     for (const k of SEGS) { const s = J.segs[k]; if (!s || !s.n) { L.push(w.tag + ' ' + k + ' | 0'); continue; }
@@ -97,8 +103,9 @@ if (!process.env.POSEROLL_CHILD) {
         + ' | ' + s.poseAsked + '/' + s.poseKept + '/' + s.poseLink + ' | ' + f2(s.med.tolMm)
         + ' | ' + f3(m.body.med) + '/' + f3(m.body.p95) + '/' + f3(m.body.max) + ' | ' + f3(m.flex.med) + '/' + f3(m.flex.p95) + '/' + f3(m.flex.max)
         + ' | ' + f3(m.slip.med) + '/' + f3(m.slip.p95) + '/' + f3(m.slip.max) + ' | ' + f3(m.ang.med) + '/' + f3(m.ang.max) + ' | ' + f3(m.ref.med) + '/' + f3(m.ref.max)
-        + ' | ' + f2(m.dBody.max) + '/' + f2(m.dFlex.max) + '/' + f2(m.dSlip.max) + ' | ' + f1(s.med.ms) + ' | ' + f2(s.med.defMs) + '/' + f2(s.mean.defMs) + ' (' + f1(s.mean.defN) + ')'); }
-    L.push(w.tag + ' notes: ' + J.verts + ' drawn verts, ' + J.nodes + ' nodes, ' + (J.refs || 0) + ' reference nodes, R ' + f1(J.reach) + ' m, why ' + JSON.stringify(J.why) + ', deform hooked ' + J.deformHooked + ', engines ' + J.engines + ' ' + JSON.stringify((J.engLog || []).map(e => e.at + ': ' + (e.eng ? e.eng.map(x => (x.running ? 'run' : 'stop') + '/' + x.key).join(',') : '?') + (e.v != null ? ' v ' + e.v.toFixed(1) + ' m/s' : ''))) + ', at ' + J.at + (J.spawn ? ' (' + JSON.stringify(J.spawn).slice(0, 80) + ')' : ''));
+        + ' | ' + f2(m.dBody.max) + '/' + f2(m.dFlex.max) + '/' + f2(m.dSlip.max) + ' | ' + f1(s.med.ms) + ' | ' + f2(s.med.defMs) + '/' + f2(s.mean.defMs) + ' (' + f1(s.mean.defN) + ')'
+        + ' | ' + f2(s.med.thrSeen) + '/' + f2(s.med.brkSeen)); }
+    L.push(w.tag + ' notes: ' + J.verts + ' drawn verts, ' + J.nodes + ' nodes, ' + (J.refs || 0) + ' reference nodes, R ' + f1(J.reach) + ' m, why ' + JSON.stringify(J.why) + ', deform hooked ' + J.deformHooked + ', engines ' + J.engines + ' ' + JSON.stringify((J.engLog || []).map(e => e.at + ': ' + (e.eng ? e.eng.map(x => (x.running ? 'run' : 'stop') + '/' + x.key).join(',') : '?') + (e.v != null ? ' v ' + e.v.toFixed(1) + ' m/s' : '') + (e.thr != null ? ' thr ' + (+e.thr).toFixed(2) + ' brake ' + (+e.brk).toFixed(2) : '') + (e.note ? ' ' + e.note : ''))) + ', at ' + J.at + (J.spawn ? ' (' + JSON.stringify(J.spawn).slice(0, 80) + ')' : ''));
   }
   L.push('');
   for (const { w, J } of results) {
@@ -289,7 +296,14 @@ function motion(a, b, refs) {
     const ctlZero = () => { for (const k of Object.keys(sim.ctl)) if (/brake/i.test(k) && typeof sim.ctl[k] === 'number') sim.ctl[k] = 0; };
     const nE = (def && def.params && def.params.nEngines) || 1;
     const nEng = () => (sim.eng && sim.eng.length) || nE;
-    const engOff = () => { sim.ctl.thr = 0; sim.ctl.eng = null; if (typeof sim.setEngine === 'function') for (let i = 0; i < nEng(); i++) if (!sim.eng || sim.eng[i].key !== 'off') sim.setEngine(i, { key: 'off' }); };
+    // THE HAND (poseroll-7): under setManual(true) the page writes the player's hand into sim.ctl every step (input.js write),
+    // so the throttle is the hand's lever (setAxis, as a mouse on the lever) and sim.ctl.thr is only a fallback for a page
+    // without it; brake and parking brake are read back after the step (what the solver saw)
+    const IN = FP.input ? FP.input() : null, handOK = !!(IN && typeof IN.setAxis === 'function');
+    if (!handOK) console.log('pose_roll_probe: ' + TAG + ' NO HAND (FLIGHT_PROBE.input().setAxis): the throttle goes to sim.ctl only, which the hand overwrites');
+    const thrSet = v => { if (handOK) IN.setAxis('throttle', v); sim.ctl.thr = v; };
+    const ctlSeen = () => ({ thr: sim.ctl.thr, brk: sim.ctl.brake });
+    const engOff = () => { thrSet(0); sim.ctl.eng = null; if (typeof sim.setEngine === 'function') for (let i = 0; i < nEng(); i++) if (!sim.eng || sim.eng[i].key !== 'off') sim.setEngine(i, { key: 'off' }); };
     const engOn = () => { sim.ctl.eng = null; if (typeof sim.setEngine === 'function') for (let i = 0; i < nEng(); i++) sim.setEngine(i, { key: 'both', running: true }); };
     const engState = () => sim.eng ? sim.eng.map(e => ({ running: !!e.running, key: e.key, seized: !!e.seized, drown: !!e.drown })) : null;
     const engLog = [];
@@ -309,7 +323,7 @@ function motion(a, b, refs) {
         await P.frames(1);
         const ms = Number(process.hrtime.bigint() - t0) / 1e6;
         C.on = false;
-        const b = snap(), pb = posS(), F = C.fr, cur = nodeSnap(W, sim);
+        const b = snap(), pb = posS(), F = C.fr, cur = nodeSnap(W, sim), seen = ctlSeen();
         if (!first) first = prev;
         const st = motion(prev, cur, refs) || {}, dr = motion(first, cur, null) || {};
         const move = Math.hypot(cur.o[0] - prev.o[0], cur.o[1] - prev.o[1], cur.o[2] - prev.o[2]);
@@ -324,12 +338,12 @@ function motion(a, b, refs) {
         const O = ownSeg[seg]; for (const [attr, s] of C.cur) { const e = O.get(attr) || { n: 0, b: 0, twice: 0 }; e.n += s.n; e.b += s.b; if (s.n > 1) e.twice++; O.set(attr, e); }
         rows.push({ seg, flags: F.flags, flagKB: F.flagBytes / 1024, twice: F.twice, subKB: dl(a, b, 'bufferSubData', 'bytes') / 1024, subN: dl(a, b, 'bufferSubData', 'calls'), bdKB: dl(a, b, 'bufferData', 'bytes') / 1024,
           texKB: tex / 1024, umKB: um / 1024, norm: F.norm, normV: F.normV, upd: F.upd, updW: F.updW, skel: F.skel, renders: F.renders, dMain, dShadow, asked, kept, link, tolMm: pb ? pb.tol * 1e3 : null,
-          move, ms, defMs: Number(C.def.ns) / 1e6, defN: C.def.n,
+          move, ms, defMs: Number(C.def.ns) / 1e6, defN: C.def.n, thrSeen: seen.thr, brkSeen: seen.brk,
           body: st.body, flex: st.flex, slip: st.slip, ang: st.ang, ref: st.ref, dBody: dr.body, dFlex: dr.flex, dSlip: dr.slip });
       }
       return rows;
     };
-    const STATS = ['flags', 'flagKB', 'twice', 'subKB', 'subN', 'bdKB', 'texKB', 'umKB', 'norm', 'normV', 'upd', 'updW', 'skel', 'renders', 'dMain', 'dShadow', 'move', 'tolMm', 'ms', 'defMs', 'defN'];
+    const STATS = ['flags', 'flagKB', 'twice', 'subKB', 'subN', 'bdKB', 'texKB', 'umKB', 'norm', 'normV', 'upd', 'updW', 'skel', 'renders', 'dMain', 'dShadow', 'move', 'tolMm', 'ms', 'defMs', 'defN', 'thrSeen', 'brkSeen'];
     const MOT = ['body', 'flex', 'slip', 'ang', 'ref', 'dBody', 'dFlex', 'dSlip'];
     const digest = rows => { const m = {}, a = {}, t = {}, mo = {};
       for (const k of STATS) { const v = rows.map(r => r[k]).filter(x => x != null); m[k] = med(v); a[k] = mean(v); t[k] = sum(v); }
@@ -339,20 +353,28 @@ function motion(a, b, refs) {
     // PARK (A0 29 Dec): every engine's KEY off (the solver's setEngine: the engine stops, as the player's switch), the throttle
     // shut; counted from --settle pictures after the cut (park0), then again from 30 s and from 60 s after it (park30, park60):
     // the transient after a cut against a plane that never comes to rest (WS-826)
-    engLog.push({ at: 'before park', eng: engState() });
+    engLog.push(Object.assign({ at: 'before park', eng: engState() }, ctlSeen()));
     let sinceCut = 0;
     const waitTo = async f => { while (sinceCut < f) { engOff(); await P.frames(1); sinceCut++; } };
     await waitTo(SETTLE);
     const pk0 = await phase(PARK, engOff, () => 'park0'); sinceCut += PARK;
     await waitTo(30 * fps); const pk30 = await phase(PARK, engOff, () => 'park30'); sinceCut += PARK;
     await waitTo(60 * fps); const pk60 = await phase(PARK, engOff, () => 'park60'); sinceCut += PARK;
-    engLog.push({ at: 'end of park', eng: engState() });
+    engLog.push(Object.assign({ at: 'end of park', eng: engState() }, ctlSeen()));
     // THE ENGINES STARTED (a strip spawn can stand cold: at w7 nothing rolled in poseroll-5): key both, running
-    engOn(); for (let i = 0; i < SETTLE; i++) { sim.ctl.thr = 0; await P.frames(1); }
-    engLog.push({ at: 'stand', eng: engState() });
-    const st = await phase(STAND, () => { sim.ctl.thr = 0; }, () => 'stand');
-    const rl = await phase(ROLL, () => { sim.ctl.thr = 1; ctlZero(); }, mv => mv * fps > 1 ? 'moving' : 'slow');
-    engLog.push({ at: 'end of roll', eng: engState(), v: sim.cgVel ? Math.hypot(...sim.cgVel()) : null });
+    engOn(); for (let i = 0; i < SETTLE; i++) { thrSet(0); await P.frames(1); }
+    // THE PARKING BRAKE LET OFF as the player does (the P key: input fire('park') toggles the cockpit's knob, which writes
+    // brake 1 every frame): only when the solver still sees a brake with the hand off it - a toggle, so never blind
+    let parkNote = '';
+    if (sim.ctl.brake >= 0.99) {
+      if (IN && typeof IN.fire === 'function') { IN.fire('park'); for (let i = 0; i < 10; i++) { thrSet(0); await P.frames(1); }
+        parkNote = sim.ctl.brake >= 0.99 ? 'parking brake ON, the P key did not let it off' : 'parking brake was ON, let off (P key)'; }
+      else parkNote = 'parking brake ON, no fire() to let it off';
+    }
+    engLog.push(Object.assign({ at: 'stand', eng: engState(), note: parkNote }, ctlSeen()));
+    const st = await phase(STAND, () => { thrSet(0); }, () => 'stand');
+    const rl = await phase(ROLL, () => { thrSet(1); ctlZero(); }, mv => mv * fps > 1 ? 'moving' : 'slow');
+    engLog.push(Object.assign({ at: 'end of roll', eng: engState(), v: sim.cgVel ? Math.hypot(...sim.cgVel()) : null }, ctlSeen()));
     const pk = pk0.concat(pk30, pk60);
     const all = pk.concat(st, rl), segs = {}; for (const k of SEGS) segs[k] = digest(all.filter(r => r.seg === k));
     // the owners per segment (names for the rest: the mesh in the scene that holds it)
