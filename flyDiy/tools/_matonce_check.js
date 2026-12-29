@@ -78,9 +78,30 @@ const iWalk = app.indexOf("    if (!inGarage) matOnceHold(scene, true);"), iMir 
 const iClouds = app.indexOf('CLOUDS.S.rpNearAuto = '), iAur = app.indexOf('AURORA.on({ camera'), iVis = app.indexOf('if (!inShed && WF && WF.vis) WF.vis.apply(camera);'), iHull = app.indexOf("WATER.setHullMask('craft', recD.P.table");
 ok(iWalk > 0 && iMir > iWalk && app.slice(app.indexOf('\n', iWalk) + 1, iMir) === '', '2b the walk stands right before the mirror block');
 ok(iWalk > iClouds && iWalk > iAur && iWalk > iVis && iWalk > iHull && iClouds > 0 && iAur > 0 && iVis > 0 && iHull > 0, '2c ...after the frame\'s writers (the visibility contract, the aurora, the hull mask, the clouds\' near plane)');
+// 2d (REDS 29 Dec, Brutus-5 candidate 1: SEAT-CULL wrapped the main pass in try { ... } finally { seatCullRestore(); } and CABIN-FIRST
+// clears its sort with solidSort.cabin(null) after it; the release still follows the pass, the old one-line anchor no longer matched).
+// As strict as before: right after the main pass - after its try's closing "} finally { seatCullRestore(); }" when it has one - with
+// only CABIN-FIRST's "solidSort.cabin(null);" allowed between, nothing else; two broken copies must fail it.
 const mainLine = '    else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);\n';
-const iMain = app.indexOf(mainLine);
-ok(iMain > iMir && app.slice(iMain + mainLine.length).startsWith('    matOnceRelease();'), '2d the release follows the main pass');
+const mainTry = '      else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);\n';   // (inside SEAT-CULL's try)
+const atLine = (src, line, from) => { const k = src.indexOf('\n' + line, from || 0); return k < 0 ? -1 : k + 1; };   // (at a line's start: the 4-space line is a substring of the 6-space one - REDS 29 Dec)
+const releaseAfter = src => {
+  const iP = atLine(src, mainLine), iT = atLine(src, mainTry);
+  if ((iP >= 0) === (iT >= 0)) return { i: -1, ok: false, form: iP >= 0 ? 'both' : 'none' };   // exactly one main pass
+  const form = iT >= 0 ? 'try' : 'plain', i = form === 'try' ? iT : iP, rest = src.slice(i + (form === 'try' ? mainTry : mainLine).length);
+  const re = form === 'try' ? /^    \} finally \{ seatCullRestore\(\); \}\n(    solidSort\.cabin\(null\);\n)?    matOnceRelease\(\);/
+                            : /^(    solidSort\.cabin\(null\);\n)?    matOnceRelease\(\);/;
+  return { i, ok: re.test(rest), form };
+};
+const r2d = releaseAfter(app), iMain = r2d.i;
+// the broken copies: the release moved before the try (or before the pass), and a statement slipped in between
+const relLine = '    matOnceRelease();   // MATONCE: the scene walks again from the next frame\'s walk\n';
+const iRel = iMain >= 0 ? atLine(app, relLine, iMain) : -1, iTry = r2d.form === 'try' ? app.lastIndexOf('    try {\n', iMain) : app.lastIndexOf('\n', iMain - 1) + 1;
+const moved = iRel > iMain && iTry > 0 ? app.slice(0, iTry) + relLine + app.slice(iTry, iRel) + app.slice(iRel + relLine.length) : null;
+const iAfter = iRel > iMain ? iRel : -1;
+const slipped = iAfter > 0 ? app.slice(0, iAfter) + '    seatCullApply(inShed);\n' + app.slice(iAfter) : null;
+const mMoved = moved ? releaseAfter(moved).ok : true, mSlipped = slipped ? releaseAfter(slipped).ok : true;
+ok(iMain > iMir && r2d.ok && !mMoved && !mSlipped, '2d the release follows the main pass (' + r2d.form + ' form: after its finally, only solidSort.cabin(null) between)', 'broken copies: release moved before the pass ' + (mMoved ? 'NOT caught' : 'caught') + ', a statement slipped between ' + (mSlipped ? 'NOT caught' : 'caught'));
 const between = iMain > iWalk ? app.slice(iWalk, iMain).split('\n') : [];
 const rets = between.filter(l => /^\s*(if \([^\n]*\) )?return\b/.test(l));
 ok(between.length > 0 && rets.length === 0, '2e no return between the walk and the release', rets.length + ' found');
