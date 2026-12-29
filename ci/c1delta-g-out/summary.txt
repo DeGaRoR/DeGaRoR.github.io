@@ -1,7 +1,8 @@
-RUNNING c1delta-g
+DONE (reds: read against master d33acdc92a's base) c1delta-g
 JOB c1delta-g
 HEAD 753ac74b15975c717b6817bafa57f7415c0085aa
 node v22.23.5 nproc 4 start 2026-12-29T06:06:18Z
+end 2026-12-29T07:41:08Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -25,6 +26,8 @@ FOG | exit 0 | 0 s | GATE FOG: PASS;
 COVERBLOCKS | exit 0 | 843 s | GATE COVERBLOCKS: PASS;
 BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
 WORKSHOP | exit 0 | 0 s | GATE WORKSHOP: PASS;
+DRYHULL | exit 0 | 15 s | GATE DRYHULL: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
 DMGGEAR |   FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
 DMGGEAR |   FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
@@ -43,3 +46,4 @@ TERRAINMATCH |   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement
 TERRAINMATCH |   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3811346 (patch 456000, pavement 3347154, tier 8192))
 TERRAINMATCH |   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4362998 (patch 1252096, pavement 3102710, tier 8192))
 TERRAINMATCH |   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4643938 (patch 1288592, pavement 3347154, tier 8192))
+== extra.log (tail 80)
