@@ -30,3 +30,7 @@ GATE TREECRASH: FAIL
 GATE TREECRASH: FAIL
 TREECRASH FAIL   645.4 s  [3 shards]
 == line 7 start 00:39:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGNOSE
+   line 7 exit 0 00:46:52
+GATE DMGNOSE: PASS
+DMGNOSE   PASS   416.7 s
+== line 8 start 00:46:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLIDE
