@@ -6,8 +6,10 @@
 // The page in node (tools/_page_node.js: the real three r186, the recording WebGL, a VIRTUAL clock - the same counts on every box),
 // one child process per plane and site. Each: boot with its card as the autosave (at --at's strip: FLYDIY_ROUTE.spawn, as
 // camjit_check), Roll out, then
-//   PARK   every engine's lever OFF (ctl.eng), the throttle shut, --settle pictures not counted, then --park pictures
-//   STAND  the engines back on at idle, the controls still                                                  (--stand, 40)
+//   PARK   every engine's KEY off (sim.setEngine: the engine stops), the throttle shut; --park pictures counted three
+//          times: from --settle pictures after the cut (park0), from 30 s (park30) and from 60 s (park60) after it
+//   STAND  the engines STARTED (key both, running - a strip spawn can stand cold) at idle, the controls still  (--stand, 40)
+//   (each engine's running / key state is logged before and after the park, at the stand and after the roll)
 //   ROLL   full throttle, brakes off, the controls still; SLOW (body origin under 1 m/s) and MOVING apart   (--roll, 300)
 // and per picture it counts:
 //   gl      bufferSubData / bufferData bytes and calls, texSubImage2D / texImage2D bytes, uniformMatrix* bytes, draws by pass
@@ -44,7 +46,7 @@ const qtl = (a, p) => { if (!a.length) return 0; const s = a.slice().sort((x, y)
 const med = a => qtl(a, 0.5);
 const sum = a => a.reduce((x, y) => x + y, 0);
 const mean = a => a.length ? sum(a) / a.length : 0;
-const SEGS = ['park', 'stand', 'slow', 'moving'];
+const SEGS = ['park0', 'park30', 'park60', 'stand', 'slow', 'moving'];
 
 // ---- the parent: one child per plane and site ----------------------------------------------------------------------------
 if (!process.env.POSEROLL_CHILD) {
@@ -83,7 +85,7 @@ if (!process.env.POSEROLL_CHILD) {
     results.push({ w, J });
   }
   const L = [], f1 = v => v == null ? '-' : (+v).toFixed(1), f2 = v => v == null ? '-' : (+v).toFixed(2), f3 = v => v == null ? '-' : (+v).toFixed(3);
-  L.push('POSE-ROLL: per picture, by segment (park = engines off; stand = idle; slow = roll under 1 m/s; moving = roll over it). KB, mm, mrad, ms (node CPU)');
+  L.push('POSE-ROLL: per picture, by segment (park0 / park30 / park60 = engines off, from the settle / 30 s / 60 s after the cut; stand = idle; slow = roll under 1 m/s; moving = roll over it). KB, mm, mrad, ms (node CPU)');
   L.push('plane@site seg | pics | flag KB med/mean | upload KB med/mean (calls med) | pose asked/kept/link | tol mm med'
     + ' | STEP body mm med/p95/max | flex med/p95/max | slip med/p95/max | ang mrad med/max | ref mm med/max'
     + ' | DRIFT body/flex/slip max | picture ms med | deform ms med/mean (calls/pic)');
@@ -96,7 +98,7 @@ if (!process.env.POSEROLL_CHILD) {
         + ' | ' + f3(m.body.med) + '/' + f3(m.body.p95) + '/' + f3(m.body.max) + ' | ' + f3(m.flex.med) + '/' + f3(m.flex.p95) + '/' + f3(m.flex.max)
         + ' | ' + f3(m.slip.med) + '/' + f3(m.slip.p95) + '/' + f3(m.slip.max) + ' | ' + f3(m.ang.med) + '/' + f3(m.ang.max) + ' | ' + f3(m.ref.med) + '/' + f3(m.ref.max)
         + ' | ' + f2(m.dBody.max) + '/' + f2(m.dFlex.max) + '/' + f2(m.dSlip.max) + ' | ' + f1(s.med.ms) + ' | ' + f2(s.med.defMs) + '/' + f2(s.mean.defMs) + ' (' + f1(s.mean.defN) + ')'); }
-    L.push(w.tag + ' notes: ' + J.verts + ' drawn verts, ' + J.nodes + ' nodes, ' + (J.refs || 0) + ' reference nodes, R ' + f1(J.reach) + ' m, why ' + JSON.stringify(J.why) + ', deform hooked ' + J.deformHooked + ', engines ' + J.engines + ', at ' + J.at + (J.spawn ? ' (' + JSON.stringify(J.spawn).slice(0, 80) + ')' : ''));
+    L.push(w.tag + ' notes: ' + J.verts + ' drawn verts, ' + J.nodes + ' nodes, ' + (J.refs || 0) + ' reference nodes, R ' + f1(J.reach) + ' m, why ' + JSON.stringify(J.why) + ', deform hooked ' + J.deformHooked + ', engines ' + J.engines + ' ' + JSON.stringify((J.engLog || []).map(e => e.at + ': ' + (e.eng ? e.eng.map(x => (x.running ? 'run' : 'stop') + '/' + x.key).join(',') : '?') + (e.v != null ? ' v ' + e.v.toFixed(1) + ' m/s' : ''))) + ', at ' + J.at + (J.spawn ? ' (' + JSON.stringify(J.spawn).slice(0, 80) + ')' : ''));
   }
   L.push('');
   for (const { w, J } of results) {
@@ -286,7 +288,11 @@ function motion(a, b, refs) {
     if (model && model.grp) model.grp.traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.position) verts += o.geometry.attributes.position.count; });
     const ctlZero = () => { for (const k of Object.keys(sim.ctl)) if (/brake/i.test(k) && typeof sim.ctl[k] === 'number') sim.ctl[k] = 0; };
     const nE = (def && def.params && def.params.nEngines) || 1;
-    const engOff = () => { sim.ctl.thr = 0; sim.ctl.eng = Array.from({ length: nE }, () => ({ on: false, thr: 0 })); };
+    const nEng = () => (sim.eng && sim.eng.length) || nE;
+    const engOff = () => { sim.ctl.thr = 0; sim.ctl.eng = null; if (typeof sim.setEngine === 'function') for (let i = 0; i < nEng(); i++) if (!sim.eng || sim.eng[i].key !== 'off') sim.setEngine(i, { key: 'off' }); };
+    const engOn = () => { sim.ctl.eng = null; if (typeof sim.setEngine === 'function') for (let i = 0; i < nEng(); i++) sim.setEngine(i, { key: 'both', running: true }); };
+    const engState = () => sim.eng ? sim.eng.map(e => ({ running: !!e.running, key: e.key, seized: !!e.seized, drown: !!e.drown })) : null;
+    const engLog = [];
     const rec = P.rec;
     const snap = () => ({ calls: Object.assign({}, rec.calls), bytes: Object.assign({}, rec.bytes), draws: Object.assign({}, rec.draws) });
     const dl = (a, b, k, f) => ((b[f][k] || 0) - (a[f][k] || 0));
@@ -330,13 +336,24 @@ function motion(a, b, refs) {
       for (const k of MOT) { const v = rows.map(r => r[k]).filter(x => x != null && isFinite(x)); mo[k] = v.length ? { med: med(v), p95: qtl(v, 0.95), max: Math.max(...v) } : { med: null, p95: null, max: null }; }
       return { n: rows.length, med: m, mean: a, sum: t, motion: mo, poseAsked: sum(rows.map(r => r.asked)), poseKept: sum(rows.map(r => r.kept)), poseLink: sum(rows.map(r => r.link)) }; };
     const fps = 30;
-    // PARK: every engine off, the throttle shut; the spool-down settles before the count
-    for (let i = 0; i < SETTLE; i++) { engOff(); await P.frames(1); }
-    const pk = await phase(PARK, engOff, () => 'park');
-    sim.ctl.eng = null;   // (G194: null = every lever full and on - the stand at idle)
-    for (let i = 0; i < SETTLE; i++) { sim.ctl.thr = 0; await P.frames(1); }
+    // PARK (A0 29 Dec): every engine's KEY off (the solver's setEngine: the engine stops, as the player's switch), the throttle
+    // shut; counted from --settle pictures after the cut (park0), then again from 30 s and from 60 s after it (park30, park60):
+    // the transient after a cut against a plane that never comes to rest (WS-826)
+    engLog.push({ at: 'before park', eng: engState() });
+    let sinceCut = 0;
+    const waitTo = async f => { while (sinceCut < f) { engOff(); await P.frames(1); sinceCut++; } };
+    await waitTo(SETTLE);
+    const pk0 = await phase(PARK, engOff, () => 'park0'); sinceCut += PARK;
+    await waitTo(30 * fps); const pk30 = await phase(PARK, engOff, () => 'park30'); sinceCut += PARK;
+    await waitTo(60 * fps); const pk60 = await phase(PARK, engOff, () => 'park60'); sinceCut += PARK;
+    engLog.push({ at: 'end of park', eng: engState() });
+    // THE ENGINES STARTED (a strip spawn can stand cold: at w7 nothing rolled in poseroll-5): key both, running
+    engOn(); for (let i = 0; i < SETTLE; i++) { sim.ctl.thr = 0; await P.frames(1); }
+    engLog.push({ at: 'stand', eng: engState() });
     const st = await phase(STAND, () => { sim.ctl.thr = 0; }, () => 'stand');
     const rl = await phase(ROLL, () => { sim.ctl.thr = 1; ctlZero(); }, mv => mv * fps > 1 ? 'moving' : 'slow');
+    engLog.push({ at: 'end of roll', eng: engState(), v: sim.cgVel ? Math.hypot(...sim.cgVel()) : null });
+    const pk = pk0.concat(pk30, pk60);
     const all = pk.concat(st, rl), segs = {}; for (const k of SEGS) segs[k] = digest(all.filter(r => r.seg === k));
     // the owners per segment (names for the rest: the mesh in the scene that holds it)
     const meshOf = new Map();
@@ -351,7 +368,7 @@ function motion(a, b, refs) {
     let reach = 0; { const s = nodeSnap(W, sim); for (let i = 0; i < s.n; i++) reach = Math.max(reach, Math.hypot(s.nb[i * 3], s.nb[i * 3 + 1], s.nb[i * 3 + 2])); }
     const out = { tag: TAG, file: FILE, name: process.env.POSEROLL_NAME, at: AT, spawn, verts, nodes: sim.n, refs: refs.size, reach, engines: nE, deformHooked,
       gfx: W.GFX && W.GFX.get ? W.GFX.get('preset') : null, cam: FP.camModeNow ? String(FP.camModeNow()) : null, why,
-      segs, roll: segs.moving, stand: segs.stand, rows: { park: pk, stand: st, roll: rl }, census, owners };
+      segs, roll: segs.moving, stand: segs.stand, engLog, rows: { park: pk, stand: st, roll: rl }, census, owners };
     fs.writeFileSync(jf, JSON.stringify(out, null, 1));
     const line = k => k + ' ' + segs[k].n + ' pics, flag ' + segs[k].mean.flagKB.toFixed(0) + ' KB mean, body ' + (segs[k].motion.body.med == null ? '-' : segs[k].motion.body.med.toFixed(3)) + ' / flex ' + (segs[k].motion.flex.med == null ? '-' : segs[k].motion.flex.med.toFixed(3)) + ' mm';
     console.log('   ' + TAG + ': ' + SEGS.map(line).join('; '));
