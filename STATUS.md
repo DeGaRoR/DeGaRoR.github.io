@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T08:37:40Z (UTC)
+- updated: 2026-12-29T09:04:18Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: ceilgrid-c1 (alone; DMGDETERMINISM SKIPPED-BROWSER)
-- last progress: 2026-12-29T08:37:40Z ceilgrid-c1 starts
+- running: none: HOLDING
+- last progress: 2026-12-29T09:04:18Z ceilgrid-c1 ended; holding
 
 ## Queue (in order)
 RUNNING: ceilgrid-c1 (79c8af4b3: GROUNDCEIL OBSTARM CONTACT alone + extra; DMGDETERMINISM SKIPPED-BROWSER) -> then HOLDING (stop at 14:00Z for the release count).
