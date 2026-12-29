@@ -24,3 +24,7 @@ SNOWMUDFX PASS     0.6 s
 GATE DEPOSITCOST: PASS
 DEPOSITCOST PASS     5.1 s
 == line 8 start 23:55:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IDLELAYOUT
+   line 8 exit 0 23:56:37
+GATE IDLELAYOUT: PASS
+IDLELAYOUT PASS    90.1 s
+== line 9 start 23:56:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES

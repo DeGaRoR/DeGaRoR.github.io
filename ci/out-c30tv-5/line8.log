@@ -1,0 +1,21 @@
+=== IDLELAYOUT ===
+THE IDLE GARAGE READS NO LAYOUT WITHOUT A CHANGE (WS-823)
+  ok     1 30 idle seconds of the phone's garage: at most 10 layout passes
+           {"passes":6,"reads":156,"writes":1,"forced":1,"elements":23333,"pill":true,"by":[["app.js:23930",6]],"wby":[["app.js:23893",1]]}
+  ok     2 ...and at most 2 of them forced (a write before the read)
+           {"passes":6,"reads":156,"writes":1,"forced":1,"elements":23333,"pill":true,"by":[["app.js:23930",6]],"wby":[["app.js:23893",1]]}
+SELFTEST: one mutant per timer, each red on row 1, none inert
+  ok     selftest a: the menu row's key gone is red (row 1)
+           read {"passes":60,"reads":1560,"writes":1,"forced":1,"elements":23333,"pill":true,"by":[["app.js:23930",60]],"wby":[["app.js:23893",1]]}
+  ok     selftest b: the bar's order back is red (row 1)
+           read {"passes":36,"reads":186,"writes":1,"forced":1,"elements":23333,"pill":true,"by":[["editor.js:2812",30],["app.js:23930",6]],"wby":[["app.js:23893",1]]}
+  ok     selftest c: the card's hold gone is red (row 1)
+           read {"passes":80,"reads":756,"writes":1,"forced":1,"elements":23333,"pill":true,"by":[["card_drag.js:106",74],["app.js:23930",6]],"wby":[["app.js:23893",1]]}
+5 checks, 0 failed (90 s)
+GATE IDLELAYOUT: PASS
+
+──────── summary ────────
+IDLELAYOUT PASS    90.1 s
+total             90.1 s
+
+BATTERY: PASS
