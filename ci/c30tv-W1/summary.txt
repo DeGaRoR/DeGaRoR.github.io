@@ -1,0 +1,1 @@
+RUNNING c30tv-W1 (started 23:44:17): claude/ci/c30tv 9fa6d8330, bash ci/c30tv/run.sh 1 "/workspace/wt-job-c30tv-W1/out-c30tv-1" as written from the repo root, list ci/c30tv/c30tv-W1.txt as committed, alone; out-c30tv-1/ pushed in place after every list line
