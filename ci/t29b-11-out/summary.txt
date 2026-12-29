@@ -1,0 +1,26 @@
+RUNNING t29b-11 (WORKER-6) since 2026-12-29T04:15:33Z
+WORKER-6: SHA 3da136bf97c80824049a78cbc869491af3f01831 (want 3da136bf97c80824049a78cbc869491af3f01831; claude/ci/t29b-count), a fresh detached worktree; nproc 4, node v22.24.0, start 2026-12-29T04:15:33Z
+cmd, from the repo root: bash ci/t29b/run.sh 11 "$PWD/out-t29b-11"  (line 1 builds the sources in the worktree: never committed, never pushed; only summary.txt and line*.log are pushed)
+NOT RUN here (21 gates; their lines taken out of this worktree's ci/t29b/t29b-11.txt, a local edit, never committed):
+  SKIPPED-BROWSER ASSETS
+  SKIPPED-BROWSER BETA
+  SKIPPED-BROWSER CARDS
+  SKIPPED-BROWSER CLOUDSOFT
+  SKIPPED-BROWSER DMGCERTCOST
+  SKIPPED-BROWSER DMGDETERMINISM
+  SKIPPED-BROWSER DMGGLASS
+  SKIPPED-BROWSER FLOATDUP
+  SKIPPED-BROWSER GARAGEBUGS
+  SKIPPED-BROWSER GARAGEBUGS-PAGE
+  SKIPPED-BROWSER IMPSHARE
+  SKIPPED-BROWSER LAZY
+  SKIPPED-BROWSER SHEETWORKER
+  SKIPPED-TIMING CLIMATE
+  SKIPPED-TIMING DMGSCUFF
+  SKIPPED-TIMING DRIVE-TRIP
+  SKIPPED-TIMING DUST
+  SKIPPED-TIMING SINKVIS
+  SKIPPED-TIMING SNOWMUDFX
+  SKIPPED-TIMING TESTFIELD
+  SKIPPED-TIMING TOW
+  BROWSER = the check (or a tool it runs: page_rig.js, plane_shot.js, rollout_perf.js, master_bench.js) opens Chrome; TIMING = a verdict row on a measured time (ms / us / hrtime); each was skipped on this worker before for the same reason; this worker is node-only and refuses timing gates
