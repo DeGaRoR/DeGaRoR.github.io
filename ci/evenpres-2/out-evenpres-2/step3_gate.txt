@@ -1,0 +1,3 @@
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+FAIL the switch's code is in aa_resolve.js / app.js (presentKept, dropKept, the word evenpres=1)
+GATE EVENPRES: FAIL (the switch is not there yet; EVENPRES_SELFTEST=1 proves the model)

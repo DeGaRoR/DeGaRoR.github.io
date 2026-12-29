@@ -1,0 +1,91 @@
+JOB evenpres-2 HEAD 3ebc3e986481b263682eb67d238adfbb0962e985 node v22.23.5 nproc 4 start 2026-12-29T23:58:58Z
+STEP 1 node --check | exit 0
+STEP 2 SELFTEST | exit 1 (must PASS)
+STEP 3 gate | exit 1 (expected FAIL: no switch yet)
+STEP 4 run_gates --only=EVENPRES | exit 1 (expected FAIL)
+---- step2_selftest (GATE lines + last 25)
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+PASS the code under test is lifted
+PASS 1. the fault is there with the switch off: on the screen 336 / 1097 / 337 / 0 (1 / 2 / 3 / 4+ refreshes)
+PASS 1. switched on, work 10-30 ms: 100.0 % of the pictures shown exactly 2 refreshes (0 / 1770 / 0 / 0), 0 lost
+PASS 1. the recorder does not outrun the screen: recorder 100.0 % to 100.0 % twos, screen 62.0 % to 100.0 %
+PASS 1. the same 10-30 ms with 30 % of it the GPU's, after the script: 100.0 % shown exactly 2 refreshes (0 / 1770 / 0 / 0), 0 lost
+PASS 1. a busy compositor missing a refresh in 7, work 10-15 ms: 0 pictures lost, 0 shown 4 refreshes or more (474 / 821 / 474 / 0)
+PASS 2. work 10-30 ms: at most 1 refresh later than off, 0 of 1386 pictures with work over a refresh later
+PASS 2. work light 5 ms: at most 1 refresh later than off, 0 of 0 pictures with work over a refresh later (none over a refresh at this load: the first clause alone)
+PASS 2. work 20-34 ms: at most 0 refresh later than off, 0 of 1767 pictures with work over a refresh later
+PASS 2. work 40 ms: at most 0 refresh later than off, 0 of 1464 pictures with work over a refresh later
+PASS 2. work 31-33 ms: at most 0 refresh later than off, 0 of 1767 pictures with work over a refresh later
+PASS 3. off, 10-30 ms: the renderer's 14259 calls, the browser's 3453 and the screen's 1801 pictures as today
+PASS 3. off, 40 ms: the renderer's 10479 calls, the browser's 1497 and the screen's 1497 pictures as today
+PASS 3. off, the shader guard holding a frame in 17: the renderer's 13953 calls, the browser's 3462 and the screen's 1696 pictures as today
+PASS 3. off, the 60 cap: the renderer's 25207 calls, the browser's 3601 and the screen's 3601 pictures as today
+PASS 4. the 60 cap: 0 passes kept back
+PASS 4. no cap: 0 passes kept back
+PASS 4. a rig's clock: 0 passes kept back
+PASS 4. the garage: 0 passes kept back
+PASS 4. pause: 0 passes kept back
+PASS 4. photo mode: 0 passes kept back
+PASS 4. a screenshot: 0 passes kept back
+PASS 4. holdRender (the shader guard's held frame): 0 of 360 held pictures reached the screen
+PASS 4. a hidden tab with a pass pending (picture 601): never shown stale after the return
+PASS 5. NEGATIVE for row 1 (never kept: the pass always at once (today's code with the switch on)): row 1 goes red
+PASS 5. NEGATIVE for row 1 (a drawn frame does not present what is still pending): row 1 goes red
+PASS 5. NEGATIVE for row 2 (the kept pass waits for the next drawn frame (not presented in the refused refresh)): row 2 goes red
+FAIL 5. NEGATIVE for row 2 (work over a refresh kept too, and the kept pass waits for the next drawn frame): row 2 goes GREEN - it cannot catch this
+PASS 5. NEGATIVE for row 3 (kept with the switch off): row 3 goes red
+PASS 5. NEGATIVE for row 4 (the states not consulted (garage, pause, photo, screenshot, rig, hidden)): row 4 goes red
+PASS 5. NEGATIVE for row 4 (a held frame kept and presented): row 4 goes red
+PASS 5. NEGATIVE for row 4 (a pending pass presented after a return, however old): row 4 goes red
+GATE EVENPRES: FAIL (1)
+PASS 2. work 20-34 ms: at most 0 refresh later than off, 0 of 1767 pictures with work over a refresh later
+PASS 2. work 40 ms: at most 0 refresh later than off, 0 of 1464 pictures with work over a refresh later
+PASS 2. work 31-33 ms: at most 0 refresh later than off, 0 of 1767 pictures with work over a refresh later
+PASS 3. off, 10-30 ms: the renderer's 14259 calls, the browser's 3453 and the screen's 1801 pictures as today
+PASS 3. off, 40 ms: the renderer's 10479 calls, the browser's 1497 and the screen's 1497 pictures as today
+PASS 3. off, the shader guard holding a frame in 17: the renderer's 13953 calls, the browser's 3462 and the screen's 1696 pictures as today
+PASS 3. off, the 60 cap: the renderer's 25207 calls, the browser's 3601 and the screen's 3601 pictures as today
+PASS 4. the 60 cap: 0 passes kept back
+PASS 4. no cap: 0 passes kept back
+PASS 4. a rig's clock: 0 passes kept back
+PASS 4. the garage: 0 passes kept back
+PASS 4. pause: 0 passes kept back
+PASS 4. photo mode: 0 passes kept back
+PASS 4. a screenshot: 0 passes kept back
+PASS 4. holdRender (the shader guard's held frame): 0 of 360 held pictures reached the screen
+PASS 4. a hidden tab with a pass pending (picture 601): never shown stale after the return
+PASS 5. NEGATIVE for row 1 (never kept: the pass always at once (today's code with the switch on)): row 1 goes red
+PASS 5. NEGATIVE for row 1 (a drawn frame does not present what is still pending): row 1 goes red
+PASS 5. NEGATIVE for row 2 (the kept pass waits for the next drawn frame (not presented in the refused refresh)): row 2 goes red
+FAIL 5. NEGATIVE for row 2 (work over a refresh kept too, and the kept pass waits for the next drawn frame): row 2 goes GREEN - it cannot catch this
+PASS 5. NEGATIVE for row 3 (kept with the switch off): row 3 goes red
+PASS 5. NEGATIVE for row 4 (the states not consulted (garage, pause, photo, screenshot, rig, hidden)): row 4 goes red
+PASS 5. NEGATIVE for row 4 (a held frame kept and presented): row 4 goes red
+PASS 5. NEGATIVE for row 4 (a pending pass presented after a return, however old): row 4 goes red
+GATE EVENPRES: FAIL (1)
+---- step3_gate (GATE lines + last 25)
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+FAIL the switch's code is in aa_resolve.js / app.js (presentKept, dropKept, the word evenpres=1)
+GATE EVENPRES: FAIL (the switch is not there yet; EVENPRES_SELFTEST=1 proves the model)
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+FAIL the switch's code is in aa_resolve.js / app.js (presentKept, dropKept, the word evenpres=1)
+GATE EVENPRES: FAIL (the switch is not there yet; EVENPRES_SELFTEST=1 proves the model)
+---- step4_run_gates (GATE lines + last 25)
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+FAIL the switch's code is in aa_resolve.js / app.js (presentKept, dropKept, the word evenpres=1)
+GATE EVENPRES: FAIL (the switch is not there yet; EVENPRES_SELFTEST=1 proves the model)
+EVENPRES  FAIL     0.0 s
+BATTERY: FAIL — never deliver red.
+tools/flight_core.js (5480.5 KB), index.html (22486.3 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB) — syntax OK, build 68b6fb176e93 (575 named inputs), 2081 ms
+=== EVENPRES ===
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+FAIL the switch's code is in aa_resolve.js / app.js (presentKept, dropKept, the word evenpres=1)
+GATE EVENPRES: FAIL (the switch is not there yet; EVENPRES_SELFTEST=1 proves the model)
+(exit code 1)
+
+──────── summary ────────
+EVENPRES  FAIL     0.0 s
+total              0.0 s
+
+BATTERY: FAIL — never deliver red.
+DONE evenpres-2 2026-12-29T23:59:02Z
