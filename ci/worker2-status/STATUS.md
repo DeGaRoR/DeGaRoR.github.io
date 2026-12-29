@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 01:54Z
+# WORKER-2 status, 2026-12-29 02:25Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1277,6 +1277,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 00:49 A0: liftoff-14t (every version) and liftoff-14t-b DROPPED (none started). KEEP order: t29b-8 (running) -> grassfoot-3n -> terrainmatch-master-1 -> deform-obstarm2-3; then the ones not named (ws808-programs-2, ws772-6, ws772-7, deform-quietcut2) unless A0 says otherwise; stop at 14:00Z for the release count when told
 - 00:56 A0 REORDER: t29b-8 -> deform-obstarm2-3 -> terrainmatch-master-1 -> grassfoot-3n
 - 01:54 DONE t29b-8: REDS T29B 8 DONE 01:53:33: PASS 26 / FAIL 1 / NO VERDICT 0 (run_gates gates; DER; the one red CONTACT (POD PASS here); DERIVED list:107 and list:54 PASS; one pass. deform-obstarm2-3 part 1 (base build + Petrel part a) STARTED
+- 02:25 deform-obstarm2-3 parts 1-2 done: base build rc 0; Petrel part a on the base rc 0, its RESULT 'BROKE UP' (yields 1; read, not judged); cand build rc 0; eqv cand 4/4; round-1 cand vs cand IDENTICAL. Part 3 (COMMITHYGIENE, gates A at --jobs=1, 3 h cap) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
