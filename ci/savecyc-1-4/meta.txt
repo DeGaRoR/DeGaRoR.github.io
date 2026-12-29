@@ -1,0 +1,5 @@
+job savecyc-1-4 (from * A0 REDS for Planes - fleet; WORKER-10, node only, own container, no helper)
+start 2026-12-29T04:22:42Z; nproc 4; node v22.24.0
+ref claude/ci-input-savecyc-1 3a17143c9effd78d817a7c8406c3846091eab51e; HEAD 3a17143c9effd78d817a7c8406c3846091eab51e
+cmd (from flyDiy/): bash ci_input/savecyc/job.sh ../out-sv4 4 6 (the out copied to ci/savecyc-1-4/res/)
+node-only: census.js runs the page in node (tools/_page_node.js)

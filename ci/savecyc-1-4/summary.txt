@@ -1,1 +1,1 @@
-PAUSED for the release count (07:25:58Z) - savecyc-1 shard 4 of 6 NOT started (shard 3 paused at 17 of 18 cards). It starts from its top when savecyc resumes.
+RUNNING savecyc-1-4 (WORKER-10):  cards so far
