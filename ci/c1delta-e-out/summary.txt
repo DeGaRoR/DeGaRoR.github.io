@@ -29,3 +29,6 @@ HWCOV | exit 0 | 0 s | GATE HWCOV: PASS;
 EXTRA | exit 0
 == FAIL rows, word for word
 == extra.log (tail 80)
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
+  SEATCULL: FAIL P pa18_floats_2026-10-23 the main picture was read | {"build":"builds/pa18_floats_2026-10-23.json","cockpit":{"between":0},"chase":{"between":0},"errors":["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impos
