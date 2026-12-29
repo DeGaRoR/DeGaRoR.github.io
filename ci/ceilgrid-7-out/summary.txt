@@ -1,5 +1,6 @@
 DONE ceilgrid-7 (Engines WS-791; 7d18b2853e = engines-ceilgrid 2a047ec6ea + ci; WORKER-7, one lane, nothing beside it; 04:20-04:51Z 29 Dec; run.sh rc 0; 0 OOM kills; build exit 0, never committed): 12 legs, summary ends in DONE.
   Leg 0 (mk_sea Petrel, shore 520 m) TIMED OUT (exit 124 at 600 s) with CEIL-GRID on (cg) AND with FLYDIY_CEILGRID=0 (nocg); with FLYDIY_EXACT_GROUND=1 (exact) it ended, exit 0 in 52 s.
+  In both timed-out leg-0 logs the LAST line is frame 0 ('f 0 | box 8.8 x 6.0 m | vmax 0.00 | bad 0 | cg -3895.78,-12.44,-8942.37 | cells 0 | reads 0 | broken -'; diag.js prints a line every 25 frames): the hang is after frame 0 and before frame 25, for the rest of the 600 s.
   Legs 1, 2, 3 ended exit 0 in all three modes (cg 135/53/136 s, nocg 119/50/28 s, exact 116/55/17 s).
   The 07:25Z guard never fired (the run ended at 04:51Z). Each leg's whole log is here (leg<n>_<mode>.log).
 
