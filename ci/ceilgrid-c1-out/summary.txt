@@ -22,3 +22,18 @@ CONTACT |   FAIL w5: the stock build's tyres on the drawn ground at the stand (|
 28_island.js OK
 30_solver.js OK
 _groundceil_check.js OK
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     3.5 s
+
+== WORKER-6: run_gates' own summary row for CONTACT, word for word
+CONTACT   FAIL   411.7 s
+
+== WORKER-6: run_gates' own summary row for GROUNDCEIL, word for word
+GROUNDCEIL PASS   935.7 s
+
+== WORKER-6: run_gates' own summary row for OBSTARM, word for word
+OBSTARM   PASS   208.2 s
+
+== WORKER-6: not run here
+SKIPPED-BROWSER DMGDETERMINISM: dropped from this worktree's ci/ceilgrid-c1/gates.txt (a local edit, never committed) - _dmg_determinism_check.js row 4 opens Chromium through playwright when it is installed (it is, on this box); skipped here before as SKIPPED-BROWSER

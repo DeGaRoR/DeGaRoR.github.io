@@ -3,3 +3,4 @@ cmd, from the repo root: bash ci/ceilgrid-c1/run.sh "$PWD/out-ceilgrid-c1"; out-
 start 2026-12-29T08:38:01Z
 SKIPPED-BROWSER DMGDETERMINISM: dropped from this worktree's ci/ceilgrid-c1/gates.txt (a local edit, never committed) - _dmg_determinism_check.js row 4 opens Chromium through playwright when it is installed (it is, on this box); skipped here before as SKIPPED-BROWSER
 gates run: GROUNDCEIL OBSTARM CONTACT 
+run.sh exit 0; end 2026-12-29T09:04:12Z
