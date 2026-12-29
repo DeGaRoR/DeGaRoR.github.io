@@ -56,3 +56,4 @@ SyntaxError: /workspace/wt-job-weakphone-trace-1/out-weakphone-trace-1/trace_idl
     at node:internal/process/execution:446:12
 
 Node.js v22.23.5
+BUILD | weak 46e6252eb9 | exit 0
