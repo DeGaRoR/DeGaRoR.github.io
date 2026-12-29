@@ -1,1 +1,26 @@
-RUNNING tv2wp (started 07:42:51): claude/ci/tv2wp 0216cda15, bash ci/tv2wp/run.sh "/workspace/wt-job-tv2wp/ci/tv2wp-out" as written, from the repo root, alone (one lane); run.sh writes ci/tv2wp-out/ itself (as the job says) and pushed after every gate
+DONE ALL PASS tv2wp
+JOB tv2wp
+HEAD 97d5fcd068b72eec06e537fcbae4e42b63026db0
+node v22.23.5 nproc 4 start 2026-12-29T07:42:54Z
+end 2026-12-29T08:08:14Z
+== verdicts
+COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+PBLUR | exit 0 | 748 s | GATE PBLUR: PASS;
+HUDQUIET | exit 0 | 310 s | GATE HUDQUIET: PASS;
+IDLELAYOUT | exit 0 | 72 s | GATE IDLELAYOUT: PASS;
+CARDDRAG | exit 0 | 0 s | GATE CARDDRAG: PASS;
+PHONETRIP | exit 0 | 226 s | GATE PHONETRIP: PASS;
+UISMOKE | exit 0 | 101 s | GATE UISMOKE: PASS;
+UISMOKE-PHONE | exit 0 | 11 s | GATE UISMOKE-PHONE: PASS;
+UISMOKE-PHONEFLY | exit 0 | 46 s | GATE UISMOKE-PHONEFLY: PASS;
+GFX | exit 0 | 1 s | GATE GFX: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+EXTRA | exit 0
+== FAIL rows, word for word
+== extra.log (tail 80)
+app.js OK
+card_drag.js OK
+gfx_settings.js OK
+editor.js OK
+run_gates.js OK
