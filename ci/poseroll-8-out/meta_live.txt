@@ -1,0 +1,7 @@
+leg LIVE tree HEAD 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (want 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d)
+version.json after its own build: {"build":"f24c47152ea4","date":"2026-12-28T12:31:56.073Z"}
+card identical on live (not copied)
+card sha1 14fa34d9f02beef45548aca6e10bceb9f9a7d9c8
+probe sha1 fa2d174d1aa79c4221cc8022aa08882ea116c9ed
+files changed vs its HEAD (overlay + build):
+?? flyDiy/tools/perf/pose_roll_probe.js

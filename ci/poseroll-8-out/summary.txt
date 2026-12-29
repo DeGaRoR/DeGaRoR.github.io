@@ -1,3 +1,17 @@
 JOB poseroll-8 HEAD 110887c7b1706a539ff18d3708fa7b7bce5beed0 node v22.24.0 nproc 4 start 2026-12-29T23:34:27Z
 NEW CHECK | exit 0
 NEW BUILD | exit 0
+LIVE WORKTREE | exit 0
+LIVE CHECK | exit 0
+LIVE BUILD | exit 0
+leg NEW tree HEAD 110887c7b1706a539ff18d3708fa7b7bce5beed0
+version.json after its own build: {"build":"f24c47152ea4","date":"2026-12-28T12:31:56.073Z"}
+card builds/candidates/dc3_2026-10.json sha1 14fa34d9f02beef45548aca6e10bceb9f9a7d9c8
+probe sha1 fa2d174d1aa79c4221cc8022aa08882ea116c9ed
+leg LIVE tree HEAD 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (want 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d)
+version.json after its own build: {"build":"f24c47152ea4","date":"2026-12-28T12:31:56.073Z"}
+card identical on live (not copied)
+card sha1 14fa34d9f02beef45548aca6e10bceb9f9a7d9c8
+probe sha1 fa2d174d1aa79c4221cc8022aa08882ea116c9ed
+files changed vs its HEAD (overlay + build):
+?? flyDiy/tools/perf/pose_roll_probe.js
