@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-29T01:03:26Z (UTC)
+- updated: 2026-12-29T01:44:42Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: t29b-4 HERE (line 14/20); then ws812-3n, worldorigin-1, ws808 b1, dec16
-- last progress: 01:03Z t29b-4 13 lines done: reds TAILWHEEL (1), DMGTYRE (3) as in c28-4, the rest PASS
-- queue: t29b-4 (3da136bf97, A0 release count, ~3.2 h, must end by 06:30Z): RUNNING HERE since 22:25Z - the THIRD start, from line 1 (the second was broken by W7's own mistake at ~22:24Z, see RESTART_NOTE.txt) -> claude/ci-results-t29b-count ci/t29b-4-out/
+- running job: spbar-a2 HERE; then ws812-3n, worldorigin-1, ws808 b1, dec16
+- last progress: 01:44Z t29b-4 DONE: PASS 57 / FAIL 3 (TAILWHEEL, DMGTYRE, DESIGNCHECK = c28-4's) / NV 0; NOTE: a push bb84f082d7 by another worker deleted ci/t29b-3-out on claude/ci-results-t29b-count
+- queue: spbar-a2 (Brutus-5; 0ad257626e; BOOT, SIMWORKER-PAGE, SIMWORKER-FLOAT, STANDYIELD) -> claude/ci-results-spbar-1b ci/spbar-a2-out/: next
 ws812-3n (ea8938dc62): then (a 1-minute false start at 22:24Z, stopped)
 worldorigin-1 (a41b8bfeb8): then
 ws808-programs-b1 (d10fd14b90): then
@@ -213,6 +213,7 @@ ws808-programs-dec16 (74183b7cf6): then
 - corebuild-1 (* A0 REDS; 616c0cfc9c; 21:5xZ 28 Dec): DONE builds exit 0; out 1e78e7e53
 - bootlift-settle (* A0 REDS, Garage-phone; 06bf500692; 21:56-21:59Z): DONE settle exit 0 185 s; out 35415404f
 - grassfoot-3-built (* A0 REDS; b07c93e1a5; 22:02Z): DONE build 0, 6 built files; its summary labels say grassfoot-2-built; out 1598aaa25
+- t29b-4 (* A0 REDS, A0 release count; 3da136bf97; third start 22:27-01:44Z): DONE PASS 57 / FAIL 3 (TAILWHEEL 1, DMGTYRE 3, DESIGNCHECK 1) / NV 0; DERIVED 3/3; out e2e845607 on claude/ci-results-t29b-count
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
