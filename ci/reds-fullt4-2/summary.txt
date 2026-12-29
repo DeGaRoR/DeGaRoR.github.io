@@ -1,5 +1,5 @@
 reds-fullt4-2 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 8 of 10 lines done; updated 08:30:15Z
+RUNNING (WORKER-10, its own container, one lane): 9 of 10 lines done; updated 08:35:54Z
 
 line 00 (node tools/build.js   # physics-trial-4 ): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -39,9 +39,9 @@ REALREFS PASS  | GATE REALREFS: PASS
 ELEC PASS  | GATE ELEC: PASS
 DMGCRASHUI PASS  | GATE DMGCRASHUI: PASS
 STRIPWORKER PASS  | GATE STRIPWORKER: PASS
-CARDFUTURE pending (line 11)
-ENGHEADS pending (line 11)
-TREEWALK pending (line 11)
+CARDFUTURE PASS  | GATE CARDFUTURE: PASS
+ENGHEADS PASS  | GATE ENGHEADS: PASS
+TREEWALK PASS  | GATE TREEWALK: PASS
 STEADY20 pending (line 12)
 TREEPACKJS pending (line 12)
 ENGID pending (line 12)
@@ -73,4 +73,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   STORESPOT SKIPPED-VOID (4b)
   STORAGE SKIPPED-VOID (4b)
 
-counts so far: PASS 30 / FAIL 2 / NO VERDICT 1 / SKIPPED 15
+counts so far: PASS 33 / FAIL 2 / NO VERDICT 1 / SKIPPED 15
