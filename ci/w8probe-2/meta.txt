@@ -2,3 +2,4 @@ job w8probe-2 (* A0 REDS, A0 probe, node only, it TIMES things: alone - nothing 
 git fetch --deepen=200 origin master: exit 0
 claude/ci/w8probe-2 = 84199510c4cfb83cb54974e926099660f5e6d9c1
 HEAD 84199510c4cfb83cb54974e926099660f5e6d9c1 (fresh detached worktree); cmd from the repo root: bash ci/w8probe2/run.sh "$PWD/ci/w8probe2-out"; its out pushed to ci/w8probe2-out/ when the summary changes and every ~20 min; the build never committed
+run.sh exit 0 start 2026-12-29T06:53:11Z end 2026-12-29T06:55:53Z; kernel kills 0

@@ -1,4 +1,4 @@
-RUNNING w8probe-2 on WORKER-4, 06:55Z; run.sh's summary so far (also ci/w8probe2-out/summary.txt):
+run.sh exit 0; its summary word for word (also ci/w8probe2-out/summary.txt):
 master 4d5ce1961a
 master build exit 0
 #### w8,w1
@@ -215,4 +215,3 @@ master build exit 0
     0.054 ms/step  stoneAt flight_core.js:10582
 (exit 0)
 DONE
-straight.log:  lines; last: 
