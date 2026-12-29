@@ -1,0 +1,10 @@
+=== HULL ===
+PASS the run holds its line: heading swing 0.7 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+
+──────── summary ────────
+HULL      PASS    43.4 s
+total             43.4 s
+
+BATTERY: PASS
