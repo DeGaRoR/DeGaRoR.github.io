@@ -4,3 +4,4 @@ cmd (worktree root): bash ci/ws785-2b/run.sh "$PWD/out-ws785-2b"
 the owner's candidate 3; RERUN FROM THE START (stopped twice for A0's earlier jobs: @ acf623eef, and @ 87845a222 after TESTFIELD); W8's clone is not shallow, so the full history COMMITHYGIENE reads is there
 W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
 end 2026-12-29T05:14:32Z; run.sh exit 0
+W8 CORRECTION (08:59Z 29 Dec): the line 'savecyc-1-6 FROZEN ... the whole time' above is WRONG for this job - savecyc-1-6 had already ended (DONE 23:0xZ 28 Dec @ 696f402c9); nothing else of W8's ran beside it. It was text left in W8's job template.
