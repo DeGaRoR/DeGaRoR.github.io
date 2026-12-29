@@ -41,3 +41,17 @@ DRAGPAUSE PASS   332.4 s
 GATE DMGWALL: PASS
 DMGWALL   PASS   454.5 s
 == line 11 start 00:39:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
+   line 11 exit 1 00:54:36
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
+TAILWHEEL FAIL   915.9 s
+== line 12 start 00:54:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
+   line 12 exit 1 00:56:55
+GATE DMGTYRE: FAIL (3)
+DMGTYRE   FAIL   139.4 s
+== line 13 start 00:56:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
+   line 13 exit 0 00:57:14
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+GATE QSPARITY: PASS
+QSPARITY  PASS    18.5 s
+== line 14 start 00:57:14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,SIMWORKER-FLOAT,LOAD,JOIN,LINKFLEX,ACCEPT,ENGUNITS-SELFTEST,WINCH,DESIGNCHECK,BEAMSIMD,DMGINST,SEAPLANE

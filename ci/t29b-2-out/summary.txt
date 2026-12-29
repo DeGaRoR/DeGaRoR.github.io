@@ -27,3 +27,27 @@ ULTRALIGHT PASS   629.9 s
 GATE GAUGECULL: PASS
 GAUGECULL PASS   576.8 s
 == line 8 start 00:40:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+   line 8 exit 0 00:46:02
+GATE TREEWALK: PASS
+TREEWALK  PASS   326.2 s
+== line 9 start 00:46:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
+   line 9 exit 0 00:48:04
+GATE DMGWRECK: PASS
+DMGWRECK  PASS   121.7 s
+== line 10 start 00:48:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSKIN
+   line 10 exit 0 00:49:30
+GATE DMGSKIN: PASS
+DMGSKIN   PASS    86.3 s
+== line 11 start 00:49:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE
+   line 11 exit 0 00:50:51
+GATE DMGSETTLE: PASS
+DMGSETTLE PASS    81.3 s
+== line 12 start 00:50:51: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFABRIC
+   line 12 exit 0 00:52:13
+GATE DMGFABRIC: PASS
+DMGFABRIC PASS    81.3 s
+== line 13 start 00:52:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGLOOK
+   line 13 exit 0 00:52:54
+GATE DMGLOOK: PASS
+DMGLOOK   PASS    40.9 s
+== line 14 start 00:52:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,PATCHWORKER,LINEUP,GPSFACE,TAKEOFF,WS087,SKISFLY,COOL,SOFTGROUND,BUGBATCH,FLYPOSE,LIGHTKEY

@@ -1,0 +1,386 @@
+[run_gates] 0/12 jobs done · running PARKED 30 s, MISSIONFEAS 30 s
+[run_gates] 0/12 jobs done · running PARKED 60 s, MISSIONFEAS 60 s
+[run_gates] 0/12 jobs done · running PARKED 90 s, MISSIONFEAS 90 s
+[run_gates] 0/12 jobs done · running PARKED 120 s, MISSIONFEAS 120 s
+[run_gates] 0/12 jobs done · running PARKED 150 s, MISSIONFEAS 150 s
+[run_gates] 0/12 jobs done · running PARKED 180 s, MISSIONFEAS 180 s
+[run_gates] 0/12 jobs done · running PARKED 210 s, MISSIONFEAS 210 s
+[run_gates] 0/12 jobs done · running PARKED 240 s, MISSIONFEAS 240 s
+[run_gates] 1/12 jobs done · running PARKED 270 s, PLAN 12 s
+[run_gates] 1/12 jobs done · running PARKED 300 s, PLAN 42 s
+[run_gates] 1/12 jobs done · running PARKED 330 s, PLAN 72 s
+[run_gates] 1/12 jobs done · running PARKED 360 s, PLAN 102 s
+[run_gates] 1/12 jobs done · running PARKED 390 s, PLAN 132 s
+[run_gates] 1/12 jobs done · running PARKED 420 s, PLAN 162 s
+[run_gates] 1/12 jobs done · running PARKED 450 s, PLAN 192 s
+[run_gates] 1/12 jobs done · running PARKED 480 s, PLAN 222 s
+[run_gates] 1/12 jobs done · running PARKED 510 s, PLAN 252 s
+[run_gates] 2/12 jobs done · running PARKED 540 s, FLOATSCLASSIC-WATER 28 s
+[run_gates] 3/12 jobs done · running FLOATSCLASSIC-WATER 58 s, BENCHTORN 26 s
+[run_gates] 3/12 jobs done · running FLOATSCLASSIC-WATER 88 s, BENCHTORN 56 s
+[run_gates] 3/12 jobs done · running FLOATSCLASSIC-WATER 118 s, BENCHTORN 87 s
+[run_gates] 3/12 jobs done · running FLOATSCLASSIC-WATER 148 s, BENCHTORN 117 s
+[run_gates] 3/12 jobs done · running FLOATSCLASSIC-WATER 178 s, BENCHTORN 147 s
+[run_gates] 4/12 jobs done · running BENCHTORN 177 s, PROPCLEAR 18 s
+[run_gates] 4/12 jobs done · running BENCHTORN 207 s, PROPCLEAR 48 s
+[run_gates] 4/12 jobs done · running BENCHTORN 237 s, PROPCLEAR 78 s
+[run_gates] 5/12 jobs done · running PROPCLEAR 108 s, ROOMMERGE 5 s
+[run_gates] 5/12 jobs done · running PROPCLEAR 138 s, ROOMMERGE 35 s
+[run_gates] 5/12 jobs done · running PROPCLEAR 168 s, ROOMMERGE 65 s
+[run_gates] 5/12 jobs done · running PROPCLEAR 198 s, ROOMMERGE 95 s
+[run_gates] 5/12 jobs done · running PROPCLEAR 228 s, ROOMMERGE 125 s
+[run_gates] 5/12 jobs done · running PROPCLEAR 258 s, ROOMMERGE 155 s
+[run_gates] 5/12 jobs done · running PROPCLEAR 288 s, ROOMMERGE 185 s
+[run_gates] 5/12 jobs done · running PROPCLEAR 318 s, ROOMMERGE 215 s
+[run_gates] 6/12 jobs done · running PROPCLEAR 349 s, PHYSPAGES 18 s
+[run_gates] 6/12 jobs done · running PROPCLEAR 379 s, PHYSPAGES 48 s
+[run_gates] 6/12 jobs done · running PROPCLEAR 409 s, PHYSPAGES 78 s
+[run_gates] 7/12 jobs done · running PHYSPAGES 108 s, GE 7 s
+[run_gates] 8/12 jobs done · running GE 37 s, NEWPLANE-BUILDS 16 s
+[run_gates] 8/12 jobs done · running GE 67 s, NEWPLANE-BUILDS 46 s
+[run_gates] 8/12 jobs done · running GE 97 s, NEWPLANE-BUILDS 76 s
+[run_gates] 9/12 jobs done · running GE 127 s, TANKMOUNT 15 s
+[run_gates] 9/12 jobs done · running GE 157 s, TANKMOUNT 45 s
+[run_gates] 9/12 jobs done · running GE 187 s, TANKMOUNT 75 s
+[run_gates] 9/12 jobs done · running GE 217 s, TANKMOUNT 105 s
+[run_gates] 10/12 jobs done · running TANKMOUNT 135 s
+[run_gates] 10/12 jobs done · running TANKMOUNT 165 s
+[run_gates] 10/12 jobs done · running TANKMOUNT 195 s
+[run_gates] 10/12 jobs done · running TANKMOUNT 225 s
+[run_gates] 10/12 jobs done · running TANKMOUNT 255 s
+[run_gates] 10/12 jobs done · running TANKMOUNT 285 s
+[run_gates] 10/12 jobs done · running TANKMOUNT 315 s
+[run_gates] 11/12 jobs done · running RECDIVERGE 19 s
+[run_gates] 11/12 jobs done · running RECDIVERGE 49 s
+[run_gates] 11/12 jobs done · running RECDIVERGE 79 s
+[run_gates] 11/12 jobs done · running RECDIVERGE 109 s
+[run_gates] 11/12 jobs done · running RECDIVERGE 139 s
+[run_gates] 11/12 jobs done · running RECDIVERGE 169 s
+[run_gates] 11/12 jobs done · running RECDIVERGE 199 s
+[run_gates] 11/12 jobs done · running RECDIVERGE 229 s
+=== RECDIVERGE ===
+kicked node {"node":28,"tag":"TPB","t":0}; the recorder on; events flight, diverged
+PASS 1 ENDING: the flight ended "sim-diverged" (sim-diverged)
+PASS 2 FLIGHT: the log has the flight - {"key":"gen","name":"Piper Cub","reg":"F-BCUB","v":10,"hash":"33c112ce","chars":23422,"stock":false}
+PASS 3 DIVERGED: the log says what diverged - {"name":"Piper Cub","fault":{"why":"speed","node":28,"v":539.3330829227698,"t":0.01666666666666668,"tag":"TPB"},"firstNaN":null}
+GATE RECDIVERGE: PASS
+=== GE ===
+h/b= 0.05  L= 2994 N ( 20.0%)  D= 287.2 N (-10.8%)
+h/b= 0.10  L= 2752 N ( 10.3%)  D= 310.1 N ( -3.7%)
+h/b= 0.25  L= 2569 N (  2.9%)  D= 321.0 N ( -0.3%)
+h/b= 0.50  L= 2515 N (  0.8%)  D= 321.9 N ( -0.0%)
+h/b= 1.00  L= 2500 N (  0.2%)  D= 322.0 N ( -0.0%)
+h/b= 5.00  L= 2496 N (  0.0%)  D= 322.0 N ( -0.0%)
+h/b=20.00  L= 2496 N (  0.0%)  D= 322.1 N (  0.0%)
+drag cut @h/b=0.05: 10.8%  lift gain: 20.0%  far-field converged: true
+pad identity: 59704 points, 0 mismatches, 0 negative zeros
+slope: measured 4.44 at the steepest 0.25 m probe, declared bound 12
+cone A/B 40 s: identical | CLIMB, 1494 airborne frames, 99.3 % of airborne samples skipped
+negative control: a lying slope bound DIVERGED at frame 95
+island ceiling: 2797 rectangles, 6178213 points, 0 above it; 0 without one; mean slack 13.54 m
+island ceiling A/B 30 s taxi out of HOME: identical | 52.9 % of node samples skipped (TAXI)
+GATE GE: PASS
+=== PLAN ===
+stock, HOME (analytic)       legs CROSSWIND 305 m / DOWNWIND 163 m / BASE 113 m / FINAL 0 m · downwind 1.7 m off the plan · terrain lift 142 m
+  Cessna 172 (F-HCSN), Jolene HOME legs CROSSWIND 337 m / DOWNWIND 253 m / BASE 139 m / FINAL 35 m · downwind 0.6 m off the plan · terrain lift 101 m
+GATE PLAN: PASS
+=== ROOMMERGE ===
+PASS the garage has its room
+  PASS 1 the shell merged  [{"sources":715,"meshes":16,"kept":78}]
+  PASS 2 THE SAME TRIANGLES: the merged room == its sources (oriented, world space, material, casts, order)  [843401 vs 843401 tris, 0 unmatched ]
+  PASS 3 the garage frame: at least 300 fewer draws outside the shadow maps  [1097 -> 770]
+  PASS 3 the shadow cache bakes the merged shell (fewer, bigger casters; no more live)  [baked 1330 -> 631, live 3 -> 3]
+  PASS 4 every dressable part's material is still worn by a visible mesh  [14 parts]
+  PASS 5 off and on again: the same soup  [0 unmatched]
+  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+  PASS 5 opts.merge false: the room built unmerged  [null]
+GATE ROOMMERGE: PASS
+=== PROPCLEAR ===
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+ok   cub            disc 0.478 m over the ground, pitch 7.2 deg; needs >= 0.1
+ok   pietenpol      disc 0.277 m over the ground, pitch 5.3 deg; needs >= 0.1
+ok   tigermoth      disc 0.737 m over the ground, pitch 8.8 deg; needs >= 0.1
+ok   stearman       disc 0.469 m over the ground, pitch 8.3 deg; needs >= 0.1
+ok   camel          disc 0.333 m over the ground, pitch 13.0 deg; needs >= 0.1
+ok   pittsAlike     disc -0.640 m over the ground, pitch -32.4 deg, struck (stoppage); PINNED at -0.67 (noses over under the brakes in this rig - WS-335)
+ok   sesqui         disc 0.211 m over the ground, pitch 4.7 deg; needs >= 0.1
+ok   jodel          disc 0.462 m over the ground, pitch 9.6 deg; needs >= 0.1
+ok   c172           disc 0.335 m over the ground, pitch -0.8 deg; needs >= 0.1
+ok   chinook        disc 0.388 m over the ground, pitch 2.0 deg; needs >= 0.1
+ok   caravan        disc -0.310 m over the ground, pitch -1.5 deg, struck (separation); PINNED at -0.32 (struck in the settle (separation) - WS-335)
+ok   rv             disc 0.154 m over the ground, pitch -1.8 deg; needs >= 0.1
+ok   spitfire       disc -0.866 m over the ground, pitch -25.3 deg, struck (stoppage); PINNED at -0.89 (WIP card: its gear lands with the Spitfire match (REF_MATCH s10) - WS-335)
+  --   roadster       a car (CAR-1, no propeller): not this row
+ok   savannah       disc 0.427 m over the ground, pitch 7.4 deg; needs >= 0.1
+ok   ul1            disc 0.337 m over the ground, pitch 8.7 deg; needs >= 0.1
+  --   floatplane     on floats (the water): not this row
+ok   pusherPod      disc 0.517 m over the ground, pitch 0.7 deg; needs >= 0.1
+ok   motorglider    disc 0.306 m over the ground, pitch 5.5 deg; needs >= 0.1
+ok   radial         disc 0.239 m over the ground, pitch 5.6 deg; needs >= 0.1
+ok   etrainer       disc 0.127 m over the ground, pitch -3.6 deg; needs >= 0.1
+ok   ttail          disc 0.123 m over the ground, pitch -3.6 deg; needs >= 0.1
+ok   vtail          disc 0.114 m over the ground, pitch -2.1 deg; needs >= 0.1
+ok   mw5            disc 0.567 m over the ground, pitch 18.4 deg; needs >= 0.1
+ok   archaeopteryx  disc 0.100 m over the ground, pitch -7.1 deg; needs >= 0.1
+ok   ls4            disc -0.289 m over the ground, pitch 4.2 deg; PINNED at -0.3 (folding prop not modelled, garage gap (A0) - WS-335)
+ok   da62           disc -0.075 / -0.076 m over the ground, pitch -2.5 deg, struck (bent / bent); PINNED at -0.13 (the wing engines' discs (WS-335))
+ok   twinBush       disc 1.231 / 1.227 m over the ground, pitch 5.9 deg; needs >= 0.1
+ok   skymaster      disc 0.439 / -0.028 m over the ground, pitch 8.3 deg; PINNED at -0.03 (the rear (pusher) disc, three-point - WS-335)
+ok   p38            disc 0.301 / 0.300 m over the ground, pitch 12.9 deg; needs >= 0.1
+ok   pushPull       disc 0.134 / 0.280 m over the ground, pitch -1.4 deg; needs >= 0.1
+ok   trimotor       disc 0.144 / 0.438 / 0.436 m over the ground, pitch -3.1 deg; needs >= 0.1
+ok   fourEngine     disc 0.327 / 0.324 / 0.413 / 0.407 m over the ground, pitch -3.0 deg; needs >= 0.1
+ok   beaver         disc 0.245 m over the ground, pitch 7.0 deg; needs >= 0.22 (its type's three-point clearance)
+ok   metal          disc 0.300 m over the ground, pitch 1.1 deg; needs >= 0.1
+  --   floats         on floats (the water): not this row
+  --   twinFloats     on floats (the water): not this row
+  --   petrel         on floats (the water): not this row
+GATE PROPCLEAR: PASS
+=== BENCHTORN ===
+builds/cub_2026-09-20_corrected.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/jodel_2026-09-20_corrected.json               HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/cessna172r_2026-11-08.json                    HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  bugReports/cessnaFloatsWOrks.json                    HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/build_v7_ultralight_2026-09-05.json   HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/superpetrel_V4_1.json     BROKE UP at 5.5 g, #280 wing compression; at 5.7 g 1 members past their limits (elastic)
+  builds/candidates/electric_trainer.json              BROKE UP at 4.5 g, #319 wing tension; at 5.7 g 5 members past their limits (elastic)
+  builds/candidates/pc6_drafting_2026-11-11.json       HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pc6_floats_2026-11-13.json         HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/cub_chord160.json                  HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/jodel_geo.json                     HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pa18_floats_chord160.json          HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/pa18_floats_2026-10-23.json                   HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/chinook_2026-09-21_corrected.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_std_2026-11-09.json         HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_2026-11-09.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/dc3_2026-10.json                   HELD — over yield; at 5.7 g 4 members past their limits (elastic)
+  builds/candidates/tigermoth_2026-10.json             BROKE UP at 5.5 g, #475 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/camel_2026-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stearman_2026-10.json              BROKE UP at 4.1 g, #477 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/ls4_2026-11.json: no static answer (the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)), not judged
+  tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/archaeopteryx_2026-11-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/superpetrel_V4_2.json              BROKE UP at 5.7 g, #348 wing bond compression; at 5.7 g 1 members past their limits (elastic)
+  tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/carbon_cub_ss.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stol_cub_showcase.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/cessna172r_2026-12-26.json                    HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g, #0 planted fitting tension; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g; at 5.7 g 0 members past their limits (elastic)
+  selftest: the planted tear and collapse at 1 g caught
+  THREAD builds/cub_2026-09-20_corrected.json             HELD
+  THREAD builds/jodel_2026-09-20_corrected.json           HELD
+  THREAD builds/cessna172r_2026-11-08.json                HELD — over yield
+  THREAD bugReports/cessnaFloatsWOrks.json                HELD
+  THREAD tools/fixtures/build_v7_ultralight_2026-09-05.json HELD
+  THREAD tools/fixtures/test_copies/superpetrel_V4_1.json BROKE UP at 5.5 g
+  THREAD tools/fixtures/test_copies/superpetrel_V4_1.json BROKE UP at 5.5 g
+  41 checks, 29 cards, 261 s
+GATE BENCHTORN: PASS
+=== NEWPLANE-BUILDS ===
+3 FIXED BUILDS (the chooser's path, joined) - one per gear kind + the saved failure fixtures
+  ok     fixed taildragger: {"model":"continental O-200","cowl":"flat","fit":{"s1Z":2.092,"s1Drop":0.368,"passes":1},"engines":1,"empty":360.21,"gross":525.01,"Vs":76.25,"TORun":187,"climb":4.91,"sm":0.28,"deck":11.87,"propClear":0.24,"noseOver":15 (11.0 s)
+  ok     fixed tricycle: {"model":"lycoming IO-360","cowl":"flat~tour","fit":{"wgDx":-0.08,"s1Z":1.469,"s1Drop":0.54,"s2Drop":0.6,"passes":2},"engines":1,"empty":573.41,"gross":758.21,"Vs":78.7,"TORun":160,"climb":6.31,"sm":0.28,"deck":1.17,"pro (24.1 s)
+  ok     fixed floats: {"model":"rotax 582","cowl":"inline","fit":{"fltDrop":1.55,"passes":1},"engines":1,"empty":314.7,"gross":409.1,"Vs":64.52,"TORun":96,"climb":4.87,"sm":0.15,"deck":0,"propClear":0.38,"noseOver":null,"dcWarn":[],"band":"gr (10.6 s)
+  ok     fixed f1_lsa_trike_stance (validation A: the LSA tricycle sat 5.5 deg nose-up with 0.10 m of prop clearance, then -9 deg after a first fit): {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.723,"s1Drop":0.457,"passes":3,"s2Drop":0.518},"engines":1,"empty":254.65,"gross":396.45,"Vs":70.45,"TORun":132,"climb":5.39,"sm":0.29,"deck":1.21,"propClear":0.37, (12.3 s)
+  ok     fixed f2_ulm_pusher_balance (validation A: the microlight pusher flew a -13.5 % margin (unstable) and its pilot rejected the take-off): {"model":"rotax 582","cowl":"inline@pusher","fit":{"wgDx":-0.54,"s1Z":1.049,"s1Drop":0.45,"s2Drop":0.131,"passes":1},"engines":1,"empty":302.34,"gross":428.34,"Vs":67.09,"TORun":151,"climb":3.56,"sm":0.15,"deck":1.19,"pr (10.5 s, 1 standing)
+  ok     fixed f4_twinrod_taildragger_deck (validation A pair 3: a twin-tube taildragger sat 17.6 deg three-point, 35-40 deg after the fit nosed it over (the tailwheel leg is s2_twLegDrop)): {"model":"pipistrel E-811","cowl":"electric","fit":{"s1Z":1.563,"s1Drop":0.56,"passes":1},"engines":3,"empty":661.06,"gross":845.86,"Vs":90.87,"TORun":154,"climb":9.54,"sm":0.21,"deck":12.18,"propClear":0.26,"noseOver":1 (12.6 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20816 (NEWPLANE_SEED=20816 replays it)
+  ok     random 20816#0: composed and built (ulm twin inline biplane floats, empty 344 kg)
+  ok     random 20816#1: composed and built (eab nose inline low floats, empty 374 kg)
+  ok     random 20816#2: composed and built (n23 three inline high trike, empty 524 kg)
+  ok     random 20816#3: composed and built (ul1 nose electric parasol trike, empty 216 kg)
+  ok     random 20816#4: composed and built (ulm twin electric mid trike, empty 359 kg)
+  11 ok, 0 failed, 90.8 s
+GATE NEWPLANE-BUILDS: PASS
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (3c3bb1341b37): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (39 s)
+  11 list:50: 334720 tris under the Cub, 334720 under the metal Cessna; geometry 35b1908575e4ac70 / 35b1908575e4ac70, atlas 08f0d5335cfe842c / 08f0d5335cfe842c (31 s)
+  11b list:50: 1 inside-only buckets, 6666 triangles; in the cut 0; silhouette x 10426 / 10426, y 57984 / 57984, z 20940 / 20940; doctored 6666
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas a831b317c9521434 / 967d4bffe2fffe82
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+=== PHYSPAGES ===
+cub   ok   81 checks, data 24 KB
+        load HELD tip 2.2 cm, worst 17 %
+        destroy BROKE AT 6.01 g, first bend 6.01 g, wing0R:strut > wing0L:strut > wing0L:root > wing0R:root
+        drag cruise 113 km/h, 8 parts
+        elec night 19.52 A of 20 A, battery alone 49.3 min
+        perf Vy 95 km/h 2.32 m/s, top 142 km/h, ceiling 3836 m
+        cooling measured, climb 2.0756 x, cdA 0.0112
+  c172  ok   81 checks, data 29 KB
+        load HELD — over yield tip 10.5 cm, worst 50 %
+        destroy BROKE AT 6.50 g, first bend 3.85 g, wing0R:strut > wing0L:strut > wing0R:root > wing0L:root
+        drag cruise 192 km/h, 7 parts
+        elec night 22.04 A of 60 A, battery alone 43.6 min
+        perf Vy 153 km/h 2.94 m/s, top 231 km/h, ceiling 3739 m
+        cooling measured, climb 1.9904 x, cdA 0.0173
+  twin  ok   81 checks, data 35 KB
+        load HELD tip 1.3 cm, worst 32 %
+        destroy BROKE UP, first bend 6.96 g, 
+        drag cruise 164 km/h, 7 parts
+        elec night 18.9 A of 20 A, battery alone 50.8 min
+        perf Vy 129 km/h 3.98 m/s, top 188 km/h, ceiling 4390 m
+        cooling measured, climb 1.3478 x, cdA 0.0228
+  (122 s)
+GATE PHYSPAGES: PASS
+=== FLOATSCLASSIC-WATER ===
+WATER - stands, floats at gross, taxies, lifts off
+  ok    the DC-3 candidate carries the EDO 78-28000 through the join (12.8 m x 1.73 m: inside the EDO family's widened bounds)
+  DC-3 on EDO 78-28000: 13129 kg, floats EDO 78-28000 12.80 x 1.73 x 1.26 m (edo), pair 26527 kg
+  ok    DC-3 on EDO 78-28000: floats at gross - reserve 2.02 (1.8 needed), sized
+  ok    DC-3 on EDO 78-28000: stands afloat - trim 2.71 deg, keel draft 0.793 m, |v| 0.044 m/s, props dry
+  ok    DC-3 on EDO 78-28000: taxies - 131 m in 30 s at throttle 0.25, top 5.6 m/s (displacement mode)
+  FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  PA-18 on its floats, EDO classic: 737 kg, floats Wipline 2100 5.36 x 0.74 x 0.53 m (edo), pair 1823 kg
+  ok    PA-18 on its floats, EDO classic: floats at gross - reserve 2.47 (1.8 needed), sized
+  ok    PA-18 on its floats, EDO classic: stands afloat - trim -0.35 deg, keel draft 0.296 m, |v| 0.007 m/s, props dry
+  ok    PA-18 on its floats, EDO classic: taxies - 91 m in 30 s at throttle 0.25, top 3.5 m/s (displacement mode)
+  ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 21.8 s, 21.9 m/s, 221 m
+  PA-18 on EDO 2000s: 727 kg, floats EDO 2000 4.72 x 0.71 x 0.57 m (edo), pair 1820 kg
+  ok    PA-18 on EDO 2000s: floats at gross - reserve 2.50 (1.8 needed), sized
+  ok    PA-18 on EDO 2000s: stands afloat - trim 0.17 deg, keel draft 0.315 m, |v| 0.008 m/s, props dry
+  ok    PA-18 on EDO 2000s: taxies - 89 m in 30 s at throttle 0.25, top 3.4 m/s (displacement mode)
+  ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 22.2 s, 21.8 m/s, 214 m
+12/13 checks
+GATE FLOATSCLASSIC-WATER: FAIL
+(exit code 1)
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (920 m)
+  (258 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+=== TANKMOUNT ===
+cub x1             vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  cub x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  cub x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pietenpol x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  pietenpol x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  pietenpol x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x1        vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x0.66     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x0.45     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  camel x1           vessels 1  mount meshes 0  shell 185/396  hardware 324/1075 past a skin [straps 324/776 63.9mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 141.4 mm through fuselage sheet
+  camel x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1075 past a skin  omitted: filler,vent  fit ok  flown ves 3
+  camel x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1075 past a skin  omitted: filler,vent  fit ok  flown ves 3
+  pittsAlike x1      vessels 1  mount meshes 0  shell 98/396  hardware 148/1075 past a skin [straps 148/776 22.2mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 56.4 mm through fuselage sheet
+  pittsAlike x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pittsAlike x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  sesqui x1          vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  sesqui x0.66       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  sesqui x0.45       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  jodel x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  jodel x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  jodel x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  c172 x1            vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  c172 x0.66         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  c172 x0.45         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  chinook x1         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  chinook x0.66      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  chinook x0.45      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  caravan x1         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  caravan x0.66      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  caravan x0.45      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x1              vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x0.66           vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x0.45           vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  spitfire x1        vessels 1  mount meshes 0  shell 70/396  hardware 34/1075 past a skin [straps 34/776 8.4mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 25.5 mm through fuselage sheet
+  spitfire x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  spitfire x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x1        vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x0.66     vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x0.45     vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  savannah x1        vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  savannah x0.66     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  savannah x0.45     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  ul1 x1             vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ul1 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  ul1 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  floatplane x1      vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  floatplane x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  floatplane x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  pusherPod x1       vessels 1  mount meshes 0  shell 0/396  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pusherPod x0.66    vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pusherPod x0.45    vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  motorglider x1     vessels 1  mount meshes 0  shell 295/396  hardware 729/926 past a skin [straps 579/776 230.7mm, sender 150/150 88.4mm]  omitted: filler,sump,outlet,vent  fit NOT  flown ves 3  worst shell 317.1 mm through 
+  motorglider x0.66  vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  motorglider x0.45  vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x1          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  etrainer x1        vessels 1  mount meshes 0  shell 289/396  hardware 683/926 past a skin [straps 533/776 181.9mm, sender 150/150 77mm]  omitted: filler,sump,outlet,vent  fit NOT  flown ves 3  worst shell 283.3 mm through 
+  etrainer x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  etrainer x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  mw5 x1             vessels 1  mount meshes 0  shell 203/396  hardware 538/1046 past a skin [straps 388/776 189.3mm, sender 150/150 64.9mm]  omitted: sump,outlet,vent  fit NOT  flown ves 4  worst shell 241.7 mm through 
+  mw5 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  mw5 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  archaeopteryx x1   vessels 3  mount meshes 0  shell 180/1221  hardware 174/4331 past a skin [ribs 174/1940 11.6mm]  omitted: terminals,feet,terminals,feet,vent  fit NOT/NOT/NOT  flown ves 5  worst shell 25.2 mm through edSpinner
+  KNOWN archaeopteryx x0.66: the hanging nacelle's pod: an auto-placed pack is judged by the bay's section (owed: TANK-FIT on this pod)
+  archaeopteryx x0.66 vessels 3  mount meshes 0  shell 0/1221  hardware 0/5153 past a skin  omitted: vent  fit ok/ok/NOT  flown ves 5
+  KNOWN archaeopteryx x0.45: the hanging nacelle's pod: an auto-placed pack is judged by the bay's section (owed: TANK-FIT on this pod)
+  archaeopteryx x0.45 vessels 3  mount meshes 0  shell 0/1221  hardware 0/5153 past a skin  omitted: vent  fit ok/ok/NOT  flown ves 5
+  ENGINELESS ls4: no tank or pack (card nose 5 L, the join none)
+  ls4 x1             vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x1            vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x0.66         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x0.45         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  twinBush x1        vessels 1  mount meshes 0  shell 106/396  hardware 12/1195 past a skin [straps 12/776 42.1mm]  omitted: vent  fit NOT  flown ves 4  worst shell 116.3 mm through fuselage sheet
+  twinBush x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  twinBush x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  skymaster x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  skymaster x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  skymaster x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  p38 x1             vessels 1  mount meshes 0  shell 187/396  hardware 324/1118 past a skin [straps 260/776 201.3mm, sump 64/72 130.1mm]  omitted: outlet,vent  fit NOT  flown ves 4  worst shell 292.1 mm through 
+  p38 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  p38 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pushPull x1        vessels 1  mount meshes 0  shell 96/396  hardware 88/1075 past a skin [straps 88/776 21.3mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 93.5 mm through fuselage sheet
+  pushPull x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  pushPull x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  trimotor x1        vessels 1  mount meshes 0  shell 97/396  hardware 64/1075 past a skin [straps 62/776 15.9mm, sump 2/72 1.4mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 70.2 mm through fuselage sheet
+  trimotor x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  trimotor x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  fourEngine x1      vessels 1  mount meshes 0  shell 88/396  hardware 62/1195 past a skin [straps 62/776 17.7mm]  omitted: vent  fit NOT  flown ves 4  worst shell 92.4 mm through fuselage sheet
+  fourEngine x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  fourEngine x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  beaver x1          vessels 1  mount meshes 0  shell 96/396  hardware 113/1075 past a skin [straps 88/776 21mm, sump 25/72 50.5mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 92 mm through fuselage sheet
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+
+──────── summary ────────
+RECDIVERGE PASS   250.4 s
+GE        PASS   239.0 s
+PLAN      PASS   254.4 s
+ROOMMERGE PASS   227.0 s
+PROPCLEAR PASS   431.5 s
+BENCHTORN PASS   261.6 s
+NEWPLANE-BUILDS PASS    91.2 s
+PARKED    PASS   544.1 s
+PHYSPAGES PASS   122.3 s
+FLOATSCLASSIC-WATER FAIL   190.0 s
+MISSIONFEAS FAIL   258.1 s
+TANKMOUNT PASS   326.2 s
+total           3195.8 s
+wall            1822.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

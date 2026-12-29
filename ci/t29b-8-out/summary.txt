@@ -4,3 +4,12 @@ t29b-8 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-29T00:10:17Z
 == line 2 start 00:10:21: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 2 exit 0 00:10:21
 == line 3 start 00:10:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT
+   line 3 exit 0 00:26:17
+GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
+GATE GLARESEAT: PASS
+GLARESEAT PASS   955.5 s
+== line 4 start 00:26:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+   line 4 exit 0 00:44:12
+GATE SIMWORKER-PLACE: PASS
+SIMWORKER-PLACE PASS  1075.3 s
+== line 5 start 00:44:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
