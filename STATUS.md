@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-29T23:03:46Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-29T23:34:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 23:03Z poseroll-7 DONE (probe exit 0, fit check OK); FREE
-- queue: (empty)
+- running job: poseroll-8 HERE (started 23:34Z)
+- last progress: 23:34Z poseroll-8 STARTED
+- queue: poseroll-8 (Garage pose_roll_probe, NEW + LIVE legs; 110887c7b1; lowest priority; ~1.5-2.5 h; stop by Wed 30 Dec 12:00Z): RUNNING HERE since 23:34Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
