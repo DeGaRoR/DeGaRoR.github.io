@@ -4,3 +4,4 @@
 16:40:26 build master exit 0
 16:50:24 diag cure pa28 exit 0
 17:01:10 diag master pa28 exit 0
+17:06:14 diag cure dc3 exit 0
