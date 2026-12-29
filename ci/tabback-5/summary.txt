@@ -1,1 +1,14 @@
-RUNNING tabback-5 (started 05:41:30): claude/ci/tabback-5 09c616b0d, bash ci/tabback-5/run.sh "/workspace/wt-job-tabback-5/ci/tabback-5-out" as written, from the repo root, alone (one lane); run.sh writes ci/tabback-5-out/ itself (as the job says) and pushed after every gate
+DONE (reds: read against master d33acdc92a's base) tabback-5
+JOB tabback-5
+HEAD 10d56aa3ba7fd5fb9d22757da1e7bf6c056dad57
+node v22.23.5 nproc 4 start 2026-12-29T05:41:33Z
+end 2026-12-29T05:43:11Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+TABBACK | exit 1 | 95 s | GATE TABBACK: FAIL;
+EXTRA | exit 0
+== FAIL rows, word for word
+TABBACK |   FAIL   10 (a) the phone's garage lost while hidden, its 2D canvases cleared: reloaded by itself on the same eye, the message gone, the picture as before with the floor pool
+== extra.log (tail 80)
+_tabback_check.js OK
