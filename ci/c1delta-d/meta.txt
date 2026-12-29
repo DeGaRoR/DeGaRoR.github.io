@@ -1,0 +1,3 @@
+job c1delta-d (* A0 REDS, BRUTUS-5 candidate 1 delta part d, on b655783814 (claude/a0assist/cand1-src): COMMITHYGIENE, build, 21 gates each alone, extra; git fetch --deepen=200 origin master first); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T05:58:26Z
+git fetch --deepen=200 origin master: exit 0
+ref claude/ci/c1delta-d = 1fabe35c7e976bdea873495262834b457b64d993, HEAD 1fabe35c7e976bdea873495262834b457b64d993 (fresh detached worktree); cmd from the repo root: bash ci/c1delta-d/run.sh "$PWD/ci/c1delta-d-out"; its out copied whole to ci/c1delta-d-out/
