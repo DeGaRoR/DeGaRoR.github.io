@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-29T07:42:48Z
+# WORKER-1 status, 2026-12-29T07:47:53Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - tv2wp since 07:42:40Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -1143,6 +1145,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 07:23Z A0 REDS: c1reds-c1 queued right after c1w1b (running since 07:23Z): claude/ci/c1reds-c1 fetched, tip f55b9914b9; standard REDS run.sh; CARDS HBPHONE BOOT UISMOKE; in place to ci/c1reds-c1-out -> claude/ci-results-c1reds-c1. Then c1delta-w1 -> DC-3b pair -> weakphone-trace-1 -> water-ws828-1l -> tabback-witness-3.
 - 07:38Z A0 REDS: tv2wp (the user's test version 2) queued right after c1reds-c1: claude/ci/tv2wp fetched, tip 0216cda156; standard REDS run.sh; in place to ci/tv2wp-out -> claude/ci-results-tv2wp. c1w1b running (07:23Z): CLOUDSOFT | exit 0 | 835 s | PASS so far; HBPHONE CARDS next (~5 min), then c1reds-c1 (~10 min), so tv2wp starts ~07:55Z.
 - 07:42Z A0 REDS: c1w1b DONE (claude/ci-results-c1w1b 9cade3a2c, ci/c1w1b-out/ with every log; aac16fc41, HEAD checked; 07:23-07:39Z, alone): 2 PASS / 1 FAIL. CLOUDSOFT | exit 0 | 835 s | PASS; HBPHONE | exit 0 | 137 s | PASS; CARDS | exit 1 | 2 s | FAIL - ONE row: FAIL S1 every allow-list entry still matches a centred rule (the list stays honest) - stale: #welcome. COMMITHYGIENE PASS, BUILD exit 0, EXTRA exit 0 (app.js OK). c1reds-c1 started 07:39Z, then tv2wp.
+- 07:47Z A0 REDS: c1reds-c1 DONE (claude/ci-results-c1reds-c1 28f7009f3, ci/c1reds-c1-out/ with every log; f55b9914b, HEAD checked; 07:39-07:42Z, alone): 3 PASS / 1 FAIL. CARDS | exit 0 | 2 s | PASS (c1w1b's stale #welcome row now green); HBPHONE | exit 0 | 137 s | PASS; BOOT | exit 0 | 0 s | PASS; UISMOKE | exit 1 | 9 s | FAIL - died loading app.js at app.js:23331, the caret under the first new THREE.Vector4() in: const scM = new THREE.Matrix4(), scV = new THREE.Vector3(), scP = [new THREE.Vector4(), ...] - the same spot as ws834-1's UISMOKE; no error message printed (seatcull3-c1 died at app.js:24039 instead, the WAKE line). Perhaps UISMOKE's THREE stub has no Vector4 (a guess). COMMITHYGIENE PASS, BUILD exit 0, EXTRA exit 0 (_cards_check.js, _hbphone_check.js, app.js OK). tv2wp started 07:42Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
