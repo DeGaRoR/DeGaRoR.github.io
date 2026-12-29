@@ -1,0 +1,8 @@
+HEADCHECK git rev-parse HEAD = 7f3a800c2c7bb850eaafef9c1bf0af542ef994d2 = the job's ref 7f3a800c2c7bb850eaafef9c1bf0af542ef994d2
+MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-29T10:07:26Z)
+=== CMD 2026-12-29T10:07:26Z: cd flyDiy && bash ci_input/ws652/job3p.sh ../ci/ws652-3p > ../ci/ws652-3p/job3p_stdout.txt 2>&1; echo "job3p.sh exit $?"; tail -3 ../ci/ws652-3p/run.txt
+job3p.sh exit 0
+b64 bytes 2500196
+"id":"util","ok":true "id":"util-turbine","ok":true "id":"util-trike","ok":true "id":"util-cargo","ok":true "id":"util-twin","ok":true "id":"util-twin-radial","ok":true "id":"util-three","ok":true "id":"util-twin3","ok":true "id":"util-floats","ok":true "id":"util-low","ok":true 
+ALL DONE 2026-12-29T10:14:30Z
+=== CMD exit=0 2026-12-29T10:14:30Z

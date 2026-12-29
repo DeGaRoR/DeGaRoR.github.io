@@ -1,0 +1,10 @@
+job ws652-3p
+ref 7f3a800c2c7bb850eaafef9c1bf0af542ef994d2 -> 7f3a800c2c7bb850eaafef9c1bf0af542ef994d2
+start 2026-12-29T10:07:26Z
+nproc 4
+build 0
+cwd /workspace/wt-job-ws652-3p
+cmd:
+cd flyDiy && bash ci_input/ws652/job3p.sh ../ci/ws652-3p > ../ci/ws652-3p/job3p_stdout.txt 2>&1; echo "job3p.sh exit $?"; tail -3 ../ci/ws652-3p/run.txt
+HEADCHECK git rev-parse HEAD = 7f3a800c2c7bb850eaafef9c1bf0af542ef994d2 = the job's ref 7f3a800c2c7bb850eaafef9c1bf0af542ef994d2
+end 2026-12-29T10:14:30Z
