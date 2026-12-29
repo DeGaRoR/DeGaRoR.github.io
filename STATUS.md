@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T05:55:31Z (UTC)
+- updated: 2026-12-29T05:56:59Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: c1delta-h. Then noseleg-diag-2; STAND BY for the 07:30Z delta count.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c1delta-h (from * A0 REDS, Brutus-5 candidate 1 delta, part h) b4ab5c1f06 on b655783814, fresh worktree, bash ci/c1delta-h/run.sh -> claude/ci-results-c1delta-h after every gate. Started 06:0xZ. 21 gates, each alone (all node; none judges a wall-clock time).
+- c1delta-h (from * A0 REDS, Brutus-5 candidate 1 delta, part h) b4ab5c1f06 on b655783814, fresh worktree, bash ci/c1delta-h/run.sh -> claude/ci-results-c1delta-h after every gate. Started 06:01Z. 21 gates, each alone (all node; none judges a wall-clock time).
 
 ## Queue (in order)
 - noseleg-diag-2 (from * A0 REDS, Planes-fleet WS-752, low priority; moved behind c1delta-h) f6560db65e: node --check, then job.sh, ~40-60 min -> claude/ci-results-noseleg-diag-2
