@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 12:56Z
+# WORKER-2 status, 2026-12-29 13:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1325,6 +1325,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:39 tv2b2-f part 1: COMMITHYGIENE PASS, build 0; FLOATBITS shards running
 - 12:55 tv2b2-f: shard 0 FAIL (list:58, the same 3 rows as ws784-7); shard 1 running
 - 12:56 tv2b2-f part 1 done: shard 0 FAIL, shard 1 PASS (1446 s). Part 2 (shards 2-3, extra) STARTED
+- 13:19 tv2b2-f part 2: shard 2 running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
