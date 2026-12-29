@@ -57,9 +57,20 @@ function fakeLock(refuse) {
   };
   return L;
 }
+// a promise nobody catches: in a browser it lands in the page's errors, which row 5 reads; Node 22 would end the whole
+// gate on it, so while a page runs it goes into that page's list instead (REDS freeze-2: mutant f killed the probe and
+// no GATE line printed). Outside a page it is still a FAIL, with its GATE line.
+let REJ = null;
+process.on('unhandledRejection', e => {
+  const s = String(e && e.stack || e);
+  if (REJ) { REJ.push('unhandled rejection: ' + s.split('\n').slice(0, 3).join(' | ')); return; }
+  console.log('  FAIL   an unhandled rejection outside a page\n           ' + s.slice(0, 400));
+  console.log('GATE WAKELOCK: FAIL (threw)'); process.exit(1);
+});
 async function load(query, opt) {
   const { openPage } = require('./_page_node.js');
   const L = fakeLock(opt.refuse);
+  const rej = REJ = [];   // (from before the page opens: the boot may ask for the lock)
   let put = false;
   const P = await openPage({ quiet: true, storage: { 'flydiy.wip': WIP }, query,
     hooks: { beforeScript(name, Pg) {
@@ -69,6 +80,7 @@ async function load(query, opt) {
       if (opt.phone) { const n = W.navigator; n.userAgent = ANDROID; n.platform = 'Linux armv81'; n.maxTouchPoints = 5; n.wakeLock = L.api; }
       else W.navigator.wakeLock = L.api;   // (a desktop browser has one too: the device rule must hold it back)
     } } });
+  P.rejects = rej;
   const W = P.win;
   try { W.location.reload = () => {}; W.location.replace = () => {}; W.location.assign = () => {}; } catch (e) {}
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
@@ -80,8 +92,10 @@ const st = (W, L) => ({ wake: wake(W), asked: L.asked, released: L.released, liv
 const inShed = W => !!(W.document.body && W.document.body.classList.contains('mode-ws'));
 const trips = W => W.FLYDIY_TRIPS || [];
 const simT = W => { try { const s = W.FLIGHT_PROBE && W.FLIGHT_PROBE.sim && W.FLIGHT_PROBE.sim(); return s ? +s.t || 0 : NaN; } catch (e) { return NaN; } };
-const close = P => { try { P.close(); } catch (e) {} };
-const wakeErrs = P => (P.errors || []).filter(e => /wake|NotAllowed/i.test(String(e)));
+// (on the real app.js any uncaught promise, on any page, stays a FAIL as before: the stray row below)
+const STRAY = [];
+const close = P => { try { P.close(); } catch (e) {} if (APP_TEXT == null) for (const s of P.rejects || []) STRAY.push(s); if (REJ === P.rejects) REJ = null; };
+const wakeErrs = P => (P.errors || []).concat(P.rejects || []).filter(e => /wake|NotAllowed/i.test(String(e)));
 const vis = (W, hidden) => { const d = W.document; d.hidden = hidden; d.visibilityState = hidden ? 'hidden' : 'visible'; d.dispatchEvent(new W.Event('visibilitychange')); };
 
 async function run(pages) {
@@ -167,6 +181,7 @@ const MUTANTS = [
   for (const k of ['errA', 'errB', 'errC', 'errD']) if (r[k]) log('ERROR ' + k + ': ' + r[k]);
   const j = judge(r);
   for (const n of [1, 2, 3, 4, 5, 6, 7]) ok(j[n], n + ' ' + ROWS[n], JSON.stringify(r[n] || null).slice(0, 600));
+  ok(!STRAY.length, '8 no uncaught promise on any page of the real app.js', STRAY.slice(0, 3).join('\n           ').slice(0, 600));
   if (SELFTEST) {
     console.log('SELFTEST: one mutant of the served app.js per rule, each red on its own row, none inert');
     const src = realRead(APPJS, 'utf8');
