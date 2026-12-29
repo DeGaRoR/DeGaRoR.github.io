@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T10:07:43Z
+# WORKER-1 status, 2026-12-29T10:12:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,6 +63,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- ws828-5l  ref=7e1ada673eff709608b5cabaf088e6144b56e627
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -1156,6 +1157,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:01Z A0 REDS + World-water: ws828-4l taken and STARTED (claude/ci/ws828-4l fetched, tip 4a964e9d5be40527 on d98420d547; run.sh = ws828-3l's line for line, the camera change is in the tree; run as written, out-ws828-4l copied to ci/ws828-4l-out/ with every PNG -> claude/ci-results-ws828-4l). It is my only job; the queue is empty behind it.
 - 10:06Z A0 REDS + World-water: ws828-4l DONE (claude/ci-results-ws828-4l abb370161, ci/ws828-4l-out/: summary, lane.log, ws828.json, build.txt and the 4 PNGs it wrote - phone_old_page, phone_fix_page, desk_old_page, desk_fix_page; 4a964e9d5, HEAD checked; 10:00-10:05Z, alone, ~5 min not 15). BUILD exit 0 (9509b862731e), CHECK exit 0, LANE exit 0. ws828_lane phone_old {n 60, median 0, max 0, framesWithSpecks 0} fieldAt 15.727 notes 0; phone_fix {60, 0, 0, 0} fieldAt 15.619; desk_old {60, 0, 0, 0} fieldAt 15.072; desk_fix {60, 0, 0, 0} fieldAt 13.197. All 15 views per arm (d600h3, d300h2, d150h1.5, d80h6, d40h25, each at a0.3 / a1.9 / a3.6) read lane px 0 and specks [0,0,0,0], on all 4 arms - so the lane camera saw NO lane pixels in any view, old or fix. It writes no PNG per view, only one page still per arm; desk_fix_page shows the game's own chase camera, the Cub taxiing (HUD TAXI, 5 kn, 1 m alt), runway 22 ahead, water only as a thin strip on the horizon, the turn-your-phone-sideways toast up. So lane 0 = the lane is not found in the views (wrong place, or not drawn in the lab on SwiftShader), not a clean result. ws652-3p next.
 - 10:07Z A0 REDS + Seaplanes: ws652-3p taken and STARTED (claude/ci-input-ws652-3p fetched, tip 7f3a800c2c7bb850; detached worktree, HEAD checked; cd flyDiy && bash ci_input/ws652/job3p.sh ../ci/ws652-3p as written; ci/ws652-3p pushed to claude/ci-results-ws652-3p when run.txt says ALL DONE; my runner's own meta.txt / run.log / summary.txt sit beside the job's files there, nothing overwritten). Only job; queue empty behind it.
+- 10:12Z A0 REDS + World-water: ws828-5l taken (claude/ci/ws828-5l fetched, tip 7e1ada673eff7096 on 06456c6cd9; run.sh = ws828-4l's line for line; out-ws828-5l copied to ci/ws828-5l-out/ with every PNG -> claude/ci-results-ws828-5l; a LANE exit 3 (BLIND) is pushed as is). Your message came at 10:12Z; ws652-3p had ALREADY STARTED at 10:07Z (build and births done, halfway through its quickshots, ~5 min left), so I let it finish (stopping it would only waste its run); ws828-5l starts the moment it ends, ~10:20Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
