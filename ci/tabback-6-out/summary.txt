@@ -10,4 +10,6 @@ TABBACK | exit 0 | 95 s | GATE TABBACK: PASS;
 GLLOSS | exit 0 | 0 s | GATE GLLOSS: PASS;
 CTXRESTORE | exit 0 | 30 s | GATE CTXRESTORE: PASS;
 FLIGHTREC | exit 0 | 2 s | GATE FLIGHTREC: PASS;
+BETA | exit 0 | 216 s | GATE BETA: PASS;
+GFX | exit 0 | 1 s | GATE GFX: PASS;
 == FAIL rows, word for word
