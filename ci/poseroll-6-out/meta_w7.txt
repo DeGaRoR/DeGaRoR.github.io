@@ -1,0 +1,1 @@
+job poseroll-6 (* A0 REDS); ref 20cf49f9ba2c40d90ad19eb132fefd9d70c5eca1 (claude/ci/poseroll-6); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/poseroll-6/run.sh "$PWD/ci/poseroll-6-out" (read first, node only); one lane; WORKER-7 start 2026-12-29T17:43:06Z
