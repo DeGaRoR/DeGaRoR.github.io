@@ -3664,7 +3664,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       let fineTierMat = null;
       const fineMatTier = () => { if (fineTierMat) return fineTierMat;
         const m = FINE.mat.clone(); m.onBeforeCompile = islandGroundHookFine; islandKeyed(m, 'island-fine');   // the fine program, the hook's own uTier (off)
-        m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -1; mirTwin(m, 'island-fine', islandGroundHookFineM, null); return (fineTierMat = m); };   // (its twin: the fine twin's program)      const Hf = (x, z) => world.terrainH(x, z) - groundSink(x, z);   // FINE.build's H
+        m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -1; mirTwin(m, 'island-fine', islandGroundHookFineM, null); return (fineTierMat = m); };   // (its twin: the fine twin's program)
+      const Hf = (x, z) => world.terrainH(x, z) - groundSink(x, z);   // FINE.build's H (on its own line: the twin's comment above swallowed it, 28 Dec - the 'fine' tier threw "Hf is not defined", SKIP-AMPHIB water)
       const fineUV = (x, z) => (islandUV ? islandUV(x, z) : [(x + INNER) / (2 * INNER), 1 - (z + INNER) / (2 * INNER)]);
       const modeAt = (cx, cz) => {
         const P = premisesR;
