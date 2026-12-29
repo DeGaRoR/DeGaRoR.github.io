@@ -1,3 +1,5 @@
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+WAKELOCK | exit 1 | 304 s | NO VERDICT
+GLLOSS | exit 0 | 0 s | GATE GLLOSS: PASS;

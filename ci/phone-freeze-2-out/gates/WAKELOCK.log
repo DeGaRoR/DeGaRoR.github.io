@@ -1,0 +1,44 @@
+=== WAKELOCK ===
+THE SCREEN KEPT ON, ON PHONES AND TABLETS (WS-822)
+  ok     1 the phone's garage in front: the screen's wake lock is held
+           {"wake":{"held":true,"want":true,"device":true,"refused":null,"idleS":3},"asked":1,"released":0,"live":1}
+  ok     2 the page behind: let go; in front again: held again
+           {"hid":{"wake":{"held":false,"want":false,"device":true,"refused":null,"idleS":3},"asked":1,"released":1,"live":0},"back":{"wake":{"held":true,"want":true,"device":true,"refused":null,"idleS":4},"asked":2,"released":1,"live":1}}
+  ok     3 the pause menu open: let go; closed: held again
+           {"menu":true,"open":{"wake":{"held":false,"want":false,"device":true,"refused":null,"idleS":4},"asked":2,"released":2,"live":0,"panel":true},"shut":{"wake":{"held":true,"want":true,"device":true,"refused":null,"idleS":4},"asked":3,"released":2,"live":1}}
+  ok     4 no touch for the idle minutes in the garage: let go; a touch: held again
+           {"idle":{"wake":{"held":false,"want":false,"device":true,"refused":null,"idleS":39},"asked":3,"released":3,"live":0},"touched":{"wake":{"held":true,"want":true,"device":true,"refused":null,"idleS":0},"asked":4,"released":3,"live":1}}
+  ok     5 a browser that refuses: no error, no lock, the refusal kept, the garage booted
+           {"wake":{"held":false,"want":true,"device":true,"refused":"NotAllowedError","idleS":4},"asked":1,"released":0,"live":0,"errs":[],"boot":"gone"}
+  ok     6 a desktop: never asked
+           {"wake":{"held":false,"want":false,"device":false,"refused":null,"idleS":1},"asked":0,"released":0,"live":0}
+  ok     7 the Lab's Test flight, no touch for longer than the idle minutes: still held
+           {"shown":true,"rolled":true,"s0":0,"s1":35.00000000005992,"wake":{"held":true,"want":true,"device":true,"refused":null,"idleS":39},"asked":1,"released":0,"live":1}
+SELFTEST: one mutant of the served app.js per rule, each red on its own row, none inert
+  ok     selftest a: no visibilitychange is red (row 2)
+           row 2 read red {"hid":{"wake":{"held":true,"want":false,"device":true,"refused":null,"idleS":3},"asked":1,"released":0,"live":1},"back":{"wake":{"held":true,"want":true,"device":true,"refused":null,"idleS":4},"asked":1,"released":0,"live":1}}
+  ok     selftest b: the menu kept awake is red (row 3)
+           row 3 read red {"menu":true,"open":{"wake":{"held":true,"want":true,"device":true,"refused":null,"idleS":4},"asked":2,"released":1,"live":1,"panel":true},"shut":{"wake":{"held":true,"want":true,"device":true,"refused":null,"idleS":4},"asked":2,"released":1,"live":1}}
+  ok     selftest c: no idle rule is red (row 4)
+           row 4 read red {"idle":{"wake":{"held":true,"want":true,"device":true,"refused":null,"idleS":39},"asked":3,"released":2,"live":1},"touched":{"wake":{"held":true,"want":true,"device":true,"refused":null,"idleS":0},"asked":3,"released":2,"live":1}}
+  ok     selftest d: idle in flight too is red (row 7)
+           row 7 read red {"shown":true,"rolled":true,"s0":0,"s1":35.00000000005992,"wake":{"held":false,"want":false,"device":true,"refused":null,"idleS":39},"asked":1,"released":1,"live":0}
+  ok     selftest e: every device is red (row 6)
+           row 6 read red {"wake":{"held":true,"want":true,"device":false,"refused":null,"idleS":1},"asked":1,"released":0,"live":1}
+[stderr]
+/workspace/wt-job-phone-freeze-2/flyDiy/tools/_wakelock_check.js:51
+      if (refuse || type !== 'screen') { const e = new Error('Wake Lock permission request denied'); e.name = 'NotAllowedError'; return Promise.reject(e); }
+                                                   ^
+
+Error [NotAllowedError]: Wake Lock permission request denied
+    at Object.request (/workspace/wt-job-phone-freeze-2/flyDiy/tools/_wakelock_check.js:51:52)
+    at src/viewer/app.js:23860:55
+
+Node.js v22.23.5
+(exit code 1)
+
+──────── summary ────────
+WAKELOCK  FAIL   304.1 s
+total            304.1 s
+
+BATTERY: FAIL — never deliver red.
