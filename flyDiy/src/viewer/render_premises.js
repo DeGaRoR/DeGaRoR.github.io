@@ -98,6 +98,39 @@ function hitPickNext(c, ready, near, bank) {
 // (m/s), never under `floor` - standing or taxiing ~120 m, at 60 m/s 600 m
 function hitNearR(v, floor, secs) { return Math.max(floor, (v > 0 ? v : 0) * secs); }
 // ---- HIT BANK (WS-632) END ---------------------------------------------------------------------------------------------
+// ---- SIDE GATHER (SIDEGATHER) BEGIN (GATE PAVEMENT 19 lifts it by these two lines) --------------------------------------
+// A0 29 Dec, Perf's CPU profile on Brutus-5 candidate 1 (home taxi, 5K, every machine): ONE worldUpdate of ~360 ms in every flight -
+// WS-369's sideAsk built every late road's spec in one frame, and the refine test (nearRunway: sdPoly(runwayBox(r), q) for every point
+// of every road against every runway) was ~267 ms of it (distPtSeg 127, sdPoly 95, hyp2 35, runwayBox 10).
+// (1) THE REFINE TEST, THE SAME BOOLEANS FOR LESS. A runway's box is built once (not once a point), and its bounds widened by the reach
+// AND ONE METRE MORE: a point outside those bounds lies farther than reach + 1 from the box (a polygon is never nearer than its own
+// bounds), so sdPoly could not answer under the reach there; a point inside takes today's sdPoly itself. A water runway is out as
+// before; a box with a non-finite corner keeps infinite bounds (every point to sdPoly, as today). -> [{ poly, x0, z0, x1, z1 }]
+function refineBoxes(runways, PG, R) {
+  const B = [], m = R + 1;
+  for (const r of runways || []) {
+    if (PG.runwayIsWater && PG.runwayIsWater(r)) continue;
+    const poly = PG.runwayBox(r, 0); let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity, ok = true;
+    for (const q of poly) { if (!(isFinite(q[0]) && isFinite(q[1]))) ok = false; if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < z0) z0 = q[1]; if (q[1] > z1) z1 = q[1]; }
+    B.push(ok ? { poly, x0: x0 - m, z0: z0 - m, x1: x1 + m, z1: z1 + m } : { poly, x0: -Infinity, z0: -Infinity, x1: Infinity, z1: Infinity });
+  }
+  return B;
+}
+// a point of pts (premises frame) within R of a runway's box: today's nearRunway, answer for answer
+function refineNear(B, pts, PG, R) {
+  if (!(pts && pts.length)) return false;
+  for (const b of B) for (const q of pts) { const x = q[0], z = q[1]; if (x < b.x0 || x > b.x1 || z < b.z0 || z > b.z1) continue; if (PG.sdPoly(b.poly, x, z) < R) return true; }
+  return false;
+}
+// (2) THE ASK GATHERED: sideAsk's list is gathered a few roads a picture, step(i) for i from G.i on, until `budget` ms are spent (the
+// clock read after each road), then posted once as before (the next picture). G = { i, n }; -> true when every road is in
+const SIDEGATHER = { budget: 2 };
+function gatherSlice(G, step, budget, now) {
+  const t0 = now();
+  while (G.i < G.n) { step(G.i++); if (now() - t0 >= budget) break; }
+  return G.i >= G.n;
+}
+// ---- SIDE GATHER (SIDEGATHER) END ---------------------------------------------------------------------------------------
 // PERF-WORLDBUILD (22 Nov 2026): THE MATERIAL MAP'S RASTER, SELF-CONTAINED - paintMaterials' loop (the record's material
 // polygons' weights, O.materialWeight, into the N x N RGBA bytes D over the world box mb / MW / MH; slots[q]: material q's
 // channel, -1 none). The page runs it; with ?patchw=1 the house worker runs THIS SOURCE TEXT on its own composition
@@ -1419,7 +1452,18 @@ function make(THREE, scene, world, rec0, opts) {
   // G2115 (TERRAIN-MATCH): an aerodrome's own pavement - a point of it (premises frame) within REFINE_NEAR of a runway's
   // box: its rows earn their spacing where the ground curves (pavement.js REFINE); the town's and the harbour's do not
   const REFINE_NEAR = 150;
-  const nearRunway = pts => !!(pts && pts.length && (O.runways || []).some(r => !(PG.runwayIsWater && PG.runwayIsWater(r)) && pts.some(q => PG.sdPoly(PG.runwayBox(r, 0), q[0], q[1]) < REFINE_NEAR)));
+  // SIDEGATHER (A0 29 Dec, the module's SIDE GATHER block): the refine test through the runways' boxes built once (refineBoxes /
+  // refineNear: the same booleans); in the game the boxes are kept by the composition's runway list (an edit recomposes: a new list);
+  // the editor's builds take them fresh each call. ?sidegather=0: the test and the ask as before (the gate's control)
+  const SIDEG = { on: !(typeof location !== 'undefined' && /[?&]sidegather=0(?:&|$)/.test(location.search || '')), k: null, B: null };
+  const nearRunwayOld = pts => !!(pts && pts.length && (O.runways || []).some(r => !(PG.runwayIsWater && PG.runwayIsWater(r)) && pts.some(q => PG.sdPoly(PG.runwayBox(r, 0), q[0], q[1]) < REFINE_NEAR)));
+  const nearRunway = pts => {
+    if (!SIDEG.on) return nearRunwayOld(pts);
+    if (!(pts && pts.length)) return false;
+    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }
+    else B = refineBoxes(O.runways, PG, REFINE_NEAR);
+    return refineNear(B, pts, PG, REFINE_NEAR);
+  };
   // ...the ids of those that refine (the builders' `refine` below, by the same rules): every strip, an aerodrome's roads, its
   // opaque aprons - sinkNear reads it (cached by the record: an edit's roads re-read)
   let refinedK = null, refinedS = null;
@@ -1505,7 +1549,7 @@ function make(THREE, scene, world, rec0, opts) {
   // frame (pavement.js sideApply: the same bytes as a side-on build, GATE PAVEMENT 1c). ?roadsidelate=0: the rule inside the build as before.
   // A road built here (no worker, an edit, a miss) carries the rule at once, as before
   const SIDEL = { on: ROAD_SIDE && wbSwitch('roadsidelate', true), ids: new Set(), state: 'idle', epoch: -1, ready: 0, jobs: new Map(), q: [], where: null,
-    asked: 0, got: 0, missed: 0, bad: 0, applied: 0, verts: 0, frames: 0, ms: 0, maxMs: 0, workerMs: 0, tAsk: 0, tDone: 0, lift: { max: 0, n1: 0, n5: 0 } };
+    asked: 0, got: 0, missed: 0, bad: 0, applied: 0, verts: 0, frames: 0, ms: 0, maxMs: 0, workerMs: 0, tAsk: 0, tDone: 0, lift: { max: 0, n1: 0, n5: 0 }, g: null, gather: null };   // (g / gather: SIDEGATHER's list in the making, its slices)
   if (typeof window !== 'undefined' && o.game) window.FLYDIY_SIDEL = SIDEL;
   const roadSpec = (rd, RS, late) => ({ w: rd.w, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: pavSeed(rd.id), lift: 0.07, step: 3, resV: Math.max(0.5, rd.w / 6),
     sinkD0: o.game ? PAV.opaqueDepth(RS.cls, rd.w / 2, RS.recipe, 'road') : null,   // the patch is sunk under it (G660)
@@ -1563,11 +1607,32 @@ function make(THREE, scene, world, rec0, opts) {
   // (WS-369) THE BORDER LAID LATER: asked once the player flies, the far roads first; each answer laid a slice a frame
   const sideReady = () => { if (typeof window === 'undefined' || typeof document === 'undefined' || !document.body || !document.body.classList) return false;
     const B = window.BOOT, c = document.body.classList; return !(B && B.state !== 'gone') && c.contains('mode-fly') && !c.contains('mode-ws') && !window.FLYDIY_WORLD_WAIT && hwOn(); };   // (not GEO.pending: the town's roads wait for the player to come near - built on the page, with the rule)
+  // one road's entry of the ask (its distance to the eye e, its spec), or null - the one body both ways run
+  const sideItem = (rd, e) => {
+    if (!SIDEL.ids.has(rd.id) || !rd.pts) return null; const L = PG.RUNWAY_LOOKS[rd.look]; if (!L || !L.cls) return null;
+    let d = 0; if (e) { d = Infinity; for (const p of rd.pts) { const w = O.frame.toWorld(p[0], p[1]); d = Math.min(d, Math.hypot(w[0] - e.x, w[1] - e.z)); } }
+    return { d, rd, spec: roadSpec(rd, PAV.resolve(rd, O.rec, L), false) };
+  };
+  // SIDEGATHER (A0 29 Dec): the ask GATHERED - state 'gather', a slice of the roads a picture under SIDEGATHER.budget ms (the eye as the
+  // gather starts: the order the one-frame ask would have had), then 'post' the next picture: sidePost as before. ?sidegather=0: the list
+  // built and posted in the one frame, as before. SIDEL.gather: the slices' count, ms and worst, the post's ms (GATE PAVEMENT 19)
   function sideAsk() {
-    const S = SIDEL, e = o.eye ? o.eye() : null, list = [];
-    for (const rd of O.roads) { if (!S.ids.has(rd.id) || !rd.pts) continue; const L = PG.RUNWAY_LOOKS[rd.look]; if (!L || !L.cls) continue;
-      let d = 0; if (e) { d = Infinity; for (const p of rd.pts) { const w = O.frame.toWorld(p[0], p[1]); d = Math.min(d, Math.hypot(w[0] - e.x, w[1] - e.z)); } }
-      list.push({ d, rd, spec: roadSpec(rd, PAV.resolve(rd, O.rec, L), false) }); }
+    const S = SIDEL;
+    if (!SIDEG.on) { const e = o.eye ? o.eye() : null, list = []; for (const rd of O.roads) { const J = sideItem(rd, e); if (J) list.push(J); } sidePost(list); return; }
+    const e0 = o.eye ? o.eye() : null;   // (copied: a live camera vector would move under the gather and the order with it)
+    S.state = 'gather'; S.g = { i: 0, n: O.roads.length, roads: O.roads, e: e0 ? { x: e0.x, z: e0.z } : null, list: [] };
+    S.gather = { frames: 0, ms: 0, maxMs: 0, postMs: 0, n: S.g.n };
+    sideGather();
+  }
+  function sideGather() {
+    const S = SIDEL, G = S.g, R = S.gather, t0 = performance.now();
+    if (G.roads !== O.roads) { S.state = 'idle'; S.ready = 0; S.g = null; return; }   // (a recomposition under way: asked again once settled)
+    const done = gatherSlice(G, i => { const J = sideItem(G.roads[i], G.e); if (J) G.list.push(J); }, SIDEGATHER.budget, () => performance.now());
+    const ms = performance.now() - t0; R.frames++; R.ms += ms; if (ms > R.maxMs) R.maxMs = ms;
+    if (done) S.state = 'post';
+  }
+  function sidePost(list) {
+    const S = SIDEL;
     list.sort((a, b) => b.d - a.d);   // the far roads first, the player's own last
     const jobs = [], lift = paveLift();
     for (const J of list) { const seq = ++ROADW.seq; S.jobs.set(seq, J.rd.id);
@@ -1592,6 +1657,8 @@ function make(THREE, scene, world, rec0, opts) {
     const S = SIDEL;
     if (S.epoch !== GEO.epoch || ROADW.epoch !== GEO.epoch) return;   // (a rebuild under way: paveAsk starts it again)
     if (S.state === 'idle') { if (freezeTick % 30) return; if (!sideReady()) { S.ready = 0; return; } if (++S.ready >= 40) sideAsk(); return; }   // (40 looks 30 frames apart: 20 s steady at 60 fps - the world settled first, A0 22 Dec)
+    if (S.state === 'gather') { sideGather(); return; }   // (SIDEGATHER: a slice of the roads a picture)
+    if (S.state === 'post') { const G = S.g, t0 = performance.now(); S.g = null; if (G.roads !== O.roads) { S.state = 'idle'; S.ready = 0; return; } sidePost(G.list); S.gather.postMs = performance.now() - t0; return; }
     if (!S.q.length) { if (S.state === 'asked' && !S.jobs.size) { S.state = 'done'; S.tDone = performance.now(); } return; }
     const t0 = performance.now(); let left = PAV.SIDELATE.budget;
     while (left > 0 && S.q.length) {
