@@ -8,3 +8,7 @@ c30tv-W1 HEAD 8910e46afd8bcc59543889efaf15a3ef783c5925 start 2026-12-29T23:44:25
 GATE TABBACK: PASS
 TABBACK   PASS   108.4 s
 == line 4 start 23:46:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGEPIN
+   line 4 exit 0 23:47:22
+GATE PAGEPIN: PASS
+PAGEPIN   PASS    64.6 s
+== line 5 start 23:47:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
