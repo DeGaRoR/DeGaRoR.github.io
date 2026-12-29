@@ -20,4 +20,6 @@ PATCHBOUNDS | exit 0 | 1 s | GATE PATCHBOUNDS: PASS;
 LIGHT | exit 0 | 13 s | GATE LIGHT: PASS;
 GROUNDCEIL | exit 0 | 545 s | GATE GROUNDCEIL: PASS;
 FLOWNBAKE | exit 0 | 0 s | GATE FLOWNBAKE: PASS;
+COVER | exit 0 | 79 s | GATE COVER: PASS;
+ATMO | exit 0 | 2 s | GATE ATMO: PASS;
 == FAIL rows, word for word
