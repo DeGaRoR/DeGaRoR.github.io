@@ -703,6 +703,9 @@ const GATES = [
   // CABIN-FIRST (World 28 Dec): from the seat the aeroplane's plain opaque parts draw before the world (the depth test rejects what the cabin hides
   // before it is shaded); the sort in a vm + 4 mutants, the source, the C172's and the Cub's opaque lists in the page
   { id: 'CABINFIRST', file: '_cabinfirst_check.js', tier: 'core', weight: 2, wall: 900 },
+  // SEAT-CULL (World 28 Dec, part A of the seat job): from the seat the aeroplane's rigid parts wholly outside the view are not drawn, nothing in view
+  // ever left out (the fast turn); the rule in a vm + 5 mutants, the source, the C172's and the Cub's seats in the page
+  { id: 'SEATCULL', file: '_seatcull_check.js', tier: 'core', weight: 2, wall: 900 },
   // GLARE-SEAT (A0 27 Dec, the user's first subject - performance): from the seat, and with the glare off, the glare casts no ray (its pair walked the cabin: +7 ms a cockpit frame); the module in a vm, a mutant, five aeroplanes' pages
   { id: 'GLARESEAT', file: '_glareseat_check.js', tier: 'core', weight: 2, wall: 900 },
   // PICK-HOVER ON (Astra's codex/cockpit-pick; World 28 Dec): the cockpit's hover pick casts the passive meshes only after a control is hit - the stock answer, the default, ?pickhover=0 the stock cast; two mutants
