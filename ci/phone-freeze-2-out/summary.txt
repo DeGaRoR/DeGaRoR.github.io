@@ -17,5 +17,6 @@ GFX | exit 1 | 0 s | GATE GFX: FAIL;
 PHONETRIP | exit 0 | 237 s | GATE PHONETRIP: PASS;
 HBPHONE | exit 0 | 138 s | GATE HBPHONE: PASS;
 STORAGE | exit 0 | 1 s | GATE STORAGE: PASS;
+CTXRESTORE | exit 0 | 29 s | GATE CTXRESTORE: PASS;
 == FAIL rows, word for word
 GFX |   FAIL no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS): src/viewer/app.js 2 > 1
