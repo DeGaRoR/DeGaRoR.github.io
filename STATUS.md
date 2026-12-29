@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T23:50:11Z
+2026-12-29T23:51:59Z
 RUNNING: evenpres-1 (A0 REDS) since 23:50Z
-QUEUE PLACES: 1 evenpres-1 RUNNING since 23:50:08Z (A0 REDS, WS-847 from Perf, 9164c0b616, EVENPRES, node, short) / 2 c30tv-W4 (A0 REDS, TV2b catch-up count, 9fa6d83302, 51 gates + 7 DERIVED, ~3.9 h): right after evenpres-1 / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 evenpres-1 RUNNING since 23:50Z (A0 REDS, WS-847 from Perf, 9164c0b616, EVENPRES, node, short) / 2 then FREE for smoothness jobs (A0 REDS, a smooth Brutus-5 first) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-ptmemo-1a DONE 07:01Z (A0 REDS): COMMITHYGIENE PASS, build 0, COVERBLOCKS PASS (711 s); run.sh exit 1, its summary DONE ALL PASS (c65a7cfb9c)
 c28-2 DONE 10:02Z (A0 REDS release count, lines 1-9): PASS 7 / FAIL 1 (DMGSCAR 2 of 111) / NV 0 (4c07b53e4c)
 deform-ws681h-rc-a DONE 12:48Z (A0 REDS, Deform H on the RC part A): STANDYIELD NO VERDICT (1800 s cap; -> ws681h-sy4); damage gates 17 PASS / 7 FAIL; DMGCERT, COMMITHYGIENE, ARMLOAD, FLATPOST PASS; JOINPARITY FAIL (the 3 base rogues) (d6826d5cee)
 ws681h-sy4 DONE 13:14Z (A0 REDS, STANDYIELD in 4 shards): COMMITHYGIENE PASS, build 0, STANDYIELD PASS (4 shards, 1506 s); run.sh exit 1 though its summary says DONE ALL PASS (c285625e22)
@@ -56,3 +55,4 @@ surf4-door2 DONE 14:17Z (A0 REDS): DONE ALL PASS (build, COMMITHYGIENE, REGGRID 
 ws784-6-diag DONE 16:56Z (A0 REDS gap job): build 0, diag 0, DIAG DONE (1975df42d3)
 floatcraft-1 DONE 17:17Z (A0 REDS gap job): build 0; FLOATBITS 27,58 exit 1, GATE FLOATBITS: FAIL; LOADED rows: list:27 0 objects ok, list:58 2 objects FAIL (b7687c66ec)
 known-rec-1 DONE 20:52Z (A0 REDS, recording run): build 0; SAMEBITS --only SAVED list:11 FAIL (BUILT, edVessel shell), list:95 FAIL (BUILT, export energy.vessels lv), list:109 PASS (68ea353212)
+c30tv-W4 DROPPED 23:51Z (A0 REDS: moved to another worker; never started here, 0 lines)
