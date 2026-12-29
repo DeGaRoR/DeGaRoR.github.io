@@ -1,4 +1,4 @@
 JOB c1delta-a (* A0 REDS: Brutus-5 candidate 1 delta, part a (on b655783814); 20 gates each alone; priority); out claude/ci-results-c1delta-a, ci/c1delta-a-out/ (out.meta.txt is WORKER-5's)
-start 2026-12-29T06:14:34Z; RUNNING
+start 2026-12-29T06:14:34Z; end 2026-12-29T07:41:37Z
 fresh detached worktree at 19bcde2a0b02ac3fb85d3393e08b7b7d35e30520, HEAD 19bcde2a0b02ac3fb85d3393e08b7b7d35e30520; from its root: bash ci/c1delta-a/run.sh $PWD/ci/c1delta-a-out; nothing committed by WORKER-5
-nproc 4; 15 GB, no swap; node v22.23.5; 1.15 1.20 1.55 load at start; alone
+nproc 4; 15 GB, no swap; node v22.23.5; 1.06 1.18 1.54 load at start; alone
