@@ -13,4 +13,6 @@ PHONEFX | exit 0 | 135 s | GATE PHONEFX: PASS;
 DMGSKIN | exit 0 | 106 s | GATE DMGSKIN: PASS;
 GPSFACE | exit 0 | 442 s | GATE GPSFACE: PASS;
 WATERDAMP | exit 0 | 183 s | GATE WATERDAMP: PASS;
+MATLIB | exit 0 | 71 s | GATE MATLIB: PASS;
+STAND | exit 0 | 1 s | GATE STAND: PASS;
 == FAIL rows, word for word
