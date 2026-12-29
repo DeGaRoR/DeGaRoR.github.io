@@ -19,4 +19,5 @@ SKIN | exit 0 | 3 s | GATE SKIN: PASS;
 DMGSKIN | exit 0 | 99 s | GATE DMGSKIN: PASS;
 PROGRAMS | exit 0 | 4 s | GATE PROGRAMS: PASS;
 PARKED | exit 0 | 511 s | GATE PARKED: PASS;
+CABINFAR | exit 0 | 847 s | GATE CABINFAR: PASS;
 == FAIL rows, word for word
