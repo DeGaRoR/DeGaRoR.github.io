@@ -1,0 +1,6 @@
+app.js OK
+_pacetrap_check.js OK
+== MUTANT: app.js from 4d5ce1961a
+mutant exit 1
+FAIL the trap's lateness test is in PACE and the loop takes the given time before the recorder
+restored

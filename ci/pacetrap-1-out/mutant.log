@@ -1,0 +1,18 @@
+PASS the PACE block and the loop's head are in app.js
+FAIL the trap's lateness test is in PACE and the loop takes the given time before the recorder
+/workspace/wt-pacetrap-1/flyDiy/tools/_pacetrap_check.js:51
+    n: loop.PACE.paceTrap().n, simErr: steps / 60 - (draws[draws.length - 1] - draws[0]) / 1000 };
+                 ^
+
+TypeError: loop.PACE.paceTrap is not a function
+    at run (/workspace/wt-pacetrap-1/flyDiy/tools/_pacetrap_check.js:51:18)
+    at Object.<anonymous> (/workspace/wt-pacetrap-1/flyDiy/tools/_pacetrap_check.js:55:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
