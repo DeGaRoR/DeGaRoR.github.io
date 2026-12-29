@@ -1,12 +1,14 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-29T04:51:59Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-29T05:02:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 04:51Z ceilgrid-7 DONE: leg 0 times out in cg and nocg, ends in exact (52 s); legs 1-3 end in all modes; FREE for the 07:30Z delta
-- queue: (empty)
+- running job: ws384-1 HERE; then scuffpool-2 (stop at 07:25Z)
+- last progress: 05:02Z ws384-1 started
+- queue: ws384-1 (Perf SHMOVE; da0f802859): RUNNING HERE since 05:02Z
+scuffpool-2 (Garage; 6a80815d58): next
+(both stop at 07:25Z if still running)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
