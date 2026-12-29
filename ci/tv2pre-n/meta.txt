@@ -1,0 +1,2 @@
+job tv2pre-n (* A0 REDS, the user's test version 2 (due before 11:30Z): COMMITHYGIENE, build, 18 gates each alone, extra); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T07:00:40Z
+ref claude/ci/tv2pre-n = 3cab14b0227992524f7bcdb097872f29312c0603, HEAD 3cab14b0227992524f7bcdb097872f29312c0603 (fresh detached worktree); cmd from the repo root: bash ci/tv2pre-n/run.sh "$PWD/ci/tv2pre-n-out"; its out copied whole to ci/tv2pre-n-out/

@@ -1,0 +1,1 @@
+QUEUED tv2pre-n (* A0 REDS, the user's test version 2, due before 11:30Z: 18 gates each alone) on WORKER-4 since 07:00Z: FIRST (ceilgrid-10 and w8probe-2 were already done; ceilgrid-11 was stopped for it). Ref claude/ci/tv2pre-n = 3cab14b022 (checked); from the repo root: bash ci/tv2pre-n/run.sh "$PWD/ci/tv2pre-n-out"; out pushed to ci/tv2pre-n-out/.
