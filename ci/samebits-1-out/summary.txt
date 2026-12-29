@@ -1,0 +1,123 @@
+DONE samebits-1
+14:38:16 HEAD 54578920837191e8f6725c4e04d053a5daa3ca79
+14:38:20 build exit 0
+16:26:37 SAMEBITS exit 1
+17:46:24 SAMEBITSSELF exit 1
+
+#### samebits
+GATE SAMEBITS [shard 0/36]: 4 cards, a process each
+GATE SAMEBITS [shard 1/36]: 4 cards, a process each
+GATE SAMEBITS [shard 2/36]: 4 cards, a process each
+GATE SAMEBITS [shard 3/36]: 4 cards, a process each
+== list:1 Piper Cub (builds/cub_2026-09-20_corrected.json)
+  ok    BUILT built twice: the scene, the export, the floor
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  ok    GEAR p_s2Drop 0.27 -> 0.32: the floor its save stands on when opened {"sitY":0.93629463677222,"pitch":-0.19562365921901065,"gy":-0.9075500550969563}
+  ok    GEAR that save opened again gives itself back
+  1 cards here: 1 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 4/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 5/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 6/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 7/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 8/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 9/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 10/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 11/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 12/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 13/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 14/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 15/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 16/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 17/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 18/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 19/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 20/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 21/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 22/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 23/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 24/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 25/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 26/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 27/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 28/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 29/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 30/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 31/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 32/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 33/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 34/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+GATE SAMEBITS [shard 35/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+SAMEBITS  FAIL  1800.1 s  [36 shards]
+
+#### self
+ok    selftest tail: FAIL on SAVED (must fail on SAVED)
+GATE SAMEBITS: PASS
+ok    selftest cycle: FAIL on SAVED (must fail on SAVED)
+GATE SAMEBITS: PASS
+DONE-SUM
