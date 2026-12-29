@@ -1,0 +1,22 @@
+=== FOLDWRITTEN ===
+GATE FOLDWRITTEN
+  ok   app.js: the fold code found (SHADOW_FOLD .. shadowFoldBuild)
+  ok   1 five casters in ONE fold, three of them rig-written; no 'written' skip  ({"from":5,"to":1,"written":3,"skip":{}})
+  ok   1 the written ones LAST in the fold (one contiguous block)  (fuselage,wheel,wingL,wingR,strut)
+  ok   1 they stop casting themselves and cast through the fold (foldCast); FLYDIY_SHADOW_FOLD.written 3
+  ok   2 a frame with no write: no upload range  (0)
+  ok   2 the written positions reach the fold bit for bit on the next update
+  ok   2 ONE upload range over the frame's copies  ([{"start":300,"count":612}] want 300..912)
+  ok   2 a second frame's write before the upload: still one range, the union  ([{"start":300,"count":612}])
+  ok   2 after an upload (ranges cleared) the next range is that frame's alone  ([{"start":792,"count":120}])
+  ok   3 a written caster moved by its hinge: its bone = grp^-1 x matrixWorld
+  ok   4 a replaced position attribute: out of the fold for good (bone zero), casting itself again
+  ok   5 window.FLYDIY_FOLD_WRITTEN = 0: the written casters kept apart ('written' 3), as before  ({"from":2,"skip":{"written":3}})
+  ok   5 ?foldwritten=0: the same  ({"written":3})
+GATE FOLDWRITTEN: PASS
+
+──────── summary ────────
+FOLDWRITTEN PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS

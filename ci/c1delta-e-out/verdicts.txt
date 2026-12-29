@@ -13,3 +13,6 @@ WORLDRENDER | exit 0 | 10 s | GATE WORLDRENDER: PASS;
 SURF | exit 0 | 1 s | GATE SURF: PASS;
 SCENERY | exit 0 | 0 s | GATE SCENERY: PASS;
 PICKHOVER | exit 0 | 1 s | GATE PICKHOVER: PASS;
+LODS | exit 0 | 38 s | GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5;GATE LODS: PASS;
+HANGAR | exit 0 | 1 s | GATE HANGAR: PASS;
+FOLDWRITTEN | exit 0 | 0 s | GATE FOLDWRITTEN: PASS;
