@@ -18,4 +18,5 @@ PATCHFAR | exit 0 | 0 s | GATE PATCHFAR: PASS;
 COMPSTEPS | exit 0 | 413 s | GATE COMPSTEPS: PASS;
 PROGRAMS | exit 0 | 5 s | GATE PROGRAMS: PASS;
 GE | exit 0 | 376 s | GATE GE: PASS;
+PREMRASTER | exit 0 | 285 s | GATE PREMRASTER: PASS;
 == FAIL rows, word for word
