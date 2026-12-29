@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T09:49:17Z (UTC)
+- updated: 2026-12-29T09:49:46Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: noseleg-diag-3. Then STAND BY (savecyc-1 shard 4 of 6 on hold until REDS says so).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- noseleg-diag-3 (from * A0 REDS, Planes-fleet WS-752, read only) 20bb977561 -> claude/ci-results-noseleg-diag-3. RUNNING since 09:5xZ (~30-40 min a card side by side).
+- noseleg-diag-3 (from * A0 REDS, Planes-fleet WS-752, read only) 20bb977561 -> claude/ci-results-noseleg-diag-3. RUNNING since 09:49Z (~30-40 min a card side by side).
 
 ## Queue (in order)
 - (none) - STAND BY for the delta count (A0 REDS, Brutus-5 plan; it goes first when it comes).
