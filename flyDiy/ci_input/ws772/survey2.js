@@ -7,6 +7,7 @@
 //   CTL    the controls through their travel: flaps full, the elevator and the rudder swept +-1 (1.5 s period), gear cycled
 // each: yields, breaks, the first break (member, end tags, class), the broken members; and the certificate's PAPER-THIN
 // members: stamped under 10 % of their physics yield (damageCaps FY / PHY), by class, the six lowest named (tags, class, kN).
+// v2 (Deform): parts.floats' shape, the certificate's Ft / Fc on each float entry's members, the ground/water cases per entry.
 // Usage: node survey2.js <flyDiy dir> [--one <card file>]
 'use strict';
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
@@ -60,8 +61,28 @@ const r2 = v => v == null ? null : Math.round(v * 100) / 100;
         const r = K.FY[bi] / fyP; if (r < 0.1) { const c = d.beams[bi].cls || '?'; byCls[c] = (byCls[c] || 0) + 1; thin.push([r, bi, K.FY[bi]]); } }
     } catch (e) { byCls = { err: e.message }; }
     thin.sort((a, b) => a[0] - b[0]);
+    // (Deform 29 Dec) THE CERTIFICATE'S WATER CASES: parts.floats' shape (genCertGroundLoads runs them only when it holds
+    // exactly 2 entries), the certificate's own Ft / Fc on every member touching a float entry's nodes (K / DL / DR), and
+    // which ground/water cases load which entry beyond its own weight
+    const FL = (d.parts && d.parts.floats) || [];
+    const kind = e => e.hull ? 'hull' : e.spon ? (e.root ? 'sponRoot' : 'spon') : e.tip ? 'tip' : 'float';
+    const entN = FL.map(e => new Set([...(e.K || []), ...(e.DL || []), ...(e.DR || [])]));
+    const water = { n: FL.length, kinds: FL.map(kind), twinBranch: FL.length === 2 };
+    if (certOk) {
+      const per = FL.map((e, k) => { let n = 0, z = 0, ftM = 0, fcM = 0, worst = null;
+        for (let bi = 0; bi < d.beams.length; bi++) { const b = d.beams[bi]; if (!entN[k].has(b.a) && !entN[k].has(b.b)) continue;
+          n++; const ft = d.cert.Ft[bi] || 0, fc = d.cert.Fc[bi] || 0; if (ft < 1 && fc < 1) z++;
+          if (ft > ftM) { ftM = ft; worst = bi + ':' + tag(bi); } if (fc > fcM) fcM = fc; }
+        return kind(e) + (e.side ? (e.side < 0 ? 'L' : 'R') : '') + ': ' + n + ' members, ' + z + ' unloaded, Ft max ' + r2(ftM / 1000) + ' kN (' + worst + '), Fc max ' + r2(fcM / 1000) + ' kN'; });
+      water.certLoads = per;
+      water.tie591 = d.beams.length > 591 ? { tag: tag(591), Ft: r2(d.cert.Ft[591]), Fc: r2(d.cert.Fc[591]) } : null;
+    }
+    try { if (typeof C.genCertGroundLoads === 'function') {
+      const cs = C.genCertGroundLoads(d), gv = new Float64Array(d.nodes.length * 3); for (let i = 0; i < d.nodes.length; i++) gv[i * 3 + 1] = -d.nodes[i].m * 9.81;
+      water.cases = cs.map(([nm, F]) => nm + ':' + FL.map((e, k) => { let s = 0; for (const i of entN[k]) s += Math.abs(F[i * 3] - gv[i * 3]) + Math.abs(F[i * 3 + 1] - gv[i * 3 + 1]) + Math.abs(F[i * 3 + 2] - gv[i * 3 + 2]); return s > 1 ? kind(e) : null; }).filter(Boolean).join('+'));
+    } else water.cases = 'genCertGroundLoads not exported'; } catch (e) { water.cases = 'err ' + e.message; }
     const row = { cert: certOk ? 'stamped ' + certMs + ' ms' : (on ? 'NOT stamped' : 'damage off (not certified)'), sea: sea.id || null,
-      IDLE: A.out, CTL: B.out, thinN: thin.length, thinByCls: byCls,
+      IDLE: A.out, CTL: B.out, thinN: thin.length, thinByCls: byCls, water,
       thin: thin.slice(0, 6).map(([r, bi, fy]) => bi + ':' + tag(bi) + ':' + (d.beams[bi].cls || '') + (d.beams[bi].seam ? '/' + d.beams[bi].seam : '') + ':' + r2(fy / 1000) + 'kN:' + (Math.round(r * 1000) / 10) + '%') };
     console.log('ROW ' + JSON.stringify(row));
   } catch (e) { console.log('ROW ' + JSON.stringify({ error: String(e && e.message || e).slice(0, 200) })); }
