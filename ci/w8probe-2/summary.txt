@@ -1,1 +1,1 @@
-QUEUED w8probe-2 (* A0 REDS, short probe, ~10 min, node only, it TIMES things: alone) on WORKER-4 since 06:14Z: after c1delta-d (had started, 05:58Z) and ceilgrid-10 (same rule, came first). Ref claude/ci/w8probe-2 = 84199510c4 (checked; fresh detached worktree, HEAD test or stop); from the repo root: bash ci/w8probe2/run.sh "$PWD/ci/w8probe2-out"; its out pushed to ci/w8probe2-out/.
+RUNNING w8probe-2 (* A0 REDS) on WORKER-4 since 06:53Z, alone
