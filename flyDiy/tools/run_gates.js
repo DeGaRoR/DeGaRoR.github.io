@@ -1321,6 +1321,7 @@ const GATES = [
   // G614: the premises' composed ground as an A h + B lattice (opt-in) against the analytic path, the ceiling over
   // it, and the surface / exclude cell indexes against the scans they replaced; ~40 s
   { id: 'PREMRASTER', file: '_premraster_check.js', tier: 'core' },
+  { id: 'REGGRID', file: '_reggrid_check.js', tier: 'core' },   // REG-GRID (29 Dec, A0): the registry's grid = the full scan after the world's own paths (the editor's move, setSteps, a career's stage view, in-place + registryChanged); an in-place move WITHOUT the call is seen; the road cut = surfaceAtScan / excludeAtScan
   { id: 'GROUNDCEIL', file: '_groundceil_check.js', tier: 'core' },   // GROUND-CEIL (Perf Lead 26 Dec, the user's yes): the tight ceiling under the raster - a true bound on every strip and modifier (raster on/off), the 1 cm mutant red, never above the old, the C172 at w15 to the bit
   // G835: the premises' DATA COOK (tools/premises_cook.js) - the committed cook equals a fresh one (the fixture, the
   // generators, the page's placement code lifted from render_premises.js: a red here is a STALE cook - re-cook), the
