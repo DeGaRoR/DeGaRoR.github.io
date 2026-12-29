@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T08:16:38Z)
+# WORKER-3 status (2026-12-29T08:57:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2674,6 +2674,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   island ceiling A/B 30 s taxi out of HOME: identical | 85.4 % of node samples skipped (TAXI)
   i.e. 268 of 57252835 points sit above their ceiling, the worst by 8.882e-16 m (h = H = 7.840000000; a float rounding size). meta's 'tracked source changed: 3' as in c1delta-g (one = run_gates_long.js copy; nothing committed). Queue EMPTY again; W3 free.
 [08:16Z] * A0 REDS: surfge-c3 STARTED 08:16Z ALONE: claude/ci/surfge-c3 = 390438c340 fetched; run.sh = ws818-1's word for word, gates.txt GE GROUNDCEIL PREMRASTER MICRO DMGDETERMINISM each alone, extra.sh node --check 27_premises.js + test_ground_effect.js. Fresh detached worktree HEAD 390438c340 checked; out ci/surfge-c3-out/ on claude/ci-results-surfge-c3 after each gate. Nothing else queued after it.
+[08:57Z] * A0 REDS: surfge-c3 DONE 08:57Z (claude/ci-results-surfge-c3 2029c5e645): COMMITHYGIENE PASS, BUILD 0, GE PASS 453 s (surfge-c2's island-ceiling red gone), GROUNDCEIL PASS 445 s, PREMRASTER PASS 318 s, MICRO PASS 139 s, DMGDETERMINISM FAIL 1071 s, EXTRA 0 (27_premises.js, test_ground_effect.js OK). DMGDETERMINISM's 20 FAIL rows are IDENTICAL, row for row and hash for hash, to ws784-3-fix's (a93a0d45be, 03:1xZ): the census's 2 STRAY builtin sin/cos at 43_pilot.js:4155 hAt, 18 Chromium-vs-node hash rows, and 'THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ' - so not this branch's doing; a known red by default 2 if master shows it too. Queue EMPTY; W3 free.
 
 ## Running now
 none
