@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 00:10Z
+# WORKER-2 status, 2026-12-29 00:41Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1273,6 +1273,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:47 deform-obstarm part 3 done (eqv ctl); part 4 (eqv mut, compares, PARTIAL) STARTED
 - 23:03 deform-obstarm part 4 done: base/control IDENTICAL; cand/mutant DIFFER; base/cand DIFFER with 4 rows outside nearcar (a breach: FAILS 1) and 1 nearcar row, a pure loss of yields. PARTIAL pushed. Part 5 (the gates) STARTED
 - 00:10 DONE deform-obstarm: FAIL (fails 3): control IDENTICAL, mutant DIFFER; base/cand 4 crashcar rows outside nearcar (breach); TREEHIT THROW + DMGNOSE and TREECRASH red, all on 'ReferenceError: v2 is not defined at trunkFrame (flight_core.js:20418)'; STANDYIELD, OBSTACLE, ARMLOAD, RESTCAREFUL, HANGAR, COMMITHYGIENE PASS. t29b-8 (release count) STARTED 00:10
+- 00:41 queue per A0: t29b-8 (running) -> grassfoot-3n -> terrainmatch-master-1 -> deform-obstarm2-3 (45be04f8d; 56837432d dropped) -> ws808-programs-2 -> ws772-6, ws772-7, liftoff-14t, deform-quietcut2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
