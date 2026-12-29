@@ -5,3 +5,5 @@
 13:27:02 diag cure new exit 0
 14:00:21 diag master new exit 0
 14:38:09 diag cure master exit 0
+15:13:37 diag master master exit 0
+15:13:37 compare exit 0

@@ -1,0 +1,43 @@
+DONE floor-diag-5
+12:53:24 HEAD a669f0057fa1cfb62a022272dc0ed2c7c3e6db7e
+12:53:28 build cure exit 0
+12:53:40 worktree master exit 0
+12:53:43 build master exit 0
+13:27:02 diag cure new exit 0
+14:00:21 diag master new exit 0
+14:38:09 diag cure master exit 0
+15:13:37 diag master master exit 0
+15:13:37 compare exit 0
+
+#### card new
+  ok    no THREW (cure false, master false)
+  floors cure: A 0.13662576683227057 U 0.21279242352108318 F 0.21279242352108318 R 0.21279242352108318 G 0.18659445334126168 G2 0.18659445334126168
+  floors master: A 0.13662576683227057 U 0.13662576683227057 F 0.21279242352108318 R 0.21279242352108318 G 0.13662576683227046 G2 0.18659445334126168
+  how: U checkbox checked | G range 0.68 -> 0.7300000000000001
+  ok    FRESH: the card opened saves and stands the same on both trees 
+  ok    FRESH: the fresh cowl open stands the same on both trees
+  ok    ANCHOR floor: in session == fresh open (0.21279242352108318 / 0.21279242352108318)
+  FAIL  ANCHOR save: in session == fresh open ["tail.vSweep: 27.259940552103906 -> 27.259940552103952","tail.stabH: 0.02598239103948016 -> 0.025982391039480288","tail.vHeight: 1.6502411237378918 -> 1.650241123737893","tail.vChord: 0.679613991667274 -> 0.6796139916672734","tail.vX: 4.3713749932558175 -> 4.371374993255817"]
+  ok    ANCHOR reopen gives itself back []
+  ok    GEAR floor: in session == its save opened (0.18659445334126168 / 0.18659445334126168)
+  ok    GEAR save: its reopen gives itself back []
+  master for the record: anchor floor U 0.13662576683227057 / F 0.21279242352108318 ; UvsF ["tail.vSweep: 27.259940552103902 -> 27.259940552103952","tail.stabH: 0.025982391039480295 -> 0.025982391039480288","tail.vHeight: 1.6502411237378924 -> 1.650241123737893","tail.vChord: 0.6796139916672737 -> 0.6796139916672734","tail.vX: 4.3713749932558175 -> 4.371374993255817"] ; gear G 0.13662576683227046 / G2 0.18659445334126168 ; G2vsG []
+  TIME CAGE_ON_BUILD (node page, no throttle): anchor U cure 491.7 ms (n 1, 492) | master 32.1 ms (n 1, 32)
+  TIME CAGE_ON_BUILD (node page, no throttle): gear G  cure 581.4 ms (n 2, 2/581) | master 31.0 ms (n 2, 1/31)
+#### card master
+  ok    no THREW (cure false, master false)
+  floors cure: A 0.13690265488000364 U 0.2130585986332858 F 0.2130585986332858 R 0.2130585986332858 G 0.18687007429823843 G2 0.18687007429823843
+  floors master: A 0.13690265488000364 U 0.13690265488000364 F 0.2130585986332858 R 0.2130585986332858 G 0.13690265488000353 G2 0.18687007429823843
+  how: U checkbox checked | G range 0.68 -> 0.7300000000000001
+  ok    FRESH: the card opened saves and stands the same on both trees 
+  ok    FRESH: the fresh cowl open stands the same on both trees
+  ok    ANCHOR floor: in session == fresh open (0.2130585986332858 / 0.2130585986332858)
+  ok    ANCHOR save: in session == fresh open []
+  ok    ANCHOR reopen gives itself back []
+  ok    GEAR floor: in session == its save opened (0.18687007429823843 / 0.18687007429823843)
+  ok    GEAR save: its reopen gives itself back []
+  master for the record: anchor floor U 0.13690265488000364 / F 0.2130585986332858 ; UvsF [] ; gear G 0.13690265488000353 / G2 0.18687007429823843 ; G2vsG []
+  TIME CAGE_ON_BUILD (node page, no throttle): anchor U cure 519.0 ms (n 1, 519) | master 34.7 ms (n 1, 35)
+  TIME CAGE_ON_BUILD (node page, no throttle): gear G  cure 882.1 ms (n 2, 1/882) | master 34.3 ms (n 2, 2/34)
+FLOOR-DIAG5: FAIL (1)
+DONE-SUM
