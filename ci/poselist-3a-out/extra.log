@@ -2,3 +2,7 @@
 app.js OK
 _posetol_check.js OK
 == _posetol_check.js --build dc3 start 23:54:25
+POSETOL-dc3 exit 1 00:05:26
+  FAIL 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.00003603703333439996,"d":0.0016959905624389648,"bound":0.0016599535291045649,"mesh":76,"why":"cockpit","frame":145}]
+  FAIL 2/3 every forced frame (dmg, held, net) within the two floors of the exact pose  [240 mesh-frames over]
+GATE POSETOL: 2 FAIL
