@@ -1,0 +1,19 @@
+=== HUDQUIET ===
+THE GARAGE WRITES NO FLIGHT READOUT (WS-823)
+  ok     1 the garage drawing for 6 s: no write under the flight's HUD (#ui)
+           {"shed":true,"drawn":1080,"writes":0,"by":{},"elements":338}
+  ok     2 Go, flying for 3 s: the readouts written again (the airspeed's own among them)
+           {"rolled":true,"s0":1.0000000000000486,"s1":4.000000000000717,"writes":356,"ias":40,"top":[["rd",120],["bSkip",86],["phNext",42],["r-ias",40],["r-alt",40],["r-vs",40]]}
+SELFTEST: one mutant of the served app.js per row, each red, none inert
+  ok     selftest a: the garage's return gone is red (row 1)
+           row 1 read {"shed":true,"drawn":1080,"writes":480,"by":{"bSkip":120,"r-ias":60,"r-alt":60,"r-vs":60,"r-nrg":60,"rd":120},"elements":338}
+  ok     selftest b: the return in flight too is red (row 2)
+           row 2 read {"rolled":true,"s0":1.0000000000000486,"s1":4.000000000000717,"writes":88,"ias":0,"top":[["phNext",42],["rd",40],["I",28],["phPlan",25],["fl2Rate",16],["bGo",10]]}
+4 checks, 0 failed (309 s)
+GATE HUDQUIET: PASS
+
+──────── summary ────────
+HUDQUIET  PASS   309.6 s
+total            309.6 s
+
+BATTERY: PASS
