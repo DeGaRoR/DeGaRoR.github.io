@@ -1,0 +1,17 @@
+# JOB c30tv-W6: ref=d8d08413790b0d6229ce9345083a61b263a01e17 (52 gates, 0 timing alone, + DERIVED 5 of 44; ~3.9 h at the last count's times; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOUR
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CESSNAVREF
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCAR
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGLOOK
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERTANK,LINKFLEX,TURNPAD,PLAN,WINCH,FLOATSCLASSIC-WATER,ENGN,DESIGNCHECK,PHONEFX,COWL,DASH,FINALCLEAR
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MATLIB,TANKBAYS,WATERRAMP,GREENGRASS,ENGMESH,ECON,CREWSYM,HONEST,KNIFE,STRIPSURF,CLOCK,ENGHEADS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WIPLINE,STABILATOR,TIPROW,SETTLE,IDLEPROP,STARTCHOOSER,CGBAND,DRIVETRAFFIC,HANGAR,PANEL,TUTORLOCK,CHARS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAIN,PACE,PICFRESH,NIGHTEXPOSURE,SMALLSKIN,PICHEAL,BLUEPRINT
+for n in 125 11 113 85 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED

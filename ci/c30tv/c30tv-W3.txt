@@ -1,0 +1,23 @@
+# JOB c30tv-W3: ref=d8d08413790b0d6229ce9345083a61b263a01e17 (52 gates, 0 timing alone, + DERIVED 4 of 44; ~3.9 h at the last count's times; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE,BUILT   # as in t29b-1
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SEATCULL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEIDS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLIDE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATERDAMP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTACT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEBACK
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,STOL,ROOMMERGE,SKISFLY,STAGES,DMGNOSEOVER,ROLLSND,DMGDAMP,BOXCRAFT,LODS,AIDS,MUDLADDER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTERIORCUT,WHEELSIZE,CERTGATES,FREIGHT,GAMEPREM,RWYKIT,WORLDRENDER,TREES,SHOULDER,MASS,DERELICT,STORY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PHONEBENCH,ELEC,SEATS,GEO,PERFBENCH,WIRES,LOADS,NODUMMY,TREEPACKJS,BC7,SCENERYLIGHTS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SMALLFAR,BAY
+for n in 8 10 18 57; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED

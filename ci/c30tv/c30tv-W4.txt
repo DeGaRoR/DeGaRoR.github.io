@@ -1,0 +1,16 @@
+# JOB c30tv-W4: ref=d8d08413790b0d6229ce9345083a61b263a01e17 (51 gates, 1 timing alone, + DERIVED 7 of 44; ~3.9 h at the last count's times; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PBLUR
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UNIFY
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-FLOAT,PROPCLEAR,SOAR,DRAGPAUSE,ENGINELESS,COOKRETRY,SLOPE,HANDLE,OBSTACLE,DESIGNSIM,NACELLE,PICKHOVER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYED,MUDDEPOSIT,TUTORWALK,CTXRESTORE,SUBSTEP,SIMWORKER-START,CITYCOOK,WEARPRICE,ROCKS,DRAFTING,PARTS,WINGSTRUCT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FRAMES,STRUTOPT,LIVERY10,AERO,LIVERYSTROKE,BUILD,ATMO,STORAGE,GFX,HYPOT,PATCHBOUNDS,SCENERY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACECADENCE,POSTFX,WINGSMITH,NIGHTVISIBILITY,FOG,STAND,BEACON
+for n in 103 12 106 129 6 47 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED

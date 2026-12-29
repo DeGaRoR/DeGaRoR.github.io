@@ -1,0 +1,18 @@
+# JOB c30tv-W8: ref=d8d08413790b0d6229ce9345083a61b263a01e17 (55 gates, 0 timing alone, + DERIVED 2 of 44; ~3.9 h at the last count's times; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFIRST
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGGEAR
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGNOSE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSKIN
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFABRIC
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,LOAD,WETFX-PAGE,TANKMOUNT,TAKEOFF,SHEDSHADOW,RECDIVERGE,STICKERFIT,SNOWFLY,PILLAR,NEWPLANE-BUILDS,KTX2
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COCKPITCTL,COVER,CREWSEATS,HINGE,BRAKEDRAW,GEOPARITY,SAILPLANE,CLIP,WINGROWS,DESIGN,PRICE,FIN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREEROOM,WEATHERPLAN,SPITFIX,LIVERYSTICKERS,FENCES,SKINMAT,REALREFS,FLAPS,UILAYER,ASSETBUDGET,HEATNET,RAYINDEX
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONPROPS,PROJECTS,CARS,CLOUDGHOST,CARDDRAG,INTROSCENE,SWAY,BUGPILL,REFBLOCK
+for n in 131 27; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED

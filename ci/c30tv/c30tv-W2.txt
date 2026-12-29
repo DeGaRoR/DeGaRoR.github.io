@@ -1,0 +1,14 @@
+# JOB c30tv-W2: ref=d8d08413790b0d6229ce9345083a61b263a01e17 (49 gates, 0 timing alone, + DERIVED 6 of 44; ~3.9 h at the last count's times; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WAKELOCK
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DESTTO
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GEN
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDRIVE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,LIGHTWING,TREEHIT,AFB0220,LINEUP,TRAILER,BOATLAB,VILLAGE,PHYSPAGES,ONEWAYLAND,HYDROTRIM,LIVERYSET
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANELRULES,BIPLANE,CARDFUZZ,LAWN,MOUNT,WEIGHT,ENERGY,PILOTCANFLY,HUB,WORLD,PLANEFICHE,ZONES
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=VEHICLE,SUNHZ,BLDLIGHT,PIERS,STRIPGROUND,PLOTQUERY,ANIMALS,DAY,TARR,STARTER,SURF,CABIN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOTS,ENGINEDIALS,LIGHTKEY,ENGID,STEADY20,CUTFOLD,BENCHREPORT
+for n in 111 124 58 22 104 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED

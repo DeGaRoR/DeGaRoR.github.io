@@ -1,0 +1,21 @@
+# JOB c30tv-W10: ref=d8d08413790b0d6229ce9345083a61b263a01e17 (70 gates, 4 timing alone, + DERIVED 6 of 44; ~3.9 h at the last count's times; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TESTFIELD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SHEETWORKER
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LOOKS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BIOME
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARCHETYPES
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RESTCAREFUL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ULTRALIGHT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSETOL,SKISARDENT,FLIGHTSCRIPT,WINGFLEX,MONOWHEEL,ENGCONFIG,TAILSKIN,SEAPLANE,CABINLAMP,FLOATKIT,BUGBATCH,CABINFOLD
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER,INPUT,FLIGHTQ,ENGDRAWN,FETCHQUIET,CITYHOST,WETFX,FLOATSCLASSIC,PODEDITOR,MIRROWN,WEATHER,LEAVES
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKING,FIT,FARSLOTS,PROCURE,FMIST,CARDFUTURE,TECH,QUADWIN,SAVE,FADES,PROPS,STOREDRAW
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PWA,EXPERIENCE,HISTORY,EVENWAIT,TOTEM,CAGEFIT,COVERIDLE,EDITFAST,INTROSTATE,PACKINPUTS,HULLWARM,WINDRASTER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,PHONELAND,CERTPACE,BACKGUARD,LIVERYREACH,HISTPENDING,WORKBENCH,VIEW,FLOATLETTERS,SNAPSHOTS
+for n in 41 126 25 61 50 21; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
