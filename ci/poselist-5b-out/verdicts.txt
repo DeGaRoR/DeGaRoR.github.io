@@ -8,3 +8,4 @@ SURF | exit 0 | 1 s | GATE SURF: PASS;
 HINGE | exit 0 | 79 s | GATE HINGE: PASS;
 STRUT | exit 0 | 4 s | GATE STRUT: PASS;
 FLOATS | exit 0 | 46 s | GATE FLOATS: PASS;
+TAILSKIN | exit 0 | 248 s | GATE TAILSKIN: PASS;
