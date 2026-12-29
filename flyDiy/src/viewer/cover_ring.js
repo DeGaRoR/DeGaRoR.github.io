@@ -206,9 +206,10 @@ var COVER_RING = (() => {
   // (the field: its tier for the cell's distance to the segment - near the line the whole stream, what the swaps would make of it). Held
   // while the aeroplane rolls along it (not dropped past the reach), let go past its end, off its line, or with no hint for 1 s; at most
   // AHEAD.maxCells a ring. EXACT: the same cells, planted sooner (GATE COVERBLOCKS row 13). The roll and the climb-out keep THE LEAD (G671):
-  // what lies ahead is planted first. ?plantahead=0 = before
-  const AHEAD = { on: true, len: 300, still: 1.5, steadyMs: 1000, steadyRad: 0.035, ms: 1, maxCells: 600, x: NaN, z: NaN, fx: 0, fz: 0, v: 0, at: -1e9, sx: 0, sz: 0, steadyAt: 0 };
-  try { if (/[?&]plantahead=0(?:&|$)/.test(location.search)) AHEAD.on = false; } catch (e) {}
+  // what lies ahead is planted first. OFF BY DEFAULT (A0 29 Dec, candidate 1: FRAMECOST's taxi sent ~1.3 MB of texture a picture with it -
+  // Cub 129,852 -> 1,391,206 bytes - and Perf's DC-3 pair showed no gain, roll 17.6 on / 17.3 off): ?plantahead=1 = on (GATE COVERBLOCKS 13c)
+  const AHEAD = { on: false, len: 300, still: 1.5, steadyMs: 1000, steadyRad: 0.035, ms: 1, maxCells: 600, x: NaN, z: NaN, fx: 0, fz: 0, v: 0, at: -1e9, sx: 0, sz: 0, steadyAt: 0 };
+  try { if (/[?&]plantahead=1(?:&|$)/.test(location.search)) AHEAD.on = true; } catch (e) {}
   const setAhead = (x, z, fx, fz) => { const n = Math.hypot(fx, fz), t = performance.now(); if (!(n > 1e-6) || !isFinite(x) || !isFinite(z)) return;
     const dt = (t - AHEAD.at) / 1000; if (dt > 0 && dt < 0.5 && isFinite(AHEAD.x)) { const v = Math.hypot(x - AHEAD.x, z - AHEAD.z) / dt, a = Math.min(1, dt / 0.3); AHEAD.v += (v - AHEAD.v) * a; } else if (!(dt > 0 && dt < 0.5)) { AHEAD.v = 0; AHEAD.steadyAt = t; }
     const ux = fx / n, uz = fz / n; if (Math.acos(Math.max(-1, Math.min(1, ux * AHEAD.sx + uz * AHEAD.sz))) > AHEAD.steadyRad) { AHEAD.sx = ux; AHEAD.sz = uz; AHEAD.steadyAt = t; }
