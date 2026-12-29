@@ -3,3 +3,4 @@ start 2026-12-29T02:49:54Z; ref claude/ci/ws785-7 f8f851aec626f8466dcee63f3437ea
 cmd (worktree root): bash ci/ws785-7/run.sh "$PWD/out-ws785-7"
 claude/scratch/reds-ws785-7b fetched too (A0); run.sh adds ../ws7857b at 53fa489759 itself; no writes
 W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
+end 2026-12-29T02:59:55Z; run.sh exit 0
