@@ -1,1 +1,7 @@
-RUNNING since 2026-12-29T02:18:30Z (WORKER-5)
+RUNNING spbar-a1
+JOB spbar-a1
+HEAD 0ad257626e63fd74d0d25a9385d748bccb7dc850
+node v22.23.5 nproc 4 start 2026-12-29T02:18:59Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
