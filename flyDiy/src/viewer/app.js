@@ -5579,6 +5579,11 @@
     let dk = ''; try { const D = sim && sim.dmgState ? sim.dmgState() : (DMGS.sim === sim ? DMGS.st : null); dk = D ? D.vB + '|' + D.sS + '|' + (D.vD || 0) : ''; } catch (er) {}
     const dmgMoved = dk !== S.dmgK; S.dmgK = dk;
     if (held || dmgMoved) { S.why = held ? 'held' : 'dmg'; if (!held) S.dmgN = (S.dmgN || 0) + 1; return S.tol; }
+    // POSETOL dc3 (29 Dec): 'cam' - THE VIEW CHANGED this frame (orbit <-> cockpit...). The pose runs before the camera follows the
+    // posed group, so camera.position is still the old view's: the per-rig tolerances were taken 40 m out and drawn from the seat
+    // (1.70 mm against a 1.66 mm bound on the DC-3's first cockpit frame; 'inside' on the first frame back). Forced exact, one frame
+    const camSw = S.cmPrev !== undefined && S.cmPrev !== cm; S.cmPrev = cm;
+    if (camSw && !POSE_TOL_OFF && window.FLYDIY_POSE_TOL !== 0 && !inGarage) { S.why = 'cam'; return S.tol; }
     if (POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 || inGarage || cm === 'cockpit' || !model || !model.grp) { S.why = POSE_TOL_OFF || window.FLYDIY_POSE_TOL === 0 ? 'off' : inGarage ? 'garage' : cm === 'cockpit' ? 'cockpit' : 'model'; return S.tol; }
     if (performance.now() - S.posedAt > POSE_TOL_FORCE_MS) { S.why = 'net'; return S.tol; }   // (the safety net)
     // the NEAREST point: the eye against the aeroplane's own box, in the group's frame (measured once a model, from the skin's
@@ -5944,7 +5949,7 @@
       const tolS = (BRK.recs.length && brkFast()) ? WRECK_STILL : poseTolNow(gain);   // (TWIN-OTTER PERF: the eye's tolerance, 0.3 mm at the floor)
       // (the rigs' structure only - the water rudder's pedal state in `same` moves every autopilot frame and is the float rigs' input, not the skin's)
       const rigStruct = !!P && P.nb.length === n3 && P.gain === gain && rows.every((a, i) => a === P.rows[i]);
-      rigTol = tolS; const rigWhy = !rigStruct ? 'struct' : BRK.recs.length > 0 ? 'break' : window.FLYDIY_POSE_PERMESH === false ? 'switch' : /^(net|off|garage|held|dmg)$/.test(String(poseTolS.why || '')) ? String(poseTolS.why) : '';
+      rigTol = tolS; const rigWhy = !rigStruct ? 'struct' : BRK.recs.length > 0 ? 'break' : window.FLYDIY_POSE_PERMESH === false ? 'switch' : /^(net|off|garage|held|dmg|cam)$/.test(String(poseTolS.why || '')) ? String(poseTolS.why) : '';
       // (POSE-LIST: listForce is rigForce without the 1 s net - on a net frame the lists keep each item to the floor, 0.3 mm,
       // instead of writing every item in one picture: no spike a second, and an item that moved past the floor is written)
       rigForce = !!rigWhy; listForce = !!rigWhy && rigWhy !== 'net'; if (rigWhy) { const F = poseTolS.rigF || (poseTolS.rigF = {}); F[rigWhy] = (F[rigWhy] || 0) + 1; }
@@ -5961,8 +5966,14 @@
         if (!sN) { if (SR && SR.length === n3) SR.set(nb); else model._stillRef = Float64Array.from(nb); }
         stillN = sN; }
       let nodesIn = structOk, errS = 0; if (nodesIn) for (let i = 0; i < n3; i++) { const d = Math.abs(nb[i] - P.nb[i]); if (d > tolS) { nodesIn = false; break; } if (d > errS) errS = d; }
-      still = same && nodesIn && !brkCageOn();
-      linkOnly = !still && structOk && nodesIn && !linkSame && poseLinkOnlyOk();
+      // (POSETOL dc3, 29 Dec: A FORCED FRAME IS EXACT EVEN WHEN NOTHING MOVED. The pause stands the nodes still, so the whole-plane
+      // test kept every buffer the per-item skips had left behind - up to the far eye's 3 mm: 2.46 mm on the DC-3's paused frames
+      // at 40 m. One forced pose writes them all; model._poseExact (every row written on the nodes it stands on) then lets the
+      // next held frames stand, until a frame keeps anything)
+      const mustExact = !!rigWhy && rigWhy !== 'net' && !model._poseExact;
+      still = same && nodesIn && !brkCageOn() && !mustExact;
+      linkOnly = !still && structOk && nodesIn && !linkSame && !mustExact && poseLinkOnlyOk();
+      model._poseExact = still ? !!model._poseExact && errS === 0 : !linkOnly && rigForce && (listForce || POSE_LIST_OFF);
       if (still) poseTolSkip(errS); else if (linkOnly) poseTolLink(); else poseTolPosed();   // G1851: a wreck is re-posed every frame (its pieces move, its skin is redrawn over them)
       if (linkOnly) P.link = Object.assign({}, link);
       else if (!still) model._poseNG = { nb, cur: P && P.nb.length === n3 ? P.nb : new Float64Array(n3), gain, rows, wr, link: Object.assign({}, link) }; }

@@ -49,10 +49,17 @@ const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR;
   const fn = name => { const i = src.indexOf('function ' + name + '('); return i < 0 ? '' : src.slice(i, src.indexOf('\n  }\n', i) > 0 ? src.indexOf('\n  }\n', i) : i + 4000); };
   const now = fn('poseTolNow');
   ok(/const POSE_TOL_OFF = typeof window !== 'undefined' && \/\[\?&\]posetol=0/.test(src) && /if \(POSE_TOL_OFF \|\| window\.FLYDIY_POSE_TOL === 0 \|\|/.test(now)
-    && /function poseLinkOnlyOk\(\) \{ return !POSE_TOL_OFF && window\.FLYDIY_POSE_TOL !== 0/.test(src) && /\/\^\(net\|off\|garage\|held\|dmg\)\$\/\.test/.test(src),
+    && /function poseLinkOnlyOk\(\) \{ return !POSE_TOL_OFF && window\.FLYDIY_POSE_TOL !== 0/.test(src) && /\/\^\(net\|off\|garage\|held\|dmg\|cam\)\$\/\.test/.test(src),
     '4 ?posetol=0 / FLYDIY_POSE_TOL = 0: the floor everywhere, no link-only frame, every rig written (a future replay sets FLYDIY_POSE_TOL = 0)');
   ok(/held = !!\(userPaused \|\| photoOn\)/.test(now) && /const dmgMoved = dk !== S\.dmgK; S\.dmgK = dk;/.test(now) && now.indexOf('dmgMoved') < now.indexOf('if (POSE_TOL_OFF'),
     '2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit\'s included)');
+  // (POSETOL dc3, 29 Dec: a forced frame poses even when no node moved - the pause kept the per-item skips' stale buffers, 2.46 mm at
+  // 40 m - and a view change is forced: the pose runs on the old view's camera. The frame rows below see both: the pause's held
+  // frames and the 'cam' frame are forced frames, within the two floors)
+  ok(/const mustExact = !!rigWhy && rigWhy !== 'net' && !model\._poseExact;/.test(src) && /still = same && nodesIn && !brkCageOn\(\) && !mustExact;/.test(src)
+    && /model\._poseExact = still \? !!model\._poseExact && errS === 0 : !linkOnly && rigForce && \(listForce \|\| POSE_LIST_OFF\);/.test(src)
+    && /const camSw = S\.cmPrev !== undefined && S\.cmPrev !== cm; S\.cmPrev = cm;/.test(now) && now.indexOf("S.why = 'cam'") > 0 && now.indexOf("S.why = 'cam'") < now.indexOf('if (POSE_TOL_OFF'),
+    '2/3 a forced frame is exact even when nothing moved (mustExact, model._poseExact), and a view change is forced (\'cam\') before the cockpit\'s floor');
   ok(/function poseTolX\(\) \{ const k = typeof window !== 'undefined' \? \+window\.FLYDIY_POSE_TOLX : 0; return k > 1 \? k : 1; \}/.test(src),
     '  the negative control\'s widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1');
   ok(/const POSE_LIST_OFF = typeof window !== 'undefined' && \/\[\?&\]poselist=0/.test(src) && (src.match(/!listForce && !POSE_LIST_OFF && /g) || []).length >= 5 && /listForce = !!rigWhy && rigWhy !== 'net';/.test(src),
@@ -87,7 +94,7 @@ async function open(tag, query, pre) {
   function frame() {
     T.frames++;
     const sg = FP('game').sim(), sr = FP('ref').sim(); if (sg && sr && sg.p && sr.p) { let g = 0; for (let i = 0; i < sg.p.length; i++) g = Math.max(g, Math.abs(sg.p[i] - sr.p[i])); T.nodeGap = Math.max(T.nodeGap, g); }
-    const S = W('game').POSE_TOL.S, asked = S.frames !== T.lastF; T.lastF = S.frames; const why = asked ? String(S.why || '?') : 'not asked', forced = /^(dmg|held|net|off|garage|not asked)$/.test(why);
+    const S = W('game').POSE_TOL.S, asked = S.frames !== T.lastF; T.lastF = S.frames; const why = asked ? String(S.why || '?') : 'not asked', forced = /^(dmg|held|net|off|garage|cam|not asked)$/.test(why);
     const cam = FP('game').camera(), h = FP('game').renderer().domElement.height || 0, rad = cam.fov * Math.PI / 180;
     const MG = meshes('game'), MR = meshes('ref'), neg = T.phase === 'negative', R = row(T.phase); R.n++; R.why[why] = (R.why[why] || 0) + 1;
     if (MG.length !== MR.length) { R.shape = (R.shape || 0) + 1; return; }
