@@ -12,3 +12,4 @@ POSEBACK | exit 0 | 62 s | GATE POSEBACK: the drawn pose through a take-off at 2
 WATER | exit 0 | 7 s | GATE WATER: PASS;
 SLOPE | exit 0 | 116 s | GATE SLOPE: PASS;
 ROCKDARK | exit 0 | 4 s | GATE ROCKDARK: PASS;
+OBSTACLE | exit 0 | 88 s | GATE OBSTACLE: PASS;
