@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 command (repo root): bash ci/c1delta-h/run.sh "$PWD/ci/c1delta-h-out" 
 out: ci/c1delta-h-out/ = ci/c1delta-h-out/ copied after every step; ci/c1delta-h/summary.txt = its summary.txt
+end UTC: 2026-12-29T08:27:30Z
