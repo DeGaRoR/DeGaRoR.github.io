@@ -1,1 +1,7 @@
-RUNNING fcbis-minus818: started 07:19 UTC on 59c0b667b6040c875cf176a73a650d29a0d8c6ae (HEAD checked)
+RUNNING fcbis-minus818
+JOB fcbis-minus818
+HEAD 59c0b667b6040c875cf176a73a650d29a0d8c6ae
+node v22.23.5 nproc 4 start 2026-12-29T07:19:04Z
+== verdicts
+COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
