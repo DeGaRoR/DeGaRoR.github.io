@@ -140,7 +140,7 @@ let R7 = null;
   //  same; it shows in the frames in reach: without it the rule sees an obstacle only once the nodes' raw box meets it)
   // (REDS 29 Dec: live on the count where the car stands inside span + margin - 6, the tip 0.3 m off: in reach only by the margin)
   const live = M6.near < R6.near && (M5.near < R5.near || M7.near < R7.near);
-  verdict(live, `8 THE MUTANT (params.obstArmMg0, no margin): in reach at the tip ${M6.near} / ${R6.near}, on the roll ${M5.near} / ${R5.near}, on the turn ${M7.near} / ${R7.near} (mutant / rule) - ${live ? 'the margin is what 6 and 5 / 7 read' : 'NOT LIVE: 6 or 5 / 7 do not see the margin'}; the bits ${sameToBreak(M5, R5) && sameAll(M7, R7) ? 'the same' : 'leave the rule\'s'} (printed)`); }
+  verdict(live, `8 THE MUTANT (params.obstArmMg0, no margin): in reach at the tip ${M6.near} / ${R6.near}, on the roll ${M5.near} / ${R5.near}, on the turn ${M7.near} / ${R7.near} (mutant / rule) - ${live ? 'the margin is what 6 and 5 / 7 read' : 'NOT LIVE: 6 or 5 / 7 do not see the margin'}; the bits ${sameToBreak(M5, R5) && sameAll(M7, R7) && sameAll(M6, R6) ? 'the same' : 'leave the rule\'s'} (printed)`); }
 console.log(`(${((Date.now() - t0) / 1000).toFixed(1)} s)`);
 console.log('GATE OBSTARM: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
