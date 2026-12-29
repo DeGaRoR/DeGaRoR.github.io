@@ -1,0 +1,7 @@
+JOB poseprobe-dc3b HEAD a89c478756578a3a3a868eb816b647b53a815383 node v22.23.5 nproc 4 start 2026-12-29T08:49:59Z
+BUILD exit 0
+CHECK exit 0
+DC3 (n 12) exit 0 08:54:50
+n12.json
+summary.txt
+-- push now (the DC-3 is the urgent half), then go on
