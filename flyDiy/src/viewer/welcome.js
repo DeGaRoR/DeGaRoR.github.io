@@ -821,8 +821,7 @@
   // WS-832 (the user 29 Dec: "I look things up in other tabs and apps, come back, and most of the time have to reload the game"):
   // A LOSS WHILE THE PAGE WAS AWAY IS THE GAME'S TO MEND, NOT THE PLAYER'S. Lost while hidden, or within AWAY_MS of being seen
   // again (the browser tells late), the game comes back by itself: a short plain message (never the page's bare blue), then
-  //   - the phone's garage, made whole by the restore (studio.js): the message goes with it, as before;
-  //   - a page with a world (its CPU copies given back once uploaded, it cannot be made whole): the reload, at once on the restore;
+  //   - every page given back, the phone's garage included (its 2D canvases may come back blank: below): the reload, at once;
   //   - a context NEVER given back: the reload after NEVER_MS seen;
   // the reload saves the work, marks where the player is (app.js FLYDIY_AWAY_MARK: the next load opens there, no menu, the eye kept;
   // a test flight flies again, profile.js awayFly) and asks no "leave site?". A second loss within AGAIN_MS is the card below,
@@ -913,10 +912,13 @@
     W.addEventListener('webglcontextrestored', e => { if (isGameCanvas(e.target)) under(false); }, true);
     W.addEventListener('webglcontextlost', e => { if ((!API.RIG || /[?&]glaway=1(&|$)/.test(search())) && isGameCanvas(e.target)) lostMsg(); }, true);
     W.addEventListener('webglcontextrestored', e => {
-      if (AUTO.on && isGameCanvas(e.target)) {   // WS-832: the page away mended - made whole (the studio), or reloaded
+      if (AUTO.on && isGameCanvas(e.target)) {   // WS-832: the page away mended - reloaded, the studio too
         if (AUTO.t) { W.clearInterval(AUTO.t); AUTO.t = null; }
-        if (!glComesBack()) { autoReload(); return; }
-        AUTO.on = false; const o = W.document.getElementById('welcome'); if (o && /coming back/.test(o.textContent)) o.remove(); return;
+        // the phone's garage too (ctxloss-3, 29 Dec: the rig's restore of the studio is whole, 0 % changed - and the user's S20
+        // comes back with the shading wrong and no floor pool): a phone's browser, putting a page away, may clear its 2D
+        // canvases with the graphics (Chrome on Android frees their memory too), and the pool and the skins are drawn once into
+        // 2D canvases - three re-uploads them blank. A reload draws them again; it is the only mend the rig can prove
+        autoReload(); return;
       }
       if (!isGameCanvas(e.target) || !glComesBack()) return;   // GL-LOSS: the world is not whole again, the message stays
       const o = W.document.getElementById('welcome'); if (o && /stopped drawing/.test(o.textContent)) o.remove();
