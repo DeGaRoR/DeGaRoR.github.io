@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T11:56:59Z (UTC)
+- updated: 2026-12-29T12:16:58Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - ws546-1 (r2): RUNNING since 11:5xZ; then the queue is empty (3 held)
-- last progress: 11:56Z: wallguard-p2 DONE @ 600a15d6f (DMGWALL, DMGSKIN FAIL; DMGSKINGPU PASS), wallmirror-2 DONE @ 0eec8ded8; ws546-1 running
+- running job: - ws546-1 (r2): RUNNING since 11:5xZ; then samebits-1, then the queue is empty (3 held)
+- last progress: 12:16Z: samebits-1 (A0) armed after ws546-1
 - queue: 1. ws546-1 (r2, from * Planes): RUNNING since 11:5xZ (build, then APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS --jobs=1; reds re-run on the base); the last job in W8's queue
+2. samebits-1 (from * A0 REDS, for * Planes · fleet): claude/ci-input-samebits-1 545789208; from flyDiy/: bash ci_input/samebits1/job.sh <out> (GATE SAMEBITS core cards + SAMEBITSSELF; node only, ~1.5-2 h); out ci/samebits-1-out/ on claude/ci-results-samebits-1 (pushed even if FAILED); after ws546-1
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
