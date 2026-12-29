@@ -1,1 +1,21 @@
-RUNNING poselist-7 (started 00:48:32): claude/ci/poselist-7 b325389df, bash ci/poselist-7a/run.sh "/workspace/wt-job-poselist-7/out-poselist-7a" as written, from the repo root, alone (one lane); out-poselist-7a/ copied to ci/poselist-7a-out/ (PNGs and JSONs included) and pushed after every gate
+DONE (reds: read against master d33acdc92a's base) poselist-7a
+JOB poselist-7a
+HEAD d182fba952b46bf12a850ecad6f75969a0f9a0de
+node v22.23.5 nproc 4 start 2026-12-29T00:48:35Z
+end 2026-12-29T01:06:31Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+POSETOL | exit 1 | 448 s | GATE POSETOL: 1 FAIL;
+EXTRA | exit 1
+== FAIL rows, word for word
+POSETOL-dc3 |   FAIL NEGATIVE CONTROL (seams): a crack planted at 2 x the bound at its own point is over (the seam row catches a seam just past 1/2 px)  [{"over":false,"mm":0,"pair":0,"aimMm":207.712,"movedMm":207.712,"boundMm":103.856,"mpp":205.312,"h":150}; the x30 taxi: 648 pair-frames over (info)]
+POSETOL |   FAIL NEGATIVE CONTROL (seams): a crack planted at 2 x the bound at its own point is over (the seam row catches a seam just past 1/2 px)  [{"over":false,"mm":0,"pair":0,"aimMm":47.099,"movedMm":47.099,"boundMm":23.549,"mpp":44.699,"h":150}; the x30 taxi: 8888 pair-frames over (info)]
+== extra.log (tail 80)
+== node --check
+app.js OK
+_posetol_check.js OK
+== _posetol_check.js --build dc3 start 00:56:06
+POSETOL-dc3 exit 1 01:06:31
+  FAIL NEGATIVE CONTROL (seams): a crack planted at 2 x the bound at its own point is over (the seam row catches a seam just past 1/2 px)  [{"over":false,"mm":0,"pair":0,"aimMm":207.712,"movedMm":207.712,"boundMm":103.856,"mpp":205.312,"h":150}; the x30 taxi: 648 pair-frames over (info)]
+GATE POSETOL: 1 FAIL
