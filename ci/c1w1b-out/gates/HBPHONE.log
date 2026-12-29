@@ -1,0 +1,42 @@
+=== HBPHONE ===
+[0.6s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[0.6s] INIT script before the load: (function(){var hb=null;try{Object.defineProperty(window,"FLYDIY_HB_SRC",{configurable:true,get:function(){return hb;},s
+[0.6s] load http://localhost:42683/flyDiy/index.html?profile=phone&day=afternoon&idle=0&update=1
+[18.5s] boot gone after 18 s
+[19.0s] PAGE_RIG ok
+[23.0s] on ok {"chap":17,"seen":["02B:build","02C:build"],"over":0,"tap":["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]}
+[23.8s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[23.8s] INIT script before the load: (function(){var hb=null;try{Object.defineProperty(window,"FLYDIY_HB_SRC",{configurable:true,get:function(){return hb;},s
+[23.8s] load http://localhost:37505/flyDiy/index.html?profile=phone&day=afternoon&idle=0&update=1
+[40.2s] boot gone after 16 s
+[40.7s] PAGE_RIG ok
+[44.8s] miss ok {"chap":0,"seen":[],"over":0,"tap":["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]}
+[45.6s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[45.6s] INIT script before the load: (function(){var hb=null;try{Object.defineProperty(window,"FLYDIY_HB_SRC",{configurable:true,get:function(){return hb;},s
+[45.6s] load http://localhost:38053/flyDiy/index.html?profile=phone&day=afternoon&idle=0&update=1
+[62.0s] boot gone after 16 s
+[62.5s] PAGE_RIG ok
+[93.7s] slow ok {"chap":0,"seen":[],"over":0,"tap":["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]}
+[94.5s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[94.5s] INIT script before the load: (function(){var hb=null;try{Object.defineProperty(window,"FLYDIY_HB_SRC",{configurable:true,get:function(){return hb;},s
+[94.5s] load http://localhost:40405/flyDiy/index.html?profile=phone&day=afternoon&idle=0&update=1
+[96.8s] EXC Error: HBPHONE: the handbook file throws
+    at data:text/javascript,throw new Error("HBPHONE: the handbook file throws"):1:7
+[110.9s] boot gone after 16 s
+[111.4s] PAGE_RIG ok
+[115.5s] throw ok {"chap":0,"seen":[],"over":0,"tap":["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]}
+[116.2s] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[116.2s] INIT script before the load: (function(){var hb=null;try{Object.defineProperty(window,"FLYDIY_HB_SRC",{configurable:true,get:function(){return hb;},s
+[116.2s] SEEDED localStorage before the load: flydiy.hb.off (a failure must be retried without the seed)
+[116.2s] load http://localhost:45483/flyDiy/index.html?profile=phone&day=afternoon&idle=0&update=1
+[132.1s] boot gone after 16 s
+[132.6s] PAGE_RIG ok
+[136.7s] off ok {"chap":0,"seen":[],"over":0,"tap":["edTabFinish<edViewTabs<edProps<edWrap<wsUI"]}
+HBPHONE [{"case":"on","ok":true},{"case":"miss","ok":true},{"case":"slow","ok":true},{"case":"throw","ok":true},{"case":"off","ok":true}]
+GATE HBPHONE: PASS
+
+──────── summary ────────
+HBPHONE   PASS   136.9 s
+total            136.9 s
+
+BATTERY: PASS

@@ -1,0 +1,11 @@
+=== CARDS ===
+FAIL   S1 every allow-list entry still matches a centred rule (the list stays honest) - stale: #welcome
+55 ok, 1 red
+GATE CARDS: FAIL
+(exit code 1)
+
+──────── summary ────────
+CARDS     FAIL     1.9 s
+total              1.9 s
+
+BATTERY: FAIL — never deliver red.
