@@ -1,5 +1,5 @@
 reds-fullt4-2 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 4 of 10 lines done; updated 07:54:10Z
+RUNNING (WORKER-10, its own container, one lane): 5 of 10 lines done; updated 08:00:16Z
 
 line 00 (node tools/build.js   # physics-trial-4 ): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -22,7 +22,9 @@ DERIVED list:129 PASS  | GATE DERIVED: PASS
 AUDIO PASS  | GATE AUDIO: PASS
 WIPLINE PASS  | GATE WIPLINE: PASS
 FLEX NO VERDICT (THROW/no GATE line); retry alone pending
-MISSIONFEAS pending (line 06)
+MISSIONFEAS FAIL  | GATE MISSIONFEAS: FAIL (2)
+    FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+    FAIL 3d ...and stops on the stand  (922.3 m)
 CUTFOLD pending (line 08)
 REFLOCK pending (line 08)
 HISTORY pending (line 08)
@@ -71,4 +73,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   STORESPOT SKIPPED-VOID (4b)
   STORAGE SKIPPED-VOID (4b)
 
-counts so far: PASS 16 / FAIL 1 / NO VERDICT 1 / SKIPPED 15
+counts so far: PASS 16 / FAIL 2 / NO VERDICT 1 / SKIPPED 15
