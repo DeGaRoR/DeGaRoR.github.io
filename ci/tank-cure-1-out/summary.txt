@@ -1,0 +1,80 @@
+DONE tank-cure-1
+19:32:00 HEAD 399b5fd313fc8fe4b035ab608d48f29a926067a9
+19:32:04 build exit 0
+19:52:03 SAMEBITS list:11,list:95 exit 1
+20:14:10 tank gates exit 1
+
+#### tankcards
+  GATE SAMEBITS: 2 cards, a process each
+== list:11 Camel-alike (builds/candidates/camel_2026-10.json)
+  ok    BUILT built twice: the scene, the export, the floor
+  FAIL  SAVED s1 = s0 (its save opened again saves itself) | energy.vessels: [{"bay":"nose","capacity":100,"along":0.1282,"lv":0.6603,"rot":0,"form":"deck","dims":{"L":0.578,"W":0.586,"H":0.401,"profile":[1,0.995,0.977,0.945,0.899,0.822,0.779,0.704,0.606]},"finish":null,"hue":null,"tint":null,"fit":"auto"}] -> [{"bay":"nose","capacity":100,"along":0.1282,"lv":0.6603,"rot":0,"form":"deck","dims":{"L":0.578,"W":0.587,"H":0.401,"profile":[1,0.995,0.977,0.945,0.899,0.822,0.778,0.703,0.605]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+  FAIL  SAVED opened again: the scene and the floor the session's | scene object 478: Mesh # edVessel_0_shell # true # 0 # 0,0,1,0,0.21924,0.97567,0,0,-0.97567,0.21924,0,0,-2.02706,1.78233,0,1 # 495:2496:8.80804:35.56998:4071429:aCav,normal,posit || Mesh # edVessel_0_shell # true # 0 # 0,0,1,0,0.21924,0.97567,0,0,-0.97567,0.21924,0,0,-2.02706,1.78233,0,1 # 495:2496:8.81172:35.58597:4071429:aCav,normal,posit
+  ok    FLOORWORKER the thread's floor (the built core, as the worker runs it) the page's to the bit: 0.021272823126082474 | fingerprint -1085620965:420815 | the page stands on 0.021272823126082474
+  FAIL list:11 Camel-alike
+== list:95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY) (tools/fixtures/test_copies/pc6_skis.json)
+  ok    BUILT built twice: the scene, the export, the floor
+  FAIL  SAVED s1 = s0 (its save opened again saves itself) | energy.vessels: [{"bay":"nose","capacity":144,"along":-0.2736,"lv":0.5268,"rot":0,"form":"deck","dims":{"L":0.336,"W":1.131,"H":0.474,"profile":[1,0.993,0.986,0.969,0.952,0.928,0.905,0.878,0.851]},"finish":null,"hue":null,"tint":null,"fit":"auto"}] -> [{"bay":"nose","capacity":144,"along":-0.2736,"lv":0.5299,"rot":0,"form":"deck","dims":{"L":0.336,"W":1.131,"H":0.474,"profile":[1,0.993,0.986,0.969,0.952,0.928,0.905,0.878,0.851]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+  ok    SAVED opened again: the scene and the floor the session's
+  ok    FLOORWORKER the thread's floor (the built core, as the worker runs it) the page's to the bit: 0.07472846359685614 | fingerprint -1085620965:420815 | the page stands on 0.07472846359685614
+  FAIL list:95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)
+GATE SAMEBITS: FAIL
+
+#### tank
+PASS 8 the still pair is drawn on the field page's aeroplane holding its tank (1980 triangles), 35 views: the tank shows in 2 (out_az90_el8 1 px, out_az270_el8 1 px)
+GATE FLYTANK: PASS
+PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+GATE JOINPARITY: PASS
+  ok   1b a readouts job answers, no error
+  ok   1c its shakedown is the core's own (genShakedown on buildGen), byte for byte (cgX 0.7421588903070208, mass 459.91753442251854)
+  ok   1d its fill litres are the resolved spec's (50)
+  ok   1e its fill shakedown is the core's own, byte for byte
+  ok   1f the page keeps its worker after the readouts answer (workerDead false)
+  ok   2a one answer each way (worker 1, page 1)
+  ok   2b the worker's balance answer is the page's own, every field but the clock (cgX 0.7421588903070208, npX 1.1446550681385013)
+  ok   3 src/core/54_decimate.js meshDecimate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/bench_worker.js benchWorkerBody(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js toksvig(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js dilate(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js mipSteps(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/flown_bake.js wkMain(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packDrawer(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packStack(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/house_tarr.js packBc7(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 src/viewer/render_world.js ROCK_BIAS(): serialised into a worker, reads no renamed global the worker lacks
+  ok   3 tools/_cage_energy.js floorFp(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3 tools/_cage_energy.js readoutCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  ok   3 tools/_cage_energy.js balanceCompute(): serialised into a worker, reads no renamed global the worker lacks (the file's aliases: MathL)
+  FAIL 3z the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 3; 13 in all)
+  ok   4a the same spec asked twice while out: one post, the second waiting (posted 1)
+  ok   4b the answer lands: the waiting request is the spec just answered - not posted again (posted 1, deduped 1)
+  ok   4c the posts are told once (1)
+  ok   4d a newer spec while one is out: asked when the answer lands (posted 3)
+  ok   4e the newest aeroplane's answer lands last (answers #1 #2 #3)
+  ok   4f nothing left out or waiting
+  ok   5a floats on: the same-spec request is posted again, as before (posted 2, deduped 0)
+  ok   6a the first walk builds the soup (102 of 102 triangles, built 1)
+  ok   6b the same objects: the key holds, as before
+  ok   6c the layers made again with the same triangles (new objects, new arrays): the soup stands (built 1, kept 1)
+  ok   6d ...and the obstacle grid on it stands
+  ok   6e it stands under the new objects' key: the next ask is the key's own hit
+  ok   6f the kept soup IS a fresh walk's: n, sheet, key, every double and every tag, byte for byte
+  ok   6g one vertex moved by a micrometre: walked again (built 3)
+  ok   6h a mesh moved by a nanometre (its matrixWorld): walked again
+  ok   6i the layer frame moved by a nanometre: walked again
+  ok   6j the plane's scale changed: walked again
+  ok   6k the same floats read another way (interleaved -> plain, the stride gone): walked again
+  ok   6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)
+GATE TANKTAIL: FAIL
+GATE TANKMOUNT: PASS
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+FLYTANK   PASS   667.6 s
+JOINPARITY PASS   231.5 s
+TANKTAIL  FAIL    23.5 s
+TANKMOUNT PASS   352.4 s
+TANKBAYS  PASS    47.9 s
+BATTERY: FAIL — never deliver red.
+DONE-SUM
