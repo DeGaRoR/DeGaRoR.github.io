@@ -1,2 +1,3 @@
 WORKER-6: SHA 4957055b99b22282dfe288d27eec4a2bb0266846 (want 4957055b99b22282dfe288d27eec4a2bb0266846; claude/ci/ceilgrid-6) start 2026-12-29T01:14:20Z nproc 4 node v22.24.0
 cmd, from the repo root: bash ci/ceilgrid6/run.sh $PWD/ci/ceilgrid-6-out  (it builds - never committed or pushed; node only; GROUNDCEIL timing-scan hits are medians in mm and node-read counts, not time; up to 9000 s straight + the long run_gates copy)
+end 2026-12-29T04:15:12Z; run.sh exit 137
