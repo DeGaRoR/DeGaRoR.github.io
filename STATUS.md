@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-29T13:50:29Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-29T16:52:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 13:50Z tank-diag-7b DONE: both diags ran (no throw); the card-vs-save field lists are in the summary; FREE
-- queue: (empty)
+- running job: poseroll-5 HERE (lowest priority, gap)
+- last progress: 16:52Z poseroll-5 started
+- queue: poseroll-5 (Garage pose_roll_probe, a measure; c8143f97f0; lowest priority; stop by Wed 30 Dec 12:00Z): RUNNING HERE since 16:52Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
