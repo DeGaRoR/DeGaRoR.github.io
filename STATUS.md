@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 02:49Z
+# WORKER-2 status, 2026-12-29 03:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -16,6 +16,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **meshpool-4**, started 13:42Z: DONE (reds: read against master d33acdc92a's base) meshpool-4; JOB meshpool-4; HEAD 0181214da5f5d47b3143885f8ee674bc47721964; node v22.23.5 nproc 4 start 2026-12-28T13:43:00Z; end 2026-12-28T13:58:35Z; COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVERBLOCKS | exit 1 | 9
 - **water-keep-6-on-4d5c**, started 14:11Z: DONE ALL PASS water-keep-6-on-4d5c; JOB water-keep-6-on-4d5c; HEAD ea516e25a0656f416e2862b6791ba4660cbf727d; node v22.23.5 nproc 4 start 2026-12-28T14:12:14Z; end 2026-12-28T14:13:04Z; COMMITHYGIENE | exit 0 | 7 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; WATER | exit 0 | 9 s | GATE WATER: PASS;;
 - **openorder-shard-1b**, started 18:34Z: DONE ALL PASS openorder-shard-1b; JOB openorder-shard-1b; HEAD 4e411d63251c6cf133e1fbfdff831d9aa6b3e0da; node v22.23.5 nproc 4 start 2026-12-28T18:34:43Z; end 2026-12-28T19:29:12Z; COMMITHYGIENE | exit 0 | 8 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; OPENORDER | exit 0 | 3258 s | GATE OPENORDER:
+- **terrainmatch-master-1**, started 03:47Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1279,6 +1280,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:54 DONE t29b-8: REDS T29B 8 DONE 01:53:33: PASS 26 / FAIL 1 / NO VERDICT 0 (run_gates gates; DER; the one red CONTACT (POD PASS here); DERIVED list:107 and list:54 PASS; one pass. deform-obstarm2-3 part 1 (base build + Petrel part a) STARTED
 - 02:25 deform-obstarm2-3 parts 1-2 done: base build rc 0; Petrel part a on the base rc 0, its RESULT 'BROKE UP' (yields 1; read, not judged); cand build rc 0; eqv cand 4/4; round-1 cand vs cand IDENTICAL. Part 3 (COMMITHYGIENE, gates A at --jobs=1, 3 h cap) STARTED
 - 02:49 deform-obstarm2-3 part 3 done: COMMITHYGIENE PASS; gates A (jobs=1): OBSTACLE, TREEHIT, ARMLOAD, RESTCAREFUL, DMGNOSE, HANGAR all PASS (round 1's v2 crash gone). Part 4 (TREECRASH, STANDYIELD) STARTED
+- 03:48 DONE deform-obstarm2-3: FAIL (fails 1): only TREECRASH red (cub/trunk25 and metal/trunk0 moved vs the reference; the Petrel load test BROKE UP, as on the base); round-1 IDENTICAL; gates A all PASS; STANDYIELD PASS. terrainmatch-master-1 STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1287,6 +1289,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-obstarm2 | 03:47 | end | FAIL deform-obstarm2; HEAD 45be04f8db parent 0ed5b8bc17 solver d5e1e45a5e base solver 5631555007 prev c92d9a9391 450 lines; base build rc 0 01:54:44 solver 5631555007; petrel part a on the base rc 0 01:56:38 (read, not judged); cand build rc 0 01:57:08 solver d5e1e45a5e; cmp round-1 cand / cand rc 0 EQV: IDENTICAL (must be IDENTICAL); gates COMMITHYGIENE rc 0 02:25:40; gates A rc 0 02:49:10; gates B rc 1 03:47:15; fails 1; rows 446 / 446 of 446, identical 446, differ 0, errors 0; EQV: IDENTICAL; GATE COMMITHYGIENE: PASS; GATE ARMLOAD: PASS |
 | deform-obstarm | 00:09 | end | FAIL deform-obstarm; HEAD 2d04b3e33a parent 11642f2ba2 solver ea40bea9b0 base solver 5631555007; base build rc 0 21:19:15 solver 5631555007; cand build rc 0 21:50:46 solver ea40bea9b0; cmp base/cand rc 1 EQV: DIFFER; cmp base/control rc 0 EQV: IDENTICAL (must be IDENTICAL); cmp cand/mutant rc 1 EQV: DIFFER (must be DIFFER); gates A rc 1 23:14:25; gates B rc 1 00:09:11; fails 3; rows 446 / 446 of 446, identical 441, differ 5, errors 0; EQV: DIFFER; rows 446 / 446 of 446, identical 446, differ 0, errors 0; EQV: IDENTICAL |
 | surf3-2 | 21:18 | end | A 8d9588650a4a59c2e40a8e59d3941838171ee1c2; COMMITHYGIENE exit 0; COMMITHYGIENE PASS     5.7 s; B ddd254ac360a407a7803cd95561cfe59a7fbacbd; build A exit 0; build B exit 0; probe ERROR RangeError: Maximum call stack size exceeded mut null /  / edits; probe ERROR RangeError: Maximum call stack size exceeded mut null /  / edits; PROBE exit 2 (0 = SAME); ERROR A: RangeError: Maximum call stack size exceeded B: RangeError: Maximum call stack size exceeded; NEG cut: doctored + marker cut; NEG cut exit 1 (0 = CAUGHT); node:fs:560; Error: ENOENT: no such file or directory, open '/workspace/s32/out-sur |
 | surfid-5 | 08:21 | end | A e6c91b54bdb7f2c4251635924dce8129dc1bafd5  FLYDIY_GROUND_RASTER=unset; COMMITHYGIENE exit 0; COMMITHYGIENE PASS     7.6 s; B f307ca888b682fc253dfd591af3c0f96196cce99; build A exit 0; build B exit 0; mr_probe maxrect=default mut=null / ISL 24000 rects (0 inf) 132255300 reads, bad 0 / WORLD 4000 rects (0 inf) 18210171 reads, bad 0; mr_probe maxrect=old mut=null / ISL 24000 rects (0 inf) 132255300 reads, bad 97 worst 5.68e-14 m / WORLD 4000 rects (0 inf) 18210171 reads, bad 0; MR exit 0; MR ISL: OK - 24000 rectangles (0 no ceiling), 132255300 reads; ground over the NEW ceiling: 0; over the OLD:  |
