@@ -7,9 +7,9 @@
 // (obstarm-1: the same bits every second, tw_ski 93 % armed -> 3.6 %, HOME 34 % -> 0, w20 17.5 % -> 0). This gate holds the edges,
 // on a flat strip with obstacles placed by hand, every case flown twice on the same core: the rule, and params.obstArmOld (the old
 // rule: any record arms - the control).
-//   1 A C172 STANDING with a car 8 m abeam (in the list, out of reach): the same bits as the old rule, 0 frames in reach (the old: all),
-//     armed as with no car at all
-//   2 A DC-3 STANDING with a car 16.5 m abeam (its half span ~14.5 m: in the list, out of reach): 0 frames in reach
+//   1 A C172 STANDING with a car abeam, alongside, its flank 1.5 m past the reach (in the list, out of reach; the gap printed): 0 frames
+//     in reach (the old: all), the same bits as with no car, armed as with no car (the old rule's bits may differ, as in 2, by name)
+//   2 A DC-3 STANDING with a car abeam the same way (its half span ~14.5 m: in the list, out of reach): 0 frames in reach
 //     and the same bits as with no car (the old rule armed every frame and so ended the spawn grace: its bits may differ, by name,
 //     with the first frame they do)
 //   3 THE NARROW HANGAR (A0's row 8): a C172 taxiing out of a hangar 0.3 m wider than its span to a side - every frame within reach
@@ -51,7 +51,10 @@ function hangar(W, cx, cz, fx, fz, wIn, dIn) {
   const shape = C.OBSTACLES.rasterise(pos, idx, 0.1);
   return W.obstacles.add({ x: cx, z: cz, yaw: 0, y0: 0, shape, tag: 'hangar' });
 }
-const car = (W, x, z, fx, fz) => W.obstacles.add({ x, z, yaw: -Math.atan2(fz, fx), y0: 0, shape: C.OBSTACLES.box(4.5, 1.8, 1.6, C.OBSTACLES.VEHICLE_CELL), tag: 'car' });
+// a car ALONGSIDE the heading (fx, fz): box() puts its length L on local z and its width W on local x, and penetration's local x
+// runs along (c, -s) = (cos yaw, -sin yaw) - so local x across, (-fz, fx), is yaw = -atan2(fx, -fz): its 0.9 m flank faces abeam
+// (obstarmgate-2 had it turned across, its end 2.25 m from its centre: Deform, 29 Dec)
+const car = (W, x, z, fx, fz) => W.obstacles.add({ x, z, yaw: -Math.atan2(fx, -fz), y0: 0, shape: C.OBSTACLES.box(4.5, 1.8, 1.6, C.OBSTACLES.VEHICLE_CELL), tag: 'car' });
 // the airframe's extent about its CG: along the heading (front / back) and across (half span)
 const extent = (sim, fx, fz) => { const g = sim.cgPos(); let fw = -1e9, bk = 1e9, sp = 0;
   for (let i = 0; i < sim.n; i++) { const dx = sim.p[i*3] - g[0], dz = sim.p[i*3+2] - g[2], a = dx * fx + dz * fz, b = -dx * fz + dz * fx;
@@ -90,19 +93,32 @@ const sameToBreak = (A, B) => { if (A.fb < 0 && B.fb < 0) return sameAll(A, B); 
 const said = (A, B) => `in reach ${A.near} / ${B.near}, armed ${A.armed} / ${B.armed} (rule / old), yields ${A.y} / ${B.y}, breaks ${A.b} / ${B.b}${A.fb >= 0 || B.fb >= 0 ? ', first break frame ' + A.fb + ' / ' + B.fb : ''}`;
 const both = (spec, setup, N) => [fly(spec, {}, setup, N), fly(spec, OLD, setup, N)];
 
-// 1 the C172 standing, a car 8 m abeam
-const abeam = d => (W, sim, fx, fz) => { const e = extent(sim, fx, fz); car(W, e.g[0] - fz * d, e.g[2] + fx * d, fx, fz); Object.assign(sim.ctl, { thr: 0, brake: 1 }); };
+// 1 the C172 standing, a car abeam, its near flank 1.5 m outside the reach (half span + 1 m margin): the centre at half span + 1 + 0.9 + 1.5
+// gap: the car footprint's plan box (its 4 corners) to the frame box (the nodes' extent + 1 + 2 vmax / 60), in metres - out of reach > 0
+const gapOf = (sim, cx, cz, fx, fz) => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, v2 = 0, a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+  for (let i = 0; i < sim.n; i++) { const x = sim.p[i*3], z = sim.p[i*3+2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z;
+    const s2 = sim.v[i*3] ** 2 + sim.v[i*3+1] ** 2 + sim.v[i*3+2] ** 2; if (s2 > v2) v2 = s2; }
+  const mg = 1 + 2 * Math.sqrt(v2) / 60; x0 -= mg; x1 += mg; z0 -= mg; z1 += mg;
+  for (const [a, b] of [[2.25, 0.9], [2.25, -0.9], [-2.25, 0.9], [-2.25, -0.9]]) { const x = cx + a * fx - b * fz, z = cz + a * fz + b * fx;
+    if (x < a0) a0 = x; if (x > a1) a1 = x; if (z < b0) b0 = z; if (z > b1) b1 = z; }
+  const gx = Math.max(a0 - x1, x0 - a1, 0), gz = Math.max(b0 - z1, z0 - b1, 0); return Math.hypot(gx, gz); };
+const abeam = (W, sim, fx, fz) => { const e = extent(sim, fx, fz), d = e.sp + 1 + 0.9 + 1.5, cx = e.g[0] - fz * d, cz = e.g[2] + fx * d;
+  car(W, cx, cz, fx, fz); Object.assign(sim.ctl, { thr: 0, brake: 1 }); return { d, gap: gapOf(sim, cx, cz, fx, fz) }; };
+// the first 30-frame window whose hash differs between A and B (null: the same to the end) - the old rule's own effect on a car out of
+// reach, printed by name: a record in its list armed the frame, which ends the spawn grace (armFrame: armX ends it)
+const oldAt = (A, B) => { const k = A.tr.findIndex((h, i) => h !== B.tr[i]); return k < 0 ? (A.end === B.end ? null : A.tr.length * 30) : (k + 1) * 30; };
 const noCar = (W, sim) => { Object.assign(sim.ctl, { thr: 0, brake: 1 }); };
-{ const [A, B] = both(C172, abeam(8), 600), Z = fly(C172, {}, noCar, 600);
-  verdict(sameAll(A, B) && A.near === 0 && B.near > 500 && A.armed === Z.armed, `1 a C172 standing, a car 8 m abeam, 600 frames: ${sameAll(A, B) ? 'the same bits' : 'DIFFER'} as the old rule; ${said(A, B)}; armed with no car ${Z.armed} (the car adds ${A.armed - Z.armed})`);
+{ const [A, B] = both(C172, abeam, 600), Z = fly(C172, {}, noCar, 600);
+  const at = oldAt(A, B);
+  verdict(A.S.gap > 0.5 && sameAll(A, Z) && A.near === 0 && B.near > 500 && A.armed === Z.armed, `1 a C172 standing, a car abeam at ${A.S.d.toFixed(1)} m (its nearest point ${A.S.gap.toFixed(2)} m outside the reach), 600 frames: ${sameAll(A, Z) ? 'the same bits as with no car' : 'DIFFERS from no car'}; ${said(A, B)}; no car: armed ${Z.armed}; the old rule's bits ${at === null ? 'the same' : 'differ by frame ' + at + ' (its list arming ended the spawn grace: its ' + B.y + ' yields)'}`);
   console.log(`     (1: ms a step ${A.ms} / ${B.ms}, rule / old)`); }
 // 2 the DC-3 standing, a car 16.5 m abeam
-{ const [A, B] = both(DC3, abeam(16.5), 600), Z = fly(DC3, {}, noCar, 600);
+{ const [A, B] = both(DC3, abeam, 600), Z = fly(DC3, {}, noCar, 600);
   // (the rule must fly the DC-3 as if the car were not there - the same bits as no car; the OLD rule may differ, by name: a record in
   //  its list armed the frame, which ends the spawn grace (armFrame: armX ends it) - the old rule's own effect, printed with the
   //  first 30-frame window whose hash differs)
-  const k = A.tr.findIndex((h, i) => h !== B.tr[i]), at = k < 0 ? (A.end === B.end ? null : 600) : (k + 1) * 30;
-  verdict(sameAll(A, Z) && A.near === 0 && A.b === 0 && B.near > 500, `2 a DC-3 standing, a car 16.5 m abeam (half span ${A.ext.sp.toFixed(1)} m), 600 frames: ${sameAll(A, Z) ? 'the same bits as with no car' : 'DIFFERS from no car'}; ${said(A, B)}; no car: armed ${Z.armed}, yields ${Z.y}; the old rule's bits ${at === null ? 'the same' : 'differ by frame ' + at + ' (its list arming ended the spawn grace: its ' + B.y + ' yields)'}`); }
+  const at = oldAt(A, B);
+  verdict(A.S.gap > 0.5 && sameAll(A, Z) && A.near === 0 && A.b === 0 && B.near > 500, `2 a DC-3 standing, a car abeam at ${A.S.d.toFixed(1)} m (half span ${A.ext.sp.toFixed(1)} m; its nearest point ${A.S.gap.toFixed(2)} m outside the reach), 600 frames: ${sameAll(A, Z) ? 'the same bits as with no car' : 'DIFFERS from no car'}; ${said(A, B)}; no car: armed ${Z.armed}, yields ${Z.y}; the old rule's bits ${at === null ? 'the same' : 'differ by frame ' + at + ' (its list arming ended the spawn grace: its ' + B.y + ' yields)'}`); }
 // 3 / 4 out of a hangar: the C172 inside, its nose 0.5 m inside the door, the hangar `side` m wider than the span a side and 1 m deeper
 // than the airframe behind it; a third of the throttle, the brake off, 1200 frames
 const outOf = side => (W, sim, fx, fz) => { const e = extent(sim, fx, fz), wIn = 2 * (e.sp + side), dIn = e.fw - e.bk + 1.5;
