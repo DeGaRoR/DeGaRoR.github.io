@@ -1,0 +1,5 @@
+water-prem-2n (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci/water-prem-2n b1aac242018afd4a8e66d417f8554121c9df3cd6, HEAD b1aac242018afd4a8e66d417f8554121c9df3cd6
+start 2026-12-29T02:13:17Z; nproc 4; node v22.24.0
+command (repo root): bash ci/water-prem-2n/run.sh "$PWD/out-water-prem-2n"
+all 11 gates and the node --check extra node-only; the repo is a full clone (no deepen needed)
