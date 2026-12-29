@@ -31,3 +31,7 @@ GARAGERES PASS   124.4 s
 GATE HANDBOOK: PASS
 HANDBOOK  PASS    34.4 s
 == line 9 start 04:35:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HONESTY
+   line 9 exit 0 04:37:27
+GATE HONESTY: PASS
+HONESTY   PASS   126.1 s
+== line 10 start 04:37:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
