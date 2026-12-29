@@ -1,0 +1,4 @@
+# master: world 9326 ms, raster true, CEILGRID=(on), arming the tree's own
+master w8 stand: step 7.15 / 7.81 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 4450.2,208.5,-16190.0
+master w8 taxi: step 8.14 / 8.26 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 4445.7,208.5,-16184.9
+# master: 33591 ms

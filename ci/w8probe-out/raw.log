@@ -1,0 +1,80 @@
+# master: world 8913 ms, raster true, CEILGRID=(on), arming the tree's own
+master w8 stand: step 7.36 / 8.00 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 4450.2,208.5,-16190.0
+master w8 taxi: step 8.03 / 8.22 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 4445.7,208.5,-16184.9
+master w1 stand: step 4.81 / 5.10 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 2668.9,195.0,-15907.8
+master w1 taxi: step 5.97 / 6.05 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 2675.8,195.0,-15911.7
+master w20 stand: step 6.59 / 6.85 ms (median / mean) | careful 0/300 (0 %) | ground reads 672 a step | in reach - | cells - | records - | breaks 0 | cg -8438.0,40.0,-19266.0
+master w20 taxi: step 7.95 / 7.88 ms (median / mean) | careful 0/600 (0 %) | ground reads 1132 a step | in reach - | cells - | records - | breaks 0 | cg -8461.9,39.1,-19237.4
+# master: 54405 ms
+# base: world 8893 ms, raster true, CEILGRID=0, arming OLD (params.obstArmOld)
+base w8 stand: step 7.08 / 7.51 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 4450.2,208.5,-16190.0
+base w8 taxi: step 8.17 / 8.59 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 4445.7,208.5,-16184.9
+base w1 stand: step 5.14 / 5.48 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 2668.9,195.0,-15907.8
+base w1 taxi: step 5.89 / 5.99 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 2675.8,195.0,-15911.7
+base w20 stand: step 6.42 / 6.62 ms (median / mean) | careful 0/300 (0 %) | ground reads 672 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg -8438.0,40.0,-19266.0
+base w20 taxi: step 7.67 / 7.59 ms (median / mean) | careful 0/600 (0 %) | ground reads 1132 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg -8461.9,39.1,-19237.4
+# base: 54676 ms
+# +obstarm: world 8663 ms, raster true, CEILGRID=0, arming the tree's own
++obstarm w8 stand: step 7.45 / 7.96 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 4450.2,208.5,-16190.0
++obstarm w8 taxi: step 7.21 / 7.44 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 4445.7,208.5,-16184.9
++obstarm w1 stand: step 5.07 / 5.37 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 2668.9,195.0,-15907.8
++obstarm w1 taxi: step 6.03 / 6.16 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 2675.8,195.0,-15911.7
++obstarm w20 stand: step 6.71 / 6.90 ms (median / mean) | careful 0/300 (0 %) | ground reads 672 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg -8438.0,40.0,-19266.0
++obstarm w20 taxi: step 7.91 / 7.79 ms (median / mean) | careful 0/600 (0 %) | ground reads 1132 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg -8461.9,39.1,-19237.4
+# +obstarm: 44127 ms
+# +ceilgrid: world 8942 ms, raster true, CEILGRID=(on), arming OLD (params.obstArmOld)
++ceilgrid w8 stand: step 7.27 / 7.97 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 4450.2,208.5,-16190.0
++ceilgrid w8 taxi: step 8.10 / 8.30 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 4445.7,208.5,-16184.9
++ceilgrid w1 stand: step 5.02 / 5.38 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 2668.9,195.0,-15907.8
++ceilgrid w1 taxi: step 6.05 / 6.17 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 2675.8,195.0,-15911.7
++ceilgrid w20 stand: step 6.64 / 6.90 ms (median / mean) | careful 0/300 (0 %) | ground reads 672 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg -8438.0,40.0,-19266.0
++ceilgrid w20 taxi: step 7.78 / 7.69 ms (median / mean) | careful 0/600 (0 %) | ground reads 539 a step | in reach 0/600 | cells 15.1 | records - | breaks 0 | cg -8461.9,39.1,-19237.4
+# +ceilgrid: 45757 ms
+# both: world 8871 ms, raster true, CEILGRID=(on), arming the tree's own
+both w8 stand: step 7.50 / 8.07 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 4450.2,208.5,-16190.0
+both w8 taxi: step 8.21 / 8.44 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 4445.7,208.5,-16184.9
+both w1 stand: step 4.98 / 5.22 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 2668.9,195.0,-15907.8
+both w1 taxi: step 6.04 / 6.17 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 2675.8,195.0,-15911.7
+both w20 stand: step 6.58 / 6.78 ms (median / mean) | careful 0/300 (0 %) | ground reads 672 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg -8438.0,40.0,-19266.0
+both w20 taxi: step 7.75 / 7.66 ms (median / mean) | careful 0/600 (0 %) | ground reads 539 a step | in reach 0/600 | cells 15.1 | records - | breaks 0 | cg -8461.9,39.1,-19237.4
+# both: 45526 ms
+# master: world 8724 ms, raster true, CEILGRID=(on), arming the tree's own
+master w8 stand: step 6.49 / 7.21 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 4450.2,208.5,-16190.0
+master w8 taxi: step 8.02 / 7.95 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 4445.7,208.5,-16184.9
+master w1 stand: step 5.09 / 5.39 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 2668.9,195.0,-15907.8
+master w1 taxi: step 6.14 / 6.21 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 2675.8,195.0,-15911.7
+master w20 stand: step 6.53 / 6.67 ms (median / mean) | careful 0/300 (0 %) | ground reads 672 a step | in reach - | cells - | records - | breaks 0 | cg -8438.0,40.0,-19266.0
+master w20 taxi: step 7.75 / 7.76 ms (median / mean) | careful 0/600 (0 %) | ground reads 1132 a step | in reach - | cells - | records - | breaks 0 | cg -8461.9,39.1,-19237.4
+# master: 44305 ms
+# base: world 8793 ms, raster true, CEILGRID=0, arming OLD (params.obstArmOld)
+base w8 stand: step 7.21 / 7.89 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 4450.2,208.5,-16190.0
+base w8 taxi: step 8.00 / 8.21 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 4445.7,208.5,-16184.9
+base w1 stand: step 4.85 / 5.20 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 2668.9,195.0,-15907.8
+base w1 taxi: step 5.81 / 5.91 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 2675.8,195.0,-15911.7
+base w20 stand: step 6.18 / 6.34 ms (median / mean) | careful 0/300 (0 %) | ground reads 672 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg -8438.0,40.0,-19266.0
+base w20 taxi: step 7.38 / 7.32 ms (median / mean) | careful 0/600 (0 %) | ground reads 1132 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg -8461.9,39.1,-19237.4
+# base: 44251 ms
+# +obstarm: world 8747 ms, raster true, CEILGRID=0, arming the tree's own
++obstarm w8 stand: step 7.33 / 8.27 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 4450.2,208.5,-16190.0
++obstarm w8 taxi: step 7.84 / 7.80 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 4445.7,208.5,-16184.9
++obstarm w1 stand: step 4.95 / 5.32 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 2668.9,195.0,-15907.8
++obstarm w1 taxi: step 6.07 / 6.20 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 2675.8,195.0,-15911.7
++obstarm w20 stand: step 6.86 / 7.24 ms (median / mean) | careful 0/300 (0 %) | ground reads 672 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg -8438.0,40.0,-19266.0
++obstarm w20 taxi: step 6.57 / 6.85 ms (median / mean) | careful 0/600 (0 %) | ground reads 1132 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg -8461.9,39.1,-19237.4
+# +obstarm: 44674 ms
+# +ceilgrid: world 8692 ms, raster true, CEILGRID=(on), arming OLD (params.obstArmOld)
++ceilgrid w8 stand: step 7.24 / 7.93 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 4450.2,208.5,-16190.0
++ceilgrid w8 taxi: step 7.80 / 7.92 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 4445.7,208.5,-16184.9
++ceilgrid w1 stand: step 4.94 / 5.24 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 2668.9,195.0,-15907.8
++ceilgrid w1 taxi: step 5.94 / 5.98 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 2675.8,195.0,-15911.7
++ceilgrid w20 stand: step 6.76 / 7.00 ms (median / mean) | careful 0/300 (0 %) | ground reads 672 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg -8438.0,40.0,-19266.0
++ceilgrid w20 taxi: step 7.40 / 7.27 ms (median / mean) | careful 0/600 (0 %) | ground reads 539 a step | in reach 0/600 | cells 15.1 | records - | breaks 0 | cg -8461.9,39.1,-19237.4
+# +ceilgrid: 44009 ms
+# both: world 8440 ms, raster true, CEILGRID=(on), arming the tree's own
+both w8 stand: step 7.53 / 8.23 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 4450.2,208.5,-16190.0
+both w8 taxi: step 8.02 / 8.23 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 4445.7,208.5,-16184.9
+both w1 stand: step 4.93 / 5.27 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg 2668.9,195.0,-15907.8
+both w1 taxi: step 5.93 / 5.95 ms (median / mean) | careful 0/600 (0 %) | ground reads 405 a step | in reach 0/600 | cells 0.0 | records - | breaks 0 | cg 2675.8,195.0,-15911.7
+both w20 stand: step 6.49 / 6.28 ms (median / mean) | careful 0/300 (0 %) | ground reads 672 a step | in reach 0/300 | cells 0.0 | records - | breaks 0 | cg -8438.0,40.0,-19266.0
+both w20 taxi: step 7.80 / 7.70 ms (median / mean) | careful 0/600 (0 %) | ground reads 539 a step | in reach 0/600 | cells 15.1 | records - | breaks 0 | cg -8461.9,39.1,-19237.4
+# both: 44571 ms

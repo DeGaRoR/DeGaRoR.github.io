@@ -1,1 +1,2 @@
 RUNNING w8probe-1: started 06:01 UTC on 7f72eeba9d976c10c5c29aaa5bae04c91aef367f (HEAD checked)
+-- WORKER-2: HEAD 7f72eeba9d976c10c5c29aaa5bae04c91aef367f (checked = 7f72eeba9d976c10c5c29aaa5bae04c91aef367f); from the repo root in a fresh env -i shell; end 2026-12-29T06:11:14Z
