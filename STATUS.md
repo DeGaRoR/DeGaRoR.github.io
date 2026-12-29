@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T01:06:52Z (UTC)
+- updated: 2026-12-29T01:13:29Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: obstarmgate-1 (alone)
-- last progress: 2026-12-29T01:06:52Z t29b-3 ended; obstarmgate-1 starts
+- running: obstarmgate-2 (alone)
+- last progress: 2026-12-29T01:13:29Z t29b-3 DONE: PASS 52 / FAIL 4 (c28-3's 4 reds) / NV 0, DERIVED 7/7, on claude/ci-results-t29b-count @70aec58b
 
 ## Queue (in order)
 RUNNING: t29b-3 (3da136bf9, A0's release count, ~3.2 h; line 4 at 22:59Z) -> obstarmgate-1 (4251f04f5, ~15 min) -> ceilgrid-6 (4957055b9, up to 9000 s + long run_gates) -> t29b-11 (16 of 37 gates; 21 browser/timing not run) -> then HOLDING.
@@ -179,6 +179,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - contact-master-1 (* A0 REDS, control for ws794-1n): DONE 21:1xZ 28 Dec on 6b3a5bb2f (master 4d5ce1961a): COMMITHYGIENE PASS, build 0, CONTACT FAIL on MASTER (7 rows: Jolene strip gravel/grass p5 -10.2/-11.4 mm, Jolene apron edge 797>749, apron side 2050>1977, grass edge 100>20, 02/20's band 11449 of 38764, w5 stock tyres) -> claude/ci-results-contact-master-1
 - planes-flexbis-4 (* A0 REDS, WS-783/786): DONE 21:29Z 28 Dec on a411261b2 (12 points; restarted after my runner removed its worktree at 20:31Z): DESIGNCHECK boom 2.8 mm ok up to 8415e5e55f, 4.2/4.1 mm FAIL from 20d19379d8 on; WINGFLEX NO VERDICT at all 12 (_wingflex_check.js not in those trees) -> claude/ci-results-planes-flexbis-4, NOTES file
 - bootlift-trace (* A0 REDS for Garage-phone, WS-790): CUT 21:42Z 28 Dec on be21799aa (the job's timeout 1500 s; NO VERDICT): '--only=hard' is not read by the check (it wants '--only hard'), so every row ran; the hard row FAIL with its trace: stuck on 'settle' from 4 s to 16.2 s -> claude/ci-results-bootlift-trace
+- t29b-3 (* A0 REDS, the release count, list 3): DONE 01:04Z 29 Dec on 3da136bf9: PASS 52 / FAIL 4 (DMGGEAR, DMGCLUSTERS, MISSIONFEAS 2, FLOATSCLASSIC-WATER = c28-3's, less SCENERYED) / NO VERDICT 0; DERIVED 7/7 PASS -> claude/ci-results-t29b-count ci/t29b-3-out/ (summary + line logs only; pushes rejected 21:49-00:54Z on the shared branch, then published on its tip)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
