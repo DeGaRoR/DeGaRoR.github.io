@@ -7,4 +7,6 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 DEPOSITCOST | exit 1 | 5 s | GATE DEPOSITCOST: FAIL (2);
 MUDCOAT | exit 0 | 5 s | GATE MUDCOAT: PASS;
+MUDDEPOSIT | exit 0 | 73 s | GATE MUDDEPOSIT: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 == FAIL rows, word for word
