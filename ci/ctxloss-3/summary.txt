@@ -1,0 +1,1 @@
+RUNNING ctxloss-3 (started 04:29:02): claude/garage-ctxloss-data-1 8fdbf67b4, bash ci/ctxloss/run.sh "/workspace/wt-job-ctxloss-3/out-ctxloss-3" as written, from the repo root, alone (one lane); out-ctxloss-3/ copied to ci/ctxloss-3-out/ (PNGs and JSONs included) and pushed after every gate
