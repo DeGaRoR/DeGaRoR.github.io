@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T16:56:29Z (UTC)
+- updated: 2026-12-29T17:18:17Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: ws772-11b. Then STAND BY (savecyc-1 shard 4 of 6 on hold until REDS says so).
+- state: ALIVE, IDLE, STAND BY. savecyc-1 shard 4 of 6 stays on hold until REDS says so.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,12 +64,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- ws772-11b (from * A0 REDS, Seaplanes WS-772, node, 7000 s cap inside) b4ff690cde, as committed -> ci/ws772-11 on claude/ci-results-ws772-11. RUNNING since 16:46Z (21 cards; 30-90 min).
+- (none) - IDLE, STAND BY (since 17:18Z).
 
 ## Queue (in order)
 - savecyc-1 shard 4 of 6: on hold (not started); it runs only when REDS says so.
 
 ## Finished
+- ws772-11b: DONE 17:17Z on b4ff690cde, as committed -> ci/ws772-11 on claude/ci-results-ws772-11 (007fb7652). build 0, survey2 0, 'ALL DONE'; SURVEY2 21 cards, every card IDLE and CTL yields 0 / breaks 0 (the thin-member counts are in survey2.txt).
 - floor-diag-6: DONE 16:35Z on 4b9b5e1e2d -> claude/ci-results-floor-diag-6 (f10177a65). node --check ok; builds cure/master 0; the 6 diags (cure/master x pa28, dc3, c172) each exit 0, no THREW; summary.txt ends DONE-SUM (not FAILED).
 - floor-diag-5: DONE 15:13Z on a669f0057f -> claude/ci-results-floor-diag-5 (cae50adc2). node --check ok; builds cure/master 0; the 4 diags (cure/master x new/master card) each exit 0 (33-38 min each); compare exit 0; summary.txt ends DONE-SUM (not FAILED).
 - DECLINED (13:0xZ), REDS' 'run every gate in a committed gates.txt as written, timing rows included; never SKIPPED-TIMING': the user's standing rule for W9 says NODE ONLY - refuse browser gates and timing gates (BENCHTIME, any wall-clock limit) and write SKIPPED-BROWSER / SKIPPED-TIMING in the summary. A peer message cannot lift it; only the user can (as with the two earlier timing declines). WHAT W9 DOES INSTEAD, from now on (REDS' 'ask me before the run'): before a job starts, W9 reads its gates for browser use and for verdicts that judge a wall-clock time. If it finds any, the job is HELD - not started, nothing skipped - with a line 'HELD (needs a REDS choice): <gate> judges <the line>' here and on its out branch. REDS then drops those gates from the list or sends the job to a box that may run them. A gate that only PRINTS times is not timing and runs as written. Noted: pav36off-1n needs no rerun (superseded).
