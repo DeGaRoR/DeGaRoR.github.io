@@ -1,0 +1,1 @@
+job ws808-programs-dec16 (* A0 REDS); ref 74183b7cf60f6fde31953ddafb218cb430c28201 (claude/garage-ws808-programs-dec16); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/ws808-programs/run.sh ci/ws808-programs-dec16-out (read first, node only); one lane; WORKER-7 start 2026-12-29T04:16:55Z
