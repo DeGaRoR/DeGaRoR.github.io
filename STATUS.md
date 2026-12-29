@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T11:17:17Z (UTC)
+- updated: 2026-12-29T11:56:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - wallguard-p2 (from * Planes · fleet fixes): RUNNING since 11:1xZ; then wallmirror-2 -> ws546-1
-- last progress: 11:17Z: surf3c-1 DONE @ 63827514e on claude/ci-results-surf3c-1-w8 (PROBE SAME, TRAJ 8/8 IDENTICAL, NEGs NO VERDICT (script bug), gates 13 PASS / TAXICLEAR, TOW FAIL on A and B alike); wallguard-p2 running
-- queue: 1. wallguard-p2 (from * Planes · fleet fixes): RUNNING since 11:1xZ (claude/ci-input-wallguard-2 7af72b54c; bash ci_input/wallguard/job.sh); out claude/ci-results-wallguard-p2 (a rerun from the start: the 09:1xZ start was stopped by W8 within ~1 min)
-2. wallmirror-2 -> 3. ws546-1 (waiter chain, each starts when the one before ends)
+- running job: - ws546-1 (r2): RUNNING since 11:5xZ; then the queue is empty (3 held)
+- last progress: 11:56Z: wallguard-p2 DONE @ 600a15d6f (DMGWALL, DMGSKIN FAIL; DMGSKINGPU PASS), wallmirror-2 DONE @ 0eec8ded8; ws546-1 running
+- queue: 1. ws546-1 (r2, from * Planes): RUNNING since 11:5xZ (build, then APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS --jobs=1; reds re-run on the base); the last job in W8's queue
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -170,6 +169,8 @@ Held: ws6352-1, ws632-6, probematch-1
 - surf3c-1 (from * A0 REDS; dropped to W3 at 09:0xZ after it had started, so finished per A0) DONE 11:1xZ @ 63827514e on claude/ci-results-surf3c-1-w8 (ci/surf3c-1-w8-out/; W3's branch claude/ci-results-surf3c-1 untouched), A e8ed0199e vs B d8be8ec11: builds 0/0; COMMITHYGIENE PASS; PROBE SAME (0 of 2961298 answers differ); NEG cut and NEG cache NO VERDICT (run.sh line 23 passes FLYDIY_STALE_OK=1 through "${@:3}" as a command: "command not found", so the doctored probe never ran - the script's own bug, not edited); TRAJ IDENTICAL 8 of 8; PROFILE (INFO) w8 11.29 A / 10.30 B ms a step, w1 7.28 / 7.13; gates on A (15; SCENERYED, DUST, TRAILER SKIPPED-TIMING): 13 PASS, TAXICLEAR FAIL and TOW FAIL, both red on B with the same rows (TAXICLEAR: footprint rows for list:128/129/131, 49 of 52 cards, rows for cards not shown; TOW: ALTIPORT landed off Glider Field, PERF 8.185 vs 4.157 ms A / 9.706 vs 4.062 ms B - a relative timing, box-dependent at --jobs=2)
 - c1delta-i (from * A0 REDS, BRUTUS-5 candidate 1 delta) DONE 09:0xZ @ df28eece2 on 2fc769373 (b65578381): COMMITHYGIENE PASS, build 0, extra 0; GATE TOW FAIL (its 3 shards: 1 FAIL, 2 PASS) - the one red row, word for word: 'FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (...); landed OFF it 334 m in, ...' (the summary's FAIL-row grep missed it: no indent; it is in gates/TOW.log line 9)
 - (W8 slip 09:1xZ: stopping surf3c's waiter also released wallguard-p2, which started beside surf3c's flights; W8 stopped its own wallguard-p2 tree within ~1 min (it had pushed only 'RUNNING' @ 354549bd2) and re-armed it after surf3c; it reruns from the start)
+- wallguard-p2 (from * Planes · fleet fixes) DONE 11:50Z @ 600a15d6f on claude/ci-input-wallguard-2 7af72b54c: steps sized / unsized / wallmirror trunk-2.5 / trunk-0 / gates all exit 0; wallride-1 noride: cm over the gate limit 16/24 (DOOR-PAD-OUT 16/24), ride: the leak near 0 (see summary); gates DMGWALL FAIL, DMGSKINGPU PASS, DMGSKIN FAIL
+- wallmirror-2 (from * Planes · fleet fixes) DONE 11:52Z @ 0eec8ded8 on claude/ci-input-wallmirror-2 0c1610dc0: sized and unsized (WM_CASES=trunk-0) build 0, study 0; both mirrorMax 1.131 mm over 95200 (past 0.1 mm 1112, past 1 mm 6) - sized = unsized
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
