@@ -10,6 +10,10 @@
 //      world not drawn; one button reloads, the work saved first; a lighter preset one step down is offered beside it. The one
 //      page that is made whole, the phone's garage (GATE CTXRESTORE), still loses it on the restore. A rig sees no message.
 //      Negative control: the same page with the old restore line, where the message goes away over the broken world.
+//      WS-824 (A0 29 Dec, a weak phone lost its graphics in a test flight): on a phone's test flight the message says "This flight
+//      ends here. Reload and fly again." and its button stores the flight's intent again (profile.js flyAgain) before the
+//      reload, so the reload comes back on the test field with the same aeroplane; a reload without the press still goes to the
+//      garage (no loop). Held on profile.js itself in a vm too.
 // Usage: node tools/_glloss_check.js      (seconds; exit 1 on a failure)
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -48,7 +52,7 @@ function msgPage(o) {
   const ss = o.ss || {}; let every = null; w.sessionStorage = { getItem: k => (k in ss ? ss[k] : null), setItem: (k, v) => { ss[k] = String(v); }, removeItem: k => { delete ss[k]; } }; w.setInterval = f => { every = f; return 1; };
   w.window = w; let code = src('src/viewer/welcome.js'); if (o.edit) { const c2 = o.edit(code); if (c2 === code) throw Error('the negative control changed nothing'); code = c2; }
   vm.runInNewContext(code, Object.assign({ window: w, Promise, Date, JSON, URL }, w));
-  Object.assign(w, { BOOT: { state: o.loading ? 'loading' : 'gone' }, FLIGHT_PROBE: {}, WORLD: o.noWorld ? null : {}, GFX: { get: () => ({ preset: o.preset || 'retro', build: 'gamer' }) }, PROFILE: { is: (k, v) => k === 'room' && v === 'studio' && !!o.phone },
+  Object.assign(w, { BOOT: { state: o.loading ? 'loading' : 'gone' }, FLIGHT_PROBE: {}, WORLD: o.noWorld ? null : {}, GFX: { get: () => ({ preset: o.preset || 'retro', build: 'gamer' }) }, PROFILE: { is: (k, v) => k === 'room' && v === 'studio' && !!o.phone, flight: o.flight ? { card: { alt: 120, V: 30 } } : null, flyAgain: () => { log.push('again'); return true; } },
     FLYDIY_HOLDS: () => ({ inGarage: !!o.garage }), FLYDIY_UI_HOLD: on => log.push('draw ' + (on ? 'held' : 'on')), UPDATE_NOW: { saveAll: () => log.push('saved') } });
   const all = () => { const out = [], walk = x => { out.push(x); (x.children || []).forEach(walk); }; walk(body); return out; };
   return { w, log, ss, pause, top: () => +(byId.welcome ? byId.welcome.style.zIndex : 0), beat: () => every && every(), fire: k => (L[k] || []).forEach(f => f({ target: cv })), text: () => (byId.welcome ? byId.welcome.textContent : null), btn: c => all().filter(x => x.tagName === 'button' && x.className.split(' ').includes(c)) };
@@ -112,6 +116,21 @@ const tick = () => new Promise(r => setImmediate(r));
     const O = msgPage({ ss: { 'flydiy.gl.at': String(Date.now() - 16 * 60e3) } }); O.fire('webglcontextlost'); ok(O.btn('wplay')[0].textContent === 'Reload the game', '2r a loss 16 minutes ago is not "again"'); }
   { const S = msgPage(); let r = { name: 'x', bytes: 1 }; S.w.FLIGHT_REC = { save: () => { S.log.push('log'); return Promise.resolve(r); } }; S.fire('webglcontextlost'); const b = S.btn('wlog'); S.log.length = 0; b[0].onclick(); await tick(); const t = b[0].textContent; r = null; b[0].onclick(); await tick();
     ok(b.length === 1 && S.log.join() === 'log,log' && t === 'log saved' && /could not/.test(b[0].textContent) && /stopped drawing/.test(S.text()), '2t "save the log" saves this session\'s log and reloads nothing; a refused save is said'); }
+  { // WS-824: the phone's test flight - fly again, the work saved first, the intent stored before the reload
+    const F = msgPage({ phone: true, flight: true }); F.fire('webglcontextlost'); const b = F.btn('wplay'); F.log.length = 0; b[0].onclick();
+    ok(/This flight ends here\. Reload and fly again\./.test(F.text() || '') && b.length === 1 && b[0].textContent === 'Reload and fly again' && F.log.join() === 'saved,again,reload',
+      '2u a phone\'s test flight: "This flight ends here. Reload and fly again.", its button saves, stores the flight again, then reloads (' + F.log.join(', ') + ')');
+    const G = msgPage({ phone: true }); G.fire('webglcontextlost'); G.log.length = 0; G.btn('wplay')[0].onclick();
+    ok(!G.log.includes('again') && !/fly again/i.test(G.text() || ''), '2v no test flight: no "fly again", nothing stored');
+    // profile.js itself: the intent taken at the load, stored again by the press, flown once more; without the press, the garage
+    const ss = {}, page = () => { const w = { location: { search: '?profile=phone', pathname: '/', reload() {} }, sessionStorage: { getItem: k => (k in ss ? ss[k] : null), setItem: (k, v) => { ss[k] = String(v); }, removeItem: k => { delete ss[k]; } } };
+      w.window = w; vm.runInNewContext(src('src/viewer/profile.js'), { window: w, JSON, Date, Math, RegExp }); try { w.PROFILE.set('phone', 'test'); } catch (e) {} return w.PROFILE; };
+    ss['flydiy.phone.fly'] = JSON.stringify({ card: { alt: 120, V: 30 }, at: 1 });
+    const A = page(), took = !!(A.flight && A.flight.card && A.flight.card.alt === 120) && !('flydiy.phone.fly' in ss), stored = A.flyAgain();
+    const B = page(), again = !!(B.flight && B.flight.card && B.flight.card.alt === 120 && B.flight.card.V === 30), C = page();
+    ok(took && stored === true && again && !C.flight && C.flyAgain() === false && !('flydiy.phone.fly' in ss),
+      '2w profile.js: the flight page took its intent; the press stores it again (the same card) and the next load flies; the load after it, no press, is the garage - never a loop');
+  }
   // ---- 3. the story's tutorial does not hold the message (seen on the card, 10 Dec: a career's first step, the button dead) ---
   { const A = src('src/viewer/app.js'), i = A.indexOf('  function storyTutorGuard(ev) {'), j = A.indexOf('\n  }\n', i), fn = A.slice(i, j + 4);
     const held = (code, ids) => { let stop = false; const t = { closest: q => (q.split(',').some(x => ids.includes(x.trim())) ? t : null) };

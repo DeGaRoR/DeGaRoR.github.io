@@ -100,6 +100,16 @@
       try { W.location.reload(); } catch (e) { return false; }
       return true;
     },
+    // WS-824 (A0 29 Dec): the graphics lost in a test flight - the player's own "Reload and fly again" stores this page's intent
+    // again (its card), so the reload comes back on the test field and not in the garage. Only on that press: a reload on its
+    // own still comes back to the garage (the intent is taken at its read, never a loop). false when this is no test flight
+    flyAgain: () => {
+      if (!P.flight) return false;
+      const S = ss(); if (!S) return false;
+      try { S.setItem(FKEY, JSON.stringify({ card: P.flight.card || null, at: Date.now(), again: true })); } catch (e) { return false; }
+      try { S.setItem(TKEY, '1'); } catch (e) {}
+      return true;
+    },
     // LAB-TRIP: the trip is over, the next load is a start (the game's own Main menu, app.js gmMainMenu)
     tripEnd: () => { try { const S = ss(); if (S) S.removeItem(TKEY); } catch (e) {} },
     // ...and the way back: the garage page again (?testflight=1 dropped, so the rigs' door does not fly it twice)
