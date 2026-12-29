@@ -26,6 +26,7 @@ DMGWRECK | exit 0 | 145 s | GATE DMGWRECK: PASS;
 DMGWALL | exit 0 | 572 s | GATE DMGWALL: PASS;
 DMGGEAR | exit 1 | 1495 s | GATE DMGGEAR: FAIL;
 CABINFAR | exit 0 | 921 s | GATE CABINFAR: PASS;
+GAUGECULL | exit 0 | 681 s | GATE GAUGECULL: PASS;
 == FAIL rows, word for word
 DMGGEAR |   FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
 DMGGEAR |   FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
