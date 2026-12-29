@@ -248,9 +248,9 @@ lap('row 9');
 // ---- 11 COAST-CEIL (WS-791, A0's second step): the island's ceiling takes the coast's min where the whole rectangle is sea
 //   11a THE BOUND: boxes of 1.5-40 m round every water aerodrome and its shore, both worlds: no point above groundMaxRect, lowered
 //       1 cm it is red, and never above the coast-blind one (globalThis.FLYDIY_COASTCEIL = 0)
-//   11b TO THE BIT: a C172 afloat at mk_sea, SEA and w10, 600 frames: the exact ground's bits and the coast-blind ceiling's
+//   11b TO THE BIT: a C172 seated on the ground at mk_sea, SEA and w10 (placeStart, not afloat: at mk_sea and SEA that ground is the sea bed - ceilgrid-7 moved off it, the cg at y -12.4 and -5.5), 600 frames: the exact ground's bits and the coast-blind ceiling's
 //   11c THE GAIN: fewer ground reads than the coast-blind ceiling on each sea start
-//   11d A LAKE IS NOT THE SEA: afloat at cb_sea (Cabin Lake) and w19 (High Lake), the bits of the exact ground and of the coast-blind
+//   11d A LAKE IS NOT THE SEA: seated on the ground at cb_sea (Cabin Lake) and w19 (High Lake), the bits of the exact ground and of the coast-blind
 //       ceiling, and the same reads as the coast-blind one - the coast's bound leaves an inland lake alone (its carved bed is the
 //       lake law's, 28_island lakeBed: a later step). (ceilgrid-2, 28 Dec: 11c asked cb_sea for a gain - a lake, named "sea")
 //   11e THE SHORE (A0): at mk_sea and SEA, the Petrel taxiing out of the water onto the beach and the float Cub drifting into the
@@ -375,11 +375,11 @@ lap('row 9');
       if (!WR.aerodromes.find(q => q.id === id)) { verdict(false, `11b ${id}: no such aerodrome`); continue; }
       const N = run(id, 600, false), X = ENV('FLYDIY_EXACT_GROUND', '1', () => run(id, 600, false)), O = OFFC(() => run(id, 600, false));
       if (lake) {
-        verdict(same(N, X) && same(N, O) && N.reads === O.reads, `11d a C172 afloat on the lake at ${id}, 600 frames: the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the coast-blind ceiling (${same(N, O) ? 'the same' : 'DIFFER'}), ${N.reads} ground reads against ${O.reads} - the coast's bound leaves a lake alone`);
+        verdict(same(N, X) && same(N, O) && N.reads === O.reads, `11d a C172 seated on the ground at the lake ${id}, 600 frames: the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the coast-blind ceiling (${same(N, O) ? 'the same' : 'DIFFER'}), ${N.reads} ground reads against ${O.reads} - the coast's bound leaves a lake alone`);
         timingC.push(`${id} (lake) ${N.ms}/${O.ms}/${X.ms} ms`); continue;
       }
-      verdict(same(N, X) && same(N, O), `11b a C172 afloat at ${id}, 600 frames: every frame's cg and every node at the end the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the coast-blind ceiling (${same(N, O) ? 'the same' : 'DIFFER'})`);
-      verdict(N.reads < O.reads, `11c afloat at ${id}: ${N.reads} ground reads against the coast-blind ${O.reads} (${(100 * N.reads / Math.max(1, O.reads)).toFixed(0)} %), ${N.ms} ms against ${O.ms} ms (the exact ground ${X.ms} ms)`);
+      verdict(same(N, X) && same(N, O), `11b a C172 seated on the ground at ${id}, 600 frames: every frame's cg and every node at the end the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the coast-blind ceiling (${same(N, O) ? 'the same' : 'DIFFER'})`);
+      verdict(N.reads < O.reads, `11c seated at ${id}: ${N.reads} ground reads against the coast-blind ${O.reads} (${(100 * N.reads / Math.max(1, O.reads)).toFixed(0)} %), ${N.ms} ms against ${O.ms} ms (the exact ground ${X.ms} ms)`);
       timingC.push(`${id} ${N.ms}/${O.ms}/${X.ms} ms`);
     }
     console.log('     (11: ms coast-ceil / coast-blind / the exact ground: ' + timingC.join('; ') + ')');
@@ -388,7 +388,7 @@ lap('row 9');
     // 0.2 m along 36 bearings from the lane); the amphibian (the Petrel) set on the water 35 m off it, heading in, at a third of its
     // throttle - it taxis out of the water onto the beach; and the float Cub, engine off, 20 m off it, drifting in at 3 m/s - a hull
     // into the shore. 900 frames each: every frame's cg and every node at the end the bits of the exact ground (ceilgrid-4b: no
-    // coast-blind leg - 11b holds that A/B afloat - the gate passed 3000 s), and the nodes came within 0.3 m of the ground (the shore reached)
+    // coast-blind leg - 11b holds that A/B at the sea starts - the gate passed 3000 s), and the nodes came within 0.3 m of the ground (the shore reached)
     const cardOf = f => JSON.parse(JSON.stringify(loadBuild(path.join(__dirname, '..', 'builds', f)).spec));
     const PETREL = cardOf('candidates/superpetrel_V4_2.json'), FLOATS = cardOf('pa18_floats_2026-10-23.json');
     const shoreOf = (W, a) => { let best = null;
