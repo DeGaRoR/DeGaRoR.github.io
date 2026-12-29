@@ -1,4 +1,4 @@
-planes-flexbis-5 at [CLOUD] WORKER-9, HEAD 3af36405290040d80bb45b75e2e6580f2343277a. RUNNING since 04:02:16Z
+planes-flexbis-5 at [CLOUD] WORKER-9, HEAD 3af36405290040d80bb45b75e2e6580f2343277a.
 
 == 7d6ad8b119 train L35c: merge origin/claude/ready/seaplanes
 build 0 wingflex 1 designcheck 1 

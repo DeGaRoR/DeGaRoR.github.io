@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 command: cd flyDiy && bash ci_input/planes-flexbis/job.sh "$PWD/../out-flexbis-5"
 out: ci/planes-flexbis-5/out/ = the outdir (table.txt, build_/wf_/dc_/exit_ per point); summary.txt = this header + table.txt (its last line DONE)
+end UTC: 2026-12-29T05:41:23Z
