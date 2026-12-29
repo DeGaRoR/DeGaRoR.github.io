@@ -1,5 +1,5 @@
 reds-fullt4-2 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 9 of 10 lines done; updated 08:35:54Z
+RUNNING (WORKER-10, its own container, one lane): 10 of 10 lines done; updated 08:36:01Z
 
 line 00 (node tools/build.js   # physics-trial-4 ): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -42,19 +42,19 @@ STRIPWORKER PASS  | GATE STRIPWORKER: PASS
 CARDFUTURE PASS  | GATE CARDFUTURE: PASS
 ENGHEADS PASS  | GATE ENGHEADS: PASS
 TREEWALK PASS  | GATE TREEWALK: PASS
-STEADY20 pending (line 12)
-TREEPACKJS pending (line 12)
-ENGID pending (line 12)
-HWCOV pending (line 12)
-FLOWNBAKE pending (line 12)
-FLEET pending (line 12)
-CARS pending (line 12)
-ENGINE pending (line 12)
-PROPS pending (line 12)
-SEATS pending (line 12)
-SAVE pending (line 12)
-WORKBENCH pending (line 12)
-FLAPS pending (line 12)
+STEADY20 PASS  | GATE STEADY20: PASS
+TREEPACKJS PASS  | GATE TREEPACKJS: PASS
+ENGID PASS  | GATE ENGID: PASS
+HWCOV PASS  | GATE HWCOV: PASS
+FLOWNBAKE PASS  | GATE FLOWNBAKE: PASS
+FLEET PASS  | GATE FLEET: PASS
+CARS PASS  | GATE CARS: PASS
+ENGINE PASS  | GATE ENGINE: PASS
+PROPS PASS  | GATE PROPS: PASS
+SEATS PASS  | GATE SEATS: PASS
+SAVE PASS  | GATE SAVE: PASS
+WORKBENCH PASS  | GATE WORKBENCH: PASS
+FLAPS PASS  | GATE FLAPS: PASS
 
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   FLOATDUP SKIPPED-BROWSER
@@ -73,4 +73,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   STORESPOT SKIPPED-VOID (4b)
   STORAGE SKIPPED-VOID (4b)
 
-counts so far: PASS 33 / FAIL 2 / NO VERDICT 1 / SKIPPED 15
+counts so far: PASS 46 / FAIL 2 / NO VERDICT 1 / SKIPPED 15
