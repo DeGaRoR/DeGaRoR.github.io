@@ -4,3 +4,5 @@ out: claude/ci-results-t29b-count (files under ci/t29b-1-out/)
 22:57:38 fresh detached worktree /workspace/wt-t29b HEAD 3da136bf97c80824049a78cbc869491af3f01831 (origin/claude/ci/t29b-count = 3da136bf97c80824049a78cbc869491af3f01831; master deepened by 200)
 22:57:38 env | grep FLYDIY (fresh shell): []; cmd from the root: bash ci/t29b/run.sh 1 "$PWD/out-t29b-1" (read first with t29b-1.txt; a SOURCES tree: its line 2 builds; nothing under flyDiy/ is committed or pushed)
 02:29:09 run.sh exit 0
+02:29:13 alone re-runs: gates [ ] DERIVED planes [ ]
+02:29:13 done; tree status: 7 changed tracked paths (nothing committed from it)
