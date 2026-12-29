@@ -1,4 +1,4 @@
-run.sh exit 143; its summary word for word (also ci/ceilgrid-8-out/summary.txt):
+STOPPED by REDS: superseded by ceilgrid-9. The straight run (GROUNDCEIL: FAIL, 1 row) had finished; the run_gates_long --only=GROUNDCEIL copy was killed mid-run by its own process group: NO VERDICT for it. run.sh's summary word for word:
 B 08de6581e4b5ebc8533b7cceb151afb6caa8a362 (engines-ceilgrid; HEAD 87105f673a = + ci)
 build exit 0
 GROUNDCEIL straight (exit 1):
