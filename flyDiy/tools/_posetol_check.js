@@ -136,8 +136,8 @@ async function open(tag, query, pre) {
             for (let j = 0; j < c.length; j += 2) { const k2 = c[j]; if (k2 === k) continue; const v = WP[k2], i2 = c[j + 1], dd = Math.hypot(v[i2] - w[i], v[i2 + 1] - w[i + 1], v[i2 + 2] - w[i + 2]); if (dd < best) { best = dd; bk = k2; bi = i2; } } }
           if (bk < 0) continue; const pk = k < bk ? k + '|' + bk : bk + '|' + k, n = cnt.get(pk) || 0; if (n >= 64) continue;
           cnt.set(pk, n + 1); P.push([k, i, bk, bi]); mine++; } }
-      T.seams = P; T.seamMax = 0; T.seamOver = 0; T.seamW = null; T.seamPosed = nP; T.seamMeshPairs = cnt.size; }
-    seamScan(MG, MR, e, h, rad, (px, ex, over) => {
+      T.seams = P; T.seamMG = MG.slice(); T.seamMR = MR.slice(); T.seamMax = 0; T.seamOver = 0; T.seamW = null; T.seamPosed = nP; T.seamMeshPairs = cnt.size; }
+    seamScan(T.seamMG, T.seamMR, e, h, rad, (px, ex, over) => {
       if (neg) { if (over) T.seamNeg = (T.seamNeg || 0) + 1; return; }
       if (px > T.seamMax) T.seamMax = px;
       if (over) { T.seamOver++; if (!T.seamW || px > T.seamW.px) T.seamW = { px: +px.toFixed(3), mm: +(ex * 1000).toFixed(3), phase: T.phase, why, frame: T.frames }; } });
@@ -148,7 +148,7 @@ async function open(tag, query, pre) {
     const wp = (m, i) => { const a = m.geometry.attributes.position.array, M = m.matrixWorld.elements, x = a[i], y = a[i + 1], z = a[i + 2];
       return [M[0] * x + M[4] * y + M[8] * z + M[12], M[1] * x + M[5] * y + M[9] * z + M[13], M[2] * x + M[6] * y + M[10] * z + M[14]]; };
     const gap = (L, p) => { const A = wp(L[p[0]], p[1]), B = wp(L[p[2]], p[3]); return [Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), A]; };
-    for (const p of list || T.seams || []) { if (!MG[p[0]] || !MG[p[2]] || p[1] + 2 >= MG[p[0]].geometry.attributes.position.array.length || p[3] + 2 >= MG[p[2]].geometry.attributes.position.array.length) continue;
+    for (const p of list || T.seams || []) { if (!MG[p[0]] || !MG[p[2]] || !MG[p[0]].visible || !MG[p[2]].visible || !MR[p[0]].visible || !MR[p[2]].visible || p[1] + 2 >= MG[p[0]].geometry.attributes.position.array.length || p[3] + 2 >= MG[p[2]].geometry.attributes.position.array.length) continue;
       const [g, A] = gap(MG, p), [r] = gap(MR, p), ex = g - r; if (!(ex > 0)) continue;
       const dm = Math.max(Math.hypot(A[0] - e.x, A[1] - e.y, A[2] - e.z), 0.05), mpp = h > 0 ? rad / h * dm : 0, px = mpp > 0 ? (ex - 2 * FLOORS) / mpp : 0;
       each(px, ex, mpp > 0 && ex > 2 * PX * mpp + 2 * FLOORS + 1e-6); }
@@ -177,26 +177,26 @@ async function open(tag, query, pre) {
   // C held: the player's pause, then photo mode (it holds the flight too)
   T.phase = 'pause'; all((n, w) => w.document.getElementById('bPause').click()); await step(30); all((n, w) => w.document.getElementById('bPause').click()); await step(30);
   T.phase = 'photo'; all((n, w) => w.SHOT_MODE && w.SHOT_MODE.enter()); await step(30); all((n, w) => w.FLYDIY_PHOTO && w.FLYDIY_PHOTO.done()); await step(30);
-  // D a hard landing: DMGCRASHUI's staging - 1 m up, 12 m/s down (past its first gear-breaking sink), the throttle closed - on every page at once
-  T.phase = 'hard landing';
-  const placed = names.map(n => { const fp = FP(n), sim = fp.sim(), world = fp.world(), c = sim.cgPos(), g = world.terrainH(c[0], c[2]); let yMin = Infinity; for (let i = 1; i < sim.p.length; i += 3) yMin = Math.min(yMin, sim.p[i]);
-    sim.ctl.thr = 0; return fp.place({ at: [c[0], g + 1 + (c[1] - yMin), c[2]], zeroV: true, dv: [0, -12, 0] }); });
-  await Promise.all(placed);
-  await step(240);
-  // F the SEAMS' negative control (REDS 29 Dec: AT the bound, not 100x past it): a crack PLANTED on the game page, still within
-  // row 1 here (before the x30 taxi) - the first pair's posed vertex moved along the pair's own line, in its mesh's frame, so its
-  // seam stands at 2 x the bound at that point (2 x (2 x 1/4 px + the floors) against the exact page) and must be over; then at
-  // 1/2 the bound and must not be; the vertex put back to the bit each time, no frame drawn between. (The x30 taxi alone is not
-  // one: row 1 holds each mesh within 1/4 px, so two neighbours stay within 1/2 px, and a widened tolerance makes them go stale
-  // together - posetol on poselist-2, 28 Dec: 0 pair-frames over on both planes. Its count is still printed)
+  // F the SEAMS' negative control (REDS 29 Dec: AT the bound, not 100x past it): a crack PLANTED on the game page while row 1
+  // holds (after the photo, before the hard landing breaks anything) - a pair's posed vertex moved along the pair's own line
+  // (a fixed axis when the two coincide), in its mesh's frame, so its seam stands at 2 x the bound at that point (2 x 1/4 px +
+  // the floors, against the exact page) and must be over; then at 1/2 the bound and must not be; the vertex put back to the bit
+  // each time, no frame drawn between. The pairs hold the MESHES of the first frame (T.seamMG / T.seamMR), never the indices of
+  // a later list: a break hides and adds meshes and the indices shift (poselist-4a: the plant moved nothing). (The x30 taxi alone
+  // is not one: row 1 holds each mesh within 1/4 px, so two neighbours stay within 1/2 px - its count is still printed.) The px
+  // are the page's own (the retro preset's canvas): the same pixels the game's tolerance is taken in
   T.plant = { at2: null, atHalf: null };
-  { const MG = meshes('game'), MR = meshes('ref'), p = T.seams && T.seams[0], cam = FP('game').camera(), h = FP('game').renderer().domElement.height || 0, rad = cam.fov * Math.PI / 180;
+  { const MG = T.seamMG || [], MR = T.seamMR || [], cam = FP('game').camera(), h = FP('game').renderer().domElement.height || 0, rad = cam.fov * Math.PI / 180;
     const wpt = (m, i) => { const a = m.geometry.attributes.position.array, M = m.matrixWorld.elements, x = a[i], y = a[i + 1], z = a[i + 2];
       return [M[0] * x + M[4] * y + M[8] * z + M[12], M[1] * x + M[5] * y + M[9] * z + M[13], M[2] * x + M[6] * y + M[10] * z + M[14]]; };
-    if (p && MG.length === MR.length && MG[p[0]] && MG[p[2]] && h > 0) {
+    const okP = p => MG[p[0]] && MG[p[2]] && MR[p[0]] && MR[p[2]] && MG[p[0]].visible && MG[p[2]].visible && MR[p[0]].visible && MR[p[2]].visible
+      && p[1] + 2 < MG[p[0]].geometry.attributes.position.array.length && p[3] + 2 < MG[p[2]].geometry.attributes.position.array.length
+      && wpt(MG[p[0]], p[1]).concat(wpt(MG[p[2]], p[3])).every(Number.isFinite);
+    const pi = (T.seams || []).findIndex(okP), p = pi >= 0 ? T.seams[pi] : null;
+    if (p && h > 0) {
       const A = wpt(MG[p[0]], p[1]), B = wpt(MG[p[2]], p[3]), Ar = wpt(MR[p[0]], p[1]), Br = wpt(MR[p[2]], p[3]);
       const g0 = Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), r = Math.hypot(Ar[0] - Br[0], Ar[1] - Br[1], Ar[2] - Br[2]), ex0 = g0 - r;
-      const u = g0 > 1e-9 ? [(A[0] - B[0]) / g0, (A[1] - B[1]) / g0, (A[2] - B[2]) / g0] : [0, 1, 0];
+      const u = g0 > 1e-6 ? [(A[0] - B[0]) / g0, (A[1] - B[1]) / g0, (A[2] - B[2]) / g0] : [0, 1, 0];
       const mpp = rad / h * Math.max(Math.hypot(A[0] - cam.position.x, A[1] - cam.position.y, A[2] - cam.position.z), 0.05), bound = 2 * PX * mpp + 2 * FLOORS;
       // the world move L x u in the mesh's own frame: the inverse of matrixWorld's 3x3
       const M = MG[p[0]].matrixWorld.elements, a11 = M[0], a12 = M[4], a13 = M[8], a21 = M[1], a22 = M[5], a23 = M[9], a31 = M[2], a32 = M[6], a33 = M[10];
@@ -205,12 +205,19 @@ async function open(tag, query, pre) {
                         (-(a21 * a33 - a23 * a31) * v[0] + (a11 * a33 - a13 * a31) * v[1] - (a11 * a23 - a13 * a21) * v[2]) / det,
                         ((a21 * a32 - a22 * a31) * v[0] - (a11 * a32 - a12 * a31) * v[1] + (a11 * a22 - a12 * a21) * v[2]) / det];
       const arr = MG[p[0]].geometry.attributes.position.array, keep = [arr[p[1]], arr[p[1] + 1], arr[p[1] + 2]];
-      const plant = k => { const L = k * bound - ex0, d = loc([L * u[0], L * u[1], L * u[2]]); let seen = null;
+      const plant = k => { const L = k * bound - ex0, d = loc([L * u[0], L * u[1], L * u[2]]); let seen = null, ex1 = 0;
         arr[p[1]] = keep[0] + d[0]; arr[p[1] + 1] = keep[1] + d[1]; arr[p[1] + 2] = keep[2] + d[2];
-        try { seamScan(MG, MR, cam.position, h, rad, (px, ex, over) => { seen = { over, mm: +(ex * 1000).toFixed(3), boundMm: +(bound * 1000).toFixed(3) }; }, [p]); }
+        try { const A1 = wpt(MG[p[0]], p[1]); ex1 = Math.hypot(A1[0] - B[0], A1[1] - B[1], A1[2] - B[2]) - r;
+          seamScan(MG, MR, cam.position, h, rad, (px, ex, over) => { seen = { over, mm: +(ex * 1000).toFixed(3) }; }, [p]); }
         finally { arr[p[1]] = keep[0]; arr[p[1] + 1] = keep[1]; arr[p[1] + 2] = keep[2]; }
-        return seen || { over: false, mm: 0, boundMm: +(bound * 1000).toFixed(3) }; };
+        return Object.assign({ over: false, mm: 0 }, seen || {}, { pair: pi, aimMm: +(k * bound * 1000).toFixed(3), movedMm: +(ex1 * 1000).toFixed(3), boundMm: +(bound * 1000).toFixed(3), mpp: +(mpp * 1000).toFixed(3), h }); };
       if (Math.abs(det) > 1e-12) { T.plant.at2 = plant(2); T.plant.atHalf = plant(0.5); } } }
+  // D a hard landing: DMGCRASHUI's staging - 1 m up, 12 m/s down (past its first gear-breaking sink), the throttle closed - on every page at once
+  T.phase = 'hard landing';
+  const placed = names.map(n => { const fp = FP(n), sim = fp.sim(), world = fp.world(), c = sim.cgPos(), g = world.terrainH(c[0], c[2]); let yMin = Infinity; for (let i = 1; i < sim.p.length; i += 3) yMin = Math.min(yMin, sim.p[i]);
+    sim.ctl.thr = 0; return fp.place({ at: [c[0], g + 1 + (c[1] - yMin), c[2]], zeroV: true, dv: [0, -12, 0] }); });
+  await Promise.all(placed);
+  await step(240);
   // E the NEGATIVE CONTROL: Fly again on both pages, a last taxi with the game page's tolerance widened x30
   const dmgN0 = W('game').POSE_TOL.S.dmgN || 0; T.st = FP('game').structural ? FP('game').structural() : null; T.skipPx = W('game').POSE_TOL.S.maxSkipPx;
   for (const n of names) { const fp = FP(n); if (!fp.over()) fp.endFlight('stopped'); }
