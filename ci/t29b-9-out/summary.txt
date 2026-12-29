@@ -21,3 +21,12 @@ SIMWORKER-PAGE PASS  1658.3 s
 GATE ARCHETYPES: FAIL (1)
 ARCHETYPES FAIL  3662.3 s
 == line 6 start 23:48:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CESSNAVREF
+   line 6 exit 0 00:11:17
+GATE CESSNAVREF: PASS
+CESSNAVREF PASS  1386.7 s
+== line 7 start 00:11:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGOCCUPANT
+   line 7 exit 0 00:20:19
+GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Unharmed","Light injuries","Heavy injuries","Life threatening","Fatal injuries"], the criteria behind it here only
+GATE DMGOCCUPANT: PASS
+DMGOCCUPANT PASS   542.5 s
+== line 8 start 00:20:19: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMDIVERGE,WATERTANK,WALKSKIP,LIGHTWING,SHEDSHADOW,AUDIOENG,WXMENU,VILLAGE,DMGNOSEOVER,LODS,TUTORWALK,INTERIORCUT
