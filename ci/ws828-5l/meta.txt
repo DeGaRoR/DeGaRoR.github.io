@@ -1,0 +1,9 @@
+job ws828-5l
+ref 7e1ada673eff709608b5cabaf088e6144b56e627 -> 7e1ada673eff709608b5cabaf088e6144b56e627
+start 2026-12-29T10:14:50Z
+nproc 4
+build 0
+cwd /workspace/wt-job-ws828-5l
+cmd:
+W=$PWD; ID=ws828-5l; O=$W/ci/$ID; X=$W/out-$ID; C=$W/ci/$ID-out; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $C; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/ws828-5l 7e1ada673, bash ci/ws828-5l/run.sh \"$X\" as written, from the repo root, alone (one lane); out-$ID/ copied to ci/$ID-out/ (PNGs and JSONs included) and pushed after every gate" > $O/summary.txt; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/ws828-5l/run.sh "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(grep -c " | exit " $X/summary.txt 2>/dev/null); M=${M:-0}; if [ "$M" -gt "$N" ]; then N=$M; rsync -a --delete $X/ $C/ 2>/dev/null || { rm -rf $C; cp -a $X $C; }; git add -f ci/$ID-out; bash $FB $W $ID "after a gate ($M verdict rows)" > /dev/null 2>&1; fi; done; wait $P; tail -1 $O/run_sh.out; rm -rf $C; cp -a $X $C; git add -f ci/$ID-out; git status --short | grep -vE "^\?\?|^A " | head -5
+HEADCHECK git rev-parse HEAD = 7e1ada673eff709608b5cabaf088e6144b56e627 = the job's ref 7e1ada673eff709608b5cabaf088e6144b56e627
