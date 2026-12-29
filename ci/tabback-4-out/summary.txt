@@ -10,5 +10,7 @@ TABBACK | exit 1 | 90 s | GATE TABBACK: FAIL;
 GLLOSS | exit 0 | 0 s | GATE GLLOSS: PASS;
 CTXRESTORE | exit 0 | 26 s | GATE CTXRESTORE: PASS;
 FLIGHTREC | exit 0 | 1 s | GATE FLIGHTREC: PASS;
+BETA | exit 0 | 203 s | GATE BETA: PASS;
+GFX | exit 0 | 0 s | GATE GFX: PASS;
 == FAIL rows, word for word
 TABBACK |   FAIL   10 (a) the phone's garage lost while hidden, its 2D canvases cleared: reloaded by itself on the same eye, the message gone, the picture as before with the floor pool
