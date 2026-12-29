@@ -20,5 +20,6 @@ STORAGE | exit 0 | 1 s | GATE STORAGE: PASS;
 CTXRESTORE | exit 0 | 29 s | GATE CTXRESTORE: PASS;
 PROFILE | exit 0 | 317 s | GATE PROFILE: PASS;
 COVERBOOT | exit 0 | 214 s | GATE COVERBOOT: PASS;
+INSTANT | exit 0 | 933 s | GATE INSTANT: PASS;
 == FAIL rows, word for word
 GFX |   FAIL no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS): src/viewer/app.js 2 > 1
