@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-29T01:44:42Z (UTC)
+- updated: 2026-12-29T01:44:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: spbar-a2 HERE; then ws812-3n, worldorigin-1, ws808 b1, dec16
-- last progress: 01:44Z t29b-4 DONE: PASS 57 / FAIL 3 (TAILWHEEL, DMGTYRE, DESIGNCHECK = c28-4's) / NV 0; NOTE: a push bb84f082d7 by another worker deleted ci/t29b-3-out on claude/ci-results-t29b-count
+- last progress: 01:44Z t29b-4 DONE: PASS 57 / FAIL 3 (TAILWHEEL, DMGTYRE, DESIGNCHECK = c28-4's) / NV 0 (ci/t29b-3-out, deleted earlier by a push bb84f082d7, is back on the branch)
 - queue: spbar-a2 (Brutus-5; 0ad257626e; BOOT, SIMWORKER-PAGE, SIMWORKER-FLOAT, STANDYIELD) -> claude/ci-results-spbar-1b ci/spbar-a2-out/: next
 ws812-3n (ea8938dc62): then (a 1-minute false start at 22:24Z, stopped)
 worldorigin-1 (a41b8bfeb8): then
