@@ -1,0 +1,30 @@
+=== PAGEPIN ===
+THE PAGE NEVER SCROLLS, AND THE MENU'S TOP CAN ALWAYS BE REACHED (WS-827 / WS-833)
+  ok     1 the page scrolled, no field focused: back at the top, counted
+           {"y":0,"calls":[[0,0]],"pin":{"n":1,"last":{"y":180,"x":0,"t":1234},"on":true}}
+  ok     2 a text field focused: left alone; the field let go: back at the top
+           {"kept":140,"after":0}
+  ok     3 a slider focused (no keyboard): pinned at once
+           {"y":0}
+  ok     3b a desktop (no touch, a desktop browser): the page left alone (A0: the freeze, the desktop untouched)
+           {"y":120,"on":false}
+  ok     4 the flight log's header keeps the scroll, the visible area and the pins
+           {"sy":true,"vv":true,"pin":true}
+  FAIL   5 the main menu at 320x532 and 240x399: the card's top on screen, its last button reachable
+           {"err":"page_rig: Chrome never opened its debugging port"}
+SELFTEST: each mutant red, none inert
+  ok     selftest a: the scroll listener gone is red (row 1)
+  ok     selftest b: the field rule gone is red (row 2)
+  ok     selftest e: the pin on every device is red (row 3b)
+  ok     selftest c: the header field gone is red (row 4)
+  FAIL   selftest d: the old centring is red (row 5)
+           INERT: nothing was rewritten through the intercept {"err":"page_rig: Chrome never opened its debugging port"}
+11 checks, 2 failed (41 s)
+GATE PAGEPIN: FAIL
+(exit code 1)
+
+──────── summary ────────
+PAGEPIN   FAIL    40.7 s
+total             40.7 s
+
+BATTERY: FAIL — never deliver red.
