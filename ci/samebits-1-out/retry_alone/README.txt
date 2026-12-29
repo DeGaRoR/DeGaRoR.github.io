@@ -17,3 +17,5 @@ W8: (the 19:01:14 resume reached only the loop's parent; shard 1/36 itself resum
 W8: samebits-1 retry loop paused for tank-cure-1 (its running shard goes on to its end; the next waits - this time the loop subshell itself is stopped) 19:14:23
 W8: samebits-1 retry loop resumed 20:14:32 (tank-cure-1 ran in the gap, alone)
    plain shard 1/36 exit 0 20:14:32: GATE SAMEBITS: PASS;
+== plain shard 2/36 start 20:14:34
+   plain shard 2/36 exit 0 20:50:14: GATE SAMEBITS: PASS;
