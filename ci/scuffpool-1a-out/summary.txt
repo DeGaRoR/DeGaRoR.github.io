@@ -21,4 +21,5 @@ PROGRAMS | exit 0 | 4 s | GATE PROGRAMS: PASS;
 PARKED | exit 0 | 511 s | GATE PARKED: PASS;
 CABINFAR | exit 0 | 847 s | GATE CABINFAR: PASS;
 DMGWRECK | exit 0 | 117 s | GATE DMGWRECK: PASS;
+DMGWALL | exit 0 | 480 s | GATE DMGWALL: PASS;
 == FAIL rows, word for word
