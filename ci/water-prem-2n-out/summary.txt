@@ -23,3 +23,5 @@ EXTRA | exit 0
 src/viewer/water.js OK
 src/viewer/render_premises.js OK
 tools/_water_check.js OK
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
