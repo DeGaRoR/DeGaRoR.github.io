@@ -43,3 +43,8 @@ INSTANT   PASS  1083.1 s
 GATE MATONCE: PASS
 MATONCE   PASS     0.1 s
 == line 12 start 04:55:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG
+   line 12 exit 0 04:56:41
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: PASS
+NACLAG    PASS    70.9 s
+== line 13 start 04:56:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
