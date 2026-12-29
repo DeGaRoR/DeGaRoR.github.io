@@ -1,6 +1,6 @@
-2026-12-29T12:47:31Z
-RUNNING: nothing - IDLE, ready (4 CPUs, 15 GB, no swap; node v22.23.5); free for A0's delta jobs and the 14:00Z release-count stop
-QUEUE PLACES: (empty)
+2026-12-29T23:44:15Z
+RUNNING: c30tv-W5 since 23:44Z 29 Dec (* A0 REDS: the catch-up count on TV2b; 9fa6d83302 claude/ci/c30tv; bash ci/c30tv/run.sh 5 out-c30tv-5; list ci/c30tv/c30tv-W5.txt EXACTLY as committed - 58 gates + 5 DERIVED planes, 5 timing gates alone at --jobs=1, no line skipped; ~3.9 h; results claude/ci-results-c30tv-W5, ci/out-c30tv-5/, pushed after every line) | next: nothing | DONE: pav36off-2n 6e8c6e2aa (ALL PASS, 10 of 10 gates as committed), planes-chinookknown-1 16836fb3c (ALL PASS), ws828-3 126dbc818 (ALL PASS), ws828-2 aaa008a21 (WORKSHOP FAIL (1)), c1delta-a 1e12006c3 (ALL PASS), poselist-5b 94c94b805 (FAIL 3), t29b-9 ab8857fa3 (PASS 27 / FAIL 1 / NO VERDICT 0) | DROPPED (A0: out of this release): poselist-11-surf, insidetol-6-surf, keptlag-2-surf; also poselist-7b, insidetol-2-b, bootlift-hard-4, rwysrc-5b, poselist-2b, standprobe-3, bootlift-hard-3, poselist-1b, ws784-1-master's lone rerun, reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 c30tv-W5 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
