@@ -3562,10 +3562,20 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   const sideSlot = (q, nV) => q < 2 * nV ? (q & 1 ? nV + (q >> 1) : q >> 1) : q;
   const sideSlotOf = (v, nV) => v < nV ? 2 * v : v < 2 * nV ? 2 * (v - nV) + 1 : v;
   // st (optional): the lift seen, { max (m), n1 (vertices raised over 1 cm), n5 (over 5 cm) } - what the player may see move
+  // WS-846 (A0 29 Dec, the user's black roads on the 3080: every road pitch black a minute or two into a flight, runways fine): under
+  // POINTS36 (on by default since candidate 1) the drawn geometry's normal is 4 x int16, normalized (tagRow / norm16), and the worker's
+  // answer is the side-on build's FLOAT normal, 3 a vertex. The floats were written 3 apart into the Int16Array: -1..1 truncated to 0 or
+  // +-1, on the wrong slots - a normal of ~0, NaN in the light, black, a few vertices spared (the dashes). The destination's form is read
+  // off N: an Int16Array takes i16() of the float at 4 a vertex (w left at its 0), the bytes tagRow gives a side-on build; an int16 answer
+  // (a tagged side-on build) is copied 4 a vertex, or read back to floats for a float mesh. Positions are 3 x float in both forms
   function sideApply(P, N, vo, nV, y, nrm, q0, q1, mapped, st) {
-    for (let q = q0; q < q1; q++) { const v = mapped ? sideSlot(q, nV) : q, d = (vo + q) * 3, e = v * 3;
+    const n4 = N instanceof Int16Array, s4 = nrm instanceof Int16Array;
+    for (let q = q0; q < q1; q++) { const v = mapped ? sideSlot(q, nV) : q, d = (vo + q) * 3, e = v * (s4 ? 4 : 3);
       if (st) { const L = y[v] - P[d + 1]; if (L > st.max) st.max = L; if (L > 0.01) { st.n1++; if (L > 0.05) st.n5++; } }
-      P[d + 1] = y[v]; N[d] = nrm[e]; N[d + 1] = nrm[e + 1]; N[d + 2] = nrm[e + 2]; }
+      P[d + 1] = y[v];
+      if (n4) { const f = (vo + q) * 4; if (s4) { N[f] = nrm[e]; N[f + 1] = nrm[e + 1]; N[f + 2] = nrm[e + 2]; } else { N[f] = i16(nrm[e]); N[f + 1] = i16(nrm[e + 1]); N[f + 2] = i16(nrm[e + 2]); } }
+      else if (s4) { N[d] = nrm[e] / P36.N; N[d + 1] = nrm[e + 1] / P36.N; N[d + 2] = nrm[e + 2] / P36.N; }
+      else { N[d] = nrm[e]; N[d + 1] = nrm[e + 1]; N[d + 2] = nrm[e + 2]; } }
   }
   // the part's x, z at three vertices against the worker's (xz: v 0, the middle, the last): a part that is not where it is thought stays as it is
   function sideCheck(P, vo, nV, n, xz, mapped) {
