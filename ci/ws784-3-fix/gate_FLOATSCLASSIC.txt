@@ -1,0 +1,10 @@
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,640 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+
+──────── summary ────────
+FLOATSCLASSIC PASS    22.7 s
+total             22.7 s
+
+BATTERY: PASS
