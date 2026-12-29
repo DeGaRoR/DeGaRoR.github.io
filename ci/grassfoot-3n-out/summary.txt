@@ -8,4 +8,6 @@ BUILD | exit 0
 COVER | exit 0 | 57 s | GATE COVER: PASS;
 TREES | exit 0 | 11 s | GATE TREES: PASS;
 GREENGRASS | exit 0 | 36 s | GATE GREENGRASS: PASS;
+LAWN | exit 0 | 40 s | GATE LAWN: PASS;
+FADES | exit 0 | 1 s | GATE FADES: PASS;
 == FAIL rows, word for word
