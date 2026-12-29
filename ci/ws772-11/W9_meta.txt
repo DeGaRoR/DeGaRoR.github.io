@@ -1,0 +1,7 @@
+id: ws772-11b (from * A0 REDS, Seaplanes WS-772; out ci/ws772-11)
+ref: b4ff690cded391b8e37c4499bedfb9c9a57c9760 (claude/ci-input-ws772-11b), fresh detached worktree, HEAD b4ff690cded391b8e37c4499bedfb9c9a57c9760, as committed (no local edit)
+start UTC: 2026-12-29T16:46:45Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, alone
+command: cd flyDiy && bash ci_input/ws772/job11.sh ../ci/ws772-11
+out: ci/ws772-11/ = that outdir (build.txt, survey2.txt, exit.txt) + this file
