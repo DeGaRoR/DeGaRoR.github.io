@@ -1,0 +1,255 @@
+#!/usr/bin/env node
+// GATE EVENPRES (Garage, 30 Dec 2026; WS-847, A0's rows) - ?evenpres=1, the last pass kept back: aa_resolve.js render() keeps the
+// resolve + S.post + S.tap of a picture whose work ended before its next refresh, and app.js loop() presents it in the pacer's
+// refused refresh (or first in the next frame if one is still pending). Every picture whose work stays under two refreshes then
+// reaches the canvas at the same place in the rhythm: shown exactly two refreshes after the last one, the 1/3 pairs gone.
+//
+// A MODELLED BROWSER (GATE PACETRAP's, 29 Dec, carried to the canvas): a 60 Hz screen; a refresh that passed while the page worked is
+// handed out the moment it stops, with its own (old) time; a refresh under 2.5 ms after a canvas draw left the page is skipped.
+// THE SCREEN: a task that drew to the canvas is shown at the first refresh 0.5 ms or more after the task ends and after the GPU has
+// done the picture (an optional GPU tail); two in one refresh: the later one; the screen holds a picture until the next. The gate
+// counts what the SCREEN shows (each picture's time on it, in refreshes) - never the recorder's frame times alone.
+//
+// The rows (A0 30 Dec):
+//   1. a 60 Hz screen, picture work 10-30 ms: on = every picture shown exactly 2 refreshes, none lost; off = the 1 / 3 pairs (or the
+//      gate proves nothing). Counted on the SCREEN; red if the recorder's gain outruns the screen's by more than 2 points. Also with a
+//      GPU tail, and with a busy compositor that misses one in-between refresh in 14 (the pending pass presented first: none lost).
+//   2. never more than one refresh later than off, picture by picture (a picture off shows and on loses: later for ever); work over a
+//      refresh not later at all.
+//   3. off = the same calls in the same order as TODAY: the renderer's calls in render(), the browser's in the loop's head, and the
+//      screen - against TV2b's own PACE, loop head and render() (tools/fixtures/evenpres_today.txt, pinned at d8d0841379; re-pinned
+//      only when those change for another reason, and said so).
+//   4. nothing kept back where it must not be: the 60 cap, no cap, a rig's clock, the garage, pause, photo mode, a screenshot, a hidden
+//      tab; holdRender (the shader guard's held frame) never reaches the screen; resize, a tier change and a lost context drop (or
+//      present) a pending pass; a pending picture across a hidden tab is presented or dropped, never shown stale after the return.
+//   5. A NEGATIVE for each: a planted fault turns its row red (rows 1-4 run on the fault and must FAIL there).
+//
+// THE CODE UNDER TEST: lifted as written - PACE and the loop's head from app.js (as GATE PACETRAP lifts them), render() and the kept
+// pass's functions from aa_resolve.js (NAMES below: Perf's). Until the switch's code is there the gate FAILS on that row and says so.
+// EVENPRES_SELFTEST=1: every row and every negative on the gate's own REFERENCE of the plan's simplest form, built on TODAY's code
+// (the model's proof, never the switch's) - it must PASS whatever app.js holds.
+//   EVENPRES_APP=<app.js> EVENPRES_AA=<aa_resolve.js> node tools/_evenpres_check.js   (other files: the planted faults)
+'use strict';
+const fs = require('fs'), path = require('path');
+const SELF = process.env.EVENPRES_SELFTEST === '1';
+const appSrc = fs.readFileSync(process.env.EVENPRES_APP || path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8');
+const aaSrc = fs.readFileSync(process.env.EVENPRES_AA || path.join(__dirname, '..', 'src', 'viewer', 'aa_resolve.js'), 'utf8');
+// Perf's names (the WS-847 branch): the kept pass's functions in aa_resolve.js, the switch's word in the URL
+const NAMES = { present: 'presentKept', drop: 'dropKept', kept: 'kept', word: 'evenpres=1' };
+let fails = 0; const verdict = (ok, l) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + l); return ok; };
+const pct = x => (100 * x).toFixed(1) + ' %';
+
+// ---- the lift ------------------------------------------------------------------------------------------------------------------
+// a function's text from `at` to its closing brace (strings, template strings and comments skipped)
+function braceSlice(s, at) {
+  const i0 = at < 0 ? -1 : s.indexOf('{', at); if (i0 < 0) return null;
+  let d = 0, q = null;
+  for (let i = i0; i < s.length; i++) { const c = s[i], n = s[i + 1];
+    if (q) { if (c === '\\') { i++; continue; } if (c === q) q = null; continue; }
+    if (c === '/' && n === '/') { i = s.indexOf('\n', i); if (i < 0) return null; continue; }
+    if (c === '/' && n === '*') { i = s.indexOf('*/', i + 2) + 1; if (i <= 0) return null; continue; }
+    if (c === '"' || c === "'" || c === '`') { q = c; continue; }
+    if (c === '{') d++; else if (c === '}' && --d === 0) return s.slice(at, i + 1); }
+  return null;
+}
+const PACE_END = '    W.FLYDIY_PACE = api;\n    return api;\n  })();';
+function liftApp(src) {
+  const a = src.indexOf('  const PACE = (() => {'), b = src.indexOf(PACE_END, a);
+  const h0 = src.indexOf('  let evenT = 0, evenRun = false;'), h1 = src.indexOf('    if (FR) FR.begin(ts, pc);', h0);
+  return a > 0 && b > a && h0 > 0 && h1 > h0 ? { pace: src.slice(a, b + PACE_END.length), head: src.slice(h0, h1) } : null;
+}
+const fnOf = (src, k) => { const m = new RegExp('\\n([ \\t]*)function ' + k + '\\s*\\(').exec(src); return m ? braceSlice(src, m.index + 1) : null; };
+function liftAA(src) { const render = fnOf(src, 'render'); return render ? { render, present: fnOf(src, NAMES.present), drop: fnOf(src, NAMES.drop) } : null; }
+// TODAY: TV2b's own PACE, loop head and render() (pinned)
+const TODAY = (() => { const t = fs.readFileSync(path.join(__dirname, 'fixtures', 'evenpres_today.txt'), 'utf8'), sec = {};
+  const re = /^@@EVENPRES (\w+)@@\n/mg; let m, last = null, at = 0;
+  while ((m = re.exec(t))) { if (last) sec[last] = t.slice(at, m.index); last = m[1]; at = m.index + m[0].length; }
+  return sec.pace && sec.head && sec.render ? { pace: sec.pace.replace(/\n$/, ''), head: sec.head, render: sec.render.replace(/\n$/, '') } : null; })();
+
+// ---- THE REFERENCE (the plan's simplest form, on today's code: the selftest and the negatives' faults - never the switch) -------
+// render() keeps the pass at the held-frame test when the app says it may (S.keep: the switch, the 30 cap, no rig clock, not the
+// garage / pause / photo / screenshot, the tab shown, the work ended before its next refresh); presentKept() draws it (dropped if older
+// than 3 refreshes: a return never shows it stale); the head presents in the refused refresh and first in a drawn frame
+const REF = {
+  keepAt: "      if (S.hold && S.hold()) { S.held = (S.held || 0) + 1; return 'held'; }",
+  keepCut: "\n      if (S.keep && S.keep()) { S.kept = { camera, t: performance.now() }; return 'kept'; }",
+  present: "    function presentKept() { if (!S.kept) return false; const camera = S.kept.camera, age = performance.now() - S.kept.t; S.kept = null;\n" +
+    "      if (age > STALE) return false;\n      renderer.render(S.fsScene, S.fsCam); if (S.post) S.post(renderer, camera, S.rt); if (S.tap) S.tap(renderer, camera, S.rt); return true; }",
+  drop: "    function dropKept() { S.kept = null; }",
+  refused: "    if (!pc) {                         // the cap: this refresh is not ours\n",
+  refusedCut: "      if (aa && aa.kept && aa.kept()) aa.presentKept();   // EVEN-PRES: the kept pass in the refused refresh\n",
+  drawnAt: "    if (evenT) { clearTimeout(evenT); evenT = 0; }   // (a refresh came in time after all)\n",
+  drawnCut: "    if (aa && aa.kept && aa.kept()) aa.presentKept();     // EVEN-PRES: still pending - first in this frame\n",
+};
+function refSources(fault) {
+  const T = TODAY; if (!T || !T.render.includes(REF.keepAt) || !T.head.includes(REF.refused) || !T.head.includes(REF.drawnAt)) return null;
+  const render = fault === 'keepNoHeldTest' ? T.render.replace(REF.keepAt, REF.keepCut.trim() + '\n' + REF.keepAt) : T.render.replace(REF.keepAt, REF.keepAt + REF.keepCut);
+  let head = T.head;
+  if (fault !== 'noRefusedPresent') head = head.replace(REF.refused, REF.refused + REF.refusedCut);
+  if (fault !== 'noPendingFirst') head = head.replace(REF.drawnAt, REF.drawnAt + REF.drawnCut);
+  return { pace: T.pace, head, render, present: fault === 'noStaleDrop' ? REF.present.replace('if (age > STALE) return false;', '') : REF.present, drop: REF.drop, ref: true,
+    may: fault === 'keepAlways' ? 'ALWAYS' : fault === 'ignoreStates' ? 'NOSTATES' : fault === 'keepOff' ? 'OFFTOO' : 'REF' };
+}
+
+// ---- the modelled browser + the page -------------------------------------------------------------------------------------------
+// st: { on, work(n), gpu(n), hz, fps, rig, garage, paused, photo, shot, held(n), skip(k), seconds, events: [{ at, ev, whenKept }] }
+function run(code, st) {
+  const hz = st.hz || 60, iv = 1000 / hz, V = k => 100 + k * iv, PIPE = 2.5, PRES = 0.5;
+  const clk = { t: 100 }, q = { raf: null, timers: [] }, calls = [], draws = [], screen = [], atEvent = [];
+  let served = 0, lastEnd = -1e9, canvasId = null, canvasDrawn = false, gpuReady = 0, picN = 0;
+  const fpsPref = st.fps == null ? 30 : st.fps;
+  const window = { navigator: { webdriver: !!st.rig, userAgent: 'Chrome' }, location: { search: st.on ? '?' + NAMES.word : '' },
+    localStorage: { getItem: () => JSON.stringify({ pv: 16, fps: fpsPref, fpsOwn: true }) } };
+  const performance = { now: () => clk.t }, document = { hidden: false };
+  const requestAnimationFrame = f => { calls.push('raf'); q.raf = f; };
+  const setTimeout = (f, ms) => { calls.push('timeout'); q.timers.push({ f, at: clk.t + ms }); return q.timers.length; };
+  const clearTimeout = id => { calls.push('clear'); if (q.timers[id - 1]) q.timers[id - 1].dead = true; };
+  let target = null; const RT = { rt: true }, log = [];
+  const renderer = { getRenderTarget: () => target, setRenderTarget: t => { target = t; log.push('target:' + (t ? 'rt' : 'canvas')); },
+    render: (scene) => { const to = target ? 'rt' : 'canvas'; log.push('render:' + (scene === 'FS' ? 'fs' : 'scene') + ':' + to);
+      if (scene === 'FS' && !target) { canvasDrawn = true; canvasId = S.cur; } },
+    getContext: () => ({}) };
+  const S = { rt: RT, fsScene: 'FS', fsCam: 'FSCAM', floor: 0, pre: null, overlay: null, cur: null,
+    post: () => { log.push('post'); }, tap: () => { log.push('tap'); }, hold: () => !!(st.held && st.held(picN)), keep: null };
+  const AUTO = { on: false }, autoTick = () => {}, STALE = 3 * iv;
+  const aa = new Function('renderer', 'S', 'AUTO', 'autoTick', 'window', 'performance', 'document', 'STALE',
+    code.render + '\n' + (code.present || '') + '\n' + (code.drop || '') + '\n' +
+    'return { render, ' + (code.present ? NAMES.present + ', ' : '') + (code.drop ? NAMES.drop + ', ' : '') + NAMES.kept + ': () => !!S.kept, S };')(
+    renderer, S, AUTO, autoTick, window, performance, document, STALE);
+  // the reference's decision where the render is called (the switch's own is Perf's, in the code under test)
+  const evenOn = /[?&]evenpres=1/.test(window.location.search);
+  let ts0 = 0;
+  if (code.ref) S.keep = () => {
+    if (code.may === 'ALWAYS') return true;
+    if (code.may === 'OFFTOO') return clk.t < ts0 + iv;
+    if (!evenOn || fpsPref !== 30) return false;
+    if (code.may !== 'NOSTATES' && (window.navigator.webdriver || st.garage || st.paused || st.photo || st.shot || document.hidden)) return false;
+    return clk.t < ts0 + iv;                                                     // the work ended before its next refresh
+  };
+  const drawn = (ts) => { picN++; ts0 = ts; draws.push({ n: picN, ts }); S.cur = picN; clk.t += st.work(picN);
+    aa.render('P' + picN, 'CAM'); gpuReady = clk.t + (st.gpu ? st.gpu(picN) : 0); };
+  const L = new Function('window', 'performance', 'document', 'requestAnimationFrame', 'setTimeout', 'clearTimeout', 'drawn', 'aa',
+    code.pace + '\n  const perfNow = () => performance.now(), POSE_LERP = { back() {} };\n' + code.head + '\n    drawn(ts, pc);\n  }\n  return { loop, PACE };')(
+    window, performance, document, requestAnimationFrame, setTimeout, clearTimeout, drawn, aa);
+  const task = (f, arg) => { canvasDrawn = false; log.push('|task'); f(arg);
+    if (canvasDrawn) { lastEnd = clk.t; screen.push({ k: Math.ceil((Math.max(clk.t, gpuReady) + PRES - 100) / iv - 1e-9), id: canvasId, t: clk.t }); } };
+  task(L.loop, clk.t);
+  const END = 100 + (st.seconds || 60) * 1000; let hidden = false;
+  const evs = (st.events || []).slice();
+  while (clk.t < END) {
+    if (evs.length && clk.t >= 100 + evs[0].at && (!evs[0].whenKept || aa[NAMES.kept]())) { const e = evs.shift();
+      atEvent.push({ ev: e.ev, kept: aa[NAMES.kept](), n: aa[NAMES.kept]() ? picN : null, t: clk.t });
+      if (e.ev === 'hide') { document.hidden = true; hidden = true; } else if (e.ev === 'show') { document.hidden = false; hidden = false; } }
+    const tm = q.timers.find(x => !x.dead && x.at <= clk.t); if (tm) { tm.dead = true; task(tm.f); continue; }
+    const f = q.raf;
+    if (hidden) { clk.t += iv; served = Math.floor((clk.t - 100) / iv); continue; }   // a hidden tab: no animation frames
+    if (!f) { const nt = q.timers.filter(x => !x.dead).map(x => x.at).sort((a, b) => a - b)[0]; if (nt == null) break; clk.t = nt; continue; }
+    q.raf = null;
+    const missed = Math.floor((clk.t - 100) / iv + 1e-9);
+    if (missed > served) { served = missed; clk.t += 0.1; task(f, V(missed)); continue; }
+    let k = served + 1; if (V(k) - lastEnd < PIPE && V(k) > lastEnd) k++;
+    if (st.skip && st.skip(k)) k++;                                              // a busy compositor misses a refresh
+    const nt = q.timers.filter(x => !x.dead).map(x => x.at).sort((a, b) => a - b)[0];
+    if (nt != null && nt < V(k)) { clk.t = nt; q.raf = f; continue; }
+    served = k; clk.t = V(k) + 0.3; task(f, V(k));
+  }
+  const byK = []; for (const s of screen) { if (byK.length && byK[byK.length - 1].k >= s.k) byK[byK.length - 1] = s; else byK.push(s); }
+  const onScr = byK.slice(30, -1).map((s, i) => byK[i + 31].k - s.k);
+  const rec = draws.slice(31).map((d, i) => Math.round((d.ts - draws[i + 30].ts) / iv));
+  const shownOf = new Map(); for (const s of byK) if (!shownOf.has(s.id)) shownOf.set(s.id, s.k);
+  const lat = new Map(); for (const d of draws) lat.set(d.n, shownOf.has(d.n) ? shownOf.get(d.n) - Math.round((d.ts - 100) / iv) : Infinity);
+  const held = st.held ? draws.filter(d => st.held(d.n)).length : 0, lost = draws.slice(30, -2).filter(d => !shownOf.has(d.n) && !(st.held && st.held(d.n))).length;
+  const hist = a => { const h = { 1: 0, 2: 0, 3: 0, '4+': 0 }; for (const x of a) h[x >= 4 ? '4+' : x <= 1 ? 1 : x] += 1; return h; };
+  let keptTasks = 0; { let sc = false, fsd = false; for (const e of log.concat('|task')) { if (e === '|task') { if (sc && !fsd) keptTasks++; sc = fsd = false; continue; }
+    if (e === 'render:scene:rt') sc = true; if (e === 'render:fs:canvas') fsd = true; } }
+  return { onScr, rec, hS: hist(onScr), two: onScr.filter(x => x === 2).length / Math.max(1, onScr.length), twoRec: rec.filter(x => x === 2).length / Math.max(1, rec.length),
+    lat, screen: byK, shownIds: new Set(byK.map(s => s.id)), draws, calls, log, keptTasks, atEvent, held, lost, n: draws.length };
+}
+
+// ---- the rows ------------------------------------------------------------------------------------------------------------------
+const work10_30 = n => 10 + 20 * Math.abs(Math.sin(n * 0.7 + 0.3));              // 10-30 ms, over the whole span
+const forest = n => 20 + 11 * Math.abs(Math.sin(n * 0.7)) + (n % 4 ? 0 : 3);       // 20-34 ms (GATE PACETRAP's forest pass)
+const hs = h => h[1] + ' / ' + h[2] + ' / ' + h[3] + ' / ' + h['4+'];
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function rows(code, tag, textSrc) {
+  const R = {}; const say = (k, ok, l) => { R[k] = (R[k] !== false) && ok; if (tag) verdict(ok, l); };
+  // 1. the screen evens out (counted on the screen)
+  const off = run(code, { on: false, work: work10_30 }), on = run(code, { on: true, work: work10_30 });
+  say(1, off.hS[1] > 0.1 * off.onScr.length && off.hS[3] > 0.1 * off.onScr.length, '1. the fault is there with the switch off: on the screen ' + hs(off.hS) + ' (1 / 2 / 3 / 4+ refreshes)');
+  say(1, on.two >= 0.995 && on.lost === 0, '1. switched on, work 10-30 ms: ' + pct(on.two) + ' of the pictures shown exactly 2 refreshes (' + hs(on.hS) + '), ' + on.lost + ' lost');
+  say(1, (on.twoRec - off.twoRec) <= (on.two - off.two) + 0.02, '1. the recorder does not outrun the screen: recorder ' + pct(off.twoRec) + ' to ' + pct(on.twoRec) + ' twos, screen ' + pct(off.two) + ' to ' + pct(on.two));
+  const ong = run(code, { on: true, work: n => 0.7 * work10_30(n), gpu: n => 0.3 * work10_30(n) });   // (10-30 ms in all: 70 % script, 30 % GPU after it)
+  say(1, ong.two >= 0.99 && ong.lost === 0, '1. the same 10-30 ms with 30 % of it the GPU\'s, after the script: ' + pct(ong.two) + ' shown exactly 2 refreshes (' + hs(ong.hS) + '), ' + ong.lost + ' lost');
+  const ons = run(code, { on: true, work: n => 10 + 5 * Math.abs(Math.sin(n)), skip: k => k % 7 === 3 });   // (both parities: the refused refreshes and the drawn ones)
+  say(1, ons.lost === 0 && ons.hS['4+'] === 0, '1. a busy compositor missing a refresh in 7, work 10-15 ms: ' + ons.lost + ' pictures lost, ' + ons.hS['4+'] + ' shown 4 refreshes or more (' + hs(ons.hS) + ')');
+  // 2. never more than one refresh later than off; work over a refresh not later at all
+  for (const [nm, w] of [['10-30 ms', work10_30], ['light 5 ms', () => 5], ['20-34 ms', forest], ['40 ms', () => 40], ['31-33 ms', n => 31 + 2 * Math.abs(Math.sin(n * 1.3))]]) {
+    const a = run(code, { on: false, work: w }), b = run(code, { on: true, work: w });
+    let worst = -9, overLate = 0, overN = 0;
+    for (const [n, lb] of b.lat) { const la = a.lat.get(n); if (la == null || la === Infinity || n <= 30 || n >= b.n - 2) continue; worst = Math.max(worst, lb - la); if (w(n) > 1000 / 60) { overN++; if (lb > la) overLate++; } }
+    say(2, worst <= 1 && overLate === 0, '2. work ' + nm + ': at most ' + (worst === Infinity ? 'LOST (a picture off shows, on never)' : worst + ' refresh') + ' later than off, ' + overLate + ' of ' + overN + ' pictures with work over a refresh later');
+  }
+  // 3. off = today's calls, today's order, today's screen
+  for (const [nm, x] of [['10-30 ms', { work: work10_30 }], ['40 ms', { work: () => 40 }], ['the shader guard holding a frame in 17', { work: work10_30, held: n => n % 17 === 0 }], ['the 60 cap', { work: () => 8, fps: 60 }]]) {
+    const a = run(TODAY, Object.assign({ on: false }, x)), b = run(code, Object.assign({ on: false }, x));
+    say(3, same(a.log, b.log) && same(a.calls, b.calls) && same(a.screen, b.screen),
+      '3. off, ' + nm + ': the renderer\'s ' + b.log.length + ' calls, the browser\'s ' + b.calls.length + ' and the screen\'s ' + b.screen.length + ' pictures ' + (same(a.log, b.log) && same(a.calls, b.calls) && same(a.screen, b.screen) ? 'as today' : 'NOT as today'));
+  }
+  // 4. nothing kept where it must not be
+  for (const [nm, x] of [['the 60 cap', { fps: 60 }], ['no cap', { fps: 'off' }], ['a rig\'s clock', { rig: true }], ['the garage', { garage: true }], ['pause', { paused: true }],
+    ['photo mode', { photo: true }], ['a screenshot', { shot: true }]]) {
+    const b = run(code, Object.assign({ on: true, work: work10_30 }, x));
+    say(4, b.keptTasks === 0, '4. ' + nm + ': ' + b.keptTasks + ' passes kept back');
+  }
+  const bh = run(code, { on: true, work: () => 12, held: n => n % 5 === 0 });
+  const heldShown = bh.draws.filter(d => d.n % 5 === 0 && bh.shownIds.has(d.n)).length;
+  say(4, heldShown === 0, '4. holdRender (the shader guard\'s held frame): ' + heldShown + ' of ' + bh.held + ' held pictures reached the screen');
+  const hid = run(code, { on: true, work: () => 12, events: [{ at: 20000, ev: 'hide', whenKept: true }, { at: 21000, ev: 'show' }] });
+  const e0 = hid.atEvent[0], back = hid.atEvent[1], stale = !!(e0 && e0.n != null && back && hid.screen.some(s => s.id === e0.n && s.t >= back.t));
+  say(4, !!(e0 && e0.kept) && !stale, '4. a hidden tab with a pass pending (' + (e0 && e0.kept ? 'picture ' + e0.n : 'NONE pending: the row proves nothing') + '): ' + (stale ? 'the old picture SHOWN after the return' : 'never shown stale after the return'));
+  if (textSrc) {   // resize, tier change, lost context (aa_resolve.js / app.js: not run by the model, read)
+    for (const k of ['setSize', 'setTier']) { const f = fnOf(textSrc.aa, k); say(4, !!f && (f.includes(NAMES.drop + '(') || f.includes(NAMES.present + '(')), '4. ' + k + '() drops (or presents) a pending pass'); }
+    const lostAt = [textSrc.aa, textSrc.app].map(s => { const i = s.indexOf('webglcontextlost'); return i < 0 ? '' : s.slice(i, i + 600); }).join('');
+    say(4, !!lostAt && (lostAt.includes(NAMES.drop) || lostAt.includes(NAMES.present)), '4. a lost context drops (or presents) a pending pass (within the webglcontextlost handler)');
+  }
+  return R;
+}
+
+// ---- the run -------------------------------------------------------------------------------------------------------------------
+if (!verdict(!!TODAY && !!liftApp(appSrc) && !!liftAA(aaSrc), 'today\'s PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js\'s are there')) { console.log('GATE EVENPRES: FAIL'); process.exit(1); }
+let code, textSrc = null;
+if (SELF) {
+  code = refSources(null);
+  console.log('SELFTEST: the rows and their negatives on the gate\'s own REFERENCE (the plan\'s simplest form, on today\'s code) - the model\'s proof, not the switch\'s');
+} else {
+  const A = liftApp(appSrc), B = liftAA(aaSrc);
+  if (!verdict(!!(B.present && B.drop && (appSrc + aaSrc).includes(NAMES.word.split('=')[0])), 'the switch\'s code is in aa_resolve.js / app.js (' + NAMES.present + ', ' + NAMES.drop + ', the word ' + NAMES.word + ')')) {
+    console.log('GATE EVENPRES: FAIL (the switch is not there yet; EVENPRES_SELFTEST=1 proves the model)'); process.exit(1); }
+  code = { pace: A.pace, head: A.head, render: B.render, present: B.present, drop: B.drop, ref: false };
+  textSrc = { app: appSrc, aa: aaSrc };
+}
+if (!verdict(!!code, 'the code under test is lifted')) { console.log('GATE EVENPRES: FAIL'); process.exit(1); }
+rows(code, true, textSrc);
+// 5. THE NEGATIVES: each planted fault must turn its row red (on the reference's faults; a fault of the switch's own text where it can be planted)
+const neg = [
+  [1, 'never kept: the pass always at once (today\'s code with the switch on)', Object.assign({ ref: true, may: 'REF' }, TODAY)],
+  [1, 'a drawn frame does not present what is still pending', refSources('noPendingFirst')],
+  [2, 'kept even when the work passed its refresh', refSources('keepAlways')],
+  [3, 'kept with the switch off', refSources('keepOff')],
+  [4, 'the states not consulted (garage, pause, photo, screenshot, rig, hidden)', refSources('ignoreStates')],
+  [4, 'a held frame kept and presented', refSources('keepNoHeldTest')],
+  [4, 'a pending pass presented after a return, however old', refSources('noStaleDrop')],
+];
+for (const [row, nm, c] of neg) {
+  if (!c) { verdict(false, '5. NEGATIVE for row ' + row + ' (' + nm + '): the fault could not be planted (today\'s code moved: re-pin the fixture)'); continue; }
+  const R = rows(c, false, null);
+  verdict(R[row] === false, '5. NEGATIVE for row ' + row + ' (' + nm + '): row ' + row + ' goes ' + (R[row] === false ? 'red' : 'GREEN - it cannot catch this'));
+}
+if (textSrc) for (const k of ['setSize', 'setTier']) {   // the text rows' own negative: the call taken out of the switch's text
+  const f = fnOf(textSrc.aa, k); if (!f) continue;
+  const cut = f.split(NAMES.drop + '(').join('NOPE(').split(NAMES.present + '(').join('NOPE(');
+  const R = rows(code, false, { app: textSrc.app, aa: textSrc.aa.replace(f, cut) });
+  verdict(R[4] === false, '5. NEGATIVE for row 4 (' + k + '() without the drop): row 4 goes ' + (R[4] === false ? 'red' : 'GREEN - it cannot catch this'));
+}
+console.log('GATE EVENPRES: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
+process.exit(fails ? 1 : 0);

@@ -65,6 +65,8 @@ const GATES = [
   { id: 'PACECADENCE', file: '_pacecadence_check.js', tier: 'core' },
   // EVEN-WAIT (perf lead, 16 Dec): under the 30 cap a 17-31 ms frame is followed by one on time (?evenwait=1, off by default)
   { id: 'EVENWAIT', file: '_evenwait_check.js', tier: 'core' },
+  // WS-847 EVEN-PRES (Garage 30 Dec, A0's rows): the last pass kept back for the refused refresh behind ?evenpres=1 - a modelled browser counts the SCREEN
+  { id: 'EVENPRES', file: '_evenpres_check.js', tier: 'core' },
   // STEADY-20 (the user 14 Dec): the even 20 under the 30 cap when most frames miss 33 ms - app.js PACE in a vm on a modelled 60 Hz screen
   { id: 'STEADY20', file: '_steady20_check.js', tier: 'core' },
   { id: 'SCENERYLIGHTS', file: '_scenerylights_check.js', tier: 'core' },
