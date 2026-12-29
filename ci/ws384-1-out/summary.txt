@@ -8,5 +8,6 @@ BUILD | exit 0
 SHMOVE | exit 1 | 1 s | GATE SHMOVE: FAIL (1);
 ANIMALS | exit 0 | 1 s | GATE ANIMALS: PASS;
 SHADOWSKY | exit 1 | 1 s | GATE SHADOWSKY: FAIL (1);
+FRAMECOST | exit 0 | 280 s | GATE FRAMECOST: PASS;
 == FAIL rows, word for word
 SHADOWSKY |   FAIL 4 shadows near: the sun keeps casting (no relink), its camera on an empty layer, its map drawn once - the craft map alone
