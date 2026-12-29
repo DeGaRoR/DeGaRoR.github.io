@@ -7,4 +7,5 @@ COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 COVER | exit 0 | 57 s | GATE COVER: PASS;
 TREES | exit 0 | 11 s | GATE TREES: PASS;
+GREENGRASS | exit 0 | 36 s | GATE GREENGRASS: PASS;
 == FAIL rows, word for word
