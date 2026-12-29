@@ -2,3 +2,393 @@
 [04:29:06] ctx-phone: load http://localhost:42283/flyDiy/index.html?profile=phone&audio=0
 [04:29:22] ctx-phone: boot gone after 16 s
 [04:29:23] ctx-phone: PAGE_RIG ok
+[04:29:32] ctx-phone: ERR PAGE_RIG webglcontextlost at 25554 ms 
+[04:29:34] ctx-phone: ERR PAGE_RIG webglcontextrestored at 27698 ms 
+[04:29:42] ctx-phone: THE GRAPHICS CONTEXT WAS LOST {"now":false,"events":[{"k":"webglcontextlost","t":25554,"why":null},{"k":"webglcontextrestored","t":27698,"why":null}]}
+[04:29:46] ctxN-phone: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[04:29:46] ctxN-phone: load http://localhost:34727/flyDiy/index.html?profile=phone&audio=0
+[04:30:02] ctxN-phone: boot gone after 17 s
+[04:30:02] ctxN-phone: PAGE_RIG ok
+[04:30:07] ctxN-phone: ERR PAGE_RIG webglcontextlost at 21855 ms 
+[04:30:23] ctx-desktop: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[04:30:23] ctx-desktop: load http://localhost:39341/flyDiy/index.html?gfx=laptop&audio=0&boot=garagefirst
+[04:30:52] ctx-desktop: boot gone after 29 s
+[04:30:52] ctx-desktop: PAGE_RIG ok
+[04:31:03] ctx-desktop: ERR PAGE_RIG webglcontextlost at 39985 ms 
+[04:31:05] ctx-desktop: ERR PAGE_RIG webglcontextrestored at 42071 ms 
+[04:31:14] ctx-desktop: THE GRAPHICS CONTEXT WAS LOST {"now":false,"events":[{"k":"webglcontextlost","t":39985,"why":null},{"k":"webglcontextrestored","t":42071,"why":null}]}
+[04:31:19] ctxN-desktop: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[04:31:19] ctxN-desktop: load http://localhost:37817/flyDiy/index.html?gfx=laptop&audio=0&boot=garagefirst
+[04:31:45] ctxN-desktop: boot gone after 26 s
+[04:31:46] ctxN-desktop: PAGE_RIG ok
+[04:31:51] ctxN-desktop: ERR PAGE_RIG webglcontextlost at 32213 ms 
+{
+ "at": "2026-12-29T04:29:05.991Z",
+ "cases": [
+  {
+   "name": "phone",
+   "q": "profile=phone&audio=0",
+   "before": {
+    "info": {
+     "programs": 19,
+     "textures": 41,
+     "geometries": 432,
+     "frame": 262,
+     "calls": 1
+    },
+    "studio": {
+     "restores": 0,
+     "bakes": 1,
+     "env": true
+    },
+    "skinGpu": {
+     "err": null
+    },
+    "lost": false,
+    "overlay": null,
+    "textures": {
+     "n": 22,
+     "notHeld": [
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "scene.environment",
+       "w": 768
+      },
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "Mesh / MeshPhysicalMaterial.envMap",
+       "w": 768
+      }
+     ]
+    },
+    "errors": 0
+   },
+   "lost": {
+    "info": {
+     "programs": 19,
+     "textures": 41,
+     "geometries": 432,
+     "frame": 266,
+     "calls": 1
+    },
+    "studio": {
+     "restores": 0,
+     "bakes": 1,
+     "env": true
+    },
+    "skinGpu": {
+     "err": null
+    },
+    "lost": true,
+    "overlay": null,
+    "textures": {
+     "n": 22,
+     "notHeld": [
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "scene.environment",
+       "w": 768
+      },
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "Mesh / MeshPhysicalMaterial.envMap",
+       "w": 768
+      }
+     ]
+    },
+    "errors": 0
+   },
+   "afterUntouched": {
+    "mean": 32.3,
+    "idleHeld": 14
+   },
+   "after": {
+    "info": {
+     "programs": 17,
+     "textures": 41,
+     "geometries": 432,
+     "frame": 192,
+     "calls": 1
+    },
+    "studio": {
+     "restores": 1,
+     "bakes": 2,
+     "env": true
+    },
+    "skinGpu": {
+     "err": null
+    },
+    "lost": false,
+    "overlay": null,
+    "textures": {
+     "n": 22,
+     "notHeld": [
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "scene.environment",
+       "w": 768
+      },
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "Mesh / MeshPhysicalMaterial.envMap",
+       "w": 768
+      }
+     ]
+    },
+    "errors": 0
+   },
+   "console": [
+    "error: PAGE_RIG webglcontextlost at 25554 ms ",
+    "error: PAGE_RIG webglcontextrestored at 27698 ms "
+   ],
+   "sum": {
+    "AvsB": {
+     "mean": 0,
+     "changedPct": 0,
+     "thirds": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pageAvsB": {
+     "mean": 0,
+     "changedPct": 0,
+     "thirds": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lostMean": 125.7,
+    "aMean": 20,
+    "bMean": 20,
+    "notHeld": 2,
+    "overlayLost": null,
+    "overlayAfter": null,
+    "studioRestores": 1,
+    "skinGpu": {
+     "err": null
+    },
+    "framesAfter": -74,
+    "never": {
+     "mean": 125.8,
+     "overlay": null,
+     "lost": true
+    }
+   },
+   "never": {
+    "mean": 125.8,
+    "overlay": null,
+    "lost": true
+   },
+   "shots": {
+    "phone_A": "246345 bytes",
+    "phone_Apage": "371959 bytes",
+    "phone_L": "104599 bytes",
+    "phone_B0page": "371991 bytes",
+    "phone_B": "246383 bytes",
+    "phone_Bpage": "371973 bytes",
+    "phone_N": "32877 bytes"
+   }
+  },
+  {
+   "name": "desktop",
+   "q": "gfx=laptop&audio=0&boot=garagefirst",
+   "before": {
+    "info": {
+     "programs": 23,
+     "textures": 59,
+     "geometries": 432,
+     "frame": 316,
+     "calls": 1
+    },
+    "studio": {
+     "restores": 0,
+     "bakes": 1,
+     "env": true
+    },
+    "skinGpu": {
+     "err": null
+    },
+    "lost": false,
+    "overlay": null,
+    "textures": {
+     "n": 24,
+     "notHeld": [
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "scene.environment",
+       "w": 768
+      },
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "Mesh / MeshPhysicalMaterial.envMap",
+       "w": 768
+      }
+     ]
+    },
+    "errors": 0
+   },
+   "lost": {
+    "info": {
+     "programs": 23,
+     "textures": 59,
+     "geometries": 432,
+     "frame": 324,
+     "calls": 1
+    },
+    "studio": {
+     "restores": 0,
+     "bakes": 1,
+     "env": true
+    },
+    "skinGpu": {
+     "err": null
+    },
+    "lost": true,
+    "overlay": null,
+    "textures": {
+     "n": 24,
+     "notHeld": [
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "scene.environment",
+       "w": 768
+      },
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "Mesh / MeshPhysicalMaterial.envMap",
+       "w": 768
+      }
+     ]
+    },
+    "errors": 0
+   },
+   "afterUntouched": {
+    "mean": 35,
+    "idleHeld": null
+   },
+   "after": {
+    "info": {
+     "programs": 19,
+     "textures": 56,
+     "geometries": 432,
+     "frame": 185,
+     "calls": 1
+    },
+    "studio": {
+     "restores": 1,
+     "bakes": 2,
+     "env": true
+    },
+    "skinGpu": {
+     "err": null
+    },
+    "lost": false,
+    "overlay": null,
+    "textures": {
+     "n": 24,
+     "notHeld": [
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "scene.environment",
+       "w": 768
+      },
+      {
+       "name": "PMREM.cubeUv",
+       "kind": "render target",
+       "held": false,
+       "owner": "Mesh / MeshPhysicalMaterial.envMap",
+       "w": 768
+      }
+     ]
+    },
+    "errors": 0
+   },
+   "console": [
+    "error: PAGE_RIG webglcontextlost at 39985 ms ",
+    "error: PAGE_RIG webglcontextrestored at 42071 ms "
+   ],
+   "sum": {
+    "AvsB": {
+     "mean": 0,
+     "changedPct": 0,
+     "thirds": [
+      0,
+      0.01,
+      0
+     ]
+    },
+    "pageAvsB": {
+     "mean": 0,
+     "changedPct": 0,
+     "thirds": [
+      0,
+      0,
+      0
+     ]
+    },
+    "lostMean": 83.2,
+    "aMean": 32,
+    "bMean": 32,
+    "notHeld": 2,
+    "overlayLost": null,
+    "overlayAfter": null,
+    "studioRestores": 1,
+    "skinGpu": {
+     "err": null
+    },
+    "framesAfter": -139,
+    "never": {
+     "mean": 83.2,
+     "overlay": null,
+     "lost": true
+    }
+   },
+   "never": {
+    "mean": 83.2,
+    "overlay": null,
+    "lost": true
+   },
+   "shots": {
+    "phone_A": "246345 bytes",
+    "phone_Apage": "371959 bytes",
+    "phone_L": "104599 bytes",
+    "phone_B0page": "371991 bytes",
+    "phone_B": "246383 bytes",
+    "phone_Bpage": "371973 bytes",
+    "phone_N": "32877 bytes",
+    "desktop_A": "341232 bytes",
+    "desktop_Apage": "361468 bytes",
+    "desktop_L": "146754 bytes",
+    "desktop_B0page": "361473 bytes",
+    "desktop_B": "341320 bytes",
+    "desktop_Bpage": "361474 bytes",
+    "desktop_N": "146749 bytes"
+   }
+  }
+ ]
+}
