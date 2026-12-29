@@ -2,3 +2,4 @@
 12:53:28 build cure exit 0
 12:53:40 worktree master exit 0
 12:53:43 build master exit 0
+13:27:02 diag cure new exit 0
