@@ -461,6 +461,16 @@ console.log('\n3. THE LAWS');
         verdict(M.split === false && M.everyN === 1 && M.nth === 1
           && /MIR\.split = \/\[\?&\]mirsplit=1\(\?:&\|\$\)\/\.test\(S\);/.test(w) && !/mirsplit=0/.test(w.replace(/\/\/[^\n]*/g, '')),
           'mirror parts off: no capture shown twice while the eye moves over the water - split false (?mirsplit=1 = on), every N 1, the ring\'s nth 1'); }
+      // THE YIELD (tree 2, A0 28 Dec): a refresh due on a busy picture (FRAME_BUSY.any, or the big sun map this picture) waits, at most 2 pictures, ONLY where
+      // pace keeps (the eye within 2 x pace's own limit, inside the guard band, on the same water); moving, the mirror refreshes every picture (the user's rule):
+      // the moving variant (?miryield=2) is off, ?miryield=0 = before
+      { const M = W.mirror;
+        verdict(M.yield === true && M.yieldMove === false && M.yieldMax === 2 && M.yieldK === 2
+          && w.indexOf('&& moved <= (MIR.yieldMove ? MIR.jumpM : MIR.yieldK * eyeAgl * MIR.paceK) && mirrorBusy()) { MIR.yieldN++; MIR.yielded++; U.uWMirror4.value.x = wK; return false; }') >= 0
+          && w.indexOf('if (MIR.yield && MIR.yieldN < (MIR.yieldMove ? 1 : MIR.yieldMax) && turned <= 0.8 * (L.margin || 0) && Math.abs(waterY - L.wy) <= 0.05') >= 0
+          && /MIR\.captures\+\+; MIR\.paceN = 0; MIR\.yieldN = 0;/.test(w)
+          && /const FB = W\.FRAME_BUSY; if \(FB && typeof FB\.any === 'boolean'\) return FB\.any;/.test(w) && /sun\.shadow\.needsUpdate\);/.test(w),
+          'the yield: a refresh on a busy picture (FRAME_BUSY.any / the sun map) waits <= 2 pictures, only where pace keeps; moving = every picture (?miryield=2 off, ?miryield=0 = before)'); }
       // SUN-MIRROR (the user 26 Dec: 'pixel thing unacceptable' - the craft's shadow map cut the sun glint in squares): the directional lights' specular is lit
       // UNSHADOWED and dimmed by what the mirror sees on the reflected ray (the capture's scene against its sky, the hull's aeroplane), falling back to the
       // shadow by the mirror's weight (wCapK 0 = exactly the shadowed glint of before); the column's diffuse keeps the shadow; ON by default, ?sunmir=0 = before
