@@ -1,0 +1,36 @@
+=== FLEX ===
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+[stderr]
+/workspace/wt/fullt4/flyDiy/tools/flight_core.js:31840
+    const t = world.terrainH(x, z);
+                    ^
+
+TypeError: Cannot read properties of undefined (reading 'terrainH')
+    at groundH (/workspace/wt/fullt4/flyDiy/tools/flight_core.js:31840:21)
+    at ap.update (/workspace/wt/fullt4/flyDiy/tools/flight_core.js:35794:26)
+    at flex (/workspace/wt/fullt4/flyDiy/tools/test_flex.js:285:51)
+    at Object.<anonymous> (/workspace/wt/fullt4/flyDiy/tools/test_flex.js:453:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.24.0
+(exit code 1)
+
+──────── summary ────────
+FLEX      FAIL     3.5 s
+total              3.5 s
+
+BATTERY: FAIL — never deliver red.

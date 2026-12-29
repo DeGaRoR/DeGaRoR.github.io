@@ -1,5 +1,5 @@
 reds-fullt4-2 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 10 of 10 lines done; updated 08:36:01Z
+RUNNING (WORKER-10, its own container, one lane): 10 of 10 lines done; updated 08:36:06Z
 
 line 00 (node tools/build.js   # physics-trial-4 ): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -21,7 +21,7 @@ DERIVED list:125 PASS  | GATE DERIVED: PASS
 DERIVED list:129 PASS  | GATE DERIVED: PASS
 AUDIO PASS  | GATE AUDIO: PASS
 WIPLINE PASS  | GATE WIPLINE: PASS
-FLEX NO VERDICT (THROW/no GATE line); retry alone pending
+FLEX NO VERDICT (THROW/no GATE line); retry alone: no GATE line either
 MISSIONFEAS FAIL  | GATE MISSIONFEAS: FAIL (2)
     FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
     FAIL 3d ...and stops on the stand  (922.3 m)
