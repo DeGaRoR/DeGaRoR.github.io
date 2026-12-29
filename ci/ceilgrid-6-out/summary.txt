@@ -56,3 +56,4 @@ PASS 11d a C172 afloat on the lake at cb_sea, 600 frames: the bits of the exact 
 PASS 11d a C172 afloat on the lake at w19, 600 frames: the bits of the exact ground (the same) and of the coast-blind ceiling (the same), 2225997 ground reads against 2225997 - the coast's bound leaves a lake alone
      (row 11e from 694 s)
 long copy: 1 line(s) differ
+STOPPED by REDS 04:14Z: 11e hang (9000 s silent in ceilgrid-6, also in -4), 12a never ran. WORKER-6: the straight run was cut at its 9000 s cap on row 11e (exit 124, 46 PASS rows, no FAIL row, no GATE line); the run_gates_long pass ran from 03:44Z and was stopped at 04:14Z with no GATE line (no verdict); only this job's process tree was stopped
