@@ -20,3 +20,17 @@ SAME 0 of 8110468 answers differ | mut null / null
   E6_replaced: 632644 points, 0 differ | ms 1805.4 / 7335.3
   E7_setPremises: 4355558 points, 0 differ | ms 45610.2 / 84804.4
 NEG grid: doctored + marker grid
+NEG grid exit 0 (0 = CAUGHT)
+CAUGHT 258863 of 8110468 answers differ | mut grid / null
+  base: 1964270 points, 0 differ | ms 9102.5 / 24405.2
+  roads: 380340 points, 0 differ | ms 10858.3 / 14567.9
+  E1_moved: 175520 points, 0 differ | ms 1004.3 / 1790.5
+  E2_reaimed: 108942 points, 0 differ | ms 585.1 / 1294
+  E3_resized: 305180 points, 0 differ | ms 680.7 / 2767.1
+  E4_added: 79072 points, 34248 differ (#1175 [0,0,-1]/[0,1,-1], #1297 [0,0,-1]/[0,1,-1], #1298 [0,0,-1]/[0,1,-1], #1299 [0,0,-1]/[0,1,-1]) | ms 258.3 / 1146.5
+  E5_hdg_back: 108942 points, 2588 differ (#22 [0,0,-1]/[0,1,-1], #23 [0,0,-1]/[0,1,-1], #24 [0,0,-1]/[0,1,-1], #25 [0,0,-1]/[0,1,-1]) | ms 609.8 / 1352.4
+  E6_replaced: 632644 points, 0 differ | ms 1738.9 / 7335.3
+  E7_setPremises: 4355558 points, 222027 differ (#39968 [0,0,-1]/[0,1,-1], #39971 [0,0,-1]/[0,1,-1], #39975 [0,0,-1]/[0,1,-1], #40016 [0,0,-1]/[0,1,-1]) | ms 41995.1 / 84804.4
+NEG grid marker read
+NEG grid by phase: base + roads 0 differ, the editor's phases 256275 differ -> the editor's changes reach the grid
+NEG reach: doctored + marker reach
