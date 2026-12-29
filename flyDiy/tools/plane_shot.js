@@ -167,8 +167,12 @@ async function connect(port) {
     // WS-523: SIGINT / SIGTERM / SIGBREAK (a runner's stop) close OUR tab, by id, before the exit
     const onSig = async sig => { try { log('remote tab ' + tab.id + ' (' + sig + '): ' + await Promise.race([RC.closeTarget(tab.id, cmd), sleep(5000).then(() => 'close timed out')])); } catch (e) {} RC.unlock(); process.exit(EXIT.run); };
     for (const sg of ['SIGINT', 'SIGTERM', 'SIGBREAK']) { try { process.once(sg, onSig); } catch (e) {} }
+    // WS-817: a run that dies hard (no signal handler runs) leaves no page drawing: the page blanks itself 60 s after our last beat
+    await cmd('Page.addScriptToEvaluateOnNewDocument', { source: RC.BEAT_SOURCE });
+    S.stopBeat = RC.startBeat(expr => { if (!S.closed) ws.send(JSON.stringify({ id: 700000 + (++id), method: 'Runtime.evaluate', params: { expression: expr } })); });
   }
   return { cmd, ev, S, close: async () => {
+    if (S.stopBeat) { S.stopBeat(); S.stopBeat = null; }
     if (port === 'remote') { log('remote tab ' + tab.id + ': ' + await RC.closeTarget(tab.id, cmd)); return; }
     try { await fetch(base + '/json/close/' + tab.id); } catch (e) {} } };
 }

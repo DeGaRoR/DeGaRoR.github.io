@@ -186,15 +186,17 @@ async function start(o) {
   const chrome = REM ? null : findChrome(); if (!REM && !chrome) throw new Error('page_rig: no Chrome found (set CHROME=<path>)');
   if (REM) await RC.lock(name, s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] ' + name + ': ' + s));
   if (REM) { try { await RC.sweepOwn(s => console.log('[' + new Date().toTimeString().slice(0, 8) + '] ' + name + ': ' + s)); } catch (e) {} }   // WS-523
+  if (REM) await RC.refuseIfShared();   // WS-817: another web page open on that Chrome = a shared GPU: refused, its owner named (lock freed)
   const sport = REM ? RC.PORT : +(o.port || await freePort());
   const udd = fs.mkdtempSync(path.join(os.tmpdir(), 'page_rig_'));
   const rig = { log, errors: [], size, gpu: null, plane: null, flying: false, closed: false, misses: 0, maxMiss: o.maxMiss || 2, lastNear: false };
-  let srv = null, ch = null, ws = null, capT = null, cmd = null, remTgt = null;
+  let srv = null, ch = null, ws = null, capT = null, cmd = null, remTgt = null, stopBeat = null;
 
   // the kill: Chrome by ITS OWN PID tree (never a pattern), the server, the profile folder
   const kill = () => {
     if (ch && ch.pid && !ch.__dead) { ch.__dead = true; try { if (process.platform === 'win32') execSync('taskkill /PID ' + ch.pid + ' /T /F', { stdio: 'ignore' }); else ch.kill('SIGKILL'); } catch (e) {} }
     if (srv && !srv.__dead) { srv.__dead = true; try { srv.kill(); } catch (e) {} }
+    if (stopBeat) { stopBeat(); stopBeat = null; }
     if (REM) RC.unlock();
   };
   // (WS-523: a stop signal closes the REMOTE tab, by id, before the exit; a taskkill /F runs nothing - the tab record covers it)
@@ -258,6 +260,10 @@ async function start(o) {
     rig.gpu = await rig.ev("(() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return null; const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); })()");
     log('gpu ' + rig.gpu);
     if (o.needGpu !== false && !o.soft && !REAL_GPU(rig.gpu)) throw new Error('page_rig: not on a real GPU: ' + rig.gpu);
+    // WS-817: on a remote tab the page watches for the driver's beat and goes blank 60 s after it stops (a rig that died hard:
+    // under Git Bash a TERM ends node.exe without running onInt, and its page drew on the 1060 for 40 min on 28 Dec)
+    if (REM) { await cmd('Page.addScriptToEvaluateOnNewDocument', { source: RC.BEAT_SOURCE });
+      stopBeat = RC.startBeat(expr => ws.send(JSON.stringify({ id: 700000 + (++id), method: 'Runtime.evaluate', params: { expression: expr } }))); }
     await cmd('Page.addScriptToEvaluateOnNewDocument', { source: LOSS_HOOK });
     await cmd('Page.addScriptToEvaluateOnNewDocument', { source: wipeScript(o.seed) });
     if (o.init) { await cmd('Page.addScriptToEvaluateOnNewDocument', { source: String(o.init) }); log('INIT script before the load: ' + String(o.init).slice(0, 120)); }

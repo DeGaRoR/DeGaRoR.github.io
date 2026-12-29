@@ -15,7 +15,10 @@
 //
 // THE LOCK: one remote run at a time per remote machine: <lockdir>/remote_gpu_<name>.lock (the machine's name, else its host).
 // Any existing file holds it - a hand-written one too (owner text, maybe no pid) - until it is removed or is older than 30 min
-// (its mtime). The rig waits (FLYDIY_REMOTE_WAIT seconds, default 3600) and writes its own on take.
+// (its mtime). The rig waits (FLYDIY_REMOTE_WAIT seconds, default 3600) and writes its own on take. A lock this file wrote
+// whose run (pid) is dead is taken over at once (WS-817, below).
+// LEFT-BEHIND PAGES (WS-817): a measured run refuses while any other web page is open on that Chrome, naming its owner; and
+// a rig's page blanks itself 60 s after its driver's last beat (a rig killed outright runs no handler).
 //
 // THE ORIGIN: the page loads from http://<box>:<port>. A LAN http origin is not a secure context unless the remote Chrome was
 // started with --unsafely-treat-insecure-origin-as-secure naming it; the rig says which it got (isSecureContext) in its log.
@@ -50,15 +53,27 @@ const base = () => 'http://' + REMOTE;
 const lockDir = () => process.env.FLYDIY_REMOTE_LOCKDIR || (fs.existsSync('D:/Dev/flydiy-notes') ? 'D:/Dev/flydiy-notes' : os.tmpdir());
 const lockFile = () => path.join(lockDir(), 'remote_gpu_' + CFG.name + '.lock');
 
+// WS-817 (A0 28 Dec: a rocks page drew on the 1060 from 20:06 to 20:45 beside World's glare legs; its rig was stopped through
+// Git Bash, node ended hard, no handler ran, and its lock and tab record stayed): A LOCK WHOSE RUN IS DEAD IS TAKEN OVER AT ONCE.
+// Only a lock this file wrote counts by its pid (its own lines, 'by=remote_chrome' last: the pid is node's, a Windows pid);
+// any other lock - hand-written, an older format, a shell's pid - keeps the 30-min rule. A live pid keeps it too.
+// pure (remote_chrome_unit.js): '' = still held, else why it is stale
+function lockStale(text, ageMs, alive) {
+  const m = /^owner=[^\n]*\npid=(\d+)\nstart=[^\n]*\nby=remote_chrome\n?$/.exec(String(text || ''));
+  if (m && !alive(+m[1])) return 'its run (pid ' + m[1] + ') is dead';
+  return ageMs > STALE_MS ? 'it is older than 30 min' : '';
+}
 let held = null;
 async function lock(owner, log) {
   const f = lockFile(), waitS = +(process.env.FLYDIY_REMOTE_WAIT || 3600), t0 = Date.now();
   let said = false;
   for (;;) {
     let st = null; try { st = fs.statSync(f); } catch (e) {}
-    if (st && Date.now() - st.mtimeMs > STALE_MS) { (log || console.log)('remote: the lock ' + f + ' is older than 30 min: taken over (' + String(fs.readFileSync(f, 'utf8')).replace(/\s+/g, ' ').slice(0, 120) + ')'); try { fs.unlinkSync(f); } catch (e) {} st = null; }
+    if (st) { let txt = ''; try { txt = fs.readFileSync(f, 'utf8'); } catch (e) {}
+      const why = lockStale(txt, Date.now() - st.mtimeMs, pidAlive);
+      if (why) { (log || console.log)('remote: the lock ' + f + ' is taken over: ' + why + ' (' + txt.replace(/\s+/g, ' ').slice(0, 120) + ')'); try { fs.unlinkSync(f); } catch (e) {} st = null; } }
     if (!st) {
-      const body = 'owner=' + (owner || 'remote_chrome') + '\npid=' + process.pid + '\nstart=' + new Date().toISOString() + '\n';
+      const body = 'owner=' + (owner || 'remote_chrome') + '\npid=' + process.pid + '\nstart=' + new Date().toISOString() + '\nby=remote_chrome\n';
       try { fs.writeFileSync(f, body, { flag: 'wx' }); held = { f, body, owner: owner || 'remote_chrome' }; process.on('exit', unlock); return f; } catch (e) { /* lost the race: wait again */ }
     } else if (!said) { said = true; (log || console.log)('remote: waiting for the lock ' + f + ' (' + String(fs.readFileSync(f, 'utf8')).replace(/\s+/g, ' ').slice(0, 120) + ')'); }
     if (Date.now() - t0 > waitS * 1000) throw new Error('remote: the lock ' + f + ' stayed held for ' + waitS + ' s');
@@ -102,6 +117,41 @@ async function sweepOwn(log) {
   }
   return n;
 }
+
+// WS-817: NO MEASUREMENT BESIDE ANOTHER PAGE. Before a measured run opens its tab, every other web page on that Chrome (http/https:
+// a rig's, a remote_calc's, a player's) means a shared GPU: the run refuses and names each page's owner from the tab record.
+// about:blank, chrome:// and devtools pages do not count. FLYDIY_REMOTE_SHARE=1 lets a run that measures nothing go on.
+// pure (remote_chrome_unit.js): the other pages, each with its owner
+function othersFrom(list, rec, mine) {
+  return (list || []).filter(t => t && t.id !== mine && /^https?:/i.test(t.url || '')).map(t => { const r = (rec || []).find(x => x && x.id === t.id);
+    return { id: t.id, url: String(t.url).slice(0, 100), owner: r ? (r.owner || 'an older rig (no owner recorded)') + ' (pid ' + r.pid + (pidAlive(r.pid) ? ', alive' : ', dead') + ', since ' + r.at + ')' : 'not in the tab record (the player or another tool)' }; });
+}
+async function refuseIfShared(log) {
+  if (process.env.FLYDIY_REMOTE_SHARE === '1') return [];
+  let o = []; try { o = othersFrom(await pages(), tabsRead(), null); } catch (e) { unlock(); throw new Error('remote: the remote Chrome\'s page list could not be read (' + e.message + '): no measurement without it'); }
+  if (!o.length) return [];
+  unlock();
+  throw new Error('remote: REFUSED - ' + o.length + ' other page' + (o.length > 1 ? 's are' : ' is') + ' open on ' + REMOTE + ', a measurement would share its GPU: '
+    + o.map(t => t.id + ' ' + t.url + ' - owner: ' + t.owner).join('; ') + '. Its owner closes it (a dead run\'s: /json/close/<id>, then drop it from ' + tabsFile() + '), then run again.');
+}
+// WS-817: A PAGE LEFT BEHIND BLANKS ITSELF. The driver beats every 10 s (window.__rigBeat); the page's own watch counts the time
+// it was awake without a beat (a page busy for minutes - a shader link, a boot - is not counted: each tick adds at most 7.5 s),
+// and after 60 s of it goes to about:blank: the rig is gone, nothing should draw. The beat's state step is pure (the unit runs it).
+function beatStep(s, now, beat) {   // s = { last, quiet, t } -> the same, plus blank: true when the page must go
+  if (beat !== s.last) return { last: beat, quiet: 0, t: now, blank: false };
+  const quiet = s.quiet + Math.min(Math.max(0, now - s.t), 7500);
+  return { last: s.last, quiet, t: now, blank: quiet >= 60000 };
+}
+const BEAT_MS = 10000;
+const BEAT_SOURCE = '(() => { if (window.__rigWatch || location.protocol === "about:") return; window.__rigWatch = 1;\n'
+  + '  const beatStep = ' + beatStep.toString() + ';\n'
+  + '  if (!window.__rigBeat) window.__rigBeat = Date.now();\n'
+  + '  let s = { last: window.__rigBeat, quiet: 0, t: Date.now() };\n'
+  + '  const iv = setInterval(() => { s = beatStep(s, Date.now(), window.__rigBeat); if (s.blank) { clearInterval(iv); window.__rigWatch = 2;\n'
+  + '    console.warn("rig watch: no word from the driver for 60 s: this page goes blank (WS-817)"); try { location.replace("about:blank"); } catch (e) {} } }, 5000);\n'
+  + '})();';
+// the driver's half: a beat into OUR tab every 10 s, sent without waiting for an answer; stop() at every end
+function startBeat(send) { const iv = setInterval(() => { try { send('window.__rigBeat = Date.now()'); } catch (e) {} }, BEAT_MS); if (iv.unref) iv.unref(); return () => clearInterval(iv); }
 
 async function pages() { return (await (await fetch(base() + '/json/list')).json()).filter(t => t.type === 'page'); }
 // a NEW tab of our own; its socket's address names the remote host (Chrome writes localhost/127.0.0.1 behind a portproxy)
@@ -158,4 +208,5 @@ function importVerdict({ mark, still, before, got, want, keys, share }) {
 }
 
 module.exports = { enabled, importVerdict, REMOTE, LAN_HOST, PORT, lock, unlock, lockFile, openTarget, closeTarget, pages, pageBase, freshOrigin, asRig,
-                   sweepOwn, holdsLock, tabsFile, _tabs: { read: tabsRead, add: tabAdd, drop: tabDrop } };
+                   sweepOwn, holdsLock, tabsFile, _tabs: { read: tabsRead, add: tabAdd, drop: tabDrop },
+                   lockStale, othersFrom, refuseIfShared, beatStep, BEAT_SOURCE, BEAT_MS, startBeat };
