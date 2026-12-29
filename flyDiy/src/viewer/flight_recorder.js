@@ -1069,7 +1069,9 @@
         ua: (W.navigator && W.navigator.userAgent) || null,
         cores: (W.navigator && W.navigator.hardwareConcurrency) || null, memGB: (W.navigator && W.navigator.deviceMemory) || null,
         screen: W.screen ? { w: W.screen.width, h: W.screen.height, availW: W.screen.availWidth, availH: W.screen.availHeight } : null,
-        window: { w: W.innerWidth, h: W.innerHeight }, dpr: W.devicePixelRatio || 1,
+        window: { w: W.innerWidth, h: W.innerHeight, sy: Math.round(W.scrollY || 0),   // WS-827: the page's scroll, the visible area and its zoom, the pins (welcome.js FLYDIY_PIN)
+          vv: (() => { try { const v = W.visualViewport; return v ? { w: Math.round(v.width), h: Math.round(v.height), top: Math.round(v.offsetTop), scale: +v.scale.toFixed(3) } : null; } catch (e) { return null; } })(),
+          pin: (() => { try { return W.FLYDIY_PIN ? W.FLYDIY_PIN() : null; } catch (e) { return null; } })() }, dpr: W.devicePixelRatio || 1,
         cols: COLS, slots: SLOTS, flags: F, fewDrawsUnder: FEW_DRAWS, freezeMs: FREEZE_MS, codes: names, units: UNITS,
         sceneDetail: detail ? detail.meta() : null,
         frames: fi, ring: N, events: events.length, eventsDropped: evDropped, revealAt,

@@ -285,8 +285,11 @@
   // ---- THE SCREENS ------------------------------------------------------------------------------------------------
   const BACKDROP = 'image-1793954989710_1';   // the float plane under the northern lights, the user's pick 29 Nov (media/tex/shots, shots_pack.json row 0)
   const CSS = `
-#welcome { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:16px; overflow:auto;
+#welcome { position:fixed; inset:0; z-index:90; display:flex; padding:16px; overflow:auto;
   background:#1a1815 center / cover no-repeat; color:#f4efe6; font:400 14px/1.45 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; }
+/* WS-833 (the user, an iPhone 16e: the main menu cut at the top, half a button, no scrolling to it): centred by its own auto margins,
+   not by the box's align-items: a card taller than the screen then starts at the top and scrolls, never above the scroll origin */
+#welcome > * { margin:auto; flex-shrink:0; }
 #welcome .wcard { width:min(520px, 100%); background:rgba(26,24,21,.86); border:1px solid rgba(255,255,255,.10); border-radius:10px;
   padding:22px 24px 20px; box-shadow:0 10px 40px rgba(0,0,0,.4); }
 #welcome .wbrand { font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#97907f; }
@@ -877,6 +880,33 @@
       if (!isGameCanvas(e.target) || !glComesBack()) return;   // GL-LOSS: the world is not whole again, the message stays
       const o = W.document.getElementById('welcome'); if (o && /stopped drawing/.test(o.textContent)) o.remove();
     }, true);
+  }
+  // WS-827 / WS-833 (the user, an iPhone 16e, Chrome on iOS: in flight the top cut down to the autopilot steps, under the address
+  // bar, and no swipe or pinch brought it back; the main menu cut at the top): THE PAGE NEVER SCROLLS. html / body are 100 % and
+  // overflow:hidden, and every surface is a touch-action:none canvas - but a field taking the keyboard (the bug note) lets iOS
+  // scroll the document to show it, and it may stay scrolled when the keyboard goes: the top under the bar, the fixed overlays
+  // moved with it, and nothing a player can swipe brings it back. The page goes back to the top whenever it scrolls with no field
+  // focused, and when a field lets the keyboard go (twice: the keyboard's own close animation). W.FLYDIY_PIN() = { n, last }
+  // for the flight log's header (flight_recorder.js) and GATE PAGEPIN
+  { const PIN = { n: 0, last: null };
+    const isField = e => !!(e && (e.tagName === 'TEXTAREA' || e.tagName === 'SELECT' || e.isContentEditable ||
+      (e.tagName === 'INPUT' && !/^(range|checkbox|radio|button|submit|reset|color|file|image|hidden)$/i.test(e.type || ''))));
+    const pin = () => {
+      try {
+        const D = W.document; if (!D || isField(D.activeElement)) return;
+        const se = D.scrollingElement || D.documentElement, y = W.scrollY || W.pageYOffset || (se && se.scrollTop) || 0, x = W.scrollX || W.pageXOffset || 0;
+        if (!y && !x) return;
+        PIN.n++; PIN.last = { y: Math.round(y), x: Math.round(x), t: Math.round(W.performance ? W.performance.now() : 0) };
+        if (W.scrollTo) W.scrollTo(0, 0);
+        if (se) { se.scrollTop = 0; se.scrollLeft = 0; } if (D.body) { D.body.scrollTop = 0; D.body.scrollLeft = 0; }
+      } catch (e) {}
+    };
+    W.FLYDIY_PIN = () => ({ n: PIN.n, last: PIN.last });
+    if (W.addEventListener) {
+      W.addEventListener('scroll', pin, { passive: true });
+      W.addEventListener('focusout', () => { if (W.setTimeout) { W.setTimeout(pin, 60); W.setTimeout(pin, 400); } }, true);
+      try { if (W.visualViewport && W.visualViewport.addEventListener) W.visualViewport.addEventListener('resize', () => { if (W.setTimeout) W.setTimeout(pin, 60); }); } catch (e) {}
+    }
   }
   // G2210: THE MODE, decided before anything else can fail: a rig, localhost and ?mode= know it now, the menu later
   const host = W.location && W.location.hostname;
