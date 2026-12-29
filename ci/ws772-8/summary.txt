@@ -1,1 +1,15 @@
-RUNNING ws772-8 (* A0 REDS) on WORKER-4 since 04:23Z, alone
+job8.sh exit 0; its exit.txt word for word:
+build 0
+probe8 0
+ALL DONE 2026-12-29T04:48:51Z
+== probe8.txt, last 25 lines (whole file: probe8.txt here):
+P8 {"mode":"A","build":"builds/boatlab/be103.json","launch":"water","at0":{"cg":[875.922,0.816,-3163.29],"buoyKg":0,"t":0,"ctl":{"thr":0,"de":0,"da":0,"dr":0,"brake":0,"flap":0,"eng":null,"brakeD":0,"wr":null,"twLock":1},"dmg":{"yields":0,"breaks":0,"work":0,"crashed":false,"dented":false,"propStrike":false,"fall":false,"sinking":false,"gPeak":0,"setMax":0,"members":0,"dents":0,"primary":0,"holed"
+MODE A exit 0
+P8 {"mode":"B","build":"builds/boatlab/be103.json","launch":"water","patched":true,"at0":{"cg":[875.922,0.816,-3163.29],"buoyKg":0,"t":0,"ctl":{"thr":0,"de":0,"da":0,"dr":0,"brake":0,"flap":0,"eng":null,"brakeD":0,"wr":null,"twLock":1},"dmg":{"yields":0,"breaks":0,"work":0,"crashed":false,"dented":false,"propStrike":false,"fall":false,"sinking":false,"gPeak":0,"setMax":0,"members":0,"dents":0,"pri
+MODE B exit 0
+P8 {"mode":"D","build":"builds/boatlab/be103.json","launch":"water","at0":{"cg":[875.922,0.816,-3163.29],"buoyKg":0,"t":0,"ctl":{"thr":0,"de":0,"da":0,"dr":0,"brake":0,"flap":0,"eng":null,"brakeD":0,"wr":null,"twLock":1},"dmg":{"yields":0,"breaks":0,"work":0,"crashed":false,"dented":false,"propStrike":false,"fall":false,"sinking":false,"gPeak":0,"setMax":0,"members":0,"dents":0,"primary":0,"holed"
+MODE D exit 0
+P8 {"mode":"E","build":"builds/boatlab/be103.json","launch":"water","at0":{"cg":[875.922,0.816,-3163.29],"buoyKg":0,"t":0,"ctl":{"thr":0,"de":0,"da":0,"dr":0,"brake":0,"flap":0,"eng":null,"brakeD":0,"wr":null,"twLock":1},"dmg":{"yields":0,"breaks":0,"work":0,"crashed":false,"dented":false,"propStrike":false,"fall":false,"sinking":false,"gPeak":0,"setMax":0,"members":0,"dents":0,"primary":0,"holed"
+MODE E exit 0
+P8 {"mode":"F","build":"builds/boatlab/be103.json","launch":"water","sea":"SEA","at0":{"cg":[875.922,0.816,-3163.29],"buoyKg":0,"t":0,"ctl":{"thr":0,"de":0,"da":0,"dr":0,"brake":0,"flap":0,"eng":null,"brakeD":0,"wr":null,"twLock":1},"dmg":{"yields":0,"breaks":0,"work":0,"crashed":false,"dented":false,"propStrike":false,"fall":false,"sinking":false,"gPeak":0,"setMax":0,"members":0,"dents":0,"primar
+MODE F exit 0
