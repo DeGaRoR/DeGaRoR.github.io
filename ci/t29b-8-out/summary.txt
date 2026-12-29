@@ -28,3 +28,7 @@ DMGDRIVE  PASS   528.5 s
 GATE FLEX: PASS
 FLEX      PASS   422.0 s
 == line 8 start 01:29:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+   line 8 exit 0 01:31:36
+GATE DMGPLOUGH: PASS
+DMGPLOUGH PASS   111.6 s
+== line 9 start 01:31:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
