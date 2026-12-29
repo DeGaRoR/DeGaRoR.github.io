@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T07:04:47Z (UTC)
+- updated: 2026-12-29T07:24:25Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: c1delta-h. Then noseleg-diag-2; STAND BY for the 07:30Z delta count.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c1delta-h (from * A0 REDS, Brutus-5 candidate 1 delta, part h) b4ab5c1f06 on b655783814, fresh worktree, bash ci/c1delta-h/run.sh -> claude/ci-results-c1delta-h after every gate. Started 05:56Z; COMMITHYGIENE PASS, BUILD 0; 07:05Z: STANDYIELD still running (whole, one process at --jobs=1; its 4 shards declare 900 s each; the job's own timeout is 3 h). 21 gates, each alone (all node; none judges a wall-clock time).
+- c1delta-h (from * A0 REDS, Brutus-5 candidate 1 delta, part h) b4ab5c1f06 on b655783814, fresh worktree, bash ci/c1delta-h/run.sh -> claude/ci-results-c1delta-h after every gate. Started 05:56Z; COMMITHYGIENE PASS, BUILD 0; STANDYIELD PASS (4494 s, whole at --jobs=1), DMGNOSE PASS (605 s); COVERBOOT next. NOTE: W9's slip - the out clone was not made before the start, so nothing reached the branch until 07:25Z (d1f05b1ec, everything so far); pushes go after every gate from now on. 21 gates, each alone (all node; none judges a wall-clock time).
 
 ## Queue (in order)
 - noseleg-diag-2 (from * A0 REDS, Planes-fleet WS-752, low priority; moved behind c1delta-h) f6560db65e: node --check, then job.sh, ~40-60 min -> claude/ci-results-noseleg-diag-2
