@@ -1,0 +1,56 @@
+=== PACE ===
+PASS the PACE block found in app.js
+PASS the boot default: none stored 30 (cap 30), pv 6 gamer auto -> 30, pv 6 ultra auto -> auto, a picked auto -> auto, a stored 60 -> 60
+PASS 60 Hz capped at 30: 301 frames in 10 s, every one 2 steps
+PASS   the sim ran 10.017 s in 10 s of wall clock
+PASS 60 Hz capped at 60: 601 frames, one step each
+PASS 144 Hz capped at 60: 600 frames (~600), the sim 10.000 s in 10 s
+PASS 144 Hz uncapped: 1440 frames (~1440), the sim 10.000 s in 10 s
+PASS a 50 ms frame owes 3 steps (3), a 200 ms hitch 4 (4, the rest forgotten - today's, dt 0.200), a 900 ms stall 1 (1, dt 16.7 ms: the lost time not owed), the next 60th 1 (1)
+PASS   capped at 30: a 60 s freeze moves the sim 33.3 ms (the cap's one frame), dt 33.3 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS   capped at 60: a 60 s freeze moves the sim 16.7 ms (the cap's one frame), dt 16.7 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS auto: 22 ms frames drop it to 30 (cap 30, the scale told 33.3)
+PASS auto at 30, a 9 ms frame: a trial of 60 (cap 60, 1 up)
+PASS   the trial holds at 16.7 ms: it stays at 60
+PASS   a trial that misses (light JavaScript, a 22 ms frame - the GPU's): back to 30, the next trial held 47 s (2 failed)
+PASS a rig: every refresh a frame of one 1/60 step, whatever the cap (121 frames)
+PASS   ?pace=1 turns the clock on in a rig
+PASS a call with no timestamp (the harness): one step of 1/60
+PASS a 120 ms hitch every second at 60: not a reading, it holds 60 (cap 60, 0 down)
+PASS a 2 s burst of 22 ms frames: it holds 60 (cap 60)
+PASS dropped to 30, then 14 ms of one-step work: a trial of 60 that holds (cap 30 -> 60)
+PASS trials that miss (4): the hold doubles past 30 s (G1295), 36 s at most (<= 300)
+PASS the runaway (15 ms + 16 ms a step, capped at 30): 20.1 fps (the unguarded clock ~12), at most 2 steps a frame, 399 frames capped
+PASS   the dilation reported 67 % (the sim ran 67 % of the wall clock), 6.6 s let go, the step read 16.0 ms
+PASS heavy but holdable (15 ms + 9 ms a step): no frame capped, the sim at 100 % of the wall clock (30.0 fps)
+PASS a light 30 (8 ms + 3 ms a step): the dilation 100 %, nothing capped
+PASS a 900 ms freeze stays in the readout's history (max 900 ms) and is counted (1, worst 900 ms)
+PASS   auto at 60 fps with a 600 ms freeze every second: still 60 (0 drops) - a freeze is not a frame rate
+PASS   a 4 s gap with the page hidden (a tab away): not a freeze (1), counted away (1), not in the history
+PASS the latch: dropped to 30, then a 17 ms one-step loop (even at 60) - back to 60 (cap 30 -> 60, 1 up), the next 30 s all at 60 (58.1 fps delivered, work read 17.0 ms)
+PASS the cockpit (11 ms, a 28 ms spike every 8th frame: 52.7 fps while at 60): settles at 30 (3 down), 5 % of the next 60 s at 60 (the trials), the 30 even (0 % uneven)
+PASS   a rare spike (1 frame in 40): it holds 60 (0 down, 59.0 fps delivered)
+PASS   the Cub's 21 ms loop (60 would judder at ~48 fps): a clean 30 - 5 trials in 120 s (<= 6), 6 % of the frames at 60 (the trials, 5 cut short - G1160; < 10, 16 before)
+PASS   a frame that cannot hold 60 (26 ms): 5 trials in 120 s (<= 6, the hold doubling to 30 s), 10 % of the frames at 60, median 33.3 ms
+PASS   the edge swinging over 12 s: 6 ups in 300 s (<= 12; 24 without G990's 20 s rule), 6 counted as missed trials
+PASS the head's block (headCam .. update) and easeK found in app.js
+PASS   the look's pitch under alternating 16.7 / 50 ms frames: 9.900 .. 9.900 deg (spread < 0.01)
+PASS   a tenth of the way to level: 9.90 deg on an aeroplane at 11 (~9.9)
+PASS the POSE_LERP block found in app.js
+PASS 60 Hz, frames alternating 16.7 / 33.3 ms (1 and 2 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 then 3 steps (16.7 / 50 ms) [steps 1:198 3:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 / 2 / 3 steps in turn [steps 1:132 2:132 3:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS an uneven 45 fps (22.2 ms +- 3 ms) [steps 1:264 2:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 248 mm), restored bit for bit
+PASS a 60 Hz screen capped at 30 (2 steps each) [steps 2:196]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 2x, 1 and 2 frames of steps (2 and 4 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 60.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS   the drawn pose between the last two steps on every frame (0.75 .. 0.75 of a step behind the newest)
+PASS   the sim stepped with the draws and without them: the same positions to the bit (x 300 m)
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+
+──────── summary ────────
+PACE      PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS

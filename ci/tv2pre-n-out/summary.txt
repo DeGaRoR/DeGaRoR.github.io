@@ -1,0 +1,13 @@
+RUNNING tv2pre-n
+JOB tv2pre-n
+HEAD 3cab14b0227992524f7bcdb097872f29312c0603
+node v22.23.5 nproc 4 start 2026-12-29T07:00:55Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+TREEROOM | exit 0 | 0 s | GATE TREEROOM: PASS;
+SHMOVE | exit 0 | 0 s | GATE SHMOVE: PASS;
+SHADOWSKY | exit 0 | 0 s | GATE SHADOWSKY: PASS;
+PACE | exit 0 | 0 s | GATE PACE: PASS;
+STEADY20 | exit 0 | 1 s | GATE STEADY20: PASS;
+== FAIL rows, word for word
