@@ -1,0 +1,1 @@
+RUNNING pacetrap-1 (* A0 REDS) on WORKER-4 since 08:55Z; its out lands in ci/pacetrap-1-out/ after every gate
