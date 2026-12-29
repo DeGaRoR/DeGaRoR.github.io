@@ -1,0 +1,20 @@
+=== RODROW ===
+A. LATENT
+  ok   A the 6 rod cards carry no rod keys and build the same at the row's default; a lofted boom (the Cub) drops them
+B. THE ROW WRITES
+  ok   B carbon at 0.8 mm -> fuselage.rodMat 'carbon', rodWall 0.0008
+C. THE SECTION GOVERNS
+  ok   C the pusher pod's rod: EI x0.42 at 0.5 mm (t), x0.66 in carbon (E); empty 318.63 -> 311.34 kg (0.5 mm), 308.62 kg (carbon)
+D. THE ARCHAEOPTERYX HOLDS
+  ok   D the Archaeopteryx on carbon 0.8 mm: first break tail/kink at 6.23 g (1.2 mm: tail/kink at 6.22 g) - not the rod; empty 81.14 -> 80.89 kg
+E. A LIGHT ROD ON A HEAVIER AEROPLANE PARTS
+  ok   E the pusher pod (W0 657.90 kg) on a 0.5 mm rod cracks at its root at 0.81 g (fus/root-bend) against the standard's 2.37 g (fus/root-bend)
+F. THE MINIMUM WALL
+  ok   F at the row's least (0.3 mm) the pusher pod breaks cleanly: fus/root-bend at 0.38 g, BROKE UP; the build's substeps 95 (1.2 mm: 83)
+GATE RODROW: PASS
+
+──────── summary ────────
+RODROW    PASS   346.5 s
+total            346.5 s
+
+BATTERY: PASS

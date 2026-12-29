@@ -11,6 +11,7 @@ WALKSKIP | exit 0 | 322 s | GATE WALKSKIP: PASS;
 RESTCAREFUL | exit 0 | 211 s | GATE RESTCAREFUL: PASS;
 PROFILE | exit 0 | 363 s | GATE PROFILE: PASS;
 ARMLOAD | exit 0 | 472 s | GATE ARMLOAD: PASS;
+RODROW | exit 0 | 347 s | GATE RODROW: PASS;
 == FAIL rows, word for word
 DMGGEAR |   FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
 DMGGEAR |   FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
