@@ -1327,7 +1327,12 @@ const WATER = (() => {
     // pond, ABAB: capture 12.9/15.3 -> 10.1/10.1 ms, 581 -> 393 draws): the airfield's flat parts (render_premises' ground, lots, roads and traffic groups,
     // userData.mirFlatOut) hidden for the capture, and every road and pavement mesh, merged or not, counted FLAT (Game 29 Dec: road:<id> / pave:<id> slipped
     // past MIR_FLAT). The frame itself is untouched. ?mirprem=1 = on (OFF until A0 and the user have seen the lake). premN: the groups hidden, summed
-    premFlat: false, premN: 0 };
+    premFlat: false, premN: 0,
+    // IMPOSTOR TREES (tree 2; the user 27 Dec: "impostor trees" in the reflected world; Perf's count 28 Dec, the DC-3 at home: the capture's 325 draws held
+    // the tree library's 112 - 2.2 M triangles): the 3D trees (render_world's rungs and the fill's, userData.tree3d) out of the capture, and the trees' near
+    // edge at 0 for it, so every tree's far picture (its impostor, which carries every tree of its chunk) stands in from the eye out. The frame's own trees
+    // are untouched. ?mirimp=1 = on (OFF until A0 and the user have seen the pictures). impN: the 3D tree meshes left out
+    impTrees: false, impN: 0 };
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
   // can turn them off easily afterwards, when I'll have a look"): ?mirpace=0 turns it off. VISIBLE, not yet looked at by the
   // user: a reflection kept a little longer while the eye has barely moved. The node page (flydiy-node) keeps it off.
@@ -1343,6 +1348,7 @@ const WATER = (() => {
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.craftWalk = /[?&]mirwalk=1(?:&|$)/.test(S);   // HULL-WALK (mirrorRender): the aeroplane's own walk only when the scene is not already held; ?mirwalk=1 = before
     MIR.premFlat = /[?&]mirprem=1(?:&|$)/.test(S);   // FLAT PARTS OUT (tree 2, off by default)
+    MIR.impTrees = /[?&]mirimp=1(?:&|$)/.test(S);   // IMPOSTOR TREES (tree 2, off by default)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     MIR.plainG = /[?&]mirplain=1(?:&|$)/.test(S);
     MIR.reach = !/[?&]mirreach=0(?:&|$)/.test(S);   // WS-731   // THE MIRROR'S PLAIN GROUND (mirrorCull's visit, mirrorUncull)
@@ -1834,7 +1840,9 @@ const WATER = (() => {
     MIR.capturing = true;
     // MIRROR FLAT LIST (WS-575): the draw walks the cull's list in place of the scene's tree (its own children back in the finally)
     const kids = once && MIR.flat && MIR_FL.length ? scene.children : null, n0 = MIR_FL.length; if (kids) { scene.children = MIR_FL; MIR.flatN++; }
-    try { renderer.render(scene, mc); } finally { if (kids) mirrorUnflat(scene, kids, n0); else MIR_FL.length = 0; scene.matrixWorldAutoUpdate = mwa; MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
+    // IMPOSTOR TREES: every far picture drawn from the eye out - the trees' near edge (render_world uNear, WORLD.treeLod.near) at 0 for the capture alone
+    const TN = MIR.impTrees ? mirrorTreeNear() : null, tn0 = TN ? TN.value : 0; if (TN) TN.value = 0;
+    try { renderer.render(scene, mc); } finally { if (kids) mirrorUnflat(scene, kids, n0); else MIR_FL.length = 0; if (TN) TN.value = tn0; scene.matrixWorldAutoUpdate = mwa; MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
     MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0;
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
@@ -1955,6 +1963,7 @@ const WATER = (() => {
       if (!K) K = mirKind(o); else if (K.n !== o.name) Object.assign(K, mirKindOf(o));   // (THE KEPT LIST hands its own K: the same object as MIR_KIND's)
       if (K.flat) return out(o, 1);
       if (MIR.cut && K.cut) return out(o, 4);   // (MIRROR CUT)
+      if (MIR.impTrees && o.userData.tree3d) { MIR.impN++; return out(o, 4); }   // (IMPOSTOR TREES: a 3D tree's mesh out of the capture; its far picture stands in)
       const own = own0 === undefined ? CRAFT && CRAFT.has(o) : own0; if (own && MIR.craftHull && PROTO.hull) return out(o, 4);   // (PLANE EVERY FRAME + SOFT STRENGTH: the hull's capture is the aeroplane's only reflection - never a second, stronger copy in the mirror)
       if (!o.frustumCulled && !own) return;
       const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere); if (!s) return;
@@ -1994,6 +2003,8 @@ const WATER = (() => {
   // mirrorFlatList(scene, visit, L): the walk from the scene (never an entry itself), the list filled anew
   function mirrorFlatList(scene, visit, L) { MIR_FL.length = 0; if (scene.visible !== false) { visit(scene); const ch = scene.children; for (let i = 0; i < ch.length; i++) flatWalk(ch[i], visit, L, false); } return MIR_FL; }
   // THE KEPT LIST (cut (a), MIR.keep above): mirKind(o) - a mesh's name tests, kept per mesh (MIR_KIND) and again when its name changes
+  // IMPOSTOR TREES: the trees' near edge, the uniform every tree material reads (render_world uNear, published as WORLD.treeLod.near); null without a world
+  function mirrorTreeNear() { const W = typeof window !== 'undefined' ? window.WORLD : null, T = W && W.treeLod && W.treeLod.near; return T && typeof T.value === 'number' ? T : null; }
   function mirKindOf(o) { return { n: o.name, flat: MIR_FLAT.test(o.name), thin: MIR_THIN.test(o.name), cut: MIR_CUT.test(o.name) || !!o.userData.rwyLight }; }
   function mirKind(o) { let K = MIR_KIND.get(o); if (!K || K.n !== o.name) MIR_KIND.set(o, K = mirKindOf(o)); return K; }
   // keepHook(scene): anything added to or taken from ANY object moves KEEP_V.v (three's Object3D add / remove: attach, clear and removeFromParent go
