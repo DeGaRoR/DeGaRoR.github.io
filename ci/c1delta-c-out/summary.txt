@@ -1,7 +1,8 @@
-RUNNING c1delta-c
+DONE (reds: read against master d33acdc92a's base) c1delta-c
 JOB c1delta-c
 HEAD 265a19cb25a9248152e4bfb14becddcae80c3848
 node v22.24.0 nproc 4 start 2026-12-29T05:54:07Z
+end 2026-12-29T07:31:42Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -24,4 +25,70 @@ FADES | exit 0 | 1 s | GATE FADES: PASS;
 CARS | exit 0 | 0 s | GATE CARS: PASS;
 ANIMALS | exit 0 | 3 s | GATE ANIMALS: PASS;
 HULLOVER | exit 0 | 1 s | GATE HULLOVER: PASS;
+OBSTFRAME | exit 0 | 1 s | GATE OBSTFRAME: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+
+== WORKER-6: run_gates' own summary row for ANIMALS, word for word
+ANIMALS   PASS     2.2 s
+
+== WORKER-6: run_gates' own summary row for BOOTLIFT, word for word
+BOOTLIFT  PASS  1765.9 s
+
+== WORKER-6: run_gates' own summary row for CARS, word for word
+CARS      PASS     0.3 s
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     3.2 s
+
+== WORKER-6: run_gates' own summary row for COMPSTEPS, word for word
+COMPSTEPS PASS   439.6 s
+
+== WORKER-6: run_gates' own summary row for DMGFABRIC, word for word
+DMGFABRIC PASS   102.4 s
+
+== WORKER-6: run_gates' own summary row for FADES, word for word
+FADES     PASS     0.9 s
+
+== WORKER-6: run_gates' own summary row for GREENGRASS, word for word
+GREENGRASS PASS    35.3 s
+
+== WORKER-6: run_gates' own summary row for HULLOVER, word for word
+HULLOVER  PASS     1.0 s
+
+== WORKER-6: run_gates' own summary row for LABEND, word for word
+LABEND    PASS    88.6 s
+
+== WORKER-6: run_gates' own summary row for LAWN, word for word
+LAWN      PASS    37.8 s
+
+== WORKER-6: run_gates' own summary row for OBSTACLE, word for word
+OBSTACLE  PASS    87.8 s
+
+== WORKER-6: run_gates' own summary row for OBSTFRAME, word for word
+OBSTFRAME PASS     1.4 s
+
+== WORKER-6: run_gates' own summary row for POSEBACK, word for word
+POSEBACK  PASS    61.6 s
+
+== WORKER-6: run_gates' own summary row for PREMCOOK, word for word
+PREMCOOK  PASS   520.1 s  [1 row PARKED]
+
+== WORKER-6: run_gates' own summary row for ROCKDARK, word for word
+ROCKDARK  PASS     3.6 s
+
+== WORKER-6: run_gates' own summary row for SIMWORKER-PLACE, word for word
+SIMWORKER-PLACE PASS  1119.2 s
+
+== WORKER-6: run_gates' own summary row for SLOPE, word for word
+SLOPE     PASS   116.2 s
+
+== WORKER-6: run_gates' own summary row for TREEWALK, word for word
+TREEWALK  PASS   370.0 s
+
+== WORKER-6: run_gates' own summary row for UNIFY, word for word
+UNIFY     FAIL  1086.4 s
+
+== WORKER-6: run_gates' own summary row for WATER, word for word
+WATER     PASS     7.2 s

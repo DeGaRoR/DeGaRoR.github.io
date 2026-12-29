@@ -1,3 +1,4 @@
 WORKER-6: SHA 265a19cb25a9248152e4bfb14becddcae80c3848 (want 265a19cb25a9248152e4bfb14becddcae80c3848; claude/ci/c1delta-c), a fresh detached worktree
 cmd, from the repo root: bash ci/c1delta-c/run.sh "$PWD/out-c1delta-c"; out-c1delta-c/ copied here after every gate
 start 2026-12-29T05:54:05Z
+run.sh exit 0; end 2026-12-29T07:31:43Z

@@ -19,3 +19,5 @@ FADES | exit 0 | 1 s | GATE FADES: PASS;
 CARS | exit 0 | 0 s | GATE CARS: PASS;
 ANIMALS | exit 0 | 3 s | GATE ANIMALS: PASS;
 HULLOVER | exit 0 | 1 s | GATE HULLOVER: PASS;
+OBSTFRAME | exit 0 | 1 s | GATE OBSTFRAME: PASS;
+EXTRA | exit 0
