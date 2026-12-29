@@ -124,3 +124,75 @@ WEARPRICE PASS    18.5 s
 ENGTORQUE PASS    44.7 s
 PAGERIG   PASS     5.1 s
 == line 15 start 01:55:17: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SITE,PRICE,STRIPSURF,SPITFIX,ENGHEADS,PLANELISTS,RWYLIGHTS,CONTRACTS,STRIPGROUND,FLAPS,FMIST,STORAGE
+   line 15 exit 0 01:56:01
+GATE FMIST: PASS
+GATE FLAPS: PASS
+GATE STRIPSURF: PASS
+GATE PLANELISTS - 124 rows: reproduction 15, story 3, original 21, wip 6, next 3, legacy 58, boatlab 8, archive 10
+GATE PLANELISTS: PASS
+GATE RWYLIGHTS: PASS
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+GATE ENGHEADS: PASS
+GATE SPITFIX: PASS
+GATE SITE: PASS
+GATE STORAGE: PASS
+GATE CONTRACTS: PASS
+GATE PRICE: PASS
+GATE STRIPGROUND: PASS
+FMIST     PASS     2.7 s
+FLAPS     PASS     2.2 s
+STRIPSURF PASS    11.6 s
+PLANELISTS PASS     7.0 s
+RWYLIGHTS PASS     7.1 s
+ENGHEADS  PASS     9.8 s
+SPITFIX   PASS     8.7 s
+SITE      PASS     8.4 s
+STORAGE   PASS     1.4 s
+CONTRACTS PASS     3.4 s
+PRICE     PASS    15.1 s
+STRIPGROUND PASS     4.4 s
+== line 16 start 01:56:01: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CGBAND,REALREFS,GEO,WIRES,CARDESC,NAVAID,NODUMMY,PACE,SWAY,REFBLOCK,EVENWAIT,WORKSHOP
+   line 16 exit 0 01:56:05
+GATE EVENWAIT: PASS
+GATE PACE: PASS
+GATE SWAY: PASS
+GATE NAVAID: PASS
+GATE WORKSHOP: PASS
+GATE REALREFS: PASS
+GATE GEO: PASS
+GATE CARDESC - a card’s text is text
+GATE CARDESC: PASS
+GATE CGBAND: PASS
+GATE WIRES: PASS
+GATE REFBLOCK: PASS
+GATE NODUMMY: PASS
+EVENWAIT  PASS     0.1 s
+PACE      PASS     0.2 s
+SWAY      PASS     0.1 s
+NAVAID    PASS     0.3 s
+WORKSHOP  PASS     0.1 s
+REALREFS  PASS     2.4 s
+GEO       PASS     1.1 s
+CARDESC   PASS     0.6 s
+CGBAND    PASS     1.5 s
+WIRES     PASS     0.7 s
+REFBLOCK  PASS     0.1 s
+NODUMMY   PASS     0.4 s
+== line 17 start 01:56:05: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CAGEFIT,WS156
+   line 17 exit 0 01:56:06
+GATE CAGEFIT: PASS
+GATE WS156: PASS
+CAGEFIT   PASS     0.1 s
+WS156     PASS     0.1 s
+== line 18 start 01:56:06: for n in 131 53 6 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
