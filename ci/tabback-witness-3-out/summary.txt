@@ -1,7 +1,8 @@
-RUNNING tabback-witness-3
+DONE ALL PASS tabback-witness-3
 JOB tabback-witness-3
 HEAD 7819e2cf426f5cdf3d6fe9f6e98dc250a439ba04
 node v22.23.5 nproc 4 start 2026-12-29T09:32:02Z
+end 2026-12-29T09:45:24Z
 == verdicts
 COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -15,4 +16,10 @@ GFX | exit 0 | 1 s | GATE GFX: PASS;
 PHONETRIP | exit 0 | 231 s | GATE PHONETRIP: PASS;
 HBPHONE | exit 0 | 140 s | GATE HBPHONE: PASS;
 BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
+PHONEFX | exit 0 | 79 s | GATE PHONEFX: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+app.js OK
+profile.js OK
+_tabback_check.js OK
