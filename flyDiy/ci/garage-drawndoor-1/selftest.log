@@ -1,0 +1,19 @@
+  ok     ABSENT: no saved aeroplane carries a drawn door (124 cards, 104 listed sheets)
+  ok     SEAM: the 172 (metal), its own window in the door
+  ok     SEAM: the Cub (fabric), a window drawn in the door
+  ok     RECORDS: four runs a flank, the handle on the panel (172)
+  ok     RECORDS: four runs a flank, the handle on the panel (Cub)
+  ok     REFUSAL: a door over the band glass, named, not cut, the lattice door kept
+  ok     STRUCTURE: struts, gear and wing anchor unmoved by a drawn door (172)
+  ok     STRUCTURE: struts, gear and wing anchor unmoved by a drawn door (Cub)
+  ok     OVER: the pilot's lattice door switched off under a drawn one
+  selftest a saved card with a door key: red (ok)
+  selftest the panel cut out as a pane: red (ok)
+  selftest two seam loops on a flank: red (ok)
+  selftest no window in the door: red (ok)
+  selftest no drawn door record: red (ok)
+  selftest the handle with nowhere on the panel: red (ok)
+  selftest a door over the glass cut anyway: red (ok)
+  selftest the lattice door left under a drawn one: red (ok)
+  selftest a strut foot moved: red (ok)
+GATE DRAWNDOOR: PASS

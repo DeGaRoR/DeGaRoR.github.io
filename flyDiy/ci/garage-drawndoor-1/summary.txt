@@ -1,1 +1,15 @@
-RUNNING garage-drawndoor-1 (WORKER-10, 08:36:44Z): build exit 0; selftest and gates next
+DONE garage-drawndoor-1 (WORKER-10, 08:40:43Z) on 51437b44a4 (built here, never committed)
+
+selftest: exit 0  |   selftest a strut foot moved: red (ok) GATE DRAWNDOOR: PASS
+
+DRAWNDOOR | GATE DRAWNDOOR: PASS
+KNIFE | GATE KNIFE: PASS
+HANDLE | GATE HANDLE: PASS
+INTERIORCUT | GATE INTERIORCUT: PASS
+QUADWIN | GATE QUADWIN: PASS
+PILLAR | GATE PILLAR: PASS
+PARTS | GATE PARTS: PASS
+FIT | GATE FIT: PASS
+CLIP | GATE CLIP: PASS
+
+== FAIL rows, word for word (selftest, then gates)

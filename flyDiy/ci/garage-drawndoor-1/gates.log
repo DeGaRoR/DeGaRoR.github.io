@@ -1,0 +1,294 @@
+[run_gates] 0/9 jobs done · running HANDLE 30 s, PILLAR 30 s
+[run_gates] 0/9 jobs done · running HANDLE 60 s, PILLAR 60 s
+[run_gates] 0/9 jobs done · running HANDLE 90 s, PILLAR 90 s
+[run_gates] 0/9 jobs done · running HANDLE 120 s, PILLAR 120 s
+[run_gates] 1/9 jobs done · running PILLAR 150 s, INTERIORCUT 12 s
+=== FIT ===
+field index: 7080 samples, 38094 hits, walked both ways, 0 differ
+  332 fittings measured on 6 builds (fuselage against the mesh, cowl against its own surface), 50 on the wing checked as declarations and drawn in the page
+GATE FIT: PASS
+=== HANDLE ===
+49 builds and cards, 86 handles (72 on doors), none on the glass; ALL GLASS -> the frame (2), NO ROOM -> unplaced (0)
+GATE HANDLE: PASS
+=== PILLAR ===
+ok     RULER: a post 26 mm past the door's arc reads 26 mm  [26 mm @45 deg]
+  ok     RULER: ...at the angle it stands at (45 deg)  [45]
+  ok     RULER: a post standing on the panel reads 0  [0 mm @0]
+  ok     RULER: ...and is named as ON the closed door  [{"float strut":"post"}]
+  ok     RULER: the door's own fitting is not in its way  [60]
+  ok     KEEP-OUT: a point on the swing's arc is in the door's way
+  ok     KEEP-OUT: a point ahead of the hinge is not
+  ok     IDENTITY Cub: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cub: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cub: loads with the snap on  [1]
+  draw   Cub: the snap moves 5 of 90 meshes - wing , access edAcc_static_paint, access edAcc_static_metal
+  ok     IDENTITY Cub: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Jodel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Jodel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Jodel: loads with the snap on  [1]
+  draw   Jodel: the snap moves 1 of 88 meshes - access edAcc_static_metal
+  ok     IDENTITY Jodel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY metal Cessna: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY metal Cessna: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY metal Cessna: loads with the snap on  [1]
+  draw   metal Cessna: the snap moves 4 of 95 meshes - wing , access edAcc_static_metal
+  ok     IDENTITY metal Cessna: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Cessna floats: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cessna floats: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cessna floats: loads with the snap on  [1]
+  draw   Cessna floats: the snap moves 7 of 89 meshes - wing , float , access edAcc_static_metal
+  ok     IDENTITY Cessna floats: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY twin floatplane: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY twin floatplane: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY twin floatplane: loads with the snap on  [1]
+  draw   twin floatplane: the snap moves 6 of 81 meshes - wing , float 
+  ok     IDENTITY twin floatplane: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Super Petrel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Super Petrel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Super Petrel: loads with the snap on  [1]
+  draw   Super Petrel: the snap moves 0 of 101 meshes
+  ok     IDENTITY Super Petrel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     BIRTH C172-alike: the card carries no pilSnap (the default, on)
+  ok     PILLARS C172-alike: the B and C pillars are published  [C 0.608..0.682, B 1.427..1.502, A 2.421..2.455]
+  ok     PILLARS C172-alike: no pillar inside a door
+  ok     PILLARS C172-alike: the firewall's station (the join's rule)  [2.455364295]
+  ok     SNAP C172-alike: the lift struts are drawn  [2]
+  ok     SNAP C172-alike: every lift strut's foot on a pillar with a frame ring  [2.435 2.435 | strut: snap 285 mm · 2.83 m · 2/2 on wing · off 157 mm · on the windscreen (A) post · fwd 0.15!]
+  ok     SNAP C172-alike: no lift strut foot on a door
+  ok     SNAP C172-alike: the status line says which pillar
+  ok     SNAP C172-alike: no step or grab handle on a door's panel  []
+  ok     SNAP C172-alike: a handle on every door side  [2 / 2]
+  ok     SNAP C172-alike: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP C172-alike: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP C172-alike: swept to the 75 deg door stop  [75]
+  table  C172-alike  pilot:P 0 mm at 13 deg (wing)  RED  wing 0, anchor 72, wing strut 29
+  table  C172-alike  pilot:M 0 mm at 13 deg (wing)  RED  wing 0, anchor 5, wing strut 29
+  ok     P4 auto: the spec states no strutAt
+  ok     P4 picked B: the join writes its station, the frame roots the strut on its ring (S1)  [0.9536 S1BR]
+  ok     P4 picked B: the foot drawn on the B pillar  [1.466]
+  ok     SNAP Cessna floats: the lift struts are drawn  [4]
+  ok     SNAP Cessna floats: every lift strut's foot on a pillar with a frame ring  [1.467 1.467 | strut: snap 243 mm · 2.68 m · 4/4 on wing · off 186 mm · on the centre (B) pillar · fwd 0.18!]
+  ok     SNAP Cessna floats: no lift strut foot on a door
+  ok     SNAP Cessna floats: the status line says which pillar
+  ok     SNAP Cessna floats: the float struts are drawn  [14]
+  ok     SNAP Cessna floats: the float struts root on pillars  [{"fwd":"B","aft":null}]
+  ok     SNAP Cessna floats: no float strut root on a door's panel  []
+  ok     SNAP Cessna floats: no step or grab handle on a door's panel  [step,step]
+  ok     SNAP Cessna floats: a handle on every door side  [2 / 2]
+  ok     SNAP Cessna floats: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP Cessna floats: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP Cessna floats: swept to the 75 deg door stop  [75]
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+[run_gates] 5/9 jobs done · running CLIP 18 s, DRAWNDOOR 6 s
+=== CLIP ===
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 350755 queries — 5265 ms (build 2931, trees 115)
+  GAP  stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 414697 queries — 4143 ms (build 2161, trees 63)
+  GAP  rod/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — 4630 ms (build 2054, trees 143)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 353275 queries — 3800 ms (build 2190, trees 80)
+  GAP  stock+ifr/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 373491 queries — 3919 ms (build 2337, trees 112)
+  GAP  stock+panel/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 4440 ms (build 2610, trees 67)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  rod: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 16 declared, worst 19.1 mm
+  stock+panel: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 76 lines, not counted
+  wall 26197 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== KNIFE ===
+ok     IDENTITY 22 aeroplanes with drawn windows sheet as recorded
+  ok     WATERTIGHT page aeroplane, two drawn windows: 4 loops, pane edges 259 = loop points 259, over-shared 0
+  ok     SHAPES the rectangle with four equal radii is the old outline verbatim (36 points)
+  ok     SHAPES 72 corner sets are convex outlines
+  ok     SHAPES top width 0 is a triangle (3 points)
+  ok     SHAPES four oversize radii clamp to the corner they sit on (17 points)
+  ok     SHAPES radius R1 ("fwd top") rounds the forward top corner on both flanks (starboard: R1 rounds the fwd top, port: R1 rounds the fwd top)
+  ok     SHAPES a five-corner window is a convex pentagon, cut watertight (5 corners, 2 loops, refused false)
+  ok     SHAPES a fifth corner in line with its edge is refused (quad: three corners in a line (no window there))
+  ok     SHAPES trapezoid cut watertight: 4 loops, pane edges 261 = loop points 261, over-shared 0
+  ok     SHAPES parallelogram cut watertight: 4 loops, pane edges 257 = loop points 257, over-shared 0
+  ok     SHAPES triangle cut watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0
+  ok     SHAPES four radii cut watertight: 4 loops, pane edges 250 = loop points 250, over-shared 0
+  ok     ROWS three rows, none refused (1,2,3)
+  ok     ROWS a window on the pax bay, the taper and the boom: 6 loops, watertight (6, over 0)
+  ok     ROWS a sixth row cuts its window too: rows 1,2,3,6, 8 loops, watertight true
+  ok     ROWS a row with only its count set takes the row's own values (1.6 0.4x0.32)
+  ok     REFUSAL a row-2 window over a row-1 window is refused, the earlier one kept (overlaps row 1 window 1)
+  ok     REFUSAL the refused window is not cut: 4 loops, watertight (4, over 0)
+  ok     REFUSAL (informative) neighbour test ran
+  ok     GLAZING 2 m2 of glass weighs 9.03 kg more than acrylic (table 7.80, the gross-sized structure on top)
+  ok     GLAZING polycarbonate weighs what acrylic does
+  ok     GLAZING a measured area replaces the cabin-box estimate (459.92 -> 464.66 kg)
+  ok     BUBBLE rounded blister watertight: 4 loops, pane edges 259 = loop points 259, over-shared 0, dome triangles 572/572/858/847, reveal walls 0
+  ok     BUBBLE rounded stands 0.068 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE rounded a row at 0 is the flat window
+  ok     BUBBLE oval blister watertight: 4 loops, pane edges 571 = loop points 571, over-shared 0, dome triangles 1298/1298/1892/1793, reveal walls 0
+  ok     BUBBLE oval stands 0.063 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE oval a row at 0 is the flat window
+  ok     BUBBLE triangle blister watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0, dome triangles 286/286/484/495, reveal walls 0
+  ok     BUBBLE triangle stands 0.064 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE triangle a row at 0 is the flat window
+GATE KNIFE: PASS
+=== DRAWNDOOR ===
+ok     ABSENT: no saved aeroplane carries a drawn door (124 cards, 104 listed sheets)
+  ok     SEAM: the 172 (metal), its own window in the door
+  ok     SEAM: the Cub (fabric), a window drawn in the door
+  ok     RECORDS: four runs a flank, the handle on the panel (172)
+  ok     RECORDS: four runs a flank, the handle on the panel (Cub)
+  ok     REFUSAL: a door over the band glass, named, not cut, the lattice door kept
+  ok     STRUCTURE: struts, gear and wing anchor unmoved by a drawn door (172)
+  ok     STRUCTURE: struts, gear and wing anchor unmoved by a drawn door (Cub)
+  ok     OVER: the pilot's lattice door switched off under a drawn one
+GATE DRAWNDOOR: PASS
+=== INTERIORCUT ===
+ok   list:50 Cessna 172: the lining meets the drawn windows - 4 window sides, 2513 rays through the skin round them, 0 met bare skin
+  ok   list:50 Cessna 172: no headliner slab under the glass (WS-125) - lowest slab face 0.815, the cabin's mid height 0.686
+  ok   list:61 Electric trainer (the Velis type): the lining meets the drawn windows - 2 window sides, 1912 rays through the skin round them, 0 met bare skin
+  ok   list:8 Chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+  ok   stock chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+GATE INTERIORCUT: PASS
+=== QUADWIN ===
+ok     1 FOLLOW plain: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW plain: cut watertight  [2 loops, over-shared 0]
+  ok     1 FOLLOW trapezoid: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW trapezoid: cut watertight  [2 loops, over-shared 0]
+  ok     1 FOLLOW parallelogram: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW parallelogram: cut watertight  [2 loops, over-shared 0]
+  ok     1 FOLLOW four radii: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW four radii: cut watertight  [2 loops, over-shared 0]
+  ok     2 the Cub's rear window is a quad, not refused
+  ok     2 the Cub's quad cuts watertight, one loop a flank  [2 loops, pane edges 140 = loop points 140, over-shared 0]
+  ok     2 the starboard loop
+  ok     2 stbd corner Q1 lands where it was put (r 0.010)  [arc 5.1 mm from the corner, wants 5.3 mm (cage units)]
+  ok     2 stbd corner Q2 lands where it was put (r 0.190)  [arc 62.3 mm from the corner, wants 61.0 mm (cage units)]
+  ok     2 stbd corner Q3 lands where it was put (r 0.190)  [arc 80.9 mm from the corner, wants 80.1 mm (cage units)]
+  ok     2 stbd corner Q4 lands where it was put (r 0.010)  [arc 4.3 mm from the corner, wants 4.1 mm (cage units)]
+  ok     2 stbd: no loop point outside the asked quad  [0 outside]
+  ok     2 the port loop
+  ok     2 port corner Q1 lands where it was put (r 0.010)  [arc 5.1 mm from the corner, wants 5.3 mm (cage units)]
+  ok     2 port corner Q2 lands where it was put (r 0.190)  [arc 62.3 mm from the corner, wants 61.0 mm (cage units)]
+  ok     2 port corner Q3 lands where it was put (r 0.190)  [arc 80.9 mm from the corner, wants 80.1 mm (cage units)]
+  ok     2 port corner Q4 lands where it was put (r 0.010)  [arc 4.3 mm from the corner, wants 4.1 mm (cage units)]
+  ok     2 port: no loop point outside the asked quad  [0 outside]
+  ok     3 FORE PART the fore edge stands on the old window's  [31 loop points, worst 0.34 mm (cage units)]
+  ok     3 FORE PART the top edge follows the old window's wing line  [31 loop points, worst 1.76 mm (cage units)]
+  ok     4 REFUSAL a concave quad is refused, with its reason  [quad: corner Q2 folds in (not convex) - not cut, the knife cuts convex outlines]
+  ok     4 REFUSAL the concave quad is not cut, the row-2 window is, the sheet watertight  [2 loops, over-shared 0]
+  ok     4 REFUSAL a crossed quad is refused, with its reason  [quad: two edges cross (a bow-tie) - not cut, the knife cuts convex outlines]
+  ok     4 REFUSAL the crossed quad is not cut, the row-2 window is, the sheet watertight  [2 loops, over-shared 0]
+  ok     5 SAVE a build with no quad (the Cub) saves no corner row  []
+  ok     5 SAVE the quad's corners save and load back exact  [8 rows]
+30 checks
+GATE QUADWIN: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 53 parts, 1804 rows, 88 sections over 18 shapes
+  body by zone: tail 752, boom 552, pax 480, cabin 856, nose 544, aftCabin 32, aftDeck 24, front 128
+  joint by zone: pax 30050, cabin 55046, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 240, boom 120, pax 168, cabin 292, nose 136, taper 8, aftCabin 16, aftDeck 8, front 36
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+GATE PARTS: PASS
+
+──────── summary ────────
+FIT       PASS     8.5 s
+HANDLE    PASS   137.7 s
+PILLAR    PASS   154.4 s
+CLIP      PASS    27.4 s
+KNIFE     PASS    11.4 s
+DRAWNDOOR PASS    32.3 s
+INTERIORCUT PASS    24.1 s
+QUADWIN   PASS     1.2 s
+PARTS     PASS     8.4 s
+total            405.4 s
+wall             206.6 s  (jobs 2)
+
+BATTERY: PASS
