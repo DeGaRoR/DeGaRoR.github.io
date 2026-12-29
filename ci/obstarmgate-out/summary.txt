@@ -12,3 +12,5 @@ PASS 7 THE TURNING ROLL at 6 m/s, full rudder, a car on the arc, 600 frames: the
 FAIL 8 THE MUTANT (params.obstArmMg0, no margin): the roll the same, the turn the same - NOT LIVE: 5 / 7 do not see the margin
 (204.8 s)
 GATE OBSTARM: FAIL
+run_gates --only=OBSTARM (exit 1): GATE OBSTARM: FAIL BATTERY: FAIL — never deliver red. 
+DONE

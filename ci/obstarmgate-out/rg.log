@@ -1,1 +1,20 @@
 tools/flight_core.js (5469.4 KB), index.html (22328.1 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.d79f29c5.js (184.1 KB) — syntax OK, build 6282341ec665 (575 named inputs), 3688 ms
+=== OBSTARM ===
+FAIL 1 a C172 standing, a car 8 m abeam, 600 frames: the same bits as the old rule; armed 600 / 600 (rule / old), yields 0 / 0, breaks 0 / 0
+     (1: ms a step 11.664 / 11.351, rule / old)
+FAIL 2 a DC-3 standing, a car 16.5 m abeam (half span 14.5 m), 600 frames: armed 600 / 600 (rule / old), yields 0 / 0, breaks 0 / 0; the bits the same
+PASS 3 THE NARROW HANGAR (0.3 m a side): a C172 taxiing out, 1200 frames: the same bits as the old rule, out (the tail past the door); armed 448 / 719 (rule / old), yields 0 / 0, breaks 0 / 0
+PASS 4 THE WIDE HANGAR (4 m a side): the same bits, out, fewer frames armed in its middle - armed 0 / 782 (rule / old), yields 0 / 0, breaks 0 / 0
+PASS 5 THE ROLL at 20 m/s into a car and a hangar's back wall, 360 frames: the same bits to the first break; armed 322 / 360 (rule / old), yields 13468 / 13468, breaks 107 / 107, first break frame 43 / 43
+PASS 6 THE WING TIP 0.3 m off a car at 1.4 m/s, 600 frames: the same bits, armed where in reach; armed 600 / 600 (rule / old), yields 0 / 0, breaks 0 / 0
+PASS 7 THE TURNING ROLL at 6 m/s, full rudder, a car on the arc, 600 frames: the same bits; armed 257 / 600 (rule / old), yields 665 / 665, breaks 0 / 0
+FAIL 8 THE MUTANT (params.obstArmMg0, no margin): the roll the same, the turn the same - NOT LIVE: 5 / 7 do not see the margin
+(187.8 s)
+GATE OBSTARM: FAIL
+(exit code 1)
+
+──────── summary ────────
+OBSTARM   FAIL   188.1 s
+total            188.1 s
+
+BATTERY: FAIL — never deliver red.
