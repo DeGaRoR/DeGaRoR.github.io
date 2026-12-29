@@ -29,3 +29,5 @@ PASS (b) the gather: 138 roads in 2 slice(s), the worst 2.13 ms (budget 2 ms + t
 PASS CONTROL: the one-frame build with the old test takes 122.0 ms > the 2 ms budget (the freeze this row would see)
 PASS the slicer stops at the first road past the budget: roads a slice 3 3 3 1, each once in order
 PASS (c) the wiring: sideTick gathers a slice a picture and posts the next, ?sidegather=0 builds and posts in the one frame with the old test
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
