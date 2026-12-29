@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T05:42:06Z (UTC)
+- updated: 2026-12-29T05:42:13Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: savecyc-2, then noseleg-diag-2 (low priority); STAND BY for the 07:30Z delta count, which goes first if it comes.
@@ -72,7 +72,7 @@
 - savecyc-1 shard 4 of 6: on hold (not started; it would take ~5 h); it runs only when REDS says so.
 
 ## Finished
-- planes-flexbis-5: DONE 05:41Z on 3af3640529 -> claude/ci-results-planes-flexbis-5 (0ddb91023), summary.txt's last line DONE. All 13 points build 0 and 'GATE DESIGNCHECK: FAIL' with the same line '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)': from 7d6ad8b119 to 24c6874f94 (see the dates on the branch), so no point in this list brackets the boom's change. WINGFLEX exit 1 at every point (the job says its lines stay empty there).
+- planes-flexbis-5: DONE 05:41Z on 3af3640529 -> claude/ci-results-planes-flexbis-5 (0ddb91023), summary.txt's last line DONE. All 13 points build 0 and 'GATE DESIGNCHECK: FAIL' with the same line '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)': from 7d6ad8b119 (committed 8 Nov) to 24c6874f94 (10 Nov), so no point in this list brackets the boom's change. WINGFLEX exit 1 at every point (the job says its lines stay empty there).
 - t29b-6: REDS T29B 6 DONE 03:57:13Z on 3da136bf97 -> ci/t29b-6-out/ on claude/ci-results-t29b-count (c5f08ad65): PASS 53 / FAIL 2 / NO VERDICT 0; FAIL BOOTLIFT (1) ('hard: ... ["hard timeout"], 8 virtual s') and FLIGHTQ (1) ('the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed'); DERIVED 8 of 8 PASS (list:111 106 124 129 9 1 22 61). SKIPPED-BROWSER: SOFTGPU.
 - poseroll-3, poselist-probe-2: DROPPED by REDS (00:5xZ, Brutus-5: the pair runs on W1) before they started; nothing pushed for them. (liftoff-14t, liftoff-16prof, plateau-probe-2: never in W9's queue.)
 - ws739-3: DROPPED by REDS (23:2xZ, held for Brutus-5) before it started; nothing pushed for it.
