@@ -1,0 +1,3 @@
+JOB spbar-b
+HEAD 756e8742332146e37a1eb8000dc0588940da5a3d
+node v22.23.5 nproc 4 start 2026-12-29T03:43:25Z
