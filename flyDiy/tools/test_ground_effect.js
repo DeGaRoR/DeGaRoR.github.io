@@ -187,22 +187,40 @@ const checks = {
         rects.push([Math.min(...c.map(q => q[0])), Math.min(...c.map(q => q[1])), Math.max(...c.map(q => q[0])), Math.max(...c.map(q => q[1]))]);
       });
     }
+    // SURF-COST 2 (20_world GM_SPAN, read from the source - none: no cap): a box past it a side answers Infinity (no skip). The
+    // rectangles up to it must ALL have a ceiling (as before the cap: 0 without one); the ones past it must ALL answer Infinity
+    // (the cap's contract: a mutant dropping it is red), and the ground under each is still held, in tiles of at most the span
+    // at the box's own sample step (the same points), so no ground leaves the check (REDS 29 Dec: c1delta-d, 1942 of 2797 without one)
+    const spanM = /const GM_SPAN = (\d+(?:\.\d+)?);/.exec(fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '20_world.js'), 'utf8'));
+    const SPAN = spanM ? +spanM[1] : Infinity;
     const check = (ceil) => {
-      let bad = 0, n = 0, slack = 0, nf = 0, worst = null;
-      for (const [x0, z0, x1, z1] of rects) {
+      let bad = 0, n = 0, slack = 0, nf = 0, nfin = 0, worst = null, big = 0, bigFin = 0, tiles = 0;
+      const one = (x0, z0, x1, z1, st, nr) => {
         const H = ceil(x0, z0, x1, z1);
-        if (!Number.isFinite(H)) { nf++; continue; }
+        if (!Number.isFinite(H)) return false;
         let top = -Infinity;
-        const st = Math.max(0.5, Math.max(x1 - x0, z1 - z0) / 60);
         for (let x = x0; x <= x1 + 1e-9; x += st) for (let z = z0; z <= z1 + 1e-9; z += st) { const h = J.terrainH(x, z); n++; if (h > top) top = h; if (h > H) { bad++; worst = worst || [x, z, h, H]; } }
-        for (let k = 0; k < 200; k++) { const x = x0 + rnd() * (x1 - x0), z = z0 + rnd() * (z1 - z0), h = J.terrainH(x, z); n++; if (h > top) top = h; if (h > H) { bad++; worst = worst || [x, z, h, H]; } }
-        slack += H - top;
+        for (let k = 0; k < nr; k++) { const x = x0 + rnd() * (x1 - x0), z = z0 + rnd() * (z1 - z0), h = J.terrainH(x, z); n++; if (h > top) top = h; if (h > H) { bad++; worst = worst || [x, z, h, H]; } }
+        slack += H - top; nfin++;
+        return true;
+      };
+      for (const [x0, z0, x1, z1] of rects) {
+        const st = Math.max(0.5, Math.max(x1 - x0, z1 - z0) / 60);
+        if (!(x1 - x0 > SPAN || z1 - z0 > SPAN)) { if (!one(x0, z0, x1, z1, st, 200)) nf++; continue; }
+        big++; if (Number.isFinite(ceil(x0, z0, x1, z1))) bigFin++;
+        const kx = Math.ceil((x1 - x0) / (SPAN * 0.999)), kz = Math.ceil((z1 - z0) / (SPAN * 0.999)), tw = (x1 - x0) / kx, td = (z1 - z0) / kz;
+        for (let i = 0; i < kx; i++) for (let j = 0; j < kz; j++) {
+          tiles++;
+          const a = x0 + i * tw, b = z0 + j * td;
+          if (!one(a, b, i === kx - 1 ? x1 : a + tw, j === kz - 1 ? z1 : b + td, st, Math.max(20, Math.round(200 / (kx * kz))))) nf++;
+        }
       }
-      return { bad, n, nf, worst, slack: slack / Math.max(1, rects.length - nf) };
+      return { bad, n, nf, worst, big, bigFin, tiles, slack: slack / Math.max(1, nfin) };
     };
     const c1 = check(J.groundMaxRect);
-    checks['the island ceiling bounds the composed ground'] = c1.bad === 0 && c1.n > 1e5 && c1.nf < rects.length / 2;
-    console.log(`island ceiling: ${rects.length} rectangles, ${c1.n} points, ${c1.bad} above it${c1.worst ? ' e.g. ' + c1.worst.map(v => v.toFixed(3)).join(', ') : ''}; ${c1.nf} without one; mean slack ${c1.slack.toFixed(2)} m`);
+    checks['the island ceiling bounds the composed ground'] = c1.bad === 0 && c1.n > 1e5 && c1.nf === 0;
+    checks['a box past GM_SPAN a side answers Infinity (SURF-COST 2)'] = c1.bigFin === 0 && (SPAN === Infinity || c1.big > 0);
+    console.log(`island ceiling: ${rects.length} rectangles (${c1.big} past GM_SPAN ${SPAN} m, their ground in ${c1.tiles} tiles), ${c1.n} points, ${c1.bad} above it${c1.worst ? ' e.g. ' + c1.worst.map(v => v.toFixed(3)).join(', ') : ''}; ${c1.nf} without one (0 wanted); past the span ${c1.bigFin} with a ceiling (0 wanted); mean slack ${c1.slack.toFixed(2)} m`);
     const c2 = check((a, b, c, d) => J.groundMaxRect(a, b, c, d) - 1);
     checks['a ceiling a metre low is caught (negative control)'] = c2.bad > 0;
     // the taxi, both ways
