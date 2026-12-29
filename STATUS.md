@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T01:13:29Z (UTC)
+- updated: 2026-12-29T01:14:04Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: obstarmgate-2 (alone)
-- last progress: 2026-12-29T01:13:29Z t29b-3 DONE: PASS 52 / FAIL 4 (c28-3's 4 reds) / NV 0, DERIVED 7/7, on claude/ci-results-t29b-count @70aec58b
+- running: ceilgrid-6 (alone, up to 9000 s + the long run_gates)
+- last progress: 2026-12-29T01:14:04Z obstarmgate-1 ended; ceilgrid-6 starts
 
 ## Queue (in order)
 RUNNING: t29b-3 (3da136bf9, A0's release count, ~3.2 h; line 4 at 22:59Z) -> obstarmgate-1 (4251f04f5, ~15 min) -> ceilgrid-6 (4957055b9, up to 9000 s + long run_gates) -> t29b-11 (16 of 37 gates; 21 browser/timing not run) -> then HOLDING.
