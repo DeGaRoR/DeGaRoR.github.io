@@ -1,4 +1,4 @@
 JOB planes-chinookknown-1 (* A0 REDS: WINGFLEX alone + COMMITHYGIENE + build + syntax); out claude/ci-results-planes-chinookknown-1, ci/planes-chinookknown-1-out/ (out.meta.txt is WORKER-5's)
 start 2026-12-29T10:10:09Z; RUNNING
 fresh detached worktree at f4125885027676acf6f36b1505d35943a2739523, HEAD f4125885027676acf6f36b1505d35943a2739523; from its root: bash ci/planes-chinookknown-1/run.sh $PWD/out-planes-chinookknown-1; nothing committed by WORKER-5
-nproc 4; 15 GB, no swap; node v22.23.5; 0.95 0.59 0.26 load at start; alone
+nproc 4; 15 GB, no swap; node v22.23.5; 1.03 1.00 0.58 load at start; alone
