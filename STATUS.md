@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 13:35Z
+# WORKER-2 status, 2026-12-29 23:43Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1327,6 +1327,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:56 tv2b2-f part 1 done: shard 0 FAIL, shard 1 PASS (1446 s). Part 2 (shards 2-3, extra) STARTED
 - 13:19 tv2b2-f part 2: shard 2 running
 - 13:35 DONE tv2b2-f (9214414f8): FLOATBITS FAIL: shard 0 FAIL (list:58), 1 PASS, 2 PASS, 3 FAIL (list:27) - the same rows and counts as ws784-7; COMMITHYGIENE PASS, build 0, extra OK. QUEUE EMPTY
+- 23:43 c30tv-W2 (9fa6d8330, A0's TV2b catch-up count, ci/c30tv/c30tv-W2.txt as committed, 14 lines) STARTED: by passes at line boundaries (a line that would start after 3800 s of a pass waits for the next pass and runs whole); out claude/ci-results-c30tv-W2 (ci/out-c30tv-2/)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
