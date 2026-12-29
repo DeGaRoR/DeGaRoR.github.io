@@ -1,3 +1,8 @@
+DONE ws384-1 (Perf SHMOVE; da0f802859; WORKER-7, one lane; 05:00-05:32Z 29 Dec; 0 OOM kills; HEAD unchanged): 6 PASS / 2 FAIL of 8 - COMMITHYGIENE PASS (real: merge base 4d5ce1961a, 2 ahead), ANIMALS, FRAMECOST (280 s, alone), ROUNDTRIP (1038 s), GFX, BOOT PASS; SHMOVE FAIL (1), SHADOWSKY FAIL (1). BUILD exit 0 (never committed). EXTRA exit 0 (3 x node --check OK).
+  SHMOVE FAIL row: 'the sun turned 0.05 deg redraws at once; an animal's near rig moving keeps today's every 3rd while it moves, and only then'. Also, its PASS rows print 'undefined' where a count should be: 'standing still: the first draw, then one every maxN (30) frames - undefined in 200 frames (today: 66)'; 'the controls: today's every 3rd (standing undefined draws), ...'.
+  SHADOWSKY FAIL row: '4 shadows near: the sun keeps casting (no relink), its camera on an empty layer, its map drawn once - the craft map alone'.
+
+== run.sh's own summary (word for word):
 DONE (reds: read against master d33acdc92a's base) ws384-1
 JOB ws384-1
 HEAD da0f8028594776acb0387dc20d72a32e2afdb37e
@@ -20,3 +25,5 @@ SHADOWSKY |   FAIL 4 shadows near: the sun keeps casting (no relink), its camera
 render_world.js OK
 animals.js OK
 _shmove_check.js OK
+
+STOPPED by REDS: superseded by ws384-2 - the order came at ~05:33Z, after this run had already ended (05:32Z), so nothing was cut: every gate above ran to its verdict.
