@@ -1,0 +1,19 @@
+=== COMMITHYGIENE ===
+note: 142 commit(s) since origin/master (merge-base 4d5ce1961)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build 68b6fb176e93 (575 named inputs) in /tmp/flydiy-built-ZttYIS
+  the working tree's outputs = the fresh build (10 files)
+  HEAD 9fa6d83302's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.8a526809.js differ from the fresh build
+  the outputs were last committed in 1caec30089 "28 Dec small update: rebuild t28-7 with glareseat-2, the sun rays kept (built)"
+  build inputs moved since 1caec30089: 46 committed (flyDiy/media/geo/pier_lod/pole_a_l2.a07ca41e.gz.bin, flyDiy/media/geo/pier_lod/pole_a_l2.e3986fa0.gz.bin, flyDiy/media/geo/pier_lod/pole_b_l2.0fa2ce4f.gz.bin, flyDiy/media/geo/pier_lod/pole_b_l2.33f4405b.gz.bin, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     4.3 s
+BUILT     PASS     4.3 s
+total              8.6 s
+
+BATTERY: PASS
