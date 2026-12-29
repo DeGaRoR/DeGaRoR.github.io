@@ -24,7 +24,14 @@ LINKFLEX | exit 0 | 329 s | GATE LINKFLEX: PASS;
 DMGSKIN | exit 0 | 111 s | GATE DMGSKIN: PASS;
 DMGWRECK | exit 0 | 145 s | GATE DMGWRECK: PASS;
 DMGWALL | exit 0 | 572 s | GATE DMGWALL: PASS;
+DMGGEAR | exit 1 | 1495 s | GATE DMGGEAR: FAIL;
 == FAIL rows, word for word
+DMGGEAR |   FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+DMGGEAR |   FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+DMGGEAR |   FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+DMGGEAR |   FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+DMGGEAR |   FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+DMGGEAR |   FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
 TAILWHEEL |   FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
 WINGFLEX |   KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
 WINGFLEX |   KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
