@@ -187,16 +187,25 @@ async function chromeRows() {
     const C = await grab();
     out.c = { cleared, msgC, reloaded: tc !== t0, diff: pdiff(A, C), pool: poolBand(C) };
     // 10 (a): cleared again, hidden, lost, seen, given back: the reload by itself, the mark carrying the eye
+    // (what the reload carries: the mark as the NEW page finds it, copied at its document's start, before welcome.js takes it)
+    await rig.cmd('Page.addScriptToEvaluateOnNewDocument', { source: "try { window.__tbMark = sessionStorage.getItem('flydiy.away'); } catch (e) {}" });
     await rig.J(CLEAR2D);
     await rig.ev(HIDE('hidden')); await rig.ev(LOSE);
     await sleep(1500); const msgLost = await rig.J(MSG);
     await rig.ev(HIDE('visible')); await rig.ev('(() => { window.__lc.restoreContext(); return true; })()');
-    await sleep(3000);
-    for (let i = 0; i < 480; i++) { let s = null; try { s = await rig.ev('window.BOOT && window.BOOT.state'); } catch (e) {} if (s === 'gone') break; await sleep(1000); }
+    // the reloaded garage READY, not a time (tabback-4: a fixed wait read a half-booted frame): a new page, its boot screen gone,
+    // the aeroplane on the stand, and the mark's eye used when the mark has one - up to 8 minutes (software GL boots slowly)
+    const STATE = `(() => { const B = window.BOOT, A = window.FLYDIY_AWAY; let def = false; try { def = !!(window.FLIGHT_PROBE && window.FLIGHT_PROBE.def && window.FLIGHT_PROBE.def()); } catch (e) {}
+      return { t0: Math.round(performance.timeOrigin), boot: B ? B.state : null, def, mode: window.FLYDIY_MODE || null, away: !!A, cam: !!(A && A.cam), used: !!(A && A.camUsed), menu: !!document.getElementById('welcome') }; })()`;
+    let st = null; const w0 = Date.now();
+    for (let i = 0; i < 480; i++) { try { st = await rig.J(STATE); } catch (e) {} if (st && st.t0 !== t0 && st.boot === 'gone' && st.def && (!st.cam || st.used)) break; await sleep(1000); }
+    const readyS = Math.round((Date.now() - w0) / 1000);
     await sleep(4000);
     let t1 = null; try { t1 = await rig.J(T0); } catch (e) {}
     const B = await grab(), look = await rig.J(LOOK);
-    out.a = { msgLost, msgAfter: await rig.J(MSG), reloaded: t1 !== t0, camUsed: !!(look.away && look.away.camUsed), diff: pdiff(A, B), pool: { A: poolBand(A), B: poolBand(B) } };
+    let mark = null; try { const m = await rig.J('window.__tbMark || null'); mark = m ? JSON.parse(m) : null; } catch (e) {}
+    out.a = { msgLost, msgAfter: await rig.J(MSG), reloaded: t1 !== t0, camUsed: !!(look.away && look.away.camUsed), diff: pdiff(A, B), pool: { A: poolBand(A), B: poolBand(B) },
+      readyS, st, mark: mark ? { mode: mark.mode, garage: mark.garage, cam: mark.cam || null } : null };
   } finally { await rig.close().catch(() => {}); }
   return out;
 }
@@ -236,7 +245,7 @@ const judge10c = o => !!(o && o.c && o.a && o.c.cleared > 0 && /stopped drawing/
   if (!NOBROWSER) {
     let c = null; try { c = await chromeRows(); } catch (e) { c = { err: String(e && e.message || e).slice(0, 300) }; }
     ok(judge9(c), '9 (b) the phone\'s garage thrown away while hidden: the same eye, aeroplane and tab, no menu; the log says thrownAway', JSON.stringify({ m1: c.mark1 && c.mark1.cam, m2: c.mark2 && c.mark2.cam, before: c.before, after: c.after, err: c.err }).slice(0, 700));
-    ok(judge10(c), '10 (a) the phone\'s garage lost while hidden, its 2D canvases cleared: reloaded by itself on the same eye, the message gone, the picture as before with the floor pool', JSON.stringify(c.a || c.err).slice(0, 500));
+    ok(judge10(c), '10 (a) the phone\'s garage lost while hidden, its 2D canvases cleared: reloaded by itself on the same eye, the message gone, the picture as before with the floor pool', JSON.stringify(c.a || c.err).slice(0, 1000));
     ok(judge10c(c), '10c the control: the same canvases cleared, mended in place (no reload) - row 10\'s check reads the pool gone and the frame changed', JSON.stringify(c.c || c.err).slice(0, 400));
   }
   if (SELFTEST) {
