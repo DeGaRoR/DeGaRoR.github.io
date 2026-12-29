@@ -4,3 +4,11 @@
   ok   the DC-3 at home, 5 m ahead: the f32 wobble 0.00686 / 0.0183 / 0.0283 px (med / p95 / max) <= 0.05 (the true step 0.0851 px p95)
   ok   the DC-3 at home, 20 m ahead: the f32 wobble 0.000787 / 0.00149 / 0.00223 px (med / p95 / max) <= 0.02 (the true step 0.0108 px p95)
   ok   the DC-3 at home, 100 m ahead: the f32 wobble 0.000128 / 0.000286 / 0.000441 px (med / p95 / max) <= 0.01 (the true step 0.00178 px p95)
+  (the DC-3-w7: 328 s, exit 0)
+  ok   the DC-3 at w7: idling in the chase view, 600 pictures, no page error (live true, 600 pictures, errors [], 24020 m from the origin)
+  FAIL the DC-3 at w7, 5 m ahead: the f32 wobble 0.203 / 0.237 / 0.632 px (med / p95 / max) <= 0.6 (the true step 0.295 px p95)
+  ok   the DC-3 at w7, 20 m ahead: the f32 wobble 0.00658 / 0.061 / 0.121 px (med / p95 / max) <= 0.15 (the true step 0.0385 px p95)
+  ok   the DC-3 at w7, 100 m ahead: the f32 wobble 0.00219 / 0.015 / 0.026 px (med / p95 / max) <= 0.04 (the true step 0.00597 px p95)
+  7/8 checks
+GATE WORLDORIGIN: FAIL
+SHARD 2/3: 1 of 3 heavy jobs
