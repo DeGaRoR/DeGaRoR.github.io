@@ -9,3 +9,5 @@ cand build rc 0 01:57:08 solver d5e1e45a5e
 cmp round-1 cand / cand rc 0 EQV: IDENTICAL (must be IDENTICAL)
 gates COMMITHYGIENE rc 0 02:25:40
 gates A rc 0 02:49:10
+gates B rc 1 03:47:15
+fails 1

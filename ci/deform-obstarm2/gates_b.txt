@@ -1,0 +1,354 @@
+=== TREECRASH ===
+--- shard 0/3 (400.2 s) ---
+(299 s, 6 of 18 build parts of 2 builds [shard 0/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Cub (a 22 s, c 75 s, b 49 s):
+1. the table
+  ok    404 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
+  ok    a flown pull from 42 m/s to the limit (the wing's load 3.87 W; the CG then reading 2.77 g): nothing yields; the worst member 0.82 (fus, tension)
+  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.71 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.93 g, nothing yields; the worst member 0.84 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.23 (gear, compression)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 17 cm, its spinner; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.08 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (3774 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a fus member broke at 1.32 s), 103 members broken (32 of the wing), 26.3 kJ of plastic work, 22.64 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.37 s), 54 members broken (36 of the wing), 13.7 kJ of plastic work, 16.11 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (dcdc962c20ff / dcdc962c20ff)
+Cessna floats (a 73 s, c 299 s, b 30 s):
+1. the table
+  ok    543 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD, 16 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.47 (wing, tension)
+  ok    a flown pull from 64 m/s to the limit (the wing's load 3.81 W; the CG then reading 2.55 g): nothing yields; the worst member 0.84 (wing, tension)
+  ok    a drop at 2.49 m/s (8.17 ft/s, FAR 23.473): 1.66 g, nothing yields; the worst member 0.36 (wing, tension)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.71 g, nothing yields; the worst member 0.45 (wing, tension)
+  ok    a circuit with the pilot (null, 340 s, 1.24 g at the most): nothing yields; the worst member 0.30 (wing, tension)
+   (a floatplane: the trunk runs are the land builds')
+6. the water - Cub
+  ok    a 5 m/s level pancake: the worst member 2.41 (wing, compression); 21 set {"fus":11,"wing":10}, 0 broken, the slam 523 kPa, 2 hull slice(s) holed, 6.07 g, dented, no crash; the damage follows the beams' own loads
+  ok    a 100 km/h nose-in ditch (4 m/s, 10 deg): the worst member 3.21 (gear, tension); 26 set {"fus":7,"wing":19}, 20 broken, the slam 298 kPa, 1 hull slice(s) holed, 8.53 g, CRASHED (a gear member broke); the damage follows the beams' own loads
+  ok    SEVERE: 180 km/h, 10 m/s, 60 deg nose-in: the worst member 7.13 (gear, tension); 88 set {"fus":41,"wing":39,"tail":8}, 79 broken, the slam 445 kPa, 5 hull slice(s) holed, 13.44 g, CRASHED (a wing member broke) - must yield, break and crash; the damage follows the beams' own loads
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Cub, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 122 [103-130], pieces 6 [5-7], work 37.6 [23.7-44.9], mountOff 16/16, cowlOff 16/16 (kJ for the work)
+  ok    cub/trunk0 against the reference: broken p 1.000, pieces p 0.450, work p 0.692, mountOff p 1.000, cowlOff p 1.000
+  ok    Jodel, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 84 [62-110], pieces 5 [4-8], work 3.8 [2.7-4.9], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  ok    jodel/trunk25 against the reference: broken p 0.895, pieces p 0.814, work p 0.300, mountOff p 1.000, cowlOff p 1.000
+        (the ensembles: 102 s)
+  24/24 checks
+GATE TREECRASH: PASS
+[stderr]
+SHARD 0/3: 8 of 24 heavy jobs
+--- shard 1/3 (269.2 s) ---
+(156 s, 6 of 18 build parts of 2 builds [shard 1/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Jodel (a 40 s, c 137 s, b 45 s):
+1. the table
+  ok    502 members, every one with a section and a GEN_CRASH material (wood, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
+  ok    a flown pull from 49 m/s to the limit (the wing's load 3.95 W; the CG then reading 2.25 g): nothing yields; the worst member 0.63 (gear, tension)
+  ok    a drop at 2.18 m/s (7.15 ft/s, FAR 23.473): 1.84 g, nothing yields; the worst member 0.64 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.19 g, nothing yields; the worst member 0.84 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.16 (gear, tension)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 16 cm, its spinner; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.15 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (3966 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a fus member broke at 1.30 s), 131 members broken (68 of the wing), 12.3 kJ of plastic work, 33.00 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.35 s), 59 members broken (50 of the wing), 4.5 kJ of plastic work, 4.74 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (8c00a2d72071 / 8c00a2d72071)
+twin floatplane (a 37 s, c 138 s, b 34 s):
+1. the table
+  ok    500 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.56 (wing, compression)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.83 (wing, compression)
+  ok    a flown pull from 43 m/s to the limit (the wing's load 3.84 W; the CG then reading 2.85 g): nothing yields; the worst member 0.70 (tail, compression)
+  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.26 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.86 g, nothing yields; the worst member 0.37 (wing, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.44 g at the most): nothing yields; the worst member 0.25 (tail, compression)
+   (a floatplane: the trunk runs are the land builds')
+6. the water - twin floatplane
+  ok    a float nose-in (90 km/h, 5 m/s, 20 deg): the worst member 1.26 (gear, tension); 0 set, 1 broken, 4.96 g, CRASHED (a gear member broke); the damage follows the beams' own loads
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst member 21.55 (gear, tension); 99 set {"fus":39,"wing":44,"tail":14,"gear":2}, 90 broken, 23.79 g, CRASHED (broke up: the fuselage parted (TPB off the core)) - must yield, break and crash; the damage follows the beams' own loads
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Cub, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 54 [51-56], pieces 3 [3-4], work 13.7 [13.5-13.9], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+  ok    metal Cessna, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 142 [116-174], pieces 9 [8-13], work 70.9 [42.0-90.8], mountOff 16/16, cowlOff 16/16 (kJ for the work)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+        (the ensembles: 113 s)
+  21/23 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 1/3: 8 of 24 heavy jobs
+(exit code 1)
+--- shard 2/3 (541.1 s) ---
+(403 s, 6 of 18 build parts of 2 builds [shard 2/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+metal Cessna (a 50 s, c 158 s, b 52 s):
+1. the table
+  ok    495 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD — over yield, 32 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.48 (wing, tension)
+  ok    a flown pull from 69 m/s to the limit (the wing's load 4.13 W; the CG then reading 1.59 g): nothing yields; the worst member 0.94 (tail, compression)
+  ok    a drop at 2.56 m/s (8.41 ft/s, FAR 23.473): 2.13 g, nothing yields; the worst member 0.71 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.33 g, nothing yields; the worst member 0.85 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.21 g at the most): nothing yields; the worst member 0.25 (gear, compression)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 30 cm, its prop; 0 members set, 0 of the nose broken, 0 J), no crash; the prop struck, the engine stopped; back 0.01 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (38463 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a gear member broke at 1.23 s), 116 members broken (37 of the wing), 39.2 kJ of plastic work, 29.05 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a gear member broke at 1.23 s), 36 members broken (21 of the wing), 19.0 kJ of plastic work, 7.19 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (3360c48b5918 / 3360c48b5918)
+Super Petrel (a 108 s, c 403 s, b 126 s):
+1. the table
+  ok    845 members, every one with a section and a GEN_CRASH material (carbon, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+  ok    a flown pull from 53 m/s to the limit (the wing's load 3.82 W; the CG then reading 3.01 g): nothing yields; the worst member 0.85 (wing, compression)
+  ok    a drop at 2.27 m/s (7.44 ft/s, FAR 23.473): 1.56 g, nothing yields; the worst member 0.17 (fus, tension)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.68 g, nothing yields; the worst member 0.32 (wing, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.20 g at the most): nothing yields; the worst member 0.41 (tail, compression)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 0 cm, its null; 2 members set, 0 of the nose broken, 16 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.63 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (133012 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a gear member broke at 1.28 s), 383 members broken (120 of the wing), 40.1 kJ of plastic work, 15.94 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.33 s), 244 members broken (178 of the wing), 3.7 kJ of plastic work, 8.16 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (a03639a527ce / a03639a527ce)
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Jodel, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 150 [143-158], pieces 8 [7-9], work 16.3 [11.2-19.9], mountOff 16/16, cowlOff 16/16 (kJ for the work)
+  ok    jodel/trunk0 against the reference: broken p 0.257, pieces p 0.465, work p 0.534, mountOff p 1.000, cowlOff p 1.000
+  ok    metal Cessna, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 64 [37-115], pieces 5 [4-8], work 19.9 [7.8-36.6], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  ok    metal/trunk25 against the reference: broken p 0.428, pieces p 0.193, work p 0.638, mountOff p 1.000, cowlOff p 1.000
+        (the ensembles: 138 s)
+  25/26 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 2/3: 8 of 24 heavy jobs
+(exit code 1)
+=== STANDYIELD ===
+STANDYIELD: 52 listed planes (the player lists, files present, not rides)
+  ok     list:1 cub_2026-09-20_corrected.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:1 cub_2026-09-20_corrected.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:1 cub_2026-09-20_corrected.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:1 cub_2026-09-20_corrected.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     NEG list:1 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (16665 yields after frame 240, first at frame 251 TW-TPT (gear, fitting))
+  ok     list:2 jodel_2026-09-20_corrected.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [raw]: a normal landing (1.0 m/s sink at V_S0 17.14 m/s) - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [certificate]: a normal landing (1.0 m/s sink at V_S0 17.14 m/s) - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.80 m/s) - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.80 m/s) - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 22.00 m/s) - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 22.00 m/s) - 0 yields, 0 breaks
+  ok     list:10 tigermoth_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:10 tigermoth_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.76 m/s) - 0 yields, 0 breaks
+  ok     list:10 tigermoth_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:10 tigermoth_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.76 m/s) - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.99 m/s) - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.99 m/s) - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 30.69 m/s) - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 30.69 m/s) - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [raw]: a normal landing (1.0 m/s sink at V_S0 17.71 m/s) - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [certificate]: a normal landing (1.0 m/s sink at V_S0 17.71 m/s) - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.24 m/s) - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.24 m/s) - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.49 m/s) - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.49 m/s) - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [raw]: a normal landing (1.0 m/s sink at V_S0 12.70 m/s) - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [certificate]: a normal landing (1.0 m/s sink at V_S0 12.70 m/s) - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.28 m/s) - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.28 m/s) - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-12-26.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-12-26.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.83 m/s) - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-12-26.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-12-26.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.83 m/s) - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.97 m/s) - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.97 m/s) - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.88 m/s) - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.88 m/s) - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.57 m/s) - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.57 m/s) - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.80 m/s) - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.80 m/s) - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.98 m/s) - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.98 m/s) - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.93 m/s) - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.93 m/s) - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.98 m/s) - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.98 m/s) - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [raw]: a normal landing (1.0 m/s sink at V_S0 18.77 m/s) - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.77 m/s) - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.59 m/s) - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.59 m/s) - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.10 m/s) - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.10 m/s) - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [raw]: a normal landing (1.0 m/s sink at V_S0 27.84 m/s) - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [certificate]: a normal landing (1.0 m/s sink at V_S0 27.84 m/s) - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.58 m/s) - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.58 m/s) - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.10 m/s) - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.10 m/s) - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [raw]: a normal landing (1.0 m/s sink at V_S0 23.44 m/s) - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [certificate]: a normal landing (1.0 m/s sink at V_S0 23.44 m/s) - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.36 m/s) - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.36 m/s) - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.34 m/s) - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.34 m/s) - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.39 m/s) - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.39 m/s) - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 16.62 m/s) - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 16.62 m/s) - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 30.90 m/s) - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 30.90 m/s) - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.96 m/s) - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.96 m/s) - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.13 m/s) - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.13 m/s) - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.07 m/s) - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.07 m/s) - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.28 m/s) - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.28 m/s) - 0 yields, 0 breaks
+  ok     list:114 aftBlade.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:114 aftBlade.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first CGE-WR (fus, fitting) at 12.9 s)
+  ok     list:114 aftBlade.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:114 aftBlade.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first CGE-WR (fus, fitting) at 12.9 s)
+  ok     list:115 seawind.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:115 seawind.json [raw]: a normal landing (1.0 m/s sink at V_S0 23.77 m/s) - 0 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 12.92 s)
+  ok     list:115 seawind.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:115 seawind.json [certificate]: a normal landing (1.0 m/s sink at V_S0 23.77 m/s) - 0 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 12.92 s)
+  ok     list:116 pylonTractor.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:116 pylonTractor.json [raw]: a normal landing (1.0 m/s sink at V_S0 19.96 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.03 s)
+  ok     list:116 pylonTractor.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:116 pylonTractor.json [certificate]: a normal landing (1.0 m/s sink at V_S0 19.96 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.03 s)
+  ok     list:117 be103.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:117 be103.json [raw]: a normal landing (1.0 m/s sink at V_S0 25.67 m/s) - 0 yields, 0 breaks (first HTL-S6TL (tail, fitting) at 14.93 s)
+  ok     list:117 be103.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:117 be103.json [certificate]: a normal landing (1.0 m/s sink at V_S0 25.67 m/s) - 0 yields, 0 breaks (first HTL-S6TL (tail, fitting) at 14.93 s)
+  ok     list:118 tandem.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:118 tandem.json [raw]: a normal landing (1.0 m/s sink at V_S0 19.27 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.02 s)
+  ok     list:118 tandem.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:118 tandem.json [certificate]: a normal landing (1.0 m/s sink at V_S0 19.27 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.02 s)
+  ok     list:119 rodBoat.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [raw]: a normal landing (1.0 m/s sink at V_S0 19.15 m/s) - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [certificate]: a normal landing (1.0 m/s sink at V_S0 19.15 m/s) - 0 yields, 0 breaks
+  ok     list:120 twoStep.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:120 twoStep.json [raw]: a normal landing (1.0 m/s sink at V_S0 22.06 m/s) - 0 yields, 0 breaks (first CGE-WF (fus, fitting) at 12.02 s)
+  ok     list:120 twoStep.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:120 twoStep.json [certificate]: a normal landing (1.0 m/s sink at V_S0 22.06 m/s) - 0 yields, 0 breaks (first CGE-WF (fus, fitting) at 12.02 s)
+  ok     list:121 fourBare.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:121 fourBare.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first HB-HB (tail) at 12.93 s)
+  ok     list:121 fourBare.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:121 fourBare.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first HB-HB (tail) at 12.93 s)
+  ok     list:123 blue_plane_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.83 m/s) - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.83 m/s) - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 29.29 m/s) - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 29.29 m/s) - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.91 m/s) - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.91 m/s) - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.92 m/s) - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.92 m/s) - 0 yields, 0 breaks
+  ok     list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:128 twin_otter_v2_2026-12-24.json [raw]: a normal landing (1.0 m/s sink at V_S0 25.02 m/s) - 0 yields, 0 breaks
+  ok     list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:128 twin_otter_v2_2026-12-24.json [certificate]: a normal landing (1.0 m/s sink at V_S0 25.02 m/s) - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.68 m/s) - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.68 m/s) - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.83 m/s) - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.83 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 52 of 52
+GATE STANDYIELD: PASS
+
+──────── summary ────────
+TREECRASH FAIL   541.1 s  [3 shards]
+STANDYIELD PASS  2243.1 s
+total           2784.2 s
+
+BATTERY: FAIL — never deliver red.

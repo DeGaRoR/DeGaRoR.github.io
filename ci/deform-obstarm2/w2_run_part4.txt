@@ -1,0 +1,43 @@
+FAIL deform-obstarm2
+HEAD 45be04f8db parent 0ed5b8bc17 solver d5e1e45a5e base solver 5631555007 prev c92d9a9391 450 lines
+base build rc 0 01:54:44 solver 5631555007
+petrel part a on the base rc 0 01:56:38 (read, not judged)
+cand build rc 0 01:57:08 solver d5e1e45a5e
+  eqv cand 1/4 rc 0 02:10:27 113 lines
+  eqv cand 0/4 rc 0 02:12:26 113 lines
+  eqv cand 3/4 rc 0 02:23:53 111 lines
+  eqv cand 2/4 rc 0 02:25:18 113 lines
+cmp round-1 cand / cand rc 0 EQV: IDENTICAL (must be IDENTICAL)
+gates COMMITHYGIENE rc 0 02:25:40
+gates A rc 0 02:49:10
+gates B rc 1 03:47:15
+fails 1
+== petrel_base (the base's part a)
+== cmp_prev_cand
+  armed stand: 485 / 485 frames over 88 rows
+  armed tilt: 1443 / 1443 frames over 88 rows
+  armed crash: 1632 / 1632 frames over 88 rows
+  armed nearcar: 10982 / 10982 frames over 88 rows
+  armed crashcar: 18186 / 18186 frames over 88 rows
+  armed dive: 292 / 292 frames over 3 rows
+  armed divecar: 4752 / 4752 frames over 3 rows
+rows 446 / 446 of 446, identical 446, differ 0, errors 0
+EQV: IDENTICAL
+== gates_h.txt
+GATE COMMITHYGIENE: PASS
+== gates_a.txt
+GATE ARMLOAD: PASS
+GATE RESTCAREFUL: PASS
+GATE TREEHIT: PASS
+GATE DMGNOSE: PASS
+GATE OBSTACLE: PASS
+GATE HANGAR: PASS
+== gates_b.txt
+GATE TREECRASH: PASS
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 145
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+GATE TREECRASH: FAIL
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+GATE TREECRASH: FAIL
+GATE STANDYIELD: PASS
+part 4 exit 1 03:47:15
