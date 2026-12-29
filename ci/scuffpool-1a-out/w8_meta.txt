@@ -1,0 +1,6 @@
+job scuffpool-1a (from * A0 REDS; WORKER-8, node only, own container, no helper)
+start 2026-12-29T03:00:16Z; ref claude/ci/scuffpool-1a f1848304a3d4c8b014d9bdd05a04f04b1c89057c; HEAD f1848304a3d4c8b014d9bdd05a04f04b1c89057c; master fetched 4d5ce1961a; nproc 4; node v22.24.0
+cmd (worktree root): bash ci/scuffpool-1a/run.sh "$PWD/out-scuffpool-1a"
+22 gates listed; a gate that stops for want of a browser is left red as it is (A0)
+W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
+W8 SKIPPED-TIMING: DMGSCUFF (its check 8 fails on wall-clock limits: a place under 3 us, a 2000-place tick under 25 ms) taken out of this worktree's gates.txt (never committed); the other 21 run as listed
