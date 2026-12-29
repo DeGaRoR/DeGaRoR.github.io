@@ -1,0 +1,7 @@
+c30tv-W10 (A0 REDS), WORKER-10, its own container, alone (nothing beside it: four of the list's gates are timing gates)
+SHA 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 (want 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50; the list's tree d8d0841379 + ci/c30tv only)
+UTC start 2026-12-29T23:42:57Z
+UTC end running
+nproc 4
+command, from the repo root: bash ci/c30tv/run.sh 10 "$PWD/out-c30tv-10"  (run.sh and ci/c30tv/c30tv-W10.txt exactly as committed)
+exit 
