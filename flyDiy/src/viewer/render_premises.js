@@ -1601,7 +1601,7 @@ function make(THREE, scene, world, rec0, opts) {
         J.at = A; if (!A.g.userData.sideGrown && A.g.boundingSphere) { A.g.boundingSphere.radius += PAV.SIDE.cap; A.g.userData.sideGrown = true; } }   // (the border rises by at most SIDE.cap)
       const A = J.at, q1 = Math.min(J.r.n, J.q + left), pa = A.g.attributes.position, na = A.g.attributes.normal;
       PAV.sideApply(pa.array, na.array, A.vo, A.nV, J.r.y, J.r.nrm, J.q, q1, A.mapped, S.lift);
-      pa.addUpdateRange((A.vo + J.q) * 3, (q1 - J.q) * 3); na.addUpdateRange((A.vo + J.q) * 3, (q1 - J.q) * 3); pa.needsUpdate = true; na.needsUpdate = true;
+      pa.addUpdateRange((A.vo + J.q) * 3, (q1 - J.q) * 3); na.addUpdateRange((A.vo + J.q) * na.itemSize, (q1 - J.q) * na.itemSize);   /* WS-846: POINTS36's normal is 4 a vertex */ pa.needsUpdate = true; na.needsUpdate = true;
       left -= q1 - J.q; S.verts += q1 - J.q; J.q = q1;
       if (J.q >= J.r.n) { S.q.shift(); S.applied++; S.ids.delete(J.id); }
     }

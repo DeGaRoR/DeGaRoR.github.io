@@ -30,9 +30,8 @@
 const fs = require('fs');
 const path = require('path');
 const VERB = process.argv.includes('--verbose');
-// POINTS36 is ON by default since 21 Dec (A0; it was ?pav36=1 from 16 to 21 Dec): the whole gate runs on the default (36-byte) points,
-// then once more in a child with ?pav36=0 (--p56), the 56-byte points, the way back a card that misbehaves takes - both must hold every row
-const P56RUN = process.argv.includes('--p56'); if (P56RUN) global.location = { search: '?pav36=0' };
+// POINTS36 is off by default (?pav36=1): the whole gate runs on the default points, then once more in a child with the flag on (--p36)
+const P36RUN = process.argv.includes('--p36'); if (P36RUN) global.location = { search: '?pav36=1' };
 let fails = 0;
 const verdict = (ok, line) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + line); };
 // a NOTE is a true finding in data this gate does not own - named on every run, loudly, but it does
@@ -188,6 +187,41 @@ const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
   let d2 = 0; for (let k = 0; k < oP.length; k++) if (oP[k] !== want.attributes.position.array[k] || oN[k] !== want.attributes.normal.array[k]) d2++;
   const bad = mk(road2, 5, false), badOk = P.sideCheck(bad.attributes.position.array, 0, bad.userData.pav.rows, bad.attributes.position.count, pk.xz, false);
   verdict(okOwn && d2 === 0 && !badOk, `border laid later: a road's own mesh the side-on bytes (${d2} off); another road's answer ${badOk ? 'TAKEN' : 'refused'}`);
+
+  // 1d. WS-846 (A0 29 Dec, the user's black roads on the 3080, candidate 1): THE BORDER LAID INTO THE GAME'S POINTS. 1c merged bare
+  // builds; the game merges parts that took their row (make -> tagRow), whose normal under POINTS36 is 4 x int16 normalized, while the
+  // worker's answer stays the bare side-on build's 3 x float. The parts tagged as make tags them, merged, the bare answer laid: every
+  // position and normal must be the TAGGED side-on build's, every normal unit length. THE CONTROL: the writer before WS-846 (floats 3
+  // apart into the Int16Array) on the same mesh must break both (under POINTS36; on the 56-byte points the two writers are the same). Wiring:
+  // the drawn normal's upload range is counted by its item size (4 a vertex under POINTS36)
+  {
+    const tag = (g, row) => P.tagRow(THREE, g, row);
+    const tOn = merge([tag(mk(road, 6, true), 1), tag(mk(road2, 5, true), 2)]), mkOff = () => merge([tag(mk(road, 6, false), 1), tag(mk(road2, 5, false), 2)]);
+    const oldApply = (Pp, N, vo, nV, y, nrm, q0, q1, mapped) => { for (let q = q0; q < q1; q++) { const v = mapped ? P.sideSlot(q, nV) : q, d = (vo + q) * 3, e = v * 3; Pp[d + 1] = y[v]; N[d] = nrm[e]; N[d + 1] = nrm[e + 1]; N[d + 2] = nrm[e + 2]; } };
+    const lay = (out, fn) => {
+      const g = out[0].geo, Pa = g.attributes.position.array, NA = g.attributes.normal, Na = NA.array; let laid = 0;
+      for (const [i, r, w] of [[0, road, 6], [1, road2, 5]]) {
+        const pk = P.sidePack(mk(r, w, true)).r, W = g.userData.pavParts.find(p => p.key === 'road:r' + i);
+        if (!W || !W.rows || W.n !== pk.n || !P.sideCheck(Pa, W.vo, W.rows, W.n, pk.xz, true)) continue;
+        laid++; for (let q = 0; q < pk.n; q += 1000) fn(Pa, Na, W.vo, W.rows, pk.y, pk.nrm, q, Math.min(pk.n, q + 1000), true);
+      }
+      const Pb = tOn[0].geo.attributes.position.array, Nb = tOn[0].geo.attributes.normal.array, sc = NA.normalized && Na instanceof Int16Array ? P.P36.N : 1, k = NA.itemSize;
+      let diff = 0, nonUnit = 0, worst = 0;
+      for (let j = 0; j < Pa.length; j++) if (Pa[j] !== Pb[j]) diff++;
+      for (let j = 0; j < Na.length; j++) if (Na[j] !== Nb[j]) diff++;
+      for (let v = 0; v < NA.count; v++) { if (!(Math.abs(Math.hypot(Nb[v * k] / sc, Nb[v * k + 1] / sc, Nb[v * k + 2] / sc) - 1) < 1e-3)) continue;   // (only where the reference is a unit normal)
+        const L = Math.hypot(Na[v * k] / sc, Na[v * k + 1] / sc, Na[v * k + 2] / sc), e = Math.abs(L - 1); if (e > worst) worst = e; if (!(e < 1e-3)) nonUnit++; }
+      return { laid, diff, nonUnit, worst, int16: Na instanceof Int16Array, k, n: NA.count };
+    };
+    const okT = tOn.length === 1, A = okT ? lay(mkOff(), P.sideApply) : null, C = okT && P.P36.on ? lay(mkOff(), oldApply) : null;
+    verdict(okT && A.laid === 2 && A.diff === 0 && A.nonUnit === 0 && (!P.P36.on || (A.int16 && A.k === 4)),
+      `border laid into the game's points (${P.P36.on ? 'POINTS36: 4 x int16' : '56-byte points: 3 x float'} normals, ${A ? A.n : '?'} vertices): every position and normal the tagged side-on build's (${A ? A.diff : '?'} off), ${A ? A.nonUnit : '?'} normals off unit length (worst ${A ? A.worst.toExponential(1) : '?'})`);
+    if (P.P36.on) verdict(!!C && C.laid === 2 && C.diff > 0 && C.nonUnit > 0,
+      `border laid: CONTROL - the writer before WS-846 on the same points breaks it (${C ? C.diff : '?'} off, ${C ? C.nonUnit : '?'} of ${C ? C.n : '?'} normals off unit length): the row is live`);
+    const RPw = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8');
+    verdict(/na\.addUpdateRange\(\(A\.vo \+ J\.q\) \* na\.itemSize, \(q1 - J\.q\) \* na\.itemSize\)/.test(RPw) && /PAV\.sideApply\(pa\.array, na\.array,/.test(RPw),
+      `border laid: render_premises lays it through PAV.sideApply and uploads the normal by its item size`);
+  }
 }
 
 { // a paved polygon (the port): an L-shaped apron, faces up, dEdge + inside / - out, the band beyond it
@@ -744,8 +778,8 @@ console.log('12. THE TABLE - one material, a row a part; THE MERGE - per cell, i
       for (let i = 0; i < nP; i++) { if (q.u(i) !== w.u(i) || q.v(i) !== w.v(i)) uv++; dw = Math.max(dw, Math.abs(q.d(i) - D(w.d(i)))); kw = Math.max(kw, Math.abs(q.keep(i) - w.keep(i))); tw = Math.max(tw, Math.hypot(q.tx(i) - w.tx(i), q.tz(i) - w.tz(i)));
         const a = q.n(i), b = w.n(i); nw = Math.max(nw, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])); if (old[i * 4 + 3] !== old[3]) sw++; }
       let bytes = 0; for (const k in gNew.attributes) { const T = gNew.attributes[k]; bytes += T.itemSize * T.array.BYTES_PER_ELEMENT; }
-      if (!P.P36.on) verdict(P56RUN && bytes === 56 && q.wide && place === 0 && uv === 0 && !!gNew.attributes.aPavId && tex(P.PV.E, 0) === f32(old[3]), `${what}: ${bytes} bytes a point with ?pav36=0, place and u, v to the bit`);
-      else verdict(!P56RUN && bytes === 36 && !q.wide && A.length === B.length && place === 0 && uv === 0 && sw === 0 && tex(P.PV.E, 0) === f32(old[3]), `${what}: ${bytes} bytes a point by default; place and u, v to the bit; the shoulder's width one number, in the row (${tex(P.PV.E, 0)} m)`);
+      if (!P.P36.on) verdict(!P36RUN && bytes === 56 && q.wide && place === 0 && uv === 0 && !!gNew.attributes.aPavId && tex(P.PV.E, 0) === f32(old[3]), `${what}: ${bytes} bytes a point by default, place and u, v to the bit`);
+      else verdict(bytes === 36 && !q.wide && A.length === B.length && place === 0 && uv === 0 && sw === 0 && tex(P.PV.E, 0) === f32(old[3]), `${what}: ${bytes} bytes a point; place and u, v to the bit; the shoulder's width one number, in the row (${tex(P.PV.E, 0)} m)`);
       verdict(dw <= 0.00101 && kw <= 1.6e-5 && tw <= 1e-4 && nw <= 5e-5, `${what}: the depth within ${(dw * 1000).toFixed(2)} mm, the keep ${kw.toExponential(1)}, the tangent ${tw.toExponential(1)}, the normal ${nw.toExponential(1)}`); }
     made.push({ mNew, gNew, mOld, gOld });
   }
@@ -1129,12 +1163,12 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
   for (let t = 0; t < I.length; t += 3) { const q = [d(I[t]), d(I[t + 1]), d(I[t + 2])], hi = Math.max(...q), lo = Math.min(...q); span = Math.max(span, hi - lo); deep = Math.max(deep, hi); if (hi >= 65.5) { past++; if (lo < 20) bad++; } }
   verdict(deep > 90 && past > 0 && bad === 0 && span < 5, `an apron ${f(deep)} m deep: ${past} triangles past the 65.5 m stop, ${bad} of them with a point under 20 m; no triangle spans more than ${f(span)} m of depth`);
 }
-if (!P56RUN) {
-  console.log('12b. POINTS36 off - the same gate with ?pav36=0 (the 56-byte points)');
-  const r = require('child_process').spawnSync(process.execPath, [__filename, '--p56'], { encoding: 'utf8', maxBuffer: 1 << 26 }), L = String(r.stdout || '').split(/\r?\n/);
-  for (const l of L) if (/^FAIL /.test(l)) console.log('  ?pav36=0: ' + l);
-  const n56 = L.filter(l => /^PASS .*: 56 bytes a point/.test(l)).length;
-  verdict(r.status === 0 && n56 === 3, `?pav36=0: every row of this gate holds (${L.filter(l => /^PASS /.test(l)).length} pass, ${n56} of 3 parts carry 56-byte points)`);
+if (!P36RUN) {
+  console.log('12b. POINTS36 - the same gate with ?pav36=1');
+  const r = require('child_process').spawnSync(process.execPath, [__filename, '--p36'], { encoding: 'utf8', maxBuffer: 1 << 26 }), L = String(r.stdout || '').split(/\r?\n/);
+  for (const l of L) if (/^FAIL /.test(l)) console.log('  ?pav36=1: ' + l);
+  const n36 = L.filter(l => /^PASS .*: 36 bytes a point/.test(l)).length;
+  verdict(r.status === 0 && n36 === 3, `?pav36=1: every row of this gate holds (${L.filter(l => /^PASS /.test(l)).length} pass, ${n36} of 3 parts carry 36-byte points)`);
 }
 
 console.log('17. THE BORDER STONES, THEIR OWN WIDTH (WS-389) - a strip with its own stoneW and stoneThin; every other strip as it was');

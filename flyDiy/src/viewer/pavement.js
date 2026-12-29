@@ -2558,18 +2558,17 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   const MODE = { table: true, ab: false };
   try { const q = typeof location !== 'undefined' && /[?&]pave=([^&]*)/.exec(location.search); if (q) { MODE.ab = true; MODE.table = !/^old$/i.test(decodeURIComponent(q[1])); } } catch (e) {}
   // ---- POINTS36 (World, 16 Dec 2026; the plan: flydiy-notes PAVEMENT-MEMORY-RETRO.md, step 1) -----------------------
-  // ON BY DEFAULT since 21 Dec (A0, on Perf Lead's w3 probe: no GPU cost at 'low' or 'final', no picture moved, -102 MB of GL buffers);
-  // ?pav36=0 turns it off (the 56-byte points as they were: the way back if a card misbehaves). It was off by default from 16 to 21 Dec.
+  // OFF BY DEFAULT until it is measured (A0, 19 Dec): ?pav36=1 turns it on.
   // A table pavement's point is 56 bytes: position 12, aPav 16 (u, v, dEdge, the shoulder's width), aPavT 12 (the tangent and the
-  // shoulder's keep), normal 12, aPavId 4. By default it is 36, and the shader reads the same values:
+  // shoulder's keep), normal 12, aPavId 4. With ?pav36=1 it is 36, and the shader reads the same values:
   //   position  3 x float     as it was: the drawn surface is the wheels', to the bit
   //   aPav      2 x float     u, v as they were
   //   aPavT     4 x int16     [the tangent's angle / PI, the shoulder's keep, dEdge / P36.D, the row's number / 32767]
   //   normal    4 x int16     x, y, z, 0 (four: a 3 x int16 attribute has no native form on D3D11, ANGLE would widen it)
   // dEdge steps by 2 mm and stops at +-65.5 m (the shader's widest look inside an edge is 10 m, the shoulder's reach 20); the
-  // shoulder's width is one number a part: the row's (PV.E). With ?pav36=0: the 56-byte points, as they were.
+  // shoulder's width is one number a part: the row's (PV.E). Without the flag: the 56-byte points, as they were.
   // point36() makes them where a part takes its row (make, and the far form of a strip); point() reads either kind.
-  const P36 = { on: !(typeof location !== 'undefined' && /[?&]pav36=0(?:&|$)/.test(location.search || '')), D: 65.534, N: 32767,
+  const P36 = { on: typeof location !== 'undefined' && /[?&]pav36=1(?:&|$)/.test(location.search || ''), D: 65.534, N: 32767,
     // the shoulder's width out of the row's table ONCE A POINT, in the vertex shader (the table's own value, the same on every point of a
     // part): fetched a pixel it cost 0.9 ms of the GPU at Perf Lead's 'low' view (Gamer 5K, 3080, 21 Dec: near pavement filling the frame).
     // ?pav36vs=0 = the fetch a pixel, the A/B
@@ -3562,10 +3561,20 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   const sideSlot = (q, nV) => q < 2 * nV ? (q & 1 ? nV + (q >> 1) : q >> 1) : q;
   const sideSlotOf = (v, nV) => v < nV ? 2 * v : v < 2 * nV ? 2 * (v - nV) + 1 : v;
   // st (optional): the lift seen, { max (m), n1 (vertices raised over 1 cm), n5 (over 5 cm) } - what the player may see move
+  // WS-846 (A0 29 Dec, the user's black roads on the 3080: every road pitch black a minute or two into a flight, runways fine): under
+  // POINTS36 (on by default since candidate 1) the drawn geometry's normal is 4 x int16, normalized (tagRow / norm16), and the worker's
+  // answer is the side-on build's FLOAT normal, 3 a vertex. The floats were written 3 apart into the Int16Array: -1..1 truncated to 0 or
+  // +-1, on the wrong slots - a normal of ~0, NaN in the light, black, a few vertices spared (the dashes). The destination's form is read
+  // off N: an Int16Array takes i16() of the float at 4 a vertex (w left at its 0), the bytes tagRow gives a side-on build; an int16 answer
+  // (a tagged side-on build) is copied 4 a vertex, or read back to floats for a float mesh. Positions are 3 x float in both forms
   function sideApply(P, N, vo, nV, y, nrm, q0, q1, mapped, st) {
-    for (let q = q0; q < q1; q++) { const v = mapped ? sideSlot(q, nV) : q, d = (vo + q) * 3, e = v * 3;
+    const n4 = N instanceof Int16Array, s4 = nrm instanceof Int16Array;
+    for (let q = q0; q < q1; q++) { const v = mapped ? sideSlot(q, nV) : q, d = (vo + q) * 3, e = v * (s4 ? 4 : 3);
       if (st) { const L = y[v] - P[d + 1]; if (L > st.max) st.max = L; if (L > 0.01) { st.n1++; if (L > 0.05) st.n5++; } }
-      P[d + 1] = y[v]; N[d] = nrm[e]; N[d + 1] = nrm[e + 1]; N[d + 2] = nrm[e + 2]; }
+      P[d + 1] = y[v];
+      if (n4) { const f = (vo + q) * 4; if (s4) { N[f] = nrm[e]; N[f + 1] = nrm[e + 1]; N[f + 2] = nrm[e + 2]; } else { N[f] = i16(nrm[e]); N[f + 1] = i16(nrm[e + 1]); N[f + 2] = i16(nrm[e + 2]); } }
+      else if (s4) { N[d] = nrm[e] / P36.N; N[d + 1] = nrm[e + 1] / P36.N; N[d + 2] = nrm[e + 2] / P36.N; }
+      else { N[d] = nrm[e]; N[d + 1] = nrm[e + 1]; N[d + 2] = nrm[e + 2]; } }
   }
   // the part's x, z at three vertices against the worker's (xz: v 0, the middle, the last): a part that is not where it is thought stays as it is
   function sideCheck(P, vo, nV, n, xz, mapped) {
