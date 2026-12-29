@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 06:41Z
+# WORKER-2 status, 2026-12-29 06:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -24,7 +24,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **ws784-5**, started 05:02Z: DONE (reds: read against master d33acdc92a's base) ws784-5; JOB ws784-5; HEAD 33c5f85799a246a97b8c79b1a7e5f09ae7421e1f; node v22.23.5 nproc 4 start 2026-12-29T05:03:10Z; end 2026-12-29T05:51:36Z; COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; TANKTAIL | exit 0 | 21 s | GAT
 - **w8probe-1**, started 06:01Z: B 268163bfa454c657bf445b4a2d3f17394be4e9d1 (probe merge; HEAD 7f72eeba9 = + ci); build exit 0; master 4d5ce1961; master build exit 0; master w8 stand: step 7.36 / 8.00 ms (median / mean) | careful 0/300 (0 %) | ground reads 405 a step | in reach - | cells - | records - | breaks 0 | cg 4450.2,208.5,-
 - **c1delta-j**, started 06:11Z: DONE (reds: read against master d33acdc92a's base) c1delta-j; JOB c1delta-j; HEAD eec389e85194a025e9139e2e7b98b6a71144e49b; node v22.23.5 nproc 4 start 2026-12-29T06:11:49Z; end 2026-12-29T06:40:52Z; COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; DMGDETERMINISM | exit 1 | 
-- **fcbis-cand1**, started 06:41Z
+- **fcbis-cand1**, started 06:41Z: DONE (reds: read against master d33acdc92a's base) fcbis-cand1; JOB fcbis-cand1; HEAD 32f179ae2d5dbc42fa679374ea6a85074cbe26bc; node v22.23.5 nproc 4 start 2026-12-29T06:41:52Z; end 2026-12-29T06:47:22Z; COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; FRAMECOST | exit 1 | 3
+- **fcbis-ws818**, started 06:47Z: DONE ALL PASS fcbis-ws818; JOB fcbis-ws818; HEAD f998f37053ddb212780a33523101a3f2499e6a29; node v22.23.5 nproc 4 start 2026-12-29T06:47:57Z; end 2026-12-29T06:53:15Z; COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; FRAMECOST | exit 0 | 313 s | GATE FRAMECOST: PASS;; EXTRA |
+- **fcq-cand1**, started 06:53Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1302,6 +1304,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:01 A0 NEW ORDER: w8probe-1 (alone) -> c1delta-j -> ws784-7 (needs ~7 GB free) -> planes-boomprobe-1. My FLOATBITS-direct extra STOPPED (NO VERDICT, cut; superseded by ws784-7). w8probe-1 (7f72eeba9) STARTED, alone
 - 06:11 DONE w8probe-1 (7f72eeba9), run alone, 10 min: builds 0 (B and master 4d5ce1961), 2 rounds x 5 variants x w8/w1/w20, CPU profiles (master, both) gzipped and pushed. w8 median step ms, rounds 1/2: master stand 7.36/6.49 taxi 8.03/8.02; base 7.08/7.21, 8.17/8.00; +obstarm 7.45/7.33, 7.21/7.84; +ceilgrid 7.27/7.24, 8.10/7.80; both 7.50/7.53, 8.21/8.02; careful 0 and breaks 0 everywhere; +ceilgrid/both w20 taxi ground reads 539 vs 1132. c1delta-j (eec389e85 on b65578381) STARTED
 - 06:41 DONE c1delta-j (eec389e85 on b65578381): 9 gates, 7 PASS (JOINPARITY PAVEMENT PAVEXACT PREMISES FLIGHTREC DEPOSITCOST DRIVE-TRIP), COMMITHYGIENE PASS, build 0, extra 0; DMGDETERMINISM FAIL (the census: 2 STRAY on the builtin: 43_pilot.js:4155 hAt sin, cos); MATONCE FAIL (1): '2d the release follows the main pass'. A0 URGENT insert: fcbis-cand1, -ws818, -minus818, -master (FRAMECOST each) STARTED in turn; then ws784-7, planes-boomprobe-1
+- 06:53 fcbis-cand1: FRAMECOST FAIL (4); fcbis-ws818: FRAMECOST PASS. A0 inserts: fcq-cand1 SECOND (ws818 had already started, so it runs now, third), then fcbis-minus818 (its start was stopped seconds in, to be rerun), fcbis-master, cfbis-cand1, cfbis-sc2; then ws784-7 (2 parts, FLOATBITS shards 2 a part), planes-boomprobe-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1310,6 +1313,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| fcbis-minus818 | 06:53 | stopped |  |
 | deform-quietcut2 | 04:47 | end | DONE deform-quietcut2; HEAD 3cc3a6b7cd parent 1733560589; build diag rc 0 solver 22f39a73db2aa72c099de0f936124eb978e6bb7d; build plain rc 0 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8; quietcut rc 0 04:47:35 (WORKER-2: 0 = every run rc 0); {"run":"dc3:land","frames":2040,"y":9011,"d":0,"b":33,"armedN":50,"cgY":0.61,"fin":true,"nCuts":3,"plainMs":8166,"diag":{"firstDiff":-1,"end":true,"ybd":true,"cuts":true,"tw":true,"ms":8584,"armBF":1799,"anyMidPeak":20,"rMax":0.9975,"rMaxQuiet":0.1564,"quiet":{"0.25":{"quiet":1680,"viol":0,"ex":[]},"0.5":{"quiet":1725,"viol":0,"ex":[]},"0.75":{"quiet":17 |
 | deform-obstarm2 | 03:47 | end | FAIL deform-obstarm2; HEAD 45be04f8db parent 0ed5b8bc17 solver d5e1e45a5e base solver 5631555007 prev c92d9a9391 450 lines; base build rc 0 01:54:44 solver 5631555007; petrel part a on the base rc 0 01:56:38 (read, not judged); cand build rc 0 01:57:08 solver d5e1e45a5e; cmp round-1 cand / cand rc 0 EQV: IDENTICAL (must be IDENTICAL); gates COMMITHYGIENE rc 0 02:25:40; gates A rc 0 02:49:10; gates B rc 1 03:47:15; fails 1; rows 446 / 446 of 446, identical 446, differ 0, errors 0; EQV: IDENTICAL; GATE COMMITHYGIENE: PASS; GATE ARMLOAD: PASS |
 | deform-obstarm | 00:09 | end | FAIL deform-obstarm; HEAD 2d04b3e33a parent 11642f2ba2 solver ea40bea9b0 base solver 5631555007; base build rc 0 21:19:15 solver 5631555007; cand build rc 0 21:50:46 solver ea40bea9b0; cmp base/cand rc 1 EQV: DIFFER; cmp base/control rc 0 EQV: IDENTICAL (must be IDENTICAL); cmp cand/mutant rc 1 EQV: DIFFER (must be DIFFER); gates A rc 1 23:14:25; gates B rc 1 00:09:11; fails 3; rows 446 / 446 of 446, identical 441, differ 5, errors 0; EQV: DIFFER; rows 446 / 446 of 446, identical 446, differ 0, errors 0; EQV: IDENTICAL |
