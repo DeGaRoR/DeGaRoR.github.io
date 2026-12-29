@@ -1326,8 +1326,8 @@ const WATER = (() => {
     // FLAT PARTS OUT (tree 2, A0 29 Dec; the user 27 Dec: the reflected world simplified, plain ground first, buildings kept; the 3080 census 29 Dec at the home
     // pond, ABAB: capture 12.9/15.3 -> 10.1/10.1 ms, 581 -> 393 draws): the airfield's flat parts (render_premises' ground, lots, roads and traffic groups,
     // userData.mirFlatOut) hidden for the capture, and every road and pavement mesh, merged or not, counted FLAT (Game 29 Dec: road:<id> / pave:<id> slipped
-    // past MIR_FLAT). The frame itself is untouched. ?mirprem=1 = on (OFF until A0 and the user have seen the lake). premN: the groups hidden, summed
-    premFlat: false, premN: 0 };
+    // past MIR_FLAT). The frame itself is untouched. ?mirprem=0 = off (ON since prem-3: the DC-3 roll on the 3080, 29 Dec, 70-85 fewer draw calls a capture). premN: the groups hidden, summed
+    premFlat: true, premN: 0 };
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
   // can turn them off easily afterwards, when I'll have a look"): ?mirpace=0 turns it off. VISIBLE, not yet looked at by the
   // user: a reflection kept a little longer while the eye has barely moved. The node page (flydiy-node) keeps it off.
@@ -1342,7 +1342,7 @@ const WATER = (() => {
     MIR.split = /[?&]mirsplit=1(?:&|$)/.test(S);   // MIRROR PARTS (off by default since 26 Dec, above; ?mirsplit=1 = on)
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.craftWalk = /[?&]mirwalk=1(?:&|$)/.test(S);   // HULL-WALK (mirrorRender): the aeroplane's own walk only when the scene is not already held; ?mirwalk=1 = before
-    MIR.premFlat = /[?&]mirprem=1(?:&|$)/.test(S);   // FLAT PARTS OUT (tree 2, off by default)
+    MIR.premFlat = !/[?&]mirprem=0(?:&|$)/.test(S);   // FLAT PARTS OUT (tree 2; ON since prem-3, the DC-3 roll 29 Dec: ~20 % fewer mirror draw calls; ?mirprem=0 = off)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     MIR.plainG = /[?&]mirplain=1(?:&|$)/.test(S);
     MIR.reach = !/[?&]mirreach=0(?:&|$)/.test(S);   // WS-731   // THE MIRROR'S PLAIN GROUND (mirrorCull's visit, mirrorUncull)
