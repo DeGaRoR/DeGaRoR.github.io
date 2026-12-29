@@ -66,7 +66,8 @@ function ruleUnits(np) {
     // is lifted from the source and run against the three cases
     const lm = /const late = \(\) => (\{[\s\S]*?\});\n/.exec(fn);
     let lateOk = false, lateWhy = 'no late() guard';
-    if (lm && /!late\(\)\) openBirth\(\)/.test(fn)) {
+    // (WS-834, 29 Dec: the guard then the empty stand's two - none of the three may go)
+    if (lm && /!late\(\) && standEmpty\(\) && !chooserUp\(\)\) openBirth\(\)/.test(fn)) {
       const run = (set, wip) => new Function('window', 'return (() => ' + lm[1] + ')();')({ BOOT: set ? { set } : undefined, localStorage: { getItem: k => (k === 'flydiy.wip' ? wip : null) } });
       const r = [run('garage', null), run('rollout', null), run('garage', '{"x":1}'), run(null, null)];
       lateOk = r[0] === false && r[1] === true && r[2] === true && r[3] === false; lateWhy = 'garage/rollout/wip/no boot = ' + r.join('/');
