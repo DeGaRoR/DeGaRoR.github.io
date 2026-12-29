@@ -1,2 +1,2 @@
-RUNNING t29b-2 on WORKER-4, 00:08Z; run.sh's summary so far is ci/t29b-2-out/summary.txt; its last line:
-== line 5 start 00:08:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCAR
+RUNNING t29b-2 on WORKER-4, 00:20Z; run.sh's summary so far is ci/t29b-2-out/summary.txt; its last line:
+== line 6 start 00:20:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ULTRALIGHT

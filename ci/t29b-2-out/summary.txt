@@ -12,3 +12,10 @@ TOUR      PASS  5986.4 s
 GATE GARAGEIDS: PASS
 GARAGEIDS PASS  1707.3 s
 == line 5 start 00:08:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCAR
+   line 5 exit 1 00:20:29
+GATE DMGSCAR (358 s, 3 builds, the certificate stamped)
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+DMGSCAR   FAIL   718.1 s
+== line 6 start 00:20:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ULTRALIGHT
