@@ -1,7 +1,8 @@
-RUNNING poselist-1b
+DONE (reds: read against master d33acdc92a's base) poselist-1b
 JOB poselist-1b
 HEAD 1854252d4f9fe4a4653492b1effdd8b04037ae29
 node v22.23.5 nproc 4 start 2026-12-29T03:17:47Z
+end 2026-12-29T06:14:13Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -28,6 +29,8 @@ DMGGEAR | exit 1 | 1495 s | GATE DMGGEAR: FAIL;
 CABINFAR | exit 0 | 921 s | GATE CABINFAR: PASS;
 GAUGECULL | exit 0 | 681 s | GATE GAUGECULL: PASS;
 SKIN | exit 0 | 3 s | GATE SKIN: PASS;
+ROUNDTRIP | exit 0 | 1355 s | GATE ROUNDTRIP: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 == FAIL rows, word for word
 DMGGEAR |   FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
 DMGGEAR |   FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
