@@ -28,3 +28,7 @@ GATE COVERBLOCKS
 GATE COVERBLOCKS: PASS
 COVERBLOCKS PASS   625.5 s
 == line 8 start 00:14:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+   line 8 exit 0 00:26:13
+GATE SKIP-AMPHIB: PASS
+SKIP-AMPHIB PASS   710.5 s
+== line 9 start 00:26:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DRAGPAUSE
