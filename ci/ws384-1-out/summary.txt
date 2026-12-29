@@ -1,1 +1,12 @@
-RUNNING ws384-1 on WORKER-7 since 05:02:21
+RUNNING ws384-1
+JOB ws384-1
+HEAD da0f8028594776acb0387dc20d72a32e2afdb37e
+node v22.24.0 nproc 4 start 2026-12-29T05:02:23Z
+== verdicts
+COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+SHMOVE | exit 1 | 1 s | GATE SHMOVE: FAIL (1);
+ANIMALS | exit 0 | 1 s | GATE ANIMALS: PASS;
+SHADOWSKY | exit 1 | 1 s | GATE SHADOWSKY: FAIL (1);
+== FAIL rows, word for word
+SHADOWSKY |   FAIL 4 shadows near: the sun keeps casting (no relink), its camera on an empty layer, its map drawn once - the craft map alone
