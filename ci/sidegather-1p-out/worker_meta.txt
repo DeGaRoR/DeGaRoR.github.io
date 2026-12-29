@@ -3,3 +3,4 @@ ref claude/ci/sidegather-1p fa8334d43ba21fbacfec756ba5f8bb41c7a1778e, HEAD fa833
 start 2026-12-29T09:18:05Z; nproc 4; node v22.24.0
 command (repo root): bash ci/sidegather-1p/run.sh "$PWD/ci/sidegather-1p-out"
 all 10 gates and the extra node-only (PROGRAMS: three.js on a fake GL in node; program_report.js reads a stored log)
+end 2026-12-29T09:52:07Z; run.sh exit 0

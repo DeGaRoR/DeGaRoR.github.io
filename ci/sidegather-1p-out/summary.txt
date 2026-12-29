@@ -1,7 +1,8 @@
-RUNNING sidegather-1p
+DONE ALL PASS sidegather-1p
 JOB sidegather-1p
 HEAD fa8334d43ba21fbacfec756ba5f8bb41c7a1778e
 node v22.24.0 nproc 4 start 2026-12-29T09:18:07Z
+end 2026-12-29T09:51:57Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -14,4 +15,18 @@ PAVEXACT | exit 0 | 395 s | GATE PAVEXACT: PASS;
 HITBOX | exit 0 | 349 s | GATE HITBOX: PASS;
 PATCHFAR | exit 0 | 0 s | GATE PATCHFAR: PASS;
 COMPSTEPS | exit 0 | 399 s | GATE COMPSTEPS: PASS;
+PROGRAMS | exit 0 | 4 s | GATE PROGRAMS: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+render_premises.js OK
+_pavement_check.js OK
+== PAVEMENT row 19 lines
+19. THE BORDER'S ASK GATHERED (SIDEGATHER) - a slice of the roads a picture under its budget, the refine test the same booleans, the same list
+PASS the SIDE GATHER block and the old refine test lift from render_premises.js (REFINE_NEAR 150)
+PASS (a) the refine test through the boxes built once answers as the old one: 205 roads and polygons (88 near a runway), 1516 points about the reach (421 in) - 0 differ
+PASS (b) the gather: 138 roads in 2 slice(s), the worst 2.79 ms (budget 2 ms + the worst road 4.959 ms); the list = the one-frame list built with the old test, far first: true
+PASS (b2) the gather holds its budget on the OLD test's load too: 28 slices, the worst 19.84 ms (the worst road 20.956 ms)
+PASS CONTROL: the ask WITHOUT the gather (one frame, the old test) breaks the same law - 112.7 ms in 1 slice > 2 + 19.376 ms (the one-frame build: 121.5 ms)
+PASS the slicer stops at the first road past the budget: roads a slice 3 3 3 1, each once in order
+PASS (c) the wiring: sideTick gathers a slice a picture and posts the next, ?sidegather=0 builds and posts in the one frame with the old test
