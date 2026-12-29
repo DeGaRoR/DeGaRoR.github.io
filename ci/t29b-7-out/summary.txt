@@ -95,3 +95,32 @@ APHONEST  PASS   210.7 s
 PREMCOOK  PASS   479.7 s  [1 row PARKED]
 WINGFLEX  FAIL   315.0 s
 == line 14 start 01:51:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MOUNTMATCH,ROUGHWHEEL,ENGTORQUE,NAMES,CARDCORPUS,WATERRAMP,ROLLANIM,WEARPRICE,FLOATSCLASSIC,WETFX,ECON,PAGERIG
+   line 14 exit 0 01:55:17
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: PASS
+GATE CARDCORPUS - 134 frozen plane files, format v10
+GATE CARDCORPUS: PASS
+GATE MOUNTMATCH: PASS
+GATE WATERRAMP: PASS
+GATE ROUGHWHEEL: PASS
+GATE WETFX: PASS
+GATE FLOATSCLASSIC: PASS
+GATE NAMES - 19 real names held out of 322 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+GATE NAMES: PASS
+GATE ECON: PASS
+GATE WEARPRICE: PASS
+GATE ENGTORQUE: PASS
+GATE PAGERIG: PASS
+ROLLANIM  PASS    36.9 s
+CARDCORPUS PASS    54.6 s
+MOUNTMATCH PASS    79.3 s
+WATERRAMP PASS    43.5 s
+ROUGHWHEEL PASS    57.5 s
+WETFX     PASS    21.7 s
+FLOATSCLASSIC PASS    19.9 s
+NAMES     PASS    41.8 s
+ECON      PASS    24.7 s
+WEARPRICE PASS    18.5 s
+ENGTORQUE PASS    44.7 s
+PAGERIG   PASS     5.1 s
+== line 15 start 01:55:17: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SITE,PRICE,STRIPSURF,SPITFIX,ENGHEADS,PLANELISTS,RWYLIGHTS,CONTRACTS,STRIPGROUND,FLAPS,FMIST,STORAGE
