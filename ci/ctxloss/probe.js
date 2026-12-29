@@ -41,7 +41,7 @@ const STATE = `(() => { const W = window, R = W.FLYDIY_RENDERER, FP = W.FLIGHT_P
   try { const gl = R.getContext(); out.lost = gl.isContextLost(); } catch (e) {}
   const ov = document.getElementById('welcome'); out.overlay = ov ? ov.textContent.slice(0, 200) : null;
   // the scene's textures: can three upload them again after a loss?
-  const seen = new Set(), tex = []; const scenes = [FP.scene, FP.hangarScene, W.FLYDIY_SCENE].filter(Boolean);
+  const seen = new Set(), tex = []; const scenes = [FP.scene, FP.hangarScene].map(f => { try { return typeof f === 'function' ? f() : f; } catch (e) { return null; } }).filter((s, i, A) => s && s.isScene && A.indexOf(s) === i);   // (FLIGHT_PROBE.scene / hangarScene are getters)
   const kind = t => t.isRenderTargetTexture ? 'render target' : t.isCompressedTexture ? 'compressed' : t.isDataTexture ? 'data' : t.isCanvasTexture ? 'canvas' : t.isCubeTexture ? 'cube' : 'image';
   const held = t => { if (t.isRenderTargetTexture) return false; const im = t.image; if (!im) return false;
     if (t.isCompressedTexture) return !!(t.mipmaps && t.mipmaps.length && t.mipmaps.every(m => m && m.data)); if (t.isDataTexture || t.isData3DTexture || t.isDataArrayTexture) return !!im.data;
