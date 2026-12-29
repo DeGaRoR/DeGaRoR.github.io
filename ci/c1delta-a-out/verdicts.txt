@@ -17,3 +17,7 @@ GROUNDCEIL | exit 0 | 545 s | GATE GROUNDCEIL: PASS;
 FLOWNBAKE | exit 0 | 0 s | GATE FLOWNBAKE: PASS;
 COVER | exit 0 | 79 s | GATE COVER: PASS;
 ATMO | exit 0 | 2 s | GATE ATMO: PASS;
+MUDCOAT | exit 0 | 7 s | GATE MUDCOAT: PASS;
+PWA | exit 0 | 0 s | GATE PWA: PASS;
+SCENES | exit 0 | 1 s | GATE SCENES: PASS;
+EXTRA | exit 0
