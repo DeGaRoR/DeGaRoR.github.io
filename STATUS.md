@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-29T23:59:47Z
+2026-12-29T23:59:55Z
 RUNNING: tv3def-W4 (A0 REDS, TV3 defaults, smoothness) since 23:59Z
 QUEUE PLACES: 1 tv3def-W4 RUNNING since 23:59Z (A0 REDS, TV3 defaults, 7f1b2b9a8d, 19 lines, ~1.5-2 h) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -55,4 +55,4 @@ floatcraft-1 DONE 17:17Z (A0 REDS gap job): build 0; FLOATBITS 27,58 exit 1, GAT
 known-rec-1 DONE 20:52Z (A0 REDS, recording run): build 0; SAMEBITS --only SAVED list:11 FAIL (BUILT, edVessel shell), list:95 FAIL (BUILT, export energy.vessels lv), list:109 PASS (68ea353212)
 c30tv-W4 DROPPED 23:51Z (A0 REDS: moved to another worker; never started here, 0 lines)
 evenpres-1 DONE 23:52Z (A0 REDS, WS-847): node --check 0; SELFTEST FAIL (1) - must PASS: 'NEGATIVE for row 2 ... row 2 goes GREEN'; gate + run_gates EVENPRES FAIL as expected (d62bf0b3d6)
-evenpres-2 DONE 23:59Z (A0 REDS, WS-847 row-2 fix): see summary (15e531b67f)
+evenpres-2 DONE 23:59Z (A0 REDS, WS-847 row-2 fix): node --check 0; SELFTEST still FAIL (1) - must PASS: NEGATIVE for row 2 (work over a refresh kept too...) goes GREEN; gate + run_gates FAIL as expected (15e531b67f)
