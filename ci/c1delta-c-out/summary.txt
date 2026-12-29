@@ -16,4 +16,5 @@ PREMCOOK | exit 0 | 520 s | GATE PREMCOOK: PASS;
 POSEBACK | exit 0 | 62 s | GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline;GATE POSEBACK: PASS;
 WATER | exit 0 | 7 s | GATE WATER: PASS;
 SLOPE | exit 0 | 116 s | GATE SLOPE: PASS;
+ROCKDARK | exit 0 | 4 s | GATE ROCKDARK: PASS;
 == FAIL rows, word for word
