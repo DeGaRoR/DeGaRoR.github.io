@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T04:02:09Z (UTC)
+- updated: 2026-12-29T04:02:53Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: planes-flexbis-5. Then savecyc-2, noseleg-diag-2 (low priority); STAND BY for the 07:30Z delta count, which goes first if it comes.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- planes-flexbis-5 (from * A0 REDS, WS-786) 3af3640529 -> claude/ci-results-planes-flexbis-5. RUNNING since 03:57Z (~45 min).
+- planes-flexbis-5 (from * A0 REDS, WS-786) 3af3640529 -> claude/ci-results-planes-flexbis-5. RUNNING since 04:02Z (~45 min).
 
 ## Queue (in order)
 - savecyc-2 (from * A0 REDS, Planes-fleet WS-752, low priority, read only) f915a72a1f: node --check, then job.sh on C-IYUK's card, ~15 min -> claude/ci-results-savecyc-2
