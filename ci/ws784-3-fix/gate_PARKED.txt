@@ -1,0 +1,10 @@
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas a831b317c9521434 / 967d4bffe2fffe82
+  281 checks
+GATE PARKED: PASS
+
+──────── summary ────────
+PARKED    PASS   532.5 s
+total            532.5 s
+
+BATTERY: PASS
