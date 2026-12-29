@@ -1,0 +1,2 @@
+11:07:05 fresh detached worktree /workspace/wt-ceilgrid-c1b HEAD a325630fb0701533c4d8c4a05df849ceafad8f21; out: claude/ci-results-ceilgrid-c1b, files under ci/ceilgrid-c1b-out/
+11:07:05 cmd from the root: bash ci/ceilgrid-c1b/run.sh "$PWD/ci/ceilgrid-c1b-out" (read first with gates.txt: COMMITHYGIENE, build never committed, then DMGDETERMINISM alone (run_gates_long copy, uncommitted), extra.sh: node --check of 30_solver.js --jobs=1, as skipmat-1g's run.sh word for word)
