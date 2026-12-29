@@ -1,0 +1,1041 @@
+{
+ "when": "2026-12-29T10:01:02.978Z",
+ "size": [
+  560,
+  931
+ ],
+ "arms": {
+  "phone_old": {
+   "q": "profile=phone&testflight=1&gfx=laptop&pscale=0.5&labband=0",
+   "samples": [
+    {
+     "view": "d600h3a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d600h3a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d600h3a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    }
+   ],
+   "shots": [
+    "phone_old_page.png"
+   ],
+   "notes": [],
+   "fieldAt": 15.727,
+   "views": {
+    "d600h3a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d600h3a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d600h3a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    }
+   },
+   "summary": {
+    "n": 60,
+    "median": 0,
+    "max": 0,
+    "framesWithSpecks": 0
+   }
+  },
+  "phone_fix": {
+   "q": "profile=phone&testflight=1&gfx=laptop&pscale=0.5",
+   "samples": [
+    {
+     "view": "d600h3a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d600h3a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d600h3a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    }
+   ],
+   "shots": [
+    "phone_fix_page.png"
+   ],
+   "notes": [],
+   "fieldAt": 15.619,
+   "views": {
+    "d600h3a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d600h3a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d600h3a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    }
+   },
+   "summary": {
+    "n": 60,
+    "median": 0,
+    "max": 0,
+    "framesWithSpecks": 0
+   }
+  },
+  "desk_old": {
+   "q": "profile=phone&testflight=1&gfx=gamer&pscale=1&labband=0",
+   "samples": [
+    {
+     "view": "d600h3a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d600h3a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d600h3a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    }
+   ],
+   "shots": [
+    "desk_old_page.png"
+   ],
+   "notes": [],
+   "fieldAt": 15.072,
+   "views": {
+    "d600h3a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d600h3a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d600h3a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    }
+   },
+   "summary": {
+    "n": 60,
+    "median": 0,
+    "max": 0,
+    "framesWithSpecks": 0
+   }
+  },
+  "desk_fix": {
+   "q": "profile=phone&testflight=1&gfx=gamer&pscale=1",
+   "samples": [
+    {
+     "view": "d600h3a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a0.3",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d600h3a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a1.9",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d600h3a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d300h2a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d150h1.5a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d80h6a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    },
+    {
+     "view": "d40h25a3.6",
+     "w": 560,
+     "h": 931,
+     "lane": 0,
+     "specks": 0
+    }
+   ],
+   "shots": [
+    "desk_fix_page.png"
+   ],
+   "notes": [],
+   "fieldAt": 13.197,
+   "views": {
+    "d600h3a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a0.3": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d600h3a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a1.9": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d600h3a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d300h2a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d150h1.5a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d80h6a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    },
+    "d40h25a3.6": {
+     "specks": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "lane": 0
+    }
+   },
+   "summary": {
+    "n": 60,
+    "median": 0,
+    "max": 0,
+    "framesWithSpecks": 0
+   }
+  }
+ }
+}

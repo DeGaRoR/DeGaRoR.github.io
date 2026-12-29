@@ -1,3 +1,45 @@
 BUILD | exit 0
 "build":"9509b862731e"
 CHECK | exit 0
+LANE | exit 0
+  phone_fix d80h6a1.9 lane px 0 specks [0,0,0,0]
+  phone_fix d40h25a1.9 lane px 0 specks [0,0,0,0]
+  phone_fix d600h3a3.6 lane px 0 specks [0,0,0,0]
+  phone_fix d300h2a3.6 lane px 0 specks [0,0,0,0]
+  phone_fix d150h1.5a3.6 lane px 0 specks [0,0,0,0]
+  phone_fix d80h6a3.6 lane px 0 specks [0,0,0,0]
+  phone_fix d40h25a3.6 lane px 0 specks [0,0,0,0]
+ws828_lane desk_old {"n":60,"median":0,"max":0,"framesWithSpecks":0} fieldAt 15.072 notes 0
+  desk_old d600h3a0.3 lane px 0 specks [0,0,0,0]
+  desk_old d300h2a0.3 lane px 0 specks [0,0,0,0]
+  desk_old d150h1.5a0.3 lane px 0 specks [0,0,0,0]
+  desk_old d80h6a0.3 lane px 0 specks [0,0,0,0]
+  desk_old d40h25a0.3 lane px 0 specks [0,0,0,0]
+  desk_old d600h3a1.9 lane px 0 specks [0,0,0,0]
+  desk_old d300h2a1.9 lane px 0 specks [0,0,0,0]
+  desk_old d150h1.5a1.9 lane px 0 specks [0,0,0,0]
+  desk_old d80h6a1.9 lane px 0 specks [0,0,0,0]
+  desk_old d40h25a1.9 lane px 0 specks [0,0,0,0]
+  desk_old d600h3a3.6 lane px 0 specks [0,0,0,0]
+  desk_old d300h2a3.6 lane px 0 specks [0,0,0,0]
+  desk_old d150h1.5a3.6 lane px 0 specks [0,0,0,0]
+  desk_old d80h6a3.6 lane px 0 specks [0,0,0,0]
+  desk_old d40h25a3.6 lane px 0 specks [0,0,0,0]
+ws828_lane desk_fix {"n":60,"median":0,"max":0,"framesWithSpecks":0} fieldAt 13.197 notes 0
+  desk_fix d600h3a0.3 lane px 0 specks [0,0,0,0]
+  desk_fix d300h2a0.3 lane px 0 specks [0,0,0,0]
+  desk_fix d150h1.5a0.3 lane px 0 specks [0,0,0,0]
+  desk_fix d80h6a0.3 lane px 0 specks [0,0,0,0]
+  desk_fix d40h25a0.3 lane px 0 specks [0,0,0,0]
+  desk_fix d600h3a1.9 lane px 0 specks [0,0,0,0]
+  desk_fix d300h2a1.9 lane px 0 specks [0,0,0,0]
+  desk_fix d150h1.5a1.9 lane px 0 specks [0,0,0,0]
+  desk_fix d80h6a1.9 lane px 0 specks [0,0,0,0]
+  desk_fix d40h25a1.9 lane px 0 specks [0,0,0,0]
+  desk_fix d600h3a3.6 lane px 0 specks [0,0,0,0]
+  desk_fix d300h2a3.6 lane px 0 specks [0,0,0,0]
+  desk_fix d150h1.5a3.6 lane px 0 specks [0,0,0,0]
+  desk_fix d80h6a3.6 lane px 0 specks [0,0,0,0]
+  desk_fix d40h25a3.6 lane px 0 specks [0,0,0,0]
+ws828_lane: wrote /workspace/wt-job-ws828-4l/out-ws828-4l/ws828.json
+DONE
