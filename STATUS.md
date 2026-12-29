@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T05:49:03Z
+# WORKER-1 status, 2026-12-29T05:54:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,9 +63,12 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- tabback-6  ref=ad0f8ffb9e2726386dc367355d707f4a5fafcec3
+- ws834-2  ref=53adcc37d4574dce7bb7c2451b66dabc08e551d5
+- c1delta-w1  ref=c8a2d8b66b9d21279784074ec89b77f686753255
 - weakphone-trace-1  ref=56ec433f4a5f6d85ba6d13da35bb53c7a390b4d6
 - water-ws828-1l  ref=1c50e5b5a5ea344d5a585490c9bfca06a3a679d5
-- tabback-witness-2  ref=13957bda70165e9fb1586f1f42aa89b3d37d8881
+- tabback-witness-3  ref=748e825ff8eefb3abcc73f9fb31f2f1781065f73
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -1128,6 +1131,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 05:43Z A0 REDS + Garage: ws834-1 DONE (claude/ci-results-ws834-1 7a9aa5327, ci/ws834-1-out/ with every log; 4eada82f6, HEAD checked; 05:39-05:41Z, alone): COMMITHYGIENE PASS; BUILD exit 0; NEWPLANE | exit 1 | 61 s | GATE NEWPLANE: FAIL - FAIL the chooser never opens after a roll-out's run or once a build was made (NEWPLANE-LATE) - no late() guard (every other row ok); STORY | exit 0 | 2 s | PASS; STORAGE | exit 0 | 1 s | PASS; UISMOKE | exit 1 | 10 s | GATE UISMOKE: FAIL - it died 9.4 s in on a throw at app.js:23331, the caret under the first new THREE.Vector4() of: const scM = new THREE.Matrix4(), scV = new THREE.Vector3(), scP = [new THREE.Vector4(), ...]; the log prints no error message line, so I cannot say which error (perhaps the node THREE stub has no Vector4 - a guess, not checked). EXTRA exit 0: node --check x3 OK; NEWPLANE --selftest: GATE NEWPLANE SELFTEST: PASS, selftest exit 0. tabback-5 started 05:41Z.
 - 05:43Z A0 REDS + phone: tabback-5 DONE (claude/ci-results-tabback-5 2e366583e, ci/tabback-5-out/ with every log; 09c616b0d, HEAD checked; 05:41-05:43Z, alone): COMMITHYGIENE PASS; BUILD exit 0; TABBACK | exit 1 | 95 s | GATE TABBACK: FAIL - the SAME single red as tabback-4: FAIL 10 (a) the phone's garage lost while hidden, its 2D canvases cleared: reloaded by itself on the same eye, the message gone, the picture as before with the floor pool [{msgLost:WingsmithThe game is coming backThe browser put the graphics away while the game,msgAfter:null,reloaded:true,camUsed:false,diff:{mean:62.09,changed:61.21},pool:{A:{floor:105.3,corner:1.7},B:{floor:9.6,corner:1.7}},readyS:18,st:{t0:1798522965323,boot:go]; 21 ok rows (rows 1-9, 10c, the selftests). EXTRA exit 0 (node --check). poseroll-dc3 / poseprobe-dc3 pair started 05:43Z.
 - 05:49Z A0 REDS + Garage: poseroll-dc3 + poseprobe-dc3 DONE but NO DATA (claude/ci-results-poseroll-dc3 4bd8c4bd6 and claude/ci-results-poseprobe-dc3 2b3f990a0, ci/<job>-out/: summary, build.txt, n12.log, n50_128.log; f4fc793df and 02dd0b60e, both HEAD checked; 05:43-05:44Z, alone, the halves pushed as they ended). Both trees: BUILD exit 0; CHECK exit 1 - SyntaxError: missing ) after argument list at flyDiy/tools/perf/pose_roll_probe.js:74: L.push('   render:camera | top part | object | type | progOwner (Perf's class) | material | ...') - the apostrophe in Perf's ends the single-quoted string. So DC3 (n 12) exit 1 and N50_128 exit 1 in seconds, on both jobs. Send fixed SHAs and they run at once. weakphone-1 started 05:44Z.
+- 05:54Z A0 REDS: new order taken; each ref fetched, tip = the short SHA you sent, parents as you said (tabback-6 on b0a3bd6ef0, c1delta-w1 on b655783814); all standard REDS run.sh, each run as bash ci/<name>/run.sh (repo root)/ci/<name>-out, written in place. weakphone-1 was ALREADY RUNNING (since 05:44Z; 21 gates, ~1 h+; COMMITHYGIENE BUILD BOOT done), and your message did not say to pause it, so it runs on; then: tabback-6 (ad0f8ffb9e27, 10 gates + node --check) -> ws834-2 (53adcc37d457; NEWPLANE + --selftest) -> c1delta-w1 (c8a2d8b66b9d; AUDIO CITYHOST CLOUD GFX GLLOSS LIVERYFRAME PAGERIG SIMWORKER-PAGE SPLAT TUTORLOCK UILAYER WINGSMITH) -> weakphone-trace-1 -> water-ws828-1l -> tabback-witness-3 (748e825ff8ee; tabback set + PHONEFX) LAST; tabback-witness-2 DROPPED (never run). If you want weakphone-1 PAUSED at its next gate so tabback-6 goes first, say PAUSE WP1 and I do it (its finished gates kept, it resumes after c1delta-w1). The DC-3 pair: ALREADY RAN on f4fc793df / 02dd0b60e and has no data (the Perf's SyntaxError, above); the same SHAs would fail the same way, so I hold it until you send fixed SHAs.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
