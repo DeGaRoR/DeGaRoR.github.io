@@ -1,10 +1,18 @@
-RUNNING surf4-door2 on WORKER-4, 14:15Z; run.sh's summary so far (ci/surf4-door2-out/summary.txt):
-RUNNING surf4-door2
+run.sh exit 0; its summary word for word (also ci/surf4-door2-out/summary.txt):
+DONE ALL PASS surf4-door2
 JOB surf4-door2
 HEAD 6d02b78dc4173fd923fbf2651e79eac08de7bf2c
 node v22.23.5 nproc 4 start 2026-12-29T14:15:08Z
+end 2026-12-29T14:16:33Z
 == verdicts
 COMMITHYGIENE | exit 0 | 5 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+REGGRID | exit 0 | 72 s | GATE REGGRID: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+_reggrid_check.js OK
+20_world.js OK
+27_premises.js OK
+run_gates.js OK
