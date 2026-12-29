@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 04:16Z
+# WORKER-2 status, 2026-12-29 04:47Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1290,6 +1290,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:07 DONE ws808-programs-2 (457a39a61): CHECK exit 0, PROGRAMS exit 0 (221222 bytes; garage 20 programs, field 107). ws772-6 STARTED
 - 04:09 DONE ws772-6 (e07ad80e2): build 0, ctltest 0 (short job). ws772-7 STARTED
 - 04:16 DONE ws772-7: job7.sh exit 0 (build 0 probe 0 ALL DONE 2026-12-29T04:15:51Z). deform-quietcut2 (3cc3a6b7c) STARTED by passes: its quietcut call one flight at a time (quietcut.js's own 4th-argument run list), resumable under the 2-hour cap
+- 04:47 DONE deform-quietcut2 (3cc3a6b7c): DONE - both builds rc 0, quietcut 18/18 runs rc 0, no err lines (one pass, 31 min; each flight its own quietcut.js call with its own run list). QUEUE EMPTY: every job A0 sent is done or dropped (liftoff-14t / -14t-b dropped by A0). Waiting for jobs; stop for the 14:00Z release count when told
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1298,6 +1299,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-quietcut2 | 04:47 | end | DONE deform-quietcut2; HEAD 3cc3a6b7cd parent 1733560589; build diag rc 0 solver 22f39a73db2aa72c099de0f936124eb978e6bb7d; build plain rc 0 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8; quietcut rc 0 04:47:35 (WORKER-2: 0 = every run rc 0); {"run":"dc3:land","frames":2040,"y":9011,"d":0,"b":33,"armedN":50,"cgY":0.61,"fin":true,"nCuts":3,"plainMs":8166,"diag":{"firstDiff":-1,"end":true,"ybd":true,"cuts":true,"tw":true,"ms":8584,"armBF":1799,"anyMidPeak":20,"rMax":0.9975,"rMaxQuiet":0.1564,"quiet":{"0.25":{"quiet":1680,"viol":0,"ex":[]},"0.5":{"quiet":1725,"viol":0,"ex":[]},"0.75":{"quiet":17 |
 | deform-obstarm2 | 03:47 | end | FAIL deform-obstarm2; HEAD 45be04f8db parent 0ed5b8bc17 solver d5e1e45a5e base solver 5631555007 prev c92d9a9391 450 lines; base build rc 0 01:54:44 solver 5631555007; petrel part a on the base rc 0 01:56:38 (read, not judged); cand build rc 0 01:57:08 solver d5e1e45a5e; cmp round-1 cand / cand rc 0 EQV: IDENTICAL (must be IDENTICAL); gates COMMITHYGIENE rc 0 02:25:40; gates A rc 0 02:49:10; gates B rc 1 03:47:15; fails 1; rows 446 / 446 of 446, identical 446, differ 0, errors 0; EQV: IDENTICAL; GATE COMMITHYGIENE: PASS; GATE ARMLOAD: PASS |
 | deform-obstarm | 00:09 | end | FAIL deform-obstarm; HEAD 2d04b3e33a parent 11642f2ba2 solver ea40bea9b0 base solver 5631555007; base build rc 0 21:19:15 solver 5631555007; cand build rc 0 21:50:46 solver ea40bea9b0; cmp base/cand rc 1 EQV: DIFFER; cmp base/control rc 0 EQV: IDENTICAL (must be IDENTICAL); cmp cand/mutant rc 1 EQV: DIFFER (must be DIFFER); gates A rc 1 23:14:25; gates B rc 1 00:09:11; fails 3; rows 446 / 446 of 446, identical 441, differ 5, errors 0; EQV: DIFFER; rows 446 / 446 of 446, identical 446, differ 0, errors 0; EQV: IDENTICAL |
 | surf3-2 | 21:18 | end | A 8d9588650a4a59c2e40a8e59d3941838171ee1c2; COMMITHYGIENE exit 0; COMMITHYGIENE PASS     5.7 s; B ddd254ac360a407a7803cd95561cfe59a7fbacbd; build A exit 0; build B exit 0; probe ERROR RangeError: Maximum call stack size exceeded mut null /  / edits; probe ERROR RangeError: Maximum call stack size exceeded mut null /  / edits; PROBE exit 2 (0 = SAME); ERROR A: RangeError: Maximum call stack size exceeded B: RangeError: Maximum call stack size exceeded; NEG cut: doctored + marker cut; NEG cut exit 1 (0 = CAUGHT); node:fs:560; Error: ENOENT: no such file or directory, open '/workspace/s32/out-sur |
