@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T22:25:25Z (UTC)
+- updated: 2026-12-29T01:03:26Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: t29b-4 HERE (third start); then ws812-3n, worldorigin-1, ws808 b1, dec16
-- last progress: 22:25Z t29b-4 restarted from line 1: W7 broke its second start; NOTE another worker's push bb84f082d7 deleted ci/t29b-3-out and ci/t29b-4-out on claude/ci-results-t29b-count
+- running job: t29b-4 HERE (line 14/20); then ws812-3n, worldorigin-1, ws808 b1, dec16
+- last progress: 01:03Z t29b-4 13 lines done: reds TAILWHEEL (1), DMGTYRE (3) as in c28-4, the rest PASS
 - queue: t29b-4 (3da136bf97, A0 release count, ~3.2 h, must end by 06:30Z): RUNNING HERE since 22:25Z - the THIRD start, from line 1 (the second was broken by W7's own mistake at ~22:24Z, see RESTART_NOTE.txt) -> claude/ci-results-t29b-count ci/t29b-4-out/
 ws812-3n (ea8938dc62): then (a 1-minute false start at 22:24Z, stopped)
 worldorigin-1 (a41b8bfeb8): then
