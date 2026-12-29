@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T12:41:37Z (UTC)
+- updated: 2026-12-29T12:41:52Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-29T12:41:37Z ws846-1n ended; holding
+- running: ws846u-1n (alone; PREMISES, PAVEMENT SKIPPED-TIMING)
+- last progress: 2026-12-29T12:41:52Z ws846u-1n starts
 
 ## Queue (in order)
 RUNNING: ws846-1n (6be8aa0e3; PREMISES SKIPPED-TIMING) -> ws846u-1n (1f78b87c3, low priority; PREMISES, PAVEMENT SKIPPED-TIMING) -> then HOLDING (stop at 14:00Z for the release count).
