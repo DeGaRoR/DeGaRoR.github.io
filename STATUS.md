@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T08:11:27Z)
+# WORKER-3 status (2026-12-29T08:16:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2673,6 +2673,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   island ceiling: 2797 rectangles (1942 past GM_SPAN 300 m, their ground in 2264167 tiles), 57252835 points, 268 above it e.g. -3510.311, -9112.316, 7.840, 7.840; 0 without one (0 wanted); past the span 0 with a ceiling (0 wanted); mean slack 9.49 m
   island ceiling A/B 30 s taxi out of HOME: identical | 85.4 % of node samples skipped (TAXI)
   i.e. 268 of 57252835 points sit above their ceiling, the worst by 8.882e-16 m (h = H = 7.840000000; a float rounding size). meta's 'tracked source changed: 3' as in c1delta-g (one = run_gates_long.js copy; nothing committed). Queue EMPTY again; W3 free.
+[08:16Z] * A0 REDS: surfge-c3 STARTED 08:16Z ALONE: claude/ci/surfge-c3 = 390438c340 fetched; run.sh = ws818-1's word for word, gates.txt GE GROUNDCEIL PREMRASTER MICRO DMGDETERMINISM each alone, extra.sh node --check 27_premises.js + test_ground_effect.js. Fresh detached worktree HEAD 390438c340 checked; out ci/surfge-c3-out/ on claude/ci-results-surfge-c3 after each gate. Nothing else queued after it.
 
 ## Running now
 none
