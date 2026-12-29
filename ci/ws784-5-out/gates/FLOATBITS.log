@@ -1,0 +1,124 @@
+=== FLOATBITS ===
+--- shard 0/4 (696.9 s) ---
+list:25 PA-18 on floats  (builds/pa18_floats_2026-10-23.json)
+    loaded: 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held)  scene #e3fd1268
+    loaded fly x 0.9909368913883547 y -1.0015068788025938 spec #a8664da0
+  ok    list:25 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  ok    list:25 edited: the same rows built twice are the same bits (0 objects differ)
+    edited fltZ 0 -> 0.05: 0.948105598167029 / -1.0012046255676696 (canon) | 0.948105598167029 / -1.0012046255676696 (canon) | 0.948105598167029 / -1.0012046255676696 (canon)  scene #1609c9b0
+    edited fly x 0.948105598167029 y -1.0012046255676696 spec #5ec36bb6
+  ok    list:25 edited: the step stands on the canon
+  ok    list:25 edited: three walks to the same rows are the same bits (A/B 0, A/C 0 objects differ)
+list:49 PA-18 floats, PA-18 chord  (builds/candidates/pa18_floats_chord160.json)
+[stderr]
+<--- Last few GCs --->
+
+[32306:0x30e90000]   696429 ms: Scavenge (reduce) (interleaved) 2027.3 (2076.5) -> 2026.3 (2076.5) MB, pooled: 0 MB, 7.32 / 0.00 ms  (average mu = 0.331, current mu = 0.317) allocation failure; 
+[32306:0x30e90000]   696499 ms: Mark-Compact (reduce) 2026.3 (2076.5) -> 2024.2 (2075.5) MB, pooled: 0 MB, 65.94 / 0.00 ms  (+ 470.4 ms in 0 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 671 ms) (average mu = 0.497, cu
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x578312c node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 2: 0x59af9e8 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 3: 0x5b313e5  [/opt/node22/bin/node]
+ 4: 0x4630cd8  [/opt/node22/bin/node]
+ 5: 0x4630775  [/opt/node22/bin/node]
+ 6: 0x40ee577  [/opt/node22/bin/node]
+(exit code null)
+--- shard 1/4 (761.7 s) ---
+list:4 Test copy: Cessna 172 floats (career)  (bugReports/cessnaFloatsWOrks.json)
+    loaded: 1.2272033007786634 / -1.0904224458240612 (held) | 1.2272033007786634 / -1.0904224458240612 (held) | 1.2272033007786634 / -1.0904224458240612 (held) | 1.2272033007786634 / -1.0904224458240612 (held)  scene #733d0f98
+    loaded fly x 1.2272033007786634 y -1.0904224458240612 spec #8eb99cc0
+  ok    list:4 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  ok    list:4 edited: the same rows built twice are the same bits (0 objects differ)
+    edited fltZ -0.22 -> -0.17: 1.1594666275976335 / -1.0904224458240612 (canon) | 1.1594666275976335 / -1.0904224458240612 (canon) | 1.1594666275976335 / -1.0904224458240612 (canon)  scene #be891cb8
+    edited fly x 1.1594666275976335 y -1.0904224458240612 spec #b9137026
+  ok    list:4 edited: the step stands on the canon
+  ok    list:4 edited: three walks to the same rows are the same bits (A/B 0, A/C 0 objects differ)
+list:33 Test copy: Twin busher 2  (tools/fixtures/test_copies/Twin_busher_floats_2.json)
+[stderr]
+<--- Last few GCs --->
+
+[32730:0x19345000]   761252 ms: Scavenge (reduce) (interleaved) 2014.4 (2078.5) -> 2000.9 (2050.0) MB, pooled: 0 MB, 12.30 / 0.00 ms  (average mu = 0.390, current mu = 0.478) allocation failure; 
+[32730:0x19345000]   761343 ms: Mark-Compact (reduce) 2001.5 (2050.2) -> 1991.1 (2040.9) MB, pooled: 0 MB, 65.92 / 0.00 ms  (+ 488.7 ms in 0 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 599 ms) (average mu = 0.354, cu
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x578312c node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 2: 0x59af9e8 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 3: 0x5b313e5  [/opt/node22/bin/node]
+ 4: 0x4630cd8  [/opt/node22/bin/node]
+ 5: 0x4630775  [/opt/node22/bin/node]
+ 6: 0x40ee577  [/opt/node22/bin/node]
+(exit code null)
+--- shard 2/4 (705.2 s) ---
+list:6 Twin busher floats 4b  (builds/candidates/Twin_busher_floats_4b.json)
+    loaded: 2.1180686965658224 / -0.870194767216104 (held) | 2.1180686965658224 / -0.870194767216104 (held) | 2.1180686965658224 / -0.870194767216104 (held) | 2.1180686965658224 / -0.870194767216104 (held)  scene #32b0d053
+    loaded fly x 2.1180686965658224 y -0.870194767216104 spec #671ee906
+  ok    list:6 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  ok    list:6 edited: the same rows built twice are the same bits (0 objects differ)
+    edited fltZ 0 -> 0.05: 2.0395040696383155 / -0.870194767216104 (canon) | 2.0395040696383155 / -0.870194767216104 (canon) | 2.0395040696383155 / -0.870194767216104 (canon)  scene #92aae7e8
+    edited fly x 2.0395040696383155 y -0.870194767216104 spec #438b97fb
+  ok    list:6 edited: the step stands on the canon
+  ok    list:6 edited: three walks to the same rows are the same bits (A/B 0, A/C 0 objects differ)
+list:34 Test copy: Twin busher 3  (tools/fixtures/test_copies/Twin_busher_floats_3.json)
+[stderr]
+<--- Last few GCs --->
+
+[762:0x7985000]   704749 ms: Scavenge (reduce) (interleaved) 1992.8 (2040.5) -> 1992.0 (2040.5) MB, pooled: 0 MB, 8.79 / 0.00 ms  (average mu = 0.361, current mu = 0.347) allocation failure; 
+[762:0x7985000]   704862 ms: Mark-Compact (reduce) 1992.4 (2040.5) -> 1991.5 (2040.2) MB, pooled: 0 MB, 67.57 / 0.00 ms  (+ 479.8 ms in 0 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 654 ms) (average mu = 0.361, curre
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x578312c node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 2: 0x59af9e8 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 3: 0x5b313e5  [/opt/node22/bin/node]
+ 4: 0x4630cd8  [/opt/node22/bin/node]
+ 5: 0x4630775  [/opt/node22/bin/node]
+ 6: 0x40ee577  [/opt/node22/bin/node]
+(exit code null)
+--- shard 3/4 (717.2 s) ---
+list:27 Ultralight twin on floats  (builds/candidates/build_v7_ultralight_2026-09-05_floats.json)
+    loaded: 1.2084903852159634 / -0.4570503215517262 (one-step (moving 1.12e-2 m)) | 1.2067676690110822 / -0.4573535288071505 (one-step (moving 1.72e-3 m)) | 1.2064541557871107 / -0.45740870880946927 (fixpoint g 0.1540) | 1.2064541557871107 / -0.45740870880946927 (settled)  scene #98f2ffc5
+    loaded fly x 1.2064541557871107 y -0.45740870880946927 spec #99cb7184
+  FAIL  list:27 as loaded: the third and fourth builds are the same bits (300 objects differ)
+  ok    list:27 edited: the same rows built twice are the same bits (0 objects differ)
+    edited fltZ 0 -> 0.05: 1.1471391522596146 / -0.4678484663122441 (canon) | 1.1471391522596146 / -0.4678484663122441 (canon) | 1.1471391522596146 / -0.4678484663122441 (canon)  scene #34c80339
+    edited fly x 1.1471391522596146 y -0.4678484663122441 spec #f3dc46f0
+  ok    list:27 edited: the step stands on the canon
+  ok    list:27 edited: three walks to the same rows are the same bits (A/B 0, A/C 0 objects differ)
+list:51 Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)  (tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json)
+[stderr]
+<--- Last few GCs --->
+
+[1167:0x4045e000]   716707 ms: Scavenge (reduce) (interleaved) 2033.5 (2081.6) -> 2032.6 (2081.6) MB, pooled: 0 MB, 9.24 / 0.00 ms  (average mu = 0.313, current mu = 0.340) allocation failure; 
+[1167:0x4045e000]   716799 ms: Mark-Compact (reduce) 2032.8 (2081.6) -> 2031.8 (2081.6) MB, pooled: 0 MB, 70.30 / 0.00 ms  (+ 492.4 ms in 0 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 669 ms) (average mu = 0.329, cur
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x578312c node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 2: 0x59af9e8 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 3: 0x5b313e5  [/opt/node22/bin/node]
+ 4: 0x4630cd8  [/opt/node22/bin/node]
+ 5: 0x4630775  [/opt/node22/bin/node]
+ 6: 0x40ee577  [/opt/node22/bin/node]
+(exit code null)
+(shard partition disagrees: none none none none — a heavy job was dropped or flown twice)
+
+──────── summary ────────
+FLOATBITS FAIL   761.7 s  [4 shards]
+total            761.7 s
+
+BATTERY: FAIL — never deliver red.
