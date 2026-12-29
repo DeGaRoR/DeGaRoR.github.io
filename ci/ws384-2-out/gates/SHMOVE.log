@@ -1,0 +1,16 @@
+=== SHMOVE ===
+PASS off is today: the switch off draws on exactly the old count (frames 2, 5, 8 ... at every 3rd), every frame at shrate 1
+PASS standing still: the first draw, then one every maxN (30) frames - 7 in 200 frames (want 7; today: 66)
+PASS moving: taxiing at 10.5 m/s a draw every 18 frames (6 m), flying at 51 m/s every 4 (today's 3 is the ceiling: never under it at any speed)
+FAIL the sun turned 0.08 deg of arc redraws at once; an animal's near rig moving keeps today's every 3rd while it moves, and only then
+PASS the wiring: the redraw site and due() ask shDecide with this frame's aeroplane and sun, a draw (a resize too) resets the count; ?shmove=1, default off; animals.js reports its near rigs
+PASS the movers' watch: first sight true, still false, far moved false, the tram 0.2 m near true (tram), the car turned true, hidden false, taken out forgotten true; tracked: the trams' cabins, the tow car, its trailer; reported: the crowd's walkers
+PASS the controls: today's every 3rd (standing 66 draws), a rule without the distance (taxi gap 30), and one under the ceiling - all caught
+GATE SHMOVE: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+SHMOVE    FAIL     0.0 s
+total              0.0 s
+
+BATTERY: FAIL — never deliver red.
