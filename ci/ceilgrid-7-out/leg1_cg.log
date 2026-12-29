@@ -1,3 +1,41 @@
 world 8541 ms, raster true
 leg 1: mk_sea float Cub (cg) thr 0 v0 3 off 20
 shore 520 m, bearing 1.396 (8583 ms)
+f 0 | box 10.7 x 7.2 m | vmax 3.00 | bad 0 | cg -3893.18,-11.74,-8927.60 | cells 0 | reads 0 | broken - | 18055 ms
+f 25 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 21682 ms
+f 50 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 25002 ms
+f 75 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 28372 ms
+f 100 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 31708 ms
+f 125 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 34748 ms
+f 150 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 37495 ms
+f 175 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 40613 ms
+f 200 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 43515 ms
+f 225 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 46459 ms
+f 250 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 49344 ms
+f 275 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 52442 ms
+f 300 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 55891 ms
+f 325 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 59283 ms
+f 350 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 62520 ms
+f 375 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 65658 ms
+f 400 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 68973 ms
+f 425 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 72140 ms
+f 450 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 75548 ms
+f 475 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 78982 ms
+f 500 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 82439 ms
+f 525 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 85895 ms
+f 550 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 89284 ms
+f 575 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 92688 ms
+f 600 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 96101 ms
+f 625 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 98831 ms
+f 650 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 101596 ms
+f 675 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 104639 ms
+f 700 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 108139 ms
+f 725 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 111214 ms
+f 750 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 114573 ms
+f 775 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 117856 ms
+f 800 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 121220 ms
+f 825 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 124619 ms
+f 850 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 128100 ms
+f 875 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 131674 ms
+f 900 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 135240 ms
+END leg 1 (cg): 900 frames, near Infinity m, 135240 ms
