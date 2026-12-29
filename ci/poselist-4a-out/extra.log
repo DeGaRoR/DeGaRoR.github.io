@@ -1,0 +1,4 @@
+== node --check
+app.js OK
+_posetol_check.js OK
+== _posetol_check.js --build dc3 start 00:14:28
