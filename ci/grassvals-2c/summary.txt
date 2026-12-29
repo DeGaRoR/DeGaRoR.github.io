@@ -1,4 +1,4 @@
-RUNNING grassvals-2c on WORKER-4, 12:53Z; run.sh's summary so far (ci/grassvals-2c-out/summary.txt):
+RUNNING grassvals-2c on WORKER-4, 12:54Z; run.sh's summary so far (ci/grassvals-2c-out/summary.txt):
 RUNNING grassvals-2c
 JOB grassvals-2c
 HEAD 0e1c17b0257e4a122e911b96f1767eb4b8e585ad
@@ -7,4 +7,5 @@ node v22.23.5 nproc 4 start 2026-12-29T12:53:26Z
 COMMITHYGIENE | exit 0 | 5 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+COVER | exit 0 | 64 s | GATE COVER: PASS;
 == FAIL rows, word for word

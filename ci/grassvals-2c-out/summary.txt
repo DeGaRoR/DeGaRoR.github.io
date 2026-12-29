@@ -6,4 +6,5 @@ node v22.23.5 nproc 4 start 2026-12-29T12:53:26Z
 COMMITHYGIENE | exit 0 | 5 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+COVER | exit 0 | 64 s | GATE COVER: PASS;
 == FAIL rows, word for word
