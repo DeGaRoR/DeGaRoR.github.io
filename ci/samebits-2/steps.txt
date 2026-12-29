@@ -3,3 +3,4 @@
 14:22:35 SAMEBITS list:11,list:95 exit 1
 16:08:56 SAMEBITS exit 1
 17:25:22 SAMEBITSSELF exit 1
+17:46:01 tank gates exit 0

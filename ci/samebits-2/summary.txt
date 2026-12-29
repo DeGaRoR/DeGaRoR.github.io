@@ -1,0 +1,69 @@
+DONE samebits-2
+14:04:01 HEAD ba26526b212fd30ccfeb49e03985ef48b55419b3
+14:04:04 build exit 0
+14:22:35 SAMEBITS list:11,list:95 exit 1
+16:08:56 SAMEBITS exit 1
+17:25:22 SAMEBITSSELF exit 1
+17:46:01 tank gates exit 0
+
+#### settle2
+  GATE SAMEBITS: 2 cards, a process each
+== list:11 Camel-alike (builds/candidates/camel_2026-10.json)
+  FAIL  BUILT built twice: the scene, the export, the floor | scene object 478: Mesh # edVessel_0_shell # true # 0 # 0,0,1,0,0.21924,0.97567,0,0,-0.97567,0.21924,0,0,-2.02706,1.78233,0,1 # 495:2496:8.80804:35.56998:4071429:aCav,normal,posit || Mesh # edVessel_0_shell # true # 0 # 0,0,1,0,0.21924,0.97567,0,0,-0.97567,0.21924,0,0,-2.02706,1.78233,0,1 # 495:2496:8.81172:35.58597:4071429:aCav,normal,posit | export energy.vessels: [{"bay":"nose","capacity":100,"along":0.1282,"lv":0.6603,"rot":0,"form":"deck","dims":{"L":0.578,"W":0.586,"H":0.401,"profile":[1,0.995,0.977,0.945,0.899,0.822,0.779,0.704,0.606]},"finish":null,"hue":null,"tint":null,"fit":"auto"}] -> [{"bay":"nose","capacity":100,"along":0.1282,"lv":0.6603,"rot":0,"form":"deck","dims":{"L":0.578,"W":0.587,"H":0.401,"profile":[1,0.995,0.977,0.945,0.899,0.822,0.778,0.703,0.605]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  FAIL list:11 Camel-alike
+== list:95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY) (tools/fixtures/test_copies/pc6_skis.json)
+  FAIL  BUILT built twice: the scene, the export, the floor | export energy.vessels: [{"bay":"nose","capacity":144,"along":-0.2736,"lv":0.5268,"rot":0,"form":"deck","dims":{"L":0.336,"W":1.131,"H":0.474,"profile":[1,0.993,0.986,0.969,0.952,0.928,0.905,0.878,0.851]},"finish":null,"hue":null,"tint":null,"fit":"auto"}] -> [{"bay":"nose","capacity":144,"along":-0.2736,"lv":0.5299,"rot":0,"form":"deck","dims":{"L":0.336,"W":1.131,"H":0.474,"profile":[1,0.993,0.986,0.969,0.952,0.928,0.905,0.878,0.851]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  FAIL list:95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)
+  2 cards here: 0 give themselves back, 2 do not (list:11 (BUILT) list:95 (BUILT)), 0 without a verdict
+GATE SAMEBITS: FAIL
+
+#### samebits
+GATE SAMEBITS [shard 0/4]: 4 cards, a process each
+GATE SAMEBITS [shard 1/4]: 4 cards, a process each
+GATE SAMEBITS [shard 2/4]: 4 cards, a process each
+GATE SAMEBITS [shard 3/4]: 4 cards, a process each
+== list:1 Piper Cub (builds/cub_2026-09-20_corrected.json)
+  ok    BUILT built twice: the scene, the export, the floor
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  ok    GEAR p_s2Drop 0.27 -> 0.32: the floor its save stands on when opened {"sitY":0.93629463677222,"pitch":-0.19562365921901065,"gy":-0.9075500550969563}
+  ok    GEAR that save opened again gives itself back
+  1 cards here: 1 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+SAMEBITS  FAIL  1800.1 s  [4 shards]
+BATTERY: FAIL — never deliver red.
+
+#### self
+ok    selftest tail: FAIL on SAVED (must fail on SAVED)
+GATE SAMEBITS: PASS
+ok    selftest cycle: FAIL on SAVED (must fail on SAVED)
+GATE SAMEBITS: PASS
+ok    selftest stale: FAIL on ANCHOR,GEAR (must fail on ANCHOR or GEAR)
+GATE SAMEBITS: PASS
+SAMEBITSSELF FAIL  1800.1 s  [4 shards]
+BATTERY: FAIL — never deliver red.
+
+#### tank
+PASS 8 the still pair is drawn on the field page's aeroplane holding its tank (1980 triangles), 35 views: the tank shows in 2 (out_az90_el8 1 px, out_az270_el8 1 px)
+GATE FLYTANK: PASS
+PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+GATE JOINPARITY: PASS
+  ok   6k the same floats read another way (interleaved -> plain, the stride gone): walked again
+  ok   6l TANK_SOUP_KEEP_OFF: every new set of objects walked, as before (the A/B)
+GATE TANKTAIL: PASS
+GATE TANKMOUNT: PASS
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+FLYTANK   PASS   629.3 s
+JOINPARITY PASS   204.7 s
+TANKTAIL  PASS    21.2 s
+TANKMOUNT PASS   329.5 s
+TANKBAYS  PASS    50.7 s
+BATTERY: PASS
+DONE-SUM
