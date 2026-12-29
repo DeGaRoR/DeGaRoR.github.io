@@ -1,3 +1,6 @@
 STEPS w8: median 8.272 ms a step over 5 rounds of 900 (min 7.981, max 8.422; 8.39 8.24 7.98 8.42 8.27)
 STEPS w20: median 7.535 ms a step over 5 rounds of 900 (min 7.437, max 7.963; 7.47 7.44 7.96 7.76 7.53)
 STEPS w1: median 5.806 ms a step over 5 rounds of 900 (min 5.712, max 5.862; 5.86 5.86 5.76 5.71 5.81)
+STEPS w8: median 8.656 ms a step over 5 rounds of 900 (min 8.067, max 9.086; 8.66 9.09 8.79 8.07 8.33)
+STEPS w20: median 8.031 ms a step over 5 rounds of 900 (min 7.427, max 8.101; 8.10 8.06 8.03 8.00 7.43)
+STEPS w1: median 5.930 ms a step over 5 rounds of 900 (min 5.845, max 6.225; 6.22 5.88 5.85 6.12 5.93)
