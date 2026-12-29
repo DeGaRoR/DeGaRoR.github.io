@@ -1,1 +1,10 @@
-RUNNING dmgwall-row-g1 (WORKER-10, 09:56:43Z): R first
+RUNNING (B next) dmgwall-row-g1 10:07:42Z
+
+R HEAD 7ea1b077bb1fc8ba7500e542d78883f3b674d9a9 (want 7ea1b077bb1fc8ba7500e542d78883f3b674d9a9)
+R build exit 0
+R DMGWALL exit 0, wall 632 s (09:57:00-10:07:32Z)
+R COMMITHYGIENE exit 0
+
+== R verdicts
+GATE DMGWALL: PASS
+GATE COMMITHYGIENE: PASS
