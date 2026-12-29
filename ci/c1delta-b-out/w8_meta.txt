@@ -4,3 +4,4 @@ cmd (worktree root): bash ci/c1delta-b/run.sh "$PWD/out-c1delta-b"
 on b655783814 (claude/a0assist/cand1-src); git fetch --deepen=200 origin master run as asked (a no-op: the clone is not shallow); 19 gates + SIMWORKER-EDGES listed, each alone; build never committed
 W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
 W8 SKIPPED-TIMING: ACCEPT (it holds a wall-clock limit: ok(ms < 50, every static kind on six builds ... ms a pass), as DMGSCUFF in scuffpool-1a) taken out of this worktree's gates.txt (never committed); the other 19 run as listed
+end 2026-12-29T07:38:03Z; run.sh exit 0
