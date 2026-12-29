@@ -1,0 +1,9 @@
+=== STARTER ===
+3 starters, 4 architectures, 3 doors
+GATE STARTER: PASS
+
+──────── summary ────────
+STARTER   PASS     1.1 s
+total              1.1 s
+
+BATTERY: PASS
