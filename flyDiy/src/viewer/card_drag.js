@@ -107,12 +107,12 @@
     const want = { left: px(q.x - o[0]), top: px(q.y - o[1]), right: 'auto', bottom: 'auto', transform: 'none', margin: '0px' };
     if (p.w) want.width = px(p.w);
     for (const k of Object.keys(want)) if (s[k] !== want[k]) s[k] = want[k];
-    el.__cdSet = true;
+    el.__cdSet = true; el.__cdWant = want; el.__cdP = p;
   }
   function unapply(el) {
     if (!el.__cdSet) return;
     for (const k of ['left', 'top', 'right', 'bottom', 'transform', 'margin', 'width']) el.style[k] = '';
-    el.__cdSet = false;
+    el.__cdSet = false; el.__cdWant = null;
   }
 
   // ---- the gesture (app.js flPlace's, on any card) ----------------------------------------------------------------
@@ -192,8 +192,16 @@
       const b = bound.get(key);
       if (!b || b.el !== el) { if (b) bound.delete(key); card(el, key, { handle }); continue; }
       if (handle) mark(el, handle);
-      if (P[key] && !el.hidden) apply(el, P[key]);
+      if (P[key] && !el.hidden && !holds(el, P[key])) apply(el, P[key]);
     }
+  }
+  // WS-823 (A0 29 Dec, a weak phone's idle garage): the scan re-measures a placed card (getBoundingClientRect, its containing
+  // block: layout reads, a whole-page pass after any write) only when its place no longer holds - another place asked, or the
+  // card's own code wrote its inline position over ours. A resize re-applies them all (below)
+  function holds(el, p) {
+    const w = el.__cdWant; if (!w || el.__cdP !== p) return false;
+    const s = el.style; for (const k of Object.keys(w)) if (s[k] !== w[k]) return false;
+    return true;
   }
   function register(sel, key, opts) {
     if (typeof sel !== 'string' || !key || CARDS.concat(extra).some(c => c[1] === key)) return false;
