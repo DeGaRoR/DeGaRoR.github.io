@@ -1,3 +1,16 @@
-RUNNING floatcraft-1 on WORKER-4, 17:01Z; job.sh's steps so far (ci/floatcraft-1-out/steps.txt):
+job.sh exit 0; its summary word for word (also ci/floatcraft-1-out/summary.txt):
+DONE floatcraft-1
 17:01:15 HEAD 814bce2a81907ff5d9d31545d6cb917b05713542
 17:01:18 build exit 0
+17:16:31 FLOATBITS 27,58 exit 1
+
+  ok    list:27 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  ok    list:27 edited: the same rows built twice are the same bits (0 objects differ)
+  FAIL  list:27 edited: the step stands on the canon
+  ok    list:27 edited: three walks to the same rows are the same bits (A/B 0, A/C 0 objects differ)
+  FAIL  list:58 as loaded: the third and fourth builds are the same bits (2 objects differ)
+  FAIL  list:58 edited: the same rows built twice are the same bits (2 objects differ)
+  FAIL  list:58 edited: the step stands on the canon
+  FAIL  list:58 edited: three walks to the same rows are the same bits (A/B 2, A/C 2 objects differ)
+GATE FLOATBITS: FAIL
+DONE-SUM
