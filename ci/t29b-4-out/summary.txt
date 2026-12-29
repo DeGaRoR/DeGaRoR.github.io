@@ -1,3 +1,9 @@
+DONE t29b-4 (3da136bf97, A0's release count; WORKER-7, one lane; the THIRD start 22:27:49Z - 01:44:00Z 29 Dec, inside the 06:30Z bound; run.sh rc 0; 0 OOM kills; 19 lines, every line run): REDS T29B 4 DONE - PASS 57 / FAIL 3 / NO VERDICT 0; DERIVED list:25, list:23, list:7 all PASS.
+  FAIL: TAILWHEEL (1) 'I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)'; DMGTYRE (3); DESIGNCHECK (1) '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)' (the boom red of WS-786 - flexbis-2/-3: red back to 30 Nov). The same three as c28-4 (WORKER-7, 28 Dec: TAILWHEEL 1, DMGTYRE 3, DESIGNCHECK 1).
+  Two earlier starts did not count (RESTART_NOTE.txt): the first (22:00Z) was stopped at line 3 to run grassfoot-3-built first; the second (22:01Z) was broken at line 4 by WORKER-7's own mistake. Every log here is from the third start.
+  The build's 8 changed tracked files were never committed. This folder is pushed on the shared branch from its tip, staging only ci/t29b-4-out/.
+
+== run.sh's own summary (word for word):
 t29b-4 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T22:27:49Z
 == line 1 start 22:27:49: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
    line 1 exit 0 22:27:52
