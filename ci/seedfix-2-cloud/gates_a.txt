@@ -1,0 +1,110 @@
+[run_gates] 0/2 jobs done · running BOOTLIFT 30 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 60 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 90 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 120 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 150 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 180 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 210 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 240 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 270 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 300 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 330 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 360 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 390 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 420 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 450 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 480 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 510 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 540 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 570 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 601 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 631 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 661 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 691 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 721 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 751 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 781 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 811 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 841 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 871 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 901 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 931 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 961 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 991 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1021 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1051 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1081 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1111 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1141 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1171 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1201 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1231 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1261 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1291 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1321 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1351 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1381 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1411 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1441 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1471 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1501 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1531 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1561 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1591 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1621 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1651 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1681 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1711 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1741 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1772 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1802 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1832 s
+[run_gates] 0/2 jobs done · running BOOTLIFT 1862 s
+=== BOOTLIFT ===
+fly (289 s)
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])
+stay (263 s)
+  ok   stay: the screen lifted at compile
+  ok   stay: the shed drawn while the chain finished under it (72 renders in 60 frames)
+  ok   stay: the lifted chain ran to its end (["firstFrame","frames","craft","recheck"])
+  ok   stay: the shed still drawn after it (30)
+  ok   stay: then Fly - the roll-out landed ({"kind":"rollout","done":true,"ran":[]}, the screen: garage)
+  ok   stay: the world drawn (60)
+  ok   stay: a reveal marked with or without a roll-out screen (1)
+  ok   stay: no page error ([])
+hard (183 s)
+  FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+  ok   hard: the watchdog looked past the timeout while the chain still ran (3 looks: none = the row above proves nothing)
+  ok   hard: no page error ([])
+under (266 s)
+  ok   under: the app behind the cover is inert while it is up (#ui, #edView: [true,true])
+  ok   under: Go under the cover refused - no roll-out, the garage chain goes on (the door)
+  ok   under: then a Go past the door, before first light (["world","town","parking"])
+  ok   under: the roll-out landed (trip {"kind":"rollout","done":true,"ran":["snapshot","spec","craft","shedWarm","restore","trees","ring","settle","images","upload","worldCompile","frames"]}, first light ever: false)
+  ok   under: the world drawn after it - the loop started (60 renders in 60 frames; BOOT-LOOP-GUARD)
+  ok   under: the roll-out screen did not give up ([])
+  ok   under: no page error ([])
+diag (863 s)
+  ok   diag: ?diag=quick ran to its report, every variant measured frames (["base:265","shadows=off:300","glare=off:300","cover=off:300","mist=off:300","terrain=6:300","scenery=low:300","rails=off:300","poles=off:300","clouds=off:300","mirror=off:300","aa=off:300","bloom=off:300","scale=0.5:300","base2:300","ground=plain:300"])
+  ok   diag: the census by owner (45 owners), the GL facts, the text report (32 lines)
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: FAIL (1)
+(exit code 1)
+=== COMMITHYGIENE ===
+note: 28 commit(s) since origin/master (merge-base 12a134fdc)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+BOOTLIFT  FAIL  1862.5 s
+COMMITHYGIENE PASS     1.5 s
+total           1864.0 s
+wall            1864.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
