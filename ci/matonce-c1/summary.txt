@@ -1,0 +1,1 @@
+RUNNING matonce-c1 (started 07:07:51): claude/ci/matonce-c1 fc3480c82, bash ci/matonce-c1/run.sh "/workspace/wt-job-matonce-c1/ci/matonce-c1-out" as written, from the repo root, alone (one lane); run.sh writes ci/matonce-c1-out/ itself (as the job says) and pushed after every gate
