@@ -43,3 +43,7 @@ DMGSKIN   PASS    86.3 s
 GATE DMGSETTLE: PASS
 DMGSETTLE PASS    81.3 s
 == line 12 start 00:50:51: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFABRIC
+   line 12 exit 0 00:52:13
+GATE DMGFABRIC: PASS
+DMGFABRIC PASS    81.3 s
+== line 13 start 00:52:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGLOOK
