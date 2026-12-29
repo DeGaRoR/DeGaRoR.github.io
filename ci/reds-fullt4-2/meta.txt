@@ -16,3 +16,4 @@ commands run, in order, from flyDiy/ (the list's lines; browser and timing ids t
     12	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUTURE,ENGHEADS,TREEWALK   # registered since 22 Dec
     13	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,TREEPACKJS,ENGID,HWCOV,FLOWNBAKE,FLEET,CARS,ENGINE,PROPS,SEATS,SAVE,WORKBENCH,FLAPS
     14	# ALL SKIPPED: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+end 2026-12-29T08:36:08Z
