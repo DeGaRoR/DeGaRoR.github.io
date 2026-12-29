@@ -5780,7 +5780,36 @@
   function lstPut(r, k, a) { const W = r._lw || (r._lw = {}); if (!W[k] || W[k].length !== a.length) W[k] = new Float64Array(a.length); W[k].set(a); }
   function lstFlat(r, k, rows) { const n = rows.length * 3, F = r._lf || (r._lf = {}); const a = F[k] && F[k].length === n ? F[k] : (F[k] = new Float64Array(n));
     for (let m = 0; m < rows.length; m++) { const v = rows[m]; a[m * 3] = v[0]; a[m * 3 + 1] = v[1]; a[m * 3 + 2] = v[2]; } return a; }
-  function lstKeep(r, k, mv, tol) { if (!(mv <= tol)) { lstCount(k, false); return false; } lstCount(k, true); return true; }
+  function lstKeep(r, k, mv, tol) { if (!(mv <= tol)) { lstCount(k, false); return false; } lstCount(k, true); if (POSE_K && mv > POSE_K.L) POSE_K.L = mv; return true; }
+  // WHAT THE LAST POSE KEPT (POSETOL at the player's canvas, 29 Dec): model._poseK = { R: the kept rigs,
+  // L: the lists' largest kept lag (taken against the frame's tolS), slack: the least room a kept rig had left, and the view
+  // it was taken in }. A still / link-only frame stands only while each kept lag + the nodes' move since fits its tolerance now
+  // (poseKeptOk): one number, the move within the least slack. A NEW VIEW REBASES IT, never up: each kept rig's tolerance is
+  // 1/4 px x its distance (clamped), so the eye come delta closer to the nearest kept rig (dmin) and the pixel shrunk by k
+  // leave every one at least f = (1 - delta/dmin) x min(1, k) of what it was - the slack loses (1 - f) x the largest kept
+  // tolerance (tmax); another reason (why) than the keep's leaves f = 0. A posed frame starts afresh
+  let POSE_K = null;
+  const POSE_KE = { v: null, M: null };
+  function poseEyeG() { const K = POSE_KE; if (!K.v) { K.v = new THREE.Vector3(); K.M = new THREE.Matrix4(); } K.M.copy(model.grp.matrixWorld).invert(); return K.v.copy(camera.position).applyMatrix4(K.M); }
+  function poseRebase(K) {
+    const h = (renderer.domElement && renderer.domElement.height) || 0, e = poseEyeG(), dl = e.distanceTo(K.eye);
+    if (h === K.h && camera.fov === K.fov && poseTolS.why === K.why && dl === 0) return;
+    const k = h > 0 && K.h > 0 ? (camera.fov / h) / (K.fov / K.h) : 0;
+    const f = poseTolS.why !== K.why || !(K.dmin > dl) ? 0 : (1 - dl / K.dmin) * Math.min(1, k);
+    K.slack -= (1 - Math.max(0, f)) * K.tmax; K.dmin = Math.max(0, K.dmin - dl); K.eye.copy(e); K.h = h; K.fov = camera.fov; K.why = poseTolS.why; }
+  function poseKeepStart(linkOnly) {
+    if (!linkOnly || !model._poseK) model._poseK = { R: new Map(), L: 0, slack: Infinity, tmax: 0, dmin: Infinity, eye: poseEyeG().clone(), fov: camera.fov, h: (renderer.domElement && renderer.domElement.height) || 0, why: poseTolS.why };
+    else poseRebase(model._poseK);   // (a link-only frame adds to the record in its own view)
+    POSE_K = model._poseK; }
+  function poseKeepRig(r, mv, g, tol) { const K = POSE_K; if (!K) return; K.R.set(r, 1); if (tol - mv < K.slack) K.slack = tol - mv; if (tol > K.tmax) K.tmax = tol;
+    const B = r._tolBox, eyeOk = (poseTolS.why === 'eye' || poseTolS.why === 'cockpit') && B && RIG_EYE.v && RIG_EYE.f === poseTolS.frames;
+    const d = eyeOk ? B.distanceToPoint(RIG_EYE.v) : 0; if (d < K.dmin) K.dmin = d; }
+  function poseKeepDrop(r) { const K = POSE_K; if (K && K.R.size) K.R.delete(r); }
+  function poseKeptOk(errS, tolS) {
+    const K = model._poseK; if (!K) return true;
+    if (K.L > 0 && K.L + errS > tolS) return false;
+    if (!K.R.size) return true;
+    poseRebase(K); return errS <= K.slack; }
   // a LINK-ONLY pose (Perf Lead's review: a hand or the autopilot moves a link past 1e-4 nearly every frame, and that alone
   // re-posed the whole skin): never with ?posetol=0 / FLYDIY_POSE_TOL = 0 / FLYDIY_POSE_LINKONLY = false, nor while a break
   // is on the page (the wreck's records ride every row)
@@ -6081,8 +6110,15 @@
       // at 40 m. One forced pose writes them all; model._poseExact (every row written on the nodes it stands on) then lets the
       // next held frames stand, until a frame keeps anything)
       const mustExact = !!rigWhy && rigWhy !== 'net' && !model._poseExact;
-      still = same && nodesIn && !brkCageOn() && !mustExact;
-      linkOnly = !still && structOk && nodesIn && !linkSame && !mustExact && poseLinkOnlyOk();
+      // (POSETOL at the player's canvas, 29 Dec: WHAT THE LAST POSE KEPT. A rig or a list item kept on a posed or link-only frame
+      // already lags up to its tolerance; the test above measures the nodes only against that pose, so a still frame let the lag
+      // grow a further tolS - 4.5 mm against a 3.8 mm bound on the Cub's hard landing at 1080 px - and a view come closer (a zoom,
+      // an orbit, the canvas grown) kept a lag its new, smaller tolerance no longer allows. A still or link-only frame now stands
+      // only while every kept item's lag at its keep plus the nodes' move since stays within its tolerance NOW (model._poseK);
+      // else the frame is posed and each item is decided afresh on its whole lag)
+      const keptOk = nodesIn && poseKeptOk(errS, tolS);
+      still = same && keptOk && !brkCageOn() && !mustExact;
+      linkOnly = !still && structOk && keptOk && !linkSame && !mustExact && poseLinkOnlyOk();
       model._poseExact = still ? !!model._poseExact && errS === 0 : !linkOnly && rigForce && (listForce || POSE_LIST_OFF);
       if (still) poseTolSkip(errS); else if (linkOnly) poseTolLink(); else poseTolPosed();   // G1851: a wreck is re-posed every frame (its pieces move, its skin is redrawn over them)
       if (linkOnly) P.link = Object.assign({}, link);
@@ -6095,7 +6131,9 @@
     // every row posed as before (the box's still pairs: the GPU with the skip against the CPU without it)
     const brkW = !still && !model.gen && window.FLYDIY_SKINBREAK !== false && window.FLYDIY_BRK_RIGSKIP !== false && BRK.recs.length > 0 && (() => { const D = dmgNow(); return !!(D && D.br.length); })();
     const brkWhole = brkW ? (r => { const R = r.brkR; return !!(R && R.active && R.rideAll && R.nB && R.nAttr); }) : () => false;
+    POSE_K = null;
     if (!still) {
+    poseKeepStart(linkOnly);   // (what this picture keeps: a posed frame starts the record afresh, a link-only frame adds to it)
     // (TWIN-OTTER PERF: a LINK-ONLY frame - the nodes within the eye's tolerance of the last applied pose, only a control
     // moved - poses the hinged rigs on the spar deltas of that pose, the control surfaces and the rods; the rest stands)
     if (!linkOnly) { if (model.deltaSets) for (const D of model.deltaSets) sparDeltas(D.bind, sim, D);   // B20: per station table
@@ -6107,7 +6145,9 @@
       if (!r.hb && !r.bind.bound.length) continue;
       if (brkWhole(r)) continue;
       const dl = r.dl || model.deltas, gainR = skinMode === 1 ? SKIN_GAINS[1] : SKIN_GAINS[0];
-      if (!rigForce && rigMove(r, dl, gainR, model.surfaces, link) <= rigTolOf(r, rigTol, gainR)) { poseTolS.rigS = (poseTolS.rigS || 0) + 1; continue; }   // (WS-596: under the eye's tolerance since its last write)
+      if (!rigForce) { const mvR = rigMove(r, dl, gainR, model.surfaces, link), tR = rigTolOf(r, rigTol, gainR);   // (WS-596: under the eye's tolerance since its last write)
+        if (mvR <= tR) { poseTolS.rigS = (poseTolS.rigS || 0) + 1; poseKeepRig(r, mvR, gainR, tR); continue; } }
+      poseKeepDrop(r);
       poseTolS.rigW = (poseTolS.rigW || 0) + 1; rigWrote(r, dl, gainR, model.surfaces, link);
       if (r.hb) applyHinges(r.hb, model.surfaces, r.base, r.posAttr.array, link);
       applySkinDeform(r.bind, r.base, r.posAttr.array,
