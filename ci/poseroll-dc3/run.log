@@ -1,3 +1,6 @@
 HEADCHECK git rev-parse HEAD = f4fc793dfc169587163ed4ee1fedd2ae06cd8002 = the job's ref f4fc793dfc169587163ed4ee1fedd2ae06cd8002
 MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-29T05:43:35Z)
 === CMD 2026-12-29T05:43:35Z: W=$PWD; ID=poseroll-dc3; O=$W/ci/$ID; mkdir -p $O; git rev-parse HEAD > $O/head.txt; echo "RUNNING poseroll-dc3 + poseprobe-dc3 (started $(date -u +%T)): claude/ci/poseroll-dc3 f4fc793df + claude/ci/poseprobe-dc3 02dd0b60e, each run.sh own lines in two halves (both DC-3 halves first, as A0 asked), pushed after each half" > $O/summary.txt; bash /tmp/claude-0/s/347597138356/scratchpad/posepair.sh > $O/posepair.out 2>&1; echo "posepair exit $? $(date -u +%T)" >> $O/posepair.out; tail -3 $O/posepair.out
+B HEADCHECK OK 02dd0b60e384a98f4ca5e1c972acbedc4adb47e0
+posepair exit 0 05:44:05
+=== CMD exit=0 2026-12-29T05:44:05Z
