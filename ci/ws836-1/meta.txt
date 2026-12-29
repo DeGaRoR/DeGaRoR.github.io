@@ -1,2 +1,3 @@
 job ws836-1 (* A0 REDS, Perf WS-836: COMMITHYGIENE, build, TREEROOM (new) and the perf gates each alone, then node --check; git fetch --deepen=200 origin master done first); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T03:51:32Z
 ref claude/ci/ws836-1 = 3fc7a65e50ad97ce5c135e181b1041361be5074b, HEAD 3fc7a65e50ad97ce5c135e181b1041361be5074b (fresh detached worktree); cmd from the repo root: bash ci/ws836-1/run.sh "$PWD/out-ws836-1"; its out copied whole to ci/ws836-1-out/
+run.sh exit 0 start 2026-12-29T03:53:17Z end 2026-12-29T04:22:41Z; kernel kills 0

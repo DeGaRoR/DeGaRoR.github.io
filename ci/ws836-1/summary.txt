@@ -1,8 +1,9 @@
-RUNNING ws836-1 on WORKER-4, 04:16Z; run.sh's summary so far (ci/ws836-1-out/summary.txt):
-RUNNING ws836-1
+run.sh exit 0; its summary word for word (also ci/ws836-1-out/summary.txt):
+DONE ALL PASS ws836-1
 JOB ws836-1
 HEAD 3fc7a65e50ad97ce5c135e181b1041361be5074b
 node v22.23.5 nproc 4 start 2026-12-29T03:53:17Z
+end 2026-12-29T04:22:41Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -12,4 +13,12 @@ STEADY20 | exit 0 | 0 s | GATE STEADY20: PASS;
 PACECADENCE | exit 0 | 1 s | GATE PACECADENCE: PASS;
 FRAMECOST | exit 0 | 307 s | GATE FRAMECOST: PASS;
 ROUNDTRIP | exit 0 | 1090 s | GATE ROUNDTRIP: PASS;
+TREEWALK | exit 0 | 361 s | GATE TREEWALK: PASS;
+GFX | exit 0 | 0 s | GATE GFX: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+app.js OK
+render_world.js OK
+_treeroom_check.js OK
