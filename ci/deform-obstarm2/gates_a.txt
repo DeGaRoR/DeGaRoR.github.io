@@ -1,0 +1,274 @@
+=== ARMLOAD ===
+ok   C172R (a) {sink:4.5,fwd:21.84246987012844,gap:0.02}: impact y241 b0, after 30 s y241 b0; every member new dc831a75a69b8bed / old dc831a75a69b8bed, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 6.21 / old 14.32, one run each; the mutant differs)
+  ok   C172R (b) {sink:7,fwd:18,gap:0.02}: impact y5214 b6, after 30 s y5214 b6; every member new c0e57d12aba90f66 / old c0e57d12aba90f66, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 6.86 / old 13.08, one run each; the mutant differs)
+  ok   C172R (c) {sink:7,fwd:0,gap:0.02}: impact y4782 b6, after 30 s y4782 b6; every member new 89e1805464aeb00b / old 89e1805464aeb00b, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.39 / old 10.37, one run each; the mutant differs)
+  ok   Cub (a) {sink:4.25,fwd:14.375656672173617,gap:0.02}: impact y48 b0, after 30 s y48 b0; every member new 8f77485e7bc19b45 / old 8f77485e7bc19b45, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.04 / old 5.92, one run each; the mutant differs)
+  ok   Cub (b) {sink:7,fwd:18,gap:0.02}: impact y1748 b17, after 30 s y1748 b17; every member new 0f6ed16f1d834268 / old 0f6ed16f1d834268, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 2.00 / old 4.72, one run each; the mutant differs)
+  ok   Cub (c) {sink:0,fwd:0,gap:1.5}: impact y1453 b16, after 30 s y1453 b16; every member new a2393944fbf94514 / old a2393944fbf94514, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 1.97 / old 4.57, one run each; the mutant differs)
+  ok   DC-3 (a) {sink:4.25,fwd:30.68511958589777,gap:0.02}: impact y0 b0, after 30 s y0 b0; every member new 266579224256c39e / old 266579224256c39e, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 0 of 1800; ms a step new 4.87 / old 4.74, one run each; the mutant the same)
+  ok   DC-3 (b) {sink:7,fwd:18,gap:0.02}: impact y9011 b33, after 30 s y9011 b33; every member new a1183c098106749f / old a1183c098106749f, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.48 / old 11.94, one run each; the mutant differs)
+  ok   DC-3 (c) {sink:7,fwd:0,gap:0.02}: impact y11363 b6, after 30 s y11363 b6; every member new d7d045610b5a7011 / old d7d045610b5a7011, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 5.09 / old 11.86, one run each; the mutant differs)
+  ok   the rule bites: at most a tenth of the old rule's armed frames after the impact in 2 of the 2 cases that yielded and broke nothing
+  ok   never more armed frames than the old rule: 0 of 9 cases arm more
+  ok   the cases that broke: fewer armed frames than the old rule in 6 of 6 (at least half)
+  ok   the load pass holds it: with the arm fraction at 2 the members leave the old rule's in 8 of 9 cases
+  ok   armFrame: a yield or a dent arms every frame only under params.armOld
+  ok   the scrape arms while the node slides or closes on the ground
+  (ms a step after the impact, new / old: C172R a 6.21/14.32, C172R b 6.86/13.08, C172R c 4.39/10.37, Cub a 4.04/5.92, Cub b 2.00/4.72, Cub c 1.97/4.57, DC-3 a 4.87/4.74, DC-3 b 4.48/11.94, DC-3 c 5.09/11.86)
+(466.0 s)
+GATE ARMLOAD: PASS
+=== RESTCAREFUL ===
+C172R: the hit at 1 frames; y45653 b170; armed frames impact 16 / slide 121 / rest 0 (the old rule 60 / 1140 / 600); ms a step at rest 4.70 (old 9.57)
+  ok   C172R: at rest in the last 10 s - the CG's fastest 0.001 m/s (under 0.3)
+  ok   C172R: a hard crash - 45653 yields, 170 breaks
+  ok   C172R: the wreck at rest is never careful - 0 frames armed, 0 guard fallbacks, 0 yields, 0 breaks in the window
+  ok   C172R: the measure bites - the old rule (params.armOld) arms 600 of the 600 frames at rest
+  DC-3: the hit at 2 frames; y33453 b134; armed frames impact 25 / slide 81 / rest 0 (the old rule 25 / 1118 / 600); ms a step at rest 4.84 (old 12.12)
+  ok   DC-3: at rest in the last 10 s - the CG's fastest 0.000 m/s (under 0.3)
+  ok   DC-3: a hard crash - 33453 yields, 134 breaks
+  ok   DC-3: the wreck at rest is never careful - 0 frames armed, 0 guard fallbacks, 0 yields, 0 breaks in the window
+  ok   DC-3: the measure bites - the old rule (params.armOld) arms 600 of the 600 frames at rest
+  Twin Otter v2: the hit at 2 frames; y13893 b26; armed frames impact 22 / slide 24 / rest 0 (the old rule 60 / 1140 / 600); ms a step at rest 3.66 (old 8.35)
+  ok   Twin Otter v2: at rest in the last 10 s - the CG's fastest 0.003 m/s (under 0.3)
+  ok   Twin Otter v2: a hard crash - 13893 yields, 26 breaks
+  ok   Twin Otter v2: the wreck at rest is never careful - 0 frames armed, 0 guard fallbacks, 0 yields, 0 breaks in the window
+  ok   Twin Otter v2: the measure bites - the old rule (params.armOld) arms 600 of the 600 frames at rest
+(167.2 s)
+GATE RESTCAREFUL: PASS
+=== TREEHIT ===
+1. the island's collidable woodland
+  ok   Jolene composes in node
+  ok   trees rooted over the analytic treeline (165 m) are collidable: 5417 of 24636
+  ok   every collidable tree stands on the tree map's TREE class (0 off it)
+  ok   HOME stands over 24 m (31.7 m): the case the old altitude gate missed
+2. the solver meets a trunk at any elevation
+  ok   the three runs finite and rolling (8.5 m/s at the most)
+  ok   with no tree the aeroplane rolls through the place (83.4 m)
+  ok   at 0 m the trunk stops it (the CG got to 58.3 m of 60)
+  ok   at 300 m the trunk stops it too (58.3 m of 60) - the altitude gate is gone
+  ok   with the woodland cylinders off (world.woodSolid false: the game page and its worker) the same tree is not met (83.4 m)
+3. the trunk rule, the bins, the worker's world
+  ok   a 15 m realistic fir (crown 0.28 H): r 0.3 m, the trunk to 10.05 m
+  ok   a 25 m maple (crown 0.45 H): r 0.5 m, the trunk splits at 12.5 m
+  ok   20 000 points (half beside a trunk) against the brute force: 0 differ; 3400 trunks in 2 sets, the island-wide set on 64 m cells
+  ok   a set dropped goes whole (400 left)
+  ok   the worker's world takes the page's tset / tdrop (3000 trunks, version 1)
+  ok   and its tclear
+  ok   the worker world takes wsolid (woodSolid false); a world no viewer stands on keeps its cylinders
+4. a flight into a forest-fill trunk
+  ok   the fill's rule, a 15 m fir: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the fill's rule, a 15 m fir: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the fill's rule, a 15 m fir: flown at it (4 m AGL, 30 m/s): 23825 beam contacts, 18.3 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+5. the census: every tree drawn within 1 km of the aeroplane on HOME's stand (the page in node)
+  ok   the page booted and rolled out (272 s)
+       kind       drawn   collidable now   before
+       fill       44390            44390        3
+       wood           0                0        0
+       prem          30               30        0
+  ok   every fill tree drawn is collidable (44390 of 44390; before: 3)
+  ok   every woodland tree drawn - its neighbours and the placed ones too - is collidable (0 of 0; before: 0)
+  ok   every premises tree drawn is collidable (30 of 30; before: 0)
+  ok   the world holds 163540 trunks in 376 sets (20 fill chunk parts round the aeroplane, the premises)
+  ok   no woodland cylinder collides unseen (112 physics seeds within 1000 m, woodSolid false, 0 woodland trees drawn)
+  ok   no page error
+       the page's fill trunk nearest the stand (59 m): r 0.30 m, 3.7 m long
+  ok   a fill trunk of 8 m or more round the stand
+       the nearest of 8 m or more (76 m): r 0.30 m, 8.0 m long
+  ok   the page's own fill trunk: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the page's own fill trunk: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the page's own 8.0 m fill trunk: flown at it (4 m AGL, 30 m/s): 23825 beam contacts, 18.3 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+  30/30 checks
+GATE TREEHIT: PASS
+=== DMGNOSE ===
+(364 s; on the certificate, damage on)
+1. THE STACK - the spinner, the propeller at its hub, the nose bowl (33_drive.js GEN_NOSE: Alexander 1960, MIL-HDBK-5J, the
+   Wood Handbook, as recalled - A0 to open; the hub's protrusion, the blade root's thickness and arm, the bowl's depth GAME)
+  the user's Cub (477 kg; wood prop, 2 blades; Rn 0.27 m, spinner tip 0.36 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 114 kg): spinner 24 cm to 17.4 kN, prop 12 cm to 17.3 kN, bowl 8 cm to 19.1 kN; 6.36 kJ in 44 cm
+  ok    the user's Cub: every plateau under the certificate's nose reaction at limit (19.1 < 28.1 kN: the whole aeroplane at 9 g / 1.5)
+  ok    the user's Cub: the stack takes a 3 m/s taxi's energy (6.36 > 2.15 kJ)
+  ok    the user's Cub: a separation leaves less (the prop layer 17.3 -> 14.3 kN, the stack 6.36 -> 5.99 kJ)
+  Jodel (470 kg; wood prop, 2 blades; Rn 0.41 m, spinner tip 0.34 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 114 kg): spinner 22 cm to 16.8 kN, prop 12 cm to 15.9 kN, bowl 8 cm to 23.6 kN; 6.29 kJ in 42 cm
+  ok    Jodel: every plateau under the certificate's nose reaction at limit (23.6 < 27.6 kN: the whole aeroplane at 9 g / 1.5)
+  ok    Jodel: the stack takes a 3 m/s taxi's energy (6.29 > 2.11 kJ)
+  ok    Jodel: a separation leaves less (the prop layer 15.9 -> 13.1 kN, the stack 6.29 -> 5.96 kJ)
+  metal Cessna (1069 kg; alu prop, 2 blades; Rn 0.37 m, spinner tip 0.36 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 199 kg): spinner 29 cm to 19.1 kN, prop 7 cm to 8.1 kN, bowl 8 cm to 22.6 kN; 6.02 kJ in 44 cm
+  ok    metal Cessna: every plateau under the certificate's nose reaction at limit (22.6 < 62.9 kN: the whole aeroplane at 9 g / 1.5)
+  ok    metal Cessna: the stack takes a 3 m/s taxi's energy (6.02 > 4.81 kJ)
+  ok    metal Cessna: a separation leaves less (the prop layer 8.1 -> 6.7 kN, the stack 6.02 -> 5.92 kJ)
+  Cessna floats (943 kg; alu prop, 2 blades; Rn 0.41 m, spinner tip 0.39 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 233 kg): spinner 32 cm to 20.0 kN, prop 7 cm to 9.5 kN, bowl 8 cm to 23.8 kN; 6.78 kJ in 47 cm
+  ok    Cessna floats: every plateau under the certificate's nose reaction at limit (23.8 < 55.5 kN: the whole aeroplane at 9 g / 1.5)
+  ok    Cessna floats: the stack takes a 3 m/s taxi's energy (6.78 > 4.24 kJ)
+  ok    Cessna floats: a separation leaves less (the prop layer 9.5 -> 7.8 kN, the stack 6.78 -> 6.67 kJ)
+  twin floatplane engine 0 (475 kg; carbon prop, 2 blades; Rn 0.24 m, spinner tip 0.36 m ahead of the hub; body ENGL/MNTL/CGE 61 kg): spinner 26 cm to 18.1 kN, prop 10 cm to 51.3 kN, bowl 8 cm to 18.3 kN; 9.70 kJ in 44 cm
+  --    REPORT twin floatplane engine 0: the nacelle's stack (no trunk case on the water): its top 51.3 kN
+  twin floatplane engine 1 (475 kg; carbon prop, 2 blades; Rn 0.24 m, spinner tip 0.36 m ahead of the hub; body ENGR/MNTR/CGE 61 kg): spinner 26 cm to 18.1 kN, prop 10 cm to 51.3 kN, bowl 8 cm to 18.3 kN; 9.70 kJ in 44 cm
+  --    REPORT twin floatplane engine 1: the nacelle's stack (no trunk case on the water): its top 51.3 kN
+2. THE CERTIFICATE - the nose's 9 g reacted at either corner (impactNoseL / R), the mount's mirror pairs alike, no limit lowered
+  ok    the user's Cub: the corner cases (impactNoseL, impactNoseR; 47 cases)
+  ok    the user's Cub: every mirror pair of the mount alike (11 pairs)
+  ok    the user's Cub: no member's envelope under the rules before (279 of 404 raised)
+  --    REPORT the user's Cub: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 20.0/13.7 -> 20.0/20.1 (dropOne / impactNoseR); MNTTL-S0BL 20.0/8.9 -> 20.0/10.5 (dropOne / impactNoseR); MNTTL-S0TR 20.0/9.0 -> 20.0/18.1 (dropOne / impactNoseR); MNTTR-S0TR 20.0/13.7 -> 20.0/20.1 (dropOne / impactNoseR); MNTTR-S0BR 20.0/8.9 -> 20.0/10.5 (dropOne / impactNoseR); MNTTR-S0TL 20.0/9.0 -> 20.0/18.1 (dropOne / impactNoseR); MNTBL-S0BL 20.0/12.9 -> 20.0/20.1 (dropOne / impactNoseR); MNTBL-S0BR 20.0/8.9 -> 20.0/14.0 (dropOne / impactNoseR); MNTBL-S0TL 20.0/9.3 -> 20.0/18.6 (dropOne / impactNoseR); MNTBR-S0BR 20.0/12.9 -> 20.0/20.1 (dropOne / impactNoseR); MNTBR-S0BL 20.0/8.9 -> 20.0/14.0 (dropOne / impactNoseR); MNTBR-S0TR 20.0/9.3 -> 20.0/18.6 (dropOne / impactNoseR)
+  ok    Jodel: the corner cases (impactNoseL, impactNoseR; 47 cases)
+  ok    Jodel: every mirror pair of the mount alike (11 pairs)
+  ok    Jodel: no member's envelope under the rules before (362 of 502 raised)
+  --    REPORT Jodel: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTTL-S0BL 20.0/13.9 -> 20.0/14.7 (dropLevel / impactNoseL); MNTTR-S0TR 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTTR-S0BR 20.0/13.9 -> 20.0/14.7 (dropLevel / impactNoseL); MNTBL-S0BL 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTBR-S0BR 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL)
+  ok    metal Cessna: the corner cases (impactNoseL, impactNoseR; 48 cases)
+  ok    metal Cessna: every mirror pair of the mount alike (12 pairs)
+  ok    metal Cessna: no member's envelope under the rules before (340 of 495 raised)
+  --    REPORT metal Cessna: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTTL-S0BL 31.7/26.0 -> 42.0/26.0 (impactNoseL / impactNoseL); MNTTL-S0TR 31.7/30.3 -> 42.0/30.3 (impactNoseL / impactNoseL); MNTTR-S0TR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTTR-S0BR 31.7/26.0 -> 42.0/26.0 (impactNoseL / impactNoseL); MNTTR-S0TL 31.7/30.3 -> 42.0/30.3 (impactNoseL / impactNoseL); MNTBL-S0BL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBL-S0BR 31.7/26.1 -> 42.0/26.1 (impactNoseL / impactNoseL); MNTBL-S0TL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBR-S0BR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBR-S0BL 31.7/26.1 -> 42.0/26.1 (impactNoseL / impactNoseL); MNTBR-S0TR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL)
+  ok    Cessna floats: the corner cases (impactNoseL, impactNoseR; 49 cases)
+  ok    Cessna floats: every mirror pair of the mount alike (11 pairs)
+  ok    Cessna floats: no member's envelope under the rules before (425 of 543 raised)
+  --    REPORT Cessna floats: the mount's stamped limits (FY / FC kN, before -> after): unchanged
+  --    REPORT twin floatplane: no nose engine (its engines on the wing): no corner case, the nose reacts on the nose frame as before
+  ok    twin floatplane: every mirror pair of the mount alike (14 pairs)
+  ok    twin floatplane: no member's envelope under the rules before (355 of 500 raised)
+  --    REPORT twin floatplane: the mount's stamped limits (FY / FC kN, before -> after): ENGL-WR 24.8/22.0 -> 24.8/22.0 (flownElev / bow); MNTL-WF 24.8/30.0 -> 24.8/30.0 (bow / bow); CGE-WF 28.7/17.0 -> 28.7/17.0 (bow / bow); CGE-WF 35.0/17.0 -> 35.0/17.0 (bow / flownElev); MNTR-WF 25.6/34.0 -> 25.9/34.0 (bow / bow)
+3a. THE ACCEPTANCE: 3 m/s into a trunk at the page's impact speed (started at 3.6 m/s), steady winds 0-10 m/s from 12 directions
+  the user's Cub:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/19   (calm: one run)
+         2.5 m/s      0/19     0/19     0/19     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/19     0/19
+           5 m/s      0/18     0/18     0/19     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/19     0/18
+         7.5 m/s      0/17     0/17     0/18     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/18     0/17
+          10 m/s      0/16      0/4     0/12     0/18     0/19     0/20     0/21     0/20     0/19     0/18     0/13      0/5
+  ok    the user's Cub: no mount member breaks in any of 49 winds (49 met the trunk at 2.58-3.18 m/s; the nose crushed 4-21 cm; the mount's worst 0.30 of its limit)
+  --    REPORT the user's Cub: runs where a mount member passed its limit (a set, nothing broken): none
+  Jodel:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/19   (calm: one run)
+         2.5 m/s      0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19
+           5 m/s      0/18     0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/18
+         7.5 m/s      0/17     0/18     0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/18     0/18
+          10 m/s      0/17     0/17     0/17     0/18     0/19     0/19     0/20     0/19     0/19     0/18     0/17     0/17
+  ok    Jodel: no mount member breaks in any of 49 winds (49 met the trunk at 2.75-3.11 m/s; the nose crushed 17-20 cm; the mount's worst 0.22 of its limit)
+  --    REPORT Jodel: runs where a mount member passed its limit (a set, nothing broken): none
+  metal Cessna:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/37   (calm: one run)
+         2.5 m/s      0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37
+           5 m/s      0/37     0/36     0/36     0/36     0/37     0/37     0/37     0/37     0/37     0/36     0/36     0/36
+         7.5 m/s      0/37     0/35     0/27     0/27     0/32     0/36     0/37     0/36     0/32     0/27     0/27     0/35
+          10 m/s      0/36     0/26     0/18     0/16     0/21     0/32     0/38     0/32     0/21     0/16     0/18     0/26
+  ok    metal Cessna: no mount member breaks in any of 49 winds (49 met the trunk at 3.01-3.09 m/s; the nose crushed 16-38 cm; the mount's worst 0.31 of its limit)
+  --    REPORT metal Cessna: runs where a mount member passed its limit (a set, nothing broken): none
+3b. THE ACCEPTANCE: the trunk across the nose (-0.45..0.45 m, no wind), started at 3.6 m/s
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm      5     7     9    11    14    16    18    19    19    19    19    19    18    16    14    11     9     7     5
+  ok    the user's Cub: no mount member breaks at any of 19 offsets (the mount's worst 0.32 of its limit)
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm     10    12    13    14    16    17    18    18    19    19    19    18    18    17    16    15    13    12    10
+  ok    Jodel: no mount member breaks at any of 19 offsets (the mount's worst 0.25 of its limit)
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm     13    16    19    22    25    28    35    36    37    37    37    36    35    28    25    22    19    16    13
+  ok    metal Cessna: no mount member breaks at any of 19 offsets (the mount's worst 0.31 of its limit)
+  ok    4. one physics with DMG-DRIVE: every run whose crush passed the spinner (44 of 204) has a stopped prop (a stoppage or a separation): 44
+  --    REPORT the strikes: cub null 52, jodel null 58, cub separation 16, metal stoppage 68, jodel separation 10
+5. NORMAL OPERATIONS: the circuit - nothing in the nose's reach (the crush layer costs nothing and pushes nothing)
+  ok    the user's Cub: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    Jodel: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    metal Cessna: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    Cessna floats: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    twin floatplane: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+6. THE CRASHES STILL CRASH: 30 m/s into a trunk on the centreline
+  ok    the user's Cub: crashed (a fus member broke; 103 broken, 26.3 kJ; the nose 44 of 44 cm, to its core, 6.01 kJ)
+  ok    Jodel: crashed (a fus member broke; 131 broken, 12.3 kJ; the nose 42 of 42 cm, to its core, 5.95 kJ)
+  ok    metal Cessna: crashed (a gear member broke; 116 broken, 39.2 kJ; the nose 44 of 44 cm, to its core, 6.03 kJ)
+  --    REPORT the user's Cub: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 25 cm (prop, 2913 J, 17.4 kN), 1 broken, crashed
+  --    REPORT metal Cessna: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 26 cm (spinner, 3065 J, 18.0 kN), 0 broken
+  41/41 checks
+GATE DMGNOSE: PASS
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAPE)
+  ok   59 vehicle models, cell 0.07 m
+  ok   no contact further than 0.1 m from any of them (0.2 from the four with a sloping arm or ladder): worst machine_crane 0.171, machine_loader 0.136, truck_fire 0.122, machine_excavator 0.117 m; median 0.072; 4 models over
+  ok   no hole: every 2 cm of every model lies in its shape
+  ok   the planner's plan distance is the nearest cell's, on 2360 points (0 differ)
+  the cost: the raster 3.2 ms a model at the median, 40 at most; 27 KB at the median, 149 at most
+  ok   the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell
+  ok   a car parked along a street: its box at the same cell, at most 6.0 cm past the car
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (5 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (65.1 m of 70)
+  ok   against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.48 m/s into / off the wall; along its face 0.46 m/s, reported)
+  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at 8.00 m/s, the worst speed back 2.91 m/s
+  (read, no limit) the nose crushed 43.2 cm on obstacle
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.17 m)
+  ok   the trestle walk's pile (its column 0.1 m from the fixture's point, battered 4.0 deg: out along its own face) pushes a node 5 cm inside it SIDEWAYS, never up, with and without the way in (-0.083,-0.007,-0.055)
+  ok   bow: 1.5 m/s into the float - the hull meets it (3 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.1 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.46 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (4 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 5.3 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.01 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.37 m/s, reported)
+WS-632: the sliced raster = the whole raster
+  ok   a 400-triangle soup at 0.5 m: cut 1, 7 and 64 at a time, the whole raster's bytes (2803 columns)
+  ok   a 400-triangle soup at 7 cm: cut 1, 7 and 64 at a time, the whole raster's bytes (87229 columns)
+  ok   a 400-triangle soup at 0.5 m over a base: cut 1, 7 and 64 at a time, the whole raster's bytes (2828 columns)
+54 checks, 0 failed
+GATE OBSTACLE: PASS
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+
+──────── summary ────────
+ARMLOAD   PASS   466.3 s
+RESTCAREFUL PASS   167.5 s
+TREEHIT   PASS   334.0 s
+DMGNOSE   PASS   364.4 s
+OBSTACLE  PASS    77.0 s
+HANGAR    PASS     1.2 s
+total           1410.4 s
+
+BATTERY: PASS

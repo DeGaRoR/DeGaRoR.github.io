@@ -1,1 +1,3 @@
 declare -- FAILS="0"
+declare -- RH="0"
+declare -- RA="0"
