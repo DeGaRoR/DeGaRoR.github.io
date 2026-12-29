@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T10:25:16Z (UTC)
+- updated: 2026-12-29T10:28:11Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: deform-clampread-1 (alone)
-- last progress: 2026-12-29T10:25:16Z deform-clampread-1 starts
+- running: none: HOLDING
+- last progress: 2026-12-29T10:28:11Z deform-clampread-1 ended; holding
 
 ## Queue (in order)
 RUNNING: deform-clampread-1 (b57d85e37, probe, ~1 h) -> then HOLDING (stop at 14:00Z for the release count).
