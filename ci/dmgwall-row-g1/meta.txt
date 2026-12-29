@@ -1,0 +1,4 @@
+dmgwall-row-g1 (Planes, A0's afternoon list), WORKER-10, its own container, alone, no helper
+R = claude/planes-dmgwall-row-1 7ea1b077bb1fc8ba7500e542d78883f3b674d9a9; B = claude/a0-physics-1 4df4d06d4f92e02a3cd82843a3dbc29a621a6fbe; each in its own fresh worktree, built there (not committed)
+start 2026-12-29T08:40:49Z; nproc 4; node v22.24.0
+commands, from flyDiy/: node tools/build.js; node tools/run_gates.js --only=DMGWALL --jobs=1; on R also node tools/run_gates.js --only=COMMITHYGIENE (as written: no --no-build)
