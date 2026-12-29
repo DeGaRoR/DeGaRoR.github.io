@@ -6,3 +6,4 @@ POSEBACK | exit 0 | 101 s | GATE POSEBACK: the drawn pose through a take-off at 
 SCENEDETAIL | exit 0 | 1 s | GATE SCENEDETAIL: PASS;
 SURF | exit 0 | 1 s | GATE SURF: PASS;
 HINGE | exit 0 | 79 s | GATE HINGE: PASS;
+STRUT | exit 0 | 4 s | GATE STRUT: PASS;
