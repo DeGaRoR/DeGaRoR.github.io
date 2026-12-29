@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-29T07:01:10Z
+2026-12-29T07:01:35Z
 RUNNING: tv2pre-n (A0 REDS) since 07:00Z
-QUEUE PLACES: 1 tv2pre-n RUNNING since 07:00Z (A0 REDS, the user's test version 2, due before 11:30Z, 3cab14b022, 18 gates each alone) / 2 ceilgrid-11 again from the start (stopped at 07:0xZ for tv2pre-n) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 tv2pre-n RUNNING since 07:00Z (A0 REDS, the user's test version 2, due before 11:30Z, 3cab14b022, 18 gates each alone) / 2 surfge-c1 (A0 REDS, GE, 8e462fe4b6, ~1 min after its build) / 3 ceilgrid-11 again from the start (stopped at 07:0xZ for tv2pre-n) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
