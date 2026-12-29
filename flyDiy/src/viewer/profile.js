@@ -139,7 +139,7 @@
       }
       if (P.flight && !P.awayHooked && W.document && W.document.addEventListener) {   // WS-832: the flight's page, hidden / seen / gone
         P.awayHooked = true;
-        W.document.addEventListener('visibilitychange', () => P.awayFly(W.document.visibilityState === 'hidden'));
+        W.document.addEventListener('visibilitychange', () => { if (!W.FLYDIY_AWAY_KEEP) P.awayFly(W.document.visibilityState === 'hidden'); });   // (the reload's intent stands through the unload)
         W.addEventListener('pagehide', e => { if (!(e && e.persisted) && !W.FLYDIY_AWAY_KEEP) P.awayFly(false); });
       }
       if (name === 'phone') P.land();
