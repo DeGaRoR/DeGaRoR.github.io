@@ -81,14 +81,15 @@ const REF = {
   drawnAt: "    if (evenT) { clearTimeout(evenT); evenT = 0; }   // (a refresh came in time after all)\n",
   drawnCut: "    if (aa && aa.kept && aa.kept()) aa.presentKept();     // EVEN-PRES: still pending - first in this frame\n",
 };
-function refSources(fault) {
+function refSources(fault) {   // fault: one name or several joined by '+'
+  const has = f => String(fault || '').split('+').includes(f);
   const T = TODAY; if (!T || !T.render.includes(REF.keepAt) || !T.head.includes(REF.refused) || !T.head.includes(REF.drawnAt)) return null;
-  const render = fault === 'keepNoHeldTest' ? T.render.replace(REF.keepAt, REF.keepCut.trim() + '\n' + REF.keepAt) : T.render.replace(REF.keepAt, REF.keepAt + REF.keepCut);
+  const render = has('keepNoHeldTest') ? T.render.replace(REF.keepAt, REF.keepCut.trim() + '\n' + REF.keepAt) : T.render.replace(REF.keepAt, REF.keepAt + REF.keepCut);
   let head = T.head;
-  if (fault !== 'noRefusedPresent') head = head.replace(REF.refused, REF.refused + REF.refusedCut);
-  if (fault !== 'noPendingFirst') head = head.replace(REF.drawnAt, REF.drawnAt + REF.drawnCut);
-  return { pace: T.pace, head, render, present: fault === 'noStaleDrop' ? REF.present.replace('if (age > STALE) return false;', '') : REF.present, drop: REF.drop, ref: true,
-    may: fault === 'keepAlways' ? 'ALWAYS' : fault === 'ignoreStates' ? 'NOSTATES' : fault === 'keepOff' ? 'OFFTOO' : 'REF' };
+  if (!has('noRefusedPresent')) head = head.replace(REF.refused, REF.refused + REF.refusedCut);
+  if (!has('noPendingFirst')) head = head.replace(REF.drawnAt, REF.drawnAt + REF.drawnCut);
+  return { pace: T.pace, head, render, present: has('noStaleDrop') ? REF.present.replace('if (age > STALE) return false;', '') : REF.present, drop: REF.drop, ref: true,
+    may: has('keepAlways') ? 'ALWAYS' : has('ignoreStates') ? 'NOSTATES' : has('keepOff') ? 'OFFTOO' : 'REF' };
 }
 
 // ---- the modelled browser + the page -------------------------------------------------------------------------------------------
@@ -187,7 +188,7 @@ function rows(code, tag, textSrc) {
     const a = run(code, { on: false, work: w }), b = run(code, { on: true, work: w });
     let worst = -9, overLate = 0, overN = 0;
     for (const [n, lb] of b.lat) { const la = a.lat.get(n); if (la == null || la === Infinity || n <= 30 || n >= b.n - 2) continue; worst = Math.max(worst, lb - la); if (w(n) > 1000 / 60) { overN++; if (lb > la) overLate++; } }
-    say(2, worst <= 1 && overLate === 0, '2. work ' + nm + ': at most ' + (worst === Infinity ? 'LOST (a picture off shows, on never)' : worst + ' refresh') + ' later than off, ' + overLate + ' of ' + overN + ' pictures with work over a refresh later');
+    say(2, worst <= 1 && overLate === 0, '2. work ' + nm + ': at most ' + (worst === Infinity ? 'LOST (a picture off shows, on never)' : worst + ' refresh') + ' later than off, ' + overLate + ' of ' + overN + ' pictures with work over a refresh later' + (overN ? '' : ' (none over a refresh at this load: the first clause alone)'));
   }
   // 3. off = today's calls, today's order, today's screen
   for (const [nm, x] of [['10-30 ms', { work: work10_30 }], ['40 ms', { work: () => 40 }], ['the shader guard holding a frame in 17', { work: work10_30, held: n => n % 17 === 0 }], ['the 60 cap', { work: () => 8, fps: 60 }]]) {
@@ -234,7 +235,10 @@ rows(code, true, textSrc);
 const neg = [
   [1, 'never kept: the pass always at once (today\'s code with the switch on)', Object.assign({ ref: true, may: 'REF' }, TODAY)],
   [1, 'a drawn frame does not present what is still pending', refSources('noPendingFirst')],
-  [2, 'kept even when the work passed its refresh', refSources('keepAlways')],
+  // (row 2's faults are ones THIS screen can show: the modelled browser hands a passed refresh out the moment the page stops (GATE
+  //  PACETRAP's browser), so a pass kept past its refresh alone is presented 0.1 ms later and shows nothing later - selftest 30 Dec, REDS W4)
+  [2, 'the kept pass waits for the next drawn frame (not presented in the refused refresh)', refSources('noRefusedPresent')],
+  [2, 'work over a refresh kept too, and the kept pass waits for the next drawn frame', refSources('keepAlways+noRefusedPresent')],
   [3, 'kept with the switch off', refSources('keepOff')],
   [4, 'the states not consulted (garage, pause, photo, screenshot, rig, hidden)', refSources('ignoreStates')],
   [4, 'a held frame kept and presented', refSources('keepNoHeldTest')],
