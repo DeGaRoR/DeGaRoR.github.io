@@ -1,1 +1,10 @@
-RUNNING ws794-1f (started 04:32:51): claude/ci/ws794-1f 7566d4c6f, bash ci/ws794-1f/run.sh "/workspace/wt-job-ws794-1f/out-ws794-1f" as written, from the repo root, alone (one lane); out-ws794-1f/ copied to ci/ws794-1f-out/ (PNGs and JSONs included) and pushed after every gate
+DONE ALL PASS ws794-1f
+JOB ws794-1f
+HEAD 3fa0918c7663897f652d3ace5ddd8f1250960b6b
+node v22.23.5 nproc 4 start 2026-12-29T04:32:54Z
+end 2026-12-29T04:37:36Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FRAMECOST | exit 0 | 278 s | GATE FRAMECOST: PASS;
+== FAIL rows, word for word
