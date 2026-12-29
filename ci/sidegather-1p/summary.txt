@@ -1,0 +1,1 @@
+QUEUED sidegather-1p on WORKER-10 (08:51Z 29 Dec): runs right after sidegather-1n (A0 REDS); its out goes to ci/sidegather-1p-out/.
