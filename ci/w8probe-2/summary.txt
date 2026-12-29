@@ -1,5 +1,36 @@
-RUNNING w8probe-2 on WORKER-4, 06:53Z; run.sh's summary so far (also ci/w8probe2-out/summary.txt):
+RUNNING w8probe-2 on WORKER-4, 06:54Z; run.sh's summary so far (also ci/w8probe2-out/summary.txt):
 master 4d5ce1961a
 master build exit 0
 #### w8,w1
+== w8: 900 steps, 8.93 ms a step (wall, profiler on), 8.92 ms a step sampled
+    1.272 ms/step  aeroPass flight_core.js:21829
+    0.812 ms/step  substep flight_core.js:23142
+    0.809 ms/step  js-to-wasm:i:i d0776442:1
+    0.774 ms/step  regSurf flight_core.js:5554
+    0.661 ms/step  roadDist flight_core.js:10995
+    0.435 ms/step  aeroSurfRaw flight_core.js:5622
+    0.370 ms/step  giveWay flight_core.js:5611
+    0.303 ms/step  applyInduction flight_core.js:21347
+    0.234 ms/step  hyp3 flight_core.js:332
+    0.222 ms/step  terrainH flight_core.js:5458
+    0.211 ms/step  (garbage collector) :0
+    0.202 ms/step  terrainH flight_core.js:4747
+    0.196 ms/step  integrate flight_core.js:22653
+    0.129 ms/step  wearDelta flight_core.js:14777
+    0.125 ms/step  post node:inspector:118
+    0.124 ms/step  shapeMatch flight_core.js:18641
+    0.112 ms/step  step flight_core.js:23533
+    0.100 ms/step  rotateRing flight_core.js:18518
+    0.097 ms/step  get flight_core.js:2615
+    0.092 ms/step  soilNow flight_core.js:5638
+    0.087 ms/step  swirlAt flight_core.js:21796
+    0.086 ms/step  inRunBox flight_core.js:5604
+    0.084 ms/step  twistGeom flight_core.js:18497
+    0.084 ms/step  polar flight_core.js:21560
+    0.073 ms/step  state flight_core.js:3376
+    0.071 ms/step  weighSources flight_core.js:21336
+    0.060 ms/step  grHeight flight_core.js:14423
+    0.057 ms/step  query flight_core.js:11399
+    0.057 ms/step  wearScale flight_core.js:5500
+    0.056 ms/step  fpow flight_core.js:182
 straight.log:  lines; last: 
