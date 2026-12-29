@@ -652,7 +652,14 @@ function makeServos(sim, def, opts) {
     // a few degrees, full power at 0.6 m/s: the guard took the toe brake's 0.19 that held the start of the roll, the tail
     // wheel broke out at 1.5 s and the Cub looped 30 deg at 6.3 m/s). Within brakeCatchE of the line the roll keeps G3077
     const pivot = !trike && !tailUp && (S.Vg ?? V) < g('brakeDVTail') * g('VTailUp') && Math.abs(e) > g('brakeCatchE');
-    if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5 && !pivot) {
+    // ROLLOUT-TOE (World's MISSIONFEAS 3d, 29 Dec: the Cub landing at HOME in 5 m/s across, the throttle closed - the rudder on its
+    // 0.95 stop from 1 s, the brakes ramped to 0.3 on both mains, and the fin's weathercock swung the nose -4.6 -> -111 deg, 43 m
+    // off into the grass): ...AND ON A TAILDRAGGER'S ROLL-OUT. 'Not at idle' left the roll-out with no law of its own for the
+    // rudder running out; a pilot there uses the toe brake on the side the nose must go to, as on the take-off (FAA-H-8083-3C
+    // ch. 8, the crosswind after-landing roll). The same law, the same stop and the same pivot guard; a tricycle and the water
+    // as before (its CG ahead of the mains damps the swing)
+    const rollToe = !trike && (c.thr || 0) <= 0.3 && (S.Vg ?? V) > 1;
+    if (FT.groundP1D && !onWater && onG > 0 && ((c.thr || 0) > 0.5 || rollToe) && !pivot) {
       const over = Math.abs(-kP * e - kD * S.eR - S.gI) - drMax;
       if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
       else if (S.bdOn) { c.brakeD = 0; S.bdOn = false; }
