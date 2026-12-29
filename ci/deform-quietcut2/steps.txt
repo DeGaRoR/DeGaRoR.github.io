@@ -1,0 +1,22 @@
+HEAD 3cc3a6b7cd parent 1733560589
+build diag rc 0 solver 22f39a73db2aa72c099de0f936124eb978e6bb7d
+build plain rc 0 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8
+  quietcut dc3:land rc 0 04:18:19
+  quietcut truex:land rc 0 04:19:50
+  quietcut cub:land rc 0 04:20:40
+  quietcut jodel:land rc 0 04:22:03
+  quietcut dc3:crash@6 rc 0 04:23:37
+  quietcut truex:crash@6 rc 0 04:25:00
+  quietcut cub:crash@12 rc 0 04:25:49
+  quietcut dc3:dive@60 rc 0 04:27:30
+  quietcut cub:fly rc 0 04:28:29
+  quietcut truex:fly rc 0 04:30:50
+  quietcut dc3:fly rc 0 04:33:19
+  quietcut jodel:fly rc 0 04:35:20
+  quietcut dc3:gfly@12 rc 0 04:37:54
+  quietcut dc3:gfly@16 rc 0 04:40:26
+  quietcut dc3:gfly@20 rc 0 04:43:01
+  quietcut dc3:gstand@20 rc 0 04:44:33
+  quietcut dc3:gstand@30 rc 0 04:46:07
+  quietcut truex:gstand@30 rc 0 04:47:35
+quietcut rc 0 04:47:35 (WORKER-2: 0 = every run rc 0)
