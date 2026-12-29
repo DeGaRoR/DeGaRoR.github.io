@@ -12,4 +12,5 @@ PHONETRIP | exit 0 | 388 s | GATE PHONETRIP: PASS;
 PARKED | exit 0 | 691 s | GATE PARKED: PASS;
 STRIPWORKER | exit 0 | 935 s | GATE STRIPWORKER: PASS;
 COOL | exit 0 | 188 s | GATE COOL: PASS;
+SKIS | exit 0 | 213 s | GATE SKIS: PASS;
 == FAIL rows, word for word
