@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T05:53:41Z (UTC)
+- updated: 2026-12-29T07:31:49Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: c1delta-c (Brutus-5 candidate 1, alone)
-- last progress: 2026-12-29T05:53:41Z c1delta-c starts
+- running: none: HOLDING
+- last progress: 2026-12-29T07:31:49Z c1delta-c ended; holding
 
 ## Queue (in order)
 RUNNING: c1delta-c (265a19cb2, Brutus-5 candidate 1: COMMITHYGIENE + build + 20 gates alone + extra) -> then HOLDING (stop at 14:00Z for the release count).
