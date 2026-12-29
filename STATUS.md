@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 07:19Z
+# WORKER-2 status, 2026-12-29 07:30Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -26,8 +26,10 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **c1delta-j**, started 06:11Z: DONE (reds: read against master d33acdc92a's base) c1delta-j; JOB c1delta-j; HEAD eec389e85194a025e9139e2e7b98b6a71144e49b; node v22.23.5 nproc 4 start 2026-12-29T06:11:49Z; end 2026-12-29T06:40:52Z; COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; DMGDETERMINISM | exit 1 | 
 - **fcbis-cand1**, started 06:41Z: DONE (reds: read against master d33acdc92a's base) fcbis-cand1; JOB fcbis-cand1; HEAD 32f179ae2d5dbc42fa679374ea6a85074cbe26bc; node v22.23.5 nproc 4 start 2026-12-29T06:41:52Z; end 2026-12-29T06:47:22Z; COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; FRAMECOST | exit 1 | 3
 - **fcbis-ws818**, started 06:47Z: DONE ALL PASS fcbis-ws818; JOB fcbis-ws818; HEAD f998f37053ddb212780a33523101a3f2499e6a29; node v22.23.5 nproc 4 start 2026-12-29T06:47:57Z; end 2026-12-29T06:53:15Z; COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; FRAMECOST | exit 0 | 313 s | GATE FRAMECOST: PASS;; EXTRA |
-- **fcbis-minus818**, started 07:18Z: RUNNING fcbis-minus818: started 07:19 UTC on 59c0b667b6040c875cf176a73a650d29a0d8c6ae (HEAD checked)
+- **fcbis-minus818**, started 07:18Z: DONE (reds: read against master d33acdc92a's base) fcbis-minus818; JOB fcbis-minus818; HEAD 59c0b667b6040c875cf176a73a650d29a0d8c6ae; node v22.23.5 nproc 4 start 2026-12-29T07:19:04Z; end 2026-12-29T07:24:05Z; COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; FRAMECOST | exit
 - **fcq-cand1**, started 06:53Z: DONE ALL PASS fcq-cand1; JOB fcq-cand1; HEAD dc75c9c60cb34df934144a07c7bb803316a5ecf9; node v22.23.5 nproc 4 start 2026-12-29T06:54:06Z; end 2026-12-29T07:18:24Z; COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; EXTRA | exit 0; GATE FRAMECOST: FAIL (4); q2 exit 0; GATE FRAME
+- **fcbis-master**, started 07:24Z: DONE ALL PASS fcbis-master; JOB fcbis-master; HEAD ce7636468e6acb76b3c16ed87f6852cbd6f9243d; node v22.23.5 nproc 4 start 2026-12-29T07:24:33Z; end 2026-12-29T07:29:32Z; COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; FRAMECOST | exit 0 | 295 s | GATE FRAMECOST: PASS;; EXTRA
+- **cfbis-cand1**, started 07:30Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1307,6 +1309,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:41 DONE c1delta-j (eec389e85 on b65578381): 9 gates, 7 PASS (JOINPARITY PAVEMENT PAVEXACT PREMISES FLIGHTREC DEPOSITCOST DRIVE-TRIP), COMMITHYGIENE PASS, build 0, extra 0; DMGDETERMINISM FAIL (the census: 2 STRAY on the builtin: 43_pilot.js:4155 hAt sin, cos); MATONCE FAIL (1): '2d the release follows the main pass'. A0 URGENT insert: fcbis-cand1, -ws818, -minus818, -master (FRAMECOST each) STARTED in turn; then ws784-7, planes-boomprobe-1
 - 06:53 fcbis-cand1: FRAMECOST FAIL (4); fcbis-ws818: FRAMECOST PASS. A0 inserts: fcq-cand1 SECOND (ws818 had already started, so it runs now, third), then fcbis-minus818 (its start was stopped seconds in, to be rerun), fcbis-master, cfbis-cand1, cfbis-sc2; then ws784-7 (2 parts, FLOATBITS shards 2 a part), planes-boomprobe-1
 - 07:19 DONE fcq-cand1: FRAMECOST q1 [] FAIL (4), q2 [plantahead=0] PASS, q3 [bedtab/ptmemo/meshpool=0] FAIL (4), q4 [mirreach/mirkeep=0] FAIL (4), q5 [all off] PASS; reds = cub + cessna taxi texSubImage2D bytes/grow (the head line 'DONE ALL PASS' reads only verdicts.txt; noted)
+- 07:30 FRAMECOST set DONE: fcbis-cand1 FAIL (4), fcbis-ws818 PASS, fcbis-minus818 FAIL (4) (the same 4 rows: cub + cessna taxi texSubImage2D bytes/grow), fcbis-master PASS; fcq-cand1 points at plantahead. cfbis-cand1, cfbis-sc2 (CABINFIRST) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
