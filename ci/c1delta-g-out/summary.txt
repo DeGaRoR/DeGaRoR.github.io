@@ -6,4 +6,11 @@ node v22.23.5 nproc 4 start 2026-12-29T06:06:18Z
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 STEERNEW | exit 0 | 1042 s | GATE STEERNEW: PASS;GATE STEERNEW: PASS;GATE STEERNEW: PASS;GATE STEERNEW: PASS;
+DMGGEAR | exit 1 | 1225 s | GATE DMGGEAR: FAIL;
 == FAIL rows, word for word
+DMGGEAR |   FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+DMGGEAR |   FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+DMGGEAR |   FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+DMGGEAR |   FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+DMGGEAR |   FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+DMGGEAR |   FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
