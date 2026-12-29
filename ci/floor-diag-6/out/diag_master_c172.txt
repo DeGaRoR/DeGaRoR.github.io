@@ -6,3 +6,6 @@ RES U.how "checkbox checked"
 RES U.ms [64.386318]
 RES U.stat null
 RES G.how "p_s2Drop 0.456 -> 0.506"
+RES G.ms [1.959948,67.763593]
+RES G.stat null
+DIAG-END

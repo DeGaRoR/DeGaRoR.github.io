@@ -1,1 +1,78 @@
-RUNNING since 15:14:35Z - floor-diag-6 at [CLOUD] WORKER-9 on 4b9b5e1e2d4db4ca9c6a609811d3bf206b7a8122 (node --check ci_input/floor6/floor_diag6.js: ok)
+DONE floor-diag-6
+15:14:38 HEAD 4b9b5e1e2d4db4ca9c6a609811d3bf206b7a8122
+15:14:41 build cure exit 0
+15:14:54 worktree master exit 0
+15:14:58 build master exit 0
+15:31:24 diag cure pa28 exit 0
+15:47:16 diag master pa28 exit 0
+15:55:27 diag cure dc3 exit 0
+16:02:59 diag master dc3 exit 0
+16:19:38 diag cure c172 exit 0
+16:35:07 diag master c172 exit 0
+
+#### diag_cure_c172.txt
+RES B.ms [0,0,0,0,0]
+RES X.ms [0,0,0,0,0]
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [82.526722]
+RES U.stat {"n":0,"last":null}
+RES G.how "p_s2Drop 0.456 -> 0.506"
+RES G.ms [3.19314,472.212435]
+RES G.stat {"n":1,"last":{"exportMs":0.010000000002037268,"genMs":0.010000000002037268,"simMs":0.010000000002037268,"sitMs":0.010000000002037268,"ms":0.06000000001222361}}
+DIAG-END
+
+#### diag_cure_dc3.txt
+RES B.ms [0,0,0,0,0]
+RES X.ms [0,0,0,0,0]
+RES noseCowl false
+RES G.how "p_s2Drop 1.04 -> 1.09"
+RES G.ms [1.867457,7.351306,6.92348]
+RES G.stat {"n":0,"last":null}
+DIAG-END
+
+#### diag_cure_pa28.txt
+RES B.ms [0,0,0,0,0]
+RES X.ms [0,0,0,0,0]
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [478.338861]
+RES U.stat {"n":1,"last":{"exportMs":0.010000000002037268,"genMs":0.010000000002037268,"simMs":0.010000000002037268,"sitMs":0.13000000002648449,"ms":0.18000000003667083}}
+RES G.how "p_s2Drop 0.68 -> 0.7300000000000001"
+RES G.ms [1.517428,1406.51281]
+RES G.stat {"n":1,"last":{"exportMs":0.010000000002037268,"genMs":0.010000000002037268,"simMs":0.010000000002037268,"sitMs":0.13000000002648449,"ms":0.18000000003667083}}
+DIAG-END
+
+#### diag_master_c172.txt
+RES B.ms [0,0,0,0,0]
+RES X.ms [0,0,0,0,0]
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [64.386318]
+RES U.stat null
+RES G.how "p_s2Drop 0.456 -> 0.506"
+RES G.ms [1.959948,67.763593]
+RES G.stat null
+DIAG-END
+
+#### diag_master_dc3.txt
+RES B.ms [0,0,0,0,0]
+RES X.ms [0,0,0,0,0]
+RES noseCowl false
+RES G.how "p_s2Drop 1.04 -> 1.09"
+RES G.ms [2.225038,6.628553,4.055067]
+RES G.stat null
+DIAG-END
+
+#### diag_master_pa28.txt
+RES B.ms [0,0,0,0,0]
+RES X.ms [0,0,0,0,0]
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [34.897427]
+RES U.stat null
+RES G.how "p_s2Drop 0.68 -> 0.7300000000000001"
+RES G.ms [1.418106,36.548824]
+RES G.stat null
+DIAG-END
+DONE-SUM
