@@ -1,0 +1,3 @@
+  ok    selftest stale: FAIL on ANCHOR,GEAR (must fail on ANCHOR or GEAR)
+GATE SAMEBITS: PASS
+SHARD 3/4: 1 of 4 heavy jobs
