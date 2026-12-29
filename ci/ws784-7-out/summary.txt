@@ -1,7 +1,8 @@
-RUNNING ws784-7
+DONE (reds: read against master d33acdc92a's base) ws784-7
 JOB ws784-7
 HEAD 32da8c92b97b31e59e156ca13dd3711d2c561d4e
 node v22.23.5 nproc 4 start 2026-12-29T08:31:35Z
+end 2026-12-29T09:58:46Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -9,7 +10,12 @@ TANKTAIL | exit 0 | 21 s | GATE TANKTAIL: PASS;
 FLOATBITS shard 0/4 | exit 1 | 1317 s | GATE FLOATBITS: FAIL;
 FLOATBITS shard 1/4 | exit 0 | 1626 s | GATE FLOATBITS: PASS;
 FLOATBITS shard 2/4 | exit 0 | 1437 s | GATE FLOATBITS: PASS;
+FLOATBITS shard 3/4 | exit 1 | 806 s | GATE FLOATBITS: FAIL;
+EXTRA | exit 0
 == FAIL rows, word for word
 FLOATBITS.shard0 |   FAIL  list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)
 FLOATBITS.shard0 |   FAIL  list:58 edited: the same rows built twice are the same bits (2 objects differ)
 FLOATBITS.shard0 |   FAIL  list:58 edited: three walks to the same rows are the same bits (A/B 2, A/C 2 objects differ)
+FLOATBITS.shard3 |   FAIL  list:27 as loaded: the third and fourth builds are the same bits (300 objects differ)
+== extra.log (tail 80)
+_floatbits_check.js OK
