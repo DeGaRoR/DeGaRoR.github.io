@@ -7,4 +7,7 @@ COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 TABBACK | exit 0 | 100 s | GATE TABBACK: PASS;
 GLLOSS | exit 0 | 1 s | GATE GLLOSS: PASS;
+PAGEPIN | exit 0 | 56 s | GATE PAGEPIN: PASS;
+GFX | exit 0 | 0 s | GATE GFX: PASS;
+FLIGHTREC | exit 0 | 2 s | GATE FLIGHTREC: PASS;
 == FAIL rows, word for word

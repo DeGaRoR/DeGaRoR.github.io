@@ -1,0 +1,37 @@
+=== PAGEPIN ===
+THE PAGE NEVER SCROLLS, AND THE MENU'S TOP CAN ALWAYS BE REACHED (WS-827 / WS-833)
+  ok     1 the page scrolled, no field focused: back at the top, counted
+           {"y":0,"calls":[[0,0]],"pin":{"n":1,"last":{"y":180,"x":0,"t":1234},"on":true}}
+  ok     2 a text field focused: left alone; the field let go: back at the top
+           {"kept":140,"after":0}
+  ok     3 a slider focused (no keyboard): pinned at once
+           {"y":0}
+  ok     3b a desktop (no touch, a desktop browser): the page left alone (A0: the freeze, the desktop untouched)
+           {"y":120,"on":false}
+  ok     4 the flight log's header keeps the scroll, the visible area and the pins
+           {"sy":true,"vv":true,"pin":true}
+[07:10:25] pagepin: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[07:10:25] pagepin: load http://localhost:35591/flyDiy/index.html?profile=phone&audio=0
+[07:10:41] pagepin: boot gone after 16 s
+[07:10:41] pagepin: PAGE_RIG ok
+  ok     5 the main menu at 320x532 and 240x399: the card's top on screen, its last button reachable
+           {"hit":0,"320x532":{"top":16,"h":619,"vh":532,"scrollH":651,"buttons":4,"lastOn":true},"240x399":{"top":16,"h":901,"vh":399,"scrollH":933,"buttons":4,"lastOn":true}}
+SELFTEST: each mutant red, none inert
+  ok     selftest a: the scroll listener gone is red (row 1)
+  ok     selftest b: the field rule gone is red (row 2)
+  ok     selftest e: the pin on every device is red (row 3b)
+  ok     selftest c: the header field gone is red (row 4)
+[07:10:45] pagepin: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[07:10:45] pagepin: load http://localhost:39395/flyDiy/index.html?profile=phone&audio=0
+[07:11:01] pagepin: boot gone after 15 s
+[07:11:01] pagepin: PAGE_RIG ok
+  ok     selftest d: the old centring is red (row 5)
+           {"hit":1,"320x532":{"top":-43,"h":619,"vh":532,"scrollH":591,"buttons":4,"lastOn":true},"240x399":{"top":-251,"h":901,"vh":399,"scrollH":666,"buttons":4,"lastOn":true}}
+11 checks, 0 failed (56 s)
+GATE PAGEPIN: PASS
+
+──────── summary ────────
+PAGEPIN   PASS    56.1 s
+total             56.1 s
+
+BATTERY: PASS
