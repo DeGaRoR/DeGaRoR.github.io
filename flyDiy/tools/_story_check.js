@@ -604,7 +604,8 @@ async function introRun() {
      'played to its end: the world drawn from the shed for the whole cinematic, the last frame at the shed', (r.worldF / 30).toFixed(1) + ' s of world, ' + (r.near || 0).toFixed(1) + ' m from the shed');
   const df = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'design_flow.js'), 'utf8');
   // (NEWPLANE-LATE, 8 Nov: the line gained a third shut condition, !late() - the starter and the career tests stay first)
-  ok(H.FLYDIY_STORY_STARTER === 'Rufus' && df.includes('setTimeout(() => { if (!window.FLYDIY_STORY_STARTER && !career() && !late()) openBirth(); }, 400)'),
+  // (WS-834, 29 Dec: and a fourth and fifth, the stand empty and no chooser up - the starter and the career tests still first)
+  ok(H.FLYDIY_STORY_STARTER === 'Rufus' && df.includes('setTimeout(() => { if (!window.FLYDIY_STORY_STARTER && !career() && !late() && standEmpty() && !chooserUp()) openBirth(); }, 400)'),
      'the design flow\'s "New aeroplane" door stays shut on a New career with the story (its starter on the stand; the Game coordinator, 20 Oct)', H.FLYDIY_STORY_STARTER);
   ok(after(r.X), 'then the garage: its exposure, its air and its lens back, the radio free, the story at T0 on its card');
   r = await play(3);
