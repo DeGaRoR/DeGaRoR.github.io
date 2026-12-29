@@ -1,3 +1,9 @@
+DONE worldorigin-1 (a41b8bfeb8, Game WS-794; WORKER-7, one lane; 03:44-04:09Z 29 Dec; run.sh rc 0; 0 OOM kills; HEAD unchanged, 0 tracked files changed): CHECK 0, BUILD 0 (3 s); the census of GATE WORLDORIGIN, 3 shards, one process each:
+  SHARD0 exit 1 (258 s): GATE WORLDORIGIN: FAIL - as expected, the census (EXCEPT empty): 'every visible drawn object reaches <= 2048 m from its own origin, but the listed exceptions (29 over, 0 excepted; NEW: ...)' - the whole list is in shard0.txt.
+  SHARD1 exit 0 (602 s): PASS, 8 ok, 0 FAIL.
+  SHARD2 exit 1 (648 s): FAIL, 7 ok, 1 FAIL - NOT the census: 'the DC-3 at w7, 5 m ahead: the f32 wobble 0.203 / 0.237 / 0.632 px (med / p95 / max) <= 0.6 (the true step 0.295 px p95)' - the max just over 0.6.
+
+== run.sh's own summary (word for word):
 worldorigin-1 HEAD a41b8bfeb86d3cab8d87b197b3b0ccae6db51133
 RAN worldorigin-1
 CHECK | exit 0 | 0 s
