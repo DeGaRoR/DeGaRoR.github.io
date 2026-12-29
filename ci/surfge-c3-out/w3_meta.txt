@@ -1,3 +1,4 @@
 08:16:24 fresh detached worktree /workspace/wt-surfge-c3 HEAD 390438c340d82b8c883725675ed5130e49668e66; out: claude/ci-results-surfge-c3, files under ci/surfge-c3-out/
 08:16:24 cmd from the root: bash ci/surfge-c3/run.sh "$PWD/ci/surfge-c3-out" (read first with gates.txt: COMMITHYGIENE, build never committed, then GE GROUNDCEIL PREMRASTER MICRO DMGDETERMINISM each alone (run_gates_long copy, uncommitted), extra.sh: node --check of 27_premises.js, test_ground_effect.js --jobs=1, as skipmat-1g's run.sh word for word)
 08:57:04 run.sh exit 0; tracked source changed after (built files aside): 3
+08:57:11 worktree removed
