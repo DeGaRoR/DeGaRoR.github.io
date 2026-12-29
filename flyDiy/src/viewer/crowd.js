@@ -575,7 +575,7 @@ function make(THREE, ctx) {
       // programs took to compile)
       if (one.ready) one.R.step(dt);
       // the ladder: distances first, then the CAP nearest pose every frame
-      const order = [], SN = typeof window !== 'undefined' ? window.SHADOW_NEAR : null;
+      const order = [], SN = typeof window !== 'undefined' ? window.SHADOW_NEAR : null; let walkers = 0;
       for (const h of one.H) {
         if (!h) continue;
         const p = h.p;
@@ -623,7 +623,9 @@ function make(THREE, ctx) {
         S.posed++;
         // an idle casting into the near map: its shadow follows the pose (shadow_near's posedHz)
         if (k < DEF.cap && DEF.shadow && h.p.state === 'line' && SN && SN.posed) SN.posed();
+        if (k < DEF.cap && DEF.shadow && h.p.state !== 'line') walkers++;
       });
+      { const SR = typeof window !== 'undefined' ? window.SHADOW_RATE : null; if (SR && SR.moving) SR.moving('crowd', walkers > 0); }   // WS-384: a casting walker near is a mover for the big sun map
     }
     if (feet) { CS.update(THREE, feet, FEET); S.feet = feet.count; }
     // a run whose everyone boarded is put away
