@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T11:52:31Z)
+# WORKER-3 status (2026-12-29T11:54:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2683,6 +2683,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [11:26Z] * A0 REDS: ceilgrid-c1b DONE 11:25Z (claude/ci-results-ceilgrid-c1b cca7ca6917): COMMITHYGIENE PASS, BUILD 0, 'DMGDETERMINISM | exit 1 | 1076 s | GATE DMGDETERMINISM: FAIL', EXTRA 0 (30_solver.js OK). Its 20 FAIL rows are IDENTICAL, row for row and hash for hash, to surfge-c3's and ws784-3-fix's (the 2 STRAY builtin sin/cos at 43_pilot.js:4155 hAt, 18 Chromium-vs-node rows, the page-Math-vs-node-builtins row) - a325630fb0's 30_solver.js change does not move them. surf4-1 STARTED (fresh detached worktree, HEAD checked).
 [11:33Z] * A0 REDS: surf4-1 so far: COMMITHYGIENE PASS, builds A 0 / B 0, both probes exit 0, PROBE exit 0 (SAME). All 3 NEGs CAUGHT with their markers read: grid 'base + roads 0 differ, the editor's phases 256275 differ -> the editor's changes reach the grid'; reach 'base 48354 differ -> a reach too tight is seen'; road 'roads 48402 differ -> a road cut too tight is seen'. A's core restored (2a10df9b52ae...). TRAJ x8 running, then STEPS, PROFILE, 19 gates.
 [11:52Z] * A0 REDS: surf4-1 TRAJ 'IDENTICAL 8 of 8'. STEPS (no profiler, alone, A B A B, median ms a step over 5 rounds of 900): w8 A 6.352 / B 8.272 / A 6.101 / B 8.656; w20 A 7.381 / B 7.535 / A 6.341 / B 8.031; w1 A 6.668 / B 5.806 / A 5.266 / B 5.930. A's first round was noisy (w20 6.53-8.98, w1 6.08-7.89); its second tight (w8 6.02-6.49). Read: w8 ~-27% (6.1-6.35 vs 8.3-8.7), w20 ~-12% on the 2nd pair, w1 mixed (2nd pair A 5.27 vs B 5.93; 1st pair A slower but noisy). PROFILE running, then 19 gates.
+[11:54Z] * A0 REDS: surf4-1 PROFILE (INFO, profiler on): w8 A 7.00 / B 9.27 ms a step; w1 A 5.75 / B 6.80; w20 A 8.15 / B 9.44. At w8 B's regSurf 0.648 + roadDist 0.629 + aeroSurfRaw 0.445 + giveWay 0.355 + inRunBox 0.102 ms/step become on A roadDistNear 0.352 + roadDist 0.029 + regSurf 0.015 + regList 0.014 (aeroSurfRaw / giveWay / inRunBox no longer in A's top list; w1 A's giveWay 0.037 vs B 0.211). w20: B roadDist 1.153 -> A roadDistNear 0.253 + roadDist 0.155. 19 gates on A running now.
 
 ## Running now
 none
