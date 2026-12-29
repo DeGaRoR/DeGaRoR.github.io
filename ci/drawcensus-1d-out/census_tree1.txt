@@ -1,0 +1,369 @@
+02:07:49 garage after 229 s, build f24c47152ea4
+02:07:49 spawn HOME -> HOME
+02:08:58 rolled out after 298 s, preset [object Object]
+02:08:58 skip to the line-up: clicked (try 0)
+02:09:44 VIEW stand at [216.6,31.1,670.9] whole {"crashed":false,"broken":null,"wCrashed":false,"wBroken":null,"dmg":{"br":[]}}: 1190.7 draws a picture (three counts 7 / 7 / 7)
+  BY PASS (draws / instances / k triangles a picture):
+        739   313479   14289  rt 300x150 | world
+        325   341593    5215  water mirror | world
+         80  45673.3     987  shadow
+       14.7  99383.7     199  rt 2048x2048 | Scene
+          8        8       0  screen | Scene
+          5        5       0  rt 150x75 | postfx
+          4        4       1  water mirror | Scene
+          2        2       0  rt 150x75 | Scene
+          2        2       0  screen | postfx
+          2        2       0  rt 75x37 | postfx
+          2        2       0  rt 37x18 | postfx
+          2        2       0  rt 18x9 | postfx
+          1        1       0  rt 192x108 | Scene
+          1        1       0  rt 2048x546 | Scene
+          1        1       0  rt 9x4 | postfx
+          1        1       0  rt 64x36 | postfx
+        0.7      0.7       0  cloudHistory1 | Scene
+        0.3      0.3       0  cloudHistory0 | Scene
+  BY GROUP (draws / instances / k triangles a picture):
+      262.3   788221    4676  Mesh
+      261.3     2002    5217  treeRungs
+        202      202     806  craft
+      138.3   8158.3    2581  coverRing
+         52       52     253  rocks:HOME
+       47.3     47.3    3875  premises/premises:roads
+         39       39     748  premises/premises:ground
+         34      948     248  propInstances
+       30.3     30.3     126  premises/premises:houses
+       20.7     20.7       4  shed:HOME
+       16.7     16.7      92  rocks:w2
+       14.7     14.7     212  shed:HOME.2
+       14.7     14.7       2  premises/premises:animals
+          6        6       0  cloudComposite
+        5.3    138.7      25  animalFar:elk_l2
+          4        4      22  lakes
+          4       20       5  animalFar:bear_l2
+          4      144      22  animalFar:doe_l2
+          3      3.7       5  premises/premises:trees
+        2.3      2.3      21  kit:static (near)
+        2.3      2.3      48  kit:sock fabrics (near)
+        2.3      2.3      17  kit:sock masts (near)
+        2.3     28.3      11  premises/premises:life
+          2        2      30  kit:static
+          2        2      41  kit:sock fabrics
+          2        2      15  kit:sock masts
+          2        2      16  ground:tier
+          2        2       0  kit:approach aids
+          2       20       0  premises/premises:carprints
+          2        2       0  premises/premises:carprints:traffic
+          2        2      64  pavement:HOME
+          2        2    1508  pavement:w2
+        1.3      1.3       0  premises/premises:traffic
+          1        1       1  PerspectiveCamera
+          1        4       0  contact:blobs
+        0.3      0.3       1  rocks:xw_rough
+  PASS x GROUP (draws / instances / k triangles a picture):
+        202      202     806  rt 300x150 | world  ::  craft
+        133     8153    2566  rt 300x150 | world  ::  coverRing
+        112      858    2236  water mirror | world  ::  treeRungs
+        112      858    2236  rt 300x150 | world  ::  treeRungs
+        109   340622    2201  water mirror | world  ::  Mesh
+        104   303165    2185  rt 300x150 | world  ::  Mesh
+       37.3      286     745  shadow  ::  treeRungs
+         25       25     123  water mirror | world  ::  rocks:HOME
+         25       25    3842  rt 300x150 | world  ::  premises/premises:roads
+         25       25     123  rt 300x150 | world  ::  rocks:HOME
+         25      683     171  rt 300x150 | world  ::  propInstances
+         22       22     114  rt 300x150 | world  ::  premises/premises:houses
+         21       21      33  water mirror | world  ::  premises/premises:roads
+         20       20     373  water mirror | world  ::  premises/premises:ground
+         19       19     375  rt 300x150 | world  ::  premises/premises:ground
+       14.7  99383.7     199  rt 2048x2048 | Scene  ::  Mesh
+         11       11       2  rt 300x150 | world  ::  shed:HOME
+         11       11       2  rt 300x150 | world  ::  premises/premises:animals
+          9        9       2  water mirror | world  ::  shed:HOME
+          9      265      77  shadow  ::  propInstances
+          8        8      45  water mirror | world  ::  rocks:w2
+          8        8      45  rt 300x150 | world  ::  rocks:w2
+          8        8       0  screen | Scene  ::  Mesh
+          7        7     101  water mirror | world  ::  shed:HOME.2
+          7        7     101  rt 300x150 | world  ::  shed:HOME.2
+        5.7  45021.3      90  shadow  ::  Mesh
+        5.3      5.3       8  shadow  ::  premises/premises:houses
+        5.3      5.3      15  shadow  ::  coverRing
+          5        5       0  rt 150x75 | postfx  ::  Mesh
+          4      104      18  rt 300x150 | world  ::  animalFar:elk_l2
+        3.7      3.7       1  shadow  ::  premises/premises:animals
+          3        3       0  water mirror | Scene  ::  cloudComposite
+          3        3       4  water mirror | world  ::  premises/premises:houses
+          3      3.7       5  shadow  ::  premises/premises:trees
+          3       15       3  rt 300x150 | world  ::  animalFar:bear_l2
+          3      108      17  rt 300x150 | world  ::  animalFar:doe_l2
+          3        3      11  rt 300x150 | world  ::  lakes
+          3        3       0  rt 300x150 | world  ::  cloudComposite
+          2        2       0  rt 150x75 | Scene  ::  Mesh
+          2        2       6  shadow  ::  rocks:HOME
+  GROUP / CHILD (draws / instances / k triangles a picture):
+      262.3   788221    4676  Mesh / Mesh
+      261.3     2002    5217  treeRungs / Mesh
+        202      202     806  craft / Group
+        107     8127    2513  coverRing / Group
+         52       52     253  rocks:HOME / Group
+         39       39     748  premises/premises:ground / premises:patch
+       23.3     23.3      56  premises/premises:roads / roads:batches
+       20.7     20.7       4  shed:HOME / shell:coarse
+       16.7     16.7      92  rocks:w2 / Group
+       14.7     14.7     212  shed:HOME.2 / shell:coarse
+       14.7     14.7       2  premises/premises:animals / animals
+       12.7     12.7      13  coverRing / cover:debris
+       10.7     10.7       7  premises/premises:roads / poles:r39
+       10.7     10.7      32  coverRing / cover:shrub
+       10.3     10.3       8  premises/premises:roads / poles:r2
+         10       10       8  premises/premises:houses / houses:hlod
+          8        8      22  coverRing / cover:rock
+        5.3    138.7      25  animalFar:elk_l2 / animalFar:elk_l2
+          4       20       5  animalFar:bear_l2 / animalFar:bear_l2
+          4      144      22  animalFar:doe_l2 / animalFar:doe_l2
+          3      3.7       5  premises/premises:trees / trees:cell
+        2.7      2.7       0  premises/premises:houses / prop:auto_hatch_red
+        2.7      2.7      47  premises/premises:houses / parkedAt:list:1
+        2.7      2.7      47  premises/premises:houses / parkedAt:list:50
+        2.3      2.3      21  kit:static (near) / kit:static (near)
+        2.3      2.3      48  kit:sock fabrics (near) / kit:sock fabrics (near)
+        2.3      2.3      17  kit:sock masts (near) / kit:sock masts (near)
+          2        2       0  cloudComposite / cloudComposite
+          2        2       0  cloudComposite / cloudUnder
+          2        2       0  cloudComposite / cloudOver
+          2        2      30  kit:static / kit:static
+          2        2      41  kit:sock fabrics / kit:sock fabrics
+          2        2      15  kit:sock masts / kit:sock masts
+          2        2      21  lakes / lakes:under
+          2        2      16  ground:tier / ground:tier
+          2        2       0  kit:approach aids / kit:approach aids
+          2       20       0  premises/premises:carprints / premises:carprints
+          2        2       0  premises/premises:carprints:traffic / premises:carprints:traffic
+          2        2       1  lakes / lakes
+          2        2      70  premises/premises:roads / pave:merged
+  BY PROGRAM OWNER (draws / instances / k triangles a picture):
+        250     3165    6937  forest / tree library
+        157      157     565  aircraft / skin
+      129.3   787906    1576  forest / impostors
+        105     6702      94  cover / ring
+        100      100    3024  terrain / island ground
+         66       66     337  terrain / strip stones
+         56      931     213  props / prop library
+         41       41     765  terrain / premises patch
+       37.3      286     745  forest / near trees
+         37       37      11  town / houses
+         37      366     152  MeshDepthMaterial
+         21       21      26  aircraft / lights
+         18       18       3  town / hangars
+         13       13      68  town / power lines
+         12       12     185  town / derelict hangar
+         11       11       0  post / bloom
+          9        9       0  sky / clouds
+          8      190      92  pavement / runway lights
+          7        7     105  aircraft / characters
+          7        7    5375  pavement / runways and aprons
+          7        7       0  sky / glare
+          6        6      19  aircraft / model
+          6        6       7  aircraft / glass
+          5        5     108  fleet / parked aircraft
+          4        4       2  sky / atmosphere
+          4        4      17  town / hangar shell
+          4        4      82  world / runway kit
+          4        4      29  world / plain lambert
+          4       22       0  town / car prints
+          4        4      32  water / sea
+          4        4       5  aircraft / propeller
+          3        3       0  town / far lod
+          3        3       0  post / sun rays
+          2        2      21  water / lakes
+          2       28       9  town / life
+          2        2       7  scenery / alpine rocks
+          1        1       0  town / big buildings
+          1        1      80  aircraft / instrument panel
+          1        4       0  fx / contact shadow
+          1        1       0  post / AA resolve
+02:10:31 VIEW roll100 at [140.2,31.5,604] whole {"crashed":false,"broken":null,"wCrashed":false,"wBroken":null,"dmg":{"br":[]}}: 1117.3 draws a picture (three counts 7 / 7 / 7)
+  BY PASS (draws / instances / k triangles a picture):
+        702   306146   12185  rt 300x150 | world
+        306   341455    4816  water mirror | world
+       77.3  46904.7     874  shadow
+          8        8       0  screen | Scene
+          5        5       0  rt 150x75 | postfx
+          4        4       1  water mirror | Scene
+          2        2       0  rt 150x75 | Scene
+          2        2       0  screen | postfx
+          2        2       0  rt 75x37 | postfx
+          2        2       0  rt 37x18 | postfx
+          2        2       0  rt 18x9 | postfx
+          1        1       0  rt 192x108 | Scene
+          1        1       0  rt 2048x546 | Scene
+          1        1       0  rt 9x4 | postfx
+          1        1       0  rt 64x36 | postfx
+        0.7      0.7       0  cloudHistory0 | Scene
+        0.3      0.3       0  cloudHistory1 | Scene
+  BY GROUP (draws / instances / k triangles a picture):
+        235 685120.3    4447  Mesh
+      233.7   1493.7    4354  treeRungs
+        202      202     806  craft
+      128.3   5952.3     877  coverRing
+       52.3     52.3    3879  premises/premises:roads
+         48       48     247  rocks:HOME
+         39       39     764  premises/premises:ground
+       35.3    975.3     258  propInstances
+       27.3     27.3     126  premises/premises:houses
+       22.7     22.7       4  shed:HOME
+       14.7     14.7     212  shed:HOME.2
+       14.7     14.7       2  premises/premises:animals
+          6        6       0  cloudComposite
+        5.3    138.7      25  animalFar:elk_l2
+        4.7      4.7      40  rocks:w2
+          4        4      22  lakes
+          4       20       5  animalFar:bear_l2
+          4      144      22  animalFar:doe_l2
+        3.3     29.3      17  premises/premises:life
+        3.3        4       5  premises/premises:trees
+        2.3      2.3      21  kit:static (near)
+        2.3      2.3      48  kit:sock fabrics (near)
+        2.3      2.3      17  kit:sock masts (near)
+          2        2      30  kit:static
+          2        2      41  kit:sock fabrics
+          2        2      15  kit:sock masts
+          2        2      16  ground:tier
+          2        2       0  kit:approach aids
+          2      176       0  dust
+          2       20       0  premises/premises:carprints
+          2        2       0  premises/premises:carprints:traffic
+          2        2    1508  pavement:w2
+          2        2      64  pavement:HOME
+          1        1       1  PerspectiveCamera
+          1        4       0  contact:blobs
+        0.3      0.3       0  premises/premises:traffic
+        0.3      0.3       1  rocks:xw_rough
+  PASS x GROUP (draws / instances / k triangles a picture):
+        202      202     806  rt 300x150 | world  ::  craft
+        123     5947     862  rt 300x150 | world  ::  coverRing
+        104   340617    2191  water mirror | world  ::  Mesh
+        101      641    1867  water mirror | world  ::  treeRungs
+         99      639    1865  rt 300x150 | world  ::  treeRungs
+         96   298165    2163  rt 300x150 | world  ::  Mesh
+       33.7    213.7     622  shadow  ::  treeRungs
+         28       28    3846  rt 300x150 | world  ::  premises/premises:roads
+         26      695     174  rt 300x150 | world  ::  propInstances
+         23       23      33  water mirror | world  ::  premises/premises:roads
+         23       23     120  water mirror | world  ::  rocks:HOME
+         23       23     120  rt 300x150 | world  ::  rocks:HOME
+         20       20     381  water mirror | world  ::  premises/premises:ground
+         19       19     114  rt 300x150 | world  ::  premises/premises:houses
+         19       19     383  rt 300x150 | world  ::  premises/premises:ground
+         11       11       2  water mirror | world  ::  shed:HOME
+         11       11       2  rt 300x150 | world  ::  shed:HOME
+         11       11       2  rt 300x150 | world  ::  premises/premises:animals
+        9.3    280.3      84  shadow  ::  propInstances
+          8        8       0  screen | Scene  ::  Mesh
+          7        7     101  water mirror | world  ::  shed:HOME.2
+          7        7     101  rt 300x150 | world  ::  shed:HOME.2
+          6  46309.3      93  shadow  ::  Mesh
+        5.3      5.3       8  shadow  ::  premises/premises:houses
+        5.3      5.3      15  shadow  ::  coverRing
+          5        5       0  rt 150x75 | postfx  ::  Mesh
+          4      104      18  rt 300x150 | world  ::  animalFar:elk_l2
+        3.7      3.7       1  shadow  ::  premises/premises:animals
+        3.3        4       5  shadow  ::  premises/premises:trees
+          3        3       0  water mirror | Scene  ::  cloudComposite
+          3        3       4  water mirror | world  ::  premises/premises:houses
+          3       15       3  rt 300x150 | world  ::  animalFar:bear_l2
+          3      108      17  rt 300x150 | world  ::  animalFar:doe_l2
+          3       29      15  rt 300x150 | world  ::  premises/premises:life
+          3        3      11  rt 300x150 | world  ::  lakes
+          3        3       0  rt 300x150 | world  ::  cloudComposite
+          2        2       0  rt 150x75 | Scene  ::  Mesh
+          2        2      19  water mirror | world  ::  rocks:w2
+          2        2      19  rt 300x150 | world  ::  rocks:w2
+          2        2    1508  rt 300x150 | world  ::  pavement:w2
+  GROUP / CHILD (draws / instances / k triangles a picture):
+        235 685120.3    4447  Mesh / Mesh
+      233.7   1493.7    4354  treeRungs / Mesh
+        202      202     806  craft / Group
+         97     5921     809  coverRing / Group
+         48       48     247  rocks:HOME / Group
+         39       39     764  premises/premises:ground / premises:patch
+       23.3     23.3      56  premises/premises:roads / roads:batches
+       22.7     22.7       4  shed:HOME / shell:coarse
+       15.3     15.3      12  premises/premises:roads / poles:r2
+       14.7     14.7     212  shed:HOME.2 / shell:coarse
+       14.7     14.7       2  premises/premises:animals / animals
+       12.7     12.7      13  coverRing / cover:debris
+       10.7     10.7       7  premises/premises:roads / poles:r39
+       10.7     10.7      32  coverRing / cover:shrub
+          8        8       8  premises/premises:houses / houses:hlod
+          8        8      22  coverRing / cover:rock
+        5.3    138.7      25  animalFar:elk_l2 / animalFar:elk_l2
+        4.7      4.7      40  rocks:w2 / Group
+          4       20       5  animalFar:bear_l2 / animalFar:bear_l2
+          4      144      22  animalFar:doe_l2 / animalFar:doe_l2
+        3.3        4       5  premises/premises:trees / trees:cell
+        2.7      2.7       0  premises/premises:houses / prop:auto_hatch_red
+        2.7      2.7      47  premises/premises:houses / parkedAt:list:1
+        2.7      2.7      47  premises/premises:houses / parkedAt:list:50
+        2.3      2.3      21  kit:static (near) / kit:static (near)
+        2.3      2.3      48  kit:sock fabrics (near) / kit:sock fabrics (near)
+        2.3      2.3      17  kit:sock masts (near) / kit:sock masts (near)
+          2        2       0  cloudComposite / cloudComposite
+          2        2       0  cloudComposite / cloudUnder
+          2        2       0  cloudComposite / cloudOver
+          2        2      30  kit:static / kit:static
+          2        2      41  kit:sock fabrics / kit:sock fabrics
+          2        2      15  kit:sock masts / kit:sock masts
+          2        2      21  lakes / lakes:under
+          2        2      16  ground:tier / ground:tier
+          2        2       0  kit:approach aids / kit:approach aids
+          2      176       0  dust / dust
+          2       20       0  premises/premises:carprints / premises:carprints
+          2        2       0  premises/premises:carprints:traffic / premises:carprints:traffic
+          2        2       1  lakes / lakes
+  BY PROGRAM OWNER (draws / instances / k triangles a picture):
+        233     3095    4504  forest / tree library
+        157      157     565  aircraft / skin
+        113 684816.3    1370  forest / impostors
+         89       89    3001  terrain / island ground
+         88     4130      84  cover / ring
+         56      942     216  props / prop library
+         50       50     279  terrain / strip stones
+         41       41     781  terrain / premises patch
+         39       39      12  town / houses
+       37.7    381.7     159  MeshDepthMaterial
+       33.7    213.7     622  forest / near trees
+         21       21      26  aircraft / lights
+         20       20       3  town / hangars
+         14       14      71  town / power lines
+         12       12     185  town / derelict hangar
+         11       11       0  post / bloom
+          9        9       0  sky / clouds
+          8      190      92  pavement / runway lights
+          7        7     105  aircraft / characters
+          7        7    5375  pavement / runways and aprons
+          7        7       0  sky / glare
+          6        6      19  aircraft / model
+          6        6       7  aircraft / glass
+          5        5     108  fleet / parked aircraft
+          4        4       2  sky / atmosphere
+          4        4      17  town / hangar shell
+          4        4      82  world / runway kit
+          4        4      29  world / plain lambert
+          4       22       0  town / car prints
+          4        4      32  water / sea
+          4        4       5  aircraft / propeller
+          3        3       0  town / far lod
+          3       29      15  town / life
+          3        3       0  post / sun rays
+          2        2      21  water / lakes
+          2      176       0  fx / dust
+          2        2       7  scenery / alpine rocks
+          1        1      80  aircraft / instrument panel
+          1        4       0  fx / contact shadow
+          1        1       0  post / AA resolve
+02:10:31 note: stand: NOT WHOLE {"crashed":false,"broken":null,"wCrashed":false,"wBroken":null,"dmg":{"br":[]}}
+02:10:31 note: pressed Fly the circuit
+02:10:31 note: roll100: NOT WHOLE {"crashed":false,"broken":null,"wCrashed":false,"wBroken":null,"dmg":{"br":[]}}
+DRAWCENSUS_JSON {"tool":"draw_census","spawn":"HOME","preset":"gamer","build":"builds/candidates/dc3_2026-10.json","size":[5120,1384],"frames":3,"query":"","views":{"stand":{"cg":[216.55253081482292,31.05388988806168,670.9153186631105],"whole":{"crashed":false,"broken":null,"wCrashed":false,"wBroken":null,"dmg":{"br":[]}},"info":[{"calls":7,"tris":14},{"calls":7,"tris":14},{"calls":7,"tris":14}],"tables":{"pass":{"rt 192x108 | Scene":{"draws":1,"inst":1,"tris":2},"rt 2048x546 | Scene":{"draws":1,"inst":1,"tris":2},"rt 2048x2048 | Scene":{"draws":14.7,"inst":99383.7,"tris":198767},"water mirror | Scene":{"draws":4,"inst":4,"tris":1222},"rt 150x75 | Scene":{"draws":2,"inst":2,"tris":4},"water mirror | world":{"draws":325,"inst":341593,"tris":5215222},"cloudHistory1 | Scene":{"draws":0.7,"inst":0.7,"tris":1},"shadow":{"draws":80,"inst":45673.3,"tris":986945},"rt 300x150 | world":{"draws":739,"inst":313479,"tris":14288735},"screen | Scene":{"draws":8,"inst":8,"tris":16},"rt 150x75 | postfx":{"draws":5,"inst":5,"tris":10},"screen | postfx":{"draws":2,"inst":2,"tris":4},"rt 75x37 | postfx":{"draws":2,"inst":2,"tris":4},"rt 37x18 | postfx":{"draws":2,"inst":2,"tris":4},"rt 18x9 | postfx":{"draws":2,"inst":2,"tris":4},"rt 9x4 | postfx":{"draws":1,"inst":1,"tris":2},"rt 64x36 | postfx":{"draws":1,"inst":1,"tris":2},"cloudHistory0 | Scene":{"draws":0.3,"inst":0.3,"tris":1}},"group":{"Mesh":{"draws":262.3,"inst":788221,"tris":4676092},"cloudComposite":{"draws":6,"inst":6,"tris":12},"premises/premises:roads":{"draws":47.3,"inst":47.3,"tris":3874741},"kit:static (near)":{"draws":2.3,"inst":2.3,"tris":20739},"kit:static":{"draws":2,"inst":2,"tris":30472},"shed:HOME":{"draws":20.7,"inst":20.7,"tris":3580},"kit:sock fabrics (near)":{"draws":2.3,"inst":2.3,"tris":48029},"kit:sock fabrics":{"draws":2,"inst":2,"tris":41168},"kit:sock masts (near)":{"draws":2.3,"inst":2.3,"tris":17071},"kit:sock masts":{"draws":2,"inst":2,"tris":14632},"shed:HOME.2":{"draws":14.7,"inst":14.7,"tris":211681},"rocks:HOME":{"draws":52,"inst":52,"tris":252796},"rocks:w2":{"draws":16.7,"inst":16.7,"tris":91833},"treeRungs":{"draws":261.3,"inst":2002,"tris":5216734},"premises/premises:houses":{"draws":30.3,"inst":30.3,"tris":125795},"lakes":{"draws":4,"inst":4,"tris":21720},"ground:tier":{"draws":2,"inst":2,"tris":16384},"premises/premises:ground":{"draws":39,"inst":39,"tris":748144},"kit:approach aids":{"draws":2,"inst":2,"tris":32},"premises/premises:carprints":{"draws":2,"inst":20,"tris":40},"premises/premises:carprints:traffic":{"draws":2,"inst":2,"tris":4},"propInstances":{"draws":34,"inst":948,"tris":247943},"premises/premises:trees":{"draws":3,"inst":3.7,"tris":4568},"premises/premises:traffic":{"draws":1.3,"inst":1.3,"tris":264},"premises/premises:animals":{"draws":14.7,"inst":14.7,"tris":2376},"premises/premises:life":{"draws":2.3,"inst":28.3,"tris":10848},"coverRing":{"draws":138.3,"inst":8158.3,"tris":2580876},"rocks:xw_rough":{"draws":0.3,"inst":0.3,"tris":1157},"animalFar:bear_l2":{"draws":4,"inst":20,"tris":4500},"animalFar:elk_l2":{"draws":5.3,"inst":138.7,"tris":24509},"animalFar:doe_l2":{"draws":4,"inst":144,"tris":22464},"PerspectiveCamera":{"draws":1,"inst":1,"tris":1216},"craft":{"draws":202,"inst":202,"tris":806314},"pavement:HOME":{"draws":2,"inst":2,"tris":63756},"pavement:w2":{"draws":2,"inst":2,"tris":1508450},"contact:blobs":{"draws":1,"inst":4,"tris":8}},"passGroup":{"rt 192x108 | Scene  ::  Mesh":{"draws":1,"inst":1,"tris":2},"rt 2048x546 | Scene  ::  Mesh":{"draws":1,"inst":1,"tris":2},"rt 2048x2048 | Scene  ::  Mesh":{"draws":14.7,"inst":99383.7,"tris":198767},"water mirror | Scene  ::  Mesh":{"draws":1,"inst":1,"tris":1216},"rt 150x75 | Scene  ::  Mesh":{"draws":2,"inst":2,"tris":4},"water mirror | Scene  ::  cloudComposite":{"draws":3,"inst":3,"tris":6},"water mirror | world  ::  premises/premises:roads":{"draws":21,"inst":21,"tris":32596},"water mirror | world  ::  kit:static (near)":{"draws":1,"inst":1,"tris":8888},"water mirror | world  ::  kit:static":{"draws":1,"inst":1,"tris":15236},"water mirror | world  ::  shed:HOME":{"draws":9,"inst":9,"tris":1659},"water mirror | world  ::  kit:sock fabrics (near)":{"draws":1,"inst":1,"tris":20584},"water mirror | world  ::  kit:sock fabrics":{"draws":1,"inst":1,"tris":20584},"water mirror | world  ::  kit:sock masts (near)":{"draws":1,"inst":1,"tris":7316},"water mirror | world  ::  kit:sock masts":{"draws":1,"inst":1,"tris":7316},"water mirror | world  ::  shed:HOME.2":{"draws":7,"inst":7,"tris":100842},"water mirror | world  ::  rocks:HOME":{"draws":25,"inst":25,"tris":123280},"water mirror | world  ::  rocks:w2":{"draws":8,"inst":8,"tris":45018},"water mirror | world  ::  treeRungs":{"draws":112,"inst":858,"tris":2235743},"water mirror | world  ::  Mesh":{"draws":109,"inst":340622,"tris":2200756},"water mirror | world  ::  premises/premises:houses":{"draws":3,"inst":3,"tris":3894},"water mirror | world  ::  lakes":{"draws":1,"inst":1,"tris":10352},"water mirror | world  ::  ground:tier":{"draws":1,"inst":1,"tris":8192},"water mirror | world  ::  premises/premises:ground":{"draws":20,"inst":20,"tris":372928},"water mirror | world  ::  kit:approach aids":{"draws":1,"inst":1,"tris":16},"water mirror | world  ::  premises/premises:carprints":{"draws":1,"inst":10,"tris":20},"water mirror | world  ::  premises/premises:carprints:traffic":{"draws":1,"inst":1,"tris":2},"cloudHistory1 | Scene  ::  Mesh":{"draws":0.7,"inst":0.7,"tris":1},"shadow  ::  treeRungs":{"draws":37.3,"inst":286,"tris":745248},"shadow  ::  shed:HOME":{"draws":0.7,"inst":0.7,"tris":105},"shadow  ::  propInstances":{"draws":9,"inst":265,"tris":76738},"shadow  ::  premises/premises:houses":{"draws":5.3,"inst":5.3,"tris":8180},"shadow  ::  premises/premises:trees":{"draws":3,"inst":3.7,"tris":4568},"shadow  ::  premises/premises:roads":{"draws":1.3,"inst":1.3,"tris":261},"shadow  ::  premises/premises:traffic":{"draws":0.3,"inst":0.3,"tris":66},"shadow  ::  premises/premises:animals":{"draws":3.7,"inst":3.7,"tris":594},"shadow  ::  premises/premises:life":{"draws":0.3,"inst":0.3,"tris":2172},"shadow  ::  kit:sock masts (near)":{"draws":0.3,"inst":0.3,"tris":2439},"shadow  ::  kit:sock fabrics (near)":{"draws":0.3,"inst":0.3,"tris":6861},"shadow  ::  shed:HOME.2":{"draws":0.7,"inst":0.7,"tris":9997},"shadow  ::  coverRing":{"draws":5.3,"inst":5.3,"tris":14653},"shadow  ::  rocks:w2":{"draws":0.7,"inst":0.7,"tris":1797},"shadow  ::  rocks:xw_rough":{"draws":0.3,"inst":0.3,"tris":1157},"shadow  ::  rocks:HOME":{"draws":2,"inst":2,"tris":6236},"shadow  ::  Mesh":{"draws":5.7,"inst":45021.3,"tris":90043},"shadow  ::  kit:static (near)":{"draws":0.3,"inst":0.3,"tris":2963},"shadow  ::  animalFar:bear_l2":{"draws":1,"inst":5,"tris":1125},"shadow  ::  animalFar:elk_l2":{"draws":1.3,"inst":34.7,"tris":6127},"shadow  ::  animalFar:doe_l2":{"draws":1,"inst":36,"tris":5616},"rt 300x150 | world  ::  PerspectiveCamera":{"draws":1,"inst":1,"tris":1216},"rt 300x150 | world  ::  premises/premises:roads":{"draws":25,"inst":25,"tris":3841884},"rt 300x150 | world  ::  craft":{"draws":202,"inst":202,"tris":806314},"rt 300x150 | world  ::  Mesh":{"draws":104,"inst":303165,"tris":2185254},"rt 300x150 | world  ::  kit:static (near)":{"draws":1,"inst":1,"tris":8888},"rt 300x150 | world  ::  kit:static":{"draws":1,"inst":1,"tris":15236},"rt 300x150 | world  ::  shed:HOME":{"draws":11,"inst":11,"tris":1816},"rt 300x150 | world  ::  premises/premises:traffic":{"draws":1,"inst":1,"tris":198},"rt 300x150 | world  ::  premises/premises:houses":{"draws":22,"inst":22,"tris":113721},"rt 300x150 | world  ::  animalFar:elk_l2":{"draws":4,"inst":104,"tris":18382},"rt 300x150 | world  ::  animalFar:bear_l2":{"draws":3,"inst":15,"tris":3375},"rt 300x150 | world  ::  animalFar:doe_l2":{"draws":3,"inst":108,"tris":16848},"rt 300x150 | world  ::  premises/premises:animals":{"draws":11,"inst":11,"tris":1782},"rt 300x150 | world  ::  kit:sock fabrics (near)":{"draws":1,"inst":1,"tris":20584},"rt 300x150 | world  ::  kit:sock fabrics":{"draws":1,"inst":1,"tris":20584},"rt 300x150 | world  ::  kit:sock masts (near)":{"draws":1,"inst":1,"tris":7316},"rt 300x150 | world  ::  kit:sock masts":{"draws":1,"inst":1,"tris":7316},"rt 300x150 | world  ::  shed:HOME.2":{"draws":7,"inst":7,"tris":100842},"rt 300x150 | world  ::  rocks:HOME":{"draws":25,"inst":25,"tris":123280},"rt 300x150 | world  ::  rocks:w2":{"draws":8,"inst":8,"tris":45018},"rt 300x150 | world  ::  propInstances":{"draws":25,"inst":683,"tris":171205},"rt 300x150 | world  ::  treeRungs":{"draws":112,"inst":858,"tris":2235743},"rt 300x150 | world  ::  premises/premises:life":{"draws":2,"inst":28,"tris":8676},"rt 300x150 | world  ::  coverRing":{"draws":133,"inst":8153,"tris":2566223},"rt 300x150 | world  ::  lakes":{"draws":3,"inst":3,"tris":11368},"rt 300x150 | world  ::  pavement:HOME":{"draws":2,"inst":2,"tris":63756},"rt 300x150 | world  ::  pavement:w2":{"draws":2,"inst":2,"tris":1508450},"rt 300x150 | world  ::  ground:tier":{"draws":1,"inst":1,"tris":8192},"rt 300x150 | world  ::  premises/premises:ground":{"draws":19,"inst":19,"tris":375216},"rt 300x150 | world  ::  contact:blobs":{"draws":1,"inst":4,"tris":8},"rt 300x150 | world  ::  kit:approach aids":{"draws":1,"inst":1,"tris":16},"rt 300x150 | world  ::  premises/premises:carprints:traffic":{"draws":1,"inst":1,"tris":2},"rt 300x150 | world  ::  premises/premises:carprints":{"draws":1,"inst":10,"tris":20},"rt 300x150 | world  ::  cloudComposite":{"draws":3,"inst":3,"tris":6},"screen | Scene  ::  Mesh":{"draws":8,"inst":8,"tris":16},"rt 150x75 | postfx  ::  Mesh":{"draws":5,"inst":5,"tris":10},"screen | postfx  ::  Mesh":{"draws":2,"inst":2,"tris":4},"rt 75x37 | postfx  ::  Mesh":{"draws":2,"inst":2,"tris":4},"rt 37x18 | postfx  ::  Mesh":{"draws":2,"inst":2,"tris":4},"rt 18x9 | postfx  ::  Mesh":{"draws":2,"inst":2,"tris":4},"rt 9x4 | postfx  ::  Mesh":{"draws":1,"inst":1,"tris":2},"rt 64x36 | postfx  ::  Mesh":{"draws":1,"inst":1,"tris":2},"cloudHistory0 | Scene  ::  Mesh":{"draws":0.3,"inst":0.3,"tris":1}},"child":{"Mesh / Mesh":{"draws":262.3,"inst":788221,"tris":4676092},"cloudComposite / cloudComposite":{"draws":2,"inst":2,"tris":4},"cloudComposite / cloudUnder":{"draws":2,"inst":2,"tris":4},"cloudComposite / cloudOver":{"draws":2,"inst":2,"tris":4},"premises/premises:roads / roads:batches":{"draws":23.3,"inst":23.3,"tris":56498},"premises/premises:roads / poles:r39":{"draws":10.7,"inst":10.7,"tris":6702},"premises/premises:roads / poles:r2":{"draws":10.3,"inst":10.3,"tris":8361},"kit:static (near) / kit:static (near)":{"draws":2.3,"inst":2.3,"tris":20739},"kit:static / kit:static":{"draws":2,"inst":2,"tris":30472},"shed:HOME / shell:coarse":{"draws":20.7,"inst":20.7,"tris":3580},"kit:sock fabrics (near) / kit:sock fabrics (near)":{"draws":2.3,"inst":2.3,"tris":48029},"kit:sock fabrics / kit:sock fabrics":{"draws":2,"inst":2,"tris":41168},"kit:sock masts (near) / kit:sock masts (near)":{"draws":2.3,"inst":2.3,"tris":17071},"kit:sock masts / kit:sock masts":{"draws":2,"inst":2,"tris":14632},"shed:HOME.2 / shell:coarse":{"draws":14.7,"inst":14.7,"tris":211681},"rocks:HOME / Group":{"draws":52,"inst":52,"tris":252796},"rocks:w2 / Group":{"draws":16.7,"inst":16.7,"tris":91833},"treeRungs / Mesh":{"draws":261.3,"inst":2002,"tris":5216734},"premises/premises:houses / houses:hlod":{"draws":10,"inst":10,"tris":7914},"lakes / lakes:under":{"draws":2,"inst":2,"tris":20704},"ground:tier / ground:tier":{"draws":2,"inst":2,"tris":16384},"premises/premises:ground / premises:patch":{"draws":39,"inst":39,"tris":748144},"kit:approach aids / kit:approach aids":{"draws":2,"inst":2,"tris":32},"premises/premises:carprints / premises:carprints":{"draws":2,"inst":20,"tris":40},"premises/premises:carprints:traffic / premises:carprints:traffic":{"draws":2,"inst":2,"tris":4},"propInstances / propInst:pole_b_l2#0":{"draws":1.3,"inst":414.7,"tris":92885},"propInstances / propInst:pole_a_l2#0":{"draws":1.3,"inst":226.7,"tris":49413},"propInstances / propInst:pole_c_l2#0":{"draws":1.3,"inst":225.3,"tris":58587},"propInstances / propInst:pallet_one_l1#0":{"draws":1.3,"inst":4,"tris":1600},"propInstances / propInst:pallets_stack_l2#0":{"draws":1.3,"inst":1.3,"tris":784},"propInstances / propInst:pallets_three_l2#0":{"draws":1.3,"inst":4,"tris":1600},"propInstances / propInst:cement_bags_l2#0":{"draws":1.3,"inst":1.3,"tris":532},"propInstances / propInst:jerrycan_green_l2#0":{"draws":1.3,"inst":2.7,"tris":1541},"propInstances / propInst:person_john_l2#0":{"draws":1.3,"inst":4,"tris":5000},"propInstances / propInst:tyre_l2#0":{"draws":0.3,"inst":0.3,"tris":133},"propInstances / propInst:fence_old#0":{"draws":0.3,"inst":37,"tris":19536},"propInstances / propInst:picnic_table_l2#0":{"draws":1.3,"inst":1.3,"tris":816},"propInstances / propInst:person_andrew_l2#0":{"draws":1.3,"inst":1.3,"tris":1576},"propInstances / propInst:person_andrew_l2#1":{"draws":1.3,"inst":1.3,"tris":80},"propInstances / propInst:person_andrew_l2#2":{"draws":1.3,"inst":1.3,"tris":79},"propInstances / propInst:planter_l2#0":{"draws":1.3,"inst":1.3,"tris":1048},"propInstances / propInst:chair_wood_l1#0":{"draws":1.3,"inst":1.3,"tris":532},"propInstances / propInst:chair_plastic_l1#0":{"draws":1.3,"inst":1.3,"tris":533},"propInstances / propInst:stool_wood2_l2#0":{"draws":1.3,"inst":1.3,"tris":875},"propInstances / propInst:person_koky_l2#0":{"draws":1.3,"inst":2.7,"tris":3200},"propInstances / propInst:person_charles_l2#0":{"draws":1.3,"inst":2.7,"tris":3200},"propInstances / propInst:bin_metal_l2#0":{"draws":1.3,"inst":1.3,"tris":533},"propInstances / propInst:bottle_propane_l2#0":{"draws":1.3,"inst":2.7,"tris":1067},"propInstances / propInst:bags_stack_l2#0":{"draws":1.3,"inst":2.7,"tris":1067},"propInstances / propInst:person_luke_l2#0":{"draws":1.3,"inst":1.3,"tris":1565},"propInstances / propInst:person_luke_l2#1":{"draws":1.3,"inst":1.3,"tris":80},"propInstances / propInst:person_luke_l2#2":{"draws":1.3,"inst":1.3,"tris":80},"premises/premises:houses / prop:truck_fire_small":{"draws":1.3,"inst":1.3,"tris":265},"premises/premises:houses / prop:auto_pickup_white":{"draws":1.3,"inst":1.3,"tris":267},"premises/premises:houses / prop:auto_boxtruck_white":{"draws":1.3,"inst":1.3,"tris":267},"premises/premises:houses / prop:auto_suv_blue":{"draws":1.3,"inst":1.3,"tris":267},"premises/premises:houses / prop:auto_hatch_red":{"draws":2.7,"inst":2.7,"tris":267},"premises/premises:houses / prop:auto_estate_white":{"draws":1.3,"inst":1.3,"tris":269},"premises/premises:houses / prop:auto_van_connect":{"draws":1.3,"inst":1.3,"tris":267},"premises/premises:houses / prop:auto_flatbed_unimog":{"draws":1.3,"inst":1.3,"tris":267},"premises/premises:houses / parkedAt:list:1":{"draws":2.7,"inst":2.7,"tris":47312},"premises/premises:houses / parkedAt:list:50":{"draws":2.7,"inst":2.7,"tris":47211},"premises/premises:houses / parkedAt:list:2":{"draws":1.3,"inst":1.3,"tris":20954},"premises/premises:houses / prop:auto_sedan_rusty":{"draws":0.3,"inst":0.3,"tris":66},"premises/premises:houses / prop:machine_loader_rusty":{"draws":0.3,"inst":0.3,"tris":83},"premises/premises:trees / trees:cell":{"draws":3,"inst":3.7,"tris":4568},"premises/premises:traffic / traffic:r39:0":{"draws":1.3,"inst":1.3,"tris":264},"premises/premises:animals / animals":{"draws":14.7,"inst":14.7,"tris":2376},"premises/premises:life / life:pieces:cast":{"draws":1.3,"inst":1.3,"tris":8688},"coverRing / cover:shrub":{"draws":10.7,"inst":10.7,"tris":32169},"coverRing / cover:rock":{"draws":8,"inst":8,"tris":22173},"coverRing / cover:debris":{"draws":12.7,"inst":12.7,"tris":13413},"rocks:xw_rough / Group":{"draws":0.3,"inst":0.3,"tris":1157},"animalFar:bear_l2 / animalFar:bear_l2":{"draws":4,"inst":20,"tris":4500},"animalFar:elk_l2 / animalFar:elk_l2":{"draws":5.3,"inst":138.7,"tris":24509},"animalFar:doe_l2 / animalFar:doe_l2":{"draws":4,"inst":144,"tris":22464},"PerspectiveCamera / Mesh":{"draws":1,"inst":1,"tris":1216},"craft / Group":{"draws":202,"inst":202,"tris":806314},"coverRing / Group":{"draws":107,"inst":8127,"tris":2513120},"premises/premises:life / life:beacons":{"draws":1,"inst":27,"tris":2160},"pavement:HOME / pavement:under":{"draws":1,"inst":1,"tris":10808},"pavement:w2 / pavement:under":{"draws":1,"inst":1,"tris":1168},"lakes / lakes":{"draws":2,"inst":2,"tris":1016},"pavement:HOME / pavement:HOME":{"draws":1,"inst":1,"tris":52948},"pavement:w2 / pavement:w2":{"draws":1,"inst":1,"tris":1507282},"premises/premises:roads / pave:merged":{"draws":2,"inst":2,"tris":69684},"premises/premises:roads / road:merged":{"draws":1,"inst":1,"tris":3733496},"contact:blobs / contact:blobs":{"draws":1,"inst":4,"tris":8},"premises/premises:houses / Group":{"draws":1,"inst":1,"tris":120}},"owner":{"sky / atmosphere":{"draws":4,"inst":4,"tris":2436},"forest / impostors":{"draws":129.3,"inst":787906,"tris":1575812},"sky / clouds":{"draws":9,"inst":9,"tris":18},"town / houses":{"draws":37,"inst":37,"tris":11332},"pavement / runway lights":{"draws":8,"inst":190,"tris":92440},"town / hangars":{"draws":18,"inst":18,"tris":2891},"town / hangar shell":{"draws":4,"inst":4,"tris":16964},"town / power lines":{"draws":13,"inst":13,"tris":67664},"world / runway kit":{"draws":4,"inst":4,"tris":82336},"world / plain lambert":{"draws":4,"inst":4,"tris":29264},"town / derelict hangar":{"draws":12,"inst":12,"tris":185304},"terrain / strip stones":{"draws":66,"inst":66,"tris":336596},"forest / tree library":{"draws":250,"inst":3165,"tris":6936585},"town / far lod":{"draws":3,"inst":3,"tris":336},"water / lakes":{"draws":2,"inst":2,"tris":20704},"terrain / premises patch":{"draws":41,"inst":41,"tris":764528},"terrain / island ground":{"draws":100,"inst":100,"tris":3023872},"town / car prints":{"draws":4,"inst":22,"tris":44},"forest / near trees":{"draws":37.3,"inst":286,"tris":745248},"MeshDepthMaterial":{"draws":37,"inst":366,"tris":151655},"aircraft / characters":{"draws":7,"inst":7,"tris":104828},"props / prop library":{"draws":56,"inst":931,"tris":213391},"town / big buildings":{"draws":1,"inst":1,"tris":2},"fleet / parked aircraft":{"draws":5,"inst":5,"tris":107980},"town / life":{"draws":2,"inst":28,"tris":8676},"cover / ring":{"draws":105,"inst":6702,"tris":94308},"scenery / alpine rocks":{"draws":2,"inst":2,"tris":6816},"aircraft / skin":{"draws":157,"inst":157,"tris":565266},"aircraft / model":{"draws":6,"inst":6,"tris":18976},"aircraft / lights":{"draws":21,"inst":21,"tris":26182},"aircraft / instrument panel":{"draws":1,"inst":1,"tris":79950},"pavement / runways and aprons":{"draws":7,"inst":7,"tris":5375386},"water / sea":{"draws":4,"inst":4,"tris":31992},"fx / contact shadow":{"draws":1,"inst":4,"tris":8},"aircraft / glass":{"draws":6,"inst":6,"tris":6504},"aircraft / propeller":{"draws":4,"inst":4,"tris":4608},"post / AA resolve":{"draws":1,"inst":1,"tris":2},"post / sun rays":{"draws":3,"inst":3,"tris":6},"post / bloom":{"draws":11,"inst":11,"tris":22},"post / frame catcher":{"draws":1,"inst":1,"tris":2},"sky / glare":{"draws":7,"inst":7,"tris":14}}},"drawsPerPicture":1190.7},"roll100":{"cg":[140.236121474118,31.528171863122378,604.0061790932408],"whole":{"crashed":false,"broken":null,"wCrashed":false,"wBroken":null,"dmg":{"br":[]}},"info":[{"calls":7,"tris":14},{"calls":7,"tris":14},{"calls":7,"tris":14}],"tables":{"pass":{"rt 192x108 | Scene":{"draws":1,"inst":1,"tris":2},"rt 2048x546 | Scene":{"draws":1,"inst":1,"tris":2},"water mirror | Scene":{"draws":4,"inst":4,"tris":1222},"rt 150x75 | Scene":{"draws":2,"inst":2,"tris":4},"water mirror | world":{"draws":306,"inst":341455,"tris":4815658},"cloudHistory0 | Scene":{"draws":0.7,"inst":0.7,"tris":1},"rt 300x150 | world":{"draws":702,"inst":306146,"tris":12184962},"screen | Scene":{"draws":8,"inst":8,"tris":16},"rt 150x75 | postfx":{"draws":5,"inst":5,"tris":10},"screen | postfx":{"draws":2,"inst":2,"tris":4},"rt 75x37 | postfx":{"draws":2,"inst":2,"tris":4},"rt 37x18 | postfx":{"draws":2,"inst":2,"tris":4},"rt 18x9 | postfx":{"draws":2,"inst":2,"tris":4},"rt 9x4 | postfx":{"draws":1,"inst":1,"tris":2},"rt 64x36 | postfx":{"draws":1,"inst":1,"tris":2},"cloudHistory1 | Scene":{"draws":0.3,"inst":0.3,"tris":1},"shadow":{"draws":77.3,"inst":46904.7,"tris":874094}},"group":{"Mesh":{"draws":235,"inst":685120.3,"tris":4447385},"cloudComposite":{"draws":6,"inst":6,"tris":12},"premises/premises:roads":{"draws":52.3,"inst":52.3,"tris":3878845},"kit:static (near)":{"draws":2.3,"inst":2.3,"tris":20739},"kit:static":{"draws":2,"inst":2,"tris":30472},"shed:HOME":{"draws":22.7,"inst":22.7,"tris":3737},"kit:sock fabrics (near)":{"draws":2.3,"inst":2.3,"tris":48029},"kit:sock fabrics":{"draws":2,"inst":2,"tris":41168},"kit:sock masts (near)":{"draws":2.3,"inst":2.3,"tris":17071},"kit:sock masts":{"draws":2,"inst":2,"tris":14632},"shed:HOME.2":{"draws":14.7,"inst":14.7,"tris":211681},"rocks:w2":{"draws":4.7,"inst":4.7,"tris":39967},"rocks:HOME":{"draws":48,"inst":48,"tris":246810},"treeRungs":{"draws":233.7,"inst":1493.7,"tris":4354495},"premises/premises:houses":{"draws":27.3,"inst":27.3,"tris":125615},"lakes":{"draws":4,"inst":4,"tris":21720},"ground:tier":{"draws":2,"inst":2,"tris":16384},"premises/premises:ground":{"draws":39,"inst":39,"tris":764208},"kit:approach aids":{"draws":2,"inst":2,"tris":32},"dust":{"draws":2,"inst":176,"tris":352},"premises/premises:carprints":{"draws":2,"inst":20,"tris":40},"premises/premises:carprints:traffic":{"draws":2,"inst":2,"tris":4},"PerspectiveCamera":{"draws":1,"inst":1,"tris":1216},"craft":{"draws":202,"inst":202,"tris":806314},"animalFar:elk_l2":{"draws":5.3,"inst":138.7,"tris":24509},"animalFar:bear_l2":{"draws":4,"inst":20,"tris":4500},"animalFar:doe_l2":{"draws":4,"inst":144,"tris":22464},"premises/premises:animals":{"draws":14.7,"inst":14.7,"tris":2376},"propInstances":{"draws":35.3,"inst":975.3,"tris":258207},"premises/premises:life":{"draws":3.3,"inst":29.3,"tris":17364},"coverRing":{"draws":128.3,"inst":5952.3,"tris":877140},"pavement:w2":{"draws":2,"inst":2,"tris":1508450},"pavement:HOME":{"draws":2,"inst":2,"tris":63756},"contact:blobs":{"draws":1,"inst":4,"tris":8},"premises/premises:trees":{"draws":3.3,"inst":4,"tris":5068},"premises/premises:traffic":{"draws":0.3,"inst":0.3,"tris":66},"rocks:xw_rough":{"draws":0.3,"inst":0.3,"tris":1157}},"passGroup":{"rt 192x108 | Scene  ::  Mesh":{"draws":1,"inst":1,"tris":2},"rt 2048x546 | Scene  ::  Mesh":{"draws":1,"inst":1,"tris":2},"water mirror | Scene  ::  Mesh":{"draws":1,"inst":1,"tris":1216},"rt 150x75 | Scene  ::  Mesh":{"draws":2,"inst":2,"tris":4},"water mirror | Scene  ::  cloudComposite":{"draws":3,"inst":3,"tris":6},"water mirror | world  ::  premises/premises:roads":{"draws":23,"inst":23,"tris":32776},"water mirror | world  ::  kit:static (near)":{"draws":1,"inst":1,"tris":8888},"water mirror | world  ::  kit:static":{"draws":1,"inst":1,"tris":15236},"water mirror | world  ::  shed:HOME":{"draws":11,"inst":11,"tris":1816},"water mirror | world  ::  kit:sock fabrics (near)":{"draws":1,"inst":1,"tris":20584},"water mirror | world  ::  kit:sock fabrics":{"draws":1,"inst":1,"tris":20584},"water mirror | world  ::  kit:sock masts (near)":{"draws":1,"inst":1,"tris":7316},"water mirror | world  ::  kit:sock masts":{"draws":1,"inst":1,"tris":7316},"water mirror | world  ::  shed:HOME.2":{"draws":7,"inst":7,"tris":100842},"water mirror | world  ::  rocks:w2":{"draws":2,"inst":2,"tris":19085},"water mirror | world  ::  rocks:HOME":{"draws":23,"inst":23,"tris":120287},"water mirror | world  ::  treeRungs":{"draws":101,"inst":641,"tris":1866800},"water mirror | world  ::  Mesh":{"draws":104,"inst":340617,"tris":2190516},"water mirror | world  ::  premises/premises:houses":{"draws":3,"inst":3,"tris":3894},"water mirror | world  ::  lakes":{"draws":1,"inst":1,"tris":10352},"water mirror | world  ::  ground:tier":{"draws":1,"inst":1,"tris":8192},"water mirror | world  ::  premises/premises:ground":{"draws":20,"inst":20,"tris":380960},"water mirror | world  ::  kit:approach aids":{"draws":1,"inst":1,"tris":16},"water mirror | world  ::  dust":{"draws":1,"inst":88,"tris":176},"water mirror | world  ::  premises/premises:carprints":{"draws":1,"inst":10,"tris":20},"water mirror | world  ::  premises/premises:carprints:traffic":{"draws":1,"inst":1,"tris":2},"cloudHistory0 | Scene  ::  Mesh":{"draws":0.7,"inst":0.7,"tris":1},"rt 300x150 | world  ::  PerspectiveCamera":{"draws":1,"inst":1,"tris":1216},"rt 300x150 | world  ::  premises/premises:roads":{"draws":28,"inst":28,"tris":3845808},"rt 300x150 | world  ::  craft":{"draws":202,"inst":202,"tris":806314},"rt 300x150 | world  ::  Mesh":{"draws":96,"inst":298165,"tris":2162978},"rt 300x150 | world  ::  kit:static (near)":{"draws":1,"inst":1,"tris":8888},"rt 300x150 | world  ::  kit:static":{"draws":1,"inst":1,"tris":15236},"rt 300x150 | world  ::  shed:HOME":{"draws":11,"inst":11,"tris":1816},"rt 300x150 | world  ::  premises/premises:houses":{"draws":19,"inst":19,"tris":113541},"rt 300x150 | world  ::  animalFar:elk_l2":{"draws":4,"inst":104,"tris":18382},"rt 300x150 | world  ::  animalFar:bear_l2":{"draws":3,"inst":15,"tris":3375},"rt 300x150 | world  ::  animalFar:doe_l2":{"draws":3,"inst":108,"tris":16848},"rt 300x150 | world  ::  premises/premises:animals":{"draws":11,"inst":11,"tris":1782},"rt 300x150 | world  ::  kit:sock fabrics (near)":{"draws":1,"inst":1,"tris":20584},"rt 300x150 | world  ::  kit:sock fabrics":{"draws":1,"inst":1,"tris":20584},"rt 300x150 | world  ::  kit:sock masts (near)":{"draws":1,"inst":1,"tris":7316},"rt 300x150 | world  ::  kit:sock masts":{"draws":1,"inst":1,"tris":7316},"rt 300x150 | world  ::  shed:HOME.2":{"draws":7,"inst":7,"tris":100842},"rt 300x150 | world  ::  rocks:w2":{"draws":2,"inst":2,"tris":19085},"rt 300x150 | world  ::  rocks:HOME":{"draws":23,"inst":23,"tris":120287},"rt 300x150 | world  ::  propInstances":{"draws":26,"inst":695,"tris":174415},"rt 300x150 | world  ::  treeRungs":{"draws":99,"inst":639,"tris":1865428},"rt 300x150 | world  ::  premises/premises:life":{"draws":3,"inst":29,"tris":15192},"rt 300x150 | world  ::  coverRing":{"draws":123,"inst":5947,"tris":862487},"rt 300x150 | world  ::  lakes":{"draws":3,"inst":3,"tris":11368},"rt 300x150 | world  ::  pavement:w2":{"draws":2,"inst":2,"tris":1508450},"rt 300x150 | world  ::  pavement:HOME":{"draws":2,"inst":2,"tris":63756},"rt 300x150 | world  ::  ground:tier":{"draws":1,"inst":1,"tris":8192},"rt 300x150 | world  ::  premises/premises:ground":{"draws":19,"inst":19,"tris":383248},"rt 300x150 | world  ::  dust":{"draws":1,"inst":88,"tris":176},"rt 300x150 | world  ::  contact:blobs":{"draws":1,"inst":4,"tris":8},"rt 300x150 | world  ::  kit:approach aids":{"draws":1,"inst":1,"tris":16},"rt 300x150 | world  ::  premises/premises:carprints:traffic":{"draws":1,"inst":1,"tris":2},"rt 300x150 | world  ::  premises/premises:carprints":{"draws":1,"inst":10,"tris":20},"rt 300x150 | world  ::  cloudComposite":{"draws":3,"inst":3,"tris":6},"screen | Scene  ::  Mesh":{"draws":8,"inst":8,"tris":16},"rt 150x75 | postfx  ::  Mesh":{"draws":5,"inst":5,"tris":10},"screen | postfx  ::  Mesh":{"draws":2,"inst":2,"tris":4},"rt 75x37 | postfx  ::  Mesh":{"draws":2,"inst":2,"tris":4},"rt 37x18 | postfx  ::  Mesh":{"draws":2,"inst":2,"tris":4},"rt 18x9 | postfx  ::  Mesh":{"draws":2,"inst":2,"tris":4},"rt 9x4 | postfx  ::  Mesh":{"draws":1,"inst":1,"tris":2},"rt 64x36 | postfx  ::  Mesh":{"draws":1,"inst":1,"tris":2},"cloudHistory1 | Scene  ::  Mesh":{"draws":0.3,"inst":0.3,"tris":1},"shadow  ::  treeRungs":{"draws":33.7,"inst":213.7,"tris":622267},"shadow  ::  shed:HOME":{"draws":0.7,"inst":0.7,"tris":105},"shadow  ::  propInstances":{"draws":9.3,"inst":280.3,"tris":83792},"shadow  ::  premises/premises:houses":{"draws":5.3,"inst":5.3,"tris":8180},"shadow  ::  premises/premises:trees":{"draws":3.3,"inst":4,"tris":5068},"shadow  ::  premises/premises:roads":{"draws":1.3,"inst":1.3,"tris":261},"shadow  ::  premises/premises:traffic":{"draws":0.3,"inst":0.3,"tris":66},"shadow  ::  premises/premises:animals":{"draws":3.7,"inst":3.7,"tris":594},"shadow  ::  premises/premises:life":{"draws":0.3,"inst":0.3,"tris":2172},"shadow  ::  kit:sock masts (near)":{"draws":0.3,"inst":0.3,"tris":2439},"shadow  ::  kit:sock fabrics (near)":{"draws":0.3,"inst":0.3,"tris":6861},"shadow  ::  shed:HOME.2":{"draws":0.7,"inst":0.7,"tris":9997},"shadow  ::  coverRing":{"draws":5.3,"inst":5.3,"tris":14653},"shadow  ::  rocks:w2":{"draws":0.7,"inst":0.7,"tris":1797},"shadow  ::  rocks:xw_rough":{"draws":0.3,"inst":0.3,"tris":1157},"shadow  ::  rocks:HOME":{"draws":2,"inst":2,"tris":6236},"shadow  ::  Mesh":{"draws":6,"inst":46309.3,"tris":92619},"shadow  ::  kit:static (near)":{"draws":0.3,"inst":0.3,"tris":2963},"shadow  ::  animalFar:bear_l2":{"draws":1,"inst":5,"tris":1125},"shadow  ::  animalFar:elk_l2":{"draws":1.3,"inst":34.7,"tris":6127},"shadow  ::  animalFar:doe_l2":{"draws":1,"inst":36,"tris":5616}},"child":{"Mesh / Mesh":{"draws":235,"inst":685120.3,"tris":4447385},"cloudComposite / cloudComposite":{"draws":2,"inst":2,"tris":4},"cloudComposite / cloudUnder":{"draws":2,"inst":2,"tris":4},"cloudComposite / cloudOver":{"draws":2,"inst":2,"tris":4},"premises/premises:roads / roads:batches":{"draws":23.3,"inst":23.3,"tris":56498},"premises/premises:roads / poles:r39":{"draws":10.7,"inst":10.7,"tris":6702},"premises/premises:roads / poles:r2":{"draws":15.3,"inst":15.3,"tris":12465},"kit:static (near) / kit:static (near)":{"draws":2.3,"inst":2.3,"tris":20739},"kit:static / kit:static":{"draws":2,"inst":2,"tris":30472},"shed:HOME / shell:coarse":{"draws":22.7,"inst":22.7,"tris":3737},"kit:sock fabrics (near) / kit:sock fabrics (near)":{"draws":2.3,"inst":2.3,"tris":48029},"kit:sock fabrics / kit:sock fabrics":{"draws":2,"inst":2,"tris":41168},"kit:sock masts (near) / kit:sock masts (near)":{"draws":2.3,"inst":2.3,"tris":17071},"kit:sock masts / kit:sock masts":{"draws":2,"inst":2,"tris":14632},"shed:HOME.2 / shell:coarse":{"draws":14.7,"inst":14.7,"tris":211681},"rocks:w2 / Group":{"draws":4.7,"inst":4.7,"tris":39967},"rocks:HOME / Group":{"draws":48,"inst":48,"tris":246810},"treeRungs / Mesh":{"draws":233.7,"inst":1493.7,"tris":4354495},"premises/premises:houses / houses:hlod":{"draws":8,"inst":8,"tris":7854},"lakes / lakes:under":{"draws":2,"inst":2,"tris":20704},"ground:tier / ground:tier":{"draws":2,"inst":2,"tris":16384},"premises/premises:ground / premises:patch":{"draws":39,"inst":39,"tris":764208},"kit:approach aids / kit:approach aids":{"draws":2,"inst":2,"tris":32},"dust / dust":{"draws":2,"inst":176,"tris":352},"premises/premises:carprints / premises:carprints":{"draws":2,"inst":20,"tris":40},"premises/premises:carprints:traffic / premises:carprints:traffic":{"draws":2,"inst":2,"tris":4},"PerspectiveCamera / Mesh":{"draws":1,"inst":1,"tris":1216},"craft / Group":{"draws":202,"inst":202,"tris":806314},"premises/premises:houses / prop:auto_estate_white":{"draws":1.3,"inst":1.3,"tris":269},"premises/premises:houses / prop:auto_suv_blue":{"draws":1.3,"inst":1.3,"tris":267},"premises/premises:houses / prop:auto_pickup_white":{"draws":1.3,"inst":1.3,"tris":267},"premises/premises:houses / prop:auto_van_connect":{"draws":1.3,"inst":1.3,"tris":267},"premises/premises:houses / prop:auto_flatbed_unimog":{"draws":1.3,"inst":1.3,"tris":267},"premises/premises:houses / prop:auto_boxtruck_white":{"draws":1.3,"inst":1.3,"tris":267},"premises/premises:houses / prop:auto_hatch_red":{"draws":2.7,"inst":2.7,"tris":267},"animalFar:elk_l2 / animalFar:elk_l2":{"draws":5.3,"inst":138.7,"tris":24509},"animalFar:bear_l2 / animalFar:bear_l2":{"draws":4,"inst":20,"tris":4500},"animalFar:doe_l2 / animalFar:doe_l2":{"draws":4,"inst":144,"tris":22464},"premises/premises:animals / animals":{"draws":14.7,"inst":14.7,"tris":2376},"propInstances / propInst:pole_b_l2#0":{"draws":1.3,"inst":420,"tris":94080},"propInstances / propInst:pole_a_l2#0":{"draws":1.3,"inst":230.7,"tris":50285},"propInstances / propInst:pole_c_l2#0":{"draws":1.3,"inst":229.3,"tris":59627},"propInstances / propInst:bags_stack_l2#0":{"draws":1.3,"inst":2.7,"tris":1067},"propInstances / propInst:picnic_table_l2#0":{"draws":1.3,"inst":1.3,"tris":816},"propInstances / propInst:person_andrew_l2#1":{"draws":1.3,"inst":1.3,"tris":80},"propInstances / propInst:planter_l2#0":{"draws":1.3,"inst":1.3,"tris":1048},"propInstances / propInst:chair_wood_l1#0":{"draws":1.3,"inst":1.3,"tris":532},"propInstances / propInst:jerrycan_l2#0":{"draws":1.3,"inst":2.7,"tris":1173},"propInstances / propInst:bin_metal_l2#0":{"draws":1.3,"inst":1.3,"tris":533},"propInstances / propInst:person_luke_l2#1":{"draws":1.3,"inst":1.3,"tris":80},"propInstances / propInst:bottle_propane_l2#0":{"draws":1.3,"inst":2.7,"tris":1067},"propInstances / propInst:cement_bags_l2#0":{"draws":1.3,"inst":1.3,"tris":532},"premises/premises:houses / prop:truck_fire_small":{"draws":1.3,"inst":1.3,"tris":265},"propInstances / propInst:pallets_three_l2#0":{"draws":1.3,"inst":4,"tris":1600},"propInstances / propInst:pallet_one_l1#0":{"draws":1.3,"inst":4,"tris":1600},"propInstances / propInst:pallets_stack_l2#0":{"draws":1.3,"inst":1.3,"tris":784},"propInstances / propInst:chair_plastic_l1#0":{"draws":1.3,"inst":1.3,"tris":533},"propInstances / propInst:stool_wood2_l2#0":{"draws":1.3,"inst":1.3,"tris":875},"propInstances / propInst:jerrycan_green_l2#0":{"draws":1.3,"inst":2.7,"tris":1541},"propInstances / propInst:person_john_l2#0":{"draws":1.3,"inst":4,"tris":5000},"propInstances / propInst:person_charles_l2#0":{"draws":1.3,"inst":2.7,"tris":3200},"propInstances / propInst:person_andrew_l2#0":{"draws":1.3,"inst":1.3,"tris":1576},"propInstances / propInst:person_koky_l2#0":{"draws":1.3,"inst":2.7,"tris":3200},"propInstances / propInst:person_andrew_l2#2":{"draws":1.3,"inst":1.3,"tris":79},"propInstances / propInst:person_luke_l2#0":{"draws":1.3,"inst":1.3,"tris":1565},"propInstances / propInst:person_luke_l2#2":{"draws":1.3,"inst":1.3,"tris":80},"premises/premises:houses / parkedAt:list:1":{"draws":2.7,"inst":2.7,"tris":47312},"premises/premises:houses / parkedAt:list:50":{"draws":2.7,"inst":2.7,"tris":47211},"premises/premises:houses / parkedAt:list:2":{"draws":1.3,"inst":1.3,"tris":20954},"premises/premises:life / life:pieces:cast":{"draws":1.3,"inst":1.3,"tris":8688},"premises/premises:life / life:pieces":{"draws":1,"inst":1,"tris":6516},"coverRing / cover:shrub":{"draws":10.7,"inst":10.7,"tris":32169},"coverRing / Group":{"draws":97,"inst":5921,"tris":809384},"coverRing / cover:rock":{"draws":8,"inst":8,"tris":22173},"coverRing / cover:debris":{"draws":12.7,"inst":12.7,"tris":13413},"premises/premises:life / life:beacons":{"draws":1,"inst":27,"tris":2160},"pavement:w2 / pavement:under":{"draws":1,"inst":1,"tris":1168},"pavement:HOME / pavement:under":{"draws":1,"inst":1,"tris":10808},"lakes / lakes":{"draws":2,"inst":2,"tris":1016},"pavement:HOME / pavement:HOME":{"draws":1,"inst":1,"tris":52948},"pavement:w2 / pavement:w2":{"draws":1,"inst":1,"tris":1507282},"premises/premises:roads / pave:merged":{"draws":2,"inst":2,"tris":69684},"premises/premises:roads / road:merged":{"draws":1,"inst":1,"tris":3733496},"contact:blobs / contact:blobs":{"draws":1,"inst":4,"tris":8},"propInstances / propInst:tyre_l2#0":{"draws":0.3,"inst":0.3,"tris":133},"propInstances / propInst:fence_old#0":{"draws":0.3,"inst":48.3,"tris":25520},"premises/premises:houses / prop:auto_sedan_rusty":{"draws":0.3,"inst":0.3,"tris":66},"premises/premises:houses / prop:machine_loader_rusty":{"draws":0.3,"inst":0.3,"tris":83},"premises/premises:trees / trees:cell":{"draws":3.3,"inst":4,"tris":5068},"premises/premises:traffic / traffic:r39:0":{"draws":0.3,"inst":0.3,"tris":66},"rocks:xw_rough / Group":{"draws":0.3,"inst":0.3,"tris":1157}},"owner":{"sky / atmosphere":{"draws":4,"inst":4,"tris":2436},"sky / clouds":{"draws":9,"inst":9,"tris":18},"town / houses":{"draws":39,"inst":39,"tris":11514},"pavement / runway lights":{"draws":8,"inst":190,"tris":92440},"town / hangars":{"draws":20,"inst":20,"tris":3048},"town / hangar shell":{"draws":4,"inst":4,"tris":16964},"town / power lines":{"draws":14,"inst":14,"tris":71408},"world / runway kit":{"draws":4,"inst":4,"tris":82336},"world / plain lambert":{"draws":4,"inst":4,"tris":29264},"town / derelict hangar":{"draws":12,"inst":12,"tris":185304},"terrain / strip stones":{"draws":50,"inst":50,"tris":278744},"forest / tree library":{"draws":233,"inst":3095,"tris":4503527},"forest / impostors":{"draws":113,"inst":684816.3,"tris":1369633},"town / far lod":{"draws":3,"inst":3,"tris":336},"water / lakes":{"draws":2,"inst":2,"tris":20704},"terrain / premises patch":{"draws":41,"inst":41,"tris":780592},"terrain / island ground":{"draws":89,"inst":89,"tris":3001344},"fx / dust":{"draws":2,"inst":176,"tris":352},"town / car prints":{"draws":4,"inst":22,"tris":44},"aircraft / characters":{"draws":7,"inst":7,"tris":104828},"props / prop library":{"draws":56,"inst":942,"tris":216403},"fleet / parked aircraft":{"draws":5,"inst":5,"tris":107980},"town / life":{"draws":3,"inst":29,"tris":15192},"cover / ring":{"draws":88,"inst":4130,"tris":84372},"scenery / alpine rocks":{"draws":2,"inst":2,"tris":6816},"aircraft / skin":{"draws":157,"inst":157,"tris":565266},"aircraft / model":{"draws":6,"inst":6,"tris":18976},"aircraft / lights":{"draws":21,"inst":21,"tris":26182},"aircraft / instrument panel":{"draws":1,"inst":1,"tris":79950},"pavement / runways and aprons":{"draws":7,"inst":7,"tris":5375386},"water / sea":{"draws":4,"inst":4,"tris":31992},"fx / contact shadow":{"draws":1,"inst":4,"tris":8},"aircraft / glass":{"draws":6,"inst":6,"tris":6504},"aircraft / propeller":{"draws":4,"inst":4,"tris":4608},"post / AA resolve":{"draws":1,"inst":1,"tris":2},"post / sun rays":{"draws":3,"inst":3,"tris":6},"post / bloom":{"draws":11,"inst":11,"tris":22},"post / frame catcher":{"draws":1,"inst":1,"tris":2},"sky / glare":{"draws":7,"inst":7,"tris":14},"forest / near trees":{"draws":33.7,"inst":213.7,"tris":622267},"MeshDepthMaterial":{"draws":37.7,"inst":381.7,"tris":159208}}},"drawsPerPicture":1117.3}},"notes":["stand: NOT WHOLE {\"crashed\":false,\"broken\":null,\"wCrashed\":false,\"wBroken\":null,\"dmg\":{\"br\":[]}}","pressed Fly the circuit","roll100: NOT WHOLE {\"crashed\":false,\"broken\":null,\"wCrashed\":false,\"wBroken\":null,\"dmg\":{\"br\":[]}}"],"buildId":"f24c47152ea4","spawnAnswer":"HOME","skip":"clicked (try 0)","lineup":[216.55253081482292,31.05388988806168,670.9153186631105],"rollAt":{"moved":101,"agl":2.4,"s":67.9},"errors":["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)"]}
+02:10:31 DRAWCENSUS_OK
