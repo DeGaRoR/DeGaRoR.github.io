@@ -162,7 +162,28 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
     const p = [782, -9000], strip = [-300, -150, 0, 150, 300].map(t => [p[0] + Math.sin(-0.184) * t, p[1] + Math.cos(-0.184) * t]);
     verdict(strip.filter(q => F.waterDrawY(...q) !== null).length >= 4 && strip.every(q => !F.overWaterDraw(...q)), `The Pass: ${strip.filter(q => F.waterDrawY(...q) !== null).length} of 5 spots along the strip in a lake's box (its water ${(Wd.terrainH(...p) - F.waterDrawY(...p)).toFixed(0)} m below), none over water`);
     let lake = 0, kept = 0, dry = 0, boxes = 0; for (let j = 0; j < G.h; j += 3) for (let i = 0; i < G.w; i += 3) { const x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell; if (!quads.some(q => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1)) continue; boxes++; const o = F.overWaterDraw(x, z); if (sd(x, z) > 0) { lake++; if (o) kept++; } else if (!o) dry++; }
-    verdict(lake > 1000 && kept === lake && dry > 1000, `every spot over a lake still counts (${kept} of ${lake}); ${dry} of the boxes' ${boxes} spots are dry land and no longer do`); }
+    verdict(lake > 1000 && kept === lake && dry > 1000, `every spot over a lake still counts (${kept} of ${lake}); ${dry} of the boxes' ${boxes} spots are dry land and no longer do`);
+    // WS-731 THE MIRROR'S LEVEL WITHIN REACH (A0 28 Dec): render_world's own waterLevelFor on Jolene. The Pass (dry land in the big lake's box, its water
+    // far below) and the user's 26 Dec spot by the 306 m lake no longer take the box's level; on the drawn water the level is waterDrawY's (overlapping
+    // boxes: the level nearest the ground, said); HOME's pond with the eye 30 m outside its box gives the pond, not the sea (the eye-first rule gave 0)
+    { const sa = rw.indexOf('  const seaAt = '), sl = sa < 0 ? '' : rw.slice(sa, rw.indexOf('\n', sa) + 1);
+      const F2 = cut('lakeNearY') && cut('waterLevelFor') && sl ? new Function('lakeQuads', 'world', 'drawnLakeSD', 'seaPlaneY', cut('waterDrawY') + cut('lakeNearY') + sl + cut('waterLevelFor') + 'return { waterDrawY, waterLevelFor };')(quads, Wd, sd, 0) : null;
+      if (!F2) verdict(false, 'WS-731: waterLevelFor, lakeNearY or seaAt is missing');
+      else { const R = W.mirror.reachM, at = (q, e) => F2.waterLevelFor(e[0], e[1], q[0], q[1], R), u = [1103.85, -9010.74];
+        const passOld = strip.filter(q => F2.waterDrawY(...q) !== null).length, passNew = strip.filter(q => { const y = at(q, q); return y !== null && Math.abs(y - F2.waterDrawY(...q)) < 0.01; }).length;
+        const uOld = F2.waterDrawY(...u), uNew = at(u, u);
+        let on = 0, same = 0; const odd = []; for (let j = 0; j < G.h; j += 3) for (let i = 0; i < G.w; i += 3) { const x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell; if (!(sd(x, z) > 2) || !quads.some(q => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1)) continue;
+          on++; const a = F2.waterDrawY(x, z), b = at([x, z], [x, z]); if (a !== null && b !== null && Math.abs(a - b) < 0.01) same++; else if (odd.length < 4) odd.push([Math.round(x), Math.round(z), a, b, +Wd.terrainH(x, z).toFixed(1)]); }
+        const H = (Wd.aerodromes || []).find(a => a.id === 'HOME') || { x: 0, z: 0 }, pq = quads.filter(q => Math.abs(q.y - 28.65) < 0.6).sort((a, b) => Math.hypot((a.x0 + a.x1) / 2 - H.x, (a.z0 + a.z1) / 2 - H.z) - Math.hypot((b.x0 + b.x1) / 2 - H.x, (b.z0 + b.z1) / 2 - H.z))[0];
+        let cg = null; if (pq) for (let z = pq.z0; z <= pq.z1 && !cg; z += 4) for (let x = pq.x0; x <= pq.x1; x += 4) if (sd(x, z) > 6) { cg = [x, z]; break; }
+        const eye = cg ? [pq.x0 - 30, cg[1]] : null, pOld = eye ? F2.waterDrawY(...eye) : undefined, pNew = cg ? at(cg, eye) : undefined;
+        let sea = null; for (let x = H.x; x < H.x + 6000 && !sea; x += 25) if (Wd.terrainH(x, H.z) < -2 && !quads.some(q => x >= q.x0 && x <= q.x1 && H.z >= q.z0 && H.z <= q.z1)) sea = [x, H.z];
+        const sNew = sea ? at(sea, [sea[0] - 40, sea[1]]) : undefined;
+        verdict(W.mirror.reach === true && R >= 100 && R <= 500 && passOld >= 4 && passNew === 0 && uOld !== null && Math.abs(uOld - 306.47) > 1 && (uNew === null || Math.abs(uNew - uOld) > 1)
+          && on > 1000 && same >= on - Math.ceil(on * 0.005) && pq && cg && pNew !== null && Math.abs(pNew - pq.y) < 0.01 && (pOld === null || Math.abs(pOld - pq.y) > 1) && sea && sNew === 0
+          && /WF\.waterLevelFor && WATER\.mirror\.reach \? WF\.waterLevelFor\(camera\.position\.x, camera\.position\.z, cgM\[0\], cgM\[2\], WATER\.mirror\.reachM\)/.test(ap) && /MIR\.reach = !\/\[\?&\]mirreach=0\(\?:&\|\$\)\/\.test\(S\)/.test(fs.readFileSync(path.join(T, '..', 'src', 'viewer', 'water.js'), 'utf8')),
+          `WS-731 the mirror's level within reach (${R} m; ?mirreach=0 = before): The Pass ${passNew} of 5 strip spots take the box's level (waterDrawY: ${passOld}); the user's spot by the 306 m lake ${uNew === null ? 'none (the plane kept)' : uNew.toFixed(2)} (the box said ${uOld && uOld.toFixed(2)}); on the drawn water ${same} of ${on} spots as waterDrawY${odd.length ? ' (else: ' + JSON.stringify(odd) + ')' : ''}; HOME's pond ${pq ? pq.y.toFixed(2) : '?'} from the eye 30 m outside its box: ${pNew} (the eye first gave ${pOld}); the sea by HOME: ${sNew}`); } }
+  }
   verdict(/over: wOver/.test(ap) && /mirover=0\(\?:&\|\$\)\/\.test\([^;]*WATER\.mirror\.overBox = true/.test(ap) && W.mirror.overBox === false, 'the page hands the answer over (?mirover=0: the box, as before)'); }
 // MIRROR PARTS (A0, 20 Dec 2026): one capture over three frames. A counting renderer: each thing of the scene is drawn once and only once a capture, the
 // see-through ones and the points in the last part; the water shows a new picture only when it is whole, and never the one being drawn; every

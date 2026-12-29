@@ -325,8 +325,9 @@ function checkShader(G, splice, quiet) {
   say(rw.includes("'#include <roughnessmap_fragment>' + SP.glslRough"), "the sets' roughness spliced after roughnessmap_fragment");
   // G1521: THE PLAIN GROUND ('ground' row 'plain', potato) carries none of the splat: SP is null when SPL.api.plain(), every
   // splice of the splat's text goes through SP, the program keys ':plain', and the sets are fetched only when a step asks
-  say(rw.includes('const SP = SPL && !SPL.api.plain() ? SPL : null;') && !/SPL\.glsl(Map|Normal|Rough|Common)/.test(rw)
-      && rw.includes("(groundPlain() ? ':plain' : '')"), "the plain ground's programs carry no splat (SP null, every splice through SP, keyed ':plain')");
+  // (water 28 Dec, THE MIRROR'S PLAIN GROUND: the hook's mir - the mirror's twins - is the same plain text, keyed ':plain' as the plain state keys it)
+  say(rw.includes('const SP = SPL && !mir && !SPL.api.plain() ? SPL : null;') && !/SPL\.glsl(Map|Normal|Rough|Common)/.test(rw)
+      && rw.includes("(groundPlain() ? ':plain' : '')") && rw.includes("base) + ':plain' + (SPL && SPL.api.stripKey ? SPL.api.stripKey() : '');"), "the plain ground's programs carry no splat (SP null, every splice through SP, keyed ':plain'; the mirror's twins the same)");
   // G1531: the hook hands every ground program the SAME uniforms whatever its state (the splat's even when plain) - three r186 reuses a
   // material's cached program without the hook and keeps the LAST compile's uniforms object: a plain compile's set left a reused
   // lean program's array samplers unset (GL_INVALID_OPERATION, no ground drawn - GROUND-COST, 6 Oct)

@@ -72,6 +72,31 @@ verdict(W.hull.overBox === false, 'the new rule is the page\'s own');
   verdict(O.n === 1 && N.n === 0 && !shows([0, 5, 0], b, lake, 0), 'the aeroplane and its mirror image wholly behind the eye: the whole frame under the old rule, nothing now');
   const shore = (x, z) => z < -4, f = frame(false, [0, 4, 14], 0, -0.25, [0, 1.2, 0], shore, 0); verdict(f.n === 1 && !shore(0, 0), 'a floatplane at the shore, the CG over land and the nose over water: drawn');
 }
+{ // 6. THE HULL'S OWN LIST (A0 28 Dec, the aeroplane's own capture cut: matrices reused; ?hullmat=0 = before): the capture draws from the aeroplane and the
+  // lights with the scene's walk off, the aeroplane and the lights walked here as the scene's walk would. A scene whose matrices are all a frame stale (the
+  // aeroplane, a wing, the sun, its target, the land moved since the last walk): the same matrices drawn, the same meshes, the land not walked, the scene put back
+  const H = W.hull, sc = new THREE.Scene(), cr = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(8, 2.4, 11)), wing = new THREE.Mesh(new THREE.BoxGeometry(10, 0.2, 1.5));
+  const land = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1)), sun = new THREE.DirectionalLight(0xffffff, 1), tg = new THREE.Object3D(), amb = new THREE.AmbientLight(0x404040);
+  cr.name = 'craft'; body.name = 'body'; wing.name = 'wing'; land.name = 'land'; sun.name = 'sun'; tg.name = 'tg'; amb.name = 'amb'; sun.target = tg;
+  body.add(wing); cr.add(body); sc.add(land); sc.add(cr); sc.add(sun); sc.add(tg); sc.add(amb); const before = sc.children.slice();
+  let seen = null, act = null; const late = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1)); late.name = 'late';
+  const R2 = Object.assign({}, R, { render: (s, c) => { if (act === 'add') s.add(late); if (act === 'remove') s.remove(amb);
+    seen = { kids: s.children.map(o => o.name).join(','), mwa: s.matrixWorldAutoUpdate }; if (s.matrixWorldAutoUpdate === true) s.updateMatrixWorld();   // (three's render)
+    const vis = []; for (const o of s.children) if (o.visible) o.traverseVisible(x => { if (x.isMesh || x.isLight) vis.push(x.name); });
+    seen.vis = vis.sort().join(','); seen.m = [body, wing, sun, tg].map(o => o.matrixWorld.elements.join(',')).join('|'); seen.land = land.matrixWorld.elements[12]; } });
+  const shot = (on, k) => { H.matOnce = on; H.overBox = false; clock += 33; sc.updateMatrixWorld(true);
+    cr.position.set(1 + k, 2, -3); body.rotation.set(0.05 * k, 0.1, 0); wing.position.set(0, 0.3 * k, 0); sun.position.set(100 + k, 300, 50); tg.position.set(1 + k, 0, -3); land.position.set(40 + k, 0, 0);
+    cam.position.set(0, 6, 25); cam.rotation.set(-0.15, 0, 0, 'YXZ'); cam.updateMatrixWorld(true); seen = null;
+    const r = W.hullRender(THREE, R2, sc, cam, 0, cr, { model: body, overAt: () => true }); return Object.assign({ r }, seen || {}); };
+  const N = [1, 2, 3].map(k => shot(true, k)), O = [1, 2, 3].map(k => shot(false, k)), n0 = H.listN;
+  const same = N.every((q, i) => q.r && O[i].r && q.m === O[i].m && q.vis === O[i].vis);
+  const put = sc.children.length === before.length && sc.children.every((o, i) => o === before[i]) && land.visible && cr.visible && sc.matrixWorldAutoUpdate === true;
+  act = 'add'; const A = shot(true, 4); const addOk = sc.children.indexOf(late) >= 0 && late.parent === sc && sc.children.length === before.length + 1;
+  act = 'remove'; const D = shot(true, 5); const remOk = sc.children.indexOf(amb) < 0 && amb.parent === null && sc.children.indexOf(late) >= 0 && sc.children.indexOf(land) >= 0; act = null; H.matOnce = true;
+  verdict(same && put && addOk && remOk && N.every(q => q.kids === 'craft,sun,amb' && q.mwa === false) && O.every(q => q.mwa === true && /land/.test(q.kids)) && N[2].land === 42 && O[2].land === 43
+    && A.r && D.r && /HULL\.matOnce = !\/\[\?&\]hullmat=0\(\?:&\|\$\)\/\.test\(S\)/.test(SRC),
+    `the hull's own list (?hullmat=0 = before): from a scene a frame stale the capture draws the same matrices (the aeroplane, a wing, the sun, its target) and the same meshes as the scene's walk, over the aeroplane and the lights alone (${N[0].kids || '-'}; the land not walked: x ${N[2].land}, its last walk, not 43), the scene's walk off for it and the scene put back as it was; a child added to it, or a listed one taken away, during the draw kept as the scene has it`);
+}
 { const ap = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8');
   verdict(/WATER\.hullRender\([^;]*overAt: WF\.overWaterDraw/.test(ap) && /hullover=0\(\?:&\|\$\)\/\.test\([^;]*WATER\.hull\.overBox = true/.test(ap), 'the page hands the drawn water over (?hullover=0: as before)'); }
 console.log('GATE HULLOVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
