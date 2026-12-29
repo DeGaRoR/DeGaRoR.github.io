@@ -1,1 +1,13 @@
-QUEUED ws546-1 on WORKER-8 (2026-12-26T21:54:30Z): not dropped, HELD. A0 REDS put Brutus-4's items first: reds-rrf-3 (running), reds-plk-3, seedfix-2-cloud, then GROUND-CEIL-2 (A0 asked this worker to stay free for it). Order after those: wallguard-p2, wallmirror-2, ws546-1. Earlier time guesses no longer hold.
+RUNNING ws546-1 (WORKER-8, from * World · airfields)
+ref claude/ws546-test-1 677d8477c4bb985cce7deffce812ef41635791e9 (HEAD checked: 677d8477c4bb985cce7deffce812ef41635791e9); from flyDiy/: node tools/build.js && node tools/run_gates.js --no-build --only=APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS --jobs=1 > ../ci/ws546-1/gates.log; build never committed
+  APPRFLY: running
+  APPROACH: running
+  FINALCLEAR: running
+  ONEWAYLAND: running
+  ALTIPORT: running
+  PILOTMATRIX: running
+  PILOTCANFLY: running
+  DESTTO: running
+  SKIS: running
+
+FAIL rows (word for word):
