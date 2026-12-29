@@ -1,13 +1,14 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T05:58:08Z (UTC)
+- updated: 2026-12-29T06:08:19Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - seedfix-2-cloud (from * A0 REDS): RUNNING since 05:1xZ (BOOTLIFT,COMMITHYGIENE, side 1); then wallguard-p2 -> wallmirror-2 -> ws546-1
-- last progress: 05:58Z: c1delta-b (A0 priority) armed right after seedfix-2-cloud's side b (running now, side a pushed: BOOTLIFT FAIL (1), COMMITHYGIENE PASS); wallguard-p2 now waits for c1delta-b
+- last progress: 06:08Z: c1delta-b then c1delta-i (A0) armed right after seedfix-2-cloud's side b; wallguard-p2 waits for both
 - queue: A0's list of 20:1xZ is done (liftoff-13s-c, savecyc-1, t29b-5, ws785-7, scuffpool-1a, ws785-2b). Now the older items, in their order:
 0. c1delta-b (from * A0 REDS, BRUTUS-5 candidate 1 delta part b, PRIORITY over all queued): claude/ci/c1delta-b 6597122ae on b65578381; 19 gates + SIMWORKER-EDGES each alone (ACCEPT SKIPPED-TIMING: a wall-clock limit); out claude/ci-results-c1delta-b; armed to start the moment seedfix-2-cloud's last side pushes (~06:1xZ), before wallguard-p2
+0b. c1delta-i (from * A0 REDS, right after c1delta-b): claude/ci/c1delta-i 2fc769373 on b65578381; TOW, 3 shards one at a time (up to 90 min); out claude/ci-results-c1delta-i (TOW's PERF row is a RELATIVE timing - with vs without the line - so not skipped; a PERF red reads as box-dependent)
 1. seedfix-2-cloud (from * A0 REDS, earlier): BOOTLIFT,COMMITHYGIENE on two sides; RUNNING since 05:1xZ; out claude/ci-results-seedfix-2-cloud
 2. wallguard-p2 -> 3. wallmirror-2 -> 4. ws546-1 (waiter chain, each starts when the one before ends)
 Held: ws6352-1, ws632-6, probematch-1
