@@ -3,3 +3,5 @@ BUILD | exit 0
 WAKELOCK | exit 0 | 324 s | GATE WAKELOCK: PASS;
 GFX | exit 0 | 0 s | GATE GFX: PASS;
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+PROFILE | exit 0 | 319 s | GATE PROFILE: PASS;
+EXTRA | exit 0
