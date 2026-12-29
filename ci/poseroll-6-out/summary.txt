@@ -1,3 +1,7 @@
+DONE poseroll-6 (Garage pose_roll_probe, a measure not a gate; 20cf49f9ba; WORKER-7, one lane, nothing beside it; 17:43-18:22Z 29 Dec; 0 OOM kills; build never committed): CHECK exit 0 (first, as run.sh does), BUILD exit 0, PROBE exit 0; the probe's fit check: OK.
+  6 runs: n12 DC-3-alike, n50 Cessna 172, n128 Twin Otter v2, each at home and at w7. Its six DRAWS rows are identical, word for word, to poseroll-5's. Its own tables are below; probe.log is here whole, with the probe's out folder.
+
+== run.sh's own summary (word for word):
 JOB poseroll-6 HEAD 20cf49f9ba2c40d90ad19eb132fefd9d70c5eca1 node v22.24.0 nproc 4 start 2026-12-29T17:43:09Z
 CHECK | exit 0
 BUILD | exit 0
