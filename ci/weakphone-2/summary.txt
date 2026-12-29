@@ -1,1 +1,15 @@
-RUNNING weakphone-2 (started 07:17:19): claude/ci/weakphone-2 50dc921aa, bash ci/weakphone-2/run.sh "/workspace/wt-job-weakphone-2/ci/weakphone-2-out" as written, from the repo root, alone (one lane); run.sh writes ci/weakphone-2-out/ itself (as the job says) and pushed after every gate
+DONE ALL PASS weakphone-2
+JOB weakphone-2
+HEAD e2768b8be97549fe385f34311310e26fcfc34521
+node v22.23.5 nproc 4 start 2026-12-29T07:17:22Z
+end 2026-12-29T07:22:19Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CARDDRAG | exit 0 | 0 s | GATE CARDDRAG: PASS;
+IDLELAYOUT | exit 0 | 72 s | GATE IDLELAYOUT: PASS;
+PHONETRIP | exit 0 | 222 s | GATE PHONETRIP: PASS;
+EXTRA | exit 0
+== FAIL rows, word for word
+== extra.log (tail 80)
+card_drag.js OK
