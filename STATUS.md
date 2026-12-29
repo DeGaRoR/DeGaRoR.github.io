@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T00:47:36Z (UTC)
+- updated: 2026-12-29T02:26:31Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: t29b-6 (the release count). Then STAND BY for the 07:30Z delta count.
+- state: ALIVE. BUSY: t29b-6 (the release count). Then planes-flexbis-5, then STAND BY for the 07:30Z delta count.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -67,7 +67,8 @@
 - t29b-6 (from * A0 REDS, the release count; must end by 06:30Z) 3da136bf97, fresh worktree, bash ci/t29b/run.sh 6 -> ci/t29b-6-out/ on the shared claude/ci-results-t29b-count after every line. RUNNING since 22:28:33Z; line 1 (BUILD) exit 0. SKIPPED-BROWSER: SOFTGPU.
 
 ## Queue (in order)
-- (none) - after t29b-6: STAND BY for the 07:30Z delta count (A0 REDS, Brutus-5 plan).
+- planes-flexbis-5 (from * A0 REDS, WS-786, the boom bisect) 3af3640529: cd flyDiy && bash ci_input/planes-flexbis/job.sh (13 points, node only, ~45 min) -> claude/ci-results-planes-flexbis-5
+- then STAND BY for the 07:30Z delta count (A0 REDS, Brutus-5 plan).
 - savecyc-1 shard 4 of 6: on hold (not started; it would take ~5 h); it runs only when REDS says so.
 
 ## Finished
