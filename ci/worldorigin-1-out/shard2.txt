@@ -1,1 +1,6 @@
 == GATE WORLDORIGIN: no world-space vertex rounds at the far strips (WS-794) [shard 2/3] ==
+  (the DC-3-home: 320 s, exit 0)
+  ok   the DC-3 at home: idling in the chase view, 600 pictures, no page error (live true, 600 pictures, errors [], 671 m from the origin)
+  ok   the DC-3 at home, 5 m ahead: the f32 wobble 0.00686 / 0.0183 / 0.0283 px (med / p95 / max) <= 0.05 (the true step 0.0851 px p95)
+  ok   the DC-3 at home, 20 m ahead: the f32 wobble 0.000787 / 0.00149 / 0.00223 px (med / p95 / max) <= 0.02 (the true step 0.0108 px p95)
+  ok   the DC-3 at home, 100 m ahead: the f32 wobble 0.000128 / 0.000286 / 0.000441 px (med / p95 / max) <= 0.01 (the true step 0.00178 px p95)
