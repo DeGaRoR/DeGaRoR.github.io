@@ -228,6 +228,11 @@ const DOORS = {
     // (MWFIX, REDS 16 Dec: GATE WALKSKIP boots the page under node (_page_node.js) with the Cub's file as its autosave
     // (flydiy.wip) and judges the scenery's matrices - the page's own load chain; node only hands the bytes over)
     '_walkskip_check',
+    // (WS-596, declared 28 Dec on A0's word: GATE POSETOL boots the page under node (_page_node.js) with the Cub's file as its
+    // autosave (flydiy.wip) - the game's page and the reference ?posetol=0, flown in lockstep - and judges the drawn skin against the exact
+    // pose on what the page's OWN load door made of the file. Through _load_build each page would be handed an already-joined
+    // spec and join it again: not the file through the page's door any more. Node reads nothing of the card itself)
+    '_posetol_check',
     // (G2799, the census of 20 Oct: the tour flown in the real page from the WIP slot, the storage screen's shelf, the
     // garage's clock bake under _page_node with the file as its autosave - the page's own chain each time)
     'tour_real', 'storage_shot', '_clockbake_check',
@@ -238,6 +243,12 @@ const DOORS = {
     // (flydiy.wip) and moves the page's own sliders - the page's own load chain. Through _load_build the page would be handed
     // an already-joined spec and join it again: not the user's file through the page's door any more)
     '_editfast_eq_check',
+    // (DRAGPAUSE, * Garage 27 Dec; declared 28 Dec on A0's word: GATE DRAGPAUSE boots the page under node (_page_node.js) with the
+    // metal Cessna's file as its autosave (flydiy.wip) and drags the page's own roof-y slider - EDITFASTEQ's case: it judges the
+    // garage's drag and build path on what the page's OWN load door made of the file, and holds every build against the page's
+    // long way. Through _load_build the page would be handed an already-joined spec and join it again: not the file through the
+    // page's door any more. Never flown)
+    '_dragpause_check',
     // (PLANE-RENDERS 10 Nov: LISTS-SHOT pictures every plane list; its three validated files are seeded into the real page's
     // storage shelf (localStorage flydiy.build.<name>), as storage_shot's - the page's own load chain; never flown)
     'lists_shot',
@@ -279,6 +290,12 @@ const DOORS = {
     // (GAUGECULL, WS-299: GATE GAUGECULL boots the page under node (_page_node.js) with the file as its autosave (flydiy.wip) -
     // the page's own load chain)
     '_gaugecull_check',
+    // (GLARE-SEAT, World 28 Dec; declared on A0's word, JOINPARITY red on the 933949d592 release: GATE GLARESEAT's S4 boots the page
+    // under node (_page_node.js) with each validated file as its autosave (flydiy.wip) and counts the glare rays from the cockpit
+    // eye the page's OWN load door made of it - GAUGECULL's and CABINFAR's case. Through _load_build the page would be handed an
+    // already-joined spec and join it again: not the file through the page's door any more. Its node rows (S1-S3) load
+    // sky_glare.js and three alone, no card. Never flown)
+    '_glareseat_check',
     // (NOSELEG, b01 26 Dec: GATE NOSELEG boots the page under node (_page_node.js) with the file as its autosave (flydiy.wip) -
     // the page's own load chain - and judges the gear layer it draws, its save opened again the same way; never flown)
     '_noseleg_check'],

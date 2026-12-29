@@ -2444,7 +2444,28 @@ function makeSim(def, world) {
   let hbLive = false, hbH = 0, hbX0 = 0, hbX1 = 0, hbZ0 = 0, hbZ1 = 0;
   // (GROUND-CEIL: the skip starts GC_MARGIN over the ceiling - the ground pass's 3 cm touch; params.gcMargin is GATE GROUNDCEIL's mutant only)
   const GC_MARGIN = typeof P_.gcMargin === 'number' ? P_.gcMargin : 0.03;
-  out.gndSampled = 0; out.gndSkipped = 0;
+  // CEIL-GRID (WS-791, * Engines · heat 28 Dec; A0's go): ONE ceiling over the whole box stood 2.3 m over the ground under a C172
+  // standing on w17's slope and several metres over a floatplane on the sea (the mesh's coarse cells under the water take in the
+  // shore), so 84-117 of its 117 nodes read the ground every substep (stand-2b). When the box's ceiling leaves more nodes under
+  // it than a gear (CG_MIN), the box is cut into cells of about CG_CELL metres (at most CG_KMAX a side) and each cell takes its
+  // own ceiling (the same groundMaxRect, over the cell grown by CG_EPS: the floor's rounding at a cell edge), never above the
+  // box's. A node in the box skips over the ceiling of the cell it stands in NOW (looked up every substep from its position), a
+  // true bound there as the box's was - the same `pen <= 0 -> continue`, the bits of FLYDIY_EXACT_GROUND=1; a node outside the
+  // box samples as before. In flight and on a plain strip (the gear alone under the box's ceiling) nothing is cut: one ceiling,
+  // as before. FLYDIY_CEILGRID=0 is the off switch (GATE GROUNDCEIL's A/B); params.cgCellMut lowers every cell 1 cm (its mutant)
+  const CG_ON = !(typeof process !== 'undefined' && process.env && process.env.FLYDIY_CEILGRID === '0');
+  const CG_MIN = 8, CG_CELL = 2, CG_KMAX = 8, CG_EPS = 1e-3, CG_MUT = typeof P_.cgCellMut === 'number' ? P_.cgCellMut : 0;
+  const hbG = new Float64Array(CG_KMAX * CG_KMAX);
+  let hbGrid = false, hbKx = 1, hbKz = 1, hbCw = 0, hbCd = 0;
+  // the ceiling of the cell (x, z) stands in - (x, z) inside the box (the caller's test); the floor's rounding at a cell edge lands
+  // within 1e-12 m of it, which the cell's CG_EPS covers
+  function hbCell(x, z) {
+    let k = Math.floor((x - hbX0) / hbCw), j = Math.floor((z - hbZ0) / hbCd);
+    if (k < 0) k = 0; else if (k >= hbKx) k = hbKx - 1;
+    if (j < 0) j = 0; else if (j >= hbKz) j = hbKz - 1;
+    return hbG[j * hbKx + k];
+  }
+  out.gndSampled = 0; out.gndSkipped = 0; out.gcCells = 0;
   function setGroundCone(on) { coneOn = !!on; }
   // THE FLOATS (H1, G382): a build on floats carries parts.floats — two
   // rigid node bodies — and the hydro law (32_hydro.js) runs on the hull
@@ -5171,7 +5192,7 @@ function makeSim(def, world) {
         const c = p[i3+1] - rC[i] - gcy[i] - GROUND_CONE_EPS;
         if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue; }
         gy = gH(p[i3], p[i3+2]); gcx[i] = p[i3]; gcz[i] = p[i3+2]; gcy[i] = gy; out.gndSampled++;
-      } else if (hbLive && (SKI === null || SKI.of[i] < 0) && (!envLive || ENVK[i] < 0 || ENVL[ENVK[i]] === 0) && p[i3+1] - rC[i] > hbH && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1) {
+      } else if (hbLive && (SKI === null || SKI.of[i] < 0) && (!envLive || ENVK[i] < 0 || ENVL[ENVK[i]] === 0) && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1 && p[i3+1] - rC[i] > (hbGrid ? hbCell(p[i3], p[i3+2]) : hbH)) {
         out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue;
       } else { gy = gH ? gH(p[i3], p[i3+2]) : 0; if (hbLive) out.gndSampled++; }
       if (envLive && (kE = ENVK[i]) >= 0 && ENVL[kE]) {   // ROUGH GROUND: the tandem cam off the frame's profile
@@ -5546,6 +5567,27 @@ function makeSim(def, world) {
       //  cams read the profile up to 0.7 m round the axle, past the box's margin)
       if (Number.isFinite(H)) { hbH = H + GC_MARGIN + 1e-6; hbLive = true; }
     }
+    // CEIL-GRID (above): the box cut into cells only where its one ceiling leaves more than a gear under it
+    hbGrid = false;
+    if (hbLive && CG_ON) {
+      let under = 0;
+      for (let i = 0; i < n; i++) if (!(p[i*3+1] - rC[i] > hbH)) under++;
+      if (under > CG_MIN) {
+        const w = hbX1 - hbX0, d = hbZ1 - hbZ0;
+        hbKx = Math.min(CG_KMAX, Math.max(1, Math.ceil(w / CG_CELL))); hbKz = Math.min(CG_KMAX, Math.max(1, Math.ceil(d / CG_CELL)));
+        if (hbKx * hbKz > 1) {
+          hbCw = w / hbKx; hbCd = d / hbKz;
+          for (let j = 0; j < hbKz; j++) for (let k = 0; k < hbKx; k++) {
+            const ax = hbX0 + k * hbCw, bx = k === hbKx - 1 ? hbX1 : hbX0 + (k + 1) * hbCw;
+            const az = hbZ0 + j * hbCd, bz = j === hbKz - 1 ? hbZ1 : hbZ0 + (j + 1) * hbCd;
+            const Hc = GM(ax - CG_EPS, az - CG_EPS, bx + CG_EPS, bz + CG_EPS), hc = Hc + GC_MARGIN + 1e-6 - CG_MUT;
+            hbG[j * hbKx + k] = Number.isFinite(Hc) && hc < hbH ? hc : hbH;
+          }
+          hbGrid = true;
+        }
+      }
+    }
+    out.gcCells = hbGrid ? hbKx * hbKz : 0;          // (CEIL-GRID: the frame's cells, 0 = the box's one ceiling - GATE GROUNDCEIL 10's reading)
     _fbOk = false; obstFrame(dtFrame);              // WS-768: the frame box is worked out afresh, on first use
     out.obstNear = _obNearN;                        // (WS-768: the obstacles in reach this frame, armFrame's _obNear; GATE OBSTARM counts it)
     trunkFrame(dtFrame);
@@ -5761,7 +5803,8 @@ function makeSim(def, world) {
       H: HY ? { tick: HY.tick, wet: HY.wet, fh: HY.fh.slice(), fl: HY.floats.map(fx => [fx.h, fx.wet, fx.wrDown]) } : null,
       S: [subN, clusterFresh, simT, gF, cIx, cIy, cIz, armed, scrape, noseGnd, aicHash, aicFresh, atmOver, hProbe, gRef,
           vPrev && vPrev.slice(), hdgPrev, totalM, coneOn, coneLive, coneS2, hbLive, hbH, hbX0, hbX1, hbZ0, hbZ1, wetArm,
-          _tkN, _prN, _tkHits, postLive, clMs, clArm, clDirty, _w0x, _w0y, _w0z],
+          _tkN, _prN, _tkHits, postLive, clMs, clArm, clDirty, _w0x, _w0y, _w0z, hbGrid, hbKx, hbKz, hbCw, hbCd],
+      G: hbGrid ? hbG.slice(0, hbKx * hbKz) : null,   // CEIL-GRID: the frame's cells
       // G2400: the load aboard rides the snapshot (its masses are in `m` above; the list says what they are on top of)
       X: FRX ? FRX.slice() : null, L: FRL ? FRL.map(a => a.slice()) : null,
       // WATER TANKS: what has left each node, and the tanks' state (the masses themselves are in `m` above)
@@ -5790,7 +5833,9 @@ function makeSim(def, world) {
     }
     [subN, clusterFresh, simT, gF, cIx, cIy, cIz, armed, scrape, noseGnd, aicHash, aicFresh, atmOver, hProbe, gRef,
      vPrev, hdgPrev, totalM, coneOn, coneLive, coneS2, hbLive, hbH, hbX0, hbX1, hbZ0, hbZ1, wetArm,
-     _tkN, _prN, _tkHits, postLive, clMs, clArm, clDirty, _w0x, _w0y, _w0z] = Sn.S;
+     _tkN, _prN, _tkHits, postLive, clMs, clArm, clDirty, _w0x, _w0y, _w0z, hbGrid, hbKx, hbKz, hbCw, hbCd] = Sn.S;
+    if (hbGrid === undefined) { hbGrid = false; hbKx = 1; hbKz = 1; hbCw = 0; hbCd = 0; }   // (a snapshot from before CEIL-GRID)
+    if (hbGrid && Sn.G) hbG.set(Sn.G); else hbGrid = false;
     if (vPrev) vPrev = vPrev.slice();
     if (OCC) { genOccReset(OCS); DMG.occ = null; }   // G2373: a snapshot is a whole aeroplane - no record carried over
     return true;

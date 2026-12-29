@@ -937,11 +937,11 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
   let skipMat = null; const skipPool = new Map();   // one mask per march size (the mirror and the captures march at their own)
   function cloudSkipMask(r, src, w, h) {
     const mw = Math.ceil(w / 8), mh = Math.ceil(h / 8);
-    if (!skipMat) skipMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / composite skip mask' }, glslVersion: THREE.GLSL3, uniforms: { uSrc: { value: null }, uN: { value: new THREE.Vector2() } },
+    if (!skipMat) skipMat = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'shader', { glslVersion: THREE.GLSL3, uniforms: { uSrc: { value: null }, uN: { value: new THREE.Vector2() } },
       vertexShader: QUAD_VERT, fragmentShader: `precision highp float; precision highp sampler2D; layout(location = 0) out highp vec4 outC; uniform sampler2D uSrc; uniform vec2 uN;
         void main() { ivec2 b = ivec2(gl_FragCoord.xy) * 8; float m = 0.0;
           for (int j = 0; j < 8; j++) for (int i = 0; i < 8; i++) { ivec2 p = b + ivec2(i, j); if (p.x < int(uN.x) && p.y < int(uN.y)) m = max(m, texelFetch(uSrc, p, 0).a); }
-          outC = vec4(m >= 0.002 ? 1.0 : 0.0, 0.0, 0.0, 1.0); }`, depthTest: false, depthWrite: false, toneMapped: false, transparent: false });
+          outC = vec4(m >= 0.002 ? 1.0 : 0.0, 0.0, 0.0, 1.0); }`, depthTest: false, depthWrite: false, toneMapped: false, transparent: false }, 'sky / clouds / composite skip mask');   // (AS4a: made in matlib.js, its owner as make's 4th argument)
     let skipRT = skipPool.get(mw + 'x' + mh); if (!skipRT) { if (skipPool.size >= 3) { const k0 = skipPool.keys().next().value; skipPool.get(k0).dispose(); skipPool.delete(k0); } skipRT = new THREE.WebGLRenderTarget(mw, mh, { type: THREE.UnsignedByteType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false }); skipPool.set(mw + 'x' + mh, skipRT); }
     skipMat.uniforms.uSrc.value = src; skipMat.uniforms.uN.value.set(w, h);
     const q = tBegin('skip'); r.setRenderTarget(skipRT); quad.material = skipMat; r.render(fsScene, fsCam); tEnd(q);
