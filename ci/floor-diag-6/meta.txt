@@ -1,0 +1,7 @@
+id: floor-diag-6 (from * A0 REDS, Planes-fleet WS-752, read only)
+ref: 4b9b5e1e2d4db4ca9c6a609811d3bf206b7a8122, fresh detached worktree, HEAD 4b9b5e1e2d4db4ca9c6a609811d3bf206b7a8122
+start UTC: 2026-12-29T15:14:35Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+commands (from flyDiy/): node --check ci_input/floor6/floor_diag6.js; bash ci_input/floor6/job.sh "$PWD/../out-floor-diag-6" 
+out: ci/floor-diag-6/out/ = the outdir; ci/floor-diag-6/summary.txt = its summary.txt (ends DONE-SUM)
