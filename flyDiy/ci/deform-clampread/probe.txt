@@ -36,3 +36,43 @@ deform-clampread-1 (WS-786): node v22.24.0, omega dt line 0.45, network line 3, 
        WB-WB  cls wing  omega dt 0.960  k_true 15832301  clamp k x0.220
        WB-WB  cls wing  omega dt 0.960  k_true 15832301  clamp k x0.220
        WB-WB  cls wing  omega dt 0.906  k_true 15832301  clamp k x0.247
+     DESIGNCHECK boom post (true box): 3.409 mm, drawn shell 1.766 mm, ratio 1.930 (band < 2.00)
+     free run at the game step (1/60, 181 substeps, 600 frames): finite, vmax 0.000 m/s, 4.117 ms a step (this worker)
+== Super Petrel (the validated build, loadValidated petrel)
+  -- LIVE (B50): flies 200 substeps, true step 200, G610 softened {}, beams 845, nodes 184
+     AT THE LIVE STEP 200 (dt 8.333e-5 s): members past omega dt 0.45 with their true k: 156 {"wing":156}; on the BOOM (aft of boxRear 1.479): 42 {"wing":42}; the softest the clamp leaves: k x0.125 (UNDER the floor 0.25); network margin: as built 4.009, true k 4.009, clamped 1.541 (holds <= 3: YES)
+       WB-WB  cls wing  omega dt 1.271  k_true 10269402  clamp k x0.125
+       WB-WB  cls wing  omega dt 1.271  k_true 10269402  clamp k x0.125
+       WB-WB  cls wing  omega dt 1.089  k_true 10269402  clamp k x0.171
+       WB-WB  cls wing  omega dt 1.089  k_true 10269402  clamp k x0.171
+       WB-WB  cls wing  omega dt 1.089  k_true 10269402  clamp k x0.171
+       WB-WB  cls wing  omega dt 1.089  k_true 10269402  clamp k x0.171
+       WB-WB  cls wing  omega dt 1.089  k_true 10269402  clamp k x0.171
+       WB-WB  cls wing  omega dt 1.089  k_true 10269402  clamp k x0.171
+       WB-WB  cls wing  BOOM  omega dt 1.089  k_true 10269402  clamp k x0.171
+       WB-WB  cls wing  BOOM  omega dt 1.089  k_true 10269402  clamp k x0.171
+       WF-WB  cls wing  omega dt 0.960  k_true 10269402  clamp k x0.220
+       WF-WB  cls wing  omega dt 0.960  k_true 10269402  clamp k x0.220
+       WR-WB  cls wing  omega dt 0.960  k_true 10269402  clamp k x0.220
+       WR-WB  cls wing  omega dt 0.960  k_true 10269402  clamp k x0.220
+       WF-WB  cls wing  omega dt 0.960  k_true 10269402  clamp k x0.220
+     free run at the game step (1/60, 200 substeps, 600 frames): finite, vmax 0.012 m/s, 7.615 ms a step (this worker)
+  -- CURE (B50 mass, pre-B50 k and c): flies 200 substeps, true step 200, G610 softened {}, beams 845, nodes 184
+     AT THE LIVE STEP 200 (dt 8.333e-5 s): members past omega dt 0.45 with their true k: 224 {"wing":224}; on the BOOM (aft of boxRear 1.479): 66 {"wing":66}; the softest the clamp leaves: k x0.069 (UNDER the floor 0.25); network margin: as built 6.911, true k 6.911, clamped 1.550 (holds <= 3: YES)
+       WB-WB  cls wing  omega dt 1.714  k_true 18671640  clamp k x0.069
+       WB-WB  cls wing  omega dt 1.714  k_true 18671640  clamp k x0.069
+       WB-WB  cls wing  omega dt 1.469  k_true 18671640  clamp k x0.094
+       WB-WB  cls wing  omega dt 1.469  k_true 18671640  clamp k x0.094
+       WB-WB  cls wing  omega dt 1.469  k_true 18671640  clamp k x0.094
+       WB-WB  cls wing  omega dt 1.469  k_true 18671640  clamp k x0.094
+       WB-WB  cls wing  omega dt 1.469  k_true 18671640  clamp k x0.094
+       WB-WB  cls wing  omega dt 1.469  k_true 18671640  clamp k x0.094
+       WB-WB  cls wing  BOOM  omega dt 1.469  k_true 18671640  clamp k x0.094
+       WB-WB  cls wing  BOOM  omega dt 1.469  k_true 18671640  clamp k x0.094
+       WF-WB  cls wing  omega dt 1.294  k_true 18671640  clamp k x0.121
+       WF-WB  cls wing  omega dt 1.294  k_true 18671640  clamp k x0.121
+       WR-WB  cls wing  omega dt 1.294  k_true 18671640  clamp k x0.121
+       WR-WB  cls wing  omega dt 1.294  k_true 18671640  clamp k x0.121
+       WF-WB  cls wing  omega dt 1.294  k_true 18671640  clamp k x0.121
+     free run at the game step (1/60, 200 substeps, 600 frames): NaN at frame 0
+DONE
