@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-29T23:51:59Z
-RUNNING: evenpres-1 (A0 REDS) since 23:50Z
+2026-12-29T23:52:03Z
+RUNNING: idle
 QUEUE PLACES: 1 evenpres-1 RUNNING since 23:50Z (A0 REDS, WS-847 from Perf, 9164c0b616, EVENPRES, node, short) / 2 then FREE for smoothness jobs (A0 REDS, a smooth Brutus-5 first) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
