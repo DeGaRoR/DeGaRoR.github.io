@@ -12,4 +12,5 @@ WINCH | exit 0 | 212 s | GATE WINCH: PASS;
 MUDFLY | exit 0 | 244 s | GATE MUDFLY: PASS;
 AFB0220 | exit 0 | 196 s | GATE AFB0220: PASS;
 FREIGHT | exit 0 | 67 s | GATE FREIGHT: PASS;
+SOFTGROUND | exit 0 | 73 s | GATE SOFTGROUND: PASS;
 == FAIL rows, word for word
