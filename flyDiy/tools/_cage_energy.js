@@ -4907,13 +4907,32 @@ function syncReadouts() {
 // nose tank fitted where it stood before is fitted again where it stands now (the key above names the pose), so the
 // session's tank is the one its save opens to. Only when this page has fitted a nose tank, and only when the mount moved
 // beyond matSig's 1e-5 - a change that leaves the stance pays nothing
+// ...AND THE CREW IT CLEARED (tank-diag-9, W8: the camel and the pc6 skis built twice, the pose, the floor and the surfaces
+// the same, the crew signature 152 -> 149 / 398 -> 396 segments: the first build's fit cleared a crew that was not the
+// one standing there once the build was done - build 2 was the fixpoint, a tank step on). After a build (placeEditor's
+// end) a crew other than the one the fit read is read again and the tanks laid out on it: the build's own tank is the
+// one the next build makes. One crew signature walk (~150 meshes, 3 vertices each) when nothing moved
 function mountMoved() {
   if (!group || !LAST.inv || !LAST.ctx || !window.THREE || !NOSE_AUTO.size) return false;
   group.updateWorldMatrix(true, false);
-  if (matSig(new THREE.Matrix4().copy(group.matrixWorld).invert()) === matSig(LAST.inv)) return false;
+  const inv = new THREE.Matrix4().copy(group.matrixWorld).invert();
+  const posed = matSig(inv) !== matSig(LAST.inv);
+  // (the crew compared WITHOUT its mesh ids, as the fit's key reads it: a crew built again over the same numbers is the same
+  // crew; a legacy fit reads no crew points)
+  let crewed = false;
+  if (!posed && CREW_PTS && !legacyFit()) {
+    let crew = null;
+    for (const ch of LAST.ctx.scene.children) if ((ch.name || '') === 'cageLayer:crew') crew = ch;
+    if (crew) { crew.updateMatrixWorld(true); crewed = noIds(CREW_PTS.sig || '') !== noIds(crewSig(crew, inv)); }
+    else crewed = CREW_PTS.n !== 0;
+  }
+  if (!posed && !crewed) return false;
+  if (crewed) CREW_PTS = null;
+  MOUNT_STAT[posed ? 'posed' : 'crewed']++;
   relayout();
   return true;
 }
+const MOUNT_STAT = window.TANK_MOUNT_STAT = { posed: 0, crewed: 0 };   // (WS-752: how often a build's tank was laid out again, and why)
 window.CAGE_ENERGY = {
   EN, fromSpec, toSpec, toWater, relayout, commit, mountMoved /* WS-752 */, floorAsk /* WS-752: floorSettle's floor on this thread */, floorFp, setEnv: vesselSetEnv, fitOf, capacityFromDims,
   // the flown aeroplane's door into the factory (app.js matFor, `m.ves`)
