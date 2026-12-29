@@ -1,0 +1,1 @@
+RUNNING tabback-witness-3 (started 09:31:59): claude/ci/tabback-witness-3 748e825ff, bash ci/tabback-witness-3/run.sh "/workspace/wt-job-tabback-witness-3/ci/tabback-witness-3-out" as written, from the repo root, alone (one lane); run.sh writes ci/tabback-witness-3-out/ itself (as the job says) and pushed after every gate
