@@ -52,3 +52,9 @@ build 0 wingflex 1 designcheck 1
   FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
   ok     ...and the revert switch (shellBoom 0) is the soft truss again: 38.0 mm
 GATE DESIGNCHECK: FAIL
+== 106cb0dafd nose-over damage, the one cowl path, Pilot's landing law, the Petrel drawn whole, the land
+build 0 wingflex 1 designcheck 1 
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 610 rad/s)
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 38.0 mm
+GATE DESIGNCHECK: FAIL
