@@ -13,3 +13,4 @@ RWYKIT | exit 0 | 14 s | GATE RWYKIT: PASS;
 PANEL | exit 0 | 1 s | GATE PANEL: PASS;
 LIFE | exit 0 | 0 s | GATE LIFE: PASS;
 GROUNDBOX | exit 0 | 0 s | GATE GROUNDBOX: PASS;
+FARSLOTS | exit 0 | 8 s | GATE FARSLOTS: PASS;
