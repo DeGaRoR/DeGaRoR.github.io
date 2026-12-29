@@ -1,1 +1,4 @@
-RUNNING ceilgrid-9 (* A0 REDS) on WORKER-4 since 05:28Z, alone; stop line 07:25Z
+RUNNING ceilgrid-9 on WORKER-4, 05:28Z; run.sh's summary so far (also ci/ceilgrid-9-out/summary.txt):
+B 121bf8eb1bd3694722ab0cc8b29d147d8912735d (engines-ceilgrid; HEAD bf51aba1b4 = + ci)
+build exit 0
+straight.log: 1 lines; last: PASS the raster on in one world, off in the other
