@@ -1,0 +1,31 @@
+DONE (reds: read against master d33acdc92a's base) c1delta-f
+JOB c1delta-f
+HEAD 4b720226a40351a3fcdaf04d19615903fa83eb23
+node v22.24.0 nproc 4 start 2026-12-29T06:16:17Z
+end 2026-12-29T07:12:41Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CABINFIRST | exit 1 | 1186 s | GATE CABINFIRST: FAIL;
+SIMDIVERGE | exit 0 | 477 s | GATE SIMDIVERGE: PASS;
+SKIP-AMPHIB | exit 1 | 636 s | GATE SKIP-AMPHIB: FAIL (1);
+DMGFALL | exit 0 | 140 s | GATE DMGFALL: PASS;
+OBSTARM | exit 0 | 176 s | GATE OBSTARM: PASS;
+PATCHWORKER | exit 0 | 404 s | GATE PATCHWORKER: PASS;
+DMGINST | exit 0 | 132 s | GATE DMGINST: PASS;
+WATERRAMP | exit 0 | 45 s | GATE WATERRAMP: PASS;
+SIMWORKER | exit 0 | 47 s | GATE SIMWORKER: PASS;
+SWAY | exit 0 | 0 s | GATE SWAY: PASS;
+SCENERYED | exit 0 | 45 s | GATE SCENERYED: PASS;
+PIERS | exit 0 | 5 s | GATE PIERS: PASS;
+METKIT | exit 0 | 38 s | GATE METKIT: PASS;
+HOUSE | exit 0 | 29 s | GATE HOUSE: PASS;
+GAMEPREM | exit 0 | 14 s | GATE GAMEPREM: PASS;
+DAY | exit 0 | 2 s | GATE DAY: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+PHONELAND | exit 0 | 0 s | GATE PHONELAND: PASS;
+IMPHOLD | exit 0 | 0 s | GATE IMPHOLD: PASS;
+EXPERIENCE | exit 0 | 0 s | GATE EXPERIENCE: PASS;
+EXTRA | exit 0
+== FAIL rows, word for word
+== extra.log (tail 80)
