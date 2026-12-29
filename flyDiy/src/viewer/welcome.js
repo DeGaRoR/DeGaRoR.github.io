@@ -907,6 +907,10 @@
     },
   };
   if (W.addEventListener) {
+    // WS-832: while the graphics are lost the page under the canvas is the dark of the loading screen, not its light blue
+    const under = on => { try { for (const n of [W.document.documentElement, W.document.body]) if (n && n.style) n.style.background = on ? '#1a1815' : ''; } catch (e) {} };
+    W.addEventListener('webglcontextlost', e => { if (isGameCanvas(e.target)) under(true); }, true);
+    W.addEventListener('webglcontextrestored', e => { if (isGameCanvas(e.target)) under(false); }, true);
     W.addEventListener('webglcontextlost', e => { if ((!API.RIG || /[?&]glaway=1(&|$)/.test(search())) && isGameCanvas(e.target)) lostMsg(); }, true);
     W.addEventListener('webglcontextrestored', e => {
       if (AUTO.on && isGameCanvas(e.target)) {   // WS-832: the page away mended - made whole (the studio), or reloaded

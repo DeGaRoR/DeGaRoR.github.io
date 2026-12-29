@@ -25108,6 +25108,12 @@
   if (IDLE_ON) {
     for (const k of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) window.addEventListener(k, idleWake, { capture: true, passive: true });
     window.addEventListener('resize', idleWake);
+    // WS-832 (the user: "a blue screen for a while" coming back to the phone's garage): THE PAGE SEEN AGAIN IS DRAWN AGAIN. A held
+    // garage drew nothing until a touch, and a canvas the browser cleared while hidden (a mobile browser drops the hidden canvas's
+    // pixels; a restored context starts blank) showed the page's own light blue under it (style.css html #cfe0ec) until then
+    document.addEventListener('visibilitychange', idleWake);
+    window.addEventListener('pageshow', idleWake);
+    window.addEventListener('webglcontextrestored', idleWake, true);
     window.FLYDIY_IDLE = { wake: idleWake, get held() { return IDLE.held; }, ms: IDLE_HOLD_MS };
   }
   // the hold this frame? (in the shed only, nothing animating that a player started, the boot's screen gone)

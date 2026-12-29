@@ -121,6 +121,10 @@ function vmApp(code) {
   return r;
 }
 const judgeA = r => !!(r && r.hidden && r.seen && r.unload && r.persisted && r.keep);
+// the blue screen (A0 29 Dec): the held garage wakes when seen again / given back; the page under a lost canvas is dark
+const judgeB = (app, wel) => { const i = app.indexOf("window.addEventListener('resize', idleWake);"), blk = i < 0 ? '' : app.slice(i, i + 900);
+  return /document\.addEventListener\('visibilitychange', idleWake\)/.test(blk) && /window\.addEventListener\('webglcontextrestored', idleWake, true\)/.test(blk) && /window\.addEventListener\('pageshow', idleWake\)/.test(blk)
+    && /W\.addEventListener\('webglcontextlost', e => \{ if \(isGameCanvas\(e\.target\)\) under\(true\); \}, true\)/.test(wel) && /n\.style\.background = on \? '#1a1815' : ''/.test(wel); };
 const judgeR = rec => /VIS\.away\.push\(\{ ms, gl:/.test(rec) && /away: VIS\.away\.slice\(\)/.test(rec) && /back: \(\(\) => \{ try \{ const a = W\.FLYDIY_AWAY/.test(rec) && /thrownAway: !!a/.test(rec);
 
 // ---- Chromium -----------------------------------------------------------------------------------------------------------------
@@ -192,6 +196,7 @@ const judge10 = o => !!(o && o.a && /coming back/.test(o.a.msgLost || '') && o.a
   const p = vmProfile(SRC.profile); ok(judgeP(p), '6 profile.js: the flight hidden -> the intent stored again; seen / unloaded -> taken back; the reload\'s KEEP keeps it', JSON.stringify(p));
   const a = vmApp(SRC.app); ok(judgeA(a), '7 app.js\'s mark: hidden -> mode, garage, eye; seen / unloaded -> gone; KEEP or the back-forward cache keep it', JSON.stringify(a));
   ok(judgeR(SRC.rec), '8 the flight log\'s header: each time away (ms, the graphics kept or lost) and a page new after a tab away (back)');
+  ok(judgeB(SRC.app, SRC.welcome), '8b the blue screen: the held phone garage draws again when seen, shown from the cache or given back; the page under a lost canvas is dark');
   if (!NOBROWSER) {
     let c = null; try { c = await chromeRows(); } catch (e) { c = { err: String(e && e.message || e).slice(0, 300) }; }
     ok(judge9(c), '9 (b) the phone\'s garage thrown away while hidden: the same eye, aeroplane and tab, no menu; the log says thrownAway', JSON.stringify({ m1: c.mark1 && c.mark1.cam, m2: c.mark2 && c.mark2.cam, before: c.before, after: c.after, err: c.err }).slice(0, 700));
@@ -208,6 +213,8 @@ const judge10 = o => !!(o && o.a && /coming back/.test(o.a.msgLost || '') && o.a
     for (const [k, name, f, n] of MW) { const m = f(SRC.welcome); if (m === SRC.welcome) { ok(false, 'selftest ' + k + ': ' + name, 'INERT'); continue; } ok(judgeW(vmWelcome(m))[n] === false, 'selftest ' + k + ': ' + name + ' is red (row ' + n + ')'); }
     { const m = SRC.profile.replace("if (!(e && e.persisted) && !W.FLYDIY_AWAY_KEEP) P.awayFly(false);", 'P.awayFly(false);'); ok(m !== SRC.profile && !judgeP(vmProfile(m)), 'selftest e: the flight\'s KEEP gone is red (row 6)'); }
     { const m = SRC.app.replace("if (document.visibilityState === 'hidden') mark(); else unmark();", "if (document.visibilityState === 'hidden') mark();"); ok(m !== SRC.app && !judgeA(vmApp(m)), 'selftest f: the mark kept when seen is red (row 7)'); }
+    { const m = SRC.app.replace("    document.addEventListener('visibilitychange', idleWake);\n", ''); ok(m !== SRC.app && !judgeB(m, SRC.welcome), 'selftest h: the held garage not woken when seen is red (row 8b)'); }
+    { const m = SRC.welcome.replace("if (isGameCanvas(e.target)) under(true);", 'if (isGameCanvas(e.target)) under(false);'); ok(m !== SRC.welcome && !judgeB(SRC.app, m), 'selftest i: the light blue under a lost canvas is red (row 8b)'); }
     { const m = SRC.rec.replace('thrownAway: !!a', 'thrown: !!a'); ok(m !== SRC.rec && !judgeR(m), 'selftest g: the header\'s back gone is red (row 8)'); }
   }
   console.log(checks + ' checks, ' + fails + ' failed (' + Math.round((Date.now() - t00) / 1000) + ' s)');
