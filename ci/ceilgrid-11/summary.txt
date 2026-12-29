@@ -1,4 +1,1 @@
-RUNNING ceilgrid-11 on WORKER-4, 06:58Z; run.sh's summary so far (also ci/ceilgrid-11-out/summary.txt):
-B 0fed83fab82aa16424f187e362482e2817ee8ef7 (engines-ceilgrid; HEAD 124d914c92 = + ci)
-build exit 0
-straight.log: 1 lines; last: PASS the raster on in one world, off in the other
+STOPPED by WORKER-4 at 07:00:08Z for A0's priority change (tv2pre-n, the user's test version 2, goes first; then ceilgrid-11 again from the start). It had built (exit 0) and was in its GROUNDCEIL straight run: NO VERDICT. Its partial out is in ci/ceilgrid-11/stopped-1/.
