@@ -3,3 +3,4 @@ start 2026-12-29T07:38:23Z; ref claude/ci/tv2pre3 e7fd63f1b80b5a7b3e6d30af5a63e9
 cmd (worktree root): bash ci/tv2pre3/run.sh "$PWD/out-tv2pre3"
 on e07b2f7ca; 13 gates, MATONCE first, each alone (screened: no browser, no wall-clock limit - FRAMECOST counts work on a virtual clock); build never committed; due for the user's test version 2 at 11:30Z
 W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
+end 2026-12-29T08:51:36Z; run.sh exit 0
