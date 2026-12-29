@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 10:02Z
+# WORKER-2 status, 2026-12-29 12:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1321,6 +1321,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:44 ws784-7 part 2: shard 2 running
 - 09:59 DONE ws784-7 (32da8c92b): TANKTAIL PASS; FLOATBITS (all 4 shards with verdicts, no heap crash): shard 0 FAIL (list:58: 407 / 2 / 2 objects differ), 1 PASS, 2 PASS, 3 FAIL (list:27 as loaded: 300 objects differ). planes-boomprobe-1 (cbd08cb5b) STARTED
 - 10:02 DONE planes-boomprobe-1 (cbd08cb5b): DONE, build 0, probe 0 (probe.txt ends DONE). QUEUE EMPTY: every A0 job is done or dropped. Waiting for jobs
+- 12:08 tv2b2-f (9214414f8 on d8d084137, Brutus-5 TEST VERSION 2b) STARTED FIRST per A0: FLOATBITS alone, 2 parts (shards 0-1, then 2-3 + extra), as ws784-7
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
