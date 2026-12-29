@@ -1,0 +1,33 @@
+=== STEADY20 ===
+GATE STEADY20
+  ok   the STEADY-20 block sits in PACE, before frame()
+  ok   1 38 ms frames at the 30 cap (all 50 ms): the even 20 within the 10 s window
+  ok   1 ...at 20 every interval is 50 ms and every frame three solver steps (the game's time unchanged)
+  ok   1 ...and the flight log has a 'pace' event { to: 20, missed }
+  ok   1 ...a trial of 30 after 10 s misses and goes back to 20, the next hold doubled to 20 s
+  ok   2 frames missing half their refreshes (33 / 50 by turns) stay at 30 (the bar is 70 %)
+[stderr]
+evalmachine.<anonymous>:50
+        const now = TRAP.on && cap <= 30 ? performance.now() : 0;
+                    ^
+
+ReferenceError: TRAP is not defined
+    at Object.frame (evalmachine.<anonymous>:50:21)
+    at play (/workspace/wt-pacetrap-1/flyDiy/tools/_steady20_check.js:31:19)
+    at Object.<anonymous> (/workspace/wt-pacetrap-1/flyDiy/tools/_steady20_check.js:54:41)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+(exit code 1)
+
+──────── summary ────────
+STEADY20  FAIL     0.0 s
+total              0.0 s
+
+BATTERY: FAIL — never deliver red.

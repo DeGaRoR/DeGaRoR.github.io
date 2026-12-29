@@ -1,1 +1,14 @@
-RUNNING pacetrap-1 (* A0 REDS) on WORKER-4 since 08:55Z; its out lands in ci/pacetrap-1-out/ after every gate
+RUNNING pacetrap-1 on WORKER-4, 08:56Z; run.sh's summary so far (ci/pacetrap-1-out/summary.txt):
+RUNNING pacetrap-1
+JOB pacetrap-1
+HEAD 4f24e9aed1d47501a25a7e1b3d6e5545caa1b4c6
+node v22.23.5 nproc 4 start 2026-12-29T08:55:42Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+PACETRAP | exit 1 | 0 s | GATE PACETRAP: FAIL (2);
+EVENWAIT | exit 0 | 0 s | GATE EVENWAIT: PASS;
+PACE | exit 0 | 0 s | GATE PACE: PASS;
+STEADY20 | exit 1 | 1 s | NO VERDICT
+FLIGHTREC | exit 0 | 1 s | GATE FLIGHTREC: PASS;
+== FAIL rows, word for word

@@ -1,0 +1,23 @@
+=== PACETRAP ===
+PASS the PACE block and the loop's head are in app.js
+PASS the trap's lateness test is in PACE and the loop takes the given time before the recorder
+FAIL the fault is there with the switch off: 4.3 % shown late (5.5 % by the frames' times)
+FAIL switched on, the same work: 4.5 % shown late (0.0 % by the frames' times), 1505 old refreshes taken
+PASS the mean stays 30 (30.00) and the game keeps the wall's time (0.017 s)
+PASS light work at 60 Hz: no refresh taken, the same frames
+PASS light work at 120 Hz: no refresh taken, the same frames
+PASS light work at 144 Hz: no refresh taken, the same frames
+PASS CONTROL: without the lateness test a prompt refresh at 144 Hz IS taken (720 times): row 3 can fail
+PASS the forest's mixed work is not made worse: 21.1 % to 3.7 % shown late
+PASS work past 33 ms is not made worse (24.9 to 24.9 fps)
+PASS fps 60: no refresh taken
+PASS fps off: no refresh taken
+PASS a rig's clock is never touched
+GATE PACETRAP: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+PACETRAP  FAIL     0.1 s
+total              0.1 s
+
+BATTERY: FAIL — never deliver red.
