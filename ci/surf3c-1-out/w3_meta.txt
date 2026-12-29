@@ -1,2 +1,3 @@
 09:04:38 fresh detached worktree /workspace/wt-surf3c-1 HEAD e8ed0199e971f9b8d5ef176679ad5bd9485a4465 (A0 said 'git checkout --detach' from the repo root; done in a fresh worktree instead, so the session's own checkout is never switched); B by run.sh at /workspace/surf3c_B d8be8ec112; out: claude/ci-results-surf3c-1, files under ci/surf3c-1-out/ (txt/log/lines; the probe/traj JSON not pushed)
 09:04:38 cmd from the root: bash ci/surf3c/run.sh "$PWD/ci/surf3c-1-out" (read first: COMMITHYGIENE, B tree, builds A/B, PROBE A vs B, 2 NEGs on A's built core in place + restore check, TRAJ x8 A/B 3 at a time, PROFILE, 18 gates on A --jobs=2, reds on B)
+11:06:39 run.sh exit 0; tracked source changed after (built files aside, untracked aside): 1; B tree left: no
