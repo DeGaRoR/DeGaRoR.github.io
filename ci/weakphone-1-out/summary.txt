@@ -7,4 +7,5 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 PBLUR | exit 0 | 711 s | GATE PBLUR: PASS;
+HUDQUIET | exit 0 | 333 s | GATE HUDQUIET: PASS;
 == FAIL rows, word for word
