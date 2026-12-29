@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-29T23:19:12Z (UTC)
+- state: RUNNING
+- updated: 2026-12-29T23:42:28Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 23:19Z: ws546-1 base DESTTO retry DONE @ 816507d79 (FAIL, the same row as the candidate: known); queue empty, waiting for jobs
-- queue: (empty: every job asked of W8 is done)
+- running job: - c30tv-W8 (from * A0 REDS): STARTED 23:42Z (BUILD exit 0, line 2 done); W8 screened the list: no gate on box_c30tv.txt, no browser launcher, no wall-clock limit - so nothing is skipped and the list runs as committed; a watcher logs any Chrome process (chrome_watch.txt). Note: this container restarted at ~23:40Z with nothing running, so nothing was lost
+- last progress: 23:42Z: c30tv-W8 STARTED 23:42Z, pushes on claude/ci-results-c30tv-W8 (~3.9 h, so ~03:4xZ)
+- queue: 1. c30tv-W8 (from * A0 REDS, the 30 Dec catch-up count on TV2b, FIRST): STARTED 23:42Z on claude/ci/c30tv 9fa6d8330; bash ci/c30tv/run.sh 8, list ci/c30tv/c30tv-W8.txt EXACTLY as committed (55 gates + DERIVED list:131, list:27; ~3.9 h); out ci/c30tv-W8-out/ on claude/ci-results-c30tv-W8, pushed after every line (first push 6262dc811)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
