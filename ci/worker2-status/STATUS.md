@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 09:59Z
+# WORKER-2 status, 2026-12-29 10:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -31,7 +31,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fcbis-master**, started 07:24Z: DONE ALL PASS fcbis-master; JOB fcbis-master; HEAD ce7636468e6acb76b3c16ed87f6852cbd6f9243d; node v22.23.5 nproc 4 start 2026-12-29T07:24:33Z; end 2026-12-29T07:29:32Z; COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; FRAMECOST | exit 0 | 295 s | GATE FRAMECOST: PASS;; EXTRA
 - **cfbis-cand1**, started 07:30Z: DONE (reds: read against master d33acdc92a's base) cfbis-cand1; JOB cfbis-cand1; HEAD 7c082e5f09a9790752137db7a6866718148432c9; node v22.23.5 nproc 4 start 2026-12-29T07:30:21Z; end 2026-12-29T07:51:55Z; COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; CABINFIRST | exit 1 | 
 - **cuts2-c1**, started 07:52Z: DONE ALL PASS cuts2-c1; JOB cuts2-c1; HEAD b952d71efba9021df79bbfa14ee5f1c4984d2a0b; node v22.23.5 nproc 4 start 2026-12-29T07:52:38Z; end 2026-12-29T08:30:43Z; COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVERBLOCKS | exit 0 | 794 s | GATE COVERBLOCKS: PASS;; FRAMECOST
-- **planes-boomprobe-1**, started 09:59Z
+- **planes-boomprobe-1**, started 09:59Z: DONE planes-boomprobe-1; build 0; probe 0
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1320,6 +1320,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:21 ws784-7 part 1 done: shard 0 FAIL, shard 1 PASS (1626 s). Part 2 (shards 2-3, extra) STARTED
 - 09:44 ws784-7 part 2: shard 2 running
 - 09:59 DONE ws784-7 (32da8c92b): TANKTAIL PASS; FLOATBITS (all 4 shards with verdicts, no heap crash): shard 0 FAIL (list:58: 407 / 2 / 2 objects differ), 1 PASS, 2 PASS, 3 FAIL (list:27 as loaded: 300 objects differ). planes-boomprobe-1 (cbd08cb5b) STARTED
+- 10:02 DONE planes-boomprobe-1 (cbd08cb5b): DONE, build 0, probe 0 (probe.txt ends DONE). QUEUE EMPTY: every A0 job is done or dropped. Waiting for jobs
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
