@@ -1,1 +1,116 @@
-RUNNING since 08:27:52Z - noseleg-diag-2 at [CLOUD] WORKER-9 on f6560db65e79ad34b07ba049ca3f0499d6962753 (node --check ci_input/nldiag2/noseleg_diag2.js: ok)
+DONE noseleg-diag-2
+08:27:54 HEAD f6560db65e79ad34b07ba049ca3f0499d6962753
+08:27:58 build exit 0
+09:02:15 diag new exit 0
+09:38:22 diag master exit 0
+
+#### new
+== CARD /tmp/claude-0/s/877877209957/scratchpad/w_noseleg-diag-2/out-noseleg-diag-2/card_new.json
+  A2 vs A (fuselage, in session): vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  PROBE A2 fuselage in session: {"D":{"zFw":2.313814295,"yD":-0.5939254013138797,"fwOk":true},"err":null,"tail":{"vHeight":1.6502411237378918,"vChord":0.679613991667274,"vSweep":27.259940552103846,"stabH":0.025982391039480232,"stabY":null,"hX":4.700297395056648,"vX":4.3713749932558175,"hSpan":2.7369156289100647,"hChord":0.7460484766452976,"vRootDrop":0},"fus":{"tailTop":0.9150691331626357,"tailBot":0.44203213839463495},"gear":{"twX":-0.9881857050000002,"twY":-0.29874507312705234,"twR":0.24},"af":{"z0":-2.752085705,"z1":3.871604098920375,"sum":0},"nose":{"z":3,"p":[0,-0.8926704744409321,3.302],"kind":"skin"}}
+  SAVE0 (fuselage) vs card.spec: ["cage.frLeanCap: card 0 -> save undefined","cage.boomRound: card 0 -> save undefined","cage.boomRoundAt: card 0.5 -> save undefined","cage.stabDn: card 4 -> save undefined","cage.finVentralLand: card 0 -> save undefined","cage.cw_keelLevel: card 0 -> save undefined","cage.cw_deckLevel: card 0 -> save undefined","cage.cw_deckFall: card 0 -> save undefined","cage.fltKitPrevDrop: card undefined -> save 0","engines: card [{\"type\":\"io360_mccauley\",\"mount\":\"nose\",\"place\":{\"dx\":0,\"dy\":0},\"x\":-1.3556138142630556,\"y\":0.6852860437277463,\"sound\":{\"cyl\":4,\"arch\":\"flat\",\"twoStroke\":0,\"dispL\":5.92},\"sense\":1}] -> save [{\"type\":\"io360_mccauley\",\"mount\":\"nose\",\"place\":{\"dx\":0,\"dy\":0},\"x\":-1.3556138142630556,\"y\":0.6652860437277462,\"sound\":{\"cyl\":4,\"arch\":\"flat\",\"twoStroke\":0,\"dispL\":5.92},\"sense\":1}]","finish.decals.regW: card 1.0419859741210937 -> save 0.7650999999999999","tail.Sh: card 1.9897002817395595 -> save 2.0418717356550604","tail.hChord: card 0.7269863421153131 -> save 0.7460484766452976","tail.stabH: card 0.02603898724371181 -> save 0.025982391039480232","cooling.face: card 0.08964 -> save 0.09726","cooling.units: card [{\"aft\":0,\"k\":1,\"turned\":0}] -> save [{\"aft\":0,\"k\":1,\"turned\":0,\"ring\":0.07318,\"band\":0}]","cooling.headsOut: card 0.03716 -> save 0","cooling.headsAll: card 0.26756 -> save 0.21828","cooling.ring: card undefined -> save 0.07318","cooling.band: card undefined -> save 0"]
+  PROBE C cowl in session: {"D":{"zFw":2.313814295,"yD":-0.5939254013138797,"fwOk":true},"err":null,"tail":{"vHeight":1.6502411237378924,"vChord":0.6796139916672737,"vSweep":27.259940552103902,"stabH":0.025982391039480295,"stabY":null,"hX":4.700297395056648,"vX":4.3713749932558175,"hSpan":2.7369156289100647,"hChord":0.7460484766452976,"vRootDrop":0},"fus":{"tailTop":0.9150691331626357,"tailBot":0.44203213839463495},"gear":{"twX":-0.9881857050000002,"twY":-0.6832132914917795,"twR":0.24},"af":{"z0":-2.752085705,"z1":3.871604098920375,"sum":0},"nose":{"z":3,"p":[0,-1.2771386928056592,3.302],"kind":"skin"}}
+  PROBE C2 cowl: vs ref SAME
+  PROBE C3 cowl: vs ref SAME
+  C2 vs C: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  C3 vs C: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  SAVE1 (cowl) vs card.spec: ["cage.frLeanCap: card 0 -> save undefined","cage.boomRound: card 0 -> save undefined","cage.boomRoundAt: card 0.5 -> save undefined","cage.stabDn: card 4 -> save undefined","cage.finVentralLand: card 0 -> save undefined","cage.cw_keelLevel: card 0 -> save undefined","cage.cw_deckLevel: card 0 -> save undefined","cage.cw_deckFall: card 0 -> save undefined","cage.fltKitPrevDrop: card undefined -> save 0","cage.s2Anchor: card undefined -> save 1","engines: card [{\"type\":\"io360_mccauley\",\"mount\":\"nose\",\"place\":{\"dx\":0,\"dy\":0},\"x\":-1.3556138142630556,\"y\":0.6852860437277463,\"sound\":{\"cyl\":4,\"arch\":\"flat\",\"twoStroke\":0,\"dispL\":5.92},\"sense\":1}] -> save [{\"type\":\"io360_mccauley\",\"mount\":\"nose\",\"place\":{\"dx\":0,\"dy\":0},\"x\":-1.3556138142630556,\"y\":0.6652860437277462,\"sound\":{\"cyl\":4,\"arch\":\"flat\",\"twoStroke\":0,\"dispL\":5.92},\"sense\":1}]","gear.twY: card -0.29874507312705234 -> save -0.6832132914917795","finish.decals.regW: card 1.0419859741210937 -> save 0.7650999999999999","tail.Sh: card 1.9897002817395595 -> save 2.0418717356550604","tail.hChord: card 0.7269863421153131 -> save 0.7460484766452976","tail.vSweep: card 27.259940552103846 -> save 27.259940552103902","tail.stabH: card 0.02603898724371181 -> save 0.025982391039480295","tail.vHeight: card 1.6502411237378918 -> save 1.6502411237378924","tail.vChord: card 0.679613991667274 -> save 0.6796139916672737","cooling.face: card 0.08964 -> save 0.09726","cooling.units: card [{\"aft\":0,\"k\":1,\"turned\":0}] -> save [{\"aft\":0,\"k\":1,\"turned\":0,\"ring\":0.07318,\"band\":0}]","cooling.headsOut: card 0.03716 -> save 0","cooling.headsAll: card 0.26756 -> save 0.21828","cooling.ring: card undefined -> save 0.07318","cooling.band: card undefined -> save 0"]
+  SAVE1 vs SAVE0: ["cage.s2Anchor: card undefined -> save 1","gear.twY: card -0.29874507312705234 -> save -0.6832132914917795","tail.vSweep: card 27.259940552103846 -> save 27.259940552103902","tail.stabH: card 0.025982391039480232 -> save 0.025982391039480295","tail.vHeight: card 1.6502411237378918 -> save 1.6502411237378924","tail.vChord: card 0.679613991667274 -> save 0.6796139916672737"]
+  PROBE REOPEN cowl boot: vs ref tail.vHeight: 1.6502411237378924 / 1.6502411237378918 ; tail.vChord: 0.6796139916672737 / 0.679613991667274 ; tail.vSweep: 27.259940552103902 / 27.259940552103906 ; tail.stabH: 0.025982391039480295 / 0.02598239103948016
+  PROBE REOPEN cowl build 1: vs ref tail.vHeight: 1.6502411237378924 / 1.6502411237378918 ; tail.vChord: 0.6796139916672737 / 0.679613991667274 ; tail.vSweep: 27.259940552103902 / 27.259940552103906 ; tail.stabH: 0.025982391039480295 / 0.02598239103948016
+  PROBE REOPEN cowl build 2: vs ref tail.vHeight: 1.6502411237378924 / 1.6502411237378918 ; tail.vChord: 0.6796139916672737 / 0.679613991667274 ; tail.vSweep: 27.259940552103902 / 27.259940552103906 ; tail.stabH: 0.025982391039480295 / 0.02598239103948016
+  PROBE REOPEN cowl build 3: vs ref tail.vHeight: 1.6502411237378924 / 1.6502411237378918 ; tail.vChord: 0.6796139916672737 / 0.679613991667274 ; tail.vSweep: 27.259940552103902 / 27.259940552103906 ; tail.stabH: 0.025982391039480295 / 0.02598239103948016
+  PROBE REOPEN cowl build 4: vs ref tail.vHeight: 1.6502411237378924 / 1.6502411237378918 ; tail.vChord: 0.6796139916672737 / 0.679613991667274 ; tail.vSweep: 27.259940552103902 / 27.259940552103906 ; tail.stabH: 0.025982391039480295 / 0.02598239103948016
+  PROBE REOPEN cowl build 5: vs ref tail.vHeight: 1.6502411237378924 / 1.6502411237378918 ; tail.vChord: 0.6796139916672737 / 0.679613991667274 ; tail.vSweep: 27.259940552103902 / 27.259940552103906 ; tail.stabH: 0.025982391039480295 / 0.02598239103948016
+  REOPEN cowl build 1 vs in-session: vdiff 2.22e-16 nV 22261/22261 axles same pitch same gy same nDiffVerts 22100 first@1 -0.6925784945487978 / -0.6925784945487977
+  REOPEN cowl build 2 vs in-session: vdiff 2.22e-16 nV 22261/22261 axles same pitch same gy same nDiffVerts 22100 first@1 -0.6925784945487978 / -0.6925784945487977
+  REOPEN cowl build 3 vs in-session: vdiff 2.22e-16 nV 22261/22261 axles same pitch same gy same nDiffVerts 22100 first@1 -0.6925784945487978 / -0.6925784945487977
+  REOPEN cowl build 4 vs in-session: vdiff 2.22e-16 nV 22261/22261 axles same pitch same gy same nDiffVerts 22100 first@1 -0.6925784945487978 / -0.6925784945487977
+  REOPEN cowl build 5 vs in-session: vdiff 2.22e-16 nV 22261/22261 axles same pitch same gy same nDiffVerts 22100 first@1 -0.6925784945487978 / -0.6925784945487977
+  REOPEN cowl save vs its input: ["tail.vSweep: card 27.259940552103902 -> save 27.259940552103906","tail.stabH: card 0.025982391039480295 -> save 0.02598239103948016","tail.vHeight: card 1.6502411237378924 -> save 1.6502411237378918","tail.vChord: card 0.6796139916672737 -> save 0.679613991667274"]
+  PROBE REOPEN cowl after save: vs ref tail.vHeight: 1.6502411237378924 / 1.6502411237378918 ; tail.vChord: 0.6796139916672737 / 0.679613991667274 ; tail.vSweep: 27.259940552103902 / 27.259940552103906 ; tail.stabH: 0.025982391039480295 / 0.02598239103948016
+  PROBE REOPEN2 cowl build 1: vs ref tail.vHeight: 1.6502411237378924 / 1.6502411237378918 ; tail.vChord: 0.6796139916672737 / 0.679613991667274 ; tail.vSweep: 27.259940552103902 / 27.259940552103906 ; tail.stabH: 0.025982391039480295 / 0.02598239103948016
+  PROBE REOPEN2 cowl build 2: vs ref tail.vHeight: 1.6502411237378924 / 1.6502411237378918 ; tail.vChord: 0.6796139916672737 / 0.679613991667274 ; tail.vSweep: 27.259940552103902 / 27.259940552103906 ; tail.stabH: 0.025982391039480295 / 0.02598239103948016
+  PROBE REOPEN2 cowl build 3: vs ref tail.vHeight: 1.6502411237378924 / 1.6502411237378918 ; tail.vChord: 0.6796139916672737 / 0.679613991667274 ; tail.vSweep: 27.259940552103902 / 27.259940552103906 ; tail.stabH: 0.025982391039480295 / 0.02598239103948016
+  REOPEN2 cowl build 1 vs in-session: vdiff 2.22e-16 nV 22261/22261 axles same pitch same gy same nDiffVerts 22100 first@1 -0.6925784945487978 / -0.6925784945487977
+  REOPEN2 cowl build 2 vs in-session: vdiff 2.22e-16 nV 22261/22261 axles same pitch same gy same nDiffVerts 22100 first@1 -0.6925784945487978 / -0.6925784945487977
+  REOPEN2 cowl build 3 vs in-session: vdiff 2.22e-16 nV 22261/22261 axles same pitch same gy same nDiffVerts 22100 first@1 -0.6925784945487978 / -0.6925784945487977
+  REOPEN2 cowl save vs s0/s1 input: ["tail.vSweep: card 27.259940552103902 -> save 27.259940552103906","tail.stabH: card 0.025982391039480295 -> save 0.02598239103948016","tail.vHeight: card 1.6502411237378924 -> save 1.6502411237378918","tail.vChord: card 0.6796139916672737 -> save 0.679613991667274"]
+  REOPEN2 cowl save vs first reopen's save: []
+  PROBE REOPEN fuselage boot: vs ref SAME
+  PROBE REOPEN fuselage build 1: vs ref SAME
+  PROBE REOPEN fuselage build 2: vs ref SAME
+  PROBE REOPEN fuselage build 3: vs ref SAME
+  PROBE REOPEN fuselage build 4: vs ref SAME
+  PROBE REOPEN fuselage build 5: vs ref SAME
+  REOPEN fuselage build 1 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 2 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 3 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 4 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 5 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage save vs its input: []
+  PROBE REOPEN fuselage after save: vs ref SAME
+  PROBE REOPEN2 fuselage build 1: vs ref SAME
+  PROBE REOPEN2 fuselage build 2: vs ref SAME
+  PROBE REOPEN2 fuselage build 3: vs ref SAME
+  REOPEN2 fuselage build 1 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN2 fuselage build 2 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN2 fuselage build 3 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN2 fuselage save vs s0/s1 input: []
+  REOPEN2 fuselage save vs first reopen's save: []
+
+#### master
+== CARD /tmp/claude-0/s/877877209957/scratchpad/w_noseleg-diag-2/out-noseleg-diag-2/card_master.json
+  A2 vs A (fuselage, in session): vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  PROBE A2 fuselage in session: {"D":{"zFw":2.313814295,"yD":-0.5939254013138797,"fwOk":true},"err":null,"tail":{"vHeight":1.6502411237378918,"vChord":0.679613991667274,"vSweep":27.259940552103846,"stabH":0.02603898724371181,"stabY":null,"hX":4.700297395056648,"vX":4.3713749932558175,"hSpan":2.7369156289100647,"hChord":0.7269863421153131,"vRootDrop":0},"fus":{"tailTop":0.9150691331626357,"tailBot":0.44203213839463495},"gear":{"twX":-0.9881857050000002,"twY":-0.29874507312705234,"twR":0.24},"af":{"z0":-2.752085705,"z1":3.871604098920375,"sum":0},"nose":{"z":3,"p":[0,-0.8926704744409321,3.302],"kind":"skin"}}
+  SAVE0 (fuselage) vs card.spec: ["cage.frLeanCap: card 0 -> save undefined","cage.boomRound: card 0 -> save undefined","cage.boomRoundAt: card 0.5 -> save undefined","cage.finVentralLand: card 0 -> save undefined","cage.cw_keelLevel: card 0 -> save undefined","cage.cw_deckLevel: card 0 -> save undefined","cage.cw_deckFall: card 0 -> save undefined","cage.fltKitPrevDrop: card undefined -> save 0","finish.decals.regW: card 1.0419859741210937 -> save 0.7650999999999999","tail.ctl: card \"stabilator\" -> save null","tail.stabUp: card 18 -> save null","tail.stabDn: card 4 -> save null","cooling.units: card [{\"aft\":0,\"k\":1,\"turned\":0}] -> save [{\"aft\":0,\"k\":1,\"turned\":0,\"ring\":0.07408,\"band\":0}]","cooling.headsOut: card 0.03716 -> save 0.00152","cooling.headsAll: card 0.26756 -> save 0.21828","cooling.ring: card undefined -> save 0.07408","cooling.band: card undefined -> save 0"]
+  PROBE C cowl in session: {"D":{"zFw":2.313814295,"yD":-0.5939254013138797,"fwOk":true},"err":null,"tail":{"vHeight":1.650241123737893,"vChord":0.6796139916672734,"vSweep":27.25994055210389,"stabH":0.026038987243711793,"stabY":null,"hX":4.700297395056649,"vX":4.371374993255818,"hSpan":2.7369156289100647,"hChord":0.7269863421153131,"vRootDrop":0},"fus":{"tailTop":0.9150691331626357,"tailBot":0.44203213839463495},"gear":{"twX":-0.9881857050000002,"twY":-0.6832132829865949,"twR":0.24},"af":{"z0":-2.752085705,"z1":3.871604098920375,"sum":0},"nose":{"z":3,"p":[0,-1.2771386843004746,3.302],"kind":"skin"}}
+  PROBE C2 cowl: vs ref SAME
+  PROBE C3 cowl: vs ref SAME
+  C2 vs C: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  C3 vs C: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  SAVE1 (cowl) vs card.spec: ["cage.frLeanCap: card 0 -> save undefined","cage.boomRound: card 0 -> save undefined","cage.boomRoundAt: card 0.5 -> save undefined","cage.finVentralLand: card 0 -> save undefined","cage.cw_keelLevel: card 0 -> save undefined","cage.cw_deckLevel: card 0 -> save undefined","cage.cw_deckFall: card 0 -> save undefined","cage.fltKitPrevDrop: card undefined -> save 0","cage.s2Anchor: card undefined -> save 1","gear.twY: card -0.29874507312705234 -> save -0.6832132829865949","finish.decals.regW: card 1.0419859741210937 -> save 0.7650999999999999","tail.hX: card 4.700297395056648 -> save 4.700297395056649","tail.vSweep: card 27.259940552103846 -> save 27.25994055210389","tail.stabH: card 0.02603898724371181 -> save 0.026038987243711793","tail.vHeight: card 1.6502411237378918 -> save 1.650241123737893","tail.vChord: card 0.679613991667274 -> save 0.6796139916672734","tail.vX: card 4.3713749932558175 -> save 4.371374993255818","tail.ctl: card \"stabilator\" -> save null","tail.stabUp: card 18 -> save null","tail.stabDn: card 4 -> save null","cooling.units: card [{\"aft\":0,\"k\":1,\"turned\":0}] -> save [{\"aft\":0,\"k\":1,\"turned\":0,\"ring\":0.07408,\"band\":0}]","cooling.headsOut: card 0.03716 -> save 0.00152","cooling.headsAll: card 0.26756 -> save 0.21828","cooling.ring: card undefined -> save 0.07408","cooling.band: card undefined -> save 0"]
+  SAVE1 vs SAVE0: ["cage.s2Anchor: card undefined -> save 1","gear.twY: card -0.29874507312705234 -> save -0.6832132829865949","tail.hX: card 4.700297395056648 -> save 4.700297395056649","tail.vSweep: card 27.259940552103846 -> save 27.25994055210389","tail.stabH: card 0.02603898724371181 -> save 0.026038987243711793","tail.vHeight: card 1.6502411237378918 -> save 1.650241123737893","tail.vChord: card 0.679613991667274 -> save 0.6796139916672734","tail.vX: card 4.3713749932558175 -> save 4.371374993255818"]
+  PROBE REOPEN cowl boot: vs ref SAME
+  PROBE REOPEN cowl build 1: vs ref SAME
+  PROBE REOPEN cowl build 2: vs ref SAME
+  PROBE REOPEN cowl build 3: vs ref SAME
+  PROBE REOPEN cowl build 4: vs ref SAME
+  PROBE REOPEN cowl build 5: vs ref SAME
+  REOPEN cowl build 1 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN cowl build 2 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN cowl build 3 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN cowl build 4 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN cowl build 5 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN cowl save vs its input: []
+  PROBE REOPEN cowl after save: vs ref SAME
+  PROBE REOPEN2 cowl build 1: vs ref SAME
+  PROBE REOPEN2 cowl build 2: vs ref SAME
+  PROBE REOPEN2 cowl build 3: vs ref SAME
+  REOPEN2 cowl build 1 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN2 cowl build 2 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN2 cowl build 3 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN2 cowl save vs s0/s1 input: []
+  REOPEN2 cowl save vs first reopen's save: []
+  PROBE REOPEN fuselage boot: vs ref SAME
+  PROBE REOPEN fuselage build 1: vs ref SAME
+  PROBE REOPEN fuselage build 2: vs ref SAME
+  PROBE REOPEN fuselage build 3: vs ref SAME
+  PROBE REOPEN fuselage build 4: vs ref SAME
+  PROBE REOPEN fuselage build 5: vs ref SAME
+  REOPEN fuselage build 1 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 2 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 3 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 4 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 5 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage save vs its input: []
+  PROBE REOPEN fuselage after save: vs ref SAME
+  PROBE REOPEN2 fuselage build 1: vs ref SAME
+  PROBE REOPEN2 fuselage build 2: vs ref SAME
+  PROBE REOPEN2 fuselage build 3: vs ref SAME
+  REOPEN2 fuselage build 1 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN2 fuselage build 2 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN2 fuselage build 3 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN2 fuselage save vs s0/s1 input: []
+  REOPEN2 fuselage save vs first reopen's save: []
+DONE-SUM
