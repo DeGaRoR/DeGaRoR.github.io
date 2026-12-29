@@ -1,0 +1,10 @@
+render_premises.js OK
+_pavement_check.js OK
+== PAVEMENT row 19 lines
+19. THE BORDER'S ASK GATHERED (SIDEGATHER) - a slice of the roads a picture under its budget, the refine test the same booleans, the same list
+PASS the SIDE GATHER block and the old refine test lift from render_premises.js (REFINE_NEAR 150)
+PASS (a) the refine test through the boxes built once answers as the old one: 205 roads and polygons (88 near a runway), 1516 points about the reach (421 in) - 0 differ
+PASS (b) the gather: 138 roads in 2 slice(s), the worst 2.13 ms (budget 2 ms + the worst road 4.532 ms); the list = the one-frame list, far first: true
+PASS CONTROL: the one-frame build with the old test takes 122.0 ms > the 2 ms budget (the freeze this row would see)
+PASS the slicer stops at the first road past the budget: roads a slice 3 3 3 1, each once in order
+PASS (c) the wiring: sideTick gathers a slice a picture and posts the next, ?sidegather=0 builds and posts in the one frame with the old test
