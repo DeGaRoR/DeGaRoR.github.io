@@ -124,3 +124,8 @@ TOW       FAIL   361.5 s  [3 shards]
 TRAILER   PASS   203.7 s
 VEHICLE   PASS     8.9 s
 WATERRAMP PASS    49.6 s
+gates B exit 1
+== reds on A (TAXICLEAR,TOW), the same gates on B:
+TAXICLEAR FAIL   677.9 s  [4 shards]
+TOW       FAIL   333.1 s  [3 shards]
+DONE
