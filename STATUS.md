@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T05:42:13Z (UTC)
+- updated: 2026-12-29T05:55:31Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: savecyc-2, then noseleg-diag-2 (low priority); STAND BY for the 07:30Z delta count, which goes first if it comes.
+- state: ALIVE. BUSY: c1delta-h. Then noseleg-diag-2; STAND BY for the 07:30Z delta count.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,14 +64,17 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
+- c1delta-h (from * A0 REDS, Brutus-5 candidate 1 delta, part h) b4ab5c1f06 on b655783814, fresh worktree, bash ci/c1delta-h/run.sh -> claude/ci-results-c1delta-h after every gate. Started 06:0xZ. 21 gates, each alone (all node; none judges a wall-clock time).
 
 ## Queue (in order)
+- noseleg-diag-2 (from * A0 REDS, Planes-fleet WS-752, low priority; moved behind c1delta-h) f6560db65e: node --check, then job.sh, ~40-60 min -> claude/ci-results-noseleg-diag-2
 - savecyc-2 (from * A0 REDS, Planes-fleet WS-752, low priority, read only) f915a72a1f: node --check, then job.sh on C-IYUK's card, ~15 min -> claude/ci-results-savecyc-2
-- noseleg-diag-2 (same) f6560db65e: node --check, then job.sh, ~40-60 min -> claude/ci-results-noseleg-diag-2
 - STAND BY for the 07:30Z delta count (A0 REDS, Brutus-5 plan); the delta count goes ahead of the two low-priority jobs if it comes first.
 - savecyc-1 shard 4 of 6: on hold (not started; it would take ~5 h); it runs only when REDS says so.
 
 ## Finished
+- savecyc-2: DONE 05:53Z on f915a72a1f -> claude/ci-results-savecyc-2; node --check ok; census exit 0; C-IYUK's card: '1 fus STABLE', no card not STABLE, no error; summary ends DONE-SUM.
+- noseleg-diag-2: had started at 05:54Z (only node --check had run, nothing pushed); stopped by W9 at ~06:00Z so c1delta-h runs first (REDS' order), and re-queued from the start.
 - planes-flexbis-5: DONE 05:41Z on 3af3640529 -> claude/ci-results-planes-flexbis-5 (0ddb91023), summary.txt's last line DONE. All 13 points build 0 and 'GATE DESIGNCHECK: FAIL' with the same line '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)': from 7d6ad8b119 (committed 8 Nov) to 24c6874f94 (10 Nov), so no point in this list brackets the boom's change. WINGFLEX exit 1 at every point (the job says its lines stay empty there).
 - t29b-6: REDS T29B 6 DONE 03:57:13Z on 3da136bf97 -> ci/t29b-6-out/ on claude/ci-results-t29b-count (c5f08ad65): PASS 53 / FAIL 2 / NO VERDICT 0; FAIL BOOTLIFT (1) ('hard: ... ["hard timeout"], 8 virtual s') and FLIGHTQ (1) ('the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed'); DERIVED 8 of 8 PASS (list:111 106 124 129 9 1 22 61). SKIPPED-BROWSER: SOFTGPU.
 - poseroll-3, poselist-probe-2: DROPPED by REDS (00:5xZ, Brutus-5: the pair runs on W1) before they started; nothing pushed for them. (liftoff-14t, liftoff-16prof, plateau-probe-2: never in W9's queue.)
