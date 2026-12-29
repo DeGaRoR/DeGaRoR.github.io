@@ -1,1 +1,10 @@
-RUNNING surf4-door2 (* A0 REDS) on WORKER-4 since 14:15Z; its out lands in ci/surf4-door2-out/ after every gate
+RUNNING surf4-door2 on WORKER-4, 14:15Z; run.sh's summary so far (ci/surf4-door2-out/summary.txt):
+RUNNING surf4-door2
+JOB surf4-door2
+HEAD 6d02b78dc4173fd923fbf2651e79eac08de7bf2c
+node v22.23.5 nproc 4 start 2026-12-29T14:15:08Z
+== verdicts
+COMMITHYGIENE | exit 0 | 5 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
