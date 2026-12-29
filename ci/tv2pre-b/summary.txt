@@ -1,0 +1,1 @@
+RUNNING tv2pre-b (started 07:08:35): claude/ci/tv2pre-b 0eae200b7, bash ci/tv2pre-b/run.sh "/workspace/wt-job-tv2pre-b/ci/tv2pre-b-out" as written, from the repo root, alone (one lane); run.sh writes ci/tv2pre-b-out/ itself (as the job says) and pushed after every gate
