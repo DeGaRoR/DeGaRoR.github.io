@@ -3,3 +3,5 @@ BUILD | exit 0
 CARDS | exit 0 | 2 s | GATE CARDS: PASS;
 HBPHONE | exit 0 | 137 s | GATE HBPHONE: PASS;
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+UISMOKE | exit 1 | 9 s | GATE UISMOKE: FAIL;
+EXTRA | exit 0
