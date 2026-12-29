@@ -1,11 +1,16 @@
-RUNNING seatcull3-c1
+DONE (reds: read against master d33acdc92a's base) seatcull3-c1
 JOB seatcull3-c1
 HEAD 3be7875fd5b3356537d1786dd7c4e8125ab34f62
 node v22.23.5 nproc 4 start 2026-12-29T06:49:41Z
+end 2026-12-29T07:07:26Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 UISMOKE | exit 1 | 10 s | GATE UISMOKE: FAIL;
 UISMOKE-PHONE | exit 1 | 10 s | GATE UISMOKE-PHONE: FAIL;
 UISMOKE-PHONEFLY | exit 1 | 1 s | NO VERDICT
+SEATCULL | exit 1 | 1040 s | GATE SEATCULL: FAIL;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+app.js OK
