@@ -1,0 +1,10 @@
+list:25 PA-18 on floats  (builds/pa18_floats_2026-10-23.json)
+    loaded: 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held)  scene #e3fd1268
+    loaded fly x 0.9909368913883547 y -1.0015068788025938 spec #a8664da0
+  ok    list:25 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  ok    list:25 edited: the same rows built twice are the same bits (0 objects differ)
+    edited fltZ 0 -> 0.05: 0.948105598167029 / -1.0012046255676696 (canon) | 0.948105598167029 / -1.0012046255676696 (canon) | 0.948105598167029 / -1.0012046255676696 (canon)  scene #1609c9b0
+    edited fly x 0.948105598167029 y -1.0012046255676696 spec #5ec36bb6
+  ok    list:25 edited: the step stands on the canon
+  ok    list:25 edited: three walks to the same rows are the same bits (A/B 0, A/C 0 objects differ)
+list:49 PA-18 floats, PA-18 chord  (builds/candidates/pa18_floats_chord160.json)

@@ -1,0 +1,3 @@
+build exit 0 05:53:04 HEAD 33c5f85799a246a97b8c79b1a7e5f09ae7421e1f
+shard 0/4 | STOPPED by WORKER-2 at 06:00:59 after ~16 min (A0's new order: w8probe-1 must run alone; ws784-7 covers FLOATBITS at 6144 MB) | NO VERDICT (cut)
+shards 1-3: not run
