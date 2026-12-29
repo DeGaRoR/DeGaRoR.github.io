@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T01:40:19Z (UTC)
+- updated: 2026-12-29T01:47:28Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: ceilgrid-6 + obstarmgate-3
-- last progress: 2026-12-29T01:40:19Z obstarmgate-3 runs beside ceilgrid-6 (~5 min)
+- running: ceilgrid-6 (alone)
+- last progress: 2026-12-29T01:47:28Z obstarmgate-3 DONE ALL PASS; ceilgrid-6 running
 
 ## Queue (in order)
-RUNNING side by side: ceilgrid-6 (4957055b9, since 01:14Z) and obstarmgate-3 (e908db1a7, ~5 min) -> t29b-11 (16 of 37 gates) -> then HOLDING.
+RUNNING: ceilgrid-6 (4957055b9, since 01:14Z, up to 9000 s + long run_gates) -> t29b-11 (16 of 37 gates) -> then HOLDING. (obstarmgate-3 DONE ALL PASS.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -181,6 +181,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - bootlift-trace (* A0 REDS for Garage-phone, WS-790): CUT 21:42Z 28 Dec on be21799aa (the job's timeout 1500 s; NO VERDICT): '--only=hard' is not read by the check (it wants '--only hard'), so every row ran; the hard row FAIL with its trace: stuck on 'settle' from 4 s to 16.2 s -> claude/ci-results-bootlift-trace
 - t29b-3 (* A0 REDS, the release count, list 3): DONE 01:04Z 29 Dec on 3da136bf9: PASS 52 / FAIL 4 (DMGGEAR, DMGCLUSTERS, MISSIONFEAS 2, FLOATSCLASSIC-WATER = c28-3's, less SCENERYED) / NO VERDICT 0; DERIVED 7/7 PASS -> claude/ci-results-t29b-count ci/t29b-3-out/ (summary + line logs only; pushes rejected 21:49-00:54Z on the shared branch, then published on its tip)
 - obstarmgate-2 (* A0 REDS for Engines, WS-768): DONE 01:1xZ 29 Dec on e842f9197: GATE OBSTARM FAIL straight and through run_gates (rows 1 "a C172 standing, a car 8 m abeam: armed 600/600", 2 'a DC-3 standing, a car 16.5 m abeam: armed 600/600', 8 'THE MUTANT ... NOT LIVE: 5 / 7 do not see the margin'; rows 3-7 PASS) -> claude/ci-results-obstarmgate-2
+- obstarmgate-3 (* A0 REDS for Engines, WS-768): DONE ALL PASS 01:47Z 29 Dec on e908db1a7 (beside ceilgrid-6): GATE OBSTARM PASS straight (rows 1-8) and through run_gates (BATTERY PASS) -> claude/ci-results-obstarmgate-3
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
