@@ -15,4 +15,5 @@ ANIMALS | exit 0 | 2 s | GATE ANIMALS: PASS;
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
 PROFILE | exit 0 | 356 s | GATE PROFILE: PASS;
+WAKELOCK | exit 0 | 371 s | GATE WAKELOCK: PASS;
 == FAIL rows, word for word
