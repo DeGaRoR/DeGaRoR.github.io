@@ -1,6 +1,6 @@
-2026-12-29T07:42:00Z
-RUNNING: nothing - IDLE, ready (4 CPUs, 15 GB, no swap; node v22.23.5); free for A0's delta jobs and the 14:00Z release-count stop
-QUEUE PLACES: (empty)
+2026-12-29T07:56:53Z
+RUNNING: ws828-2 since 07:5xZ 29 Dec (* A0 REDS; 1e03bc240d; COMMITHYGIENE, build, WORKSHOP and SHADOWSKY alone, extra.sh's mutant; ci/ws828-2-out/, ~20 min) | next: nothing | DONE: c1delta-a 1e12006c3 (ALL PASS, 20 gates), poselist-5b 94c94b805 (FAIL 3 TAILWHEEL, WINGFLEX, DMGGEAR; PASS 22), spbar-a1 f961538c4 (ALL PASS), ws785-2c 96d392797 (ALL PASS), standprobe-4 800414a35 (PASS), t29b-9 ab8857fa3 (A0's RELEASE count: PASS 27 / FAIL 1 ARCHETYPES / NO VERDICT 0) | DROPPED (A0: out of this release): poselist-11-surf, insidetol-6-surf, keptlag-2-surf; also poselist-7b, insidetol-2-b, bootlift-hard-4, rwysrc-5b, poselist-2b, standprobe-3, bootlift-hard-3, poselist-1b, ws784-1-master's lone rerun, reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 ws828-2 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
