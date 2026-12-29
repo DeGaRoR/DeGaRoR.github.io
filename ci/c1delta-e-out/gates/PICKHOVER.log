@@ -1,0 +1,11 @@
+=== PICKHOVER ===
+mutant caught: opt-in only (223 casts on the miss)
+  mutant caught: stats-less path stock (223 casts on the miss)
+Stock mesh casts on a scripted miss 223 to 2
+GATE PICKHOVER: PASS
+
+──────── summary ────────
+PICKHOVER PASS     0.7 s
+total              0.7 s
+
+BATTERY: PASS
