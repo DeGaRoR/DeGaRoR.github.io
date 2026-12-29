@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 05:02Z
+# WORKER-2 status, 2026-12-29 05:17Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -21,6 +21,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **ws808-programs-2**, started 04:06Z: CHECK | exit 0; PROGRAMS | exit 0 | 221222 bytes; DONE
 - **ws772-6**, started 04:07Z
 - **ws772-7**, started 04:09Z
+- **ws784-5**, started 05:02Z: RUNNING ws784-5; JOB ws784-5; HEAD 33c5f85799a246a97b8c79b1a7e5f09ae7421e1f; node v22.23.5 nproc 4 start 2026-12-29T05:03:10Z; COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; TANKTAIL | exit 0 | 21 s | GATE TANKTAIL: PASS;
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1292,6 +1293,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:16 DONE ws772-7: job7.sh exit 0 (build 0 probe 0 ALL DONE 2026-12-29T04:15:51Z). deform-quietcut2 (3cc3a6b7c) STARTED by passes: its quietcut call one flight at a time (quietcut.js's own 4th-argument run list), resumable under the 2-hour cap
 - 04:47 DONE deform-quietcut2 (3cc3a6b7c): DONE - both builds rc 0, quietcut 18/18 runs rc 0, no err lines (one pass, 31 min; each flight its own quietcut.js call with its own run list). QUEUE EMPTY: every job A0 sent is done or dropped (liftoff-14t / -14t-b dropped by A0). Waiting for jobs; stop for the 14:00Z release count when told
 - 05:02 ws784-5 (33c5f8579, A0) STARTED: COMMITHYGIENE, build, TANKTAIL, FLOATBITS, extra (node --check); runner cap 6600 s (ends before the 07:25Z stop)
+- 05:17 ws784-5: COMMITHYGIENE PASS, build 0, TANKTAIL PASS; FLOATBITS running (A0: ~95-115 min, run to the end; shards watched, none will be cut)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
