@@ -6,4 +6,9 @@ node v22.24.0 nproc 4 start 2026-12-29T07:38:25Z
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
+FRAMECOST | exit 1 | 330 s | GATE FRAMECOST: FAIL (4);
 == FAIL rows, word for word
+FRAMECOST |   FAIL cub taxi/bytes.texSubImage2D rose 129852 -> 1347686 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+FRAMECOST |   FAIL cub taxi/grow.texSubImage2D rose 94360952 -> 129621256 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+FRAMECOST |   FAIL cessna taxi/bytes.texSubImage2D rose 136252 -> 1395046 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+FRAMECOST |   FAIL cessna taxi/grow.texSubImage2D rose 94918776 -> 132840520 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
