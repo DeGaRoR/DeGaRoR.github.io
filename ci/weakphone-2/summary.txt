@@ -1,0 +1,1 @@
+RUNNING weakphone-2 (started 07:17:19): claude/ci/weakphone-2 50dc921aa, bash ci/weakphone-2/run.sh "/workspace/wt-job-weakphone-2/ci/weakphone-2-out" as written, from the repo root, alone (one lane); run.sh writes ci/weakphone-2-out/ itself (as the job says) and pushed after every gate
