@@ -161,7 +161,8 @@ guard('3', () => {
          (used.length ? ' - reads ' + used.join(', ') : '') + (aliases.length ? ' (the file\'s aliases: ' + aliases.join(', ') + ')' : ''));
     }
   }
-  ok(energy === 2, '3z the energy layer\'s two serialised functions were read (readoutCompute, balanceCompute: ' + energy + '; ' + seen + ' in all)');
+  // (WS-752: + floorFp, the floor job's fingerprint of the code it ran, serialised into the readouts' worker beside the two)
+  ok(energy === 3, '3z the energy layer\'s three serialised functions were read (readoutCompute, balanceCompute, floorFp: ' + energy + '; ' + seen + ' in all)');
 });
 
 // ---- 4 one job per aeroplane
