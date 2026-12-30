@@ -1,0 +1,117 @@
+c30tv-W9x HEAD cc9d827a8f4fbaae02c0501e266ce52813b0795c start 2026-12-30T03:43:26Z
+== line 1 start 03:43:26: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 03:43:28
+== line 2 start 03:43:28: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 03:43:28
+== line 3 start 03:43:28: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PREMCOOK,STORESPOT,PHONETRIP,MUDFLY,BEAMSIMD,WXMENU,POD,SNAPSAME,SOFTGROUND,DMGPOD,FOLDWRITTEN
+   line 3 exit 0 03:58:23
+GATE BEAMSIMD: PASS
+GATE WXMENU: PASS
+GATE SOFTGROUND: PASS
+GATE PHONETRIP: PASS
+GATE FOLDWRITTEN
+GATE FOLDWRITTEN: PASS
+GATE SNAPSAME: PASS
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+GATE MUDFLY: PASS
+GATE STORESPOT: PASS
+GATE POD: PASS
+GATE DMGPOD: PASS
+BEAMSIMD  PASS   141.2 s
+WXMENU    PASS    76.0 s
+SOFTGROUND PASS    68.9 s
+PHONETRIP PASS   256.2 s
+FOLDWRITTEN PASS     0.0 s
+SNAPSAME  PASS    88.7 s
+PREMCOOK  PASS   437.7 s  [1 row PARKED]
+MUDFLY    PASS   228.4 s
+STORESPOT PASS   218.5 s
+POD       PASS    97.9 s
+DMGPOD    PASS    44.5 s
+== line 4 start 03:58:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,HULL,NAMES,HOUSE,LIVERY,FLOATS,LIVERYFRAME,SPAWNSEAT,LAKEBED,STRESS,MISSIONS
+   line 4 exit 0 04:00:48
+GATE STRESS: PASS
+GATE SPAWNSEAT: PASS
+GATE LAKEBED
+GATE LAKEBED: PASS
+GATE LIVERY: PASS
+GATE LIVERYFRAME: PASS
+GATE CARDCORPUS - 134 frozen plane files, format v10
+GATE CARDCORPUS: PASS
+GATE HOUSE: PASS
+GATE FLOATS: PASS
+GATE HULL: PASS
+GATE MISSIONS: PASS
+GATE NAMES - 19 real names held out of 322 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+GATE NAMES: PASS
+STRESS    PASS     8.5 s
+SPAWNSEAT PASS    10.3 s
+LAKEBED   PASS     9.2 s
+LIVERY    PASS    22.6 s
+LIVERYFRAME PASS    38.6 s
+CARDCORPUS PASS    51.6 s
+HOUSE     PASS    24.5 s
+FLOATS    PASS    26.8 s
+HULL      PASS    36.3 s
+MISSIONS  PASS     6.0 s
+NAMES     PASS    42.7 s
+== line 5 start 04:00:48: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHT,RWYLIGHTS,TREE,GROUNDQUERY,ENGUNITS-SELFTEST,OBSTFRAME,CARDNAME,FLEET,MISSIONLIVE,CARDESC
+   line 5 exit 0 04:01:00
+GATE GROUNDQUERY: PASS
+GATE TREE: PASS
+GATE RWYLIGHTS: PASS
+GATE LIGHT: PASS
+GATE CARDNAME - the import’s slot name, sandbox and career
+GATE CARDNAME: PASS
+GATE CARDESC - a card’s text is text
+GATE CARDESC: PASS
+GATE ENGUNITS-SELFTEST: PASS
+GATE FLEET: PASS
+GATE MISSIONLIVE: PASS
+GATE OBSTFRAME: PASS
+GROUNDQUERY PASS     1.6 s
+TREE      PASS     3.3 s
+RWYLIGHTS PASS     5.7 s
+LIGHT     PASS     6.4 s
+CARDNAME  PASS     1.0 s
+CARDESC   PASS     0.5 s
+ENGUNITS-SELFTEST PASS     1.8 s
+FLEET     PASS     1.0 s
+MISSIONLIVE PASS     0.5 s
+OBSTFRAME PASS     1.0 s
+== per gate (c30tv-W9x, 04:01:00)
+PREMCOOK PASS       1 PASS;
+STORESPOT PASS       1 PASS;
+PHONETRIP PASS       1 PASS;
+MUDFLY PASS       1 PASS;
+BEAMSIMD PASS       1 PASS;
+WXMENU PASS       1 PASS;
+POD PASS       1 PASS;
+SNAPSAME PASS       1 PASS;
+SOFTGROUND PASS       1 PASS;
+DMGPOD PASS       1 PASS;
+FOLDWRITTEN PASS       1 PASS;
+CARDCORPUS PASS       1 PASS;
+HULL PASS       1 PASS;
+NAMES PASS       1 PASS;
+HOUSE PASS       1 PASS;
+LIVERY PASS       1 PASS;
+FLOATS PASS       1 PASS;
+LIVERYFRAME PASS       1 PASS;
+SPAWNSEAT PASS       1 PASS;
+LAKEBED PASS       1 PASS;
+STRESS PASS       1 PASS;
+MISSIONS PASS       1 PASS;
+LIGHT PASS       1 PASS;
+RWYLIGHTS PASS       1 PASS;
+TREE PASS       1 PASS;
+GROUNDQUERY PASS       1 PASS;
+ENGUNITS-SELFTEST PASS       1 PASS;
+OBSTFRAME PASS       1 PASS;
+CARDNAME PASS       1 PASS;
+FLEET PASS       1 PASS;
+MISSIONLIVE PASS       1 PASS;
+CARDESC PASS       1 PASS;
+REDS C30TV W 9x DONE 04:01:00: PASS 32 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh exit 0

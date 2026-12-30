@@ -1,0 +1,84 @@
+=== GROUNDQUERY ===
+ok   Math.hypot: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   Math.hypot: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   Math.hypot: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  ok   core hyp2: exact end-distance parity on 6984 endpoint/interior/tie/degenerate/closed/fallback samples
+  ok   core hyp2: nearby long-road query avoids the full scan (8 vs 2500 distance operations)
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+=== TREE ===
+tree at 25 m: travelled=25.4 m  V=2.1  strain=13%  NaN=false
+GATE TREE: PASS
+=== RWYLIGHTS ===
+jolene: 884 lights on 27 strips - 574 elevated, 310 flush, 82 left out (w2 32/0, xw_rough 18/2, HOME 17/0, w3 11/4, mn_strip 6/2, nv_strip 6/2, tw_ski 0/4, w5 10/9, w6 5/3, w7 10/7, w4 10/6, w8 0/8, w1 1/0, mt_strip 7/1, w11 13/2, w14 68/0, w15 0/2, w17 0/1, w18 14/6, w20 54/4, w21 25/6, w23 2/6, w24 1/7)
+  the procedural world: 274 lights on 8 strips - 274 elevated, 0 flush, 0 left out
+  165 checks
+GATE RWYLIGHTS: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+=== CARDNAME ===
+GATE CARDNAME - the import’s slot name, sandbox and career
+  ok     the card door’s career tag is the career’s own ( @(main|dev|c[0-9a-z]{1,16})$ vs 74_career.js  @(main|dev|c[0-9a-z]{1,16})$)
+  ok     THE SANDBOX, a name already saved: imported as "Cub (2)" then "(3)", the banner says so, Save writes the new slot, the old keeps its bytes
+  ok     THE SANDBOX, "@main / @dev / @c<id>" names: the tag goes, Save never writes a career’s slot
+  ok     A CAREER: a file named like its story airframe ("Rufus") or its copy ("Cub @main") is saved as a NEW airframe (a purchase), the owned one keeps its bytes
+  ok     names are bounded: control characters gone, 60 characters at most, an empty name is "Imported plane", the count goes on past (2)
+  selftest the door without the card contract: red (ok) - e.g. same name: Save wrote over the player’s "Cub"; same name: the stand’s slot is "Cub", not "Cub (2)"; same name: "Cub (2)" was not written
+GATE CARDNAME: PASS
+=== CARDESC ===
+GATE CARDESC - a card’s text is text
+  ok     every page file (178): a card’s text joined to markup goes through an esc (19 of the game’s own words listed)
+  ok     markup in the logbook, the plaque, the bench (10 paths of a stored result) and the banner comes out as letters
+  selftest red (ok) the logbook’s esc taken out
+  selftest red (ok) the plaque’s esc taken out
+  selftest red (ok) the bench’s copy taken out (10 of 10 paths)
+  selftest red (ok) the bench’s header line unescaped
+  selftest red (ok) a name joined bare in a new line of the Fleet
+GATE CARDESC: PASS
+=== ENGUNITS-SELFTEST ===
+ok    the core as built: every bearer row green
+  ok    break 1: the 500 kg exemption put back (the fixed layouts on the tube) turns a bearer row red  <- a FIXED layout's wing engine bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2)
+  ok    break 2: a bearer that does not grow with the engine turns a bearer row red  <- a PLACED wing engine's bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2); a FIXED layout's wing engine bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2)
+  ok    break 3: a light engine below the class tube turns a bearer row red  <- NEG an engine under the reference keeps the class's own tube, never thinner (placed and fixed) (Rotax 503 placed 55.4 / tube 73.9, fixed 55.4 / tube 73.9 mm2)
+
+GATE ENGUNITS-SELFTEST: PASS
+=== FLEET ===
+selftest the render not held: red (ok)
+  selftest a load over unsaved work without asking: red (ok)
+  selftest WS-550 a certified plane without a fiche greyed: red (ok)
+  selftest Load away without asking: red (ok)
+  selftest Sell without asking: red (ok)
+  selftest no spinner before the load: red (ok)
+  selftest the candidates first: red (ok)
+  selftest the figures computed in the page: red (ok)
+  selftest a sailplane read as "not flown yet": red (ok)
+  selftest "reference to add" on the player's page: red (ok)
+  selftest the candidates back on the player's page: red (ok)
+  selftest a tile grouped by its list again (the old classes): red (ok)
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== OBSTFRAME ===
+houses 132 (unmatched 0), samples 3168, agreement 100.0 % (the opposite yaw would read 96.8 %)
+GATE OBSTFRAME: PASS
+
+──────── summary ────────
+GROUNDQUERY PASS     1.6 s
+TREE      PASS     3.3 s
+RWYLIGHTS PASS     5.7 s
+LIGHT     PASS     6.4 s
+CARDNAME  PASS     1.0 s
+CARDESC   PASS     0.5 s
+ENGUNITS-SELFTEST PASS     1.8 s
+FLEET     PASS     1.0 s
+MISSIONLIVE PASS     0.5 s
+OBSTFRAME PASS     1.0 s
+total             22.8 s
+wall              12.2 s  (jobs 2)
+
+BATTERY: PASS
