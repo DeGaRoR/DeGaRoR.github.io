@@ -442,6 +442,16 @@ console.log('\n3. THE LAWS');
           && /\(MIR\.cut \? Math\.max\(MIR\.smallPx, MIR\.cutPx\) : MIR\.smallPx\)/.test(cu),
           'mirror cut: ON by default (?mircut=1 = the small things, the cover and the grass, under 6 px, the aeroplane\'s parts under 2 px out of the capture; ?mircut=2 keeps the cover and the grass, ?mircut=0 = before); the menu\'s plants row moves the cover alone, live, and leaves a URL\'s ?mircut= alone; the list cuts ' + names.length + ' small kinds and keeps ' + kept.length + ' big ones; each line of the cull and the skip under MIR.cut');
       }
+      // ROCKS OUT OF A LAKE'S CAPTURE, HIGH (A0 30 Dec; ?mirrocks=1, OFF by default until the pictures are the same): the rocks ('rocks:<id>', rock_ring's
+      // group) leave a LAKE's capture only, only with the eye over rockAgl m; off, the cull never tests a rock's name
+      { const M = W.mirror, mp8 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip(')), cu8 = w.slice(w.indexOf('function mirrorCull('), w.indexOf('function mirrorUncull('));
+        const RR = (/MIR_ROCK = (\/[^/]+\/),/.exec(w) || [])[1], ROCK = RR ? eval(RR) : null;
+        verdict(M.rockCut === false && M.rockAgl === 30 && /MIR\.rockCut = \/\[\?&\]mirrocks=1\(\?:&\|\$\)\/\.test\(S\);/.test(w)
+          && /MIR\.rockNow = MIR\.rockCut && lake && eyeAgl > MIR\.rockAgl;\s[^\n]*\n\s*if \(MIR\.cull\) mirrorCull\(/.test(mp8)
+          && /if \(MIR\.rockNow && \(MIR_ROCK\.test\(o\.name\) \|\| \(o\.parent && o\.parent\.name === 'rock-ring'\)\)\) \{ MIR\.rockN\+\+; return out\(o, 4\); \}/.test(cu8)
+          && !!ROCK && ['rocks:HOME', 'rocks:ring:12'].every(n => ROCK.test(n)) && !['rock-ring', 'roads:batch', 'premises:rocks'].some(n => ROCK.test(n)),
+          "rocks out of a lake's capture, high: OFF by default (?mirrocks=1); on, only a lake's plane with the eye over 30 m, the rocks' sets and the near ring's meshes out; off, no rock is tested");
+      }
       // PLANE EVERY FRAME (A0 26 Dec; the user: the reflection 'choppy at times', and the rule: the mirror every frame at full resolution): the aeroplane is
       // NEVER in the mirror while the hull is in the build (PROTO.hull) - mirrorCull culls its meshes (the CRAFT set) before any other test, so the hull's
       // capture is the aeroplane's only reflection (SOFT STRENGTH, the user 26 Dec 'Go with left on the water': x (1 - roughness)^2, as the prototype - one

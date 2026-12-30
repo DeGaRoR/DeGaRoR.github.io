@@ -1325,6 +1325,11 @@ const WATER = (() => {
     // cutCover follows the menu row (gfx_settings mirPlants, WATER.set) unless the URL names ?mircut= (cutQ: a rig's word wins).
     // The far LODs and the big shapes stay: terrain patches and rings, far terrain, tree rungs and impostors, buildings, roads, rocks. culled[4]: the cut's count
     cut: true, cutCover: true, cutQ: false, cutPx: 6, cutCraftPx: 2,
+    // ROCKS OUT OF A LAKE'S CAPTURE, HIGH (A0 30 Dec, the take-off read: at home's lift-off the lake comes into view, +330 draws, +10 M triangles, the
+    // processor the limit): the rocks (render_world 'rocks:<id>' - their instanced / batched sets have big bounds, so the size test above never drops
+    // them - and rock_ring.js's near ring) left out of a LAKE's capture once the eye is over rockAgl m above its water. OFF BY DEFAULT: on only if the
+    // pictures are the same (A0). ?mirrocks=1 = on; rockN counts the meshes left out
+    rockCut: false, rockAgl: 30, rockNow: false, rockN: 0,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75, craftHull: true };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
@@ -1344,6 +1349,7 @@ const WATER = (() => {
     MIR.craftWalk = /[?&]mirwalk=1(?:&|$)/.test(S);   // HULL-WALK (mirrorRender): the aeroplane's own walk only when the scene is not already held; ?mirwalk=1 = before
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     MIR.plainG = /[?&]mirplain=1(?:&|$)/.test(S);
+    MIR.rockCut = /[?&]mirrocks=1(?:&|$)/.test(S);   // ROCKS OUT OF A LAKE'S CAPTURE, HIGH (mirrorCull)
     MIR.reach = !/[?&]mirreach=0(?:&|$)/.test(S);   // WS-731   // THE MIRROR'S PLAIN GROUND (mirrorCull's visit, mirrorUncull)
     MIR.keep = !/[?&]mirkeep=0(?:&|$)/.test(S); MIR.keepCheck = /[?&]mirkeep=check(?:&|$)/.test(S);   // THE KEPT LIST (cut (a), mirrorCull)
     // PLANE EVERY FRAME (A0 26 Dec; the user: "the reflection in the water keeps feeling choppy at times", and the rule: the mirror every frame at full
@@ -1832,6 +1838,7 @@ const WATER = (() => {
     // itself (?matonce=0, the shed) still has its aeroplane walked here. ?mirwalk=1 = before
     const mwa = scene.matrixWorldAutoUpdate, once = MIR.matOnce && MIR.cull;
     if (once) { if (mwa || MIR.craftWalk) for (const c of scene.children) if (/^craft/.test(c.name || '')) c.updateMatrixWorld(true); scene.matrixWorldAutoUpdate = false; }
+    MIR.rockNow = MIR.rockCut && lake && eyeAgl > MIR.rockAgl;   // (ROCKS OUT OF A LAKE'S CAPTURE, HIGH: a lake's plane, the eye over rockAgl)
     if (MIR.cull) mirrorCull(scene, camera, mc, waterY, G, h, RB);
     const rest = halves ? mirrorHalf(scene, partsN) : null; MIR.rt.texture.generateMipmaps = !rest;
     MIR.capturing = true;
@@ -1907,7 +1914,7 @@ const WATER = (() => {
   //   FLAT - a pavement, a paved or merged road, its depth skin: the mirrored eye is UNDER the plane and looks up, it never sees the top of a level slab
   //   SMALL - a thing under smallPx of the capture's pixels in radius (a guard rail, a cable: by thinR, not by its chunk's sphere)
   // By the layers mask, not `visible`: a mesh's children keep their own say. mirrorUncull gives every mask back (the capture's finally)
-  const CULLED = [], MIR_FLAT = /^(road:merged|pave:merged|pavement:)/, MIR_THIN = /^(rail|poles):/, MIR_CUT = /^(animal:|animalFar:|life:|kit:buoys|propInst:|contact:|poles:)/, MIR_KIND = new WeakMap(), MIR_SEEN = new WeakSet();
+  const CULLED = [], MIR_FLAT = /^(road:merged|pave:merged|pavement:)/, MIR_THIN = /^(rail|poles):/, MIR_CUT = /^(animal:|animalFar:|life:|kit:buoys|propInst:|contact:|poles:)/, MIR_ROCK = /^rocks:/, MIR_KIND = new WeakMap(), MIR_SEEN = new WeakSet();
   // lakesRect(camera, quads, T): the screen's rectangle (NDC) of the lakes within reach of the plane T, null when none is in view
   // (all: an array that takes each lake's own rectangle - PER LAKE, below)
   function lakesRect(camera, quads, T, all, G) {
@@ -1958,6 +1965,7 @@ const WATER = (() => {
       if (!K) K = mirKind(o); else if (K.n !== o.name) Object.assign(K, mirKindOf(o));   // (THE KEPT LIST hands its own K: the same object as MIR_KIND's)
       if (K.flat) return out(o, 1);
       if (MIR.cut && K.cut) return out(o, 4);   // (MIRROR CUT)
+      if (MIR.rockNow && (MIR_ROCK.test(o.name) || (o.parent && o.parent.name === 'rock-ring'))) { MIR.rockN++; return out(o, 4); }   // (ROCKS OUT OF A LAKE'S CAPTURE, HIGH: tested only while on)
       const own = own0 === undefined ? CRAFT && CRAFT.has(o) : own0; if (own && MIR.craftHull && PROTO.hull) return out(o, 4);   // (PLANE EVERY FRAME + SOFT STRENGTH: the hull's capture is the aeroplane's only reflection - never a second, stronger copy in the mirror)
       if (!o.frustumCulled && !own) return;
       const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere); if (!s) return;
