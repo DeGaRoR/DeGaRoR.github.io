@@ -391,11 +391,19 @@
       S.rz = !!(caps && caps.reversedDepthBuffer);
     } catch (e) { S.able = false; }
 
-    // WS-850 AA-REAL-2: the coverage test (above S.covBy). Raw GL, every object deleted, three's state cache reset after (resetState)
+    // WS-850 AA-REAL-2: the coverage test (above S.covBy). Raw GL, every object deleted. AA-REAL-3: the GL state it touches is SAVED
+    // first and PUT BACK exactly after, so three's state cache stays true - NOT renderer.resetState(): r186's state.reset() sets the
+    // depth buffer's `reversed` back to false and nothing sets it again (render_world.js IMPA.frame's note), the whole session's depth
+    // tests flipped. Once at boot: ~16 state reads
     function coverTest(n) {
-      const g = renderer.getContext(), W = 4, made = { rb: [], fb: [], sh: [] }; let pr = null, pb = null, out = null;
+      const g = renderer.getContext(), W = 4, made = { rb: [], fb: [], sh: [] }; let pr = null, pb = null, out = null, sv = null;
+      const CAPS = g ? [g.BLEND, g.DEPTH_TEST, g.STENCIL_TEST, g.SCISSOR_TEST, g.CULL_FACE, g.RASTERIZER_DISCARD, g.SAMPLE_COVERAGE, g.SAMPLE_ALPHA_TO_COVERAGE] : [];
       try {
         if (!g || !g.renderbufferStorageMultisample || !g.blitFramebuffer) return null;
+        sv = { dfb: g.getParameter(g.DRAW_FRAMEBUFFER_BINDING), rfb: g.getParameter(g.READ_FRAMEBUFFER_BINDING), rb: g.getParameter(g.RENDERBUFFER_BINDING),
+          vp: g.getParameter(g.VIEWPORT), mask: g.getParameter(g.COLOR_WRITEMASK), clr: g.getParameter(g.COLOR_CLEAR_VALUE), prog: g.getParameter(g.CURRENT_PROGRAM),
+          vao: g.getParameter(g.VERTEX_ARRAY_BINDING), caps: CAPS.map(c => g.isEnabled(c)) };
+        for (let i = 0; i < 8 && g.getError() !== g.NO_ERROR; i++) {}   // (an earlier error of the game's is not this test's)
         g.getExtension('EXT_color_buffer_float'); g.getExtension('EXT_color_buffer_half_float');
         pb = g.getParameter(g.PIXEL_PACK_BUFFER_BINDING); g.bindBuffer(g.PIXEL_PACK_BUFFER, null);
         const fbo = ms => { const rb = g.createRenderbuffer(), fb = g.createFramebuffer(); made.rb.push(rb); made.fb.push(fb); g.bindRenderbuffer(g.RENDERBUFFER, rb);
@@ -417,10 +425,12 @@
         if (g.getError() !== g.NO_ERROR) return null;
         let m = 0; for (let i = 0; i < W * W; i++) m += px[i * 4]; out = Math.round(1000 * m / (W * W)) / 1000;
       } catch (e) { out = null; } finally {
-        try { g.bindFramebuffer(g.FRAMEBUFFER, null); g.bindRenderbuffer(g.RENDERBUFFER, null); g.useProgram(null);
+        try {
+          if (sv) { g.bindFramebuffer(g.DRAW_FRAMEBUFFER, sv.dfb); g.bindFramebuffer(g.READ_FRAMEBUFFER, sv.rfb); g.bindRenderbuffer(g.RENDERBUFFER, sv.rb);
+            g.viewport(sv.vp[0], sv.vp[1], sv.vp[2], sv.vp[3]); g.colorMask(sv.mask[0], sv.mask[1], sv.mask[2], sv.mask[3]); g.clearColor(sv.clr[0], sv.clr[1], sv.clr[2], sv.clr[3]);
+            g.useProgram(sv.prog); g.bindVertexArray(sv.vao); CAPS.forEach((c, i) => (sv.caps[i] ? g.enable(c) : g.disable(c))); }
           for (const f of made.fb) g.deleteFramebuffer(f); for (const r of made.rb) g.deleteRenderbuffer(r); if (pr) g.deleteProgram(pr); for (const s of made.sh) g.deleteShader(s);
           if (pb) g.bindBuffer(g.PIXEL_PACK_BUFFER, pb); } catch (e) {}
-        if (renderer.resetState) renderer.resetState();
       }
       return out;
     }
