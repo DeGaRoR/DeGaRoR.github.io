@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T02:50:50Z (UTC)
+- updated: 2026-12-30T03:04:15Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: c30tv-W9n (resumed at line 4).
@@ -68,7 +68,8 @@
 
 ## Queue (in order)
 - inst-W9 (from * A0 REDS, WS-853, node) 63c7dc9fef, fresh tree, bash ci/inst/run.sh 9 -> claude/ci-results-inst-W9; starts when c30tv-W9n's line 9 ends. No line held: by W9's read GATE INSTANT judges scene fingerprints and states (its wall times only printed); the page runs in node, the GPU bake a stub. The box has 16 GB (free -m line kept).
-- c30tv-W9n RESUME at line 10 (START=10), right after inst-W9.
+- w860b-W9 (from * A0 REDS, WS-860, node) 660e1f1c24, fresh tree, bash ci/w860b/run.sh 9 -> claude/ci-results-w860b-W9; right after inst-W9. No line held (FOLDWRITTEN, CABINFOLD read source text; no clock, no browser).
+- c30tv-W9n RESUME at line 10 (START=10), right after w860b-W9.
 - savecyc-1 shard 4 of 6: on hold until REDS says so.
 
 ## Finished
