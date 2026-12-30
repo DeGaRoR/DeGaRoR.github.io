@@ -63,3 +63,7 @@ ULTRALIGHT PASS   450.5 s
 GATE DMGCLUSTERS: FAIL
 DMGCLUSTERS FAIL   405.0 s
 == line 14 start 07:13:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE
+   line 14 exit 0 07:14:24
+GATE DMGSETTLE: PASS
+DMGSETTLE PASS    62.1 s
+== line 15 start 07:14:24: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSETOL,SKISARDENT,FLIGHTSCRIPT,WINGFLEX,MONOWHEEL,ENGCONFIG,TAILSKIN,SEAPLANE,CABINLAMP,FLOATKIT,BUGBATCH,CABINFOLD
