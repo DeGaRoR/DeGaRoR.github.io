@@ -3,7 +3,7 @@
 // The measure is PERF-REVIEW-2026-12-30/SUGGESTED-FIXES.md's (commit 2890fd4314), unchanged: per sheet (N x N, 8 x 8 cells of T = N/8),
 // the share of the cells' 1-texel border texels whose alpha >= 100; a sheet is RIGHT at <= 0.02 (the review: 0.000-0.004 right, up to 0.275 wrong).
 // The page: tools/page_rig.js as GATE TREESHEETS starts it (needGpu false, soft (SwiftShader), q gfx=potato, boot 900), with
-// o.metrics.deviceScaleFactor = --dsf; flying; settled as TREESHEETS settles (every made sheet judged, the far trees' count steady 5 times).
+// o.metrics.deviceScaleFactor = --dsf, args ['--no-sandbox'] (this container runs Chrome as root); flying; settled as TREESHEETS settles (every made sheet judged, the far trees' count steady 5 times).
 // The sheets as the audit reads them: WORLD.treeAtlases(), each a.read(px) (the albedo/coverage sheet).
 //   node border.js --root <repo root of the tree to test> --dsf 1.5 [--size 960x540] [--q gfx=potato] [--cap 3000]
 // Prints one row a sheet and:  BORDER <dsf>: PASS|FAIL (n of m sheets over 0.02)  |  BORDER <dsf>: NO VERDICT (why)
@@ -20,7 +20,7 @@ const CARDS = "(() => { let n = 0; FLIGHT_PROBE.scene().traverse(o => { if (o.is
   let rig; let verdict = 'NO VERDICT (the page never got that far)';
   try {
     rig = await P.start({ needGpu: false, soft: true, q: opt('q', 'gfx=potato'), cap: +opt('cap', 3000), boot: 900, size: SIZE, name: 'ws894-dsf' + DSF,
-      metrics: { width: W, height: H, deviceScaleFactor: DSF, mobile: false }, log: t => console.log('  .    ' + String(t).slice(0, 200)) });
+      metrics: { width: W, height: H, deviceScaleFactor: DSF, mobile: false }, args: ['--no-sandbox'], log: t => console.log('  .    ' + String(t).slice(0, 200)) });
     await rig.fly();
     console.log('  flying ' + at());
     let last = -1, same = 0, i = 0;

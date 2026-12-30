@@ -1,3 +1,1 @@
 WS-894 border measure (limit 0.02, SUGGESTED-FIXES.md on 2890fd4314)
-final1: BORDER dsf 1.5: NO VERDICT (the run threw: page_rig: Chrome never opened its debugging port) [20 s]
-final1: BORDER dsf 1: NO VERDICT (the run threw: page_rig: Chrome never opened its debugging port) [20 s]

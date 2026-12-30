@@ -3,3 +3,6 @@
 18:57:10 final1 BORDER dsf 1.5: NO VERDICT (the run threw: page_rig: Chrome never opened its debugging port) [20 s] (exit 2)
 18:57:13 final1 dsf 1 start
 18:57:33 final1 BORDER dsf 1: NO VERDICT (the run threw: page_rig: Chrome never opened its debugging port) [20 s] (exit 2)
+18:57:57 fresh detached worktree /workspace/wt-ws894-f2 HEAD da78e1c307345784934b4c22e4148cd2ed1f371d
+18:58:01 final-2 BUILD exit 0
+18:58:01 final2 dsf 1.5 start
