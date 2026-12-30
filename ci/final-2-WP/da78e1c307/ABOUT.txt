@@ -1,0 +1,1 @@
+the first run, on da78e1c307 (built here), stopped after ROCKMAP when REDS moved the set to the built cd3d1f5c6d; from branch commit aaac6b887730d03bb6ced5490f5d0570a9cdf58a
