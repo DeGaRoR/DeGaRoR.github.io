@@ -14,3 +14,7 @@ GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the
 GATE CABINFIRST: PASS
 CABINFIRST PASS  1778.0 s
 == line 5 start 14:01:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RESTCAREFUL
+   line 5 exit 0 14:06:47
+GATE RESTCAREFUL: PASS
+RESTCAREFUL PASS   322.2 s
+== line 6 start 14:06:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CESSNAVREF
