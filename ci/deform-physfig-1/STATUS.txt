@@ -1,1 +1,1 @@
-RUNNING 11:03Z: build_after.log build_before.log phys_table.log 
+DONE 11:05Z 30 Dec, job.sh exit 0: JOB deform-physfig: DONE
