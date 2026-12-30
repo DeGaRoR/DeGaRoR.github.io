@@ -22,3 +22,7 @@ GE        PASS   377.2 s
 GATE GROUNDCEIL: PASS
 GROUNDCEIL PASS   830.8 s
 == line 8 start 06:55:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MICRO
+   line 8 exit 0 06:57:34
+GATE MICRO: PASS
+MICRO     PASS   120.8 s
+== line 9 start 06:57:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDLADDER
