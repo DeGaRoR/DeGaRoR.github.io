@@ -1,3 +1,5 @@
 cand-3-WN HEAD 7e43db8a235633d950ceeb3c7fdb45187ce8e61a start 2026-12-30T11:51:54Z
 == line 1 start 11:51:56: for f in src/viewer/trees.js src/viewer/render_world.js src/viewer/plant_desk.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
    line 1 exit 0 11:51:56
+== line 2 start 11:51:58: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build, never committed
+   line 2 exit 0 11:52:01
