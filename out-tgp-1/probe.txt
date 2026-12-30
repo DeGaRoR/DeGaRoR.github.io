@@ -1,0 +1,5 @@
+== side B (9559 s)
+{
+ "side": "B",
+ "error": "Error: no town geometry waiting (?town=1 did not defer it)\n    at side (/workspace/wt/tgp/ci/tgp-1/probe.js:31:49)"
+}
