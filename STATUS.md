@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-30T16:04:17Z
+2026-12-30T16:04:28Z
 RUNNING: idle
-QUEUE PLACES: 1 c30f-W4 RUNNING since 13:29Z (A0 REDS, Brutus-5 full count): on its last line 19 (DERIVED 4 planes) / 2 treelight-4-WT (A0 REDS, Brutus-5 timing slot, 61660b763d: COVERBLOCKS, COVERGROW alone, ~60 min) right after; c30f not paused: it was already past line 16 / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 treelight-4-WT RUNNING since 16:04Z (A0 REDS, Brutus-5 timing slot, 61660b763d: COVERBLOCKS, COVERGROW alone, ~60 min) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
