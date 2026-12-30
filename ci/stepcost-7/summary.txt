@@ -1,1 +1,1 @@
-QUEUED stepcost-7 (* A0 REDS, smoothness, the ready's run, TV3 cut-off 05:00Z, timed, alone) on WORKER-4 since 03:28:27Z: next, as soon as stepcost-4's B 60000 + TRACKS 60000 land (its run_gates line skipped).
+RUNNING stepcost-7 (* A0 REDS) on WORKER-4 since 03:37Z; its out lands in ci/stepcost-7/out-stepcost-7/ as it grows
