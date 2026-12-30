@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-30T04:10:04Z
-RUNNING: stepcost-7 (A0 REDS) since 03:37Z
+2026-12-30T04:20:07Z
+RUNNING: idle
 QUEUE PLACES: 1 stepcost-7 RUNNING since 03:37Z (A0 REDS): SHOW A 60000, then STOPPED (B2 60000 skipped: known gate bug) and pushed / 2 then FREE: TV3's smoke may come ~05:20Z / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
