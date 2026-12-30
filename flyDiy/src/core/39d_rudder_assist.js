@@ -7,22 +7,30 @@
 // trim), never written over them. The autopilot never runs this; it is called only while the hand flies (sim_host.js
 // H.step, app.js script()), and at OFF it is not called at all: the aeroplane flies today's code to the bit.
 //
-// PIECE 1 (this file now): THE GROUND. The take-off run holds the heading the aeroplane had when the throttle went past
-// RA_THR_ROLL (the propeller's torque, P-factor and swirl, the crosswind's weathercock, a taildragger's tail coming up: the
-// autopilot's groundSteer, its tail-state schedule, its integral under power); the landing roll holds the track it touched
-// down on until a walk (RA_VTAXI); a taxi under RA_THR_ROLL only DAMPS (the yaw rate to zero, the player steers the turns).
-// The air: nothing yet (piece 2: rollTo's yaw half, the slip to zero) - in the air the share fades out over RA_FADE_AIR.
+// PIECE 1: THE GROUND. A take-off run (the throttle past RA_THR_ROLL on the wheels) and a landing roll (the first touch after
+// RA_AIR_S off them) are held on a LINE by the autopilot's groundSteer (the propeller's torque, P-factor and swirl, the
+// crosswind's weathercock, a taildragger's tail coming up; its tail-state schedule, its integral under power):
+//   THE RUNWAY'S DIRECTION (the user, 30 Dec 20:1x: "It should hold the direction of the runway"): standing on a strip
+//   (38b flightWhere: 'runway') with the nose within RA_RWY_DEG of either of its directions, the line is the strip's
+//   direction nearer the nose - a crooked line-up straightened on the roll, the target turned from the nose onto the
+//   strip at RA_STRAIGHT (no jerk at throttle-up); the same after a landing. FULL also brings the wheels slowly back to
+//   the middle (the aim RA_LOOK ahead on the centreline, the autopilot's own track-hold shape); LIGHT holds the direction
+//   only. (Every strip on record is straight - a record with a bend has no field for it yet - so its one direction.)
+//   NO STRIP UNDER IT (the water, a field, a road): the heading at throttle-up, the track at the touch.
+// A taxi under RA_THR_ROLL only DAMPS (the yaw rate to zero, the player steers the turns). The air: nothing yet (piece 2) -
+// off the wheels the share fades out over RA_FADE_AIR.
 //
-// THE PLAYER'S FEET WIN (the design's section 2, one change - below): the share fades to 0 within RA_FADE_OUT while the
-// pedal moves, or while it is held past RA_PED_TURN (a turn asked); it comes back over RA_FADE_IN once the pedal is still,
-// ON TOP OF the pedal held (the user's own log: a steady boot held and the aeroplane still ran away - the assist trims the
-// rest of it). While it fades no law runs (its integrals are not wound against the player), and when it comes back on the
-// ground it holds the heading the player left the nose on, not the one it started from.
-// (The design faded on any pedal over 0.05; that would leave the user's held boot alone with the swing it did not catch.)
+// THE PLAYER'S FEET WIN: the share fades to 0 within RA_FADE_OUT while the pedal moves, or while it is held past
+// RA_PED_TURN (a turn asked); it comes back over RA_FADE_IN once the pedal is still, ON TOP OF the pedal held (the user's
+// own log: a steady boot held and the aeroplane still ran away). While it fades no law runs (its integrals are not wound
+// against the player). Back on a strip it returns to the strip's direction, turned onto it at RA_STRAIGHT; with the nose
+// more than RA_RWY_DEG off the strip (aimed off it on purpose) it lets go: the run is only damped. Off a strip: the heading
+// the player left the nose on.
 //
 // LEVELS: 'off' (not called), 'light' (the share at RA_K.light: the loop's gains halved, its integral still trims to zero
-// error; no toe brake), 'full' (the whole share; the toe brake past the rudder's stop, groundSteer's own rule, under power).
-// Signs as 39b: dr > 0 nose left; brakeD > 0 yaws as dr > 0 does.
+// error; no toe brake, no return to the middle), 'full' (the whole share; the toe brake past the rudder's stop,
+// groundSteer's own rule, under power; the wheels back to the middle). Signs as 39b: dr > 0 nose left; brakeD > 0 yaws as
+// dr > 0 does.
 // ============================================================
 const RA_K = { light: 0.5, full: 1.0 };
 const RA_THR_ROLL = 0.3;     // the throttle past which a ground run is a take-off run (the autopilot's own steer integral: 39b c.thr > 0.3)
@@ -33,8 +41,12 @@ const RA_FADE_AIR = 1.0;     // s: off the wheels (piece 1 has no air law): the 
 const RA_PED_MOVE = 0.5;     // /s: a pedal moving faster than this is the player's foot (a pad's rest noise is ~0.1 /s)
 const RA_PED_TURN = 0.5;     // a pedal held past this is a turn asked: the assist stays out
 const RA_AIR_S = 0.5;        // s off the wheels before a touch is a landing (a bounce on the take-off run is not)
+const RA_RWY_DEG = 30;       // the nose within this of a strip's direction: the strip's line (A0 / the user, 30 Dec)
+const RA_STRAIGHT = 3 / 57.29577951308232;   // rad/s: the target turned from the nose onto the strip (a crooked line-up)
+const RA_LOOK = 150;         // m: FULL's aim on the centreline ahead (back to the middle slowly)
+const RA_LOOK_MAX = 5 / 57.29577951308232;   // ...never more than this off the strip's direction
 
-function makeRudderAssist(sim, def) {
+function makeRudderAssist(sim, def, world) {
   const P = (def && def.params) || {}, A = P.ap || {};
   // the aeroplane's geometry, as 43_pilot.js reads it (the trike's nosewheel, the taildragger's rotation, the follower's
   // wheelbase and steering angle - STEER-2's steerAt under ?steer=new, so the assist steers with whichever steering flies)
@@ -59,8 +71,27 @@ function makeRudderAssist(sim, def) {
   const SV = makeServos(fsim, def, { pilot: 'pilot', now: () => t, trike, rotateTD, TW,
     features: { trimCalm: true, groundP1D: true, xwBank: true, water: true } });
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const R = { mode: 'taxi', share: 0, brakeD: 0, fade: 0, law: 0, lawBD: 0, hT: null, thRest: null };
+  const wrap = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+  // R.rw: the strip held { x, z, dx, dz } (its centre, the direction flown along it), null off a strip
+  const R = { mode: 'taxi', share: 0, brakeD: 0, fade: 0, law: 0, lawBD: 0, hT: null, hGoal: null, thRest: null, rw: null };
   let pedPrev = null, movedT = -1e9, airT = 0, relatch = false;
+
+  // the strip under the aeroplane and its direction nearer the nose, if the nose is within RA_RWY_DEG of it
+  const stripOf = (x, z, hNose) => {
+    if (!world || typeof flightWhere !== 'function') return null;
+    const W = flightWhere(world, x, z);
+    if (!W || W.kind !== 'runway' || !W.aero) return null;
+    const a = W.aero, h0 = a.hdg || 0;
+    const d0 = wrap(h0 - hNose), d1 = wrap(h0 + Math.PI - hNose);
+    const h = Math.abs(d0) <= Math.abs(d1) ? h0 : h0 + Math.PI;
+    if (Math.abs(wrap(h - hNose)) > RA_RWY_DEG / 57.29577951308232) return null;
+    return { x: a.x, z: a.z, dx: Math.cos(h), dz: Math.sin(h), h: wrap(h) };
+  };
+  // the line to hold from here: the strip's (turned onto at RA_STRAIGHT from hFrom), else hFrom itself
+  const latch = (cg, hNose, hFrom) => {
+    R.rw = stripOf(cg[0], cg[2], hNose);
+    R.hT = hFrom; R.hGoal = R.rw ? R.rw.h : hFrom;
+  };
 
   // one step, after the hand wrote ctl (dr = pedal + trim, brake, brakeD, thr, da): `ped` the pedal alone (ctl units, the
   // trim not in it), `level` 'off' | 'light' | 'full'. Returns the share added to ctl.dr
@@ -69,7 +100,7 @@ function makeRudderAssist(sim, def) {
     if (!k) { R.share = 0; R.brakeD = 0; return 0; }
     t += dt;
     const [xA, yU, zR] = sim.axes();
-    const vcg = sim.cgVel(), o = sim.out || {}, onG = sim.wheelsOnGround();
+    const vcg = sim.cgVel(), cg = sim.cgPos(), o = sim.out || {}, onG = sim.wheelsOnGround();
     const Vg = Math.hypot(vcg[0], vcg[1], vcg[2]);
     const Vt = Math.hypot(vcg[0] - (o.windX || 0), vcg[1] - (o.windY || 0), vcg[2] - (o.windZ || 0));
     const V = Vt * (o.easK || 1);
@@ -88,29 +119,49 @@ function makeRudderAssist(sim, def) {
     // RA_AIR_S off them, the taxi otherwise
     const thr = ctl.thr || 0;
     if (onG > 0) {
-      if (airT > RA_AIR_S) { R.mode = 'roll'; R.hT = hTrack; R.thRest = thRaw; }
-      else if (thr > RA_THR_ROLL && R.mode === 'taxi') { R.mode = 'tko'; R.hT = hNose; R.thRest = thRaw; }
+      if (airT > RA_AIR_S) { R.mode = 'roll'; latch(cg, hNose, hTrack); R.thRest = thRaw; }
+      else if (thr > RA_THR_ROLL && R.mode === 'taxi') { R.mode = 'tko'; latch(cg, hNose, hNose); R.thRest = thRaw; }
       if (R.mode === 'roll' && thr > RA_THR_ROLL) R.mode = 'tko';                     // a touch-and-go: the line it rolls on
       else if (R.mode === 'roll' && Vg < RA_VTAXI) R.mode = 'taxi';
       else if (R.mode === 'tko' && thr <= RA_THR_ROLL) R.mode = Vg > RA_VTAXI ? 'roll' : 'taxi';   // a rejected run rolls out on its line
       airT = 0;
     } else { airT += dt; if (airT > RA_AIR_S) R.mode = 'air'; }
-    const line = (R.mode === 'tko' || R.mode === 'roll') && R.hT != null;
-    // the player let go: the line is where they left the nose
-    if (!busy && relatch) { relatch = false; if (line) R.hT = hNose; }
+    const run = R.mode === 'tko' || R.mode === 'roll';
+    // the player let go: back to the strip's direction (from the nose, at RA_STRAIGHT) - or, aimed more than RA_RWY_DEG off
+    // it, let go of the line (damped only); off a strip, the heading they left the nose on
+    if (!busy && relatch) {
+      relatch = false;
+      if (run && R.hT != null) {
+        if (R.rw) { if (stripOf(cg[0], cg[2], hNose)) { R.hT = hNose; R.hGoal = R.rw.h; } else { R.hT = null; R.rw = null; } }
+        else R.hT = R.hGoal = hNose;
+      }
+    }
+    const line = run && R.hT != null;
+    if (line) {
+      // the target turned onto the strip's direction (a crooked line-up, a return), then FULL's aim on the centreline
+      R.hT = wrap(R.hT + clamp(wrap(R.hGoal - R.hT), -RA_STRAIGHT * dt, RA_STRAIGHT * dt));
+    }
+    let tgtH = line ? R.hT : 0;
+    if (line && R.rw && level === 'full') {
+      const rx = cg[0] - R.rw.x, rz = cg[2] - R.rw.z, lat = -rx * R.rw.dz + rz * R.rw.dx;   // + left of the strip's middle
+      tgtH = wrap(tgtH + clamp(Math.atan2(-lat, RA_LOOK), -RA_LOOK_MAX, RA_LOOK_MAX));
+    }
     // THE SENSING, the autopilot's (43_pilot.js ap.update): the target's angle from the nose (the line on a run; a fixed
     // reference elsewhere, so the rate terms read the yaw rate), from the track, the attitudes, the slip
-    const tgtH = line ? R.hT : 0, tx = Math.cos(tgtH), tz = Math.sin(tgtH);
+    const tx = Math.cos(tgtH), tz = Math.sin(tgtH);
     const e = Math.atan2(tz * nx - tx * nz, tx * nx + tz * nz);
     let eA = e;
     if (tl > 5) { const kx = vcg[0] / tl, kz = vcg[2] / tl; eA = Math.atan2(tz * kx - tx * kz, tx * kx + tz * kz); }
     const beta = (vcg[0] * zR[0] + vcg[1] * zR[1] + vcg[2] * zR[2]) / Math.max(Vt, 5);
-    SV.sense(dt, e, eA, tgtH, thRaw, phRaw, beta, V, Vg, vcg[1], onG);
+    SV.sense(dt, e, eA, line ? tgtH : 0, thRaw, phRaw, beta, V, Vg, vcg[1], onG);
     // THE LAW, on the wheels while the foot rests (frozen, not wound, while it works; off the wheels the last one fades)
     if (!busy && onG > 0) {
       sc.de = ctl.de || 0; sc.da = ctl.da || 0; sc.thr = thr; sc.brake = ctl.brake || 0; sc.brakeD = 0; sc.dr = 0;
-      if (line) { SV.groundSteer(R.thRest, { ux: tx, uz: tz }); R.law = sc.dr; R.lawBD = sc.brakeD || 0; }
-      else { const kD = SV.steerK(false)[1]; R.law = clamp(-kD * SV.eR, -0.45, 0.45); R.lawBD = 0; }
+      if (line) {
+        // the strip's frame for the into-wind aileron and the crosswind's rudder (groundSteer's F), else the line's
+        const F = R.rw ? { ux: R.rw.dx, uz: R.rw.dz } : { ux: tx, uz: tz };
+        SV.groundSteer(R.thRest, F); R.law = sc.dr; R.lawBD = sc.brakeD || 0;
+      } else { const kD = SV.steerK(false)[1]; R.law = clamp(-kD * SV.eR, -0.45, 0.45); R.lawBD = 0; }
     }
     const fT = busy || onG === 0 ? 0 : 1;
     const tau = busy ? RA_FADE_OUT : (onG === 0 ? RA_FADE_AIR : RA_FADE_IN);
