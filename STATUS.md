@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T04:31:24Z (UTC)
+- updated: 2026-12-30T05:01:19Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c30tv-W8: RESUMED 04:29Z at line 7 (SIMDIVERGE), START=7; ~3 h left, so ~07:3xZ
-- last progress: 04:31Z: stepcost-8 DONE @ c73e6ccd3 (B threw after flight 1; TRACKS 'DIFFER' is only the missing flights, flight 1 the same); c30tv resumed at line 7
-- queue: 1. c30tv-W8 [RUNNING] (from * A0 REDS): lines 1-6 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS); RESUMED 04:29Z with START=7 in its own tree (same OUT); ~3 h left
+- running job: - c30tv-W8 line 9 (COVERBLOCKS) running; then smk-WA cuts in (A0 'NOW'), then c30tv from line 10
+- last progress: 05:01Z: smk-WA accepted, starts when c30tv's line 9 ends
+- queue: 1. c30tv-W8 (from * A0 REDS) [line 9 COVERBLOCKS running since 04:51Z]: lines 1-8 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS, SIMDIVERGE PASS, SKIP-AMPHIB PASS); its runner is held, so it PAUSES after line 9 for smk-WA, then resumes with START=10 in its own tree (same OUT)
+2. smk-WA (from * A0 REDS: TV3 smoke NOW, the 19 tv2b2-a gates in 4 lines): claude/ci/smk-1 39231b46d, fresh tree, bash ci/smk/run.sh A, list exactly as committed; out claude/ci-results-smk-WA (ci/smk-WA-out/), pushed after every line. GATE PAVEMENT read as SKIPPED-TIMING (an absolute ms row: verdict(ms < 2000)); it still runs as committed
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
