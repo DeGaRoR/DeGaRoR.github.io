@@ -27,3 +27,34 @@ SHOW A 0 | exit 1 | GATE PILOTSTEP: FAIL (4)
   A 0     most questions: t 0 DEPART>TAXI 4.00 ms, 7101 world questions at (-152, 618) 1 m up
   A 0   FAIL Cub HOME circuit: B. no pilot step asks the world over 2000 questions (7101)
   A 0 GATE PILOTSTEP: FAIL (4)
+SHOW A 20000 | exit 1 | GATE PILOTSTEP: FAIL (7)
+  A 20000   Cub HOME > w7, then w6: 54000 steps, track fa2de31c, median 0.094 ms, drawn trees at the end 119 sets / 251573 trunks (--fill=20000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+  A 20000     first air t 146.2 s, air steps 45227
+  A 20000     said t 2.4 pivot: a turn of 105 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  A 20000     said t 146.3 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  A 20000     said t 242.8 new-destination: the destination is now Old Community Runway - re-planning the arrival from here
+  A 20000     slowest: t 242.78 CLIMB>ENROUTE 28.01 ms, 18415 world questions, VPROFILE.plan x1 14.9 ms at (-1848, -1124) 303 m up
+  A 20000     most questions: t 242.78 CLIMB>ENROUTE 28.01 ms, 18415 world questions, VPROFILE.plan x1 14.9 ms at (-1848, -1124) 303 m up
+  A 20000   FAIL Cub HOME > w7, then w6: A. no pilot step over 5 ms (28.0 ms, machine median 0.094 ms)
+  A 20000   FAIL Cub HOME > w7, then w6: B. no pilot step asks the world over 2000 questions (18415)
+  A 20000   Cub w14 circuit: 36000 steps, track 8ac9162c, median 0.126 ms, drawn trees at the end 101 sets / 206680 trunks (--fill=20000 a km2), end TAXI
+  A 20000     first air NEVER, air steps 0
+  A 20000     said t 232.8 taxi-timeout: the route took 233 s — stopping where it is
+  A 20000     said t 234.8 replan: not lined up with a run ahead (680 m, 40.1 m off) — planning the departure again
+  A 20000     said t 491.4 taxi-timeout: the route took 257 s — stopping where it is
+  A 20000     said t 493.4 replan: not lined up with a run ahead (680 m, 40.1 m off) — planning the departure again
+  A 20000     slowest: t 0 DEPART>TAXI 10.28 ms, 7101 world questions at (-4804, -13487) 1 m up
+  A 20000     most questions: t 0 DEPART>TAXI 10.28 ms, 7101 world questions at (-4804, -13487) 1 m up
+  A 20000   FAIL Cub w14 circuit: A. no pilot step over 5 ms (10.3 ms, machine median 0.126 ms)
+  A 20000   FAIL Cub w14 circuit: B. no pilot step asks the world over 2000 questions (7101)
+  A 20000   FAIL Cub w14 circuit: C. the flight reaches the air (first CLIMB off the ground: never, end TAXI)
+  A 20000   Cub HOME circuit: 29643 steps, track 8594cda1, median 0.060 ms, drawn trees at the end 125 sets / 269170 trunks (--fill=20000 a km2), end STOPPED (completed)
+  A 20000     first air t 146.2 s, air steps 20870
+  A 20000     said t 2.4 pivot: a turn of 105 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  A 20000     said t 146.3 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  A 20000     slowest: t 0 DEPART>TAXI 8.80 ms, 7101 world questions at (-152, 618) 1 m up
+  A 20000     most questions: t 0 DEPART>TAXI 8.80 ms, 7101 world questions at (-152, 618) 1 m up
+  A 20000   FAIL Cub HOME circuit: A. no pilot step over 5 ms (8.8 ms, machine median 0.060 ms)
+  A 20000   FAIL Cub HOME circuit: B. no pilot step asks the world over 2000 questions (7101)
+  A 20000 GATE PILOTSTEP: FAIL (7)
+BUILD B | exit 0
