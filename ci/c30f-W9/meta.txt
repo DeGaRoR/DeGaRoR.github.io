@@ -1,0 +1,7 @@
+id: c30f-W9 (from * A0 REDS)
+ref: 17e83898244be244ee27c31dee75b2468a9d37f0 (claude/ci/c30f-W9), fresh detached worktree, HEAD 17e83898244be244ee27c31dee75b2468a9d37f0
+start UTC: 2026-12-30T13:25:44Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/c30f/wrap.sh "$PWD/out-c30f-9" 
+out: ci/c30f-W9-out/ = out-c30f-9/ copied after every step; ci/c30f-W9/summary.txt = its summary.txt
