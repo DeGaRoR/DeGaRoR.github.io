@@ -13,3 +13,5 @@ TARRPACE | exit 0 | GATE TARRPACE: PASS | wall 0.5 s | peak RSS 12 MiB / 42 MiB 
   TARRPACE  PASS     0.1 s
 TARR | exit 0 | GATE TARR: PASS | wall 2.5 s | peak RSS 146 MiB / 127 MiB | 22:54:12-22:54:15Z
   TARR      PASS     2.0 s
+  TARR row 6g: no FAIL row for 6g (no row of its own printed)
+DONE tarr-once-2 22:54:17Z
