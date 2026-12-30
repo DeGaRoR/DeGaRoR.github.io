@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T02:40:11Z (UTC)
+- updated: 2026-12-30T02:50:50Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: c30tv-W9n (resumed at line 4).
@@ -64,9 +64,11 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30tv-W9n (from * A0 REDS: W9's c30tv list less the 6 timing gates) b68e406b75, its own worktree, tree not edited -> ci/c30tv-W9n-out/ on claude/ci-results-c30tv-W9n, a push after every line. Started 00:24Z; BUILD 0; line 3 STANDYIELD PASS (2248 s); CUT after line 3 at 01:01:44Z for keyh-W9 (REDS); RESUMED at line 4 (NOSELEG) 01:20:31Z. 02:40Z: NOSELEG, SIMWORKER-PAGE, ARMLOAD PASS; DMGUPLOAD FAIL (shards 0 and 2: 'a fresh roll-out already holds stale buffers' + 'STALE GPU BUFFERS after crash -> the shed -> roll-out', mesh craftShadowFoldOut.position, metal and cub; shard 1 PASS); TAXICLEAR running. HELD lines (W9's read; REDS' 'hold that line only'): 12 (AUDIOENG 'ms < 1.0 per 128-frame block'), 13 (ROLLANIM 'us < 200 a hooked frame'), 14 (HYDRO 'bake budget bakeMs < 1500', Date.now); their 35 gates do not run (NO VERDICT); details in HELD.txt.
+- c30tv-W9n (from * A0 REDS: W9's c30tv list less the 6 timing gates) b68e406b75, its own worktree, tree not edited -> ci/c30tv-W9n-out/ on claude/ci-results-c30tv-W9n, a push after every line. Started 00:24Z; BUILD 0; line 3 STANDYIELD PASS (2248 s); CUT after line 3 at 01:01:44Z for keyh-W9 (REDS); RESUMED at line 4 (NOSELEG) 01:20:31Z. 02:40Z: NOSELEG, SIMWORKER-PAGE, ARMLOAD PASS; DMGUPLOAD FAIL (shards 0 and 2: 'a fresh roll-out already holds stale buffers' + 'STALE GPU BUFFERS after crash -> the shed -> roll-out', mesh craftShadowFoldOut.position, metal and cub; shard 1 PASS); TAXICLEAR PASS; line 9 DMGWIND running. CUT after line 9 for inst-W9 (REDS 02:5xZ), then RESUME at line 10. HELD lines (W9's read; REDS' 'hold that line only'): 12 (AUDIOENG 'ms < 1.0 per 128-frame block'), 13 (ROLLANIM 'us < 200 a hooked frame'), 14 (HYDRO 'bake budget bakeMs < 1500', Date.now); their 35 gates do not run (NO VERDICT); details in HELD.txt.
 
 ## Queue (in order)
+- inst-W9 (from * A0 REDS, WS-853, node) 63c7dc9fef, fresh tree, bash ci/inst/run.sh 9 -> claude/ci-results-inst-W9; starts when c30tv-W9n's line 9 ends. No line held: by W9's read GATE INSTANT judges scene fingerprints and states (its wall times only printed); the page runs in node, the GPU bake a stub. The box has 16 GB (free -m line kept).
+- c30tv-W9n RESUME at line 10 (START=10), right after inst-W9.
 - savecyc-1 shard 4 of 6: on hold until REDS says so.
 
 ## Finished
