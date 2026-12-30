@@ -1,0 +1,1 @@
+-- WORKER-2: LAZY rerun, fresh tree at f56832f60d4488d0751fee7767c4dd5259a6aa1f, run from flyDiy/ under env -i with PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers kept; build fresh, never committed
