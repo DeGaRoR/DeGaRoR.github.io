@@ -10,3 +10,7 @@ PARKED    PASS   446.8 s
 GATE PAVEXACT - build 2d2107ee4ebb; old: polygon bound false, height reuse false | new: true, true
 GATE PAVEXACT: PASS
 PAVEXACT  PASS   346.8 s
+== line 4 start 22:31:29: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PBLUR
+   line 4 exit 0 22:43:10 wall 701 s, peak RSS one process 4916 MB, all processes 4916 MB (ps every 10 s)
+GATE PBLUR: PASS
+PBLUR     PASS   700.6 s
