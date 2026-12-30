@@ -38,3 +38,8 @@ RECDIVERGE PASS   209.9 s
    line 10 exit 0 23:10:46 wall 160 s, peak RSS one process 6306 MB, all processes 6306 MB (ps every 10 s)
 GATE ROOMMERGE: PASS
 ROOMMERGE PASS   155.9 s
+== line 11 start 23:10:48: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+   line 11 exit 0 23:40:02 wall 1754 s, peak RSS one process 5748 MB, all processes 5839 MB (ps every 10 s)
+GATE RWYTREES - the trees by the runways (core + full)
+GATE RWYTREES: PASS
+RWYTREES  PASS  1744.7 s
