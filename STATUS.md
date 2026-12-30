@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-30T10:47:22Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-30T11:00:14Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: tsl5ta-WT then tsl5tb-WT HERE (alone)
-- last progress: 10:47Z tsl5ta/tsl5tb STARTED (making both trees, then one TOWNSLICE each, nothing beside)
-- queue: tsl5ta-WT (TOWNSLICE on ws866-3, alone; d9f5eec951): RUNNING HERE since 10:47Z (both trees made first, then A, then B)
-tsl5tb-WT (TOWNSLICE on ws857-1, alone; ed6319e488): after tsl5ta, in its own fresh tree
+- running job: nothing
+- last progress: 11:00Z tsl5ta PASS (road 74.6->34.9); tsl5tb FAIL (road 79.3->40.1, 0.45 ms over half); both alone, back to back; FREE
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -239,6 +238,8 @@ tsl5tb-WT (TOWNSLICE on ws857-1, alone; ed6319e488): after tsl5ta, in its own fr
 - ig2-WT (* A0 REDS, World-rocks impguard-2; fa6aafe79a): CANCELLED by REDS before it started (read only, no worktree, no run, no results branch)
 - mrg-WT (* A0 REDS, A0 30 Dec 14:00 candidate dry merge; 01b36729ec; 08:10-08:26Z 30 Dec): DONE all PASS (REDS MRG W T DONE 08:26:18: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)); out 94fe110f2
 - tsl4b-WT (* A0 REDS, Airfields ws857-2; 62a69b6bf8; 10:29-10:40Z 30 Dec, alone): DONE TOWNSLICE FAIL x2, one row each (road step 112.1->61.4, 91.3->55.3 ms); out 814bb90c9
+- tsl5ta-WT (* A0 REDS, TOWNSLICE on ws866-3; d9f5eec951; 10:47-10:53Z 30 Dec, alone): DONE TOWNSLICE PASS; out 2d72ff8e5
+- tsl5tb-WT (* A0 REDS, TOWNSLICE on ws857-1; ed6319e488; 10:53-10:59Z 30 Dec, alone): DONE TOWNSLICE FAIL (road 79.3->40.1 ms, 0.45 over half); out 37d8f673b
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
