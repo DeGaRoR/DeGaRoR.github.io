@@ -1,0 +1,1 @@
+-- WORKER-2 EXTRA: the rudassist-1e gate with a 3600 s limit (the job's 1500 s cut it). Fresh tree at dfa0fa8394ee6b1516c9dfba9ea034a60d275140, fresh build, env -i shell, RA_TRACE=1, nothing else changed.

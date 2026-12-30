@@ -1,0 +1,177 @@
+  1 OFF IS TODAY: no assist 6d6f7efd, step at OFF 6d6f7efd, DIR 50 ad5e69b8 - ok
+  2 Cub calm
+      OFF    : worst 21.9 m off the start's line, 21.9 m off the middle (start -0.0), heading 179.9 deg, ground yaw rate 112.4 deg/s, lift-off NONE
+      DIR 50 : worst 4.7 m off the start's line, 4.7 m off the middle (start -0.0), heading 6.9 deg, ground yaw rate 9.0 deg/s, lift-off t 10.9 s - FAIL: heading 6.9 deg > 5
+      DIR 100: worst 2.9 m off the start's line, 2.9 m off the middle (start -0.0), heading 4.0 deg, ground yaw rate 7.9 deg/s, lift-off t 10.9 s - ok
+      POS 100: worst 2.0 m off the start's line, 2.0 m off the middle (start -0.0), heading 3.8 deg, ground yaw rate 8.2 deg/s, lift-off t 10.9 s - ok
+  2 Cub 3 m/s across
+      OFF    : worst 16.6 m off the start's line, 16.6 m off the middle (start -0.0), heading 179.9 deg, ground yaw rate 119.0 deg/s, lift-off NONE
+      DIR 50 : worst 19.3 m off the start's line, 19.3 m off the middle (start -0.0), heading 16.0 deg, ground yaw rate 8.8 deg/s, lift-off t 10.8 s - FAIL: off the line 19.3 m > 6
+      DIR 100: worst 4.8 m off the start's line, 4.8 m off the middle (start -0.0), heading 6.3 deg, ground yaw rate 9.8 deg/s, lift-off t 10.8 s - FAIL: off the line 4.8 m > 3
+      POS 100: worst 3.3 m off the start's line, 3.3 m off the middle (start -0.0), heading 5.1 deg, ground yaw rate 10.2 deg/s, lift-off t 10.8 s - FAIL: off the middle 3.3 m > 3 + the start's 0.0
+  2 Jodel calm
+      OFF    : worst 36.9 m off the start's line, 36.9 m off the middle (start -0.0), heading 179.9 deg, ground yaw rate 125.6 deg/s, lift-off NONE
+      DIR 50 : worst 2.1 m off the start's line, 2.1 m off the middle (start -0.0), heading 9.4 deg, ground yaw rate 10.4 deg/s, lift-off t 15.2 s - FAIL: heading 9.4 deg > 5
+      DIR 100: worst 2.7 m off the start's line, 2.7 m off the middle (start -0.0), heading 6.6 deg, ground yaw rate 13.5 deg/s, lift-off t 15.1 s - FAIL: heading 6.6 deg > 5
+      POS 100: worst 1.6 m off the start's line, 1.7 m off the middle (start -0.0), heading 6.1 deg, ground yaw rate 13.4 deg/s, lift-off t 15.1 s - FAIL: heading 6.1 deg > 5
+  2 Jodel 3 m/s across
+      OFF    : worst 26.8 m off the start's line, 26.8 m off the middle (start -0.0), heading 180.0 deg, ground yaw rate 129.8 deg/s, lift-off NONE
+      DIR 50 : worst 5.3 m off the start's line, 5.3 m off the middle (start -0.0), heading 4.3 deg, ground yaw rate 20.0 deg/s, lift-off t 14.8 s - ok
+      DIR 100: worst 4.1 m off the start's line, 4.1 m off the middle (start -0.0), heading 5.6 deg, ground yaw rate 17.0 deg/s, lift-off t 14.7 s - FAIL: off the line 4.1 m > 3
+      POS 100: worst 2.6 m off the start's line, 2.6 m off the middle (start -0.0), heading 3.1 deg, ground yaw rate 17.0 deg/s, lift-off t 14.7 s - ok
+  2 C172 calm
+      OFF    : worst 48.9 m off the start's line, 48.9 m off the middle (start -0.0), heading 179.8 deg, ground yaw rate 52.0 deg/s, lift-off NONE
+      DIR 50 : worst 5.4 m off the start's line, 5.4 m off the middle (start -0.0), heading 5.6 deg, ground yaw rate 4.5 deg/s, lift-off t 19.0 s - FAIL: heading 5.6 deg > 5
+      DIR 100: worst 5.1 m off the start's line, 5.1 m off the middle (start -0.0), heading 3.6 deg, ground yaw rate 3.1 deg/s, lift-off t 19.0 s - FAIL: off the line 5.1 m > 3
+      POS 100: worst 2.2 m off the start's line, 2.2 m off the middle (start -0.0), heading 3.6 deg, ground yaw rate 3.1 deg/s, lift-off t 19.0 s - ok
+  2 C172 3 m/s across
+      OFF    : worst 176.8 m off the start's line, 176.8 m off the middle (start -0.0), heading 179.9 deg, ground yaw rate 26.8 deg/s, lift-off t 35.5 s
+      DIR 50 : worst 65.1 m off the start's line, 65.1 m off the middle (start -0.0), heading 20.5 deg, ground yaw rate 16.9 deg/s, lift-off t 19.3 s - FAIL: off the line 65.1 m > 6
+      DIR 100: worst 7.7 m off the start's line, 7.7 m off the middle (start -0.0), heading 5.0 deg, ground yaw rate 3.8 deg/s, lift-off t 19.1 s - FAIL: off the line 7.7 m > 3
+      POS 100: worst 3.4 m off the start's line, 3.4 m off the middle (start -0.0), heading 6.3 deg, ground yaw rate 3.8 deg/s, lift-off t 19.0 s - FAIL: off the middle 3.4 m > 3 + the start's 0.0
+  2b Cub HOME the other way
+      OFF    : worst 21.7 m off the start's line, 21.7 m off the middle (start -0.0), heading 179.9 deg, ground yaw rate 112.7 deg/s, lift-off NONE
+      DIR 50 : worst 4.5 m off the start's line, 4.5 m off the middle (start -0.0), heading 6.7 deg, ground yaw rate 9.0 deg/s, lift-off t 11.3 s - FAIL: heading 6.7 deg > 5
+      POS 100: worst 1.9 m off the start's line, 1.9 m off the middle (start -0.0), heading 3.7 deg, ground yaw rate 8.2 deg/s, lift-off t 11.3 s - ok
+  2b Cub HOME 8 deg off
+      OFF    : worst 18.8 m off the start's line, 18.9 m off the middle (start -0.1), heading 180.0 deg from 6 s, - at lift-off, ground yaw rate 112.4 deg/s, lift-off NONE
+      DIR 50 : worst 14.7 m off the start's line, 14.8 m off the middle (start -0.1), heading 13.0 deg from 6 s, 8.1 at lift-off, ground yaw rate 10.5 deg/s, lift-off t 10.9 s - FAIL: off the line 14.7 m > 6
+      POS 100: worst 2.9 m off the start's line, 3.1 m off the middle (start -0.1), heading 3.2 deg from 6 s, 0.8 at lift-off, ground yaw rate 10.0 deg/s, lift-off t 10.9 s - ok
+  2b Cub HOME -8 deg off the other way
+      OFF    : worst 24.4 m off the start's line, 24.3 m off the middle (start 0.1), heading 180.0 deg from 6 s, - at lift-off, ground yaw rate 113.1 deg/s, lift-off NONE
+      DIR 50 : worst 1.8 m off the start's line, 1.7 m off the middle (start 0.1), heading 3.4 deg from 6 s, 1.8 at lift-off, ground yaw rate 5.4 deg/s, lift-off t 11.3 s - ok
+      POS 100: worst 1.2 m off the start's line, 1.1 m off the middle (start 0.1), heading 1.8 deg from 6 s, 0.9 at lift-off, ground yaw rate 5.9 deg/s, lift-off t 11.3 s - ok
+  2b Cub w14 (generated)
+      OFF    : worst 25.9 m off the start's line, 25.9 m off the middle (start -0.0), heading 180.0 deg, ground yaw rate 109.2 deg/s, lift-off NONE
+      DIR 50 : worst 4.1 m off the start's line, 4.1 m off the middle (start -0.0), heading 6.6 deg, ground yaw rate 8.5 deg/s, lift-off t 11.2 s - FAIL: heading 6.6 deg > 5
+      POS 100: worst 2.0 m off the start's line, 2.0 m off the middle (start -0.0), heading 3.8 deg, ground yaw rate 8.2 deg/s, lift-off t 11.1 s - ok
+  2b C172 HOME the other way
+      OFF    : worst 73.8 m off the start's line, 73.8 m off the middle (start -0.0), heading 180.0 deg, ground yaw rate 44.4 deg/s, lift-off t 43.0 s
+      DIR 50 : worst 5.6 m off the start's line, 5.6 m off the middle (start -0.0), heading 5.6 deg, ground yaw rate 4.4 deg/s, lift-off t 20.0 s - FAIL: heading 5.6 deg > 5
+      POS 100: worst 2.2 m off the start's line, 2.2 m off the middle (start -0.0), heading 3.7 deg, ground yaw rate 3.2 deg/s, lift-off t 20.0 s - ok
+  2b C172 HOME 8 deg off
+      OFF    : worst 86.0 m off the start's line, 86.2 m off the middle (start -0.2), heading 179.9 deg from 6 s, - at lift-off, ground yaw rate 65.1 deg/s, lift-off NONE
+      DIR 50 : worst 43.1 m off the start's line, 43.2 m off the middle (start -0.2), heading 9.5 deg from 6 s, 8.0 at lift-off, ground yaw rate 9.1 deg/s, lift-off t 19.0 s - FAIL: off the line 43.1 m > 6
+      POS 100: worst 2.3 m off the start's line, 2.1 m off the middle (start -0.2), heading 3.6 deg from 6 s, 1.2 at lift-off, ground yaw rate 7.8 deg/s, lift-off t 19.0 s - ok
+  2b C172 HOME -8 deg off the other way
+      OFF    : worst 149.6 m off the start's line, 149.4 m off the middle (start 0.2), heading 179.9 deg from 6 s, 137.7 at lift-off, ground yaw rate 34.4 deg/s, lift-off t 58.0 s
+      DIR 50 : worst 3.9 m off the start's line, 4.1 m off the middle (start 0.2), heading 3.0 deg from 6 s, 0.5 at lift-off, ground yaw rate 4.3 deg/s, lift-off t 20.0 s - ok
+      POS 100: worst 2.1 m off the start's line, 2.3 m off the middle (start 0.2), heading 3.7 deg from 6 s, 1.3 at lift-off, ground yaw rate 5.9 deg/s, lift-off t 20.0 s - ok
+  2b C172 w14 (generated)
+      OFF    : worst 59.2 m off the start's line, 59.2 m off the middle (start -0.0), heading 180.0 deg, ground yaw rate 238.5 deg/s, lift-off NONE
+      DIR 50 : worst 5.1 m off the start's line, 5.1 m off the middle (start -0.0), heading 5.6 deg, ground yaw rate 4.7 deg/s, lift-off t 19.6 s - FAIL: heading 5.6 deg > 5
+      POS 100: worst 2.3 m off the start's line, 2.3 m off the middle (start -0.0), heading 3.9 deg, ground yaw rate 3.1 deg/s, lift-off t 19.3 s - ok
+  2c THE STRENGTH IN BETWEEN (Cub, 3 m/s across, Direction): 50 % 19.3 m, 75 % 6.2 m, 100 % 4.8 m - ok
+      trace t 6.50 ped 0.00 share -0.045 law -0.450 trim 0.000 fade 0.20 mode tko onG 2 dr -0.045
+      trace t 6.55 ped 0.00 share -0.056 law -0.450 trim 0.000 fade 0.25 mode tko onG 2 dr -0.056
+      trace t 6.60 ped 0.00 share -0.068 law -0.450 trim 0.000 fade 0.30 mode tko onG 2 dr -0.068
+      trace t 6.65 ped 0.00 share -0.079 law -0.450 trim 0.000 fade 0.35 mode tko onG 2 dr -0.079
+      trace t 6.70 ped 0.00 share -0.090 law -0.450 trim 0.000 fade 0.40 mode tko onG 2 dr -0.090
+      trace t 6.75 ped 0.00 share -0.101 law -0.450 trim 0.000 fade 0.45 mode tko onG 2 dr -0.101
+      trace t 6.80 ped 0.00 share -0.112 law -0.450 trim 0.000 fade 0.50 mode tko onG 2 dr -0.112
+      trace t 6.85 ped 0.00 share -0.124 law -0.450 trim 0.000 fade 0.55 mode tko onG 2 dr -0.124
+      trace t 6.90 ped 0.00 share -0.135 law -0.450 trim 0.000 fade 0.60 mode tko onG 2 dr -0.135
+      trace t 6.95 ped 0.00 share -0.146 law -0.450 trim 0.000 fade 0.65 mode tko onG 2 dr -0.146
+      trace t 7.00 ped 0.60 share -0.141 law -0.450 trim 0.000 fade 0.63 mode tko onG 2 dr 0.459
+      trace t 7.05 ped 0.60 share -0.104 law -0.450 trim 0.000 fade 0.46 mode tko onG 2 dr 0.496
+      trace t 7.10 ped 0.60 share -0.066 law -0.450 trim 0.000 fade 0.29 mode tko onG 2 dr 0.534
+      trace t 7.15 ped 0.60 share -0.029 law -0.450 trim 0.000 fade 0.13 mode tko onG 2 dr 0.571
+      trace t 7.20 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 2 dr 0.600
+      trace t 7.25 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 2 dr 0.600
+      trace t 7.30 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 2 dr 0.600
+      trace t 7.35 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 2 dr 0.600
+      trace t 7.40 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 2 dr 0.600
+      trace t 7.45 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 2 dr 0.600
+      trace t 7.50 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 7.55 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 7.60 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 7.65 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 7.70 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 7.75 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 7.80 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 7.85 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 7.90 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 7.95 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.00 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.05 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.10 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.15 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.20 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.25 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.30 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.35 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.40 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.45 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.50 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.55 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.60 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.65 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.70 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.75 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.80 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.85 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.90 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 8.95 ped 0.60 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.600
+      trace t 9.00 ped 0.00 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.000
+      trace t 9.05 ped 0.00 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.000
+      trace t 9.10 ped 0.00 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.000
+      trace t 9.15 ped 0.00 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.000
+      trace t 9.20 ped 0.00 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.000
+      trace t 9.25 ped 0.00 share 0.000 law -0.450 trim 0.000 fade 0.00 mode tko onG 3 dr 0.000
+      trace t 9.30 ped 0.00 share -0.004 law -0.450 trim 0.000 fade 0.02 mode tko onG 3 dr -0.004
+      trace t 9.35 ped 0.00 share -0.015 law -0.450 trim 0.000 fade 0.07 mode tko onG 3 dr -0.015
+      trace t 9.40 ped 0.00 share -0.026 law -0.450 trim 0.000 fade 0.12 mode tko onG 3 dr -0.026
+      trace t 9.45 ped 0.00 share -0.037 law -0.450 trim 0.000 fade 0.17 mode tko onG 3 dr -0.037
+      trace t 9.50 ped 0.00 share -0.049 law -0.450 trim 0.000 fade 0.22 mode tko onG 3 dr -0.049
+      trace t 9.55 ped 0.00 share -0.060 law -0.450 trim 0.000 fade 0.27 mode tko onG 3 dr -0.060
+      trace t 9.60 ped 0.00 share -0.071 law -0.450 trim 0.000 fade 0.32 mode tko onG 3 dr -0.071
+      trace t 9.65 ped 0.00 share -0.082 law -0.450 trim 0.000 fade 0.37 mode tko onG 3 dr -0.082
+      trace t 9.70 ped 0.00 share -0.094 law -0.450 trim 0.000 fade 0.42 mode tko onG 3 dr -0.094
+      trace t 9.75 ped 0.00 share -0.105 law -0.450 trim 0.000 fade 0.47 mode tko onG 3 dr -0.105
+      trace t 9.80 ped 0.00 share -0.116 law -0.450 trim 0.000 fade 0.52 mode tko onG 3 dr -0.116
+      trace t 9.85 ped 0.00 share -0.128 law -0.450 trim 0.000 fade 0.57 mode tko onG 3 dr -0.128
+      trace t 9.90 ped 0.00 share -0.139 law -0.450 trim 0.000 fade 0.62 mode tko onG 3 dr -0.139
+      trace t 9.95 ped 0.00 share -0.150 law -0.450 trim 0.000 fade 0.67 mode tko onG 3 dr -0.150
+      trace t 10.00 ped 0.00 share -0.161 law -0.450 trim 0.000 fade 0.72 mode tko onG 3 dr -0.161
+      trace t 10.05 ped 0.00 share -0.173 law -0.450 trim 0.000 fade 0.77 mode tko onG 3 dr -0.173
+      trace t 10.10 ped 0.00 share -0.184 law -0.450 trim 0.000 fade 0.82 mode tko onG 3 dr -0.184
+      trace t 10.15 ped 0.00 share -0.195 law -0.450 trim 0.000 fade 0.87 mode tko onG 3 dr -0.195
+      trace t 10.20 ped 0.00 share -0.206 law -0.450 trim 0.000 fade 0.92 mode tko onG 3 dr -0.206
+      trace t 10.25 ped 0.00 share -0.218 law -0.450 trim 0.000 fade 0.97 mode tko onG 3 dr -0.218
+      trace t 10.30 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.35 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.40 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.45 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.50 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.55 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.60 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.65 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.70 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.75 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.80 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.85 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.90 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 10.95 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.00 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.05 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.10 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.15 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.20 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.25 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.30 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.35 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.40 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.45 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.50 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.55 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.60 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.65 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.70 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.75 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.80 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.85 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.90 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+      trace t 11.95 ped 0.00 share -0.225 law -0.450 trim 0.000 fade 1.00 mode tko onG 3 dr -0.225
+  3 THE FEET WIN (Cub, DIR 50): ok (after the release the assist's rudder at most 0.23 /s)
+  A0 THE ROWS GO RED: a run 6 m off the middle -> off the middle 6.0 m > 3 + the start's 0.0; a share of 0.1 under the pedal -> the share 0.100 0.35 s after the pedal step - ok
+GATE RUDDERASSIST: FAIL (19) 2 Cub calm DIR 50, 2 Cub 3 m/s across DIR 50, 2 Cub 3 m/s across DIR 100, 2 Cub 3 m/s across POS 100, 2 Jodel calm DIR 50, 2 Jodel calm DIR 100, 2 Jodel calm POS 100, 2 Jodel 3 m/s across DIR 100, 2 C172 calm DIR 50, 2 C172 calm DIR 100, 2 C172 3 m/s across DIR 50, 2 C172 3 m/s across DIR 100, 2 C172 3 m/s across POS 100, 2b Cub HOME the other way DIR 50, 2b Cub HOME 8 deg off DIR 50, 2b Cub w14 (generated) DIR 50, 2b C172 HOME the other way DIR 50, 2b C172 HOME 8 deg off DIR 50, 2b C172 w14 (generated) DIR 50

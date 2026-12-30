@@ -1,0 +1,4 @@
+rudassist-1e-long HEAD dfa0fa8394ee6b1516c9dfba9ea034a60d275140 start 2026-12-30T20:20:42Z
+BUILD | exit 0
+GATE | exit 1 | wall 2417 s
+GATE RUDDERASSIST: FAIL (19) 2 Cub calm DIR 50, 2 Cub 3 m/s across DIR 50, 2 Cub 3 m/s across DIR 100, 2 Cub 3 m/s across POS 100, 2 Jodel calm DIR 50, 2 Jodel calm DIR 100, 2 Jodel calm POS 100, 2 Jodel 3 m/s across DIR 100, 2 C172 calm DIR 50, 2 C172 calm DIR 100, 2 C172 3 m/s across DIR 50, 2 C172 3 m/s across DIR 100, 2 C172 3 m/s across POS 100, 2b Cub HOME the other way DIR 50, 2b Cub HOME 8 deg off DIR 50, 2b Cub w14 (generated) DIR 50, 2b C172 HOME the other way DIR 50, 2b C172 HOME 8 deg off DIR 50, 2b C172 w14 (generated) DIR 50
