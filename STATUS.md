@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T12:45:42Z (UTC)
+- updated: 2026-12-30T12:55:34Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: a DMGSCAR baseline on cand-2 (W9's own, ~9 min). savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE, STAND BY (idle; send a JOB). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- DMGSCAR alone on cand-2 32c9ee64fa (W9's own baseline for the cand-3 FAIL below; not a REDS job): is the FAIL new with grassvals-3? -> claude/ci-results-cand-3-WN, ci/cand-3-WN/dmgscar-cand-2/.
+- none. STAND BY.
 
 ## Queue (in order)
 - tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
@@ -77,6 +77,7 @@
     C) FLOOR DONE PASS 8 / FAIL 0 (12:08Z; floor.txt; COVER row 24 ok). Then ATMO CLOUD COVERGROW PASS; DMGSCAR FAIL (2 of 111) - the rows, word for word (fail_rows.txt):
         FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
         FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+    BASELINE (W9's own): DMGSCAR on cand-2 32c9ee64fa = the SAME FAIL (2 of 111, the same two rows) -> NOT from grassvals-3 (dmgscar-cand-2/run.log).
     FRAMECOST CUT at the 12:45Z hard stop (NO VERDICT); 48 not reached (the 15:00 count).
 - cand-2-WN (from * A0 REDS) -> claude/ci-results-cand-2-WN (5c6c929c0).
     A) MERGES pushed 10:55Z, every merge-tree rc 0 (no conflict):
