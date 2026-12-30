@@ -40,3 +40,15 @@ CREWSEATS PASS    59.1 s
 GATE SNOWMUDFX: PASS
 SNOWMUDFX PASS     0.7 s
 == line 11 start 13:59:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORLD
+   line 11 exit 0 13:59:45
+GATE WORLD: PASS
+WORLD     PASS    18.5 s
+== line 12 start 13:59:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG
+   line 12 exit 0 13:59:50
+GATE PAGERIG: PASS
+PAGERIG   PASS     5.1 s
+== line 13 start 13:59:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SETTLE
+   line 13 exit 0 13:59:54
+GATE SETTLE: PASS
+SETTLE    PASS     4.3 s
+== line 14 start 13:59:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STANDYIELD

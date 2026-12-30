@@ -1,0 +1,11 @@
+=== SETTLE ===
+bridges: 1
+max road cross-height @4m: 3.13 m
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 297 ms | 14 checks, 0 failed
+GATE SETTLE: PASS
+
+──────── summary ────────
+SETTLE    PASS     4.3 s
+total              4.3 s
+
+BATTERY: PASS
