@@ -9,3 +9,5 @@ held: none (W9 read all 50 gates: none on ci/timed_gates.txt, none starts a brow
 
 PAUSE (A0 REDS, 30 Dec): line 3 (TOUR) ended line 3 exit 0 14:48:29; run.sh 14694 killed by its pid at 14:48:31 as line 4 started; the treelight-2 gates run alone; then START=4 bash ci/c30f/run.sh 9 "$PWD/out-c30f-9" in the same worktree.
 resumed UTC: 2026-12-30T15:43:43Z (START=4)
+
+PAUSE 2 (A0 REDS, 30 Dec): line 4 (GDSLICE) ended line 4 exit 0 15:59:25; run.sh 833 killed by its pid at 15:59:28 as line 5 started; the treelight-4t and treelight-6 gates run alone; then START=5 bash ci/c30f/run.sh 9 "$PWD/out-c30f-9" in the same worktree.

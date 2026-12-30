@@ -11,3 +11,8 @@ TOUR      PASS  4959.0 s
 == PAUSED 14:48:31 by [CLOUD] WORKER-9 after line 3 (A0 REDS: the treelight job slotted between two lines); line 4 had only just started: killed, no verdict, re-run on resume (START=4)
 == RESUMED 15:43:43 by [CLOUD] WORKER-9: START=4 (after treelight-2-WN)
 == line 4 start 15:43:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GDSLICE
+   line 4 exit 0 15:59:25
+GATE GDSLICE: PASS
+GDSLICE   PASS   939.7 s
+== line 5 start 15:59:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+== PAUSED 15:59:28 by [CLOUD] WORKER-9 after line 4 (A0 REDS: treelight-4t and treelight-6 slotted between two lines); line 5 had only just started: killed, no verdict, re-run on resume (START=5)
