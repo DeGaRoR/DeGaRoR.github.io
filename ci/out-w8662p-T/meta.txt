@@ -1,0 +1,5 @@
+JOB w8662p-T (* A0 REDS: w8662p-WT, HOUSEWORKER + FRAMECOST timed (A0: NOW, alone), list ci/w8662p/w8662p-WT.txt run EXACTLY as committed); out claude/ci-results-w8662p-WT, ci/out-w8662p-T/ (the folder out-w8662p-T as the job names it: summary.txt + line*.log; nothing built is pushed)
+start 2026-12-30T09:49:33Z; RUNNING
+the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/w8662p-1 fetched by name; fresh detached worktree at e48dbb821c9d21562495f4068637cf8777808c67, HEAD e48dbb821c9d21562495f4068637cf8777808c67; from its root: bash ci/w8662p/run.sh T $PWD/out-w8662p-T (its line 1 builds the sources; never committed; the list unedited, no line skipped)
+afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
