@@ -651,7 +651,7 @@
   // rootH }) moves the cards and the 3D trees at once. A material with no top (uTTop 0: every plant but the trees; ?treelight=old: the
   // trees too) takes 1.0 exactly - today's picture to the bit. One varying, the same programs
   let TREELIGHT_OLD = false; try { TREELIGHT_OLD = /[?&]treelight=old(?:&|$)/.test(location.search || ''); } catch (e) {}
-  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2(0.6, 0.75) : { x: 0.6, y: 0.75 } }, U_TTOP_OFF = { value: 0 };
+  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2(0.84, 1.0) : { x: 0.84, y: 1.0 } }   /* (the user 30 Dec 15:28: "84 and 100%") */, U_TTOP_OFF = { value: 0 };
   const TROOT_VS = 'vTH = uTTop > 0.0 ? position.y / uTTop : 1e4;', TROOT_FS = 'if (uBakeAlb < 0.5) diffuseColor.rgb *= 1.0 - uTRoot.x * (1.0 - smoothstep(0.0, uTRoot.y, vTH));';   // (never in the sheets' bake: the card takes its own uIRoot - A0's catch, treelight-2)
   // WS-064 THE ROOT'S FLOOR (the user 30 Nov ~11:05: "If it's too dark, then don't darken it anymore ... it could very well be the dead
   // grass ... or maybe a very dark green grass already. But really there's a point it shouldn't cross, and I think that should be the key.
