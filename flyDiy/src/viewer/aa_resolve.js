@@ -358,6 +358,10 @@
       tier: 'off', w: 1, h: 1, rt: null, mat: null, mats: {}, u: null, dither: 1, scale: 1,   // scale: the render scale (0.5-1, PERF 2026-09-23), times the tier's ss
       floor: 0,   // the scale's floor (MOBILE-LOOP 5, 30 Nov: the phone's garage draws at 1 whatever the scale - app.js setFloor); drawn: max(scale, floor)
       fsScene: null, fsCam: null, ss: 1, samples: 0, able: false, maxSamples: 0,
+      // WS-850 AA-REAL (A0 30 Dec: a tester's far trees drawn as filled brown quads): `rt.samples` is what was ASKED; what the card
+      // GAVE is read once a target, from the bound framebuffer (gl.SAMPLES right after the first setRenderTarget of that target - one
+      // query per build, never a frame's). null = not read yet. ?aareal=0: the old trust (the A/B switch)
+      real: null, realRt: null, realOn: !/[?&]aareal=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : ''),
       // CLOUDS C1: a pass that draws OVER the scene into this target before the resolve (the cloud
       // march composites there, reading the scene's depth) - it asks for the target even at tier
       // `off` (a 0-sample target, the blit resolve) and for a depth texture on it
@@ -579,6 +583,7 @@
       if (S.pre) { if (camera.updateWorldMatrix) camera.updateWorldMatrix(true, false); S.pre(renderer, camera, S.rt, scene); }
       if (GM) GM('scene pass');
       renderer.setRenderTarget(S.rt);
+      if (S.realRt !== S.rt) { S.realRt = S.rt; try { const g = renderer.getContext(); S.real = g.getParameter(g.SAMPLES) | 0; } catch (e) { S.real = null; } }   // (WS-850 AA-REAL, above S.real)
       // the auto scale's GPU reading: the scene pass alone (the clouds' and the post passes' own timers are outside it)
       let aq = null;
       if (autoLive && AUTO.ext && AUTO.q.length < 6 && (typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) {   // (PERF-1 P1: the recorder's arbitration)
@@ -649,6 +654,8 @@
       // carries the canvas's tone mapping and colour space, which is what the
       // first frame will ask for - null at tier 'off', where the canvas is the target
       target: () => S.rt || null,
+      // WS-850 AA-REAL: the samples the card really gave this target (null before its first frame, or no target); ?aareal=0 = the asked
+      realSamples: () => (!S.rt ? 0 : !S.realOn ? S.rt.samples : S.realRt === S.rt ? S.real : null),
       hold: fn => { S.hold = fn || null; }, held: () => S.held || 0,   // G1340: the draw guard's whole-frame hold
       // G1524: the budget's sample cap (null = none); a change rebuilds the target
       setMsaaCap: n => { n = n == null ? null : Math.max(0, n | 0); if (n === (S.msaaCap == null ? null : S.msaaCap)) return n; S.msaaCap = n; if (S.rt) buildRT(); return S.msaaCap; },
@@ -661,7 +668,7 @@
       able: () => S.able,
       report: () => ({
         tier: S.tier, able: S.able, ss: S.ss, scale: S.scale, floor: S.floor, drawScale: drawScale(), auto: AUTO.on, dither: S.dither,
-        samples: S.rt ? S.rt.samples : 0, maxSamples: S.maxSamples, depth: S.rz ? 'reversed float' : 'log 24',
+        samples: S.rt ? S.rt.samples : 0, real: !S.rt ? 0 : S.realRt === S.rt ? S.real : null, maxSamples: S.maxSamples, depth: S.rz ? 'reversed float' : 'log 24',
         buf: S.rt ? (S.rt.width + 'x' + S.rt.height) : (S.w + 'x' + S.h),
       }),
     };

@@ -22187,6 +22187,10 @@
             .filter(p => window.AA_RESOLVE.TIERS[p[0]])
             .map(p => ({ label: p[1], value: p[0] })),
           o => o.value === aaP.tier(), o => aaP.setTier(o.value));
+        // WS-850 AA-REAL: what the card really gives (the next tester's picture explained at a glance)
+        const rp = aaP.report ? aaP.report() : null;
+        if (rp && rp.samples > 0) flNote(body, 'this card gives ' + (rp.real == null ? '?' : rp.real) + ' of the ' + rp.samples + ' samples asked' +
+                                          (rp.real != null && rp.real < 4 ? ' - the far trees keep a hard edge' : ''));
       }
       flNote(body, 'Cockpit is the pilot eye the editor already flies — one ' +
                    'control, both screens.');

@@ -375,7 +375,7 @@
     function sky(tag) { try { const C = W.CLOUDS, AA = W.FLYDIY_AA, D = W.DAY_CLOCK && W.DAY_CLOCK.day && W.DAY_CLOCK.day(), T = AA && AA.target && AA.target();
       event('sky', clock(), null, { at: tag, clouds: C ? { mode: C.S.mode, ready: C.ready, active: C.active, baked: C.baked, cover: C.stats && +(+C.stats.cover).toFixed(3) } : null,
         day: D ? { cloudCover: D.cloudCover, cloudType: D.cloudType, upper: D.cloudUpper ? D.cloudUpper.length : 0 } : null,
-        aa: AA && AA.report ? (r => ({ tier: r.tier, able: r.able, samples: r.samples, target: T ? T.width + 'x' + T.height : null }))(AA.report()) : null }); } catch (e) {} }
+        aa: AA && AA.report ? (r => ({ tier: r.tier, able: r.able, samples: r.samples, real: r.real, target: T ? T.width + 'x' + T.height : null }))(AA.report()) : null }); } catch (e) {} }
     function revealSky() { sky('reveal'); setTimeout(() => sky('reveal+10s'), 10000); }
     function reveal(how) { const t = clock(); if (t - lastReveal < 2000) return; lastReveal = t; revealAt = t; event('reveal', t, null, how || 'the flight'); revealSky(); if (rec.traffic) rec.traffic.reset(); }
     // G1340 THE SHADER WATCHDOG: the programs three made since the last frame closed (name + what changed in its key against
