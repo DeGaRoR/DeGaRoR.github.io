@@ -12,3 +12,7 @@ WAKELOCK  PASS   447.6 s
 GATE CLOUD: PASS
 CLOUD     PASS  1220.8 s
 == line 5 start 13:56:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE
+   line 5 exit 0 14:05:20
+GATE SIMDIVERGE: PASS
+SIMDIVERGE PASS   545.2 s
+== line 6 start 14:05:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GEN

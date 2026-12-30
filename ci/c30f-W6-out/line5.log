@@ -1,0 +1,15 @@
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+[stderr]
+[A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  [B] garage up
+  [B] rolled out
+
+──────── summary ────────
+SIMDIVERGE PASS   545.2 s
+total            545.2 s
+
+BATTERY: PASS
