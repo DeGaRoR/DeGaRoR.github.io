@@ -1,0 +1,225 @@
+c30tv-W4 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 start 2026-12-30T08:19:30Z
+== line 1 start 08:19:30: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 08:19:32
+== line 2 start 08:19:32: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 08:19:32
+== line 3 start 08:19:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+   line 3 exit 0 08:23:18
+GATE ROCKMAP: PASS
+ROCKMAP   PASS   226.3 s
+== line 4 start 08:23:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+   line 4 exit 0 08:50:38
+GATE RWYTREES - the trees by the runways (core + full)
+GATE RWYTREES: PASS
+RWYTREES  PASS  1640.1 s
+== line 5 start 08:50:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PBLUR
+   line 5 exit 0 09:03:38
+GATE PBLUR: PASS
+PBLUR     PASS   779.4 s
+== line 6 start 09:03:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UNIFY
+   line 6 exit 1 09:19:01
+GATE UNIFY: FAIL
+UNIFY     FAIL   923.6 s
+== line 7 start 09:19:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+   line 7 exit 0 09:32:13
+GATE SKISEL: PASS
+SKISEL    PASS   791.8 s
+== line 8 start 09:32:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
+   line 8 exit 0 09:39:25
+GATE FLEX: PASS
+FLEX      PASS   431.6 s
+== line 9 start 09:39:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
+   line 9 exit 1 09:42:06
+GATE DMGTYRE: FAIL (3)
+DMGTYRE   FAIL   160.7 s
+== line 10 start 09:42:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+   line 10 exit 0 09:44:29
+GATE DMGPLOUGH: PASS
+DMGPLOUGH PASS   143.5 s
+== line 11 start 09:44:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-FLOAT,PROPCLEAR,SOAR,DRAGPAUSE,ENGINELESS,COOKRETRY,SLOPE,HANDLE,OBSTACLE,DESIGNSIM,NACELLE,PICKHOVER
+   line 11 exit 0 10:10:59
+GATE SLOPE: PASS
+GATE NACELLE: PASS
+GATE ENGINELESS: PASS
+GATE PICKHOVER: PASS
+GATE HANDLE: PASS
+GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo
+GATE DRAGPAUSE: PASS
+GATE DESIGNSIM: PASS
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+GATE PROPCLEAR: PASS
+GATE SIMWORKER-FLOAT: PASS
+GATE COOKRETRY
+GATE COOKRETRY: PASS
+GATE OBSTACLE: PASS
+GATE SOAR: PASS
+SLOPE     PASS   117.1 s
+NACELLE   PASS    77.1 s
+ENGINELESS PASS   299.7 s
+PICKHOVER PASS     0.6 s
+HANDLE    PASS   144.8 s
+DRAGPAUSE PASS   360.2 s
+DESIGNSIM PASS    96.0 s
+PROPCLEAR PASS   353.9 s
+SIMWORKER-FLOAT PASS   527.8 s
+COOKRETRY PASS   142.5 s
+OBSTACLE  PASS    85.4 s
+SOAR      PASS   442.9 s
+== line 12 start 10:10:59: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYED,MUDDEPOSIT,TUTORWALK,CTXRESTORE,SUBSTEP,SIMWORKER-START,CITYCOOK,WEARPRICE,ROCKS,DRAFTING,PARTS,WINGSTRUCT
+   line 12 exit 0 10:13:46
+GATE SUBSTEP: PASS
+GATE SIMWORKER-START: PASS
+GATE CTXRESTORE: PASS
+GATE DRAFTING
+GATE DRAFTING: PASS
+GATE PARTS: PASS
+GATE ROCKS: PASS
+GATE SCENERYED: PASS
+GATE CITYCOOK
+GATE CITYCOOK: PASS
+GATE MUDDEPOSIT: PASS
+GATE WINGSTRUCT: PASS
+GATE TUTORWALK: PASS
+GATE WEARPRICE: PASS
+SUBSTEP   PASS    26.5 s
+SIMWORKER-START PASS    11.6 s
+CTXRESTORE PASS    35.3 s
+DRAFTING  PASS    10.8 s
+PARTS     PASS     8.0 s
+ROCKS     PASS    15.9 s
+SCENERYED PASS    44.6 s
+CITYCOOK  PASS    16.1 s
+MUDDEPOSIT PASS    37.8 s
+WINGSTRUCT PASS     7.8 s
+TUTORWALK PASS    30.1 s
+WEARPRICE PASS    52.1 s
+== line 13 start 10:13:46: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FRAMES,STRUTOPT,LIVERY10,AERO,LIVERYSTROKE,BUILD,ATMO,STORAGE,GFX,HYPOT,PATCHBOUNDS,SCENERY
+   line 13 exit 0 10:14:06
+GATE PATCHBOUNDS: PASS
+GATE HYPOT: PASS
+GATE ATMO: PASS
+GATE SCENERY: PASS
+GATE GFX
+GATE GFX: PASS
+GATE BUILD: PASS
+GATE LIVERYSTROKE: PASS
+GATE LIVERY10: PASS
+GATE FRAMES: PASS
+GATE STRUTOPT: PASS
+GATE STORAGE: PASS
+GATE AERO: PASS
+PATCHBOUNDS PASS     0.9 s
+HYPOT     PASS     0.8 s
+ATMO      PASS     1.6 s
+SCENERY   PASS     0.3 s
+GFX       PASS     0.7 s
+BUILD     PASS     1.5 s
+LIVERYSTROKE PASS     3.5 s
+LIVERY10  PASS     4.7 s
+FRAMES    PASS     8.3 s
+STRUTOPT  PASS     7.9 s
+STORAGE   PASS     1.4 s
+AERO      PASS     4.0 s
+== line 14 start 10:14:06: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACECADENCE,POSTFX,WINGSMITH,NIGHTVISIBILITY,FOG,STAND,BEACON
+   line 14 exit 0 10:14:06
+GATE NIGHTVISIBILITY: PASS
+GATE PACECADENCE: PASS
+GATE POSTFX: PASS
+GATE FOG
+GATE FOG: PASS
+GATE STAND
+GATE STAND: PASS
+GATE WINGSMITH - the game's player-facing name from one string, the saves and the install untouched
+GATE WINGSMITH: PASS
+GATE BEACON: PASS
+NIGHTVISIBILITY PASS     0.0 s
+PACECADENCE PASS     0.3 s
+POSTFX    PASS     0.2 s
+FOG       PASS     0.0 s
+STAND     PASS     0.1 s
+WINGSMITH PASS     0.4 s
+BEACON    PASS     0.1 s
+== line 15 start 10:14:06: for n in 103 12 106 129 6 47 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 15 exit 0 11:05:28
+## DERIVED list:103
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:12
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:106
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:129
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:6
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:47
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:7
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30tv-W4, 11:05:28)
+ROCKMAP PASS       1 PASS;
+RWYTREES PASS       1 PASS;
+PBLUR PASS       1 PASS;
+UNIFY FAIL       1 FAIL;
+SKISEL PASS       1 PASS;
+FLEX PASS       1 PASS;
+DMGTYRE FAIL       1 FAIL (3);
+DMGPLOUGH PASS       1 PASS;
+SIMWORKER-FLOAT PASS       1 PASS;
+PROPCLEAR PASS       1 38 cards, each disc >= 0.1 m over the ground braked at rest;      1 PASS;
+SOAR PASS       1 PASS;
+DRAGPAUSE PASS       1 PASS;      1 no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo;
+ENGINELESS PASS       1 PASS;
+COOKRETRY PASS       1 PASS;
+SLOPE PASS       1 PASS;
+HANDLE PASS       1 PASS;
+OBSTACLE PASS       1 PASS;
+DESIGNSIM PASS       1 PASS;
+NACELLE PASS       1 PASS;
+PICKHOVER PASS       1 PASS;
+SCENERYED PASS       1 PASS;
+MUDDEPOSIT PASS       1 PASS;
+TUTORWALK PASS       1 PASS;
+CTXRESTORE PASS       1 PASS;
+SUBSTEP PASS       1 PASS;
+SIMWORKER-START PASS       1 PASS;
+CITYCOOK PASS       1 PASS;
+WEARPRICE PASS       1 PASS;
+ROCKS PASS       1 PASS;
+DRAFTING PASS       1 PASS;
+PARTS PASS       1 PASS;
+WINGSTRUCT PASS       1 PASS;
+FRAMES PASS       1 PASS;
+STRUTOPT PASS       1 PASS;
+LIVERY10 PASS       1 PASS;
+AERO PASS       1 PASS;
+LIVERYSTROKE PASS       1 PASS;
+BUILD PASS       1 PASS;
+ATMO PASS       1 PASS;
+STORAGE PASS       1 PASS;
+GFX PASS       1 PASS;
+HYPOT PASS       1 PASS;
+PATCHBOUNDS PASS       1 PASS;
+SCENERY PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+POSTFX PASS       1 PASS;
+WINGSMITH PASS       1 PASS;
+NIGHTVISIBILITY PASS       1 PASS;
+FOG PASS       1 PASS;
+STAND PASS       1 PASS;
+BEACON PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:103 PASS
+list:12 PASS
+list:106 PASS
+list:129 PASS
+list:6 PASS
+list:47 PASS
+list:7 PASS
+REDS C30TV W 4 DONE 11:05:29: PASS 49 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
