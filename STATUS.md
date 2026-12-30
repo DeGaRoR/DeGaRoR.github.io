@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T17:55:17Z (UTC)
+- updated: 2026-12-30T19:28:44Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: c30f-W9 (from line 5). savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE, STAND BY (idle; send a JOB). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,12 +64,15 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30f-W9 (the Brutus-5 full count, from * A0 REDS): ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0. Lines 1-6 done (BUILD 0, TOUR PASS, GDSLICE PASS, EDITFASTEQ PASS x4 shards, DMGUPLOAD PASS x3 shards; 17:55Z). Paused 3 times for A0's slotted jobs; line 5 (EDITFASTEQ) re-run from its start; RESUMED 16:21:43Z with START=5 -> claude/ci-results-c30f-W9, a push after every line.
+- none. STAND BY.
 
 ## Queue (in order)
 - (empty)
 
 ## Finished
+- c30f-W9 (the Brutus-5 full count, from * A0 REDS) -> claude/ci-results-c30f-W9: 'REDS C30F W 9 DONE 19:27:47: PASS 47 / FAIL 3 / NO VERDICT 0'; DERIVED list:123 / 9 / 53 / 21 PASS. Ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0 (cand-4 572b586bf7), 13:25:46Z - 19:27:57Z, held: none.
+    FAIL: TREECRASH (GATE lines PASS, FAIL, FAIL: cub/trunk25 and metal/trunk0 against the reference, the load test), CONTACT (7 rows: Jolene strip / apron / grass edge, 02/20's band, w5 tyres), TERRAINMATCH (11 rows: gamer / potato w16-w18 strip, the plane parks record, patch + pavement vs master d1a754b94) - word for word in ci/c30f-W9/fail_rows.txt.
+    Paused 3 times for A0's slotted jobs (after line 3; after line 4; mid-line 5, EDITFASTEQ stopped and re-run from its start, PASS); every pause in meta.txt and out PAUSE_NOTE.txt.
 - final-A-WN (A0) -> claude/ci-results-final-A-WN: DONE 16:21:37Z PASS 2 / FAIL 0 (facba347592452e7525e73a8069ccc4924ce51db; 7ed35c2176 an ancestor). CHECK ok, BUILD 0, COMMITHYGIENE COVER PASS. _cover_check.js 572b586bf7..facba34759: EMPTY.
 - final-V-WN (A0) -> claude/ci-results-final-V-WN: DONE 16:19:28Z PASS 7 / FAIL 0 / NO VERDICT 0 (ae4a7c9b3d748c7bbefe82a5d395853a1fdad874; 7ed35c2176 an ancestor). CHECK ok (4 files), BUILD 0, COMMITHYGIENE COVER GREENGRASS LAWN TREES IMPHOLD FADES PASS; no FAIL row. TREES prints no rows under --verbose (12-line log: the census + '551,223 vertices · 552,017 triangles · 11.03 MB'), so no index / winding row exists to paste. IMPHOLD mean rows 1, 2b, 8: ok.
 - treelight-7-WN: SKIPPED (A0's change of plan).
