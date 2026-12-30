@@ -1,1 +1,1 @@
-QUEUED treelight-4-WT (* A0 REDS, Brutus-5 timing slot: COVERBLOCKS, COVERGROW alone) on WORKER-4 at 15:43:18Z: right after c30f-W4 ends (it is on its last line, 19, DERIVED; it was past line 16 when the order came, so it is not paused).
+RUNNING treelight-4-WT on WORKER-4 since 16:03Z, alone

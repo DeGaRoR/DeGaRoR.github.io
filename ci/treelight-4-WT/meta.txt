@@ -1,0 +1,3 @@
+job treelight-4-WT (* A0 REDS): claude/ready/treelight-4 = 61660b763d46cff745191a70d6ee07515ece06a8, ancestor treelight-3 5941004a8ef1679962d026cc5ab2230fc03356a3 required; COVERBLOCKS then COVERGROW, each alone, --jobs=1, NODE_OPTIONS=--max-old-space-size=13000, through the 3 h copy run_gates_long.js; WORKER-4, nproc 4, 16087 MiB, nothing else running; start 2026-12-30T16:03:44Z
+c30f-W4 was NOT paused: it was already on its last line (19) when the order came; this ran right after c30f-W4 ended.
+peak RSS = GNU time's 'Maximum resident set size' of run_gates_long.js and the largest child it waited for; wall = its 'Elapsed (wall clock)'
