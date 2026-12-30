@@ -471,6 +471,29 @@ console.log('\n3. THE LAWS');
           && /MIR\.captures\+\+; MIR\.paceN = 0; MIR\.yieldN = 0;/.test(w)
           && /const FB = W\.FRAME_BUSY; if \(FB && typeof FB\.any === 'boolean'\) return FB\.any;/.test(w) && /sun\.shadow\.needsUpdate\);/.test(w),
           'the yield: a refresh on a busy picture (FRAME_BUSY.any / the sun map) waits <= 2 pictures, only where pace keeps; moving = every picture (?miryield=2 off, ?miryield=0 = before)'); }
+      // FLAT PARTS OUT (tree 2, A0 29 Dec): off by default; on, the airfield's four flat groups hidden in both capture paths and every road / pavement mesh FLAT
+      { const M = W.mirror, rp = src('src/viewer/render_premises.js'), p0 = M.premFlat, n0 = M.premN;
+        // THE ON PATH, run: the flag on, a premises root with a marked group and a plain one, a non-premises group marked - only the first is hidden;
+        // the road and pavement kinds flip with the flag (merged ones are FLAT either way)
+        const g1 = { name: 'premises:ground', userData: { mirFlatOut: true }, visible: true }, g2 = { name: 'premises:houses', userData: {}, visible: true },
+          g3 = { name: 'x:ground', userData: { mirFlatOut: true }, visible: true }, sc = { children: [{ name: 'premises', children: [g1, g2] }, { name: 'other', children: [g3] }] }, hid = [];
+        let run = false;
+        try { M.premFlat = true; W.mirrorPremFlat(sc, hid);
+          const onK = ['road:12', 'pave:3', 'road:merged', 'pavement:merged', 'rail:1'].map(n => W.mirrorKind({ name: n, userData: {} }).flat);
+          M.premFlat = false; const offK = ['road:12', 'pave:3', 'road:merged', 'pavement:merged', 'rail:1'].map(n => W.mirrorKind({ name: n, userData: {} }).flat);
+          run = hid.length === 1 && hid[0] === g1 && g1.visible === false && g2.visible === true && g3.visible === true && M.premN === n0 + 1
+            && onK.join() === 'true,true,true,true,false' && offK.join() === 'false,false,true,true,false';
+        } finally { M.premFlat = p0; M.premN = n0; W.mirrorKind({ name: 'road:0', userData: {} }); }
+        verdict(run && p0 === true && typeof M.premN === 'number'
+          && /MIR\.premFlat = !\/\[\?&\]mirprem=0\(\?:&\|\$\)\/\.test\(S\);/.test(w) && w.indexOf('premFlat: true, premN: 0') >= 0
+          && (w.match(/if \(MIR\.premFlat\) mirrorPremFlat\(scene, hiddenObj\);/g) || []).length === 2
+          && w.indexOf("const MIR_FLAT1 = /^(road:|pave:|pavement:)/; let MIR_FLAT = MIR_FLAT0, MIR_KIND = new WeakMap();") >= 0
+          && w.indexOf('MIR_FLAT0 = /^(road:merged|pave:merged|pavement:)/') >= 0
+          && w.indexOf('function mirrorFlatKinds() { const f = MIR.premFlat ? MIR_FLAT1 : MIR_FLAT0; if (f !== MIR_FLAT) { MIR_FLAT = f; MIR_KIND = new WeakMap(); KEEP.v = -1; } }') >= 0
+          && w.indexOf('CULLED.length = 0; mirrorFlatKinds();') >= 0
+          && w.indexOf("if (r.name !== 'premises') continue;") >= 0 && w.indexOf('if (o.userData.mirFlatOut && o.visible) { o.visible = false; list.push(o); MIR.premN++; }') >= 0
+          && rp.indexOf("for (const k of ['ground', 'lots', 'roads', 'traffic']) G[k].userData.mirFlatOut = true;") >= 0,
+          'flat parts out: ON by default (?mirprem=0 = off); on, the airfield\'s ground, lots, roads and traffic groups are hidden in both capture paths and every road / pavement mesh, merged or not, is FLAT'); }
       // SUN-MIRROR (the user 26 Dec: 'pixel thing unacceptable' - the craft's shadow map cut the sun glint in squares): the directional lights' specular is lit
       // UNSHADOWED and dimmed by what the mirror sees on the reflected ray (the capture's scene against its sky, the hull's aeroplane), falling back to the
       // shadow by the mirror's weight (wCapK 0 = exactly the shadowed glint of before); the column's diffuse keeps the shadow; ON by default, ?sunmir=0 = before
