@@ -35,3 +35,16 @@ GATE PREMCOOK
 GATE PREMCOOK: PASS
 PREMCOOK  PASS   679.5 s  [1 row PARKED]
 == line 11 start 08:03:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMRASTER
+   line 11 exit 0 08:09:43
+GATE PREMRASTER: PASS
+PREMRASTER PASS   370.9 s  [1 row PARKED]
+== line 12 start 08:09:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ASSETBUDGET
+   line 12 exit 0 08:09:44
+GATE ASSETBUDGET: PASS
+ASSETBUDGET PASS     1.4 s
+== line 13 start 08:09:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAZY
+   line 13 exit 1 08:09:47
+  FAIL the request lists: browserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+GATE LAZY: FAIL (1)
+LAZY      FAIL     2.7 s
+== line 14 start 08:09:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
