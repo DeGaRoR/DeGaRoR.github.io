@@ -1,0 +1,8 @@
+# final-V160-WG (WORKER-5), A0: a Brutus-5 slot, run on final-V160 in place of final-V (A0: final-V had not started); alone (c30f-W5 held after its line 17)
+git merge-base --is-ancestor ae4a7c9b3d 19c27d9b65a9a5d0f4cd567114f5727712dc1014   # final-V, must be true, else STOP
+git worktree add --detach <fresh tree> 19c27d9b65a9a5d0f4cd567114f5727712dc1014; cd flyDiy
+node --check tools/_cover_check.js && node --check src/viewer/cover_ring.js
+rm -rf tools/.joincache && node tools/build.js
+sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js
+NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+# peak RSS: /proc sampled every 1 s over the gate's whole process tree (sum, and the largest single process); no GNU time on this machine
