@@ -1,0 +1,5 @@
+WORKER-10's reading of tgp-1 (30 Dec, 05:2xZ):
+- COMMITHYGIENE PASS, BUILD exit 0.
+- the probe, side B (?towngeow=0, today's default): ENDED BY ITSELF after 9559 s with an error: "Error: no town geometry waiting (?town=1 did not defer it)" (probe.js:31). That is the probe's own result.
+- the probe, side A (?towngeow=1): NO VERDICT, KILLED. The kernel's memory-cgroup OOM killer killed its node process (pid 20684, 7.8 GB resident) at ~05:19Z, 8129 s in ("exit": null, the last stderr line "premises dress site:s67/i1 Cannot read properties of null (reading '0')" is from before the kill, not its cause). It died because WORKER-10 ran A0's urgent ws8592-WA (GDSLICE's page children, up to 6 GB each) beside it from 05:10Z; the probe could not be shielded (a negative oom_score_adj was refused here). The kill is WORKER-10's, not the code's.
+- So: TGP NO VERDICT (side A killed); side B's error stands. Side A can be re-run ALONE on A0's word (~2.3 h at this box's pace).
