@@ -44,3 +44,20 @@ MISSIONFEAS FAIL   241.0 s
 RPM       PASS    10.7 s
 HOTHIGH   PASS    68.5 s
 == line 7 start 02:24:41: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEVIEW,ROCKDARK,PROPFIT,HULLOVER,ROUTES,SCENES,WORLDRAIL
+   line 7 exit 0 02:24:47
+GATE WORLDRAIL: PASS
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GATE PROPFIT: PASS
+GATE HULLOVER: PASS
+GATE ROCKDARK: PASS
+GATE ROUTES: PASS
+GATE SCENES: PASS
+WORLDRAIL PASS     0.0 s
+GARAGEVIEW PASS     6.1 s
+PROPFIT   PASS     1.0 s
+HULLOVER  PASS     0.9 s
+ROCKDARK  PASS     3.4 s
+ROUTES    PASS     0.6 s
+SCENES    PASS     0.2 s
+== line 8 start 02:24:47: for n in 56 53; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
