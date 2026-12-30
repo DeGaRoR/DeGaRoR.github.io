@@ -342,8 +342,9 @@ var COVER_RING = (() => {
   // `near` + one cell of the eye or of where the eye will be in `ahead` s plants on today's ledger and its whole budget (update: urgent) -
   // nothing near the aeroplane or in front of it waits. Catching up: the next picture with room takes it. No reading (node, a rig's lockstep,
   // the first pictures): today's ledger. The same cells and the same plants, only later (GATE COVERBLOCKS 14). ROOM.held: the pictures it cut
-  const ROOM = { on: false, share: 0.85, minMs: 0.5, ahead: 1.5, avg: 0, ms: LEDGER_MS, held: 0, urgent: 0 };
-  try { if (/[?&]coverroom=1(?:&|$)/.test(location.search)) ROOM.on = true; } catch (e) {}
+  // (WS-854 -3, A0 30 Dec: ON BY DEFAULT in Brutus-5 once green and a pair of legs shows +2 points in the take-off; ?coverroom=0 = off)
+  const ROOM = { on: true, share: 0.85, minMs: 0.5, ahead: 1.5, avg: 0, ms: LEDGER_MS, held: 0, urgent: 0 };
+  try { if (/[?&]coverroom=0(?:&|$)/.test(location.search)) ROOM.on = false; } catch (e) {}
   const roomMs = () => { const P = ROOM.on && typeof window !== 'undefined' ? window.FLYDIY_PACE : null;
     if (!P || !P.workAvg || !P.frameMs) return LEDGER_MS; const work = P.workAvg(), frame = P.frameMs(); if (!(work > 0) || !(frame > 0)) return LEDGER_MS;
     return Math.max(ROOM.minMs, Math.min(LEDGER_MS, ROOM.share * frame - Math.max(0, work - ROOM.avg))); };
@@ -2423,7 +2424,8 @@ var COVER_RING = (() => {
       // the roll): the GRASS FIELD AND THE LAWN KEEP THEIR WHOLE REACH ON TODAY'S LEDGER (always urgent); only the cover and the rocks wait
       const urgentNow = () => !ROOM.on || FIELD || LAWN || uLeft > 0 || !!(pend && pend.u), urgent = urgentNow();
       if (ROOM.on && urgent) ROOM.urgent++;
-      const share = ROCKS && S.shareMs > 0 && urgent && !ledgerOpen() && !sunMapFrame(); if (share) STAT.shared++;
+      // (-3: with no pacer reading the room is the whole ledger - then the rocks' share is today's, urgent or not)
+      const share = ROCKS && S.shareMs > 0 && !ledgerOpen() && (urgent || ROOM.ms >= LEDGER_MS) && !sunMapFrame(); if (share) STAT.shared++;
       const room = () => { const ms = performance.now() - t0; return ms < budget && (share ? ms < S.shareMs : ledgerOpen(urgentNow())); };
       const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true);
         try { do { const r = pend.g.next(); if (r.done) { pend = null; return; } } while (room()); } finally { if (hold) BIO.hold(false); } };

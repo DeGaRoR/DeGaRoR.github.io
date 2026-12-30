@@ -377,7 +377,7 @@ if (want('14')) {
   { const src = path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), G = 'Math, Map, Set, Array, Object, Number, Float32Array, Uint32Array, Uint8Array, Int32Array, isFinite';
     const onFor = q => { const { ctx } = boot(); ctx.location = { search: q }; vm.runInContext('var COVER_RING = (function (' + G + ') {' + fs.readFileSync(src, 'utf8').replace(/^'use strict';/m, '') + '\nreturn COVER_RING; })(' + G + ');', ctx, { filename: src }); return ctx.COVER_RING.ROOM.on; };
     const a = onFor(''), b = onFor('?coverroom=0'), c = onFor('?coverroom=1'), d = onFor('?x=1&coverroom=1');
-    ok(a === false && b === false && c === true && d === true, '14a COVER-ROOM is off by default; ?coverroom=1 turns it on', 'no query ' + a + ', ?coverroom=0 ' + b + ', ?coverroom=1 ' + c + ', ?x=1&coverroom=1 ' + d); }
+    ok(a === true && b === false && c === true && d === true, '14a COVER-ROOM is on by default (WS-854 -3); ?coverroom=0 turns it off, ?coverroom=1 keeps it on', 'no query ' + a + ', ?coverroom=0 ' + b + ', ?coverroom=1 ' + c + ', ?x=1&coverroom=1 ' + d); }
   console.log('14. COVER-ROOM: a take-off with no room in the picture - the far edge waits, the near cells do not, the same plants at the end');
   const BANDS = [['stand..20 m/s', 0, 20], ['20..28 m/s', 20, 28], ['28..35 m/s', 28, 35.01], ['climb', 99, 99]];
   const takeoff = (on, look) => { const T = stage(null, true); T.K.ROOM.on = on; const P = { work: 5 }; T.ctx.FLYDIY_PACE = { workAvg: () => P.work, frameMs: () => 1000 / 30, dt: 1 / 30 };
@@ -410,6 +410,7 @@ if (want('14')) {
   // (14c, -4: the room MOVES the planting to pictures with room, it removes none - with the grass and the lawn floored the cover catches up
   //  inside the take-off and the totals are the same; what it saves is the peak in a picture with no room (the legs' on-time read), so the
   //  row holds that it waited only with the switch and planted NO MORE in all than without - never extra work)
+  // A0 30 Dec: 14c holds no added work; the saving is the legs' read
   ok(ON.held > 0 && OFF.held === 0 && sum(ON.plant) <= sum(OFF.plant) * 1.001, '14c with it the rings waited on pictures with no room (and only with it), and planted no more in all on the take-off than without (the work moved, none added)', 'pictures cut ' + ON.held + ' (without ' + OFF.held + '); planting a picture ' + sum(OFF.plant).toFixed(3) + ' -> ' + sum(ON.plant).toFixed(3) + ' look-ms (' + NAMES.map((n, k) => n + ' ' + OFF.plant[k].toFixed(3) + ' -> ' + ON.plant[k].toFixed(3)).join(', ') + ')');
   // the real clock, by speed band (no verdict): which ring grows where, and what the room leaves
   const R0 = takeoff(false, null), R1 = takeoff(true, null);
