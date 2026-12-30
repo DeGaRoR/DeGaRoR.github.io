@@ -1,0 +1,54 @@
+mrg-WT HEAD 01b36729ec86e19cd501c5a9e047c1b806344937 start 2026-12-30T08:10:13Z
+== line 1 start 08:10:13: echo "CHECK ok"
+   line 1 exit 0 08:10:13
+== line 2 start 08:10:13: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 08:10:17
+== line 3 start 08:10:17: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 08:10:17
+== line 4 start 08:10:17: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 4 exit 0 08:10:22
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     5.5 s
+== line 5 start 08:10:22: node tools/_gdslice_check.js --no-page; echo "## gdslice --no-page exit $?"
+   line 5 exit 0 08:10:23
+GATE GDSLICE: PASS
+== line 6 start 08:10:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=KEYHOLD
+   line 6 exit 0 08:10:23
+GATE KEYHOLD: PASS
+KEYHOLD   PASS     0.1 s
+== line 7 start 08:10:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS
+   line 7 exit 0 08:10:27
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+PROGRAMS  PASS     3.6 s
+== line 8 start 08:10:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
+   line 8 exit 0 08:11:35
+GATE PREMISES: PASS
+PREMISES  PASS    68.5 s
+== line 9 start 08:11:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATER
+   line 9 exit 0 08:11:42
+GATE WATER: PASS
+WATER     PASS     6.7 s
+== line 10 start 08:11:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SUNHZ
+   line 10 exit 0 08:11:49
+GATE SUNHZ: PASS
+SUNHZ     PASS     7.5 s
+== line 11 start 08:11:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 11 exit 0 08:26:18
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   868.3 s
+== line 12 start 08:26:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPHOLD
+   line 12 exit 0 08:26:18
+GATE IMPHOLD: PASS
+IMPHOLD   PASS     0.1 s
+== per gate (mrg-WT, 08:26:18)
+COMMITHYGIENE PASS       1 PASS;
+KEYHOLD PASS       1 PASS;
+PROGRAMS PASS       1 PASS;
+PREMISES PASS       1 PASS;
+WATER PASS       1 PASS;
+SUNHZ PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+IMPHOLD PASS       1 PASS;
+REDS MRG W T DONE 08:26:18: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

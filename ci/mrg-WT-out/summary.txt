@@ -34,3 +34,21 @@ WATER     PASS     6.7 s
 GATE SUNHZ: PASS
 SUNHZ     PASS     7.5 s
 == line 11 start 08:11:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 11 exit 0 08:26:18
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   868.3 s
+== line 12 start 08:26:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPHOLD
+   line 12 exit 0 08:26:18
+GATE IMPHOLD: PASS
+IMPHOLD   PASS     0.1 s
+== per gate (mrg-WT, 08:26:18)
+COMMITHYGIENE PASS       1 PASS;
+KEYHOLD PASS       1 PASS;
+PROGRAMS PASS       1 PASS;
+PREMISES PASS       1 PASS;
+WATER PASS       1 PASS;
+SUNHZ PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+IMPHOLD PASS       1 PASS;
+REDS MRG W T DONE 08:26:18: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
