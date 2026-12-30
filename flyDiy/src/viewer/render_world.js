@@ -10001,10 +10001,25 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   }
   var geoGen = null, geoRefresh = null, GEO_REACH = 0;
   const GEO_MS = 3;
+  // WS-857 GUARD (A0 30 Dec): THE SLICE OFF WHEN THE EDGE IS NEAR IN TIME. The cut-finer town (geoDue) takes more frames; a
+  // fast plane flown straight at it could reach the 2500 m edge (the rest at once, one picture) with work left. The eye's
+  // closing speed (its distance now and >= 250 ms ago); when (d - 2500) / speed < 20 s the slice's clock is off (geoWait ms 0):
+  // today's step sizes, which finish in time - a C172 never meets it (the town is in at ~5.6 km), a 250 m/s jet gets today's
+  // steps from the start. ?townguard=0: the guard off (TOWNSLICE's control). A guard of its own per caller (the gate's rows)
+  const GEO_EDGE = 2500, GEO_LEAD = 20;
+  function geoGuardNew() { return { on: !(typeof location !== 'undefined' && /[?&]townguard=0(?:&|$)/.test(location.search || '')), d: NaN, t: 0, v: 0, cut: false, cuts: 0 }; }
+  function geoGuard(G, d, t) {
+    if (!G.on || !(d < Infinity)) { G.d = NaN; G.v = 0; return (G.cut = false); }
+    if (!(G.d === G.d)) { G.d = d; G.t = t; } else if (t - G.t >= 250) { G.v = (G.d - d) / ((t - G.t) / 1000); G.d = d; G.t = t; }
+    const cut = G.v > 0 && (d - GEO_EDGE) / G.v < GEO_LEAD;
+    if (cut && !G.cut) G.cuts++;
+    return (G.cut = cut);
+  }
+  var GEOG = null;
   // one slice's worth (or everything, `all`): the town's build, then the ground under it; true when nothing is left
-  function geoStep(ms, all) {
+  function geoStep(ms, all, cut) {
     if (!premisesR) return true;
-    if (premisesR.geoWait) premisesR.geoWait(!all);   // WS-632 (3): sliced, the town's geometry may wait on the house worker; all at once, never
+    if (premisesR.geoWait) premisesR.geoWait(!all, cut ? 0 : ms);   // WS-632 (3): sliced, the town's geometry may wait on the house worker; all at once, never (WS-857: ms starts the slice's clock - its long steps yield inside when it is spent)
     const t0 = performance.now();
     while (all || performance.now() - t0 < ms) {
       if (geoRefresh) { if (geoRefresh.next().done) { geoRefresh = null; if (premisesR.geoPending && premisesR.geoPending()) continue; return true; } continue; }
@@ -10019,11 +10034,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (!premisesR || !(geoGen || geoRefresh || (premisesR.geoPending && premisesR.geoPending()))) return;
     if (!GEO_REACH) GEO_REACH = geoQ('reach');
     const dEye = premisesR.geoPending && premisesR.geoPending() ? premisesR.geoDist(camera.position.x, camera.position.z) : Infinity;
+    const cut = geoGuard(GEOG || (GEOG = geoGuardNew()), dEye, performance.now());   // (WS-857 guard: sampled out of reach too, the speed known on arrival)
     if (!geoGen && !geoRefresh && !(dEye < GEO_REACH)) return;
     const FRw = (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
     if (FRw) FRw.push(FRw.S.prem);
     // (the eye ARRIVED near it - a location switch, a placement: the rest at once, under the trip's screen when there is one)
-    try { geoStep(GEO_MS, dEye < 2500); } catch (e) { console.warn('premises: the town geometry', e); geoGen = geoRefresh = null; }
+    try { geoStep(GEO_MS, dEye < GEO_EDGE, cut); } catch (e) { console.warn('premises: the town geometry', e); geoGen = geoRefresh = null; }
     finally { if (FRw) FRw.pop(); }
   }
   let premTramLast = 0, premStreamTick = 0, lotsNearTick = 0;
@@ -10681,7 +10697,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       night: () => { const o = []; for (const [id, L] of KSTAT.night) for (const q of L) o.push(Object.assign({ strip: id }, q)); return o; }, beacons: () => [...KSTAT.beacon.entries()],
       kitStats: () => Object.assign({ parts: KSTAT.parts.size, near: [...KSTAT.near], meshN: !!KSTAT.meshN, meshF: !!KSTAT.meshF, aidsLevel: KSTAT.U.lvl.value, aidsShown: !!(KSTAT.aidsPts && KSTAT.aidsPts.visible) }, KSTAT.stats),
       socks: () => socks.map(s => ({ key: s.key, strip: s.stripId || null, pole: s.pole.slice(), foot: s.foot.slice(), far: !!s.far, yaw: s.st.yaw, V: s.st.V })),
-      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, overWaterDraw, waterLevelFor, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
+      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, overWaterDraw, waterLevelFor, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => { if (typeof window !== 'undefined' && window.__tarrPace && window.__tarrPace.flush) window.__tarrPace.flush(); return geoStep(0, true); }   /* (WS-866: the town needed now - the paced page draws go at once) */, townGuard: () => { const G = geoGuardNew(); return Object.assign((d, t) => geoGuard(G, d, t), { state: G }); }, townGuardLive: () => GEOG && Object.assign({}, GEOG), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
     // THE ROLL-OUT SCREEN'S HANDLES (LOADING S3): the ring grown under the
     // overlay, and the payload's settle to wait on (a rejected settle = cones)
     prewarm: (cg, o) => fillApi ? fillApi.prewarm(cg, o) : { phase: 'done', done: true, trees: 'fallback' },
