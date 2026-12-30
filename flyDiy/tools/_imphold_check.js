@@ -7,6 +7,8 @@
 //   1 FORCED EMPTY: the layer is hidden from its copy (pending), stays hidden on the EMPTY verdict (the one-layer uniform -1, the
 //     table's diameter 0, IMPA.set's diameter 0), and the retry is scheduled 2 s later, logged as a 'tree' event
 //   2 FORCED BLACK: the same (a drawn but black sheet, mean byte < 8)
+//   2b FORCED FULL (WS-850, A0 30 Dec): a sheet drawn over 80 % of its area (its background opaque) is held, retried and logged FULL;
+//      the largest good sheet measured (23.85 %) and 79 % are shown
 //   3 THE CHAIN: four failed retries at 2 / 4 / 8 / 16 s, then the layer STAYS hidden, nothing more scheduled, a 'tree' line
 //   4 GOOD AFTER A RETRY: shown (the uniform back to its layer, the diameter restored), logged
 //   5 NO READ-BACK (an old context) or a failed one: shown, as before (nothing says the sheet is bad)
@@ -57,6 +59,15 @@ try {
     const v = R.H.verdict(L, BLACK, 0, () => {});
     ok(v === 'retry' && R.H.held(L) && R.H.layerU(L).value === -1 && R.tbl[1] === 0 && R.q.length === 1 && R.logs.some(t => /BLACK/.test(t)),
       '2 a forced BLACK bake: hidden, the retry scheduled', 'verdict ' + v + ', uniform ' + R.H.layerU(L).value + ', diameter ' + R.tbl[1]); }
+  // 2b
+  { const R = rig(), L = 2; R.H.pending(L); R.set(L, 11);
+    const v = R.H.verdict(L, { cover: 0.97, mean: 96 }, 0, () => {});
+    const big = rig(); big.H.pending(1); big.set(1, 7); const vb = big.H.verdict(1, { cover: 0.2385, mean: 70 }, 0, () => {});
+    const edge = rig(); edge.H.pending(1); edge.set(1, 7); const ve = edge.H.verdict(1, { cover: 0.79, mean: 70 }, 0, () => {});
+    ok(v === 'retry' && R.H.held(L) && R.H.layerU(L).value === -1 && R.tbl[L * 4 + 1] === 0 && R.q.length === 1 && R.logs.some(t => /FULL \(drawn 97\.00 %/.test(t)) &&
+       vb === 'shown' && ve === 'shown' && IMP_HOLD.full({ cover: 0.81, mean: 50 }) && !IMP_HOLD.full({ cover: 0.8, mean: 50 }),
+      '2b a forced FULL bake (97 % drawn, its background opaque): hidden, the retry scheduled, logged FULL with its cover; 23.85 % and 79 % shown',
+      'verdict ' + v + ', diameter ' + R.tbl[L * 4 + 1] + ', log ' + R.logs.join(' | ') + '; 23.85 % ' + vb + ', 79 % ' + ve); }
   // 3
   { const R = rig(), L = 5, out = []; R.H.pending(L);
     const bake = n => { R.H.pending(L); out.push(R.H.verdict(L, EMPTY, n, bake)); };
