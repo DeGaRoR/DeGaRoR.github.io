@@ -6,3 +6,12 @@ pushed (check): 6282148b89
 === CMD exit=0 2026-12-30T23:49:01Z
 === CMD 2026-12-30T23:49:01Z: [ -f ci/ws897-1/CHECK_OK ] && ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/ws897-1/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/ws897-1/build.txt ); [ -f ci/ws897-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD ws897-1 build
 BUILD exit 0
+pushed (build): 209b5ac964
+=== CMD exit=0 2026-12-30T23:49:07Z
+=== CMD 2026-12-30T23:49:07Z: [ -f ci/ws897-1/CHECK_OK ] && ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" | tee ../ci/ws897-1/long_copy.txt; git -C .. ls-tree -r --name-only HEAD flyDiy/tools | grep -ic cardmatch | sed 's/^/files named cardmatch at this SHA: /' | tee ../ci/ws897-1/ENV_CARDMATCH.txt; grep -c "id: 'CARDMATCH'" tools/run_gates.js | sed 's/^/run_gates.js gate id CARDMATCH: /' | tee -a ../ci/ws897-1/ENV_CARDMATCH.txt )
+3-hour copy: 1 line(s) changed
+files named cardmatch at this SHA: 1
+run_gates.js gate id CARDMATCH: 0
+=== CMD exit=0 2026-12-30T23:49:07Z
+=== CMD 2026-12-30T23:49:07Z: [ -f ci/ws897-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/ws897_list.sh
+CARDMATCH exit 2, wall 0 s
