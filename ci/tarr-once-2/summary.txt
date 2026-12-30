@@ -4,3 +4,5 @@ CHECK tools/_packinputs_check.js | exit 0
 BUILD | exit 0 (log build.log; never committed)
 COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | wall 6.1 s | peak RSS 169 MiB / 165 MiB | 22:53:51-22:53:57Z
   COMMITHYGIENE PASS     5.8 s
+PACKINPUTS | exit 0 | GATE PACKINPUTS: PASS | wall 0.5 s | peak RSS 16 MiB / 40 MiB | 22:54:00-22:54:01Z
+  PACKINPUTS PASS     0.1 s
