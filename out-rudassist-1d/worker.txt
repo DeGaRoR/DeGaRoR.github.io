@@ -1,0 +1,8 @@
+run.sh exit 0, wall 2773 s, UTC end 2026-12-30T21:54:38Z
+== the GATE line(s), word for word:
+GATE RUDDERASSIST: FAIL (22) 2 Cub calm DIR 50, 2 Cub 3 m/s across DIR 50, 2 Cub 3 m/s across DIR 100, 2 Cub 3 m/s across POS 100, 2 Jodel calm DIR 50, 2 Jodel calm DIR 100, 2 Jodel calm POS 100, 2 Jodel 3 m/s across DIR 50, 2 Jodel 3 m/s across DIR 100, 2 C172 calm DIR 50, 2 C172 calm DIR 100, 2 C172 3 m/s across DIR 50, 2 C172 3 m/s across DIR 100, 2 C172 3 m/s across POS 100, 2b Cub HOME the other way DIR 50, 2b Cub HOME 8 deg off DIR 50, 2b Cub HOME -8 deg off the other way DIR 50, 2b Cub w14 (generated) DIR 50, 2b C172 HOME the other way DIR 50, 2b C172 HOME 8 deg off DIR 50, 2b C172 HOME -8 deg off the other way DIR 50, 2b C172 w14 (generated) DIR 50
+GATE RUDDERASSIST: FAIL (22) 2 Cub calm DIR 50, 2 Cub 3 m/s across DIR 50, 2 Cub 3 m/s across DIR 100, 2 Cub 3 m/s across POS 100, 2 Jodel calm DIR 50, 2 Jodel calm DIR 100, 2 Jodel calm POS 100, 2 Jodel 3 m/s across DIR 50, 2 Jodel 3 m/s across DIR 100, 2 C172 calm DIR 50, 2 C172 calm DIR 100, 2 C172 3 m/s across DIR 50, 2 C172 3 m/s across DIR 100, 2 C172 3 m/s across POS 100, 2b Cub HOME the other way DIR 50, 2b Cub HOME 8 deg off DIR 50, 2b Cub HOME -8 deg off the other way DIR 50, 2b Cub w14 (generated) DIR 50, 2b C172 HOME the other way DIR 50, 2b C172 HOME 8 deg off DIR 50, 2b C172 HOME -8 deg off the other way DIR 50, 2b C172 w14 (generated) DIR 50
+RUDDERASSIST FAIL  1366.8 s
+BATTERY: FAIL — never deliver red.
+== every FAIL row, word for word (gate.txt):
+== every FAIL row, word for word (run_gates.txt):
