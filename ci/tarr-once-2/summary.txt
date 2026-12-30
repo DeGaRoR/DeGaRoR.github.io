@@ -11,3 +11,5 @@ CONTROL | exit 1 | GATE PACKINPUTS: FAIL | wall 0.5 s | peak RSS 12 MiB / 39 MiB
   CONTROL: a FAIL row on "2b. the second pack draws 0 here (kept)": yes; "GATE PACKINPUTS: FAIL": yes; AS MEANT
 TARRPACE | exit 0 | GATE TARRPACE: PASS | wall 0.5 s | peak RSS 12 MiB / 42 MiB | 22:54:09-22:54:09Z
   TARRPACE  PASS     0.1 s
+TARR | exit 0 | GATE TARR: PASS | wall 2.5 s | peak RSS 146 MiB / 127 MiB | 22:54:12-22:54:15Z
+  TARR      PASS     2.0 s
