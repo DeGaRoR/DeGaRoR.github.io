@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 02:17Z
+# WORKER-2 status, 2026-12-30 02:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1338,6 +1338,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:47 A0 insert: keyh-W1 (3aac382f0, page gates FLIGHTREC ASSETS FRAMECOST CARDS GARAGEBUGS-PAGE) then mirw-W1 (8fb0f8668, FRAMECOST MATONCE INSTANT), after c30tv's line 6 (GEN, running); then c30tv resumes at line 7
 - 01:58 c30tv-W2: line 6 (GEN) done; paused at line 7's start (killed at once). keyh-W1 STARTED 01:58
 - 02:17 DONE keyh-W1 (3aac382f0) on W2: PASS 5 / FAIL 0 / NO VERDICT 0 (FLIGHTREC ASSETS FRAMECOST CARDS GARAGEBUGS-PAGE), CHECK ok, build 0; pushed on claude/ci-results-keyh-W1-w2. mirw-W1 STARTED
+- 02:36 DONE mirw-W1 (8fb0f8668) on W2: FRAMECOST PASS, MATONCE PASS, INSTANT NO VERDICT (node heap out of memory at ~2 GB after 740 s, in the cub's slider walk; no --max-old-space-size from run_gates); pushed on claude/ci-results-mirw-W1-w2. c30tv-W2 RESUMED at line 7 (DMGDRIVE) 02:36
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
