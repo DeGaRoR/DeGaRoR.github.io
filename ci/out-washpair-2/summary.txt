@@ -1,1 +1,14 @@
-RUNNING washpair-2 21:06:01
+washpair-2 HEAD 332e28dc13130feaec1f617ad2946bbda6cb90de node v22.23.5 nproc 4
+CHECK probe | exit 0
+BUILD | exit 0
+tools/flight_core.js (5505.0 KB), index.html (22578.4 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB) — syntax OK, bui
+PROBE | exit 0
+##### SUMMARY
+  Stock single (GEN_DEFAULT, one disc) | swirl live: lift-off at 11.4 s, 1.5 m/s, heading -15.9 deg, peak yaw rate 57.0 deg/s, lateral 49.5 m
+  Stock single (GEN_DEFAULT, one disc) | swirl new: GROUND LOOP at 9.0 s, 11.2 m/s, heading 129.5 deg, peak yaw rate 40.6 deg/s, lateral 31.3 m
+  Plain push-pull, counter-rotating as built (centreline fin) | swirl live: GROUND LOOP at 15.0 s, 27.4 m/s, heading -128.3 deg, peak yaw rate 26.1 deg/s, lateral -223.5 m
+  Plain push-pull, counter-rotating as built (centreline fin) | swirl new: lift-off at 10.3 s, 28.6 m/s, heading 60.9 deg, peak yaw rate 14.7 deg/s, lateral 68.8 m
+  Plain push-pull, rear forced to the front hand (centreline fin) | swirl live: GROUND LOOP at 6.0 s, 10.4 m/s, heading 135.3 deg, peak yaw rate 60.1 deg/s, lateral 19.4 m
+  Plain push-pull, rear forced to the front hand (centreline fin) | swirl new: GROUND LOOP at 6.0 s, 9.4 m/s, heading 145.9 deg, peak yaw rate 64.9 deg/s, lateral 18.3 m
+DONE probe
+DONE washpair-2
