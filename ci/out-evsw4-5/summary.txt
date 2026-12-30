@@ -52,3 +52,18 @@ CLOUD     PASS  1099.1 s
 GATE BENCH: PASS
 BENCH     PASS    42.8 s
 == line 15 start 01:27:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
+   line 15 exit 0 01:36:37
+GATE PARKED: PASS
+PARKED    PASS   563.0 s
+== line 16 start 01:36:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEFIRST
+   line 16 exit 0 01:36:37
+GATE GARAGEFIRST: PASS
+GARAGEFIRST PASS     0.2 s
+== line 17 start 01:36:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INTROSCENE
+   line 17 exit 1 01:36:37
+INTROSCENE FAIL     0.0 s
+== line 18 start 01:36:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HWCOV
+   line 18 exit 0 01:36:37
+GATE HWCOV: PASS
+HWCOV     PASS     0.1 s
+== line 19 start 01:36:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GFX,PROGRAMS,SHADOWSKY,SCENERYLIGHTS,PANEL,PLANEFICHE
