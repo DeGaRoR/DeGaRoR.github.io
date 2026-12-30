@@ -10,3 +10,6 @@ CONTROL | exit 1 | NO VERDICT (no GATE line; exit 1) | wall 0.5 s | peak RSS 12 
   CONTROL NOT AS MEANT: no FAIL row on "2b. the second pack draws 0 here" (see CONTROL.log)
 TARRPACE | exit 0 | GATE TARRPACE: PASS | wall 0.5 s | peak RSS 16 MiB / 41 MiB | 22:20:01-22:20:01Z
   TARRPACE  PASS     0.0 s
+TARR | exit 1 | GATE TARR: FAIL | wall 2.0 s | peak RSS 152 MiB / 121 MiB | 22:20:04-22:20:06Z
+  TARR FAIL row:   FAIL 6g the host: build() packs through packOff - the worker (its source the two functions' text) when the page has Worker + OffscreenCanvas + createImageBitmap; a map at most the layer's size as its file, one the layer shrinks (or a canvas, or a failed fetch) drawn on the page a task each; the page on ?tarrw=0, without them or on any failure; ?tarrcheck=1; one getImageData in the file
+  TARR      FAIL     1.6 s
