@@ -53,3 +53,7 @@ GATE DMGTYRE: FAIL (3)
 DMGTYRE   FAIL   251.7 s
 == line 14 start 15:55:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
 == line 14 start 15:55:28: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+   line 14 exit 0 15:59:01
+GATE DMGPLOUGH: PASS
+DMGPLOUGH PASS   212.9 s
+== line 15 start 15:59:01: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROPCLEAR,FLIGHTSCRIPT,STRIPINC,LINEUP,SKISFLY,STAGES,VILLAGE,SNAPSAME,COWL,BUGBATCH,TARRPACE,GROUNDCEIL
