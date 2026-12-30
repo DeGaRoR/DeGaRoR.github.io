@@ -15,3 +15,9 @@ fit check: flex 1.487 mm (1.5), follow slip 0.0160 mm (0), unturned slip 31.04 m
    page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
    exit 0, 355 s
 == n50-w7-ap Cessna 172 at w7 (builds/cessna172r_2026-12-26.json)
+   census: 163 craft draws (main + mirror), 88 craft shadow draws, 965 others, 149 renders
+   n50-w7-ap: park0 120 pics, flag 70 KB mean, body 0.101 / flex 0.087 mm; park30 120 pics, flag 19 KB mean, body 0.000 / flex 0.000 mm; park60 120 pics, flag 18 KB mean, body 0.000 / flex 0.000 mm; stand 40 pics, flag 17 KB mean, body 0.007 / flex 0.006 mm; slow 0 pics, flag 0 KB mean, body - / flex - mm; moving 0 pics, flag 0 KB mean, body - / flex - mm; apTaxi 0 pics, flag 0 KB mean, body - / flex - mm; apRoll 1162 pics, flag 2060 KB mean, body 3.066 / flex 2.447 mm; apAir 158 pics, flag 1604 KB mean, body 1.469 / flex 1.439 mm
+   page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+   exit 0, 460 s
+== n128 Twin Otter v2 at home (builds/player/twin_otter_v2_2026-12-24.json)
+   census: 148 craft draws (main + mirror), 100 craft shadow draws, 689 others, 23 renders
