@@ -53,3 +53,8 @@ PROGRAMS  PASS     4.0 s
 GATE SOILWET: PASS
 SOILWET   PASS     0.5 s
 == line 15 start 13:52:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SEATCULL
+   line 15 exit 0 14:11:47
+GATE SEATCULL - from the seat the aeroplane's rigid parts wholly outside the view are not drawn; nothing that can be seen is left out
+GATE SEATCULL: PASS
+SEATCULL  PASS  1164.3 s
+== line 16 start 14:11:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT

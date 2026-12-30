@@ -1,0 +1,39 @@
+=== SEATCULL ===
+GATE SEATCULL - from the seat the aeroplane's rigid parts wholly outside the view are not drawn; nothing that can be seen is left out
+ok   M1 the rule: ahead / round the eye / at the edge / in the margin drawn, behind and left out, never a written, skinned, casting or parent part, a moved part dropped, the fast turn drawn, outside and the shed untouched, every mask back | seat out [behind,left,moved,right,turn] listed [,ahead,around,behind,door,edge,left,moved,near,right,turn] | after the move [behind,left,right,turn] dropped [moved] | fast turn out [ahead,behind,edge,left,near] | chase [] shed [] | the door behind left out, swung into view drawn
+ok   M1 ?seatcull=0: nothing is left out | on false, out []
+ok   M2 the broken copy "the vertex check gone" fails M1 | caught
+ok   M2 the broken copy "the camera's matrix not brought up to date" fails M1 | caught
+ok   M2 the broken copy "the aeroplane's matrices not brought up to date (a door swung on this picture)" fails M1 | caught
+ok   M2 the broken copy "left out by visible" fails M1 | caught
+ok   M2 the broken copy "the rig-written parts listed" fails M1 | caught
+ok   M2 the broken copy "the margin turned inward" fails M1 | caught
+ok   S app.js applies the seat cull right before the main picture and takes it back in a finally right after
+ok   P cessna172r_2026-11-08 the seat: parts left out, every one truly outside the view, none by visible, every mask back between pictures | 95 of 175 listed parts left out (57618 triangles), 0 of them in view, 0 hidden by visible, 0 masks not back
+ok   P cessna172r_2026-11-08 the chase view: none left out | 0 left out
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P cub_2026-09-20_corrected the seat: parts left out, every one truly outside the view, none by visible, every mask back between pictures | 77 of 148 listed parts left out (49988 triangles), 0 of them in view, 0 hidden by visible, 0 masks not back
+ok   P cub_2026-09-20_corrected the chase view: none left out | 0 left out
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P twin_otter_v2_2026-12-24 the seat: parts left out, every one truly outside the view, none by visible, every mask back between pictures | 144 of 192 listed parts left out (91640 triangles), 0 of them in view, 0 hidden by visible, 0 masks not back
+ok   P twin_otter_v2_2026-12-24 the chase view: none left out | 0 left out
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P camel_2026-10 the seat: parts left out, every one truly outside the view, none by visible, every mask back between pictures | 46 of 90 listed parts left out (42768 triangles), 0 of them in view, 0 hidden by visible, 0 masks not back
+ok   P camel_2026-10 the chase view: none left out | 0 left out
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P pa18_floats_2026-10-23 the seat: parts left out, every one truly outside the view, none by visible, every mask back between pictures | 62 of 134 listed parts left out (26468 triangles), 0 of them in view, 0 hidden by visible, 0 masks not back
+ok   P pa18_floats_2026-10-23 the chase view: none left out | 0 left out
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P ls4_2026-11 the seat: parts left out, every one truly outside the view, none by visible, every mask back between pictures | 26 of 120 listed parts left out (14278 triangles), 0 of them in view, 0 hidden by visible, 0 masks not back
+ok   P ls4_2026-11 the chase view: none left out | 0 left out
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P dc3_2026-10 the seat: parts left out, every one truly outside the view, none by visible, every mask back between pictures | 191 of 237 listed parts left out (289480 triangles), 0 of them in view, 0 hidden by visible, 0 masks not back
+ok   P dc3_2026-10 the chase view: none left out | 0 left out
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE SEATCULL: PASS
+
+──────── summary ────────
+SEATCULL  PASS  1164.3 s
+total           1164.3 s
+
+BATTERY: PASS
