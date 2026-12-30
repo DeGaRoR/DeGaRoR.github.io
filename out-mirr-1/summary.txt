@@ -10,3 +10,7 @@ mirr-W3 HEAD 656d82b70df8a8dc213c0fa2cd8aed7da15a5a59 start 2026-12-30T02:15:52Z
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     3.9 s
 == line 5 start 02:16:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATER
+   line 5 exit 0 02:16:07
+GATE WATER: PASS
+WATER     PASS     7.2 s
+== line 6 start 02:16:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MIRROWN
