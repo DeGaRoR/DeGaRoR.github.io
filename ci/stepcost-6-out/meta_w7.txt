@@ -1,0 +1,1 @@
+job stepcost-6 (* A0 REDS); ref 5c174566e9ea5b768b8469598980583dbcb4a2a9 (claude/pilot-stepcost-6-job); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/stepcost-6/run.sh "$PWD/out-stepcost-6" (read first, node only); one lane; WORKER-7 start 2026-12-30T02:35:18Z
