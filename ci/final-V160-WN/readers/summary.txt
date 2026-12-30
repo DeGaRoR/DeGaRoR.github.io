@@ -62,3 +62,4 @@ CONTACT  GATE CONTACT: FAIL  | exit 1, wall 428 s
       FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
       FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
       FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+final-V160-WN readers DONE 17:46Z: PASS 37 / FAIL 4 / NO VERDICT 0 of 41
