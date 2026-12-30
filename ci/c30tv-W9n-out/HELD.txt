@@ -1,0 +1,11 @@
+HELD LINES of c30tv-W9n at [CLOUD] WORKER-9 (REDS: "hold THAT line only, write its id and why, go on with the rest"; the list is not edited).
+W9's own read of the sources at b68e406b75: each of these lines holds a gate whose verdict judges a wall-clock time; the user's rule for W9 is NODE ONLY, no timing gates.
+  line 12 (PREMCOOK,STORESPOT,AUDIOENG,PHONETRIP,MUDFLY,BEAMSIMD,WXMENU,POD,SNAPSAME,SOFTGROUND,DMGPOD,FOLDWRITTEN): AUDIOENG - tools/audio/_engine_check.js:
+      rows.push([ms < 1.0, `${B.key}: ${ms} ms per 128-frame block (< 1.0; real time is ...)`]) with ms = process.hrtime over 3000 blocks
+  line 13 (CARDCORPUS,HULL,NAMES,ROLLANIM,HOUSE,LIVERY,FLOATS,LIVERYFRAME,SPAWNSEAT,LAKEBED,STRESS,MISSIONS): ROLLANIM - tools/_rollanim_check.js:
+      check(us < 200, 'a hooked frame costs N us (bound 200)') with us = process.hrtime over 1000 frames
+  line 14 (LIGHT,RWYLIGHTS,TREE,HYDRO,GROUNDQUERY,ENGUNITS-SELFTEST,OBSTFRAME,CARDNAME,FLEET,MISSIONLIVE,CARDESC): HYDRO - tools/test_hydro.js:
+      checks['bake budget'] = W.hydro.bakeMs < 1500, with bakeMs = Date.now() - t0 (src/core/21_world_hydro.js:462)
+The other 32 gates of these 3 lines are NOT run either (the hold is per line). In the per-gate table they read NO VERDICT (no GATE line): never a pass.
+A list that splits AUDIOENG, ROLLANIM and HYDRO out of their lines lets W9 run the other 32 at once.
+Read and found NOT timing (they run): DMGINTEGRITY (break cost in us: printed only), ARMLOAD / SIMWORKER-PAGE / TAXICLEAR / DMGWIND (times printed only), BOOT (step ms from a fake clock, adv(3000)), IMPHOLD (scheduled ms, fixed values), GARAGEFIRST (source text checks on the slice). No gate in the list opens a browser (their modules, 3 levels of require, were read).

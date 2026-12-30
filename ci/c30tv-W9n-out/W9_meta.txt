@@ -1,0 +1,6 @@
+id: c30tv-W9n (from * A0 REDS, the 30 Dec catch-up count on TV2b)
+ref: b68e406b75b7abaf1c4a1d6cf58599535f7fe542 (claude/ci/c30tv-9n), fresh detached worktree, HEAD b68e406b75b7abaf1c4a1d6cf58599535f7fe542, tree not edited
+start UTC: 2026-12-30T00:24:06Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, alone
+command: the lines of ci/c30tv/c30tv-W9n.txt as bash ci/c30tv/run.sh 9n "$PWD/out-c30tv-9n" runs them, but lines 12, 13, 14 HELD (HELD.txt); then START=17 bash ci/c30tv/run.sh 9n "$PWD/out-c30tv-9n" for the per-gate table (its START path skips every line)
