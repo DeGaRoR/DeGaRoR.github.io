@@ -25433,7 +25433,7 @@
   // the 2 <-> 3 switches round 29.5 ms of work, not a 1 / 3 straddle of 16.7). =2 makes it a CONSTANT 3: a held picture's last pass goes
   // out ALONE at the NEXT DRAWN callback (evenHead2), so it leaves with that callback's task and lands at +50 ms; the next picture's work
   // then runs in its OWN task (a MessageChannel message, evenRest2), never in the callback, whose canvas would leave only at the end of that
-  // work. A picture whose scene pass ends past the drawn refresh's deadline less EVEN_MARGIN_MS goes out at once, as today - it lands
+  // work. A picture whose scene pass ends past the drawn refresh's deadline PLUS EVEN2_PAST_MS goes out at once, as today - it lands
   // after 3 refreshes by itself up to ~46 ms. THE HOLD MODE (evenHoldMode, A0): holding costs a light picture one refresh for nothing, so
   // =2 holds only while the game is near the edge - ON when EVEN2_ON_N or more of the last EVEN2_WIN pictures had work (callback to the
   // frame's end) over EVEN2_ON_MS, OFF again only after EVEN2_OFF_RUN pictures in a row under EVEN2_OFF_MS; each change is one uneven gap,
@@ -25445,6 +25445,7 @@
   const EVEN2 = EVENPRES && /[?&]evenpres=2(&|$)/.test(window.location.search || '');
   const EVEN_STALE_MS = 100, EVEN_LEAD = 3, EVEN_MARGIN_MS = 4;   // (the first 3 keepable frames of a run present at once)
   const EVEN2_ON_MS = 28.5, EVEN2_ON_N = 2, EVEN2_WIN = 60, EVEN2_OFF_MS = 27, EVEN2_OFF_RUN = 300;
+  const EVEN2_PAST_MS = 4;   // =2 holds a picture whose scene pass ends up to 4 ms PAST the drawn refresh (A0 30 Dec): the edge is held whole - its callback comes right after the task, the last pass alone lands at +50; past it nothing reaches +33 any more and it goes out at once
   const EVK = { run: 0 };
   const EV2 = { hold: false, win: [], over: 0, run: 0, q: null, ch: null };
   function evenMayKeep(s) { return !!(s.on && s.pace && s.aa && !s.garage && !s.paused && !s.photo && !s.hold && !s.hidden); }
@@ -25957,7 +25958,7 @@
       else if (aa) {
         // WS-847: keep is a deadline - aa_resolve.js keeps the picture only if its scene pass ended before it, else presents at once.
         // Handed by aa.keepNext (the next render() alone takes it), so the call below stays GATE AA's one default-framebuffer render
-        const keepBy = evenKept ? PACE.keepUntil(EVEN_MARGIN_MS) : 0;
+        const keepU = evenKept ? PACE.keepUntil(EVEN_MARGIN_MS) : 0, keepBy = keepU && EVEN2 ? keepU + EVEN_MARGIN_MS + EVEN2_PAST_MS : keepU;   // (=2: P.due + EVEN2_PAST_MS; =1: P.due - EVEN_MARGIN_MS)
         if (keepBy) aa.keepNext(keepBy);
         const r = aa.render(inGarage && !introAt ? garageScene() : scene, camera);
         framePresented = r !== 'held'; if (evenKept && r !== 'kept' && r !== 'held') PRES.now++; evenKept = r === 'kept';
