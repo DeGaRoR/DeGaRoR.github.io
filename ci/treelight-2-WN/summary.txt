@@ -41,3 +41,8 @@ COVER     FAIL    55.3 s
 == list B (commands_b.txt) start 14:59:51, same worktree, HEAD b945ee431b4f8f614bf4fb17e12e720e71f73731
 == line 8 start 14:59:54: sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js && grep -q "10800_000" tools/run_gates_long.js && echo "run_gates_long.js made (10800
    line 8 exit 0 15:00:04 wall 10 s, peak RSS one process 0 MB, all processes 0 MB (ps every 10 s)
+== line 9 start 15:00:06: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 9 exit 0 15:25:59 wall 1553 s, peak RSS one process 8828 MB, all processes 8828 MB (ps every 10 s)
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS  1549.9 s
