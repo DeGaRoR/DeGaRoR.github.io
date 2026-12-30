@@ -1,0 +1,468 @@
+=== FRAMECOST ===
+GATE FRAMECOST
+  ok   S3 source: a side hangar is HOME's build - merged by material, its coarse rung and LOD (shedNodeAt), ~ the club shed's draws each
+  ok   S3 source: at most two side sheds, never HOME's twice
+  ok   S3 source: a shed is built again only when its place, dims, shell or dress change (nothing per frame)
+  ok   S3 source: nothing of it runs in the frame loop
+  ok   S3 source: no resident is drawn by the world's sheds (shut doors: premResidentsDrawn is FLEET-PROPS' to call)
+  ok   cub: the page booted, rolled out and rendered its views  (garage 219.3 s, roll-out 52.8 s, total 329.3 s wall; 357 programs; page errors 1)
+       memory after the roll-out (MiB, reported): {"heapUsed":937,"arrayBuffers":3592.6,"external":3659.9,"rss":5077.1}; at the end {"heapUsed":947.4,"arrayBuffers":3601.2,"external":3668.5,"rss":5089.5}
+  ok   cub: the aeroplane's shadow drawn in the craft-shadow window (G3110)  (craft 3 of 7 shadow draws a frame, map drawn every frame; fold {"from":123,"to":2,"verts":888462,"skip":{"depth":1,"hidden":2}})
+       reads (reported): garage 1666 fetches 245.5 MiB, 307 images 56.6 MiB, canvas drawImage 670 / getImageData 613 (628.0 MiB); roll-out 0 fetches 0.0 MiB, 0 images 0.0 MiB, canvas drawImage 7 / getImageData 6 (7.6 MiB)
+       KTX2 (reported): ground packs 3 KTX2 (94 planes transcoded, 0 lent, 22.5 MiB) / 0 raw; fallbacks 0; target format 36492, 896 worker messages
+       crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  ok   cub: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 195.4 m off)
+  info cub stand: the aeroplane draws 156 main + 0 shadow + 0 other (1 skinned), 105 materials, 11 programs, 291 meshes
+  info cub taxi: the aeroplane draws 156 main + 0 shadow + 0 other (1 skinned), 105 materials, 11 programs, 291 meshes
+  ok   cub: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+  ok   cub: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+  ok   cub: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+  ok   cub: the shed glass's transmission target (three's: drawing-buffer size, 4x, half float, mipmapped) is freed when the flight shows and holds no storage in flight (TRANS-FREE)  ({"seen":1,"freed":1,"px":45000,"err":null,"liveInFlight":false})
+  ok   cub: no script, timer or frame of the page threw
+  ok   cub: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+  ok   cub: the forest bake's sheet reads answer a real GPU's stats (3080, 21 Dec 2026 / 1060, 19 Dec 2026 logs: cover 0.04935, mean 67.4); the one planted EMPTY sheet is judged EMPTY and baked again once, GOOD on its retry  (37 reads, 36 answered, 1 planted (of 1), 1 judged EMPTY, 0 bad on a retry)
+  ok   cessna: the page booted, rolled out and rendered its views  (garage 243.2 s, roll-out 77.1 s, total 340.1 s wall; 358 programs; page errors 0)
+       memory after the roll-out (MiB, reported): {"heapUsed":1005.5,"arrayBuffers":3610.5,"external":3677.8,"rss":5278.9}; at the end {"heapUsed":1014.8,"arrayBuffers":3619.2,"external":3686.5,"rss":5306.2}
+  ok   cessna: the aeroplane's shadow drawn in the craft-shadow window (G3110)  (craft 3 of 7 shadow draws a frame, map drawn every frame; fold {"from":129,"to":2,"verts":1094667,"skip":{"depth":1,"hidden":2}})
+       reads (reported): garage 1671 fetches 250.1 MiB, 312 images 56.7 MiB, canvas drawImage 681 / getImageData 618 (648.0 MiB); roll-out 0 fetches 0.0 MiB, 0 images 0.0 MiB, canvas drawImage 7 / getImageData 6 (7.5 MiB)
+       KTX2 (reported): ground packs 3 KTX2 (94 planes transcoded, 0 lent, 22.5 MiB) / 0 raw; fallbacks 0; target format 36492, 904 worker messages
+       crew (reported, AS6): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
+  ok   cessna: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 195.7 m off)
+  info cessna stand: the aeroplane draws 160 main + 0 shadow + 0 other (7 skinned), 107 materials, 11 programs, 318 meshes
+  info cessna taxi: the aeroplane draws 160 main + 0 shadow + 0 other (7 skinned), 107 materials, 11 programs, 318 meshes
+  ok   cessna: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+  ok   cessna: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+  ok   cessna: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+  ok   cessna: the shed glass's transmission target (three's: drawing-buffer size, 4x, half float, mipmapped) is freed when the flight shows and holds no storage in flight (TRANS-FREE)  ({"seen":1,"freed":1,"px":45000,"err":null,"liveInFlight":false})
+  ok   cessna: no script, timer or frame of the page threw
+  ok   cessna: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+  ok   cessna: the forest bake's sheet reads answer a real GPU's stats (3080, 21 Dec 2026 / 1060, 19 Dec 2026 logs: cover 0.04935, mean 67.4); none planted, none EMPTY  (36 reads, 36 answered, 0 planted (of 0), 0 judged EMPTY, 0 bad on a retry)
+  ok   the planted EMPTY sheet was baked again: the Cub reads 1 sheet more than the Cessna (the same forest, none planted there)  (cub 37 reads, cessna 36)
+  ok   SELF-TEST a_onBeforeRender_x100 turns the gate red  (14 counters: cb.onBeforeRender 8 -> 108)
+  ok   SELF-TEST b_uniformPerFrame_x1095 turns the gate red  (17 counters: bytes.uniforms 326414 -> 330594; gl.uniform1f 479 -> 523.5; gl.uniform3f 131 -> 261)
+  ok   SELF-TEST c_matrixAutoUpdate_x18369 turns the gate red  (18 counters: three.updateMatrix 3170 -> 3594)
+  ok   SELF-TEST d_foldUndone_x2 turns the gate red  (2 counters: draws 3 -> 105; draws.own 1 -> 103)
+  cub · stand · per frame: counter, baseline, now
+    stand/bytes.bufferSubData                         19072      15296  down
+    stand/bytes.texSubImage2D                        124992      66332  down
+    stand/bytes.uniforms                             414928     326414  down
+    stand/cb.onAfterRender                                2          5  ALLOW
+    stand/cb.onBeforeRender                               4          8  ALLOW
+    stand/draws.main                                   1034        849  down
+    stand/draws.other                                    17         27  ALLOW
+    stand/draws.total                                  1097        899  down
+    stand/gl.bindTexture                                745        666  down
+    stand/gl.bindVertexArray                           1079        877  down
+    stand/gl.bufferSubData                               13         13  
+    stand/gl.calls                                   9033.5     7550.5  down
+    stand/gl.texSubImage2D                               71         47  down
+    stand/gl.uniform1f                                  498        479  down
+    stand/gl.uniform1fv                                  24          6  down
+    stand/gl.uniform1i                                    2          2  
+    stand/gl.uniform2f                                  130        127  down
+    stand/gl.uniform3f                                  128        131  ALLOW
+    stand/gl.uniform4f                                  193        158  down
+    stand/gl.uniform4fv                                2268       1723  down
+    stand/gl.uniformMatrix3fv                           140         75  down
+    stand/gl.uniformMatrix4fv                          1222        969  down
+    stand/gl.useProgram                                 169      169.5  
+    stand/grow.texSubImage2D                      104597104   15418520  down
+    stand/programs                                       96       97.5  
+    stand/three.frustumTests                           1336       1116  down
+    stand/three.renders                                  18         22  ALLOW
+    stand/three.updateMatrix                           4277       3170  down
+    stand/three.updateMatrixWorld                   10269.5     2692.5  down
+    stand/tris.main                                22692000   14843301  down
+    stand/tris.other                                     34         54  ALLOW
+    stand/world.grHeight                                  2          0  
+    stand/world.terrainH                              137.5       60.5  down
+  cub · taxi (263.5, 727.6, 0.716, route 195.4 m off) · per frame: counter, baseline, now
+    taxi/bytes.bufferSubData                          19072      15232  down
+    taxi/bytes.texSubImage2D                         129852      79028  down
+    taxi/bytes.uniforms                              451352     325704  down
+    taxi/cb.onAfterRender                                 2          5  ALLOW
+    taxi/cb.onBeforeRender                                4          8  ALLOW
+    taxi/draws.main                                    1135        848  down
+    taxi/draws.other                                     16         27  ALLOW
+    taxi/draws.total                                   1173        897  down
+    taxi/gl.bindFramebuffer                              25         29  ALLOW
+    taxi/gl.bindTexture                                 925        624  down
+    taxi/gl.bindVertexArray                            1161        886  down
+    taxi/gl.bufferSubData                                13         13  
+    taxi/gl.calls                                     10255       7414  down
+    taxi/gl.texSubImage2D                                87         64  down
+    taxi/gl.uniform1f                                   637        441  down
+    taxi/gl.uniform1fv                                   24          6  down
+    taxi/gl.uniform1i                                     4          4  
+    taxi/gl.uniform2f                                   187        123  down
+    taxi/gl.uniform3f                                   138        119  down
+    taxi/gl.uniform4f                                   194        158  down
+    taxi/gl.uniform4fv                                 2386       1703  down
+    taxi/gl.uniformMatrix3fv                            325         50  down
+    taxi/gl.uniformMatrix4fv                           1377       1049  down
+    taxi/gl.useProgram                                168.5      147.5  down
+    taxi/grow.texSubImage2D                        94360952   48831600  down
+    taxi/programs                                      80.5       78.5  
+    taxi/three.frustumTests                            1376       1135  down
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/three.updateMatrix                            4294       3184  down
+    taxi/three.updateMatrixWorld                    10349.5     8818.5  down
+    taxi/tris.main                                 21913010   12964426  down
+    taxi/tris.other                                      32         54  ALLOW
+    taxi/world.grHeight                                   0        938  ALLOW
+    taxi/world.terrainH                               141.5         64  down
+  cub · craftsh · per frame: counter, baseline, now
+    craftsh/draws                                        94          3  down
+    craftsh/draws.fold                                    4          2  
+    craftsh/draws.own                                    90          1  down
+    craftsh/owner.aircraft / instrument panel / gauge faces          0          1  
+    craftsh/owner.aircraft / instrument panel / label tapes          2          0  
+    craftsh/owner.aircraft / lights / reflector cup and socket          2          0  
+    craftsh/owner.aircraft / model / body groups          2          0  
+    craftsh/owner.aircraft / skin / cabin liner (fabric)          2          0  
+    craftsh/owner.aircraft / skin / structure (fabric) + scuff         18          0  down
+    craftsh/owner.aircraft / skin / surface (bareAlu) + scuff         16          0  down
+    craftsh/owner.aircraft / skin / surface (rubber) + scuff          6          0  down
+    craftsh/owner.aircraft / skin / surface (steelTube) + scuff         40          0  down
+    craftsh/owner.aircraft / skin / surface (trim) + scuff          2          0  
+    craftsh/owner.shadow fold                             4          2  
+    craftsh/pass.sunNear:0                               47          3  down
+    craftsh/pass.sunNear:1                               47          0  down
+  cub · boot steps: counter, baseline, now
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:aircraft/world.grHeight                 502        542  ALLOW
+    boot/garage:aircraft/world.terrainH                2948       3136  ALLOW
+    boot/garage:bake/gl.calls                          1716       1319  down
+    boot/garage:bake/links                              109         73  down
+    boot/garage:compile/bytes.uniforms               990844    1024952  ALLOW
+    boot/garage:compile/draws.total                    6367       6636  ALLOW
+    boot/garage:compile/gl.calls                      38428      38664  
+    boot/garage:compile/links                            85          1  down
+    boot/garage:compile/three.frustumTests            11006      11231  ALLOW
+    boot/garage:compile/three.updateMatrixWorld       16947      21837  ALLOW
+    boot/garage:craft/bytes.uniforms                 199112     193848  down
+    boot/garage:craft/gl.calls                         2603       2613  
+    boot/garage:craft/links                               2          5  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         64151      11208  down
+    boot/garage:craft/world.terrainH                     15         27  ALLOW
+    boot/garage:editor/bytes.uniforms                 32304      32664  ALLOW
+    boot/garage:editor/gl.calls                        2483       2522  ALLOW
+    boot/garage:firstFrame/draws.total                 4098       3957  down
+    boot/garage:firstFrame/gl.calls                   41889      41459  down
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:firstFrame/world.terrainH                 3          0  down
+    boot/garage:frames/bytes.bufferData           644518056  503524852  down
+    boot/garage:frames/bytes.uniforms               2703612    2601168  down
+    boot/garage:frames/draws.total                     8981       7837  down
+    boot/garage:frames/gl.calls                      136307     129492  down
+    boot/garage:frames/links                              7          8  
+    boot/garage:frames/three.frustumTests              9224       7950  down
+    boot/garage:frames/three.updateMatrixWorld       220745      32196  down
+    boot/garage:frames/world.grHeight                 44822      47524  ALLOW
+    boot/garage:frames/world.terrainH                104344      78331  down
+    boot/garage:garage/gl.calls                        2080       2086  
+    boot/garage:garage/links                              2          2  
+    boot/garage:hangars/gl.calls                          0        244  ALLOW
+    boot/garage:images/bytes.uniforms                   128       6016  ALLOW
+    boot/garage:images/draws.total                        2         48  ALLOW
+    boot/garage:images/gl.calls                          54        258  ALLOW
+    boot/garage:images/three.updateMatrixWorld          262        465  ALLOW
+    boot/garage:images/world.grHeight                    13         82  ALLOW
+    boot/garage:images/world.terrainH                    26         93  ALLOW
+    boot/garage:landing/draws.total                   12291      11871  down
+    boot/garage:landing/gl.calls                      55649      55031  down
+    boot/garage:landing/links                             1          0  
+    boot/garage:landing/three.updateMatrixWorld        8669       8088  down
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/bytes.uniforms                    0      22660  ALLOW
+    boot/garage:parking/draws.total                       0        131  ALLOW
+    boot/garage:parking/gl.calls                          0       1173  ALLOW
+    boot/garage:parking/three.frustumTests                0        128  ALLOW
+    boot/garage:parking/three.updateMatrixWorld        2846       3401  ALLOW
+    boot/garage:recheck/bytes.uniforms                14084      15052  ALLOW
+    boot/garage:recheck/draws.total                    1512       1561  ALLOW
+    boot/garage:recheck/gl.calls                       6548       6781  ALLOW
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:ring/bytes.uniforms                   32240      65116  ALLOW
+    boot/garage:ring/draws.total                        240        480  ALLOW
+    boot/garage:ring/gl.calls                          1005       2062  ALLOW
+    boot/garage:ring/three.frustumTests                 225        448  ALLOW
+    boot/garage:ring/three.updateMatrixWorld           6646      12013  ALLOW
+    boot/garage:ring/world.grHeight                  596577     781134  ALLOW
+    boot/garage:ring/world.terrainH                  948144     986554  ALLOW
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2805  down
+    boot/garage:scripts/world.terrainH                 2949       3137  ALLOW
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:settle/bytes.bufferData            18896680   31387260  ALLOW
+    boot/garage:settle/bytes.uniforms                555916    1952148  ALLOW
+    boot/garage:settle/draws.total                     6385      16742  ALLOW
+    boot/garage:settle/gl.calls                       40211     112730  ALLOW
+    boot/garage:settle/links                             25         22  down
+    boot/garage:settle/three.frustumTests               268        348  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        35814      65327  ALLOW
+    boot/garage:settle/world.grHeight               9117481   10891957  ALLOW
+    boot/garage:settle/world.terrainH               8197637    7999114  down
+    boot/garage:snapshot/gl.calls                       992        926  down
+    boot/garage:snapshot/links                           86         80  down
+    boot/garage:snapshot/three.updateMatrixWorld      67946       3436  down
+    boot/garage:spec/draws.total                        646        656  ALLOW
+    boot/garage:spec/gl.calls                         20602      20367  down
+    boot/garage:spec/links                              141         91  down
+    boot/garage:spec/three.updateMatrixWorld         181334      34114  down
+    boot/garage:spec/world.grHeight                    2714       2810  ALLOW
+    boot/garage:spec/world.terrainH                    2963       3163  ALLOW
+    boot/garage:town/bytes.uniforms                   32156          0  down
+    boot/garage:town/draws.total                        238          0  down
+    boot/garage:town/gl.calls                          1982        911  down
+    boot/garage:town/links                               58         62  ALLOW
+    boot/garage:town/three.frustumTests                 223          0  down
+    boot/garage:town/three.updateMatrixWorld           6764       7639  ALLOW
+    boot/garage:town/world.grHeight                  134696     375294  ALLOW
+    boot/garage:town/world.terrainH                  125613     343435  ALLOW
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3744       3647  down
+    boot/garage:world/bytes.bufferData            581917150  414356292  down
+    boot/garage:world/bytes.uniforms                2063024    1238204  down
+    boot/garage:world/draws.total                     13392       8927  down
+    boot/garage:world/gl.calls                       169866     118718  down
+    boot/garage:world/links                              17         19  
+    boot/garage:world/three.frustumTests              12079       7310  down
+    boot/garage:world/three.updateMatrixWorld        106510      99489  down
+    boot/garage:world/world.grHeight               13366697   20587162  ALLOW
+    boot/garage:world/world.terrainH                4736748    9143172  ALLOW
+    boot/garage:worldCompile/bytes.uniforms            4224        128  down
+    boot/garage:worldCompile/draws.total                 48          2  down
+    boot/garage:worldCompile/gl.calls                   279         94  down
+    boot/garage:worldCompile/links                        4          3  
+    boot/garage:worldCompile/three.updateMatrixWorld        464        264  down
+    boot/garage:worldCompile/world.terrainH              27         21  down
+    boot/rollout:click/bytes.bufferData              147664   22101344  ALLOW
+    boot/rollout:click/bytes.uniforms             346359820  357645248  ALLOW
+    boot/rollout:click/draws.total                   950164     968042  ALLOW
+    boot/rollout:click/gl.calls                     6502669    6803213  ALLOW
+    boot/rollout:click/links                              3          3  
+    boot/rollout:click/three.frustumTests            253333     256480  ALLOW
+    boot/rollout:click/three.updateMatrixWorld      1916297    1950362  ALLOW
+    boot/rollout:click/world.grHeight                  2625       2749  ALLOW
+    boot/rollout:click/world.terrainH                  5743       5368  down
+    boot/rollout:landing/bytes.uniforms               11104          0  down
+    boot/rollout:landing/draws.total                     90          0  down
+    boot/rollout:landing/gl.calls                      1162          0  down
+    boot/rollout:landing/three.frustumTests              40          0  down
+    boot/rollout:landing/three.updateMatrixWorld       1844          0  down
+    boot/rollout:landing/world.grHeight              132212          0  down
+    boot/rollout:landing/world.terrainH              219757          0  down
+    boot/rollout:restore/gl.calls                       116          0  down
+  cessna · stand · per frame: counter, baseline, now
+    stand/bytes.bufferSubData                         19072      15296  down
+    stand/bytes.texSubImage2D                        131392      81468  down
+    stand/bytes.uniforms                             439396     343780  down
+    stand/cb.onAfterRender                                2         11  ALLOW
+    stand/cb.onBeforeRender                               4         14  ALLOW
+    stand/draws.main                                   1065        854  down
+    stand/draws.other                                    17         27  ALLOW
+    stand/draws.total                                  1105        904  down
+    stand/gl.bindTexture                                770        677  down
+    stand/gl.bindVertexArray                           1087        882  down
+    stand/gl.bufferSubData                               13         13  
+    stand/gl.calls                                     9449       7767  down
+    stand/gl.texSubImage2D                               72         48  down
+    stand/gl.uniform1f                                  538        494  down
+    stand/gl.uniform1fv                                  24          6  down
+    stand/gl.uniform1i                                    2          2  
+    stand/gl.uniform2f                                  140        132  down
+    stand/gl.uniform4f                                  208        174  down
+    stand/gl.uniform4fv                                2414       1837  down
+    stand/gl.uniformMatrix3fv                           164         79  down
+    stand/gl.uniformMatrix4fv                          1254        986  down
+    stand/gl.useProgram                               176.5      172.5  down
+    stand/grow.texSubImage2D                      105152112   18594552  down
+    stand/programs                                     99.5       97.5  
+    stand/three.frustumTests                           1335       1113  down
+    stand/three.renders                                  18         22  ALLOW
+    stand/three.updateMatrix                           5653       4544  down
+    stand/three.updateMatrixWorld                   10851.5     3265.5  down
+    stand/tris.main                                22822489   14939827  down
+    stand/tris.other                                     34         54  ALLOW
+    stand/world.terrainH                              137.5         60  down
+  cessna · taxi (263.5, 727.6, 0.716, route 195.7 m off) · per frame: counter, baseline, now
+    taxi/bytes.bufferSubData                          19072      15232  down
+    taxi/bytes.texSubImage2D                         136252      85428  down
+    taxi/bytes.uniforms                              475910     342984  down
+    taxi/cb.onAfterRender                                 2         11  ALLOW
+    taxi/cb.onBeforeRender                                4         14  ALLOW
+    taxi/draws.main                                    1164        854  down
+    taxi/draws.other                                     16         27  ALLOW
+    taxi/draws.total                                   1202        903  down
+    taxi/gl.bindFramebuffer                              25         29  ALLOW
+    taxi/gl.bindTexture                                 942        626  down
+    taxi/gl.bindVertexArray                            1190        892  down
+    taxi/gl.bufferSubData                                13         13  
+    taxi/gl.calls                                   10661.5       7668  down
+    taxi/gl.texSubImage2D                                88         65  down
+    taxi/gl.uniform1f                                   671      450.5  down
+    taxi/gl.uniform1fv                                   24          6  down
+    taxi/gl.uniform1i                                     4          4  
+    taxi/gl.uniform2f                                   197        128  down
+    taxi/gl.uniform3f                                   140        117  down
+    taxi/gl.uniform4f                                   209        174  down
+    taxi/gl.uniform4fv                                 2528       1813  down
+    taxi/gl.uniformMatrix3fv                            352         52  down
+    taxi/gl.uniformMatrix4fv                           1441       1062  down
+    taxi/gl.useProgram                                175.5      148.5  down
+    taxi/grow.texSubImage2D                        94918776   57321872  down
+    taxi/programs                                      84.5       78.5  down
+    taxi/three.frustumTests                            1382       1137  down
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/three.updateMatrix                            5670       4558  down
+    taxi/three.updateMatrixWorld                    10930.5       3389  down
+    taxi/tris.main                                 22040785   13063622  down
+    taxi/tris.other                                      32         54  ALLOW
+    taxi/world.grHeight                                   0     2428.5  ALLOW
+    taxi/world.terrainH                               141.5        868  ALLOW
+  cessna · craftsh · per frame: counter, baseline, now
+    craftsh/draws                                        90          3  down
+    craftsh/draws.fold                                    6          2  down
+    craftsh/draws.own                                    84          1  down
+    craftsh/owner.aircraft / instrument panel / gauge faces          0          1  
+    craftsh/owner.aircraft / instrument panel / label tapes          2          0  
+    craftsh/owner.aircraft / lights / reflector cup and socket          2          0  
+    craftsh/owner.aircraft / model / body groups          2          0  
+    craftsh/owner.aircraft / skin / structure (alclad) + scuff         16          0  down
+    craftsh/owner.aircraft / skin / surface (alclad) + scuff          4          0  down
+    craftsh/owner.aircraft / skin / surface (bareAlu) + scuff         14          0  down
+    craftsh/owner.aircraft / skin / surface (rubber) + scuff          2          0  
+    craftsh/owner.aircraft / skin / surface (steelTube) + scuff         36          0  down
+    craftsh/owner.aircraft / skin / surface (trim) + scuff          6          0  down
+    craftsh/owner.shadow fold                             6          2  down
+    craftsh/pass.sunNear:0                               45          3  down
+    craftsh/pass.sunNear:1                               45          0  down
+  cessna · boot steps: counter, baseline, now
+    boot/garage:aircraft/gl.calls                         0          0  
+    boot/garage:aircraft/world.grHeight                 522        563  ALLOW
+    boot/garage:aircraft/world.terrainH                2968       3156  ALLOW
+    boot/garage:bake/gl.calls                          1793       1341  down
+    boot/garage:bake/links                              116         75  down
+    boot/garage:compile/bytes.uniforms               990844    1023700  ALLOW
+    boot/garage:compile/draws.total                    6367       6634  ALLOW
+    boot/garage:compile/gl.calls                      38588      38692  
+    boot/garage:compile/links                            92          1  down
+    boot/garage:compile/three.frustumTests            11006      11231  ALLOW
+    boot/garage:compile/three.updateMatrixWorld       19712      25311  ALLOW
+    boot/garage:craft/bytes.uniforms                 218232     212340  down
+    boot/garage:craft/gl.calls                         2816       2845  ALLOW
+    boot/garage:craft/links                               2          5  ALLOW
+    boot/garage:craft/three.updateMatrixWorld         66034      14143  down
+    boot/garage:craft/world.terrainH                     15         27  ALLOW
+    boot/garage:editor/bytes.uniforms                 32304      32664  ALLOW
+    boot/garage:editor/gl.calls                        2483       2522  ALLOW
+    boot/garage:firstFrame/bytes.uniforms            729640     718076  down
+    boot/garage:firstFrame/gl.calls                   49052      48471  down
+    boot/garage:firstFrame/world.grHeight                 5          0  down
+    boot/garage:firstFrame/world.terrainH                 3          0  down
+    boot/garage:frames/bytes.bufferData           647250312  506544610  down
+    boot/garage:frames/bytes.uniforms               2876060    2709412  down
+    boot/garage:frames/draws.total                     9453       8042  down
+    boot/garage:frames/gl.calls                      140836     131640  down
+    boot/garage:frames/links                              7          8  
+    boot/garage:frames/three.frustumTests              9224       8002  down
+    boot/garage:frames/three.updateMatrixWorld       222899      34060  down
+    boot/garage:frames/world.grHeight                 44334      49797  ALLOW
+    boot/garage:frames/world.terrainH                101079      79384  down
+    boot/garage:garage/gl.calls                        2080       2086  
+    boot/garage:garage/links                              2          2  
+    boot/garage:hangars/gl.calls                          0        244  ALLOW
+    boot/garage:images/gl.calls                          44         44  
+    boot/garage:images/world.grHeight                    13        107  ALLOW
+    boot/garage:images/world.terrainH                    26        117  ALLOW
+    boot/garage:landing/gl.calls                      63198      63161  
+    boot/garage:landing/world.grHeight                    5          1  down
+    boot/garage:parked/gl.calls                           0          0  
+    boot/garage:parking/gl.calls                          0          0  
+    boot/garage:parking/three.updateMatrixWorld        2034       1695  down
+    boot/garage:recheck/gl.calls                       6838       6845  
+    boot/garage:restore/gl.calls                          0          0  
+    boot/garage:ring/bytes.uniforms                       0      32516  ALLOW
+    boot/garage:ring/draws.total                          0        239  ALLOW
+    boot/garage:ring/gl.calls                             0       1018  ALLOW
+    boot/garage:ring/three.frustumTests                   0        223  ALLOW
+    boot/garage:ring/three.updateMatrixWorld              0       5977  ALLOW
+    boot/garage:ring/world.grHeight                  593865     778164  ALLOW
+    boot/garage:ring/world.terrainH                  945196     983418  ALLOW
+    boot/garage:scripts/gl.calls                         39         39  
+    boot/garage:scripts/world.grHeight                41574       2805  down
+    boot/garage:scripts/world.terrainH                 2949       3137  ALLOW
+    boot/garage:seed/gl.calls                             0          0  
+    boot/garage:settle/bytes.bufferData            18896680   31387260  ALLOW
+    boot/garage:settle/bytes.uniforms                555916    1907364  ALLOW
+    boot/garage:settle/draws.total                     6385      16366  ALLOW
+    boot/garage:settle/gl.calls                       40211     110397  ALLOW
+    boot/garage:settle/links                             25         22  down
+    boot/garage:settle/three.frustumTests               268        348  ALLOW
+    boot/garage:settle/three.updateMatrixWorld        37089      64099  ALLOW
+    boot/garage:settle/world.grHeight               9117484   10891536  ALLOW
+    boot/garage:settle/world.terrainH               8197637    7998610  down
+    boot/garage:snapshot/gl.calls                       981        915  down
+    boot/garage:snapshot/links                           85         79  down
+    boot/garage:snapshot/three.updateMatrixWorld      89788       4731  down
+    boot/garage:spec/bytes.uniforms                  628164     604148  down
+    boot/garage:spec/gl.calls                         22822      21641  down
+    boot/garage:spec/links                              156         91  down
+    boot/garage:spec/three.updateMatrixWorld         201771      42982  down
+    boot/garage:spec/world.grHeight                    2734       2831  ALLOW
+    boot/garage:spec/world.terrainH                    2983       3183  ALLOW
+    boot/garage:town/bytes.uniforms                   32156          0  down
+    boot/garage:town/draws.total                        238          0  down
+    boot/garage:town/gl.calls                          1982        911  down
+    boot/garage:town/links                               58         62  ALLOW
+    boot/garage:town/three.frustumTests                 223          0  down
+    boot/garage:town/three.updateMatrixWorld          11320      11939  ALLOW
+    boot/garage:town/world.grHeight                  134696     375294  ALLOW
+    boot/garage:town/world.terrainH                  125613     343435  ALLOW
+    boot/garage:treeBins/gl.calls                         0          0  
+    boot/garage:trees/gl.calls                            0          0  
+    boot/garage:upload/gl.calls                        3745       3653  down
+    boot/garage:world/bytes.bufferData            581917150  414356292  down
+    boot/garage:world/bytes.uniforms                2063024    1238204  down
+    boot/garage:world/draws.total                     13392       8927  down
+    boot/garage:world/gl.calls                       169866     118718  down
+    boot/garage:world/links                              17         19  
+    boot/garage:world/three.frustumTests              12079       7310  down
+    boot/garage:world/three.updateMatrixWorld        128523     121896  down
+    boot/garage:world/world.grHeight               13366697   20587162  ALLOW
+    boot/garage:world/world.terrainH                4736748    9143172  ALLOW
+    boot/garage:worldCompile/bytes.uniforms            4224       6016  ALLOW
+    boot/garage:worldCompile/gl.calls                   268        283  ALLOW
+    boot/garage:worldCompile/links                        3          2  
+    boot/garage:worldCompile/world.terrainH              27         22  down
+    boot/rollout:click/bytes.bufferData              147664   27192508  ALLOW
+    boot/rollout:click/bytes.uniforms             386614648  360634856  down
+    boot/rollout:click/draws.total                  1072073     998187  down
+    boot/rollout:click/gl.calls                     7325132    6854254  down
+    boot/rollout:click/links                              3          3  
+    boot/rollout:click/three.frustumTests            258783     255711  down
+    boot/rollout:click/three.updateMatrixWorld      2524962    2497564  down
+    boot/rollout:click/world.grHeight                  2643       2798  ALLOW
+    boot/rollout:click/world.terrainH                  5811       5377  down
+    boot/rollout:landing/bytes.uniforms               11104          0  down
+    boot/rollout:landing/draws.total                     90          0  down
+    boot/rollout:landing/gl.calls                      1162          0  down
+    boot/rollout:landing/three.frustumTests              40          0  down
+    boot/rollout:landing/three.updateMatrixWorld       2425          0  down
+    boot/rollout:landing/world.grHeight              131944          0  down
+    boot/rollout:landing/world.terrainH              219600          0  down
+    boot/rollout:restore/gl.calls                       116          0  down
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  ratchet down: 220 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
+  ALLOWED: 125 rises admitted by the ALLOW list
+  wall 340.4 s
+GATE FRAMECOST: PASS
+
+──────── summary ────────
+FRAMECOST PASS   340.4 s
+total            340.4 s
+
+BATTERY: PASS

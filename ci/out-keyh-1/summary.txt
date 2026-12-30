@@ -14,3 +14,12 @@ FLIGHTREC PASS     1.4 s
 GATE ASSETS: PASS
 ASSETS    PASS    22.5 s
 == line 6 start 01:58:28: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   line 6 exit 0 02:04:09
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   340.4 s
+== line 7 start 02:04:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CARDS
+   line 7 exit 0 02:04:12
+GATE CARDS: PASS
+CARDS     PASS     3.0 s
+== line 8 start 02:04:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
