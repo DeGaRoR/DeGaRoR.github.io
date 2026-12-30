@@ -1,0 +1,25 @@
+=== PBLUR ===
+NO BLUR BEHIND THE BUTTONS ON THE TWO LIGHTEST PRESETS AND THE PHONE (WS-823)
+  ok     1 style.css: html.noblur takes the buttons' backdrop blur off, after and over the button rule
+           {"b":23353,"n":23987,"ok":true}
+  ok     2 the class by address: laptop / potato / the phone without blur, gamer / current with it, ?pblur=1 / 0 over the preset
+           [{"q":"gfx=laptop","want":true,"got":true,"preset":"laptop"},{"q":"gfx=potato","want":true,"got":true,"preset":"potato"},{"q":"profile=phone","want":true,"got":true,"preset":"laptop"},{"q":"gfx=gamer","want":false,"got":false,"preset":"gamer"},{"q":"gfx=current","want":false,"got":false,"preset":"current"},{"q":"gfx=laptop&pblur=1","want":false,"got":false,"preset":"laptop"},{"q":"gfx=gamer&pblur=0","want":true,"got":true,"preset":"gamer"}]
+  ok     3 live: the menu's preset to laptop takes the blur off, back to gamer brings it back
+           {"gamer":false,"laptop":true,"back":false}
+SELFTEST: one mutant per rule, each red on its own row, none inert
+  ok     selftest a: the CSS rule gone is red (row 1)
+           {"b":23353,"n":-1,"ok":false}
+  ok     selftest b: laptop out of the list is red (row 2)
+           row 2 read [{"q":"gfx=laptop","want":true,"got":false,"preset":"laptop"},{"q":"gfx=potato","want":true,"got":true,"preset":"potato"},{"q":"profile=phone","want":true,"got":true,"preset":"laptop"},{"q":"gfx=gamer","want":false,"got":false,"preset":"gamer"},{"q":"gfx=current","want":false,"got":false,"preset":"c
+  ok     selftest c: the switch unread is red (row 2)
+           row 2 read [{"q":"gfx=laptop","want":true,"got":true,"preset":"laptop"},{"q":"gfx=potato","want":true,"got":true,"preset":"potato"},{"q":"profile=phone","want":true,"got":true,"preset":"laptop"},{"q":"gfx=gamer","want":false,"got":false,"preset":"gamer"},{"q":"gfx=current","want":false,"got":false,"preset":"cu
+  ok     selftest d: no live sync is red (row 3)
+           row 3 read {"gamer":false,"laptop":false,"back":false}
+7 checks, 0 failed (779 s)
+GATE PBLUR: PASS
+
+──────── summary ────────
+PBLUR     PASS   779.4 s
+total            779.4 s
+
+BATTERY: PASS
