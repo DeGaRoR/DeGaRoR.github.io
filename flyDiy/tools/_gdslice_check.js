@@ -77,7 +77,7 @@ function nodePart(appSrc, gdSrc) {
     'N7 the build is the gather then the voxels, each a generator (the meshes taken in the first step, then 64 triangles a step)');
   has(/gat = FBk \? FBk\(\(\) => gdGather\(U\)\) : gdGather\(U\);/.test(appSrc) && /function gdGather\(U\) \{ const g = gdGatherSteps\(U\); let r; while \(!\(r = g\.next\(\)\)\.done\); return r\.value; \}/.test(appSrc) ? /./ : /$^/,
     'N8 the one-shot gdBuild kept (FLYDIY_GD.build, gdRoll, the tools) - the same gather, drained in one call');
-  has(/L\.push\(\{ n, ix: gdSnap\(g\.index\), P: gdSnap\(g\.attributes\.position\), R: gdSnap\(g\.attributes\.aRest\), M4: /.test(appSrc) && /const M4 = e\.M4, P = e\.P, R = e\.R, ix = e\.ix, n = e\.n;/.test(appSrc) ? /./ : /$^/,
+  has(/L\.push\(\{ n, name: [^\n]*?, ix: gdSnap\(g\.index\), P: gdSnap\(g\.attributes\.position\), R: gdSnap\(g\.attributes\.aRest\), M4: /.test(appSrc) && /const M4 = e\.M4, P = e\.P, R = e\.R, ix = e\.ix, n = e\.n;/.test(appSrc) ? /./ : /$^/,
     "N9 the first step COPIES every mesh's index, position and rest arrays, and the walk reads only the copies (ws859-3's door run: the live arrays, read in later slices, gave 9-14 cells fewer)");
   return { out, fails: out.filter(l => l.startsWith('FAIL')).length };
 }
