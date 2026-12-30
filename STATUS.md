@@ -1,6 +1,6 @@
-2026-12-30T12:37:01Z
-RUNNING: IDLE since 12:37Z 30 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: vegdesk-1-WP 311ba4a78 PUSHED 12:37Z (d5c3b03f12, 1 commit on 7e43db8a23; build 0; DONE PASS 1 / FAIL 0 - PROGRAMS PASS; every count row the same as cand-4-WP's: 22 programs warmed, 22 programs, 22 links, 11 programs, 11 links), cand-4-WP 15c15f6d4 (DONE PASS 2 / FAIL 0), tsl-4 ad8de10eb, w8662p-WT 098a3a048, w8662-WT b2cb2ff87, w866-WT dadbdf800, c30tv-WW, c30tv-WTR, sgp-WT, tsl-3, w8622p-WT, sgl-1, tsl-2, tsl-1, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: (empty)
+2026-12-30T13:26:17Z
+RUNNING: c30f-W5 since 13:25Z 30 Dec - THE BRUTUS-5 FULL COUNT (* A0 REDS; claude/ci/c30f-1 = 17e8389824, the job commit on cand-4 572b586bf7; 27 lines of ci/c30f/c30f-W5.txt, run exactly as committed; ALONE - nothing else, no second tree, ~4 h; claude/ci-results-c30f-W5, ci/out-c30f-5/, pushed after every line) | then: IDLE (kept free) | DONE: vegdesk-1-WP 7f5c5f256 (DONE PASS 1 / FAIL 0, counts = cand-4-WP's; it had ended 12:36Z, before this job came), cand-4-WP 15c15f6d4 (DONE PASS 2 / FAIL 0), tsl-4 ad8de10eb, w8662p-WT 098a3a048, w8662-WT b2cb2ff87, w866-WT dadbdf800, c30tv-WW, c30tv-WTR, sgp-WT, tsl-3, w8622p-WT, sgl-1, tsl-2, tsl-1, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 c30f-W5 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
