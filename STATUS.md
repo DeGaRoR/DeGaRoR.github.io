@@ -1,14 +1,13 @@
-2026-12-30T09:49:41Z
-RUNNING: w8662p-WT since 09:49Z 30 Dec (e48dbb821c; build + HOUSEWORKER + FRAMECOST, timed, alone; claude/ci-results-w8662p-WT, ci/out-w8662p-T/) | then: IDLE (kept free) | DONE: w8662-WT b2cb2ff87 (ALL PASS 3: TARRPACE (T1-T6 + LIVE CONTROL), TARR 86/86, PACKINPUTS), w866-WT dadbdf800 (PASS 4 / FAIL 2), c30tv-WW 7da5e90db, c30tv-WTR eb37582e2, sgp-WT 0dfff2c0f, tsl-3 36cea326d, w8622p-WT 81cd9666c, sgl-1 acbf8e04c, tsl-2 eada01821, tsl-1 0d37cbe49, w862p-WT 77bbcd17c, c30tv-WT2, wp4-WT 2c036bd40, ws8593-WA 279c2bab4, c30tv-W5 d8e6c8fd8, ws8592-WB 5b4e2d3c9, cr2-W5 130a5f972, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 w8662p-WT (here)
+2026-12-30T10:11:32Z
+RUNNING: IDLE since 10:11Z 30 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: w8662p-WT 098a3a048 PUSHED 10:11Z (alone, timed: build 0; ALL PASS 2: HOUSEWORKER 905.5 s, FRAMECOST PASS 336.3 s), w8662-WT b2cb2ff87 (ALL PASS 3: TARRPACE (T1-T6 + LIVE CONTROL), TARR 86/86, PACKINPUTS), w866-WT dadbdf800 (PASS 4 / FAIL 2), c30tv-WW 7da5e90db, c30tv-WTR eb37582e2, sgp-WT 0dfff2c0f, tsl-3 36cea326d, w8622p-WT 81cd9666c, sgl-1 acbf8e04c, tsl-2 eada01821, tsl-1 0d37cbe49, w862p-WT 77bbcd17c, c30tv-WT2, wp4-WT 2c036bd40, ws8593-WA 279c2bab4, c30tv-W5 d8e6c8fd8, ws8592-WB 5b4e2d3c9, cr2-W5 130a5f972, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 311; every result is on its claude/ci-results-<id> branch)
-ws828-2
+(last 36 of 312; every result is on its claude/ci-results-<id> branch)
 ws828-3
 planes-chinookknown-1
 pav36off-2n
@@ -44,3 +43,4 @@ c30tv-TR
 c30tv-WW
 w866-T
 w8662-T
+w8662p-T
