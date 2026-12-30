@@ -40,3 +40,11 @@ POSTFX    PASS     0.2 s
 GATE BOOT: PASS
 BOOT      PASS     0.0 s
 == line 12 start 00:26:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+   line 12 exit 0 00:46:21
+GATE SIMWORKER-PAGE: PASS
+SIMWORKER-PAGE PASS  1210.7 s
+== WORKER-5 00:46:21: STOPPED after line 12 of 19 (A0: evsw-3 is superseded by evsw-4; 'finish the line that is running, stop, push what it has' - not counted). run.sh was frozen while line 12 ran, so line 13 never started; the 'line 12 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 12's process status). Lines 13-19 not run; no per-gate table (run.sh never reached its end).
+== WORKER-5: FAIL rows the summary's grep misses (they start at column 0), word for word from the line logs:
+line4.log:FAIL 6. 20-fps mode (STEADY-20 down: 38-42 ms, the pacer told the work): 0 pictures presented at the head of a drawn callback, 0 of 2212 of 30 ms or more later than off, 0 lost - the pacer NEVER went to 20: the row proves nothing
+line5.log:FAIL 6. 20-fps mode (STEADY-20 down: 38-42 ms, the pacer told the work): 0 pictures presented at the head of a drawn callback, 0 of 2212 of 30 ms or more later than off, 0 lost - the pacer NEVER went to 20: the row proves nothing
+line9.log:FAILED CHECKS: app.js routes the one default-framebuffer render through the pass
