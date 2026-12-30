@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 22:26Z
+# WORKER-2 status, 2026-12-30 22:27Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1470,6 +1470,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     END d  take-off power 1,175 hp, 3,357 kg, throttle over 2 s, stick full back: 6 s, the tail's highest rise -0.0 deg, swing 10.4 deg
     END e  take-off power 1,175 hp, 3,357 kg, throttle over 2 s, stick 0: 6 s, the tail's highest rise 0.0 deg, swing 241.6 deg
   W2 IDLE
+- 22:27 A0: Pilot spitnose-2 (265fab396 on d7c7bf641; 19c27d9b65 an ancestor: checked) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
