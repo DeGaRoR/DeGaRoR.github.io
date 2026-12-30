@@ -1,0 +1,15 @@
+THE FLOOR on cand-3 = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a ([CLOUD] WORKER-9, 2026-12-30T12:08:23Z): FLOOR DONE PASS 8 / FAIL 0
+CHECK ok 3 files (trees.js, render_world.js, plant_desk.js); BUILD exit 0
+GATE COMMITHYGIENE: PASS
+GATE COVER: PASS
+GATE GREENGRASS: PASS
+GATE COVERBLOCKS: PASS
+GATE FADES: PASS
+GATE LAWN: PASS
+GATE TREES: PASS
+GATE IMPHOLD: PASS
+
+COVER row 24, word for word (line4.log):
+  ok   24 the plants' look is the user's (shine / glow per group = the panel's table), the trees' leaves without specular, the panel only behind its flag  (grass 0.05/1.05, bushes 0.17/0.54, trees 0/0.88, distant 0.21/1)
+
+(PROGRAMS and TREESHEETS of the floor: for WORKER-1, for-w1.txt.)
