@@ -1,13 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-29T23:48:41Z (UTC)
+- updated: 2026-12-30T01:04:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: poseroll-8 HERE (started 23:34Z); c30tv-W7 next
-- last progress: 23:48Z c30tv-W7 queued behind poseroll-8 (its list is node only: none of its 22 gates is in box_c30tv.txt; it will run as committed)
-- queue: poseroll-8 (Garage pose_roll_probe, NEW + LIVE legs; 110887c7b1; ~1.5-2.5 h; stop by Wed 30 Dec 12:00Z): RUNNING HERE since 23:34Z
-c30tv-W7 (A0 30 Dec catch-up count on TV2b; 9fa6d83302; 22 gates + DERIVED 2; ~1.9 h): NEXT, starts by itself when poseroll-8 ends
+- running job: poseroll-8 HERE (on its last step); then aas2-W7, then c30tv-W7
+- last progress: 01:04Z aas-2 queued ahead of c30tv; aas (59fd7e1588) dropped unstarted, replaced by aas-2
+- queue: poseroll-8 (Garage pose_roll_probe, NEW + LIVE legs; 110887c7b1; stop by Wed 30 Dec 12:00Z): RUNNING HERE since 23:34Z 29 Dec
+aas2-W7 (World-rocks WS-850, for Wednesday's release; 9667cbda16; replaces aas, which never started): NEXT, by itself after poseroll-8
+c30tv-W7 (A0 30 Dec catch-up count on TV2b; 9fa6d83302; 22 gates + DERIVED 2): after aas2-W7
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
