@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T16:39:57Z (UTC)
+- updated: 2026-12-30T16:40:18Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-30T16:39:57Z final-V160-WN ended; holding
+- last progress: 2026-12-30T16:40:18Z final-V160-WN DONE: PASS 4 / FAIL 0; holding
 
 ## Queue (in order)
 HOLDING (since 16:25Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
@@ -196,6 +196,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - c30f-W6 (* A0 REDS, the Brutus-5 full count): DONE 15:13Z 30 Dec on 17e83898, the list as committed, unedited: PASS 37 / FAIL 0 / NO VERDICT 12 = line 8 HELD (TAKEOFF's CPU-time row; stopped 11 ms after start, log empty); DERIVED 4/4 -> claude/ci-results-c30f-W6 (HELD.txt, watcher.txt, PAUSE.txt)
 - treelight-3-WN (* A0 REDS, Brutus-5, claude/ready/treelight-3 = 5941004a8, after c30f's last line, no pause): DONE 15:21Z 30 Dec: PASS 6 (COMMITHYGIENE TREES IMPHOLD FADES GREENGRASS LAWN) / FAIL 1 (COVER row 8o GRASS-TRIO: 'rungs wrong: full') / NO VERDICT 0 / HELD 2 (COVERGROW, COVERBLOCKS: real-ms budget rows) -> claude/ci-results-treelight-3-WN (wall + peak RSS per gate; IMPHOLD mean rows)
 - c30f-W6 extra 'line 8 minus TAKEOFF (timed, moved to W5)' (A0): DONE 16:15Z 30 Dec on 17e83898 (worktree made again, built again): PASS 10 / FAIL 1 (SKISARDENT: PACKED, LANDING - 'run null m, null m left') / NO VERDICT 0 -> claude/ci-results-c30f-W6 extra-line8-minus-TAKEOFF/; treelight-3 COVER 8o row added word for word
+- final-V160-WN (* A0 REDS, Brutus-5): DONE 16:39Z 30 Dec on 19c27d9b65 (final-V ae4a7c9b3d an ancestor; both --check ok): PASS 4 / FAIL 0 (COMMITHYGIENE COVER GREENGRASS LAWN) -> claude/ci-results-final-V160-WN (diff_stat.txt, diff_cover_check.txt)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
