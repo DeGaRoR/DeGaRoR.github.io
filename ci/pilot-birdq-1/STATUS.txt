@@ -1,1 +1,1 @@
-RUNNING 23:54Z: 2 steps flown; free disk 5 GB;   exit 1
+DONE: run.sh exit 0, no first bad commit named (BISECT | exit 1)

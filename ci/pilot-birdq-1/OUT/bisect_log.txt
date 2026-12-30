@@ -1,0 +1,5 @@
+# bad: [19c27d9b65a9a5d0f4cd567114f5727712dc1014] GRASS V160: the user's row with reach 160 (was 310, then 220) and block 4, all else theirs - COVER 8n / 22a state it
+# good: [4ab59993cf03c7b3475a0aa6a46cb29b945dab81] WS-088: the test flight judges how the aeroplane flew, not only that it arrived; the rudder row's sideslip fixed
+git bisect start '--first-parent' '19c27d9b65a9a5d0f4cd567114f5727712dc1014' '4ab59993cf'
+# bad: [72ca00452a30ec7ce1454102dc15a0933dd84f73] BUILDERS-HANDBOOK-1: the Builder's Handbook on the loading screen (the user: "Wire it up now")
+git bisect bad 72ca00452a30ec7ce1454102dc15a0933dd84f73

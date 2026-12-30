@@ -1,0 +1,10 @@
+Bisecting: 434 revisions left to test after this (roughly 9 steps)
+[72ca00452a30ec7ce1454102dc15a0933dd84f73] BUILDERS-HANDBOOK-1: the Builder's Handbook on the loading screen (the user: "Wire it up now")
+running 'bash' '/workspace/worker6/out-pilot-birdq-1/ci/pilot-birdq-1/OUT/step.sh'
+error: Your local changes to the following files would be overwritten by checkout:
+	flyDiy/HANDOVER.md
+	flyDiy/index.html
+Please commit your changes or stash them before you switch branches.
+Aborting
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+error: bisect run failed: 'git bisect bad' exited with error code -1

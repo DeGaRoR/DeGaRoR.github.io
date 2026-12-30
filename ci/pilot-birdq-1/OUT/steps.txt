@@ -5,3 +5,14 @@
   sim 11.9 s, max agl - m, wall 8.9 s
   exit 1
 === 4ab59993cf 2026-11-28 20:23:17 +0000 WS-088: the test flight judges how the aeroplane flew, not only that it arrived; the rudder row's sideslip fixed
+  outcome completed | quality fail air 378.6 s leg 148.3 s | pitch 15 fail, bank 18.5 fail, vs 0.63 warn, att 24 / 16 / -8 pass, speed 0.88 fail, stops 0 % / 0 s pass
+  phases 11.6 LIFTOFF > 20 CLIMB > 82.1 CROSSWIND > 107.4 DOWNWIND > 270.7 BASE > 297.3 FINAL > 403.7 FLARE > 407.7 ROLLOUT > 409.3 STOPPED
+  verdicts 20.1 vx-climb: ground ahead above the aeroplane — climbing at Vx 19.8 m/s until clear || 405.9 wings-level: the rudder eased off: the aileron on its stop against 10 deg of bank (0 deg of sideslip) || 410.8 out-of-energy: the engine seized at t=411 s — engines stopped
+  sim 411.3 s, max agl - m, wall 88.8 s
+  exit 0
+=== 72ca00452a 2026-12-16 19:47:56 +0000 BUILDERS-HANDBOOK-1: the Builder's Handbook on the loading screen (the user: "Wire it up now")
+  outcome rejected-takeoff | quality null air 0 s leg 0 s | 
+  phases 8 ABORT > 9.9 STOPPED
+  verdicts 8 rejected-takeoff: not accelerating (-0.39 m/s^2 at V=6.1) — thrust is going nowhere
+  sim 11.9 s, max agl - m, wall 10.3 s
+  exit 1
