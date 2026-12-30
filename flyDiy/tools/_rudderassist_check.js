@@ -99,6 +99,8 @@ function takeoff(card, o) {
       shares.push([t, RA.share, ped]);
       // the assist's own rudder after the foot lets go (the player's step is theirs): no faster than KICK
       if (shPrev !== null && o.kickFrom != null && t >= o.kickFrom) kick = Math.max(kick, Math.abs(RA.share - shPrev) / DT);
+      if (process.env.RA_TRACE && o.kickFrom != null && t >= o.kickFrom - 2.5 && t < o.kickFrom + 3 && Math.round(t / DT) % 3 === 0)   // (a cloud job's look: the release, the law, the fade)
+        say('      trace t ' + t.toFixed(2) + ' ped ' + ped.toFixed(2) + ' share ' + RA.share.toFixed(3) + ' law ' + RA.law.toFixed(3) + ' trim ' + RA.lawI.toFixed(3) + ' fade ' + RA.fade.toFixed(2) + ' mode ' + RA.mode + ' onG ' + sim.wheelsOnGround() + ' dr ' + (c.dr || 0).toFixed(3));
       shPrev = RA.share;
     }
     sim.step(DT);

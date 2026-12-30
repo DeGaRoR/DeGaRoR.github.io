@@ -74,7 +74,7 @@ function makeRudderAssist(sim, def, world) {
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const wrap = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
   // R.rw: the strip held { x, z, dx, dz } (its centre, the direction flown along it), null off a strip
-  const R = { mode: 'taxi', share: 0, brakeD: 0, fade: 0, law: 0, lawBD: 0, hT: null, hGoal: null, thRest: null, rw: null };
+  const R = { mode: 'taxi', share: 0, brakeD: 0, fade: 0, law: 0, lawI: 0, lawBD: 0, hT: null, hGoal: null, thRest: null, rw: null };
   let pedPrev = null, movedT = -1e9, airT = 0, relatch = false;
 
   // the strip under the aeroplane and its direction nearer the nose, if the nose is within RA_RWY_DEG of it
@@ -161,13 +161,18 @@ function makeRudderAssist(sim, def, world) {
       if (line) {
         // the strip's frame for the into-wind aileron and the crosswind's rudder (groundSteer's F), else the line's
         const F = R.rw ? { ux: R.rw.dx, uz: R.rw.dz } : { ux: tx, uz: tz };
-        SV.groundSteer(R.thRest, F); R.law = sc.dr; R.lawBD = sc.brakeD || 0;
-      } else { const kD = SV.steerK(false)[1]; R.law = clamp(-kD * SV.eR, -0.45, 0.45); R.lawBD = 0; }
+        SV.groundSteer(R.thRest, F); R.law = sc.dr; R.lawI = SV.drTrim || 0; R.lawBD = sc.brakeD || 0;
+      } else { const kD = SV.steerK(false)[1]; R.law = clamp(-kD * SV.eR, -0.45, 0.45); R.lawI = 0; R.lawBD = 0; }
     }
     const fT = busy || onG === 0 ? 0 : 1;
     const tau = busy ? RA_FADE_OUT : (onG === 0 ? RA_FADE_AIR : RA_FADE_IN);
     R.fade += clamp(fT - R.fade, -dt / tau, dt / tau);
-    R.share = k * R.fade * R.law;
+    // THE STRENGTH IS THE FIRMNESS (the first cloud run, 30 Dec: the whole share at 50 % left the C172 42 m off its line in
+    // calm air, 97 m in 3 m/s across, the heading 9-25 deg off - half the standing rudder cannot hold a standing yaw, and the
+    // integral that would wind the rest stops past steerIBand of error). Whatever holds a run straight must, on average, add
+    // ALL of the standing rudder (the engine's swirl, the crosswind); the strength scales the CORRECTIONS on top of it (the
+    // law less its trim, groundSteer's -gI): 100 % the autopilot's feet to the bit, 50 % half as firm, ending as straight
+    R.share = R.fade * (k * (R.law - R.lawI) + R.lawI);
     R.brakeD = pos ? k * R.fade * R.lawBD : 0;
     ctl.dr = clamp((ctl.dr || 0) + R.share, -1, 1);
     if (R.brakeD) ctl.brakeD = clamp((ctl.brakeD || 0) + R.brakeD, -1, 1);
