@@ -37,3 +37,7 @@ APSMOOTH  PASS   597.0 s
 GATE PILOTMATRIX: PASS
 PILOTMATRIX PASS   377.3 s
 == line 10 start 02:42:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+   line 10 exit 0 02:47:06
+GATE TREEWALK: PASS
+TREEWALK  PASS   275.1 s
+== line 11 start 02:47:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGLOOK
