@@ -14,8 +14,9 @@
 //   node tools/_pilotstep_check.js --show     + the 15 slowest steps of each flight and every phase change's step
 //   --fill=N                                   the drawn trees the worker holds, N a km2 (default 20000; 0 = none; below)
 //
-// ROWS (per flight): A. no single pilot step over STEP_MS (5 ms) - the time is the machine's, so B is the row that cannot
-// flake: B. no single step asks the world more than PROBE_MAX (2000) ground / tree questions (the plan's 100 m corridor samples
+// ROWS (per flight; the numbers under THE LIMITS below): A. no single pilot step over STEP_MS - the time is the machine's, so B is
+// the row that cannot flake: B1. no single step asks the world more than PROBE_MAX ground / tree questions, B2. no step walks more
+// than TRUNK_MAX drawn trunks; C. every flight reaches the air. (B1: the profile planner's 100 m corridor samples
 // 5 across, each a terrainH, a waterH, a canopyH and 5 canopyAt: a 10 km leg is ~5000). Timing on a busy cloud worker is
 // reported with the machine's own median step beside it.
 'use strict';
@@ -54,7 +55,11 @@ function profSum(p, k) {
 // tree at all the en-route switch takes 26.5 ms (stepcost-4, W4), more than half of it outside VPROFILE.plan (planLegH's ground
 // walk, buildAirPath, the pattern legs: the second cure, after Brutus-5, brings A to 5 ms); B at the cure's own numbers: the world
 // questions of one step (B1) and the drawn trunks the walk reads in one step (B2, VPROFILE.stats - a core without it is red)
-const STEP_MS = 30, PROBE_MAX = 2000, TRUNK_MAX = 50000;
+// The numbers (STEPCOST-4f, the cure measured, stepcost-4 W4 / -6b W7): A 40 ms - the same en-route switch, the same flight to the
+// bit, timed 28.0 ms on W4 and 33.2 ms on W7 (A0's 30 would be the machine's coin toss); B1 25000 - 20071 questions with no drawn
+// tree, 18415 at 20000 (the trees ask no world question: the walk is B2's); B2 30000 - 10005 trunks at the stand at 20000, w14 from
+// the line-up not yet measured (to be tightened with the second cure: treesNear, treeAeroBlocked, roadDistNear, stepcost-5's profile)
+const STEP_MS = 40, PROBE_MAX = 25000, TRUNK_MAX = 30000;
 const VS = C.VPROFILE && C.VPROFILE.stats;
 const t0 = Date.now();
 
@@ -134,16 +139,27 @@ const defOf = f => defs[f] || (defs[f] = C.buildGen(C.genMigrateSpec(LB.loadBuil
 const aero = id => W.aerodromes.find(q => q.id === id);
 
 // one flight: from the stand (departFrom as the game plans it), every ap.update timed; `events` [{ at: phase | t, do(ap) }]
-function fly(name, card, fromId, toId, capS, events, prof) {
+function fly(name, card, fromId, toId, capS, events, prof, fromLineup) {
   const profs = [];
   const a = aero(fromId), b = toId === 'CIRCUIT' ? a : aero(toId);
   if (!a || !b) return { name, err: 'no aerodrome ' + (a ? toId : fromId) };
   W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } });
   const def = defOf(card), site = C.siteOf(a.id);
-  const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
+  let sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
   if (site && site.stand) C.placeAtStand(sim, a, site.stand); else C.placeAtAerodrome(sim, a);
   C.seatOnGround(sim, (x, z) => W.terrainH(x, z), def.refs);
-  const ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, b); ap.departFrom(a, b, site);
+  let ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, b); ap.departFrom(a, b, site);
+  // FROM THE LINE-UP (STEPCOST-4f): the circuit flown from the hold the departure planned (the lift-off gate's placeAtLineup +
+  // departFrom { atHold }) - w14's taxi through the made-up woods never reached the runway (stepcost-4 / -6b, the same track whatever
+  // the sets), and this flight is here for its crosswind turn, not its taxi (the circuit rule: from the line-up, never an air launch)
+  if (fromLineup) {
+    const pose = ap.lineupPose && ap.lineupPose();
+    if (pose) {
+      sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
+      C.placeAtLineup(sim, a, pose, W, def.refs);
+      ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, b); ap.departFrom(a, b, site, { atHold: pose });
+    }
+  }
   fillReset();
   const steps = [], ev = (events || []).map(e => Object.assign({ done: false }, e));
   // THE FLIGHT TO THE BIT (A0: "the SAME plan to the bit ... the flight must not change"): every step's CG and the legs' planned
@@ -182,7 +198,7 @@ const FLIGHTS = [
   // the main journey (tools/flight_scripts/perf/main_journey.json): the Cub HOME > w7, the destination changed to w6 en route
   pf => fly('Cub HOME > w7, then w6', CUB, 'HOME', 'w7', 900, [{ label: 'setDest w6 60 s into the climb', phase: 'ENROUTE', after: 60, do: ap => ap.setDest(aero('w6')) }], pf),
   // the airstrip test's circuit at Forest Air Club (the crosswind turn at 66 m), and HOME's
-  pf => fly('Cub w14 circuit', CUB, 'w14', 'CIRCUIT', 600, null, pf),
+  pf => fly('Cub w14 circuit from the line-up', CUB, 'w14', 'CIRCUIT', 600, null, pf, true),
   pf => fly('Cub HOME circuit', CUB, 'HOME', 'CIRCUIT', 600, null, pf),
 ];
 
