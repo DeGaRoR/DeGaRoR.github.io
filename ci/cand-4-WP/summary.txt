@@ -13,3 +13,7 @@ cand-4-WP (WORKER-5) - ref claude/ready/treefade-1 = 572b586bf7517288ebe2042ba25
 11:56:49    4 W1 exit 2: NO VERDICT (exit 2, no GATE line)
 11:56:52 == 5 NONE start
 11:56:52    5 NONE exit 2: NO VERDICT (exit 2, no GATE line)
+11:56:55 == 6 COMMITHYGIENE start
+
+== WORKER-5 11:57:23 CORRECTION: for-w1.txt (copied here) says 'NONE - all 8 (COMMITHYGIENE FADES TREES IMPHOLD TREEWALK SMALLFAR PATCHFAR COVERBLOCKS) run here on W3' and '(PROGRAMS and TREESHEETS are W1's)': it lists NO gate for W1. My runner's parser wrongly took the words of that file as gate names and ran WN, W3, W1, NONE (not gates: each 'exit 2, no GATE line') and began COMMITHYGIENE (killed after ~3 s, before any verdict). Those five rows above are VOID - not gates of this job, not counted; their logs are in void/. The job's gates are PROGRAMS (PASS above) and TREESHEETS (next), in the same tree and build.
+11:57:23 == TREESHEETS start
