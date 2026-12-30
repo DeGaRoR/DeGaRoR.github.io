@@ -39,3 +39,8 @@ GARAGEFIRST PASS     0.2 s
 GATE COVERBOOT: PASS
 COVERBOOT PASS   263.8 s
 == line 12 start 00:43:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFIRST
+   line 12 exit 0 01:05:55
+GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the world
+GATE CABINFIRST: PASS
+CABINFIRST PASS  1318.1 s
+== line 13 start 01:05:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
