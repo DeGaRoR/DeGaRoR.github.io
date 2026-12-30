@@ -334,8 +334,23 @@ var COVER_RING = (() => {
   // will this frame redraw the world's sun map (render_world.js SHADOW_RATE: counted after the rings' update)
   const sunMapFrame = () => { const R = typeof window !== 'undefined' && window.SHADOW_RATE; return !!(R && R.due && R.due()); };
   const ledgerFrame = () => (typeof document !== 'undefined' && document.timeline && document.timeline.currentTime != null) ? document.timeline.currentTime : null;
-  const ledgerOpen = () => { const at = ledgerFrame(); if (at === null) return true; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } return LEDGER.spent < LEDGER_MS; };
-  const ledgerAdd = ms => { const at = ledgerFrame(); if (at === null) return; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } LEDGER.spent += ms; };
+  // COVER-ROOM (A0 30 Dec, SMOOTH-BRUTUS-5 row 2; the replay: the rings' slices 7-8 ms a picture low over the woods, +17 points on time at 5K,
+  // +9 at 1920, if they wait when the picture has no room). ?coverroom=1, OFF BY DEFAULT: THE RINGS' PLANTING TAKES THE ROOM LEFT IN THE PICTURE,
+  // as the forest fill does (render_world WS-836 TREE-ROOM, fillRoomGrant): the frame's ledger is share x the picture's length at the cap
+  // (FLYDIY_PACE.frameMs) less the frame's other work (its workAvg less the planting's own average, weighed 0.1 as the pacer weighs), at least
+  // minMs, at most LEDGER_MS - never more than today. THE FLOOR: a ring whose nearest missing cell, or its cell in the making, lies within its
+  // `near` + one cell of the eye or of where the eye will be in `ahead` s plants on today's ledger and its whole budget (update: urgent) -
+  // nothing near the aeroplane or in front of it waits. Catching up: the next picture with room takes it. No reading (node, a rig's lockstep,
+  // the first pictures): today's ledger. The same cells and the same plants, only later (GATE COVERBLOCKS 14). ROOM.held: the pictures it cut
+  const ROOM = { on: false, share: 0.85, minMs: 0.5, ahead: 1.5, avg: 0, ms: LEDGER_MS, held: 0, urgent: 0 };
+  try { if (/[?&]coverroom=1(?:&|$)/.test(location.search)) ROOM.on = true; } catch (e) {}
+  const roomMs = () => { const P = ROOM.on && typeof window !== 'undefined' ? window.FLYDIY_PACE : null;
+    if (!P || !P.workAvg || !P.frameMs) return LEDGER_MS; const work = P.workAvg(), frame = P.frameMs(); if (!(work > 0) || !(frame > 0)) return LEDGER_MS;
+    return Math.max(ROOM.minMs, Math.min(LEDGER_MS, ROOM.share * frame - Math.max(0, work - ROOM.avg))); };
+  const ledgerAt = at => { if (at === LEDGER.at) return; if (ROOM.on && LEDGER.at !== null) ROOM.avg += 0.1 * (LEDGER.spent - ROOM.avg);
+    LEDGER.at = at; LEDGER.spent = 0; ROOM.ms = ROOM.on ? roomMs() : LEDGER_MS; };
+  const ledgerOpen = urgent => { const at = ledgerFrame(); if (at === null) return true; ledgerAt(at); return LEDGER.spent < (urgent ? LEDGER_MS : ROOM.ms); };
+  const ledgerAdd = ms => { const at = ledgerFrame(); if (at === null) return; ledgerAt(at); LEDGER.spent += ms; };
   // THE COVER'S DENSITY, ONE TABLE PER 'ground cover' RUNG (density-1, 7 Dec; the user 6 Dec, WS-220 "Debris far too numerous: cut
   // density" and WS-221 "Grass and flower density too high: cut"). gfx_settings apply reads it for the cover ring (ring) and the
   // grass field (field) - the two tables that lived inline there - and the ring's own defaults are the full rung's, so a cell planted
@@ -2396,13 +2411,23 @@ var COVER_RING = (() => {
       // ROCK-SHARE (20 Dec; the first pass after a load at HOME, 55 m/s: 402 of the rocks' cells waiting at its end): the rings share the frame's
       // ledger and the rocks come last, so while the cover and the field catch up they had nothing at all. A frame whose ledger is spent before
       // the rocks' turn gives them `shareMs` of their own, over the ledger - but none on the sun map's frame. 0 = before (?rockshare=0)
-      const share = ROCKS && S.shareMs > 0 && !ledgerOpen() && !sunMapFrame(); if (share) STAT.shared++;
-      const room = () => { const ms = performance.now() - t0; return ms < budget && (share ? ms < S.shareMs : ledgerOpen()); };
+      // COVER-ROOM (above ROOM): the floor - a missing cell (or the one in the making) within `near` + a cell of the eye, or of where the eye
+      // will be in ROOM.ahead s, keeps today's ledger while such cells are left; the rest of the ring (its far edge) plants on the room left in
+      // the picture, and the rocks take no share over it. The queue stays nearest first (the lead's order): the near cells go first, ring by ring
+      let uLeft = 0;
+      if (ROOM.on) { const rr = (S.near + C) * (S.near + C), ax = EYE.vx * ROOM.ahead, az = EYE.vz * ROOM.ahead;
+        const nearC = (cx, cz) => { const mx = (cx + 0.5) * C - ex, mz = (cz + 0.5) * C - ez; return mx * mx + mz * mz <= rr || (mx - ax) * (mx - ax) + (mz - az) * (mz - az) <= rr; };
+        if (pend && pend.cx !== undefined) pend.u = nearC(pend.cx, pend.cz);
+        for (const q of queue) if (nearC(q[1], q[2])) { q.u = true; uLeft++; } }
+      const urgentNow = () => !ROOM.on || uLeft > 0 || !!(pend && pend.u), urgent = urgentNow();
+      if (ROOM.on && urgent) ROOM.urgent++;
+      const share = ROCKS && S.shareMs > 0 && urgent && !ledgerOpen() && !sunMapFrame(); if (share) STAT.shared++;
+      const room = () => { const ms = performance.now() - t0; return ms < budget && (share ? ms < S.shareMs : ledgerOpen(urgentNow())); };
       const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true);
         try { do { const r = pend.g.next(); if (r.done) { pend = null; return; } } while (room()); } finally { if (hold) BIO.hold(false); } };
       if (pend && room()) step();
-      while (!pend && queue.length && room() && cells.size < S.maxCells) { const [, cx, cz] = queue.shift();
-        if (!FIELD && !LAWN) { pend = { key: cellKey(cx, cz), g: cellGen(cx, cz) }; step(); continue; }
+      while (!pend && queue.length && room() && cells.size < S.maxCells) { const q0 = queue.shift(), cx = q0[1], cz = q0[2]; if (q0.u) uLeft--;
+        if (!FIELD && !LAWN) { pend = { key: cellKey(cx, cz), g: cellGen(cx, cz), cx, cz, u: !!q0.u }; step(); continue; }
         const dx = Math.max(0, Math.abs((cx + 0.5) * C - ex) - C / 2), dz = Math.max(0, Math.abs((cz + 0.5) * C - ez) - C / 2);
         buildCell(cx, cz, FIELD ? tierFor(Math.hypot(dx, dz, Math.max(0, ey - world.terrainH((cx + 0.5) * C, (cz + 0.5) * C) - 4))) : 0); }   // (the cell's own ground, a hill's tufts are nearer than the AGL)
       if (FIELD && S.tier && performance.now() - t0 < budget) {
@@ -2424,10 +2449,16 @@ var COVER_RING = (() => {
         const until = Math.min(budget, AHEAD.ms), roomA = () => performance.now() - t0 < until && ledgerOpen();
         for (const [, cx, cz, d] of ahead) { if (!roomA() || cells.size >= S.maxCells || AHK.size >= AHEAD.maxCells) break;
           const key = cellKey(cx, cz);
-          if (!FIELD) { pend = { key, g: cellGen(cx, cz) }; step(); } else buildCell(cx, cz, tierFor(Math.max(0, d - C * 0.7072)));
+          if (!FIELD) { pend = { key, g: cellGen(cx, cz), cx, cz }; step(); } else buildCell(cx, cz, tierFor(Math.max(0, d - C * 0.7072)));
           AHK.add(key); STAT.aheadN = (STAT.aheadN || 0) + 1; STAT.aheadHeld = AHK.size; if (pend) break; }
       }
       STAT.plantMs = performance.now() - t0; ledgerAdd(STAT.plantMs); STAT.pending = pend ? pend.key : null;
+      if (ROOM.on && !urgent && (queue.length || pend) && LEDGER.at !== null && LEDGER.spent >= ROOM.ms && LEDGER.spent < LEDGER_MS) ROOM.held++;   // (COVER-ROOM: a picture it cut)
+      // (COVER-ROOM, read only: how far the ring is whole - the nearest cell still missing, and the nearest ahead of the eye's motion within 45 deg)
+      { let g2 = Infinity, a2 = Infinity; const sp = Math.hypot(EYE.vx, EYE.vz);
+        for (const q of queue) { const cx = q[1], cz = q[2]; if (cells.has(cellKey(cx, cz))) continue; const mx = (cx + 0.5) * C - ex, mz = (cz + 0.5) * C - ez, d2 = mx * mx + mz * mz;
+          if (d2 < g2) g2 = d2; if (sp > 5 && d2 < a2 && (mx * EYE.vx + mz * EYE.vz) > 0.7071 * sp * Math.sqrt(d2)) a2 = d2; }
+        STAT.gap = isFinite(g2) ? Math.round(Math.sqrt(g2)) : -1; STAT.gapAhead = isFinite(a2) ? Math.round(Math.sqrt(a2)) : -1; }
       for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop && !(segD && segD(mx + ex, mz + ez) <= reachP + 2 * C)) dropCell(k, 'far'); }   // (PLANT-AHEAD: the held corridor's cells stay)
       for (const cell of waiting) if (!S.wait || !root.visible || dueCell(cell)) { waiting.delete(cell); markBlock(cell.cx, cell.cz); }
       // A CELL PAST THE REACH DRAWS NOTHING (PERF 2026-09-23): the fade collapses every instance whose
@@ -2626,6 +2657,6 @@ var COVER_RING = (() => {
     for (const g of rings) if (g && g.scar) { const a = g.scar(prims); for (const k in r) r[k] += a[k]; }
     return r;
   }
-  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, BEDTAB, PTM, MESHPOOL, AHEAD, ahead: setAhead };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, ROOM, BEDTAB, PTM, MESHPOOL, AHEAD, ahead: setAhead };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;

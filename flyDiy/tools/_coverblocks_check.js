@@ -28,6 +28,8 @@
 //      waiting in reach no more with it; the standing planting ms and MB printed. 13b: standing askew then turned at the line-up - the
 //      corridor follows the new nose, the old one is let go. Both on the cover and the grass field (the lawn plants no corridor and has none
 //      at this stand: rows 1-12 hold it)
+//  14. COVER-ROOM (30 Dec, ?coverroom=1, off by default - 14a): a take-off with no room in the picture, with the rings on the room left and
+//      without - the same plants at the end, pictures cut and less planted, the nearest gap within the floor no nearer; the real clock by speed printed
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -362,6 +364,51 @@ if (want('13')) {
     const along = (ks, ux, uz, notNew) => ks.filter(([cx, cz]) => { const d = Math.hypot(cx, cz); return d > D && (cx * ux + cz * uz) / d > 0.7 && (!notNew || (cx >= 0 ? Math.abs(cz) : d) > D); }).length;
     const old0 = along(T1.keys0[k], 0, 1, true), old1 = along(T1.keys[k], 0, 1, true), new1 = along(T1.keys[k], 1, 0);
     ok(old0 > 0 && old1 === 0 && new1 > 0, '13b ' + n + ': after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor', 'past the reach (' + D.toFixed(1) + ' cells): along the old nose ' + old0 + ' before the turn, ' + old1 + ' after; along the new ' + new1 + '; planted ahead ' + (T1.st2[k].aheadN || 0)); }
+}
+// 14. COVER-ROOM (A0 30 Dec, SMOOTH-BRUTUS-5 row 2, the take-off): ?coverroom=1 (OFF by default, 14a) - the rings plant on the room left in the
+//     picture, today's ledger kept for the cells near the eye or 1.5 s ahead of it. The game's plants and budgets on the ledger, a TAKE-OFF:
+//     standing settled, a roll from 0 to 35 m/s in 10 s, a climb to 100 m in 6 s, the pacer saying NO ROOM (work 40 ms at a 33 ms cap), then
+//     the pacer saying room and a settle. With it and without: 14b at the end what is drawn is what a fresh planting shows, the whole cells the
+//     same on the squares both hold; 14c it cut pictures (held) and planted less a picture on the roll; 14d the nearest missing cell during
+//     the take-off no nearer with it than without, less one cell (the floor: near the aeroplane and ahead nothing waits). The clock: every
+//     look 0.02 ms (CK.look, any machine the same run). Then the same take-off on the real clock, by speed, printed (no verdict)
+if (want('14')) {
+  { const src = path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), G = 'Math, Map, Set, Array, Object, Number, Float32Array, Uint32Array, Uint8Array, Int32Array, isFinite';
+    const onFor = q => { const { ctx } = boot(); ctx.location = { search: q }; vm.runInContext('var COVER_RING = (function (' + G + ') {' + fs.readFileSync(src, 'utf8').replace(/^'use strict';/m, '') + '\nreturn COVER_RING; })(' + G + ');', ctx, { filename: src }); return ctx.COVER_RING.ROOM.on; };
+    const a = onFor(''), b = onFor('?coverroom=0'), c = onFor('?coverroom=1'), d = onFor('?x=1&coverroom=1');
+    ok(a === false && b === false && c === true && d === true, '14a COVER-ROOM is off by default; ?coverroom=1 turns it on', 'no query ' + a + ', ?coverroom=0 ' + b + ', ?coverroom=1 ' + c + ', ?x=1&coverroom=1 ' + d); }
+  console.log('14. COVER-ROOM: a take-off with no room in the picture - the far edge waits, the near cells do not, the same plants at the end');
+  const BANDS = [['stand..20 m/s', 0, 20], ['20..28 m/s', 20, 28], ['28..35 m/s', 28, 35.01], ['climb', 99, 99]];
+  const takeoff = (on, look) => { const T = stage(null, true); T.K.ROOM.on = on; const P = { work: 5 }; T.ctx.FLYDIY_PACE = { workAvg: () => P.work, frameMs: () => 1000 / 30, dt: 1 / 30 };
+    if (look) T.CK.look = look; const W = T.set(false, false);
+    const tick = (x, y, z) => { T.frame(DT); T.CK.ledger = true; W.eye(x, y, z); W.update(); T.CK.ledger = false; };
+    W.eye(10, 2.5, 0); for (let i = 0; i < 900; i++) { tick(10, 2.5, 0); if (i > 2 && NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+    const gap = NAMES.map(() => Infinity), plant = NAMES.map(() => 0), band = BANDS.map(() => ({ n: 0, ms: NAMES.map(() => 0), q: NAMES.map(() => 0) }));
+    let z = 0, y = 2.5, v = 0, frames = 0; const held0 = T.K.ROOM.held; P.work = 40;   // (settled standing with room; the take-off with none)
+    for (let f = 1; f <= 16 * 30; f++) { const t = f / 30; v = Math.min(35, 3.5 * t); if (t > 10) y = 2.5 + (t - 10) * 16.25; z += v / 30;
+      tick(10, y, z); frames++; const bi = t > 10 ? 3 : BANDS.findIndex(b => v >= b[1] && v < b[2]), B = band[bi]; B.n++;
+      NAMES.forEach((n, k) => { const s = W.R[n].stat(); plant[k] += s.plantMs || 0; B.ms[k] += s.plantMs || 0; B.q[k] += s.queued || 0; if (s.gap >= 0 && s.gap < gap[k]) gap[k] = s.gap; }); }
+    const held = T.K.ROOM.held - held0; P.work = 5;   // the room comes back: the catch-up
+    for (let i = 0; i < 3000; i++) { tick(10, y, z); if (NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+    // (and down at the end point: at 100 m the grass and the lawn are faded out, so the check is made where every ring draws)
+    for (let i = 0; i < 3000; i++) { tick(10, 2.5, z); if (i > 2 && NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+    const TR = T.set(true, false); TR.eye(10, 2.5, z); TR.update(); TR.update();
+    return { held, gap, near: NAMES.map(n => W.R[n].get().near), plant: plant.map(p => p / frames), band, cell: NAMES.map(n => W.R[n].get().cell), q: NAMES.map(n => against(drawn(T, W, n), drawn(T, TR, n))), h: NAMES.map(n => W.R[n].cellHashes()) }; };
+  const OFF = takeoff(false, 0.02), ON = takeoff(true, 0.02);
+  for (const [k, n] of NAMES.entries()) {
+    for (const [arm, X] of [['without', OFF], ['with', ON]]) ok(X.q[k].tot > 0 && X.q[k].miss === 0 && X.q[k].extra === 0, '14b ' + n + ': after the take-off and the catch-up, ' + arm + ' it, what is drawn is what a fresh planting shows', 'shown ' + X.q[k].tot.toFixed(0) + ', missing ' + X.q[k].miss.toFixed(2) + ', extra ' + X.q[k].extra);
+    const a = OFF.h[k], b = ON.h[k], com = Object.keys(a).filter(q => q in b), diff = com.filter(q => a[q] !== b[q]);
+    ok(com.length > 0 && diff.length === 0, '14b ' + n + ': the whole cells the same with and without, on the squares both hold', com.length + ' squares, ' + diff.length + ' differ' + (diff.length ? ' (' + diff.slice(0, 4).join(' ') + ')' : ''));
+    const lim = ON.near[k] + ON.cell[k];   // (the floor's own radius: past it the far edge may wait, that is the point)
+    ok(Math.min(ON.gap[k], lim) >= Math.min(OFF.gap[k], lim) - ON.cell[k], '14d ' + n + ': within its near + a cell (' + lim + ' m) the nearest missing cell during the take-off no nearer with it than without (less one ' + ON.cell[k] + ' m cell)', 'nearest gap without ' + (isFinite(OFF.gap[k]) ? OFF.gap[k] + ' m' : 'none') + ', with ' + (isFinite(ON.gap[k]) ? ON.gap[k] + ' m' : 'none'));
+  }
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  ok(ON.held > 0 && OFF.held === 0 && sum(ON.plant) < sum(OFF.plant), '14c with it the rings waited on pictures with no room (and only with it), and planted less a picture on the take-off', 'pictures cut ' + ON.held + ' (without ' + OFF.held + '); planting a picture ' + sum(OFF.plant).toFixed(3) + ' -> ' + sum(ON.plant).toFixed(3) + ' look-ms (' + NAMES.map((n, k) => n + ' ' + OFF.plant[k].toFixed(3) + ' -> ' + ON.plant[k].toFixed(3)).join(', ') + ')');
+  // the real clock, by speed band (no verdict): which ring grows where, and what the room leaves
+  const R0 = takeoff(false, null), R1 = takeoff(true, null);
+  for (const [bi, b] of BANDS.entries()) { const f = (X, k) => (X.band[bi].ms[k] / Math.max(1, X.band[bi].n)).toFixed(2), qq = (X, k) => (X.band[bi].q[k] / Math.max(1, X.band[bi].n)).toFixed(0);
+    console.log('  (real clock, ' + b[0] + ', ' + R0.band[bi].n + ' pictures: planting ms a picture without -> with: ' + NAMES.map((n, k) => n + ' ' + f(R0, k) + ' -> ' + f(R1, k) + ' (queued ' + qq(R0, k) + ' -> ' + qq(R1, k) + ')').join(', ') + ')'); }
+  console.log('  (real clock, nearest gap during the take-off without -> with: ' + NAMES.map((n, k) => n + ' ' + R0.gap[k] + ' -> ' + R1.gap[k] + ' m').join(', ') + ')');
 }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
