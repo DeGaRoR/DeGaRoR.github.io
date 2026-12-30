@@ -27,3 +27,8 @@ COVERBLOCKS PASS   817.9 s
 GATE FADES
 GATE FADES: PASS
 FADES     PASS     0.7 s
+== line 8 start 12:07:17: node tools/run_gates.js --no-build --jobs=1 --verbose --only=LAWN
+   line 8 exit 0 12:07:52
+GATE LAWN
+GATE LAWN: PASS
+LAWN      PASS    34.5 s
