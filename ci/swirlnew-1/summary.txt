@@ -23,3 +23,5 @@ swirlnew-1 (WORKER-5) - ref claude/ready/swirlnew-1 = d66dfa1eb92e730fd71926013a
       GATE ENGTORQUE: PASS
 20:28:51 step 5 selftest exit 0, wall 140 s: caught 13 of 13 selftest rows
       GATE ENGTORQUE: PASS
+20:28:55 step 6 ENGCONFIG start
+20:32:05    step 6 ENGCONFIG exit 0, wall 190 s: GATE ENGCONFIG: PASS   ENGCONFIG PASS 189.4 s
