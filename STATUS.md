@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T11:05:27Z (UTC)
+- updated: 2026-12-30T11:13:02Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-30T11:05:27Z deform-physfig-1 ended; holding
+- last progress: 2026-12-30T11:13:02Z deform-physfig-1 DONE exit 0 (18 planes, phys_table.md); holding
 
 ## Queue (in order)
-RUNNING: deform-physfig-1 (9e5073fdf, Deform physics figures, alone, hard stop 13:45Z) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT).
+HOLDING (since 11:13Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -192,6 +192,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - c30tv-W6x (* A0 REDS, W6's held line less WINCH): DONE 03:23Z 30 Dec on b4aa51106, as committed, unedited: PASS 9 / FAIL 2 / NO VERDICT 0 - DESIGNCHECK FAIL (the boom 4.2 mm vs 1.8, WS-786), FLOATSCLASSIC-WATER FAIL (DC-3 on EDO 78-28000: no lift-off in 75 s, as c28-3 / t29b-3); WATERTANK LINKFLEX TURNPAD PLAN ENGN PHONEFX COWL DASH FINALCLEAR PASS -> claude/ci-results-c30tv-W6x
 - ws859-WN (* A0 REDS, TV3 smoothness, Game WS-859): DONE 03:39Z 30 Dec on 5b056e0bf, the list as committed and unedited: PASS 7 / FAIL 0 / NO VERDICT 2 = lines 7 DEPOSITCOST and 9 MUDCOAT HELD (timing rows; each stopped 9 ms after start, logs empty); GDPRE door + plain PASS, COMMITHYGIENE, MUDDEPOSIT, BOOT, WORLDRENDER, GFX, INTROSCENE PASS -> claude/ci-results-ws859-WN (HELD.txt, watcher.txt)
 - w862-WN (* A0 REDS, Engines WS-862, by 10:30Z): DONE 07:10Z 30 Dec on a9ef1f22d, as committed, no line held: PASS 8 / FAIL 0 / NO VERDICT 0 (COMMITHYGIENE SUNHZ GE GROUNDCEIL MICRO MUDLADDER PREMCOOK PREMRASTER) -> claude/ci-results-w862-WN
+- deform-physfig-1 (* A0 REDS for Deform): DONE 11:05Z 30 Dec, job.sh exit 0 ('JOB deform-physfig: DONE'), job.sh of 9e5073fdf as written: both trees built (BEFORE d8d0841379, AFTER 46c25b6488), 18 validated planes, real_check --quick, 415 s -> claude/ci-results-deform-physfig-1 (ci/deform-physfig-1/out/phys_table.md/.json; no built file committed)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
