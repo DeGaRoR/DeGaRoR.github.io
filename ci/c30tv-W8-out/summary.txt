@@ -51,3 +51,7 @@ DMGNOSE   PASS   372.1 s
 GATE DMGSKIN: PASS
 DMGSKIN   PASS    81.7 s
 == line 12 start 06:14:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFABRIC
+   line 12 exit 0 06:16:00
+GATE DMGFABRIC: PASS
+DMGFABRIC PASS    80.7 s
+== line 13 start 06:16:00: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,LOAD,WETFX-PAGE,TANKMOUNT,TAKEOFF,SHEDSHADOW,RECDIVERGE,STICKERFIT,SNOWFLY,PILLAR,NEWPLANE-BUILDS,KTX2
