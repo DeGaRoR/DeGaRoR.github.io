@@ -33,3 +33,7 @@ RESTCAREFUL PASS   169.5 s
    (WORKER-10 05:58:21Z: RESUMED with START=9 after the smoothness jobs tgp-1 and stepcost-3; lines 1-8 ran before them, line 8 whole)
 == line 9 start 05:58:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
    (WORKER-10 correction: stepcost-3 moved to W4 and was not run here; the pause covered tgp-1, A0's urgent ws8592-WA and a hold for the TV3 smoke (none came by 05:58Z))
+   line 9 exit 0 06:11:45
+GATE SIMWORKER-PLACE: PASS
+SIMWORKER-PLACE PASS   801.1 s
+== line 10 start 06:11:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
