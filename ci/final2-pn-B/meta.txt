@@ -1,0 +1,8 @@
+id: final2-pn-B (from * A0 REDS; alone, NO build (a built commit), the 3-hour copy, a 13000 MB heap)
+ref: cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (ancestors checked: see STATUS)
+HEAD: cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5
+start UTC: 2026-12-30T22:17:49Z
+nproc: 4
+runner: [CLOUD] WORKER-9, alone (c30f paused)
+commands: ci/treelight-2-WN/commands.txt, each from flyDiy/
+peak RSS: no /usr/bin/time here - ps -o rss of every process under the line, polled every 10 s; max of one process and max of the sum
