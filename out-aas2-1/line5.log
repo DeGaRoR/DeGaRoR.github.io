@@ -54,3 +54,13 @@ CASE soft0: 8 shots, 32 sheets judged (cover 1.0..22.8 %), verdicts {"GOOD":32},
   .    [nomip] gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
   .    [nomip] INIT script before the load: (() => { window.__IF = window.__IF || { hits: {} }; const hit = k => { window.__IF.hits[k] = (window.__IF.hits[k] || 0) 
   .    [nomip] load http://localhost:40911/flyDiy/index.html?gfx=potato
+  .    [nomip] boot gone after 55 s
+  .    [nomip] PAGE_RIG ok
+  .    [nomip] Go pressed (1 of 8)
+  .    [nomip] the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground fields"}
+  .    [nomip] the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    [nomip] the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    [nomip] the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Forest Air Club"}
+  .    [nomip] the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 58"}
+  .    [nomip] the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 29 / 147"}
+## probe exit 130
