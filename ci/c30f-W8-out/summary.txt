@@ -15,3 +15,8 @@ GATE FLOATBITS: PASS
 GATE FLOATBITS: FAIL
 FLOATBITS FAIL  1389.9 s  [4 shards]
 == line 4 start 14:43:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+   line 4 exit 0 15:02:41
+GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev.html, the user's Cub; worker and inline)
+GATE DMGCRASHUI: PASS
+DMGCRASHUI PASS  1144.1 s
+== line 5 start 15:02:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
