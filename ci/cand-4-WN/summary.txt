@@ -13,3 +13,5 @@ IMPHOLD PASS
    (5 s)
 TREEWALK PASS
    (430 s)
+SMALLFAR PASS
+   (5 s)
