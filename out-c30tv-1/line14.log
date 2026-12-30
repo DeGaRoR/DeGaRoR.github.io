@@ -1,0 +1,143 @@
+[run_gates] 0/12 jobs done · running WALKSKIP 30 s
+[run_gates] 0/12 jobs done · running WALKSKIP 60 s
+[run_gates] 0/12 jobs done · running WALKSKIP 90 s
+[run_gates] 0/12 jobs done · running WALKSKIP 120 s
+[run_gates] 0/12 jobs done · running WALKSKIP 150 s
+[run_gates] 0/12 jobs done · running WALKSKIP 180 s
+[run_gates] 0/12 jobs done · running WALKSKIP 210 s
+[run_gates] 0/12 jobs done · running WALKSKIP 240 s
+[run_gates] 0/12 jobs done · running WALKSKIP 270 s
+[run_gates] 0/12 jobs done · running WALKSKIP 300 s
+[run_gates] 1/12 jobs done · running GAUGECULL 3 s
+[run_gates] 1/12 jobs done · running GAUGECULL 33 s
+[run_gates] 1/12 jobs done · running GAUGECULL 63 s
+[run_gates] 1/12 jobs done · running GAUGECULL 93 s
+[run_gates] 1/12 jobs done · running GAUGECULL 123 s
+[run_gates] 1/12 jobs done · running GAUGECULL 153 s
+[run_gates] 1/12 jobs done · running GAUGECULL 183 s
+[run_gates] 1/12 jobs done · running GAUGECULL 213 s
+[run_gates] 1/12 jobs done · running GAUGECULL 243 s
+[run_gates] 1/12 jobs done · running GAUGECULL 273 s
+[run_gates] 1/12 jobs done · running GAUGECULL 303 s
+[run_gates] 1/12 jobs done · running GAUGECULL 333 s
+[run_gates] 1/12 jobs done · running GAUGECULL 363 s
+[run_gates] 1/12 jobs done · running GAUGECULL 393 s
+[run_gates] 1/12 jobs done · running GAUGECULL 423 s
+[run_gates] 1/12 jobs done · running GAUGECULL 453 s
+[run_gates] 1/12 jobs done · running GAUGECULL 483 s
+[run_gates] 1/12 jobs done · running GAUGECULL 513 s
+[run_gates] 1/12 jobs done · running GAUGECULL 543 s
+[run_gates] 1/12 jobs done · running GAUGECULL 573 s
+[run_gates] 1/12 jobs done · running GAUGECULL 603 s
+[run_gates] 1/12 jobs done · running GAUGECULL 633 s
+[run_gates] 2/12 jobs done · running WS087 7 s
+[run_gates] 2/12 jobs done · running WS087 37 s
+[run_gates] 2/12 jobs done · running WS087 67 s
+[run_gates] 2/12 jobs done · running WS087 97 s
+[run_gates] 2/12 jobs done · running WS087 127 s
+[run_gates] 2/12 jobs done · running WS087 157 s
+[run_gates] 2/12 jobs done · running WS087 187 s
+[run_gates] 2/12 jobs done · running WS087 217 s
+[run_gates] 2/12 jobs done · running WS087 247 s
+[run_gates] 3/12 jobs done · running ACCEPT 12 s, DRAG 12 s
+=== DRAG ===
+| card | CdS ours / real | band | body | cool+heads | screen | junct | exh | gear | brace | swet m2 | f | FF |
+| cub      | 0.84 / 0.75 (12 %) | +-15 % | 0.277 | 0.011 | 0.023 | 0.017 | 0.006 | 0.202 | 0.023 | 14.9 | 5.4 | 1.40 |
+  ok     cub: CdS 0.843 m2 within 15 % of 0.75 (J-3: 65 hp x 0.75 at 120 km/h)
+  ok     cub: the gear only adds
+  ok     cub: the build-up sums to the axial row
+| jodel    | 0.55 / 0.6 (-8 %) | +-25 % | 0.146 | 0.010 | 0.023 | 0.027 | 0.006 | 0.147 | 0.023 | 13.8 | 4.2 | 1.82 |
+  ok     jodel: CdS 0.555 m2 within 25 % of 0.6 (D.112: 65 hp x 0.75 x eta 0.75 at 150 km/h)
+  ok     jodel: the gear only adds
+  ok     jodel: the build-up sums to the axial row
+| c172     | 0.51 / 0.47 (9 %) | +-25 % | 0.163 | 0.018 | 0.022 | 0.017 | 0.006 | 0.093 | 0.000 | 20.8 | 5.0 | 1.49 |
+  ok     c172: CdS 0.515 m2 within 25 % of 0.47 (172R: 160 hp x 0.75 at 218 km/h)
+  ok     c172: the gear only adds
+  ok     c172: the build-up sums to the axial row
+| rv       | 0.33 / 0.2 (67 %) | +-100 % | 0.092 | 0.000 | 0.010 | 0.027 | 0.006 | 0.063 | 0.000 | 13.8 | 6.2 | 1.27 |
+  ok     rv: CdS 0.334 m2 within 100 % of 0.2 (RV-7: 180 hp x 0.75 at 310 km/h; the wing row's residual is declared)
+  ok     rv: the gear only adds
+  ok     rv: the build-up sums to the axial row
+| beaver   | 0.75 / 0.8 (-6 %) | +-35 % | 0.208 | 0.000 | 0.023 | 0.017 | 0.012 | 0.247 | 0.000 | 27.1 | 5.2 | 1.45 |
+         beaver: reported, not held (DHC-2: 450 hp x 0.75 at 222 km/h)
+| caravan  | 0.68 / 0.57 (19 %) | +-35 % | 0.221 | 0.011 | 0.023 | 0.017 | 0.006 | 0.161 | 0.000 | 34.6 | 6.4 | 1.24 |
+         caravan: reported, not held (208: 675 shp x 0.75 at 324 km/h)
+  ok     the stock body in alloy is cleaner than in fabric (0.207 -> 0.083 m2)
+  ok     a round section is cleaner than a box (0.228 -> 0.185 m2)
+  ok     cylinders outside a narrow cowl cost what a cowled engine does not (0.000 -> 0.094 m2)
+  ok     a bubble is cleaner than a flat screen (0.023 -> 0.010 m2)
+         the stock aeroplane's axial row: 0.475 m2 (the fiche read 0.574 with the gear inside it)
+GATE DRAG: PASS
+[run_gates] 4/12 jobs done · running ACCEPT 42 s, GEARFALL 9 s
+[run_gates] 4/12 jobs done · running ACCEPT 72 s, GEARFALL 39 s
+=== GEARFALL ===
+1. the flight's case: the brace kinks on a tail-high, sliding touch, the leg goes
+  ok    the brace kinks and its leg lets go: lean 0.1 deg, CG down 0.51 m, low tip -0.02 m, 0.1 m/s left, 10 broken, first AXLER-S1BR kink, groups [gearR:gear, gearL:gear], "the landing gear broke"
+  ok    it comes down: the wing tip on the ground (19.8 deg at most, tip under 15 cm), the CG over 30 cm lower, the aeroplane stopped (under 3 m/s)
+  ok    the crash says what happened: a gear member broke / the landing gear broke
+2. a firm touch at the same speed and attitude
+  ok    nothing breaks: lean 0.9 deg, CG down -0.02 m, low tip 1.48 m, 7.5 m/s left, 0 broken, first null, groups [], "null"
+3. each member alone, rolling at 15 m/s
+  ok    AXLEL-S0BL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S0BL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S1BL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S1BL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S0TL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S0TL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S0BR (a wire): it snaps, the leg stands, no crash: lean 0.1 deg, CG down -0.03 m, low tip 1.68 m, 10.6 m/s left, 1 broken, first AXLEL-S0BR tension, groups [], "a bracing wire snapped"
+  ok    AXLER-S0BL (a wire): it snaps, the leg stands, no crash: lean 0.0 deg, CG down -0.03 m, low tip 1.69 m, 10.6 m/s left, 1 broken, first AXLER-S0BL tension, groups [], "a bracing wire snapped"
+  ok    AXLEL-AXLER (the axle bar): a leg goes: lean 19.8 deg, CG down 0.41 m, low tip -0.02 m, 0.1 m/s left, 7 broken, first AXLEL-AXLER tension, groups [gearR:gear], "the landing gear broke"
+  ok    TW-TPB (the tailwheel): it goes: lean 0.0 deg, CG down -0.01 m, low tip 1.61 m, 10.6 m/s left, 6 broken, first TW-TPB tension, groups [tw:gear], "the landing gear broke"
+  ok    the Cub's gear joints: gearL:gear, gearR:gear, tw:gear
+4. the metal Cessna's nose leg
+  ok    tw:gear, one load member: it goes, the nose comes down: lean 0.0 deg, CG down 0.19 m, low tip 1.58 m, 0.0 m/s left, 6 broken, first TW-S0BL tension, groups [tw:gear], "the landing gear broke"
+  ok    a nose strut drawn as a wire, kinked: the leg goes, the crash says the gear: lean 0.0 deg, CG down 0.19 m, low tip 1.58 m, 0.0 m/s left, 6 broken, first TW-MNTBL kink, groups [tw:gear], "the landing gear broke"
+5. a snapped wire's ends drawn
+  ok    a wire alone: two ends, the belly's the longer: 0.12, 0.35
+  ok    its leg gone: the belly's end alone
+  ok    a load member draws no wire
+  17/17 checks
+GATE GEARFALL: PASS
+=== GAUGECULL ===
+ok   C7 gaugeCull after the eye is placed, before the render; it makes no material and no program
+-- cub_2026-09-20_corrected: 37 gauges; chase main ON 956 / OFF 997, shadow 139.75 / 139.75; hidden 30 groups (41 meshes); worst hidden 1.41 px on a 150-line buffer, fov 46
+ok   C1 cub_2026-09-20_corrected the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 41, hidden meshes 41, shadow 139.75 / 139.75
+ok   C2 cub_2026-09-20_corrected every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.406 px, lamps hidden 0
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 888 / 888 draws; hidden on it 0 (were 30); 5 frames main 908 / 908
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cub_2026-09-20_corrected the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=-1.421305191866718e-14,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr | OFF point 2700 the same block
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 30 (were 30), main OFF - ON 41, meshes 41
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: 49 gauges; chase main ON 957 / OFF 1016, shadow 143.75 / 143.75; hidden 42 groups (59 meshes); worst hidden 1.37 px on a 150-line buffer, fov 46
+ok   C1 cessna172r_2026-11-08 the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 59, hidden meshes 59, shadow 143.75 / 143.75
+ok   C2 cessna172r_2026-11-08 every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.373 px, lamps hidden 0
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 915 / 915 draws; hidden on it 0 (were 42); 5 frames main 928.2 / 928.2
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cessna172r_2026-11-08 the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.9359397597420794e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac | OFF point 2345 the same block
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 42 (were 42), main OFF - ON 59, meshes 59
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+GATE GAUGECULL: PASS
+=== WALKSKIP ===
+GATE WALKSKIP - on by default (?mwfix=0 off): the standing scenery out of the matrix walk, everything else as it was (the page in node)
+  ok   0  the switch: on by default and with ?mwfix=1, off with ?mwfix=0 and with no page
+  ok   1a  the switch is on by default (no ?mwfix in the query)
+  ok   1b  the garage: 2406 objects drawn from, stops 0
+  ok   2  HOME: 174 stops, 6044 objects under them, 3538 visited of 10478, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 10487 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":8,"premises:animals":968,"craft":464}, on {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":464}
+  ok   3c  on again: 174 stops, 6044 objects under them, 3579 visited of 10526, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 172 stops, 5869 objects under them, 4494 visited of 11275, wrong 0, elsewhere 0
+  ok   4b  back at HOME: 174 stops, 6059 objects under them, 4020 visited of 10947, wrong 0, elsewhere 0
+  ok   5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 37 frames
+  ok   5c  after: 173 stops, 4276 objects under them, 5797 visited of 10942, wrong 0, elsewhere 0
+  ok   6  a wing torn off (19 breaks): wrong or stray stops on any frame 0; after 174 stops, 6060 objects under them, 3985 visited of 10913, wrong 0, elsewhere 0
+  ok   7a  rolling in: stray stops 0
+  ok   7b  the garage: 2424 objects drawn from, stops 0
+  ok   7c  out again: 174 stops, 6060 objects under them, 3971 visited of 10899, wrong 0, elsewhere 0
+  ok   8  the page's own check agrees: 174 stops, 6060 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+GATE WALKSKIP: PASS
+[run_gates] 5/12 jobs done · running ACCEPT 102 s, ENGTORQUE 2 s
+[run_gates] 5/12 jobs done · running ACCEPT 132 s, ENGTORQUE 32 s
+[run_gates] 5/12 jobs done · running ACCEPT 162 s, ENGTORQUE 62 s
+[run_gates] 6/12 jobs done · running ACCEPT 192 s, SPECFIX 7 s
+[run_gates] 6/12 jobs done · running ACCEPT 222 s, SPECFIX 37 s
+[run_gates] 6/12 jobs done · running ACCEPT 252 s, SPECFIX 67 s
