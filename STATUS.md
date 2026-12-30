@@ -1,13 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T05:01:19Z (UTC)
+- updated: 2026-12-30T05:06:27Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c30tv-W8 line 9 (COVERBLOCKS) running; then smk-WA cuts in (A0 'NOW'), then c30tv from line 10
-- last progress: 05:01Z: smk-WA accepted, starts when c30tv's line 9 ends
-- queue: 1. c30tv-W8 (from * A0 REDS) [line 9 COVERBLOCKS running since 04:51Z]: lines 1-8 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS, SIMDIVERGE PASS, SKIP-AMPHIB PASS); its runner is held, so it PAUSES after line 9 for smk-WA, then resumes with START=10 in its own tree (same OUT)
-2. smk-WA (from * A0 REDS: TV3 smoke NOW, the 19 tv2b2-a gates in 4 lines): claude/ci/smk-1 39231b46d, fresh tree, bash ci/smk/run.sh A, list exactly as committed; out claude/ci-results-smk-WA (ci/smk-WA-out/), pushed after every line. GATE PAVEMENT read as SKIPPED-TIMING (an absolute ms row: verdict(ms < 2000)); it still runs as committed
+- running job: - smk-WA RUNNING since 05:05Z (BUILD 0, COMMITHYGIENE line done); c30tv paused after line 9, resumes at line 10 after it
+- last progress: 05:06Z: c30tv PAUSED after line 9 (COVERBLOCKS PASS); smk-WA STARTED 05:05Z
+- queue: 1. c30tv-W8 (from * A0 REDS): lines 1-9 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS, SIMDIVERGE PASS, SKIP-AMPHIB PASS, COVERBLOCKS PASS); PAUSED after line 9 at 05:05Z; resumes with START=10 in its own tree (same OUT)
+2. smk-WA [RUNNING since 05:05Z] (from * A0 REDS: TV3 smoke NOW, the 19 tv2b2-a gates in 4 lines): claude/ci/smk-1 39231b46d, fresh tree, bash ci/smk/run.sh A, list exactly as committed; out claude/ci-results-smk-WA (ci/smk-WA-out/), pushed after every line. GATE PAVEMENT read as SKIPPED-TIMING (an absolute ms row: verdict(ms < 2000)); it still runs as committed
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
