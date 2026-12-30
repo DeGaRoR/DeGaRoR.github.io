@@ -140,3 +140,86 @@ STAND     PASS     0.1 s
 WINGSMITH PASS     0.3 s
 BEACON    PASS     0.1 s
 == line 15 start 08:02:09: for n in 103 12 106 129 6 47 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 15 exit 0 08:44:27
+## DERIVED list:103
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:12
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:106
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:129
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:6
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:47
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:7
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30tv-W4, 08:44:27)
+ROCKMAP PASS       1 PASS;
+RWYTREES PASS       1 PASS;
+PBLUR PASS       1 PASS;
+UNIFY FAIL       1 FAIL;
+SKISEL PASS       1 PASS;
+FLEX PASS       1 PASS;
+DMGTYRE FAIL       1 FAIL (3);
+DMGPLOUGH PASS       1 PASS;
+SIMWORKER-FLOAT PASS       1 PASS;
+PROPCLEAR PASS       1 38 cards, each disc >= 0.1 m over the ground braked at rest;      1 PASS;
+SOAR PASS       1 PASS;
+DRAGPAUSE PASS       1 PASS;      1 no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo;
+ENGINELESS PASS       1 PASS;
+COOKRETRY PASS       1 PASS;
+SLOPE PASS       1 PASS;
+HANDLE PASS       1 PASS;
+OBSTACLE PASS       1 PASS;
+DESIGNSIM PASS       1 PASS;
+NACELLE PASS       1 PASS;
+PICKHOVER PASS       1 PASS;
+SCENERYED PASS       1 PASS;
+MUDDEPOSIT PASS       1 PASS;
+TUTORWALK PASS       1 PASS;
+CTXRESTORE PASS       1 PASS;
+SUBSTEP PASS       1 PASS;
+SIMWORKER-START PASS       1 PASS;
+CITYCOOK PASS       1 PASS;
+WEARPRICE PASS       1 PASS;
+ROCKS PASS       1 PASS;
+DRAFTING PASS       1 PASS;
+PARTS PASS       1 PASS;
+WINGSTRUCT PASS       1 PASS;
+FRAMES PASS       1 PASS;
+STRUTOPT PASS       1 PASS;
+LIVERY10 PASS       1 PASS;
+AERO PASS       1 PASS;
+LIVERYSTROKE PASS       1 PASS;
+BUILD PASS       1 PASS;
+ATMO PASS       1 PASS;
+STORAGE PASS       1 PASS;
+GFX PASS       1 PASS;
+HYPOT PASS       1 PASS;
+PATCHBOUNDS PASS       1 PASS;
+SCENERY PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+POSTFX PASS       1 PASS;
+WINGSMITH PASS       1 PASS;
+NIGHTVISIBILITY PASS       1 PASS;
+FOG PASS       1 PASS;
+STAND PASS       1 PASS;
+BEACON PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:103 PASS
+list:12 PASS
+list:106 PASS
+list:129 PASS
+list:6 PASS
+list:47 PASS
+list:7 PASS
+REDS C30TV W 4 DONE 08:44:28: PASS 49 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
