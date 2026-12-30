@@ -1,0 +1,15 @@
+AssertionError [ERR_ASSERTION]: 2b. the second pack draws 0 here (kept)
+
+2 !== 1
+
+    at once (/workspace/wt-tarr-once-2/flyDiy/tools/_packinputs_check.js:51:24)
+    at async /workspace/wt-tarr-once-2/flyDiy/tools/_packinputs_check.js:64:49 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+  FAIL 2b. the second pack draws 0 here (kept)
+GATE PACKINPUTS: FAIL
