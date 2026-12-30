@@ -1,0 +1,4 @@
+HEADCHECK git rev-parse HEAD = a8c687631d9637e120b8f0bd4151a42f2178e1a5 = the job's ref a8c687631d9637e120b8f0bd4151a42f2178e1a5
+MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-30T13:55:33Z)
+=== CMD 2026-12-30T13:55:33Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/pt_grasslook-H ci/grasslook-H/commands.txt; ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/grasslook-H/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/grasslook-H/build.txt ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD grasslook-H "build"
+BUILD exit 0
