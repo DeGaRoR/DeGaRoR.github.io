@@ -1,0 +1,7 @@
+id: tv3g-WN (from * A0 REDS)
+ref: 2c5968bd40e07874213515f717af856f7c7b9ebb (claude/ci/tv3g-WN), fresh detached worktree, HEAD 2c5968bd40e07874213515f717af856f7c7b9ebb
+start UTC: 2026-12-30T03:40:02Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/tv3g/run.sh "$PWD/out-tv3g" 
+out: ci/tv3g-WN-out/ = out-tv3g/ copied after every step; ci/tv3g-WN/summary.txt = its summary.txt
