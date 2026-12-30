@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T03:09:21Z (UTC)
+- updated: 2026-12-30T03:19:46Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: c30tv-W9n (resumed at line 10).
@@ -64,9 +64,10 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30tv-W9n (from * A0 REDS: W9's c30tv list less the 6 timing gates) b68e406b75, its own worktree, tree not edited -> ci/c30tv-W9n-out/ on claude/ci-results-c30tv-W9n, a push after every line. Started 00:24Z; BUILD 0; line 3 STANDYIELD PASS (2248 s); CUT after line 3 at 01:01:44Z for keyh-W9 (REDS); RESUMED at line 4 (NOSELEG) 01:20:31Z. 02:40Z: NOSELEG, SIMWORKER-PAGE, ARMLOAD PASS; DMGUPLOAD FAIL (shards 0 and 2: 'a fresh roll-out already holds stale buffers' + 'STALE GPU BUFFERS after crash -> the shed -> roll-out', mesh craftShadowFoldOut.position, metal and cub; shard 1 PASS); TAXICLEAR PASS; line 9 DMGWIND running. CUT after line 9 (02:53:09Z) for inst-W9 and w860b-W9 (REDS); RESUMED at line 10 (ENGHEADS-PAGE) 03:09Z. HELD lines (W9's read; REDS' 'hold that line only'): 12 (AUDIOENG 'ms < 1.0 per 128-frame block'), 13 (ROLLANIM 'us < 200 a hooked frame'), 14 (HYDRO 'bake budget bakeMs < 1500', Date.now); their 35 gates do not run (NO VERDICT); details in HELD.txt.
+- c30tv-W9n (from * A0 REDS: W9's c30tv list less the 6 timing gates) b68e406b75, its own worktree, tree not edited -> ci/c30tv-W9n-out/ on claude/ci-results-c30tv-W9n, a push after every line. Started 00:24Z; BUILD 0; line 3 STANDYIELD PASS (2248 s); CUT after line 3 at 01:01:44Z for keyh-W9 (REDS); RESUMED at line 4 (NOSELEG) 01:20:31Z. 02:40Z: NOSELEG, SIMWORKER-PAGE, ARMLOAD PASS; DMGUPLOAD FAIL (shards 0 and 2: 'a fresh roll-out already holds stale buffers' + 'STALE GPU BUFFERS after crash -> the shed -> roll-out', mesh craftShadowFoldOut.position, metal and cub; shard 1 PASS); TAXICLEAR PASS; line 9 DMGWIND running. CUT after line 9 (02:53:09Z) for inst-W9 and w860b-W9 (REDS); RESUMED at line 10 (ENGHEADS-PAGE) 03:09Z; line 15 done 03:17Z; line 16 (DERIVED, the last line) running. HELD lines (W9's read; REDS' 'hold that line only'): 12 (AUDIOENG 'ms < 1.0 per 128-frame block'), 13 (ROLLANIM 'us < 200 a hooked frame'), 14 (HYDRO 'bake budget bakeMs < 1500', Date.now); their 35 gates do not run (NO VERDICT); details in HELD.txt.
 
 ## Queue (in order)
+- tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
 - savecyc-1 shard 4 of 6: on hold until REDS says so.
 
 ## Finished
