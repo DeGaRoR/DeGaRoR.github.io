@@ -1352,6 +1352,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:39 DONE smk-WT (39231b46d): AA PASS, MATONCE PASS; EVENPRES ENV (unknown gate id on this ref; nearest is EVENWAIT, not run unasked); pushed on claude/ci-results-smk-WT. sm5-WP started
 - 05:47 DONE sm5-WP (c6bd10e8c): FRAMECOST PASS; pushed on claude/ci-results-sm5-WP. c30tv-W2 RESUMED at line 9 (the cut one, rerun whole)
 - 06:19 c30tv-W2 resumed 05:47 at START=9 in last night's built tree (/workspace/c30, HEAD 9fa6d8330, built at line 1, kept between passes), as A0 asked. Line 9 (the --jobs=2 bundle) done 06:19; line 10 running
+- 06:19 c30tv-W2 line 9: LINEUP FAIL (1), TRAILER FAIL, 9 PASS; TERRAINMATCH NO VERDICT (THROW: ReferenceError o is not defined in nearRunway via ground_drawn.js eval)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
