@@ -1,0 +1,83 @@
+w8622-WT HEAD f56832f60d4488d0751fee7767c4dd5259a6aa1f start 2026-12-30T07:17:13Z
+== line 1 start 07:17:13: node --check src/core/20_world.js && node --check src/viewer/world_boot.js && node --check tools/_sunhz_check.js && echo "CHECK ok"
+   line 1 exit 0 07:17:13
+== line 2 start 07:17:13: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 07:17:16
+== line 3 start 07:17:16: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 07:17:16
+== line 4 start 07:17:16: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 4 exit 0 07:17:20
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     4.2 s
+== line 5 start 07:17:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SUNHZ
+   line 5 exit 0 07:17:32
+GATE SUNHZ: PASS
+SUNHZ     PASS    12.3 s
+== line 6 start 07:17:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GE
+   line 6 exit 0 07:26:33
+GATE GE: PASS
+GE        PASS   541.0 s
+== line 7 start 07:26:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GROUNDCEIL
+   line 7 exit 0 07:48:39
+GATE GROUNDCEIL: PASS
+GROUNDCEIL PASS  1325.4 s
+== line 8 start 07:48:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MICRO
+   line 8 exit 0 07:51:30
+GATE MICRO: PASS
+MICRO     PASS   171.5 s
+== line 9 start 07:51:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDLADDER
+   line 9 exit 0 07:52:12
+GATE MUDLADDER: PASS
+MUDLADDER PASS    41.8 s
+== line 10 start 07:52:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMCOOK
+   line 10 exit 0 08:03:32
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+PREMCOOK  PASS   679.5 s  [1 row PARKED]
+== line 11 start 08:03:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMRASTER
+   line 11 exit 0 08:09:43
+GATE PREMRASTER: PASS
+PREMRASTER PASS   370.9 s  [1 row PARKED]
+== line 12 start 08:09:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ASSETBUDGET
+   line 12 exit 0 08:09:44
+GATE ASSETBUDGET: PASS
+ASSETBUDGET PASS     1.4 s
+== line 13 start 08:09:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAZY
+   line 13 exit 1 08:09:47
+  FAIL the request lists: browserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+GATE LAZY: FAIL (1)
+LAZY      FAIL     2.7 s
+== line 14 start 08:09:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
+   line 14 exit 0 08:11:21
+GATE PREMISES: PASS
+PREMISES  PASS    93.8 s
+== line 15 start 08:11:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STAGES
+   line 15 exit 0 08:14:27
+GATE STAGES
+GATE STAGES: PASS
+STAGES    PASS   186.2 s
+== line 16 start 08:14:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TESTFIELD
+   line 16 exit 0 08:17:11
+GATE TESTFIELD: PASS
+TESTFIELD PASS   163.9 s
+== line 17 start 08:17:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+   line 17 exit 0 08:20:08
+GATE UISMOKE: PASS
+UISMOKE   PASS   177.2 s
+== per gate (w8622-WT, 08:20:08)
+COMMITHYGIENE PASS       1 PASS;
+SUNHZ PASS       1 PASS;
+GE PASS       1 PASS;
+GROUNDCEIL PASS       1 PASS;
+MICRO PASS       1 PASS;
+MUDLADDER PASS       1 PASS;
+PREMCOOK PASS       1 PASS;
+PREMRASTER PASS       1 PASS;
+ASSETBUDGET PASS       1 PASS;
+LAZY FAIL       1 FAIL (1);
+PREMISES PASS       1 PASS;
+STAGES PASS       1 PASS;
+TESTFIELD PASS       1 PASS;
+UISMOKE PASS       1 PASS;
+REDS W8622 W T DONE 08:20:08: PASS 13 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh (START=1) exit 0 08:20:08
