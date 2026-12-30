@@ -18,3 +18,7 @@ PBLUR     PASS   700.6 s
    line 5 exit 0 22:44:32 wall 80 s, peak RSS one process 2406 MB, all processes 2406 MB (ps every 10 s)
 GATE PHONEFX: PASS
 PHONEFX   PASS    74.7 s
+== line 6 start 22:44:35: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+   line 6 exit 0 22:48:15 wall 220 s, peak RSS one process 6118 MB, all processes 6118 MB (ps every 10 s)
+GATE PHONETRIP: PASS
+PHONETRIP PASS   217.5 s
