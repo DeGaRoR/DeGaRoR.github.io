@@ -89,12 +89,22 @@ const trunks = (key, n, x0, z0, w, hMin, hMax) => {
   let h_ = 2166136261; for (let i = 0; i < key.length; i++) h_ = Math.imul(h_ ^ key.charCodeAt(i), 16777619);
   // (STEPCOST-4: never on the strip's clearing - the fill's own rule, 20_world.js treeAeroBlocked, G1091; stepcost-3's sets stood on
   //  the runway and the taxiway, the taxi stopped at every trunk and no flight left the ground)
+  // (STEPCOST-4e: and only where the woodland plants (20_world.js): the woods by the island's class map (tree, shrub; not grass, whose
+  //  taxi paths no test here can see; never built, bare, crop or water), off the premises' tree and lot excludes - stepcost-4 at 20000
+  //  still blocked w14's taxiway)
   const R = rngOf(h_), a = new Float32Array(n * 5), tk = [0, 0], blocked = W.treeAeroBlocked || NOCLEAR;
+  const I_ = W.island, WC = I_ && I_.WC, PMo = W.premises && W.premises.overlay;
+  const plantable = (x, z, y0) => {
+    if (I_ && I_.effClass && WC) { const k = I_.effClass(x, z); if (k !== WC.TREE && k !== WC.SHRUB) return false; }
+    if (PMo && PMo.excludeAt && (PMo.excludeAt(x, z, 'trees') || PMo.excludeAt(x, z, 'lot'))) return false;
+    return !(W.waterH(x, z) > y0);
+  };
   let m = 0;
   for (let i = 0; i < n; i++) {
     const x = x0 + R() * w, z = z0 + R() * w, H = hMin + R() * (hMax - hMin), rr = R();
     if (blocked(x, z)) continue;
     const y0 = W.terrainH(x, z);
+    if (!plantable(x, z, y0)) continue;
     C.TREE_HITS.trunkOf(H, 0.2 + 0.2 * rr, tk);
     a.set([x, z, y0, tk[0], y0 + tk[1]], m * 5); m++;
   }
