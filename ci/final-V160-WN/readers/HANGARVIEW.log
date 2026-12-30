@@ -1,0 +1,29 @@
+=== HANGARVIEW ===
+PASS 1 THE FACES PAIR: the lookup's face and NDC are the capture camera's own (a turned shed)  [4000 directions, worst 5.88e-15, off-face 0]
+  PASS 2 THE DISTANCE: the resolve inverts three's reversed depth and the logarithmic buffer  [worst relative: reversed 2.22e-16, log 5.68e-16]
+  PASS 3a the boot captures after the warm draw and the stand's grass (under the screen)
+  PASS 3b the view's programs are linked before the reveal
+  PASS 3c a return's recapture is deferred, a face a shed frame
+  PASS 3d the capture keeps the craft's lights in the world (its meshes hidden)
+  PASS 3e hangar.js outdoorsShow: the outdoors' span off, the walls' polish stays; the live sky kept behind the view (HANGAR-VIEW C)
+  PASS 3f the build manifest carries hangar_view.js after hangar.js
+  PASS 3g the world hands its eased exposure (the capture is lit as the world shows it)
+  PASS 3h potato / laptop / retro at 768, none on a software renderer
+  PASS 3i the capture is drawn as the world frame is (the linear split: radiance, decoded in the room under the exposure ratio; else display-space)
+  PASS 3j the world is updated and drawn from the capture eye (hvC: the centre, or the doorway with ?hvc=door - the main camera there, put back after every face)
+  PASS 3k the shed frames never capture while the boot does (one set, six faces)
+  PASS 3l the capture target's mode is kept in the view (capLin), never on a target's userData (three r186 has none: the boot's first face threw)
+  PASS 3m the view is OFF by default, on only with ?hview=1 (HANGAR-OUTDOORS, 17 Nov: the user)
+  PASS 3n the room bakes the clouds' noise itself (the world's draw is its only other baker), and re-shoots its probe when done (GARAGE-CLOUDS)
+  PASS 3o no control byte in the view's sources, and ?hvc=door's test is a word boundary (HVC-DOOR: a backspace byte never matched)
+  PASS 3p the plot's ground pad goes with the room's outdoors while the world's view stands in (the Shed's brown band past the door)
+  PASS 3q a live-sky capture hides the world's sky dome too: the capture's sky stays transparent and the room's live clouds show through the door
+  PASS 4 NO READBACK in hangar_view.js (the distance reaches the mesh by a vertex fetch)
+  PASS 4b no control byte in the room's sources, and ?roompolish=0 / ?roomdirt=0 are word boundaries (HANGAR-BS: a backspace byte never matched)
+GATE HANGARVIEW: PASS
+
+──────── summary ────────
+HANGARVIEW PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
