@@ -1,3 +1,4 @@
 job chinookknown-2-WN (from * A0 REDS, housekeeping; WORKER-8, node only, alone)
 W8 start 2026-12-30T18:57:44Z; ref claude/ready/planes-chinookknown-2 64bde48b7fc17d9ef43ad75c27fd48e8b08f66d4 (read only, never pushed); HEAD 64bde48b7fc17d9ef43ad75c27fd48e8b08f66d4; nproc 4; node v22.24.0
 out ci/chinookknown-2-WN-out/ on claude/ci-results-chinookknown-2-WN, pushed after each step; nothing under flyDiy/ committed
+W8 end 2026-12-30T19:04:14Z

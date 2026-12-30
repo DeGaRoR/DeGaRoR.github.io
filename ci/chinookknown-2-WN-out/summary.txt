@@ -7,3 +7,27 @@ $ git diff --stat ef0180cd8e^ 64bde48b7f
 CHECK tools/_wingflex_check.js exit 0
 BUILD exit 0
 COMMITHYGIENE exit 0: GATE COMMITHYGIENE: PASS
+== WINGFLEX start 18:57:56 (the 3-hour copy)
+   WINGFLEX exit 0 19:04:13: PASS;
+-- the chinook row(s), word for word:
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  KNOWN arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [baseline 1.120]
+-- every KNOWN row:
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.2 mm)  [baseline 0.004]
+  KNOWN arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [baseline 1.120]
+  KNOWN arch motorglider: 1 g - park 2.80 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 64.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.00 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: 1 g - park 2.14 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.55 in [1.6, 2.3]  [baseline 1.542]
+  KNOWN arch trimotor: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+-- every FAIL row:
+DONE chinookknown-2-WN 19:04:14: COMMITHYGIENE PASS, WINGFLEX PASS;
