@@ -38,3 +38,4 @@ COVER     FAIL    55.3 s
   ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
 == line 8 start 14:51:05: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
    line 8 STOPPED 14:59:40 by [CLOUD] WORKER-9, by pid (A0's correction: COVERBLOCKS / COVERGROW run past run_gates.js's 1800 s cap on this field): no verdict; run again below with the 3-hour copy
+== list B (commands_b.txt) start 14:59:51, same worktree, HEAD b945ee431b4f8f614bf4fb17e12e720e71f73731
