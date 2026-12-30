@@ -106,3 +106,72 @@ PICHEAL   PASS     0.1 s
 CARDESC   PASS     0.6 s
 REFBLOCK  PASS     0.2 s
 == line 12 start 14:32:06: for n in 41 111 128 105; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 12 exit 0 15:13:15
+## DERIVED list:41
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:111
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:128
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:105
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30f-W6, 15:13:15)
+WAKELOCK PASS       1 PASS;
+CLOUD PASS       1 PASS;
+SIMDIVERGE PASS       1 PASS;
+GEN PASS       1 PASS;
+DMGNOSE PASS       1 PASS;
+PARKED NO VERDICT (no GATE line)
+SKISARDENT NO VERDICT (no GATE line)
+RODROW NO VERDICT (no GATE line)
+LINKFLEX NO VERDICT (no GATE line)
+TAKEOFF NO VERDICT (no GATE line)
+PHONETRIP NO VERDICT (no GATE line)
+BENCHTORN NO VERDICT (no GATE line)
+STICKERFIT NO VERDICT (no GATE line)
+SNOWFLY NO VERDICT (no GATE line)
+COOL NO VERDICT (no GATE line)
+WXMENU NO VERDICT (no GATE line)
+PILLAR NO VERDICT (no GATE line)
+KTX2 PASS       1 PASS;
+COCKPITCTL PASS       1 PASS;
+FOLDWRITTEN PASS       1 PASS;
+ROUGHWHEEL PASS       1 PASS;
+CARDFUZZ PASS       1 PASS;
+LAWN PASS       1 PASS;
+MOUNT PASS       1 PASS;
+CLIP PASS       1 PASS;
+ENERGY PASS       1 PASS;
+FLOATS PASS       1 PASS;
+STORYPACK PASS       1 PASS;
+PODEDITOR PASS       1 PASS;
+STRESS PASS       1 PASS;
+SHMOVE PASS       1 PASS;
+SPITFIX PASS       1 PASS;
+FIT PASS       1 PASS;
+PIERS PASS       1 PASS;
+GROUNDLIB PASS       1 PASS;
+LIVERYSTROKE PASS       1 PASS;
+OBSTFRAME PASS       1 PASS;
+CARDNAME PASS       1 PASS;
+SAVE PASS       1 PASS;
+GFX PASS       1 PASS;
+PATCHBOUNDS PASS       1 PASS;
+CARDESC PASS       1 PASS;
+NAVAID PASS       1 PASS;
+PACE PASS       1 PASS;
+PICFRESH PASS       1 PASS;      1 sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab;
+NIGHTVISIBILITY PASS       1 PASS;
+SMALLSKIN PASS       1 PASS;
+PICHEAL PASS       1 PASS;      1 every way a plane picture goes missing, closed or said (one 'thumb' log line);
+REFBLOCK PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:41 PASS
+list:111 PASS
+list:128 PASS
+list:105 PASS
+REDS C30F W 6 DONE 15:13:16: PASS 37 / FAIL 0 / NO VERDICT 12 (run_gates gates; DERIVED rows above)
