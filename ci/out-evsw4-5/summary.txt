@@ -109,3 +109,11 @@ REDS EVSW W 5 DONE 01:37:02: PASS 20 / FAIL 0 / NO VERDICT 1 (run_gates gates; D
 == WORKER-5: lone reruns (A0's default: a gate killed or with no GATE line, once more ALONE --jobs=1): INTROSCENE
    rerun INTROSCENE exit 1 01:37:10: NO VERDICT (no GATE line)
 REDS EVSW W 5 DONE (WORKER-5, after the lone reruns above; run.sh's counts above are the first runs)
+
+== WORKER-5 01:37:44: COUNT by each gate's own GATE line: PASS 20 / FAIL 0 / NO VERDICT 1 (INTROSCENE). INTROSCENE (line 17) exit 1 with no GATE line, twice (the list's run and the lone rerun alone): _introscene_check.js throws at its line 4 (an assert at load, before any row) - word for word from line17.log:
+    AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+    
+      assert(a>0&&b>a)
+    
+    at Object.<anonymous> (flyDiy/tools/_introscene_check.js:4:98)
+  The 19 lines of ci/evsw/evsw-W5.txt at 61afe51751 ran as committed (A0's message said 20; the file has 19 non-comment lines). EVENPRES 2 PASS = its selftest (line 4) and the gate (line 5).
