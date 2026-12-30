@@ -20,3 +20,5 @@ the 3-hour copy made
    SPECFIX exit 0 11:36:27: PASS
 == FLOWNBAKE start 11:36:29
    FLOWNBAKE exit 0 11:36:30: PASS
+== CERTGATES start 11:36:32
+   CERTGATES exit 0 11:36:51: PASS
