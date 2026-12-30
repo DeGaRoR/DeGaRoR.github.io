@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 08:20Z
+# WORKER-2 status, 2026-12-30 08:32Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -32,6 +32,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **cfbis-cand1**, started 07:30Z: DONE (reds: read against master d33acdc92a's base) cfbis-cand1; JOB cfbis-cand1; HEAD 7c082e5f09a9790752137db7a6866718148432c9; node v22.23.5 nproc 4 start 2026-12-29T07:30:21Z; end 2026-12-29T07:51:55Z; COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; CABINFIRST | exit 1 | 
 - **cuts2-c1**, started 07:52Z: DONE ALL PASS cuts2-c1; JOB cuts2-c1; HEAD b952d71efba9021df79bbfa14ee5f1c4984d2a0b; node v22.23.5 nproc 4 start 2026-12-29T07:52:38Z; end 2026-12-29T08:30:43Z; COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVERBLOCKS | exit 0 | 794 s | GATE COVERBLOCKS: PASS;; FRAMECOST
 - **planes-boomprobe-1**, started 09:59Z: DONE planes-boomprobe-1; build 0; probe 0
+- **w8622-lazy**, started 08:32Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1359,6 +1360,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:56 w8622-WT: COMMITHYGIENE SUNHZ GE GROUNDCEIL MICRO MUDLADDER PASS; PREMCOOK on
 - 08:11 w8622-WT: PREMCOOK PREMRASTER ASSETBUDGET PASS, LAZY FAIL (1); PREMISES on. ig3b-WB (fe28f9c10, TREESHEETS IMPSHARE) queued after, alone
 - 08:20 DONE w8622-WT (f56832f60): PASS 13 / FAIL 1 - LAZY's fail is ENV (env -i dropped PLAYWRIGHT_BROWSERS_PATH; Playwright looked in ~/.cache); LAZY rerun with the path after ig3b. ig3b-WB starting (runner now passes PLAYWRIGHT_BROWSERS_PATH)
+- 08:32 DONE ig3b-WB (fe28f9c10): TREESHEETS FAIL, IMPSHARE FAIL - both the page stuck on 'patch ground: its fields' past page_rig's 150 s per-call limit (SwiftShader); cannot tell env vs code here, a GPU box run settles it; pushed on claude/ci-results-ig3b-WB. LAZY rerun (w8622) running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
