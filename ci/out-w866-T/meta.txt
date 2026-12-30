@@ -1,5 +1,5 @@
 JOB w866-T (* A0 REDS: w866-WT, the release job A0 had reserved this machine for (sent early: start NOW, alone), list ci/w866/w866-WT.txt run EXACTLY as committed); out claude/ci-results-w866-WT, ci/out-w866-T/ (the folder out-w866-T as the job names it: summary.txt + line*.log; nothing built is pushed)
-start 2026-12-30T09:35:59Z; RUNNING
+start 2026-12-30T09:35:59Z; end 2026-12-30T09:38:45Z
 the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/w866-1 fetched by name; fresh detached worktree at 3f95690c8c7cf7e4f0f386087c0e7647f26e29b1, HEAD 3f95690c8c7cf7e4f0f386087c0e7647f26e29b1; from its root: bash ci/w866/run.sh T $PWD/out-w866-T (its line 1 builds the sources; never committed; the list unedited, no line skipped)
 afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine

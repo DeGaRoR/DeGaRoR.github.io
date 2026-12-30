@@ -38,3 +38,4 @@ TARR FAIL       1 FAIL;
 WORLDRENDER PASS       1 PASS;
 BOOT PASS       1 PASS;
 REDS W866 W T DONE 09:38:40: PASS 4 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
