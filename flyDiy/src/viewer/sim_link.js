@@ -351,6 +351,7 @@ const SIM_LINK = (() => {
                   pilot: { kind: S.pilotChoice || 'auto', profile: S.pilotProfile || undefined, shakedown: shake, nav: true }, withV: true, day: world.day ? world.day.spec() : null, ground: world.groundForce || null, ladder: typeof GROUND_WX !== 'undefined' ? GROUND_WX.ladder() : null,
                   damage: typeof FLYDIY_DAMAGE === 'boolean' ? FLYDIY_DAMAGE : null,   // G1898: the page's ?damage
                   steer: typeof FLYDIY_STEER === 'string' ? FLYDIY_STEER : null,       // STEER-2: the page's ?steer=new|live
+                  swirl: typeof FLYDIY_SWIRL === 'string' ? FLYDIY_SWIRL : null,       // WS-899 SWIRL-NEW: the page's ?swirl=new|live
                   aeroStep: typeof FLYDIY_AEROSTEP === 'number' ? FLYDIY_AEROSTEP : null,   // AEROSTEP: the page's dev ?aerostep
                   phys2: typeof FLYDIY_PHYS2 === 'boolean' ? FLYDIY_PHYS2 : null };         // PHYS2: the page's ?phys2=0 (the A/B)
       // G2400 (FREIGHT-STRAP): the load the page's sim carries (sim.setFreight at the roll-out), flown there too; absent
