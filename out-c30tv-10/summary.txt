@@ -21,3 +21,12 @@ LOOKS     PASS     6.3 s
 GATE BIOME: PASS
 BIOME     PASS     3.8 s
 == line 7 start 23:47:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARCHETYPES
+   line 7 exit 1 00:21:07
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (1)
+ARCHETYPES FAIL  2036.9 s
+== line 8 start 00:21:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RESTCAREFUL
+   line 8 exit 0 00:23:59
+GATE RESTCAREFUL: PASS
+RESTCAREFUL PASS   169.5 s
+   (WORKER-10 00:24:00Z: PAUSED after line 8 for A0's smoothness jobs tgp-1 and stepcost-3 (the runner held from line 8's start, so no later line began; line 8's exit and rows written as run.sh writes them); resumes with START=9)

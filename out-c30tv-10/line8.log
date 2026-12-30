@@ -1,0 +1,24 @@
+=== RESTCAREFUL ===
+C172R: the hit at 1 frames; y45653 b170; armed frames impact 16 / slide 121 / rest 0 (the old rule 60 / 1140 / 600); ms a step at rest 3.57 (old 8.92)
+  ok   C172R: at rest in the last 10 s - the CG's fastest 0.001 m/s (under 0.3)
+  ok   C172R: a hard crash - 45653 yields, 170 breaks
+  ok   C172R: the wreck at rest is never careful - 0 frames armed, 0 guard fallbacks, 0 yields, 0 breaks in the window
+  ok   C172R: the measure bites - the old rule (params.armOld) arms 600 of the 600 frames at rest
+  DC-3: the hit at 2 frames; y33453 b134; armed frames impact 25 / slide 81 / rest 0 (the old rule 25 / 1118 / 600); ms a step at rest 4.12 (old 10.13)
+  ok   DC-3: at rest in the last 10 s - the CG's fastest 0.000 m/s (under 0.3)
+  ok   DC-3: a hard crash - 33453 yields, 134 breaks
+  ok   DC-3: the wreck at rest is never careful - 0 frames armed, 0 guard fallbacks, 0 yields, 0 breaks in the window
+  ok   DC-3: the measure bites - the old rule (params.armOld) arms 600 of the 600 frames at rest
+  Twin Otter v2: the hit at 2 frames; y13893 b26; armed frames impact 22 / slide 24 / rest 0 (the old rule 60 / 1140 / 600); ms a step at rest 2.99 (old 7.12)
+  ok   Twin Otter v2: at rest in the last 10 s - the CG's fastest 0.003 m/s (under 0.3)
+  ok   Twin Otter v2: a hard crash - 13893 yields, 26 breaks
+  ok   Twin Otter v2: the wreck at rest is never careful - 0 frames armed, 0 guard fallbacks, 0 yields, 0 breaks in the window
+  ok   Twin Otter v2: the measure bites - the old rule (params.armOld) arms 600 of the 600 frames at rest
+(169.3 s)
+GATE RESTCAREFUL: PASS
+
+──────── summary ────────
+RESTCAREFUL PASS   169.5 s
+total            169.5 s
+
+BATTERY: PASS
