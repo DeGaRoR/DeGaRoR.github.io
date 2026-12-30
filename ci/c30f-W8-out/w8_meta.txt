@@ -6,3 +6,4 @@ W8 rule (A0's default): a gate killed for memory or with no GATE line stays NO V
 W8 PAUSED after line 5 at 2026-12-30T15:17:47Z for A0's treelight-2b-WN; resume START=6
 W8 RESUMED 2026-12-30T16:08:56Z: START=6 bash ci/c30f/run.sh 8 "$PWD/out-c30f-8" (same tree, same OUT; after treelight-2b-WN and treelight-4-WN)
 W8 run.sh (START=6) exit 0 at 2026-12-30T17:35:53Z
+W8 end 2026-12-30T17:35:55Z; no alone rerun
