@@ -44,3 +44,7 @@ BOOT      PASS     0.1 s
 GATE SIMWORKER-PAGE: PASS
 SIMWORKER-PAGE PASS  1250.5 s
 == line 13 start 01:08:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+   line 13 exit 0 01:26:31
+GATE CLOUD: PASS
+CLOUD     PASS  1099.1 s
+== line 14 start 01:26:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BENCH
