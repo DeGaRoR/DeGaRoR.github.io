@@ -1,0 +1,3 @@
+job c30f-W4 (* A0 REDS, THE BRUTUS-5 FULL COUNT on cand-4: list ci/c30f/c30f-W4.txt as committed, 50 gates (1 timing, alone) + DERIVED 4 planes, ~4.1 h); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-30T13:27:34Z
+claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0 (its parent 572b586bf7 = cand-4 = the list header's ref)
+HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 (fresh detached worktree); cmd from the repo root: bash ci/c30f/run.sh 4 "$PWD/out-c30f-4"; summary.txt + line*.log pushed to ci/c30f-W4/out-c30f-4/ whenever the summary changes; nothing built is pushed
