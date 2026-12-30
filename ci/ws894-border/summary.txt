@@ -1,1 +1,2 @@
 WS-894 border measure (limit 0.02, SUGGESTED-FIXES.md on 2890fd4314)
+final1: BORDER dsf 1.5: NO VERDICT (the run threw: page: TypeError: FLIGHT_PROBE.scene is not a function
