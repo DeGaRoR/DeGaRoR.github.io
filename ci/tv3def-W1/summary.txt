@@ -1,1 +1,1 @@
-RUNNING tv3def-W1 (started 00:07:17): claude/ci/tv3def 7f1b2b9a8, bash ci/tv3def/run.sh 1 "/workspace/wt-job-tv3def-W1/out-tv3def-1" as written from the repo root, list ci/tv3def/tv3def-W1.txt as committed, alone; out-tv3def-1/ pushed in place after every list line
+=== CMD exit=0 2026-12-30T01:26:22Z
