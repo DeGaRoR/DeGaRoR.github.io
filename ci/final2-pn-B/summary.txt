@@ -43,3 +43,8 @@ ROOMMERGE PASS   155.9 s
 GATE RWYTREES - the trees by the runways (core + full)
 GATE RWYTREES: PASS
 RWYTREES  PASS  1744.7 s
+== line 12 start 23:40:04: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SEATCULL
+   line 12 exit 0 23:58:07 wall 1083 s, peak RSS one process 6027 MB, all processes 11384 MB (ps every 10 s)
+GATE SEATCULL - from the seat the aeroplane's rigid parts wholly outside the view are not drawn; nothing that can be seen is left out
+GATE SEATCULL: PASS
+SEATCULL  PASS  1077.0 s
