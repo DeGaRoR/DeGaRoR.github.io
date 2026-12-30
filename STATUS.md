@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: RUNNING
-- updated: 2026-12-30T11:01:41Z (UTC)
+- state: IDLE
+- updated: 2026-12-30T11:42:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - deform-physcore-WN RUNNING since 11:00Z (SIZING first); hard stop 13:45Z (any gate still running then is killed and read NO VERDICT). Note: this container restarted at ~10:54Z with nothing running
-- last progress: 11:01Z: deform-physcore-WN STARTED 11:00Z
-- queue: 1. deform-physcore-WN (from * A0 REDS: a physics job for Deform, A0's OK; ALONE, hard stop 13:45Z) [RUNNING since 11:00Z]: 46c25b648, fresh tree, BUILD 0, the 3-hour copy; then each alone, read-only (never --write): SIZING SIZECORE DMGMEMBERS DMGINTEGRITY FINKEEL STOL SPECFIX FLOWNBAKE CERTGATES REALBAND (not AUDIOENG); every log whole (REALBAND's in full for Deform); out ci/deform-physcore-WN-out/ on claude/ci-results-deform-physcore-WN, pushed after each gate, the last commit's subject 'DONE PASS n / FAIL m'. A Brutus-5 list from A0 would go first
+- running job: - none (idle, waiting for jobs)
+- last progress: 11:42Z: deform-physcore-WN DONE @ 1ede8dce4 (DONE PASS 6 / FAIL 4); queue empty
+- queue: (empty: every job asked of W8 is done)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -185,6 +185,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - smk-WA DONE 06:0xZ @ 4101290dd (ci/smk-WA-out/ on claude/ci-results-smk-WA), on claude/ci/smk-1 39231b46d, fresh tree, list exactly as committed: BUILD 0; 19 gates: 19 PASS once each gate's ALONE rerun stands for it - the list gave 16 PASS + PAVEXACT FAIL and COMPSTEPS FAIL (both 'child: exit null' = their children OOM-killed at 05:3xZ, ~6.9 GB each, in the --jobs=2 line 5) + STRIPINC NO VERDICT (OOM-killed at 05:1xZ in line 4); alone (--jobs=1): STRIPINC PASS, PAVEXACT PASS, COMPSTEPS PASS (rerun.txt). PAVEMENT PASS but read as SKIPPED-TIMING (an absolute ms row). NOTE: the jobs=2 lines of smk-WA do not fit this 15 GB box (3 kills)
 - c30tv-W8 DONE 07:34Z @ 6794f75c3 (ci/c30tv-W8-out/ on claude/ci-results-c30tv-W8), on claude/ci/c30tv 9fa6d8330, one built tree throughout: 55 gates PASS 54 / FAIL 1 / NO VERDICT 0 + DERIVED list:131 PASS, list:27 PASS; no alone rerun needed, no OOM kill, no Chrome process seen (chrome_watch.txt). The one red: DMGGEAR FAIL (6 rows, e.g. 'a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)'). How it ran: paused 3 times for A0's cut-ins (after line 4: mirw-W8; after 6: stepcost-5 + stepcost-8; after 9: smk-WA), each line finished before the pause; at A0's word lines 13-16 ran --jobs=1 (list copy edited in the tree, never committed; line 13's jobs=2 start was stopped 2.5 min in and rerun)
 - mrg2-WN DONE 08:30Z @ 28a2cd38e (ci/mrg2-WN-out/ on claude/ci-results-mrg2-WN), on claude/ci/mrg2-1 7e92e6305 (the 14:00 candidate dry merge 9a08e2352), fresh tree, exactly as committed, one gate at a time, no kill: CHECK ok, BUILD 0; GATE TERRAINMATCH: FAIL (11 rows: w16/w17/w18 strip p95 6.3/9.7/9.4 mm > 5 on gamer and potato; 'the record marks the plane parks ... (0 parks)'; 4 HOME stand/taxi budget rows over master d1a754b94's) in 572 s; GATE CONTACT: FAIL (7 rows: Jolene strip gravel/grass p5..p95 past 10 mm, 3 Jolene apron/grass edge counts over rev 28's, 02/20's band 11449 of 38764, w5 stock tyres on the drawn ground at the stand) in 435 s. Done 1 h 45 min before 10:15Z
+- deform-physcore-WN DONE 11:40Z @ 1ede8dce4 (subject 'ci deform-physcore-WN: DONE PASS 6 / FAIL 4'; ci/deform-physcore-WN-out/ on claude/ci-results-deform-physcore-WN: commands.txt, build.log, every gate's whole log), on 46c25b648, fresh tree, ALONE, read-only (no --write), well inside the 13:45Z stop: PASS DMGMEMBERS DMGINTEGRITY FINKEEL SPECFIX FLOWNBAKE CERTGATES; FAIL SIZING (3: dc3, pa28_cherokee, twin_otter_v2 maps STALE - 'the frame changed since the cut'), SIZECORE (11: the same 3 stale maps, F/G rows), STOL (every card builds/flies/draws vs master 1a223f427 + cub/jodel/metal/floats 'joined ... DIFFERS + the STOL rows at their defaults'), REALBAND (expected red; its log kept whole, 22 lines: etrainer, stearman, ls4, archaeo ... 'moved, its build file changed')
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
