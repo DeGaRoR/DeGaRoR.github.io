@@ -1,0 +1,8 @@
+# WS-894 border measure, W3. border.js is the scratch script (committed here as ci/ws894-border/border.js, NOT in the repo's tree). CHROME=/opt/pw-browsers/chromium (playwright's Chromium), page_rig soft (SwiftShader), q gfx=potato, size 960x540.
+# final-1 = claude/ci-input-b5-final a94c29caeffcdd430ccfb348b88eff11185ca67a (built; NOT rebuilt):
+node border.js --root /workspace/wt-ws894-f1 --dsf 1.5    # MUST FAIL
+node border.js --root /workspace/wt-ws894-f1 --dsf 1      # should PASS
+# final-2 = claude/ready/brutus5-final-2 da78e1c307345784934b4c22e4148cd2ed1f371d (fresh worktree; from flyDiy: rm -rf tools/.joincache && node tools/build.js, never committed):
+node border.js --root /workspace/wt-ws894-f2 --dsf 1.5    # MUST PASS
+node border.js --root /workspace/wt-ws894-f2 --dsf 1      # should PASS
+# if final-1 passes at 1.5: the measure does not see the fault - STOP, the limit is not tuned
