@@ -12,3 +12,7 @@ DMGCERT   PASS   544.8 s
 GATE ACCEPT: PASS
 ACCEPT    PASS   267.2 s
 == line 5 start 13:41:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=AUDIOENG
+   line 5 exit 0 13:44:10
+GATE AUDIOENG: PASS
+AUDIOENG  PASS   155.0 s
+== line 6 start 13:44:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BENCHTIME
