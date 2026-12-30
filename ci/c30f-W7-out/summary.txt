@@ -148,3 +148,37 @@ NAMES     PASS    61.2 s
 ECON      PASS    39.0 s
 FREIGHT   PASS    93.9 s
 == line 25 start 16:20:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STRUT,FMIST,UILAYER,CGBAND,WINGSPLIT,SURF,CABIN,CHARS,ENERGYBASE,TREEPACKJS,FLOWNBAKE,FOG
+   line 25 exit 0 16:20:39
+GATE FOG
+GATE FOG: PASS
+GATE FMIST: PASS
+GATE CHARS: PASS
+GATE CABIN: PASS
+GATE TREEPACKJS - the page's tree pack is the json's
+GATE TREEPACKJS: PASS
+GATE UILAYER: PASS
+GATE SURF: PASS
+GATE WINGSPLIT: PASS
+GATE CGBAND: PASS
+GATE STRUT: PASS
+GATE FLOWNBAKE: PASS
+GATE ENERGYBASE: PASS
+FOG       PASS     0.0 s
+FMIST     PASS     4.0 s
+CHARS     PASS     0.5 s
+CABIN     PASS     0.7 s
+TREEPACKJS PASS     0.1 s
+UILAYER   PASS     1.9 s
+SURF      PASS     1.0 s
+WINGSPLIT PASS     1.4 s
+CGBAND    PASS     2.1 s
+STRUT     PASS     4.7 s
+FLOWNBAKE PASS     0.2 s
+ENERGYBASE PASS     0.3 s
+== line 26 start 16:20:39: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WORLDRAIL,BEACON
+   line 26 exit 0 16:20:40
+GATE WORLDRAIL: PASS
+GATE BEACON: PASS
+WORLDRAIL PASS     0.1 s
+BEACON    PASS     0.1 s
+== line 27 start 16:20:40: for n in 8 10 1 17 23 57; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
