@@ -10,3 +10,15 @@ ws8592-WB HEAD 9bb85765e84e8e968b3c220894587ce0bc1b5d30 start 2026-12-30T05:26:1
 GATE DEPOSITCOST: PASS
 DEPOSITCOST PASS     5.0 s
 == line 5 start 05:26:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDDEPOSIT
+   line 5 exit 0 05:27:29
+GATE MUDDEPOSIT: PASS
+MUDDEPOSIT PASS    67.5 s
+== line 6 start 05:27:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDCOAT
+   line 6 exit 0 05:27:34
+GATE MUDCOAT: PASS
+MUDCOAT   PASS     4.7 s
+== per gate (ws8592-WB, 05:27:34)
+DEPOSITCOST PASS       1 PASS;
+MUDDEPOSIT PASS       1 PASS;
+MUDCOAT PASS       1 PASS;
+REDS WS8592 W B DONE 05:27:34: PASS 3 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
