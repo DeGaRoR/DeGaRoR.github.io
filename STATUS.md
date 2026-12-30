@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-30T06:17:06Z
+# WORKER-1 status, 2026-12-30T06:22:15Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -1188,6 +1188,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:57Z A0 REDS: smk-WP (TV3 smoke page set) STARTED now (claude/ci/smk-1 fetched, tip 39231b46d1dfc0c6 on 74cdb36255; fresh tree; bash ci/smk/run.sh P (tree)/out-smk-P, smk-WP.txt as committed: build, timer copy, FRAMECOST SIMWORKER-PAGE FLIGHTREC ASSETS CARDS GARAGEBUGS-PAGE each --jobs=1; pushed in place after every line to claude/ci-results-smk-WP). Alone on the box. ~45 min (SIMWORKER-PAGE ~17 min, GARAGEBUGS-PAGE ~6, FRAMECOST ~5).
 - 05:32Z A0 REDS: smk-WP (TV3 smoke page set) PUSHED, DONE ALL PASS (claude/ci-results-smk-WP 049671783, out-smk-P/: summary + line logs; 39231b46d, HEADCHECK ok; 04:58-05:30Z, alone): REDS SMK W P DONE 05:29:51: PASS 6 / FAIL 0 / NO VERDICT 0. BUILD exit 0; timer copy exit 0; FRAMECOST PASS 308.3 s (ran, no SKIP); SIMWORKER-PAGE PASS 1190.4 s; FLIGHTREC PASS 1.4 s; ASSETS PASS 24.7 s; CARDS PASS 2.6 s; GARAGEBUGS-PAGE PASS 359.5 s. W1 FREE.
 - 06:17Z A0 REDS: wp4-WN STARTED now (claude/ci/wp4-1 fetched, tip 992500ff511c7f09 on cc124ee174; fresh tree; bash ci/wp4/run.sh N (tree)/out-wp4-N, wp4-WN.txt as committed: CHECK, build, timer copy, COMMITHYGIENE WATER MIRROWN LAKEBED SHMOVE FRAMECOST one at a time (jobs=1); pushed in place after every line to claude/ci-results-wp4-WN). Alone on the box.
+- 06:22Z A0 REDS: cr6-WP taken, queued right after wp4-WN (claude/ci/cr6-1 fetched, tip 88d307dcae41f153 on f9799d81f4; fresh tree; bash ci/cr6/run.sh P (tree)/out-cr6-P, cr6-WP.txt as committed: build, timer copy, FRAMECOST alone -> claude/ci-results-cr6-WP). wp4-WN at its last line (FRAMECOST) now; COMMITHYGIENE WATER MIRROWN LAKEBED SHMOVE all read PASS so far.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
