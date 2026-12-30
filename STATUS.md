@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T04:11:55Z (UTC)
+- updated: 2026-12-30T04:31:24Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - stepcost-8 RUNNING alone (BUILD A done, SHOW A next, then B); then c30tv from line 7
-- last progress: 04:11Z: stepcost-5 DONE @ 43cffbf81 (PROF 20000 CUT at its own 2400 s timeout); stepcost-8 running alone
-- queue: 1. stepcost-8 [RUNNING since 04:0xZ, alone] (from * A0 REDS: the page's own load, A vs B): claude/pilot-stepcost-8-job 20537564f, fresh tree, bash ci/stepcost-8/run.sh exactly as committed, ALONE (~30 min); out claude/ci-results-stepcost-8. Not refused: its TRACKS compare and counts are exact; the A/B slowest-step ms are reported side by side as box-dependent; its GATE PILOTSTEP lines read SKIPPED-TIMING
-2. c30tv-W8 (from * A0 REDS): lines 1-6 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS); PAUSED after line 6 since 02:51Z; resumes with START=7 in its own tree after stepcost-8
+- running job: - c30tv-W8: RESUMED 04:29Z at line 7 (SIMDIVERGE), START=7; ~3 h left, so ~07:3xZ
+- last progress: 04:31Z: stepcost-8 DONE @ c73e6ccd3 (B threw after flight 1; TRACKS 'DIFFER' is only the missing flights, flight 1 the same); c30tv resumed at line 7
+- queue: 1. c30tv-W8 [RUNNING] (from * A0 REDS): lines 1-6 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS); RESUMED 04:29Z with START=7 in its own tree (same OUT); ~3 h left
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -182,6 +181,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - ws546-1 base DESTTO retry ALONE DONE 23:18Z @ 816507d79 (ci/ws546-1/base_destto_retry.log on claude/ci-results-ws546-1-r2), on the base e1957d192, uncut: GATE DESTTO FAIL, 2333 s - the SAME one row as the candidate ('store:cub outside: took off (30 m up), no crash - t 300 s, ...ROLL>LIFTOFF'); so DESTTO's red is not new with ws546-1 (known on its base)
 - mirw-W8 DONE 02:11Z @ a9d7a207d (ci/mirw-W8-out/ on claude/ci-results-mirw-W8), on claude/ci/mirw 8fb0f8668, its own fresh tree, the list exactly as committed: CHECK ok 3 files, BUILD 0; PASS 12 / FAIL 1 / NO VERDICT 0 - MIRROWN FAIL (2): 'mirror warm: the ask -> one capture drawn (true) and never shown (weight 0), warmed 1, captures counted 0 ...' and 'no ask: nothing of it (warmed 0; every capture drawn is counted: 2 of 2)'; COMMITHYGIENE WATER LAKEBED SHMOVE BOOT GARAGEFIRST COVERBOOT CABINFIRST SKIP-AMPHIB INTROSCENE SIMWORKER-PAGE BOOTLIFT PASS
 - stepcost-5 DONE 04:0xZ @ 43cffbf81 (ci/stepcost-5-out/ on claude/ci-results-stepcost-5), on c71e33d63, fresh tree, exactly as committed: CHECK 0, BUILD 0; PROF 0 exit 1 (3 flights, each profiled; GATE PILOTSTEP: FAIL (6) = SKIPPED-TIMING here); PROF 20000 exit 124 = CUT by the job's own timeout 2400 (no GATE line: NO VERDICT; 2 of 3 flights printed, both profiled - Cub HOME>w7 251573 trunks, slowest CLIMB>ENROUTE 35.44 ms, own time obstAbove 6.05 / treesNear 3.83 / terrainH 2.45 ms ...). NOTE for A0: in every profiled step the biggest 'own time' entry is 'post node:inspector:118' (140-185 ms of a 170-190 ms sample), i.e. the inspector's own cost swamps the step: the shares of the game's functions are the few ms after it
+- stepcost-8 DONE 04:29Z @ c73e6ccd3 (ci/stepcost-8-out/ on claude/ci-results-stepcost-8), on 20537564f, fresh tree, ALONE, exactly as committed: CHECK 0, BUILD A 0, BUILD B 0. GATE PILOTSTEP lines = SKIPPED-TIMING here (A: FAIL (1), the 40 ms row only: 46.8 ms; B: FAIL (error)). A (the cure): 3 flights, every count row ok (most questions 18418 < 25000, most trunks 11618 < 30000, all reach the air); slowest step CLIMB>ENROUTE 46.80 ms (plan 27.9 ms). B (TV2b's two core files): flight 1 flown (slowest the same step 37.99 ms, plan 21.3 ms, the same 18418 questions), then THE CHECK THREW: 'TypeError: Cannot read properties of undefined (reading toFixed)' (B prints 'no trunk count' - the check reads the cure's trunk counter), so flights 2-3 never ran on B. TRACKS 'DIFFER' is ONLY that: B has 1 track, A 3; flight 1's track is the SAME on both (2cae057e). Box-dependent ms, read A against B only: on this box A's worst step was 46.8 ms vs B's 38.0 ms
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
