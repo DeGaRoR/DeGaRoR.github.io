@@ -13,3 +13,8 @@ GATE DESTTO: PASS
 DESTTO    PASS  3044.8 s
 == line 5 start 00:42:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT
 == line 5 start 01:13:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT
+   line 5 exit 0 01:32:12
+GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
+GATE GLARESEAT: PASS
+GLARESEAT PASS  1145.8 s
+== line 6 start 01:32:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GEN
