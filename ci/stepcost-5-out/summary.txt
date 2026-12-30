@@ -45,3 +45,25 @@ PROF 0 | exit 1 | GATE PILOTSTEP: FAIL (6)
   0       step t 85.37 TAXI (2.46 ms when timed; 169.98 ms sampled)
   0         own time:  169.58 ms post node:inspector:118 | 0.40 ms terrainH flight_core.js:5519 | 0.00 ms ap.update flight_core.js:33429 | 0.00 ms groundH flight_core.js:32366
   0         with calls: 169.58 ms post node:inspector:118 | 0.40 ms terrainH flight_core.js:5519 | 0.40 ms groundH flight_core.js:32366 | 0.40 ms ap.update flight_core.js:33429
+PROF 20000 | exit 124 | 
+  20000   Cub HOME > w7, then w6: 54000 steps, track fa2de31c, median 0.171 ms, drawn trees at the end 119 sets / 251573 trunks (--fill=20000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+  20000     first air t 146.2 s, air steps 45227
+  20000     slowest: t 242.78 CLIMB>ENROUTE 35.44 ms, 18415 world questions [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 18.7 ms (9608 of the questions) at (-1848, -1124) 303 m up
+  20000     most questions: t 242.78 CLIMB>ENROUTE 35.44 ms, 18415 world questions [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 18.7 ms (9608 of the questions) at (-1848, -1124) 303 m up
+  20000       slow t 242.78 CLIMB>ENROUTE 35.44 ms, 18415 world questions [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 18.7 ms (9608 of the questions) at (-1848, -1124) 303 m up
+  20000       slow t 242.8 ENROUTE 23.65 ms, 17671 world questions [terrainH 6245, waterH 3394, canopyH 3123, canopyAt 4909, near 0], VPROFILE.plan x1 10.9 ms (8949 of the questions) at (-1848, -1124) 303 m up
+  20000       phase t 242.78 CLIMB>ENROUTE 35.44 ms, 18415 world questions [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 18.7 ms (9608 of the questions) at (-1848, -1124) 303 m up
+  20000     PROFILE (the flight flown again: track fa2de31c, the same)
+  20000       step t 242.78 CLIMB>ENROUTE (35.44 ms when timed; 172.60 ms sampled)
+  20000         own time:  139.92 ms post node:inspector:118 | 6.05 ms obstAbove flight_core.js:37976 | 3.83 ms treesNear flight_core.js:5852 | 2.45 ms terrainH flight_core.js:5519 | 2.23 ms treeAeroBlocked flight_core.js:5748 | 2.17 ms terrainH flight_core.js:4747 | 1.79 ms apply flight_core.js:11409 | 1.64 ms roadDistNear flight_core.js:11093 | 1.19 ms wearDelta flight_core.js:14838 | 1.19 ms (garbage collector) :0
+  20000         with calls: 171.41 ms (anonymous) loader:1731 | 171.41 ms (anonymous) loader:1878 | 171.41 ms (anonymous) loader:1490 | 171.41 ms (anonymous) loader:1193 | 171.41 ms wrapModuleLoad loader:237 | 171.41 ms executeUserEntryPoint run_main:157 | 171.41 ms (anonymous) run_main_module:1 | 139.92 ms post node:inspector:118 | 31.49 ms ap.update flight_core.js:33429 | 30.80 ms planFromHere flight_core.js:34394
+  20000       step t 0 DEPART>TAXI (34.33 ms when timed; 166.47 ms sampled)
+  20000         own time:  154.07 ms post node:inspector:118 | 3.59 ms obstAbove flight_core.js:37976 | 1.79 ms treesNear flight_core.js:5852 | 1.44 ms (garbage collector) :0 | 0.59 ms tV2 flight_core.js:5274 | 0.50 ms across flight_core.js:8058 | 0.39 ms ap.update flight_core.js:33429 | 0.35 ms terrainH flight_core.js:5519 | 0.35 ms value flight_core.js:32174 | 0.34 ms shortBack flight_core.js:33169
+  20000         with calls: 165.00 ms (anonymous) loader:1731 | 165.00 ms (anonymous) loader:1878 | 165.00 ms (anonymous) loader:1490 | 165.00 ms (anonymous) loader:1193 | 165.00 ms wrapModuleLoad loader:237 | 165.00 ms executeUserEntryPoint run_main:157 | 165.00 ms (anonymous) run_main_module:1 | 154.18 ms post node:inspector:118 | 10.70 ms ap.update flight_core.js:33429 | 10.10 ms planDeparture flight_core.js:33154
+  20000       step t 242.8 ENROUTE (23.65 ms when timed; 181.84 ms sampled)
+  20000         own time:  153.39 ms post node:inspector:118 | 5.83 ms obstAbove flight_core.js:37976 | 4.17 ms treesNear flight_core.js:5852 | 2.84 ms apply flight_core.js:11409 | 1.73 ms roadDistNear flight_core.js:11093 | 1.51 ms terrainH flight_core.js:4747 | 1.40 ms treeAeroBlocked flight_core.js:5748 | 1.29 ms terrainFast flight_core.js:14896 | 1.22 ms terrainH flight_core.js:5519 | 0.93 ms (garbage collector) :0
+  20000         with calls: 180.91 ms (anonymous) loader:1731 | 180.91 ms (anonymous) loader:1878 | 180.91 ms (anonymous) loader:1490 | 180.91 ms (anonymous) loader:1193 | 180.91 ms wrapModuleLoad loader:237 | 180.91 ms executeUserEntryPoint run_main:157 | 180.91 ms (anonymous) run_main_module:1 | 153.51 ms post node:inspector:118 | 27.40 ms ap.update flight_core.js:33429 | 25.73 ms planFromHere flight_core.js:34394
+  20000   Cub w14 circuit: 36000 steps, track 8ac9162c, median 0.156 ms, drawn trees at the end 101 sets / 206680 trunks (--fill=20000 a km2), end TAXI
+  20000     first air NEVER, air steps 0
+  20000     slowest: t 0 DEPART>TAXI 8.81 ms, 7101 world questions [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-4804, -13487) 1 m up
+DONE stepcost-5

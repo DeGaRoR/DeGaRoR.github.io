@@ -1,0 +1,77 @@
+  Cub HOME > w7, then w6: 54000 steps, track fa2de31c, median 0.171 ms, drawn trees at the end 119 sets / 251573 trunks (--fill=20000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+    first air t 146.2 s, air steps 45227
+    said t 2.4 pivot: a turn of 105 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+    said t 146.3 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+    said t 242.8 new-destination: the destination is now Old Community Runway - re-planning the arrival from here
+    slowest: t 242.78 CLIMB>ENROUTE 35.44 ms, 18415 world questions [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 18.7 ms (9608 of the questions) at (-1848, -1124) 303 m up
+    most questions: t 242.78 CLIMB>ENROUTE 35.44 ms, 18415 world questions [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 18.7 ms (9608 of the questions) at (-1848, -1124) 303 m up
+      slow t 242.78 CLIMB>ENROUTE 35.44 ms, 18415 world questions [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 18.7 ms (9608 of the questions) at (-1848, -1124) 303 m up
+      slow t 0 DEPART>TAXI 34.33 ms, 7101 world questions [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+      slow t 242.8 ENROUTE 23.65 ms, 17671 world questions [terrainH 6245, waterH 3394, canopyH 3123, canopyAt 4909, near 0], VPROFILE.plan x1 10.9 ms (8949 of the questions) at (-1848, -1124) 303 m up
+      slow t 589.8 ENROUTE 3.42 ms, 69 world questions [terrainH 31, waterH 28, canopyH 10, canopyAt 0, near 0] at (-3473, -11185) 786 m up
+      slow t 0.12 TAXI 3.02 ms, 9 world questions [terrainH 6, waterH 3, canopyH 0, canopyAt 0, near 0] at (-152, 618) 1 m up
+      slow t 193.25 CLIMB 1.79 ms, 39 world questions at (-918, -316) 145 m up
+      slow t 0.15 TAXI 1.74 ms, 9 world questions at (-152, 618) 1 m up
+      slow t 146.23 CLIMB 1.67 ms, 501 world questions [terrainH 252, waterH 126, canopyH 123, canopyAt 0, near 0] at (-70, 422) 15 m up
+      slow t 266.38 ENROUTE 1.50 ms, 189 world questions at (-2154, -1743) 337 m up
+      slow t 379.93 ENROUTE 1.47 ms, 189 world questions at (-2601, -4945) 623 m up
+      slow t 321.73 ENROUTE 1.46 ms, 189 world questions at (-2395, -3466) 479 m up
+      slow t 546.67 ENROUTE 1.41 ms, 69 world questions at (-3279, -9797) 786 m up
+      slow t 692.27 ENROUTE 1.40 ms, 69 world questions at (-3934, -14482) 696 m up
+      slow t 263.03 ENROUTE 1.31 ms, 189 world questions at (-2141, -1638) 327 m up
+      slow t 305.28 ENROUTE 1.31 ms, 189 world questions at (-2323, -2953) 444 m up
+      phase t 0 DEPART>TAXI 34.33 ms, 7101 world questions [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+      phase t 123.25 TAXI>STOP 0.15 ms, 9 world questions at (159, 622) 1 m up
+      phase t 123.63 STOP>HOLD 0.12 ms, 9 world questions at (159, 621) 1 m up
+      phase t 125.65 HOLD>ROLL 0.32 ms, 13 world questions at (159, 621) 1 m up
+      phase t 136.53 ROLL>LIFTOFF 0.22 ms, 12 world questions at (80, 553) 1 m up
+      phase t 146.22 LIFTOFF>CLIMB 0.14 ms, 9 world questions at (-70, 423) 15 m up
+      phase t 242.78 CLIMB>ENROUTE 35.44 ms, 18415 world questions [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 18.7 ms (9608 of the questions) at (-1848, -1124) 303 m up
+  FAIL Cub HOME > w7, then w6: A. no pilot step over 5 ms (35.4 ms, machine median 0.171 ms)
+  FAIL Cub HOME > w7, then w6: B. no pilot step asks the world over 2000 questions (18415)
+  ok   Cub HOME > w7, then w6: C. the flight reaches the air (first CLIMB off the ground: t 146.2 s)
+    PROFILE (the flight flown again: track fa2de31c, the same)
+      step t 242.78 CLIMB>ENROUTE (35.44 ms when timed; 172.60 ms sampled)
+        own time:  139.92 ms post node:inspector:118 | 6.05 ms obstAbove flight_core.js:37976 | 3.83 ms treesNear flight_core.js:5852 | 2.45 ms terrainH flight_core.js:5519 | 2.23 ms treeAeroBlocked flight_core.js:5748 | 2.17 ms terrainH flight_core.js:4747 | 1.79 ms apply flight_core.js:11409 | 1.64 ms roadDistNear flight_core.js:11093 | 1.19 ms wearDelta flight_core.js:14838 | 1.19 ms (garbage collector) :0
+        with calls: 171.41 ms (anonymous) loader:1731 | 171.41 ms (anonymous) loader:1878 | 171.41 ms (anonymous) loader:1490 | 171.41 ms (anonymous) loader:1193 | 171.41 ms wrapModuleLoad loader:237 | 171.41 ms executeUserEntryPoint run_main:157 | 171.41 ms (anonymous) run_main_module:1 | 139.92 ms post node:inspector:118 | 31.49 ms ap.update flight_core.js:33429 | 30.80 ms planFromHere flight_core.js:34394
+      step t 0 DEPART>TAXI (34.33 ms when timed; 166.47 ms sampled)
+        own time:  154.07 ms post node:inspector:118 | 3.59 ms obstAbove flight_core.js:37976 | 1.79 ms treesNear flight_core.js:5852 | 1.44 ms (garbage collector) :0 | 0.59 ms tV2 flight_core.js:5274 | 0.50 ms across flight_core.js:8058 | 0.39 ms ap.update flight_core.js:33429 | 0.35 ms terrainH flight_core.js:5519 | 0.35 ms value flight_core.js:32174 | 0.34 ms shortBack flight_core.js:33169
+        with calls: 165.00 ms (anonymous) loader:1731 | 165.00 ms (anonymous) loader:1878 | 165.00 ms (anonymous) loader:1490 | 165.00 ms (anonymous) loader:1193 | 165.00 ms wrapModuleLoad loader:237 | 165.00 ms executeUserEntryPoint run_main:157 | 165.00 ms (anonymous) run_main_module:1 | 154.18 ms post node:inspector:118 | 10.70 ms ap.update flight_core.js:33429 | 10.10 ms planDeparture flight_core.js:33154
+      step t 242.8 ENROUTE (23.65 ms when timed; 181.84 ms sampled)
+        own time:  153.39 ms post node:inspector:118 | 5.83 ms obstAbove flight_core.js:37976 | 4.17 ms treesNear flight_core.js:5852 | 2.84 ms apply flight_core.js:11409 | 1.73 ms roadDistNear flight_core.js:11093 | 1.51 ms terrainH flight_core.js:4747 | 1.40 ms treeAeroBlocked flight_core.js:5748 | 1.29 ms terrainFast flight_core.js:14896 | 1.22 ms terrainH flight_core.js:5519 | 0.93 ms (garbage collector) :0
+        with calls: 180.91 ms (anonymous) loader:1731 | 180.91 ms (anonymous) loader:1878 | 180.91 ms (anonymous) loader:1490 | 180.91 ms (anonymous) loader:1193 | 180.91 ms wrapModuleLoad loader:237 | 180.91 ms executeUserEntryPoint run_main:157 | 180.91 ms (anonymous) run_main_module:1 | 153.51 ms post node:inspector:118 | 27.40 ms ap.update flight_core.js:33429 | 25.73 ms planFromHere flight_core.js:34394
+  Cub w14 circuit: 36000 steps, track 8ac9162c, median 0.156 ms, drawn trees at the end 101 sets / 206680 trunks (--fill=20000 a km2), end TAXI
+    first air NEVER, air steps 0
+    said t 232.8 taxi-timeout: the route took 233 s — stopping where it is
+    said t 234.8 replan: not lined up with a run ahead (680 m, 40.1 m off) — planning the departure again
+    said t 491.4 taxi-timeout: the route took 257 s — stopping where it is
+    said t 493.4 replan: not lined up with a run ahead (680 m, 40.1 m off) — planning the departure again
+    slowest: t 0 DEPART>TAXI 8.81 ms, 7101 world questions [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-4804, -13487) 1 m up
+    most questions: t 0 DEPART>TAXI 8.81 ms, 7101 world questions [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-4804, -13487) 1 m up
+      slow t 0 DEPART>TAXI 8.81 ms, 7101 world questions [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-4804, -13487) 1 m up
+      slow t 272.7 TAXI 3.88 ms, 9 world questions [terrainH 6, waterH 3, canopyH 0, canopyAt 0, near 0] at (-4803, -13486) 1 m up
+      slow t 500.65 TAXI 1.61 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 269.63 TAXI 1.58 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 498 TAXI 1.25 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 499.62 TAXI 1.22 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 445.75 TAXI 1.21 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 59.48 TAXI 1.08 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 220.48 TAXI 1.05 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 208.72 TAXI 1.02 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 446.97 TAXI 1.02 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 575.35 TAXI 0.98 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 578.87 TAXI 0.98 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 466.1 TAXI 0.98 ms, 9 world questions at (-4803, -13486) 1 m up
+      slow t 509.15 TAXI 0.97 ms, 9 world questions at (-4803, -13486) 1 m up
+      phase t 0 DEPART>TAXI 8.81 ms, 7101 world questions [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-4804, -13487) 1 m up
+      phase t 232.77 TAXI>STOP 0.23 ms, 9 world questions at (-4803, -13486) 1 m up
+      phase t 232.78 STOP>HOLD 0.14 ms, 9 world questions at (-4803, -13486) 1 m up
+      phase t 234.8 HOLD>DEPART 0.23 ms, 13 world questions at (-4803, -13486) 1 m up
+      phase t 234.82 DEPART>TAXI 0.62 ms, 9 world questions at (-4803, -13486) 1 m up
+      phase t 491.38 TAXI>STOP 0.22 ms, 9 world questions at (-4803, -13486) 1 m up
+      phase t 491.4 STOP>HOLD 0.18 ms, 9 world questions at (-4803, -13486) 1 m up
+      phase t 493.42 HOLD>DEPART 0.23 ms, 13 world questions at (-4803, -13486) 1 m up
+      phase t 493.43 DEPART>TAXI 0.83 ms, 9 world questions at (-4803, -13486) 1 m up
+  FAIL Cub w14 circuit: A. no pilot step over 5 ms (8.8 ms, machine median 0.156 ms)
+  FAIL Cub w14 circuit: B. no pilot step asks the world over 2000 questions (7101)
+  FAIL Cub w14 circuit: C. the flight reaches the air (first CLIMB off the ground: never, end TAXI)
