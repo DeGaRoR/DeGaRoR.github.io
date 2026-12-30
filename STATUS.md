@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T16:15:13Z (UTC)
+- updated: 2026-12-30T16:22:04Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: final-V-WN, then final-A-WN, then c30f-W9 from line 5. savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE. BUSY: c30f-W9 (from line 5). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,15 +64,15 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- final-V-WN (A0, for the ~16:35Z pick): claude/ci/final-V = ae4a7c9b3d748c7bbefe82a5d395853a1fdad874 (treelight-7 7ed35c2176 an ancestor: yes). CHECK (trees.js render_world.js _cover_check.js cover_ring.js), BUILD, COMMITHYGIENE COVER GREENGRASS LAWN TREES IMPHOLD FADES, a push after each -> claude/ci-results-final-V-WN.
-- c30f-W9: paused a 3rd time - line 5 (EDITFASTEQ) STOPPED mid-run at 16:14:24Z by W9 (no verdict from that try) for final-V / final-A; resumes START=5 after them.
+- c30f-W9 (the Brutus-5 full count, from * A0 REDS): ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0. Lines 1-4 done (BUILD 0, TOUR PASS, GDSLICE PASS). Paused 3 times for A0's slotted jobs; line 5 (EDITFASTEQ) re-run from its start; RESUMED 16:21:43Z with START=5 -> claude/ci-results-c30f-W9, a push after every line.
 
 ## Queue (in order)
-- final-A-WN (A0): claude/ci/final-A = facba347592452e7525e73a8069ccc4924ce51db (7ed35c2176 an ancestor: yes); _cover_check.js 572b586bf7..facba34759 EMPTY. CHECK, BUILD, COMMITHYGIENE, COVER -> claude/ci-results-final-A-WN.
-- then c30f-W9 resumes START=5.
-- treelight-7-WN: SKIPPED as A0 asked (replaced by final-V / final-A).
+- (empty)
 
 ## Finished
+- final-A-WN (A0) -> claude/ci-results-final-A-WN: DONE 16:21:37Z PASS 2 / FAIL 0 (facba347592452e7525e73a8069ccc4924ce51db; 7ed35c2176 an ancestor). CHECK ok, BUILD 0, COMMITHYGIENE COVER PASS. _cover_check.js 572b586bf7..facba34759: EMPTY.
+- final-V-WN (A0) -> claude/ci-results-final-V-WN: DONE 16:19:28Z PASS 7 / FAIL 0 / NO VERDICT 0 (ae4a7c9b3d748c7bbefe82a5d395853a1fdad874; 7ed35c2176 an ancestor). CHECK ok (4 files), BUILD 0, COMMITHYGIENE COVER GREENGRASS LAWN TREES IMPHOLD FADES PASS; no FAIL row. TREES prints no rows under --verbose (12-line log: the census + '551,223 vertices · 552,017 triangles · 11.03 MB'), so no index / winding row exists to paste. IMPHOLD mean rows 1, 2b, 8: ok.
+- treelight-7-WN: SKIPPED (A0's change of plan).
 - treelight-6-WN (A0) -> claude/ci-results-treelight-6-WN: DONE 16:04:06Z PASS 4 / FAIL 0 / NO VERDICT 0 (ebbd68afd39bdd756fcd62246fdd96fef5f2d7b4; ancestors 61660b763d, d563dfc556 checked). CHECK ok, BUILD 0, COMMITHYGIENE COVER IMPHOLD FADES PASS. IMPHOLD's mean / card / trunk / brightness rows (all ok): 1, 2b, 3, 8 - word for word in summary.txt. Diffs in ci/treelight-6-WN/ (_cover_check.js 3fd02b3cac..ebbd68afd3: EMPTY).
 - treelight-4t-WN (A0) -> claude/ci-results-treelight-4t-WN: DONE 16:01:33Z PASS 2 / FAIL 0 (3fd02b3cac5d382a5ab3a159239218d1256fe070; ancestor 61660b763d checked). CHECK ok, BUILD 0, COMMITHYGIENE PASS, COVER PASS (8o: 'rungs wrong: none'). diff.txt = git diff 61660b763d 3fd02b3cac -- flyDiy/tools/_cover_check.js.
 - treelight-2-WN (from * A0 REDS) -> claude/ci-results-treelight-2-WN: TREELIGHT-2 WN DONE 15:42:20Z: PASS 8 / FAIL 1 / NO VERDICT 0 (treelight-2 = b945ee431b4f8f614bf4fb17e12e720e71f73731, alone between c30f lines 3 and 4).
