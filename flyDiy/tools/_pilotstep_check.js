@@ -82,9 +82,19 @@ const wrap = (obj, k, key) => { if (!obj || typeof obj[k] !== 'function') return
 wrap(W, 'terrainH'); wrap(W, 'waterH'); wrap(W, 'canopyH');
 if (W.island) wrap(W.island, 'canopyAt');
 if (W.obstacles) wrap(W.obstacles, 'near');
+// THE PLAN RE-TIMED (STEPCOST-4j, REDS 30 Dec: one timed step per leg is noise - the en-route switch read A 27.6 / B 38.8 ms on W4
+// and A 46.8 / B 38.0 on W8): after a step whose VPROFILE.plan took over 3 ms, OUTSIDE the timed step, the last plan call is made
+// again 9 times with the same arguments (the planner keeps nothing between calls) and its median printed - the A/B figure to read
+let PLAN_LAST = null, PLAN_P0 = null;
+const planRetime = () => {
+  if (!PLAN_LAST || !PLAN_P0) return null;
+  const t = [];
+  for (let k = 0; k < 9; k++) { const a = process.hrtime.bigint(); PLAN_P0.apply(PLAN_LAST.self, PLAN_LAST.args); t.push(Number(process.hrtime.bigint() - a) / 1e6); }
+  t.sort((x, y) => x - y); return t[4];
+};
 if (C.VPROFILE && typeof C.VPROFILE.plan === 'function') {
-  const P0 = C.VPROFILE.plan;
-  C.VPROFILE.plan = function () { const a = process.hrtime.bigint(), q0 = probes(); try { return P0.apply(this, arguments); } finally { N.plan++; N.planMs += Number(process.hrtime.bigint() - a) / 1e6; N.planQ += probes() - q0; } };
+  const P0 = C.VPROFILE.plan; PLAN_P0 = P0;
+  C.VPROFILE.plan = function () { PLAN_LAST = { self: this, args: Array.prototype.slice.call(arguments) }; const a = process.hrtime.bigint(), q0 = probes(); try { return P0.apply(this, arguments); } finally { N.plan++; N.planMs += Number(process.hrtime.bigint() - a) / 1e6; N.planQ += probes() - q0; } };
 }
 const probes = () => N.terrainH + N.waterH + N.canopyH + N.canopyAt + N.near;
 
@@ -209,7 +219,9 @@ function fly(name, card, fromId, toId, capS, events, prof, fromLineup) {
     const q_ = probes() - p0;
     // a heavy step keeps WHICH questions it asked (terrainH / waterH / canopyH / canopyAt / obstacles.near)
     const by = (q_ > 500 || ms > 2) ? [N.terrainH - n0[0], N.waterH - n0[1], N.canopyH - n0[2], N.canopyAt - n0[3], N.near - n0[4]] : null;
-    steps.push({ t: +t.toFixed(2), ph: ph0, to: ap.phase, ms, q: q_, by, plan: N.plan - pl0, planMs: N.planMs - pm0, planQ: N.planQ - pq0, tr: VS ? VS.trunks - tr0 : -1, x: Math.round(c[0]), z: Math.round(c[2]), agl: Math.round(c[1] - W.terrainH(c[0], c[2])) });
+    steps.push({ t: +t.toFixed(2), ph: ph0, to: ap.phase, ms, q: q_, by, plan: N.plan - pl0, planMs: N.planMs - pm0, planQ: N.planQ - pq0, planRe: null, tr: VS ? VS.trunks - tr0 : -1, x: Math.round(c[0]), z: Math.round(c[2]), agl: Math.round(c[1] - W.terrainH(c[0], c[2])) });
+    // (after the step's own counts are taken: the re-timed calls ask the world and walk trunks too)
+    { const L_ = steps[steps.length - 1]; if (L_.plan > 0 && L_.planMs > 3) L_.planRe = planRetime(); }
     ph0 = ap.phase;
     mix(c[0]); mix(c[1]); mix(c[2]);
     if (ap.legs) for (const L of ap.legs) { if (L.hPlan != null) mix(L.hPlan); if (L.hPlanA != null) mix(L.hPlanA); if (L.hCruiseLeg != null) mix(L.hCruiseLeg); }
@@ -237,7 +249,7 @@ for (const F of FLIGHTS) {
   const r = F(null);
   if (r.err) { fails.push(r.name + ': ' + r.err); console.log('  FAIL ' + r.name + ': ' + r.err); continue; }
   const worst = r.steps.reduce((m, q) => q.ms > m.ms ? q : m, { ms: -1 }), most = r.steps.reduce((m, q) => q.q > m.q ? q : m, { q: -1 });
-  const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions, ' + (q.tr < 0 ? 'no trunk count' : q.tr + ' trunks walked') + (q.by ? ' [terrainH ' + q.by[0] + ', waterH ' + q.by[1] + ', canopyH ' + q.by[2] + ', canopyAt ' + q.by[3] + ', near ' + q.by[4] + ']' : '') + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms (' + q.planQ + ' of the questions)' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
+  const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions, ' + (q.tr < 0 ? 'no trunk count' : q.tr + ' trunks walked') + (q.by ? ' [terrainH ' + q.by[0] + ', waterH ' + q.by[1] + ', canopyH ' + q.by[2] + ', canopyAt ' + q.by[3] + ', near ' + q.by[4] + ']' : '') + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms (' + q.planQ + ' of the questions' + (q.planRe != null ? '; re-timed x9 median ' + q.planRe.toFixed(2) + ' ms' : '') + ')' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
   console.log('  ' + r.name + ': ' + r.steps.length + ' steps, track ' + r.track + ', median ' + r.med.toFixed(3) + ' ms, drawn trees at the end ' + r.sets + ' sets / ' + r.trunks + ' trunks (--fill=' + FILL + ' a km2), end ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.events.length ? ' | ' + r.events.join(' / ') : ''));
   console.log('    first air ' + (r.firstAir == null ? 'NEVER' : 't ' + r.firstAir.toFixed(1) + ' s') + ', air steps ' + (r.firstAir == null ? 0 : r.steps.filter(q => q.t >= r.firstAir).length));
   for (const v of r.said) console.log('    said t ' + v.t + ' ' + v.code + ': ' + String(v.note || '').slice(0, 200));
