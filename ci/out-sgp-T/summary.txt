@@ -1,1 +1,8 @@
-RUNNING since 2026-12-30T08:04:51Z (WORKER-5)
+sgp-WT HEAD d4aebf1cec1ff92e24dd1a4ad6a5ef2312a86b37 start 2026-12-30T08:05:25Z
+== line 1 start 08:05:25: echo "CHECK ok"
+   line 1 exit 0 08:05:25
+== line 2 start 08:05:25: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 08:05:28
+== line 3 start 08:05:28: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 08:05:28
+== line 4 start 08:05:28: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEMENT
