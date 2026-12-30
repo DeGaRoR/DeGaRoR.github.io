@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 15:55Z
+# WORKER-2 status, 2026-12-30 16:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1381,6 +1381,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:48 c30f-W2 pass 1 (13:29-14:47): lines 1-7 - build 0, LAZY FAIL (1) row :345 only, CABINFIRST RESTCAREFUL CESSNAVREF FLOATCG PASS. Pass 2 from line 8 (CABINFAR) 14:47
 - 15:27 c30f-W2 pass 2: CABINFAR PASS, SKIP-AMPHIB PASS; DMGDRIVE on
 - 15:55 c30f-W2 pass 2 (14:47-15:55): CABINFAR SKIP-AMPHIB DMGDRIVE PROFILE COVERBOOT PASS; DMGTYRE FAIL (3) (taxi-turn radius vs the old law: Jodel r0.2 x0.779, metal Cessna r0.2 x0.689, r0.4 x0.780; band 0.80-1.10). Pass 3 from line 14 (DMGPLOUGH) 15:55
+- 16:51 c30f-W2 pass 3: DMGPLOUGH PASS; line 15 bundle 11 PASS + LINEUP FAIL (1) (jolene HOME cub, calm air by the V's right arm for 31, G772); lines 16-18 PASS 12+12+4 (fast source gates, real GATE lines); line 19 DERIVED list:106 113 6 running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
