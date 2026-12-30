@@ -1,0 +1,488 @@
+[run_gates] 0/12 jobs done · running COCKPITCTL 30 s, CARDFUZZ 30 s
+[run_gates] 1/12 jobs done · running COCKPITCTL 60 s, ROUGHWHEEL 3 s
+[run_gates] 1/12 jobs done · running COCKPITCTL 90 s, ROUGHWHEEL 33 s
+[run_gates] 1/12 jobs done · running COCKPITCTL 120 s, ROUGHWHEEL 63 s
+[run_gates] 4/12 jobs done · running MOUNT 5 s, KTX2 3 s
+[run_gates] 4/12 jobs done · running MOUNT 35 s, KTX2 33 s
+[run_gates] 6/12 jobs done · running KTX2 63 s, STORYPACK 14 s
+[run_gates] 9/12 jobs done · running LAWN 29 s, CLIP 10 s
+=== LAWN ===
+GATE LAWN
+  ok   0 the default: the lawn ON, D (10 cm, 300 / m2 to 20 m: the user 17 Nov "d is best looking"), the tall band 40 cm  ({"on":true,"dens":300,"cutH":0.1,"reach":20,"tallH":0.4})
+  ok   1a the lawn plants grass_plates alone  ({"grass_plates":747464})
+  info the lawn's cells: 194 built, mean 2.3 ms, the slowest 17.6 ms (dens 300, cell 4 m, node)
+  ok   1b none on the wild meadow, none on the runway's kill past its 1 m ramp  (wild 0, kill 0)
+  ok   1c the pavement's edge: the last metre before the kill thins (bilinear, never the nearest node)  (10765 vs 33600 in the next metre)
+  ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
+  ok   2b the band's soft edge is thinner (cut 0.25-0.75)  (146.4 / m2)
+  ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
+  ok   4a with the lawn on, no reed tuft on the fully cut ground  (0)
+  ok   4b the wild meadow's tufts are the same point for point, lawn on or off  (78212 vs 78212)
+  ok   5 the lawn off: no tuft and no card on the cut ground by default; with mownK 0.1 the field's tufts are there, the wild meadow the same  (0 tufts, 0 cards; mownK 0.1: 4101 tufts)
+  ok   7 lawnAt: dens on the mown strip, 0 on the wild and the kill  ({"mown":300,"wild":0,"kill":0})
+  ok   3b the tall band beside a soft strip stays the field's tufts (tallCards 0: 40 cm cards read as dark blocks, 17 Nov)  (0 cards in the band, 37342 tufts)
+  ok   3b2 tallCards 1: cards at tallH (0.4 m) and no tuft there  (0.418)
+  ok   3c a grass strip's surface stands at stripH (0.06 m) with stripDens 1  (0.061)
+  ok   3d WS-119 a grass strip's running surface grows nothing by default (stripDens 0, lawn and field; the lawn on or off) - with stripDens 1 its cards as before  (0 plants on the surface by default, 604801 cards with stripDens 1)
+  ok   6 the tiers nest: every card a far tier keeps, the whole stream keeps  (623011 of 747464)
+  ok   9 no card in drawn water across the mown strip (the dry metres either side keep theirs)  (wet 0, dry 54000)
+  ok   8 off (the GRAPHICS row): no card  (0)
+  ok   10a auto: dense on ultra, off on every other preset (the user 8-9 Dec: an advanced option; ultra takes it)
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 5.06 ms (the near grass 1.51, the lawn 3.55))
+  ok   11b a second event of the crash adds its marks; nothing already standing is planted again  (160 more tufts cut)
+  ok   11c grass planted after the crash leaves the torn ground bare
+  ok   11d the reset gives back the same grass  (169538 and 747464)
+  ok   11e the page cuts the plants, the near grass and the lawn at a crash, and gives all three back on reset
+GATE LAWN: PASS
+=== FOLDWRITTEN ===
+GATE FOLDWRITTEN
+  ok   app.js: the fold code found (SHADOW_FOLD .. shadowFoldBuild)
+  ok   app.js: brkPosMirror found (a heal's copy into the merged copies that draw a bucket)
+  ok   1 five casters in ONE fold, three of them rig-written; no 'written' skip  ({"from":5,"to":1,"written":3,"skip":{}})
+  ok   1 the written ones LAST in the fold (one contiguous block)  (fuselage,wheel,wingL,wingR,strut)
+  ok   1 they stop casting themselves and cast through the fold (foldCast); FLYDIY_SHADOW_FOLD.written 3
+  ok   2 a frame with no write: no upload range  (0)
+  ok   2 the written positions reach the fold bit for bit on the next update
+  ok   2 ONE upload range over the frame's copies  ([{"start":300,"count":612}] want 300..912)
+  ok   2 a second frame's write before the upload: still one range, the union  ([{"start":300,"count":612}])
+  ok   2 after an upload (ranges cleared) the next range is that frame's alone  ([{"start":792,"count":120}])
+  ok   3 a written caster moved by its hinge: its bone = grp^-1 x matrixWorld
+  ok   4 a replaced position attribute: out of the fold for good (bone zero), casting itself again
+  ok   5 window.FLYDIY_FOLD_WRITTEN = 0: the written casters kept apart ('written' 3), as before  ({"from":2,"skip":{"written":3}})
+  ok   5 ?foldwritten=0: the same  ({"written":3})
+  ok   6 the frustum's yes copies a rig's write and owes its range BEFORE the upload  ({"yes":true,"atYes":true,"ranges":[{"start":300,"count":246}]})
+  ok   6 the yes, the upload, the skeleton: nothing owed after the skeleton - the shadow drawn with this picture's shape, the GPU's copy = the CPU's  ({"owed":false,"ranges":[]})
+  ok   7 a whole upload waiting: the copy keeps it whole (no range cuts it to the copy)  ([])
+  ok   7 a heal's mirror into the fold with a B4 range waiting: one range covers both (brkPosMirror owes through the fold)  ({"ent":true,"r7":[{"start":0,"count":546}],"want":[0,546]})
+  ok   6 the outside mesh (craftShadowFoldOut) shares the fold's positions and its yes copies before its upload  ({"fo":true,"yes2":true,"ranges":[{"start":300,"count":246}]})
+GATE FOLDWRITTEN: PASS
+=== KTX2 ===
+PASS 1 the vendor: ktx2_loader.js adds THREE.KTX2Loader; node_modules/three absent: not compared
+PASS 2 the table: 116 KTX2 planes, every cooked set its kN, the pavement's its kA, the splat's its kAl; the views hand each its own
+PASS 3 the names: 116 files, each named by its raw plane + role + basisu 1.16.4
+PASS 4 every file decodes (every level, three@0.186's transcoder in node): 116 files, 34.9 MiB on the wire, 38.7 MiB on the GPU as BC7
+PASS 5 the texels, level 0 vs the raw plane: ktx2-color: rgb median 38.0 / worst 30.6 [grassPv], alpha 33.9 / 29.1 [asphaltPv] dB (floor 25 / 25); ktx2-normal: rgb median 33.0 / worst 26.5 [pebble], alpha 35.1 / 27.8 [dirt] dB (floor 25 / 25); every mean within 1.5 codes
+PASS 6 the mips vs the GPU's own generateMipmap of the raw plane (linear light for kA, stored values for kAl / kN): worst mean 2.56 codes (limit 2.5)
+PASS 7 the page: on by default where it can be; ?ktx2=<families> picks them; ?ktx2=0 / flydiy.ktx2 = 0 / no Worker / no compressed format -> off; GROUND_LIB stacks the layers into one compressed array, lends them on a grow, and takes the raw layers on any failure; the loader lazy
+PASS 9 the twins (animals, camp, cars, floor, house, pier, props, scenery, trees, walls): 790 (335 ETC1S, 455 UASTC), every map the records read has one, each named by its map's texels + role, each within the bar (worst level 0 25.1 dB [ddd14c86a3ff.jpg]); 153.8 MiB of twins for 85.2 MiB of maps; GPU 1710.1 -> 427.5 MiB (BC7)
+PASS 10 the characters' budget: 15 characters, 35 materials, 58 files (every plane re-cut from its 2048 maps: 1024^2, gloss in N.a, the flat specular a constant) = their names, UASTC (a diffuse ETC1S where it meets the bar), within the bar (worst rgb 36.08 dB [Remy_Shoes_Normal_ng.37eb9d85.ktx2], worst gloss 38.5 dB [Remy_Bottom_Normal_ng.db8e25ce.ktx2], worst skin tile 1.98 codes [Ch27_1002_Diffuse.8eebad5f.ktx2]); GPU 1105.3 -> 76.3 MiB for the six
+     10c the page: 15 materials on the budget set; 24 KTX2 loads (chars); ?ktx2=0 0 loads, every map the 2048 one
+PASS 10 the characters' page: the budget set by default, upgraded in place; ?ktx2=0 = the 2048 maps (the old texture(), no KTX2); a stale row or a failed transcode = the 2048 map; a flat normal = no map; the gloss read only with ?chargloss=1
+SKIP 8 the encoder: no basisu v1.16.4 here (cd flyDiy && npm install) - the files are held by 3-6
+  83.0 s
+GATE KTX2: PASS
+=== COCKPITCTL ===
+A. the picks (app.js, the join)
+  ok    the ctlMove pick: its regex and its key, as app.js writes them
+  ok    every lever the hand should take is a pick, with its own key (engines 2-4, the blue handle); nothing else
+  ok    the static controls' grips (data.ctlSpots) become unseen pick pads with their key
+  ok    the join carries CAGE_CREW.spots into the payload (no row when there is none: old payloads as they were)
+B. the picks fire their actions (cockpit.js, input.js)
+  ok    engine levers untouched: every engine on the main throttle | [1,1,1,1]
+  ok    engine 2's lever: a click takes hold of it
+  ok    engine 2's lever dragged back half way: ctl.eng[1].thr 0.5, engine 1 still the main throttle's | [1,0.5,1,1]
+  ok    engine 4's lever dragged to idle: ctl.eng[3].thr 0, engines 2 and 3 as they were | [1,0.5,1,0]
+  ok    the blue handle: a click a fifth out | 0.2
+  ok    the blue handle: five clicks full out, the sixth back in | 1 -> 0
+  ok    the blue handle dragged 90 px up: 0.6 out, and ctl.airbrake carries it | 0.6
+  ok    the hand brake lever: a click sets the parking brake
+  ok    the hand brake lever: ...and the frame holds the mains (ctl.brake 1) | 1
+  ok    the hand brake lever: a second click releases it
+  ok    a fuel build: the selector at OFF stops the engine (the valve, as before)
+  ok    a battery build: the fuel selector's key does nothing (no valve) | did false, fuel 3 -> 3
+  ok    a battery build: a selector at OFF never stops the motor | []
+E. the options' knobs fire the keys' steps (cockpit.js, input.js, the linkage, the solver)
+  ok    the water rudders' knob: AUTO -> UP (ctl.wr 0) | 0
+  ok    the water rudders' knob again: DOWN (ctl.wr 1) | 1
+  ok    the tailwheel lock's knob: unlocked (ctl.twLock 0) | 0
+  ok    the water dump's knob: open (ctl.dump 1) | 1
+  ok    the emergency extension's knob: blown down (ctl.gearEmg 1, the handle DOWN) | {"gearEmg":1,"gear":1}
+  ok    the tow release's knob: the towRelease step fires
+  ok    a fixed gear: the emergency step writes nothing (no gear key, none given) | ["thr","brake","eng","airbrake","de","da","dr","brakeD","wr","twLock","flap"]
+  ok    the emergency extension has its own key (Digit5, no other action on it)
+  ok    the tow release is a bindable step
+  ok    the page lets go of the tow line on the towRelease step (app.js)
+  ok    the linkage carries the knobs' readings (wrDown, twFree, dump, gearEmg) | [1,1,1,1,0,0]
+  ok    the solver blows the gear down on ctl.gearEmg (and a reset clears it)
+C. the brakes' counterpart (brakeModel)
+  ok    the headless layers load (the crew and the panel included)
+  ok    a pure hull (s1On 0) brakes nothing
+  ok    plain floats brake nothing
+  ok    a wheeled hull, amphibious floats, a landplane (and one with no rows) and a car keep their brakes
+  ok    brakes off on the mains stay off
+D. the cards as built
+  ok    the Cub (fuel): its fuel selector | 1
+  ok    the Cub (disc brakes): its parking brake knob | 1
+  ok    the Electric trainer (a battery build): no fuel selector | 0
+  ok    the Archaeopteryx-alike (a battery build): no fuel selector | 0
+  ok    Boat lab: Aft blade pusher (a pure hull): no parking brake knob (no wheels to brake) | 0
+  ok    the C172 on plain floats: no parking brake knob (no wheels to brake) | 0
+  ok    the PC-6 on amphibious Wiplines: its parking brake knob (wheels in the floats) | 1
+  ok    the Cub with the hand lever (brkCtl 2): its grip published (CAGE_CREW.spots hbrake), in the cabin | spot 0.000 m off the crew
+  ok    the DC-3-alike: its second engine lever (the pick regex takes it) | 1
+  ok    the LS4-alike (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow ["tacho","vsi","volts","clock","com"]
+  ok    the LS4-alike (the sailplane's drum, the blue handle's brake): no parking brake knob | 0
+  ok    the Risen (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow []
+  ok    the Cub (none of the options): no option knob | []
+  ok    the C172 on floats: the water rudders' knob | 1
+  ok    the DC-3-alike (a lockable tailwheel): the tailwheel lock's knob | 1
+  ok    the LS4-alike (water ballast): the water dump's knob | 1
+  ok    the Risen (retracts): the emergency extension's knob | 1
+  ok    the C172 with its console, rows absent: the old 21 cm box | 0.21
+  ok    the console fitted to the cabin (conFit 1): its own width (12-45 cm), or none where the seats leave under 15 cm | gap 0.050, box none
+  ok    a width set outright (conW 0.30) draws the box at that width, fitted or not | 0.300
+  (no fitted box between these seats: the flap lever on the console is checked on conW 0.30)
+  ok    the flap lever on the console (flapCon 1): its pin on the box's top | pin -0.166, top -0.206
+  ok    the Cub switched to a battery: no fuel selector; switched back to fuel: the selector again | battery 0, fuel 1
+  ok    the garage's energy row builds the cage again after its commit (the cockpit follows the kind)
+  ok    a size row (trimS 1.5) grows the trim wheel by half | 1.500
+  (cards built in 144 s)
+GATE COCKPITCTL: PASS
+=== CLIP ===
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 350609 queries — 5042 ms (build 2830, trees 100)
+  GAP  stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 414811 queries — 3874 ms (build 2277, trees 67)
+  GAP  rod/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  rod/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  rod/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 563277 queries — 4484 ms (build 1945, trees 132)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 353278 queries — 3805 ms (build 2227, trees 71)
+  GAP  stock+ifr/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+ifr/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+ifr/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 373479 queries — 4050 ms (build 2173, trees 73)
+  GAP  stock+panel/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegR (gear) (allow 1.5 mm), 3% of 1992 v buried, at (-0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/rest: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/+full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/-full: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/flex: edFit_liftstrut [wing] 19.1 mm INSIDE edLegL (gear) (allow 1.5 mm), 3% of 1992 v buried, at (0.46, -0.93, 1.83) — the fitting moves, the skin does not — DECLARED: the lift strut's foot lands on the lower longeron beside the mains' leg fitting, as on the Cub (CABIN-1: the frame carries the drawn 1.92 m cabin, no longer cut to 1.45); the honest fix is a shared longeron fitting (garage gap)
+  GAP  stock+panel/rest: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/+full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/-full: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/flex: edLegL [gear] 4.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (0.50, -0.89, 1.83) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/rest: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/+full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/-full: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  GAP  stock+panel/flex: edLegR [gear] 3.8 mm INSIDE edFit_liftstrut (strut) (allow 1.5 mm), 0% of 1154 v buried, at (-0.46, -0.92, 1.82) — the skin moves, the fitting stays — DECLARED: the mains' leg top meets the lift strut's foot on the shared lower longeron (the same crossing, seen from the leg)
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 4976 ms (build 2826, trees 88)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 31% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 31% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 31% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 31% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 25% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 25% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 25% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 25% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  rod: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 16 declared, worst 19.1 mm
+  stock+panel: 0 NEW red, 0 known, 16 declared, worst 19.1 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 76 lines, not counted
+  wall 26231 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== CARDFUZZ ===
+GATE CARDFUZZ - 161 hostile files from the validated Cub
+  ok     THE CORE DOOR (cardRead): never throws, a refusal says why, an opened card builds with a finite mass and plain prototypes, Object.prototype clean [14 refused, 147 opened (16 with values reset)]
+  ok     THE GARAGE’S DOOR: no throw out of the import, a refused file leaves the autosave and the slots byte for byte, an opened one stands with a finite mass [14 refused, 147 opened]
+  ok     no opened file makes the record writer refuse the autosave (a non-finite value let past the door: the stand would hold a plane no reload brings back)
+  ok     A GENERATOR THAT THROWS on the file: the trial build refuses it with one message; the stand, the autosave and the slots untouched
+  info   44.3 s
+  info   the old door: 32 autosaves refused by the record writer (a non-finite value let in)
+  selftest the door without the card contract: red (ok) - 6 failures, e.g. rows cabin.canopy.wsCurve controls.flap.span fuselage.postGap fuselage.windRun engines.0.place.dy prop.spinner.dia = "abc": opened, the stand’s mass is NaN; rows cargo.kg controls.aileron.span fuselage.tailW fuselage.crownSide prop.blades wings.0.chord = [1,2]: opened, the stand’s plane throws (Cannot read properties of undefined (reading '0'))
+  selftest a throwing generator on the old door (no trial build): red (ok) - the stand now holds the file’s plane (the next autosave writes a plane that throws)
+GATE CARDFUZZ: PASS
+=== ROUGHWHEEL ===
+the Cub (list:1), its main wheels changed; one of the strip's stones under each main 6 m ahead, from rest at a fixed
+  throttle: the share of its speed a wheel keeps over the stone, and the CG's peak vertical acceleration there (m/s^2)
+  stone, throttle         0.15 m standard           0.22 m standard (built)   0.30 m standard           0.36 m tundra             
+  15 cm, 0.3              STOPPED                   keeps 39 %, jolt 7.3      keeps 52 %, jolt 5.3      keeps 69 %, jolt 3.5      
+  20 cm, 0.4              keeps 39 %, jolt 11.7     keeps 57 %, jolt 13.3     keeps 67 %, jolt 9.2      keeps 78 %, jolt 8.2      
+  15 cm, 0.3 OLD LAW      keeps 82 %, jolt 9.1      keeps 78 %, jolt 10.0     keeps 73 %, jolt 11.7     keeps 72 %, jolt 11.3     
+  a 10 m/s taxi over a row of 15 cm stones: the CG's peak vertical acceleration and the gear's peak strain
+    0.15 m standard           16.6 m/s^2, 9.86 %
+    0.22 m standard (built)   17.1 m/s^2, 9.36 %
+    0.30 m standard           18.2 m/s^2, 8.30 %
+    0.36 m tundra             13.6 m/s^2, 8.50 %
+  the strip's own field (STRIP_MICRO chaos 0.8, seed 9), a 10 m/s taxi of 380 m:
+    0.15 m standard           41 s, jolt 8.6 m/s^2, gear 6.98 %; the cams read the ground 49.0 times a frame, the solver 8057 us a frame
+    0.36 m tundra             41 s, jolt 8.6 m/s^2, gear 6.88 %; the cams read the ground 77.0 times a frame, the solver 8313 us a frame
+  (68 s)
+GATE ROUGHWHEEL: PASS
+=== FLOATS ===
+BUILD
+   123 nodes, 500 beams, gross 474.6 kg; floats: L 4.60 m, beam 0.64 m, scale 1.000, 27.2 kg each, the pair displaces 1448 kg to the deck (3.05 x gross); step at x 1.22, keel y -0.46, track 1.60 m; substeps 103
+PASS two floats, two rigid clusters of 15 nodes (five stations, G451)
+PASS the step keels are the mains' refs, no third wheel
+PASS the pair displaces 3.05 x the gross (bound 1.5; the rule is 1.8)
+PASS the sea at (0, 1600): level 0, bed -44.5 m
+
+SETTLE (dropped from 0.3 m, throttle 0)
+   at rest: L/W 1.000, draft at the step 0.264 m, trim 2.39 deg, roll 0.14 deg (max 0.16 through the drop), max beam strain 0.0038
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.264 m (bound 0.15-0.40)
+PASS trim 2.39 deg nose-up at rest (bound 0.5-10)
+PASS level in roll: 0.14 deg at rest, 0.16 max
+PASS the frame's max strain 0.0038 (bound 0.06)
+
+TAKEOFF (full throttle from rest, stick back, the planing attitude held from 9 m/s)
+   hump R/W 0.154 at 6.9 m/s; steps ventilated to 1.00 before lift-off; airborne at 7.9 s, 25.6 m/s; max roll 2.32 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.154 at 6.9 m/s (bound 0.10-0.45, under 14 m/s)
+PASS on the step: R/W 0.145 at most (at 14.5 m/s; bound 0.35), the trim between 3.1 and 4.3 deg (bound -1..12)
+PASS the steps ventilate before lift-off (1.00)
+PASS airborne inside 30 s (7.9 s)
+PASS roll under 5 deg through the run (2.32)
+
+LANDING (trimmed approach at 1.3 Vs, quarter throttle, 1 m/s down; throttle to idle at the touch)
+   Vs 16.4 -> approach 21.3 m/s; elevator 0.182 trims -0.93 m/s down
+   touch at 13.55 s, sinking 1.08 m/s; the water's lift frame by frame: 0.03 0.17 0.37 0.57 0.77 0.89 0.97 1.01 1.03 1.00 ... first peak 1.025 W after 9 frames; largest one-frame change 0.204 W; peak 1.025 W (the first contact); 20 s on: V 2.9 m/s; the aileron held wings level (|da| <= 0.109)
+   skips after the touch (the stick held at the approach's, throttle 0.1): 3
+     re-touch 1 at 17.75 s: 18.7 m/s, sinking 2.14 m/s, trim 2.1 deg; one-frame 1.017 W, peak 2.210 W
+     re-touch 2 at 20.30 s: 16.1 m/s, sinking 2.80 m/s, trim -0.6 deg; one-frame 1.311 W, peak 3.153 W
+     re-touch 3 at 21.45 s: 13.3 m/s, sinking 1.47 m/s, trim 23.9 deg; one-frame 0.477 W, peak 1.965 W
+OWED the hands-off arrival skips 3 time(s) and 3 re-touch(es) pass the touchdown's bounds (worst: 1.311 W in a frame, 3.153 W) - a fast (1.3 Vs) touch with no pilot: the landing is not flown after the touch (HANDOVER G2030-G2034, FLOATS)
+PASS the landing stays finite
+PASS the touch at 1.08 m/s down (bound 0.35-1.6)
+PASS the water's lift climbs over 9 frames to its first peak (bound 3)
+PASS no frame adds more than 0.204 W (bound 0.35)
+PASS the touchdown peaks at 1.025 W (bound 2)
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (15 s)
+GATE PODEDITOR: PASS
+=== STORYPACK ===
+ok   1 a pack with rules { jobs: none } validates  ()
+  ok   1 a pack with no rules validates
+  ok   1 an unknown value is refused  (rules.jobs is generated | none, got "some")
+  ok   1 an unknown rule is refused  (rules.lottery is not a rule (jobs, shady, unflyable))
+  ok   1 rules that are not an object are refused  (rules is not an object)
+  ok   1 the rules are three: jobs, shady, unflyable
+  ok   2 before any pack is in use: no rules
+  ok   2 the built-in pack in use states no rules  ()
+  ok   2 the built-in pack in use: the board of 8 steps is the tables', to the id
+  ok   2 ...and every step of it holds drawn jobs (today's board)  (20 offers at the start)
+  ok   2 ...and a drawn shady job from its second refresh on (the positive control of 3)
+  ok   2 two seeds give two boards: the drawn jobs differ (the control of 3)
+  ok   3 the gate's pack in use: 7 missions, none held, its rules live  ( [])
+  ok   3 no drawn job and no drawn shady job at any step of the walk  (9 steps)
+  ok   3 ...a walk long enough to pass the shady job's second refresh  (8 done)
+  ok   3 three seeds, one board: the walk is the same at every step
+  ok   3 ...and the same career at the end
+  ok   3 at the start: every contract at once (any order) and the project's first step  (g.a,g.b,g.rep,g.p1,g.c)
+  ok   3 below the floor the Trust's loan job still stands (a fixed errand, not a draw)  (loan:field:1)
+  ok   3 shady: true keeps the drawn shady job without the drawn jobs (the rule is its own)  (g.rep,g.p1,shady:1)
+  ok   3 shady: false alone drops only the shady job  (15 drawn)
+  ok   3 a 900 kg carry no validated design can fly is held off the board (today's rule)  (g.a,g.rep,g.p1,g.c)
+  ok   3 unflyable: offer puts it on the board (the player builds the plane)  (g.a,g.b,g.rep,g.p1,g.c)
+  ok   4 at the start both are offered
+  ok   4 done: neither is offered (one other contract since)
+  ok   4 two other contracts later the repeating one is back, the other never
+  ok   4 ...and not while it is accepted
+  ok   4 done a second time: away again
+  ok   5 a new career: the track at 0
+  ok   5 a tick before the step's mission is done moves nothing
+  ok   5 step 1 done: the track at 1, an unlock event names it  ([{"k":"site","id":"gate.site","state":1,"project":"P"},{"k":"unlock","unlock":"observatory:1","project":"P","step":"s1"},{"k":"step","project":"P","step":"s1"}])
+  ok   5 ...and its site at its state
+  ok   5 the composition's key changed; the reveal between the two is this unlock, at its strip  (clients:0,community:0,field:0,heritage:0,home:0,lumber:0,minedock:0,observatory:1,resort:0,survey:0)
+  ok   5 step 2's mission done: its works start, the track still at 1
+  ok   5 the works ready: the track at 2
+  ok   5 a track already there is not moved again (no second reveal); the project done
+  ok   5 no career = the sandbox: every track at its max (the final stage)
+  ok   5 a track that does not exist: refused  (project P step s1: track is <track>:<1..max> (76_stages), got "nowhere:1")
+  ok   5 a track past its max: refused  (project P step s3: track is <track>:<1..max> (76_stages), got "observatory:9")
+  ok   5 a track going down along the steps: refused  (project P step s2: track observatory:1 does not go up)
+  ok   6 a career with a machine shop starts at segment 1
+  ok   6 step 1 gives nothing
+  ok   6 step 2 done: it gives tech:2 - the segment open, an event names it  ([{"k":"gives","what":"tech:2","from":"P:s2"}])
+  ok   6 step 3's mission is on offer and accepted  ()
+  ok   6 the mission flown to its end: its done gives kit:metal  (["sub","stage","gives","done"])
+  ok   6 the project done: its own ability last; each kept once, in the order given  (tech:2,kit:metal,heavy)
+  ok   6 a later tick gives nothing twice
+  ok   6 a segment, a kit or a word that does not exist: refused  (project P step s2: no machine shop segment 7; project P step s2: no hangar kit nope; project P step s2: an ability is a word or <kind>:<id>, got "Not A Word")
+  ok   6 ...the same for what a mission's done gives  (g.p3: gives - no hangar kit nope)
+  ok   8 a pack with a client of its own validates  ()
+  ok   8 validating does not touch the live table
+  ok   8 in use: the client stands in the providers table with its mission, no job table  ([])
+  ok   8 its mission is on the board
+  ok   8 a mission of the client with no client of its own is its person's
+  ok   8 the map's record lists it: its name, its colour, its person  ({"id":"gateclub","name":"Gate club","short":"Club","colour":"#336699","home":"HOME","line":"A client the pack brings.","rep":0,"track":0,"client":{"id":"stig",")
+  ok   8 flown to its end: the reputation earned is the client's  ({"rep":0.5,"arc":0})
+  ok   8 another pack in use: the client left with its pack
+  ok   8 the built-in pack back: the game's five providers, nothing else
+  ok   8 a client named like a provider of the game: refused  (client field: a provider of the game already (72_contract_data.js); g.club: no provider gateclub)
+  ok   8 a client on a field that does not exist: refused  (client gateclub: field w99 is not a field)
+  ok   8 a client on a track that does not exist: refused  (client gateclub: no track nowhere)
+  ok   8 a client whose person is nobody: refused  (client gateclub: its person nobody is not in the people table)
+  ok   8 a client with no short name: refused  (client gatetwo: text key prov.gatetwo.short does not resolve; g.club: no provider gateclub)
+  ok   8 a mission of a client the pack does not declare: refused  (g.club: no provider gateclub; g.club: rep {provider, gain >= 0})
+  ok   9 the story pack validates  ()
+  ok   9 the file is as the mission editor saves it: opened and saved untouched, not a byte moves (nothing the editor does not know is lost)
+  ok   9 its rule: NO DRAWN JOB (the user 13 Nov: "no generated jobs at all")  ({"jobs":"none","shady":false,"unflyable":"offer"})
+  ok   9 in use: every mission installed, none held  ( 91/91 [])
+  ok   9 CONTRACTS IN ANY ORDER: every chapter of every campaign is any-order (no arc)
+  ok   9 ...so no provider holds an arc
+  ok   9 every mission is a contract of one chapter or a step of one project, never both, never neither  ()
+  ok   9 every project has a step; every step has a mission and a SITE that is an aerodrome of the island  (10 projects: hangar:3 heritage:2 mine:4 harbour:2 lumber:3 skyline:3 observatory:6 home:7 community:8 club:2)
+  ok   9 the tutorial's one job is a mission of the pack
+  ok   10 the walk completes EVERY mission of the pack  (99 done in 113 days)
+  ok   10 ...and every project  ()
+  ok   10 no drawn job at any step of it  (113 steps)
+  ok   10 three seeds, one career: the same board at every step, the same document at the end
+  ok   10 at the end the board holds the regular work (the missions that repeat)  (field.round,mine.tour,lumber.run,resort.guests,club.stol,club.spot,club.pylons,club.regular)
+  ok   10 ...and the delivered orders' follow-ups (the client coming back: one per order, GQ26)  (8 follow-ups)
+  ok   11 every step of every project is reached, in its order: its missions on the board only while the project stands at it  (40 steps)
+  ok   11 a project that requires another opens only once that one is done
+  ok   12 every track a project builds ends at its max: the story's end = the sandbox's final state there  (field 3/3 heritage 2/2 minedock 4/4 lumber 3/3 resort 3/3 observatory 3/3 home 6/6 community 7/7 clients 2/2)
+  note 12 tracks the story does not finish (no project builds them to the end): none - at the story's end EVERY track stands at its max
+  ok   12 every step with a world stage unlocked it exactly once  (33 unlocks)
+  ok   12 every kit the start takes out of a hangar is GIVEN by the story's end (nothing is bought, so nothing may stay lost)  (taken: metal,wood | given: kit:metal,tech:2,tech:3,kit:wood,hangar:home)
+  ok   13 the island's aerodromes and the pack's places are both read  (33 aerodromes, 17 places)
+  PARKED (the user, 20 Dec, while the story is paused) 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24)
+  ok   13 every scored mission (a lap, a STOL line, a course) is one the runtime runs  (5 scored, 4 of them repeat)
+  ok   14 the Aero Club: six events - a STOL landing, a spot landing, a timed lap, a regularity lap, a three-leg course, a timed gathering  (club.stol=stol:landing club.spot=stol:spot club.pylons=lap club.regular=regularity club.breakfast=flight club.tour=course)
+  ok   14 four of them repeat (one other contract between two tries); the two of the club house project are flown once
+  ok   14 the runtime runs every one; a scored event needs the commercial certificate
+  ok   14 three carry a fixed ghost (the rival's result, the same for every player)  (club.stol,club.pylons,club.tour)
+  ok   15 before the pack is adopted: the hangars as a career has them today (every kit)
+  ok   15 adopted: both hangars start without the metal shop and the wood shop (the bench stays)  (HOME: starts without metal, wood | w1: starts without metal, wood)
+  ok   15 ...so the hangar earns neither verb yet  (park,handwork,composite,avionics,paperwork,store,handling,warm,heavy)
+  ok   15 adopting again changes nothing (the very same document)
+  ok   15 the old hangar restored: the metal shop stands in both hangars, the verb earned, segment 2 open - given, not bought  (park,bench,metal,store,handling,office,comfort,curio,wip)
+  ok   15 ...in the kits' own order
+  ok   15 the new cabin built: the wood shop stands in both  (park,bench,wood,metal,store,handling,comfort,curio,wip)
+  ok   15 the ledger: the home works paid, no kit bought
+  ok   15 a career begun on the built-in pack: the mission the story pack does not hold is dropped and said; the one it holds and an accepted drawn job (kept as offered) stay  (HOME: starts without metal, wood | no longer on any board: field.03)
+  ok   15 the adopted career, its pack in use: a board
+  ok   15 ...another pack in use (its own could not load): NO board for it - never another pack's missions, never a drawn job; a career that adopted none is as before
+  ok   15 a start that takes the bare shed, names no kit or says something else: refused  (start.money is not known (sheds); start.sheds.HOME: the bare shed stays; start.sheds.HOME: no hangar kit laser)
+  ok   16 a new career: home open at its first step; the observatory locked behind the old hangar  (hangar:open heritage:open mine:open harbour:locked lumber:locked skyline:open observatory:locked home:open community:open club:open)
+  ok   16 the first step's missions done: its works run, their end said  ({"id":"strip","state":"works","missions":[{"id":"home.01","done":true},{"id":"home.02","done":true}],"works":{"days":2,"cost":1500},"ready":172900,"track":"home:1","gives":[],"site":"w1"})
+  ok   16 the works done: the next step current - its world stage, what it gives and its site on the record
+  ok   17 build.js names the pack a player's career reads, and the file is there  (story)
+  ok   17 the welcome menu's career: the loader names the story pack and fetches it beside the core  ({"id":"story","text":"{\"pack\":1}","fetched":"src/missions/story.json","core":true})
+  ok   17 the dev career (?career=1) and the map page: no pack - the gates' fixtures keep the built-in tables  ([{"id":null,"text":null,"fetched":"","core":true},{"id":null,"text":null,"fetched":"","core":true},{"id":null,"text":null,"fetched":"","core":true}])
+  ok   17 the sandbox: nothing asked for at all  ({"text":null,"fetched":"","core":false})
+  ok   17 ?pack=<id> still wins (and ?pack=draft fetches nothing: the editor's draft)  ([{"id":"demo_p1","text":"{\"pack\":1}","fetched":"src/missions/demo_p1.json","core":true},{"id":"draft","text":null,"fetched":"","core":true}])
+  ok   17 dev.html: the same rule (a player's career the story pack, the dev career none, the sandbox nothing), the boot's own value kept  ([{"id":"story","fetched":"src/missions/story.json","boot":"renderer"},{"id":null,"fetched":"","boot":"renderer"},{"fetched":"","boot":"renderer"}])
+  ok   17 app.js takes the loader's pack only outside the dev career
+  ok   17 ...keeps its text for a start with no network, and reads it back then
+  ok   17 the career adopts its pack at the load (a player's career only)
+  ok   17 the projects meet the clock at a flight's end, at the load and on a wait; a step's world stage is noted for the next composition
+  ok   18 the menu's Settings has a "Mission editor" developer line that opens the editor (a light page: the game is left, not loaded); no start-menu row any more
+  ok   18 ...and the options' DEV tab (the editors' section) has an "open the mission editor" button, the work saved first
+  ok   18 the editor has a way back to the game
+  ok   18 ...opens the story pack with one button
+  ok   18 ...and tries the pack being written in the game, on the TEST career (never a player's own)
+  ok   18 the game reads the editor's draft as the editor keeps it ({ file, pack }): before this ?pack=draft was handed a wrapper, never a pack
+  ok   18 ...and that draft, unwrapped the same way, is a pack the game puts in use  ()
+  ok   18 the editor edits the pack's rules
+  ok   18 the editor edits its clients
+  ok   18 the editor edits its projects
+  ok   18 the editor edits a project's steps
+  ok   18 the editor edits what a career starts without
+  ok   18 the editor edits a mission that comes back
+  ok   18 the editor edits what is given
+  ok   18 the story pack's title is a text key the editor can show and edit
+  ok   7 the board draws jobs in one place, behind the rule
+  ok   7 the shady job is offered in one place, behind the rule
+  ok   7 the built-in pack back in use: today's board again (the rules are the pack's, not a switch left on)
+133 checks, 0 failed
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE STORYPACK: PASS
+[run_gates] 11/12 jobs done · running ENERGY 20 s
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+=== MOUNT ===
+MOUNT — the engine stays on its bearer. Parked 10 s; sag = engine node vs
+the centroid of its anchors, live minus rest; root = the wing root station
+against the firewall ring (the G179 origin). Bounds: sag < 15 mm, quiet by 3 s, root < 15 mm, substeps <= 80.
+
+  stock nose             2 eng  sag    1.1 mm  ring peak    0.9 mm, quiet after 0.00 s  root   0.0 mm  substeps 76
+  stock pusher           2 eng  sag    0.2 mm  ring peak    0.6 mm, quiet after 0.00 s  root   0.0 mm  substeps 73
+  stock over the wing    2 eng  sag    0.9 mm  ring peak    0.3 mm, quiet after 0.00 s  root   0.1 mm  substeps 73
+  stock wing pair        2 eng  sag    1.3 mm  ring peak    1.5 mm, quiet after 0.00 s  root   0.1 mm  substeps 79
+  twin fixture (join)    2 eng  sag    6.4 mm  ring peak   20.2 mm, quiet after 1.50 s  root   0.1 mm  substeps 79
+  twin fixture (join)    power nose-over 1.45 x, cap 0.52  roll: tail agl max 0.24 m, throttle max 0.59, airborne (DOWNWIND at 90 s)
+  stock nose             power nose-over 0.00 x, cap 1.00  roll: tail agl max 0.23 m, throttle max 1.00, airborne (CLIMB at 60 s)
+
+GATE MOUNT: PASS
+
+──────── summary ────────
+LAWN      PASS    39.6 s
+FOLDWRITTEN PASS     0.1 s
+KTX2      PASS    83.1 s
+COCKPITCTL PASS   145.3 s
+CLIP      PASS    27.6 s
+CARDFUZZ  PASS    56.9 s
+ROUGHWHEEL PASS    68.7 s
+FLOATS    PASS    21.7 s
+PODEDITOR PASS    15.1 s
+STORYPACK PASS    15.1 s  [1 row PARKED]
+ENERGY    PASS    28.1 s
+MOUNT     PASS    35.5 s
+total            536.8 s
+wall             278.7 s  (jobs 2)
+
+BATTERY: PASS

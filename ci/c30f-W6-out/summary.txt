@@ -26,3 +26,83 @@ DMGNOSE   PASS   426.0 s
 == line 8 start 14:27:01: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,SKISARDENT,RODROW,LINKFLEX,TAKEOFF,PHONETRIP,BENCHTORN,STICKERFIT,SNOWFLY,COOL,WXMENU,PILLAR
    line 8 exit 137 14:27:01
 == line 9 start 14:27:01: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=KTX2,COCKPITCTL,FOLDWRITTEN,ROUGHWHEEL,CARDFUZZ,LAWN,MOUNT,CLIP,ENERGY,FLOATS,STORYPACK,PODEDITOR
+   line 9 exit 0 14:31:40
+GATE LAWN
+GATE LAWN: PASS
+GATE FOLDWRITTEN
+GATE FOLDWRITTEN: PASS
+GATE KTX2: PASS
+GATE COCKPITCTL: PASS
+GATE CLIP — fittings against the drawn skin, at rest and posed
+GATE CLIP: PASS
+GATE CARDFUZZ - 161 hostile files from the validated Cub
+GATE CARDFUZZ: PASS
+GATE ROUGHWHEEL: PASS
+GATE FLOATS: PASS
+GATE PODEDITOR: PASS
+GATE STORYPACK: PASS
+GATE ENERGY: PASS
+GATE MOUNT: PASS
+LAWN      PASS    39.6 s
+FOLDWRITTEN PASS     0.1 s
+KTX2      PASS    83.1 s
+COCKPITCTL PASS   145.3 s
+CLIP      PASS    27.6 s
+CARDFUZZ  PASS    56.9 s
+ROUGHWHEEL PASS    68.7 s
+FLOATS    PASS    21.7 s
+PODEDITOR PASS    15.1 s
+STORYPACK PASS    15.1 s  [1 row PARKED]
+ENERGY    PASS    28.1 s
+MOUNT     PASS    35.5 s
+== line 10 start 14:31:40: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STRESS,SHMOVE,SPITFIX,FIT,PIERS,GROUNDLIB,LIVERYSTROKE,OBSTFRAME,CARDNAME,SAVE,GFX,PATCHBOUNDS
+   line 10 exit 0 14:32:05
+GATE PATCHBOUNDS: PASS
+GATE STRESS: PASS
+GATE GFX
+GATE GFX: PASS
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+GATE GROUNDLIB: PASS
+GATE LIVERYSTROKE: PASS
+GATE FIT: PASS
+GATE SAVE: PASS
+GATE CARDNAME - the import’s slot name, sandbox and career
+GATE CARDNAME: PASS
+GATE SPITFIX: PASS
+GATE PIERS: PASS
+GATE SHMOVE: PASS
+GATE OBSTFRAME: PASS
+PATCHBOUNDS PASS     0.8 s
+STRESS    PASS    11.4 s
+GFX       PASS     0.8 s
+GROUNDLIB PASS     2.2 s
+LIVERYSTROKE PASS     2.4 s
+FIT       PASS     9.0 s
+SAVE      PASS     1.3 s
+CARDNAME  PASS     1.7 s
+SPITFIX   PASS    11.6 s
+PIERS     PASS     5.9 s
+SHMOVE    PASS     0.0 s
+OBSTFRAME PASS     1.5 s
+== line 11 start 14:32:05: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDESC,NAVAID,PACE,PICFRESH,NIGHTVISIBILITY,SMALLSKIN,PICHEAL,REFBLOCK
+   line 11 exit 0 14:32:06
+GATE NIGHTVISIBILITY: PASS
+GATE PACE: PASS
+GATE SMALLSKIN: PASS
+GATE NAVAID: PASS
+GATE PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab
+GATE PICFRESH: PASS
+GATE PICHEAL: every way a plane picture goes missing, closed or said (one 'thumb' log line)
+GATE PICHEAL: PASS
+GATE CARDESC - a card’s text is text
+GATE CARDESC: PASS
+GATE REFBLOCK: PASS
+NIGHTVISIBILITY PASS     0.1 s
+PACE      PASS     0.2 s
+SMALLSKIN PASS     0.1 s
+NAVAID    PASS     0.3 s
+PICFRESH  PASS     0.1 s
+PICHEAL   PASS     0.1 s
+CARDESC   PASS     0.6 s
+REFBLOCK  PASS     0.2 s
+== line 12 start 14:32:06: for n in 41 111 128 105; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED

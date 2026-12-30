@@ -7,3 +7,7 @@ WHY: TAKEOFF holds a verdict on measured time - tools/_takeoff_check.js:325 chec
 HOW: the list is NOT edited (its blob 04b623680292f03523eeb499f0cc1530c6321c64 = the commit's 04b623680292f03523eeb499f0cc1530c6321c64). run.sh runs every line in order; a watcher (polling every 20 ms)
   stops line 8's run_gates process tree the moment it appears. Line 8 ends non-zero with no GATE line, and its 12 gates show as
   NO VERDICT in run.sh's per-gate rows: that NO VERDICT is this HOLD, not a fault. The watcher's own log is watcher.txt.
+
+WHAT HAPPENED (14:27:01.775Z 30 Dec): the watcher found line 8's run_gates process and stopped its tree 11 ms later. By then run_gates
+  had already started the first checks of the line (_phonetrip_check.js _skis_ardent.js - not TAKEOFF); they were killed in the same 11 ms. line8.log is empty
+  (0 bytes: no row, no GATE line), line 8 exit 137. No gate on line 8 gave a verdict, and TAKEOFF never started.
