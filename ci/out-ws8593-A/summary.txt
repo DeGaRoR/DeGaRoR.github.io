@@ -19,3 +19,4 @@ COMMITHYGIENE PASS     3.2 s
 GDSLICE FAIL       1 FAIL (2);
 COMMITHYGIENE PASS       1 PASS;
 REDS WS8593 W A DONE 06:20:15: PASS 1 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
