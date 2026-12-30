@@ -10121,33 +10121,61 @@
     if (t === 'laptop' || t === 'potato' || t === 'phone') return 0;
     return t === 'retro' || t === 'current' ? 0.1 : GROUND_DEPOSIT.DEF.h;
   }
-  function gdGather(U) {
-    const inv = U.uCraftInv.value, M4 = new THREE.Matrix4(), v = new THREE.Vector3(), T = [], part = [];
-    const WW = U.uWxW.value, WD = U.uWxWd.value, nW = Math.round(U.uWxN.value.y);
+  function gdGather(U) { const g = gdGatherSteps(U); let r; while (!(r = g.next()).done); return r.value; }
+  // WS-859 (Game 30 Dec, A0's row 4: 0.55-0.73 s in ONE standing picture at every start - gdBuild, 698-735 ms on the 3080):
+  // THE GATHER AS A GENERATOR. Its first step takes every mesh and its craft matrix (uCraftInv x matrixWorld) and the wheels'
+  // uniforms, all at that moment (the first step runs where gdBuild ran: inside FLOWN_BAKE.withKept); then it walks the
+  // triangles, yielding every 64 - so a grid made over many pictures is the grid of its first step's moment, to the byte.
+  // gdGather (above) drains it in one call: gdBuild, gdRoll and the tools as before.
+  // ws859-4 (REDS' door run of ws859-3: the same moment's one-shot grid had 9-14 cells MORE - the later slices read the meshes'
+  // LIVE arrays, outside withKept: the bake's folds share them, animated parts move): the first step COPIES each mesh's index,
+  // position and rest arrays (gdSnap: a plain copy; an interleaved one de-interleaved), and the walk reads only the copies.
+  function gdSnap(a) {
+    if (!a) return null;
+    if (!a.isInterleavedBufferAttribute) return new THREE.BufferAttribute(a.array.slice(), a.itemSize, a.normalized);
+    const s = a.itemSize, o = new Float32Array(a.count * s);
+    for (let i = 0; i < a.count; i++) { o[i * s] = a.getX(i); if (s > 1) o[i * s + 1] = a.getY(i); if (s > 2) o[i * s + 2] = a.getZ(i); if (s > 3) o[i * s + 3] = a.getW(i); }
+    return new THREE.BufferAttribute(o, s);
+  }
+  function* gdGatherSteps(U) {
+    const inv = U.uCraftInv.value, v = new THREE.Vector3(), L = [];
+    const WW = U.uWxW.value.map(w => w.clone()), WD = U.uWxWd.value.map(w => w.clone()), nW = Math.round(U.uWxN.value.y);
     const A = [0, 0, 0], B = [0, 0, 0], C = [0, 0, 0];
     model.grp.updateMatrixWorld(true);
+    let nT = 0; const tS = performance.now();
     model.grp.traverse(o => {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
       if (/^edVessel_|^edFuel_|^edCrew|^edWellGhost/.test(o.name || '')) return;
       const m = Array.isArray(o.material) ? o.material[0] : o.material, ud = m && m.userData;
       if (!m || (ud && (ud.flownBaked || ud.aeroFinish === 'glass')) || (m.transparent && m.opacity < 0.3)) return;   // (the bake's folds share the live meshes' arrays)
-      const g = o.geometry, P = g.attributes.position, R = g.attributes.aRest, ix = g.index, n = ix ? ix.count : P.count;
-      M4.multiplyMatrices(inv, o.matrixWorld);
+      const g = o.geometry, n = g.index ? g.index.count : g.attributes.position.count;
+      L.push({ n, name: (o.name || (o.parent && o.parent.name) || o.type).slice(0, 48), ix: gdSnap(g.index), P: gdSnap(g.attributes.position), R: gdSnap(g.attributes.aRest), M4: new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld) }); nT += Math.floor(n / 3);
+    });
+    const T = new Float32Array(nT * 9), part = new Uint8Array(nT);   // (the arrays at their size: no copy at the end)
+    { let b = 0; for (const e of L) b += (e.ix ? e.ix.array.byteLength : 0) + (e.P ? e.P.array.byteLength : 0) + (e.R ? e.R.array.byteLength : 0);   // (A0: the copy's cost - the folded arrays run to millions of elements)
+      GDX.snap = { ms: Math.round((performance.now() - tS) * 100) / 100, mb: Math.round(b / 104857.6) / 10, meshes: L.length, tris: nT }; }
+    yield 0;
+    let t = 0;
+    for (const e of L) {
+      const M4 = e.M4, P = e.P, R = e.R, ix = e.ix, n = e.n; e.t0 = t;
       const at = (i, out) => { const k = ix ? ix.getX(i) : i;
         if (R && R.getW(k) > 2.5) { out[0] = R.getX(k); out[1] = R.getY(k); out[2] = R.getZ(k); return; }   // WS-063: already craft
         if (R && R.getW(k) > 1.5) v.set(R.getX(k), R.getY(k), R.getZ(k)); else v.set(P.getX(k), P.getY(k), P.getZ(k));
         v.applyMatrix4(M4); out[0] = v.x; out[1] = v.y; out[2] = v.z; };
       for (let i = 0; i + 2 < n; i += 3) {
+        if ((t & 63) === 63) yield t;
         at(i, A); at(i + 1, B); at(i + 2, C);
         const cx = (A[0] + B[0] + C[0]) / 3, cy = (A[1] + B[1] + C[1]) / 3, cz = (A[2] + B[2] + C[2]) / 3;
         let p = 1;
         for (let j = 0; j < nW; j++) { const w = WW[j], Rr = Math.max(w.w, 0.05), hw = Math.max(WD[j].x, 0.02);
           if (Math.abs(cx - w.x) <= hw * 1.4 && Math.hypot(cy - w.y, cz - (w.z + Rr)) <= Rr * 1.08) { p = 2; break; } }
-        T.push(A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2]); part.push(p);
+        const b = t * 9; T[b] = A[0]; T[b + 1] = A[1]; T[b + 2] = A[2]; T[b + 3] = B[0]; T[b + 4] = B[1]; T[b + 5] = B[2]; T[b + 6] = C[0]; T[b + 7] = C[1]; T[b + 8] = C[2];
+        part[t++] = p;
       }
-    });
+    }
     let zLow = Infinity; for (let j = 0; j < nW; j++) zLow = Math.min(zLow, WW[j].z);
-    return { tris: Float32Array.from(T), part: Uint8Array.from(part), zLow: isFinite(zLow) ? zLow : null };
+    for (let q = 0; q < L.length; q++) L[q].t1 = q + 1 < L.length ? L[q + 1].t0 : t;   // (each mesh's triangles: GATE GDSLICE names a differing cell's mesh)
+    return { meshes: L.map(e => ({ name: e.name, t0: e.t0, t1: e.t1 })), tris: t === nT ? T : T.slice(0, t * 9), part: t === nT ? part : part.slice(0, t), zLow: isFinite(zLow) ? zLow : null };
   }
   function gdBuild() {
     const U = gdU(), h = gdCell();
@@ -10157,7 +10185,67 @@
     const t0 = performance.now(), FBk = window.FLOWN_BAKE && window.FLOWN_BAKE.withKept, gat = FBk ? FBk(() => gdGather(U)) : gdGather(U);
     if (!gat.tris.length) return null;
     const G = GROUND_DEPOSIT.make(gat.tris, gat.part, { h, zLow: gat.zLow });
-    if (!G) return null;
+    return G ? gdTake(U, G, t0) : null;
+  }
+  // WS-859: THE SAME GRID IN SLICES (gdFrame's own moment - parked 0.5 s, or 1.5 s on mud - begins it; each picture then gives
+  // it the room it has left, as WS-836's woods: PACE's workAvg against the picture's length, between 0.5 and 4 ms; a plane
+  // that rolls before it is done goes on the same way, no catch-up). The first slice runs inside FLOWN_BAKE.withKept, as
+  // gdBuild. ?gdslice=0: the whole of it in the first slice (the old one-picture build: GATE GDSLICE's planted negative).
+  // GDX.slice and a 'gdslice' recorder event: how many slices, the largest, the sum, the wall time.
+  const GD_ROOM = { min: 0.5, max: 4, share: 0.9 };
+  function* gdBuildSteps() {
+    const U = gdU(), h = gdCell();
+    if (!U || !U.uGdDim || !model || !model.grp || !(h > 0) || typeof GROUND_DEPOSIT === 'undefined' || !GROUND_DEPOSIT.makeSteps) return null;
+    const t0 = performance.now(), gat = yield* gdGatherSteps(U);
+    if (!gat.tris.length) return null;
+    const G = yield* GROUND_DEPOSIT.makeSteps(gat.tris, gat.part, { h, zLow: gat.zLow });
+    return G ? gdTake(U, G, t0) : null;
+  }
+  function gdRoom() {
+    if (typeof location !== 'undefined' && /[?&]gdslice=0(&|$)/.test(location.search)) return Infinity;
+    const PC = window.FLYDIY_PACE, w = PC && PC.workAvg ? PC.workAvg() : 0, f = PC && PC.frameMs ? PC.frameMs() : 0;
+    if (!(w > 0) || !(f > 0)) return GD_ROOM.min;   // (no average yet: the least)
+    return Math.max(GD_ROOM.min, Math.min(GD_ROOM.max, GD_ROOM.share * f - w));
+  }
+  // ?gdcheck=1 (GATE GDSLICE only): the one-shot gather taken at the job's own moment, in the same task as its first slice (the
+  // propeller turns, the gear settles: a one-shot made later is another moment's grid) - the finished job's grid is held to it
+  function gdJobStart() {
+    let ref = null;
+    if (typeof location !== 'undefined' && /[?&]gdcheck=1(&|$)/.test(location.search)) { const U = gdU(), FBk = window.FLOWN_BAKE && window.FLOWN_BAKE.withKept; if (U) ref = FBk ? FBk(() => gdGather(U)) : gdGather(U); }
+    GDX.job = { g: gdBuildSteps(), key: def, n: 0, max: 0, sum: 0, t0: performance.now(), ref }; gdJobRun();
+  }
+  function gdJobRun() {
+    const J = GDX.job;
+    if (!J) return;
+    if (J.key !== def) { GDX.job = null; return; }   // (another aeroplane: its own grid, from its own park)
+    const FBk = J.n === 0 && window.FLOWN_BAKE && window.FLOWN_BAKE.withKept, t0 = performance.now(), end = t0 + gdRoom();
+    let r;
+    try {
+      r = FBk ? FBk(() => J.g.next()) : J.g.next();
+      while (!r.done && performance.now() < end) r = J.g.next();
+    } catch (e) { GDX.job = null; console.warn('flyDiy (the dirt grid):', e && e.message); return; }
+    const ms = performance.now() - t0; J.n++; J.sum += ms; if (ms > J.max) J.max = ms;
+    if (!r.done) return;
+    GDX.job = null;
+    const G = r.value;
+    GDX.slice = { slices: J.n, maxMs: Math.round(J.max * 100) / 100, sumMs: Math.round(J.sum), wallMs: Math.round(performance.now() - J.t0), grid: G ? [G.nx, G.ny, G.nz] : null, snap: GDX.snap || null };
+    if (J.ref && G) {   // (?gdcheck=1: the same moment's one-shot grid, cell for cell)
+      const R = J.ref.tris.length ? GROUND_DEPOSIT.make(J.ref.tris, J.ref.part, { h: G.h, zLow: J.ref.zLow }) : null;
+      let d = R ? 0 : -1; if (R) { const n = Math.min(R.occ.length, G.occ.length); for (let i = 0; i < n; i++) if (R.occ[i] !== G.occ[i]) d++; }
+      GDX.slice.check = { same: !!(R && R.nx === G.nx && R.ny === G.ny && R.nz === G.nz && R.o.join() === G.o.join() && d === 0), diff: d, occ: [G.occupied, R ? R.occupied : -1], o: [G.o.map(x => Math.round(x * 1000) / 1000), R ? R.o.map(x => Math.round(x * 1000) / 1000) : null] };
+      if (R && d > 0 && J.ref.meshes && R.nx === G.nx && R.ny === G.ny && R.nz === G.nz) {   // (A0: WHICH MESH holds the differing cells - its triangles' corners and middles in them, by name)
+        const D = new Set(); for (let i = 0; i < R.occ.length; i++) if (R.occ[i] !== G.occ[i]) D.add(i);
+        const T = J.ref.tris, ih = 1 / R.h, cell = (x, y, z) => { const i = Math.floor((x - R.o[0]) * ih), j = Math.floor((y - R.o[1]) * ih), k = Math.floor((z - R.o[2]) * ih); return (i < 0 || j < 0 || k < 0 || i >= R.nx || j >= R.ny || k >= R.nz) ? -1 : (k * R.ny + j) * R.nx + i; };
+        const by = {};
+        for (const m of J.ref.meshes) for (let t = m.t0; t < m.t1; t++) { const b = t * 9;
+          const hit = [cell(T[b], T[b + 1], T[b + 2]), cell(T[b + 3], T[b + 4], T[b + 5]), cell(T[b + 6], T[b + 7], T[b + 8]), cell((T[b] + T[b + 3] + T[b + 6]) / 3, (T[b + 1] + T[b + 4] + T[b + 7]) / 3, (T[b + 2] + T[b + 5] + T[b + 8]) / 3)].filter(c => D.has(c)).length;
+          if (hit) by[m.name] = (by[m.name] || 0) + hit; }
+        GDX.slice.check.meshes = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      }
+    }
+    if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gdslice', GDX.slice.maxMs, GDX.slice);
+  }
+  function gdTake(U, G, t0) {
     const mk = (data, fmt) => { const t = new THREE.Data3DTexture(data, G.nx, G.ny, G.nz); t.format = fmt; t.type = THREE.UnsignedByteType;
       t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.ClampToEdgeWrapping; t.unpackAlignment = 1; t.generateMipmaps = false; t.needsUpdate = true; return t; };
     gdDispose();
@@ -10241,11 +10329,12 @@
     if (def !== GDX.key) { GDX.key = def; gdDispose(); GDX.parkT = GDX.mudT = 0; GDX.rainW = 0; }
     const v = sim.cgVel ? sim.cgVel() : [0, 0, 0], V = Math.hypot(v[0], v[1], v[2]);
     const o = sim.out || {}, water = o.hydroWet > 0 || !!(typeof sim.wheelContacts === 'function' && (sim.wheelContacts() || {}).water);
-    // the grid: once an aeroplane, parked (or after 1.5 s rolling on mud)
-    if (!GDX.G && dt > 0 && model && gdCell() > 0) {
+    // the grid: once an aeroplane, parked (or after 1.5 s rolling on mud) - WS-859: begun there, made in slices (gdJob), one a picture
+    if (GDX.job) gdJobRun();
+    if (!GDX.G && !GDX.job && dt > 0 && model && gdCell() > 0) {
       GDX.parkT = V < 0.5 ? GDX.parkT + dt : 0;
       if (mudCoat > 0.002) GDX.mudT += dt;
-      if (GDX.parkT > 0.5 || GDX.mudT > 1.5) { GDX.parkT = GDX.mudT = -1e9; gdBuild(); }
+      if (GDX.parkT > 0.5 || GDX.mudT > 1.5) { GDX.parkT = GDX.mudT = -1e9; gdJobStart(); }
     }
     const G = GDX.G, PB = GROUND_DEPOSIT.PBR, SPp = GROUND_DEPOSIT.SP, RN = GROUND_DEPOSIT.RAIN;
     if (G && dt > 0) {
