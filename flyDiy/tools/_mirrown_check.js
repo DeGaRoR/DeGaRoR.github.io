@@ -220,10 +220,11 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
 {
   const run = (Wm, ask) => { const r = rig(Wm, false), M = r.M; const c0 = M.captures, p0 = M.plane, l0 = M.last;
     if (ask) Wm.mirrorWarmNext();
+    // (frame()'s cap is a boolean - a capture drawn in that call; the row counts with +cap)
     const f1 = r.frame([0, 30, 0], 0, null, [0, 0, 0, 0]);
-    const o = { cap1: f1.cap, w1: f1.w, warmed: M.warmed, ms: M.warmMs, caps1: M.captures - c0, last1: M.last, on1: M.on, plane1: M.plane, p0, l0, rt: !!M.rt, rt1: M.rt, next: M.warmNext, err: M.warmErr || null };
+    const o = { cap1: +f1.cap, w1: f1.w, warmed: M.warmed, ms: M.warmMs, caps1: M.captures - c0, last1: M.last, on1: M.on, plane1: M.plane, p0, l0, rt: !!M.rt, rt1: M.rt, next: M.warmNext, err: M.warmErr || null };
     const f2 = r.frame([0, 30.5, 0], 0, 28.65, [0, 1, 0, 0]);
-    o.cap2 = f2.cap; o.caps2 = M.captures - c0; o.last2 = !!M.last; o.w2 = f2.w; o.sameRt = M.rt === o.rt1; return o; };
+    o.cap2 = +f2.cap; o.caps2 = M.captures - c0; o.last2 = !!M.last; o.w2 = f2.w; o.sameRt = M.rt === o.rt1; return o; };
   const ok = o => o.cap1 === 1 && o.w1 === 0 && o.warmed === 1 && o.caps1 === 0 && o.last1 === o.l0 && o.on1 === false && o.plane1 === o.p0 && o.rt && o.next === false && !o.err
     && o.cap2 === 1 && o.caps2 === 1 && o.last2 && o.w2 > 0 && o.sameRt;
   const A = run(load(SRC), true);
