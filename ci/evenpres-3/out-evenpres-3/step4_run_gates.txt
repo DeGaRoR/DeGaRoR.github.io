@@ -1,0 +1,12 @@
+tools/flight_core.js (5480.5 KB), index.html (22486.3 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB) — syntax OK, build 68b6fb176e93 (575 named inputs), 2392 ms
+=== EVENPRES ===
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+FAIL the switch's code is in aa_resolve.js / app.js (presentKept, dropKept, the word evenpres=1)
+GATE EVENPRES: FAIL (the switch is not there yet; EVENPRES_SELFTEST=1 proves the model)
+(exit code 1)
+
+──────── summary ────────
+EVENPRES  FAIL     0.0 s
+total              0.0 s
+
+BATTERY: FAIL — never deliver red.

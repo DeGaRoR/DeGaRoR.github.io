@@ -1,2 +1,3 @@
 job evenpres-3 (* A0 REDS, WS-847, Garage GATE EVENPRES piece 1 + the next row-2 fix on TV2b, cut into tv3def-W4 between its lines, node only: syntax check, selftest (must pass), the gate and run_gates --only=EVENPRES (both expected FAIL: no switch yet); run as committed); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-30T00:10:52Z
 ref claude/ci/evenpres-3 = 5f4b633061355df6bf0c8dce71c372a4f593463b, HEAD 5f4b633061355df6bf0c8dce71c372a4f593463b (fresh detached worktree); cmd from the repo root: bash ci/evenpres-3/run.sh "$PWD/out-evenpres-3"; its out copied whole to ci/evenpres-3/out-evenpres-3/
+run.sh exit 0 start 2026-12-30T00:11:08Z end 2026-12-30T00:11:12Z; kernel kills 0
