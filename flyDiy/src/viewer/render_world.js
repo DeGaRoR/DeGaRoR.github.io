@@ -863,6 +863,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // and the far band of the fill was black. Measured by reading the albedo
   // target back: 0 texels covered where the normal pass had 40 514.
   const uNoBand = { value: 0 };
+  // WS-877 TREE-FADE (the user 30 Dec 12:42: "the transition full 3D to LOD 1 also uses a dithering transition; it should not ... the dithering can
+  // go for the impostor to LOD1 transition. And even there ... the first one disappears, then the 2nd one appears"): the complementary stipple
+  // covers a pixel once only where BOTH rungs have a leaf there - cut-out leaves do not line up, so mid-window both were half there. Now a mesh
+  // rung hands over to the next mesh rung at a HARD edge (as the shadow already did; both are still dealt across the window, so a late
+  // partition leaves no gap), and the last mesh rung and the impostor OVERLAP: each whole for the half of the window nearest its own side,
+  // s = 0..1 across it - the mesh kept where n < clamp(2(1 - s)), the card where n >= 1 - clamp(2 s). ?treefade=old = the stipple as before
+  let TREEFADE_OLD = false; try { TREEFADE_OLD = /[?&]treefade=old(?:&|$)/.test(location.search || ''); } catch (e) {}
   // the sky dome, held so the switchboard further down can reach it: it is
   // parented to the CAMERA, so it is not findable by walking the scene
   let worldSky = null;
@@ -5876,7 +5883,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'texelColor.a = mix(clamp((_ta - _iCut) * uIGain * uIGainK / mix(1.0, uSoftT.w, smoothstep(uSoftT.x, uSoftT.y, vImpD)) + 0.5, 0.0, 1.0), _ta, uISoft * smoothstep(1.0, 2.5, _tp));',
             // the incoming half of the last rung's window: keep n >= 1 - t
             '{ float _n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));',
-            '  float _fi = clamp((vImpD - (uNearB - uFadeW * 0.5)) / uFadeW, 0.0, 1.0);',
+            '  float _fi = clamp((vImpD - (uNearB - uFadeW * 0.5)) / uFadeW, 0.0, 1.0);' + (TREEFADE_OLD ? '' : ' _fi = clamp(2.0 * _fi, 0.0, 1.0);'),   // (WS-877: whole by mid-window)
             '  if (_n < 1.0 - _fi) discard; }',
             'diffuseColor *= texelColor;',
             'vec3 _raw = diffuseColor.rgb;',
@@ -6258,13 +6265,18 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       world ? '  float _n = fract(52.9829189 * fract(dot(floor(vBandW.xz * 4.0) + floor(vBandW.y * 4.0), vec2(0.06711056, 0.00583715))));'
             : '  float _n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));',
       '  float _hw = uFadeW * 0.5;',
+      ...(TREEFADE_OLD || world ? [
       '  float _fo = 1.0 - clamp((vBandD - (uFarB - _hw)) / uFadeW, 0.0, 1.0);',
       '  float _fi = uNearB > 0.5 ? clamp((vBandD - (uNearB - _hw)) / uFadeW, 0.0, 1.0) : 1.0;',
-      '  if (_n >= _fo || _n < 1.0 - _fi) discard;',
+      '  if (_n >= _fo || _n < 1.0 - _fi) discard;'] : [
+      // WS-877: a near edge is always mesh to mesh (hard); the far edge is hard to the next mesh rung, an overlap to the impostor (uFarImp)
+      '  if (uNearB > 0.5 && vBandD < uNearB) discard;',
+      '  if (uFarImp < 0.5) { if (vBandD >= uFarB) discard; }',
+      '  else if (_n >= clamp(2.0 * (1.0 - clamp((vBandD - (uFarB - _hw)) / uFadeW, 0.0, 1.0)), 0.0, 1.0)) discard;']),
       '}',
     ].join('\n');
     const BAND_DECL_V = '#include <common>\nuniform float uNearB, uFarB, uNoBand, uFadeW;\nvarying float vBandD;\nvarying vec3 vBandW;';
-    const BAND_DECL_F = '#include <common>\nuniform float uNearB, uFarB, uNoBand, uFadeW;\nvarying float vBandD;\nvarying vec3 vBandW;';
+    const BAND_DECL_F = '#include <common>\nuniform float uNearB, uFarB, uNoBand, uFadeW, uFarImp;\nvarying float vBandD;\nvarying vec3 vBandW;';   // (uFarImp: WS-877, 1 = this rung's far edge is the impostor's)
     // the draw material: chained onto whatever the part already carries
     // (trees.js's AO hook), never overwriting it
     // A CLONE, NOT THE CACHED MATERIAL. treeBuild hands out ONE material per
@@ -6279,7 +6291,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const bandMat = (mat, r, n) => {
       const m = mat.clone();
       m.userData = mat.userData;
-      const prev = mat.onBeforeCompile, E = bandEdges(r, n);
+      const prev = mat.onBeforeCompile, E = bandEdges(r, n), FAR_IMP = { value: r === n - 1 ? 1 : 0 };   // (WS-877: the last rung hands over to the impostor)
       m.onBeforeCompile = sh => {
         if (prev) prev(sh);
         if (typeof ATMO !== 'undefined') ATMO.inject(sh);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
@@ -6287,6 +6299,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.uniforms.uFarB = E.far;
         sh.uniforms.uNoBand = uNoBand;
         sh.uniforms.uFadeW = uFadeW;
+        sh.uniforms.uFarImp = FAR_IMP;
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', BAND_DECL_V)
           .replace('#include <project_vertex>', '#include <project_vertex>\n' +
