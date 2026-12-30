@@ -9,3 +9,5 @@ the 3-hour copy made
    DMGMEMBERS exit 0 11:27:31: PASS
 == DMGINTEGRITY start 11:27:33
    DMGINTEGRITY exit 0 11:28:49: PASS
+== FINKEEL start 11:28:51
+   FINKEEL exit 0 11:29:37: PASS
