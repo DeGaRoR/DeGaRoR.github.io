@@ -1,2 +1,2 @@
-RUNNING tv3def-W4 on WORKER-4, 00:27Z; run.sh's summary so far is ci/tv3def-W4/out-tv3def-4/summary.txt; its last line:
-== line 10 start 00:26:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+RUNNING tv3def-W4 on WORKER-4, 00:31Z; run.sh's summary so far is ci/tv3def-W4/out-tv3def-4/summary.txt; its last line:
+== line 11 start 00:31:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
