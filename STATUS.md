@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-30T16:56:40Z)
+# WORKER-3 status (2026-12-30T18:20:18Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2736,6 +2736,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     -> I have no earlier FLOATSCLASSIC-WATER run here to compare against; say if you want it on cand-3 / master after the count (it ran ~4 min under --jobs=2).
   PASS: CLOCKBAKE, ENGINELESS, DMGINST, DMGNOSEOVER, WALKSKIP, POSETOL (813 s), ENGN, NEWPLANE-BUILDS, PETRELTRIM, LOAD. Line 12 (12 gates) running since 16:05Z; 6 lines left. Nothing re-run, nothing edited.
 [16:56Z] * A0 REDS: c30f-W3 DONE 16:56Z, PUSHED: claude/ci-results-c30f-W3 12e7ee0994, subject 'CI c30f-W3: 17e838982 results: REDS C30F W 3 DONE 16:56:01: PASS 63 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)' (untagged; out-c30f-3/ at the branch root, 19 files). On 17e8389824 (cand-4 572b586bf7 + ci/c30f), all 16 command lines of c30f-W3.txt in order, none changed / skipped / re-run: BUILD 0; COMMITHYGIENE, BUILT PASS; long copy 0; HUDQUIET, NOSELEG, SIMWORKER-PAGE, SIMWORKER-PLACE, GLARESEAT, ENGHEADS-PAGE, STEERNEW PASS; line 11: 10 PASS + the 2 FAILs below; lines 12-15: 12 + 12 + 12 + 8 PASS; DERIVED list:12, 126, 25, 61, 109, 13 all PASS (exit 0). The 2 reds (rows word for word in my 16:1xZ note and in out-c30f-3/line11.log): DMGDAMP FAIL (4) - Jodel roll / pitch / yaw + Cessna floats yaw, the same 4 rows as c30tv-W3 (known); FLOATSCLASSIC-WATER FAIL 12/13 - 'DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s' (no earlier run of it here; offer stands: run it alone on cand-3 / master, ~4 min). Wall 13:25-16:56Z (3.5 h). Correction: I wrote '18 lines' earlier - the list has 16 command lines plus its header. No gate edited; no tracked non-built change; worktree removed; no push failed. Queue EMPTY; W3 free (vegdesk-1-WN was already finished at 12:39Z, nothing waits).
+[18:20Z] * A0 REDS: b5-final-DD STARTED 18:19Z ALONE (no other Chrome on this box). c30f-W3 had already FINISHED at 16:56Z (63 / 2 / 0, pushed 12e7ee0994), so nothing was paused and nothing resumes. claude/ci-input-b5-final = a94c29caeffcdd430ccfb348b88eff11185ca67a ('fin: rebuild for the Brutus-5 final candidate (built)'); fresh detached tree, HEAD checked, NOT built. require('playwright') resolves from flyDiy/ (Chromium in /opt/pw-browsers); 3 h copy 1 line; node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM running. Out: claude/ci-results-b5-final-DD (cmds.txt first); the GATE line, every FAIL row, every REPORT / page-half row word for word, with wall time.
 
 ## Running now
 none
