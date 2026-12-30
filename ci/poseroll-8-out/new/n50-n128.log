@@ -26,3 +26,7 @@ fit check: flex 1.487 mm (1.5), follow slip 0.0160 mm (0), unturned slip 31.04 m
    exit 0, 369 s
 == n128-ap Twin Otter v2 at home (builds/player/twin_otter_v2_2026-12-24.json)
    census: 148 craft draws (main + mirror), 100 craft shadow draws, 689 others, 23 renders
+   n128-ap: park0 120 pics, flag 1842 KB mean, body 8.346 / flex 7.286 mm; park30 120 pics, flag 91 KB mean, body 0.070 / flex 0.065 mm; park60 120 pics, flag 20 KB mean, body 0.000 / flex 0.000 mm; stand 40 pics, flag 125 KB mean, body 0.024 / flex 0.026 mm; slow 0 pics, flag 0 KB mean, body - / flex - mm; moving 0 pics, flag 0 KB mean, body - / flex - mm; apTaxi 9000 pics, flag 1756 KB mean, body 1.015 / flex 0.910 mm; apRoll 0 pics, flag 0 KB mean, body - / flex - mm; apAir 0 pics, flag 0 KB mean, body - / flex - mm
+   page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+   exit 0, 863 s
+== n128-w7 Twin Otter v2 at w7 (builds/player/twin_otter_v2_2026-12-24.json)
