@@ -639,6 +639,10 @@ const SIM_LINK = (() => {
         if ('airbrake' in F.realCtl) h.airbrake = null;   // AIRBRAKES: the blue handle - only an aeroplane with brakes
         if ('ski' in F.realCtl) h.ski = null;   // WS-247 (SKIS): the wheel-skis' selector - only a wheel-ski build (INP.write fills it when set; null = the surface's rule). Missing, the worker - the default - never heard the key or the dash's button
         S.INP.write(h);
+        // WS-291 (RUDDER ASSIST): the level and the pedal alone (the trim not in it) ride with the hand; the worker's writeHand
+        // copies only the controls' keys, so these never reach the aeroplane's ctl (sim_host.js H.step reads them)
+        const ra = typeof S.INP.rudderAssist === 'function' ? S.INP.rudderAssist() : 'off';
+        if (ra !== 'off') { h.ra = ra; h.ped = S.INP.pedal(); }
         cmd({ cmd: 'hand', ctl: Object.assign({}, h, { eng: h.eng ? h.eng.map(e => (e.thr != null ? e.thr : null)) : null }) });
       }
       if (patch.set || patch.eng.length) { const c = { cmd: 'ctl', set: patch.set || {} }; if (patch.eng.length) c.eng = patch.eng; cmd(c); patch.set = null; patch.eng = []; }

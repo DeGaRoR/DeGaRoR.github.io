@@ -11395,6 +11395,7 @@
       (mm ? mm + ' min ' + String(ss).padStart(2, '0') + ' s' : ss + ' s');
   }
 
+  let raInline = null;   // WS-291: the inline flight's rudder assist { sim, ap, ra } (script, below)
   function script(dt) {
     // parking brake while HOLDING (W13 wind: a free-rolling taildragger
     // drifts downwind while you pick a route). ROLL sets brake=0 on start.
@@ -11406,11 +11407,18 @@
     // card and the logbook all read the flight's own clock from it.
     if (manual && INP) {
       INP.write(sim.ctl);
+      // WS-291 (RUDDER ASSIST): the foot the hand has not got (39d_rudder_assist.js), as the worker's step adds it (sim_host.js
+      // H.step) - never under the AP box, never at OFF; its memory is the flight's and the hand's (a new sim, pilot or hand: fresh)
+      const raL = typeof INP.rudderAssist === 'function' ? INP.rudderAssist() : 'off';
+      if ((raL === 'light' || raL === 'full') && !(ap.box && ap.box.on) && typeof makeRudderAssist === 'function') {
+        if (!raInline || raInline.sim !== sim || raInline.ap !== ap) raInline = { sim, ap, ra: makeRudderAssist(sim, def) };
+        raInline.ra.step(dt, sim.ctl, INP.pedal(), raL);
+      }
       // G202.1: the AP box flies the axes it holds over your hand; the rest
       // of the pilot stays out of it
       if (ap.box && ap.box.on) ap.update(dt); else ap.t += dt;
       manualEnding(dt);
-    } else ap.update(dt);
+    } else { raInline = null; ap.update(dt); }
     // G2105 (WATER-DAMP): THE CRASH ENDING CLOSES THE THROTTLE - the wreck lies as it came to rest, its power off, whoever
     // flies on after the card (a resume): the user's ditched Cub rocked on under the lever left where it was. The worker's
     // step does the same (sim_host.js H.step), so the two paths fly the same wreck

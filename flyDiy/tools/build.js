@@ -143,6 +143,9 @@ const MANIFEST = {
     // line-up pose - moved out of 40_autopilot.js when the classic (40_) and the
     // test pilot (41_) retired (PILOT-ONE, G1935-G1944): ONE pilot, 43_.
     '39c_placement.js',
+    // THE RUDDER ASSIST (WS-291): the player's foot on the rudder, the servos' own laws (39b) added to the hand's; the
+    // page and the worker call it while the hand flies, never at OFF.
+    '39d_rudder_assist.js',
     // THE CROSSWIND LIMIT (G193.2): the plaque's measured crosswind, a ladder
     // of departures on THE PILOT; pure, polled by the page, run whole by
     // the gates.

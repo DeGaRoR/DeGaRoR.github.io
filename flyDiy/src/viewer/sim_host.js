@@ -154,7 +154,7 @@ function simHostStand(world, H) {
 // the core names the worker's Blob picks out of the imported bundle
 const SIM_HOST_CORE = ['ISLAND_GEN', 'makeWorld', 'buildGen', 'makeSim', 'makePilot', 'PILOT_STYLES',
                        'navMake', 'NAV_FIXES', 'siteOf', 'placeAtStand', 'placeAtAerodrome', 'seatOnGround', 'placeStart', 'placeAtLineup',
-                       'stripSurface', 'stripGear'];
+                       'stripSurface', 'stripGear', 'makeRudderAssist'];
 const SIM_HOST_DT = 1 / 60;
 const SIM_HOST_CATCH = 4;          // steps owed per turn at most (G586's frame owed 4)
 // G1365 (SIM-STALL): THE PAGE'S HEARTBEAT. The page beats once a drawn frame ({cmd:'beat'}, sim_view.js frame(T));
@@ -674,6 +674,7 @@ function makeSimHost(CORE, init, keptWorld) {
     if (init.pilot && init.pilot.route && H.ap.flyRoute) H.ap.flyRoute(init.pilot.route);
     H.started = false; H.epoch++; H.apGen = (H.apGen || 0) + 1;
     H.end = { air: false, wasAir: false, still: 0, over: false };
+    H.ra = null;   // WS-291: the rudder assist's memory goes with the flight
   }
   // G2400 (FREIGHT-STRAP): the load aboard as the page's sim carries it when the flight began (sim_link's begin: its
   // sim.freight()) - before the reset, which keeps it; a kept sim takes the page's list too (none clears it). A sim that
@@ -768,6 +769,7 @@ function makeSimHost(CORE, init, keptWorld) {
       case 'manual':
         if (!!c.on === H.manual) break;
         H.manual = !!c.on;
+        H.ra = null;                              // WS-291: the assist starts fresh with each hand
         if (H.manual) H.end.still = 0;           // app.js setManual(true): stillT = 0
         if (!H.manual) {
           handOff(sim.ctl);                       // app.js setManual(false): the hand's own fields off the aeroplane (G2480)
@@ -865,6 +867,12 @@ function makeSimHost(CORE, init, keptWorld) {
     else if (H.manual) {
       if (H.accept) { H.accept.abort(ap, 'the hand took the controls'); H.accept = null; }   // G2273
       if (H.hand) writeHand(H.hand);
+      // WS-291 (RUDDER ASSIST): the foot the hand has not got, added to its rudder (39d_rudder_assist.js) - never under the AP
+      // box, never at OFF (the hand's packet then carries 'off' or nothing: today's step to the bit)
+      if (H.hand && (H.hand.ra === 'light' || H.hand.ra === 'full') && !(ap.box && ap.box.on) && CORE.makeRudderAssist) {
+        if (!H.ra) H.ra = CORE.makeRudderAssist(sim, def);
+        H.ra.step(dt, sim.ctl, H.hand.ped, H.hand.ra);
+      }
       if (ap.box && ap.box.on) ap.update(dt); else ap.t += dt;
       manualEnding(dt);
     } else {

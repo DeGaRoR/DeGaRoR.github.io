@@ -1,0 +1,125 @@
+// ============================================================
+// THE RUDDER ASSIST (WS-291, the user 10 / 23 Dec, started 30 Dec: "Yes start on rudder assist pls") - a foot on the
+// rudder for a player who flies stick and throttle only. The design: flydiy-notes/plans/WS-291-RUDDER-ASSIST-2026-12-23.md.
+//
+// NOTHING NEW IS INVENTED: the laws are the autopilot's own (39b_servos.js, one module under every pilot): a private
+// makeServos fed the sim's sensing each step, its rudder read off a scratch ctl and ADDED to the player's (pedal + rudder
+// trim), never written over them. The autopilot never runs this; it is called only while the hand flies (sim_host.js
+// H.step, app.js script()), and at OFF it is not called at all: the aeroplane flies today's code to the bit.
+//
+// PIECE 1 (this file now): THE GROUND. The take-off run holds the heading the aeroplane had when the throttle went past
+// RA_THR_ROLL (the propeller's torque, P-factor and swirl, the crosswind's weathercock, a taildragger's tail coming up: the
+// autopilot's groundSteer, its tail-state schedule, its integral under power); the landing roll holds the track it touched
+// down on until a walk (RA_VTAXI); a taxi under RA_THR_ROLL only DAMPS (the yaw rate to zero, the player steers the turns).
+// The air: nothing yet (piece 2: rollTo's yaw half, the slip to zero) - in the air the share fades out over RA_FADE_AIR.
+//
+// THE PLAYER'S FEET WIN (the design's section 2, one change - below): the share fades to 0 within RA_FADE_OUT while the
+// pedal moves, or while it is held past RA_PED_TURN (a turn asked); it comes back over RA_FADE_IN once the pedal is still,
+// ON TOP OF the pedal held (the user's own log: a steady boot held and the aeroplane still ran away - the assist trims the
+// rest of it). While it fades no law runs (its integrals are not wound against the player), and when it comes back on the
+// ground it holds the heading the player left the nose on, not the one it started from.
+// (The design faded on any pedal over 0.05; that would leave the user's held boot alone with the swing it did not catch.)
+//
+// LEVELS: 'off' (not called), 'light' (the share at RA_K.light: the loop's gains halved, its integral still trims to zero
+// error; no toe brake), 'full' (the whole share; the toe brake past the rudder's stop, groundSteer's own rule, under power).
+// Signs as 39b: dr > 0 nose left; brakeD > 0 yaws as dr > 0 does.
+// ============================================================
+const RA_K = { light: 0.5, full: 1.0 };
+const RA_THR_ROLL = 0.3;     // the throttle past which a ground run is a take-off run (the autopilot's own steer integral: 39b c.thr > 0.3)
+const RA_VTAXI = 3.0;        // m/s: a landing roll is over (a walk: the player taxis)
+const RA_FADE_OUT = 0.3;     // s: the share to 0 while the pedal moves
+const RA_FADE_IN = 1.0;      // s: and back once it is still
+const RA_FADE_AIR = 1.0;     // s: off the wheels (piece 1 has no air law): the ground's rudder let go gently
+const RA_PED_MOVE = 0.5;     // /s: a pedal moving faster than this is the player's foot (a pad's rest noise is ~0.1 /s)
+const RA_PED_TURN = 0.5;     // a pedal held past this is a turn asked: the assist stays out
+const RA_AIR_S = 0.5;        // s off the wheels before a touch is a landing (a bounce on the take-off run is not)
+
+function makeRudderAssist(sim, def) {
+  const P = (def && def.params) || {}, A = P.ap || {};
+  // the aeroplane's geometry, as 43_pilot.js reads it (the trike's nosewheel, the taildragger's rotation, the follower's
+  // wheelbase and steering angle - STEER-2's steerAt under ?steer=new, so the assist steers with whichever steering flies)
+  const trike = A.rolloutMode === 'trike' || (P.twSteer || 0.5) < 0;
+  const rotateTD = !trike && (A.rotate != null ? !!A.rotate : true);
+  const TW = (() => {
+    const N = def.nodes, R = def.refs;
+    let Lwb = 4.0;
+    if (R && R.mains && R.mains.length && R.tw != null && R.tw >= 0) {
+      const mx = R.mains.reduce((s, i) => s + N[i].p[0], 0) / R.mains.length;
+      Lwb = Math.max(0.5, Math.abs(N[R.tw].p[0] - mx));
+    }
+    const T = { Lwb, steer: Math.abs(P.twSteer || 0.5) };
+    if (typeof steerNewOn === 'function' && steerNewOn()) T.steerAt = v => steerMax(def, v);
+    return T;
+  })();
+  // the servos' own aeroplane: the sim itself (its out, wheels, mass, water read live) with a scratch ctl of the assist's
+  const sc = { de: 0, da: 0, dr: 0, thr: 0, brake: 0, brakeD: 0 };
+  const fsim = Object.create(sim);
+  Object.defineProperty(fsim, 'ctl', { value: sc });
+  let t = 0;
+  const SV = makeServos(fsim, def, { pilot: 'pilot', now: () => t, trike, rotateTD, TW,
+    features: { trimCalm: true, groundP1D: true, xwBank: true, water: true } });
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const R = { mode: 'taxi', share: 0, brakeD: 0, fade: 0, law: 0, lawBD: 0, hT: null, thRest: null };
+  let pedPrev = null, movedT = -1e9, airT = 0, relatch = false;
+
+  // one step, after the hand wrote ctl (dr = pedal + trim, brake, brakeD, thr, da): `ped` the pedal alone (ctl units, the
+  // trim not in it), `level` 'off' | 'light' | 'full'. Returns the share added to ctl.dr
+  R.step = (dt, ctl, ped, level) => {
+    const k = RA_K[level];
+    if (!k) { R.share = 0; R.brakeD = 0; return 0; }
+    t += dt;
+    const [xA, yU, zR] = sim.axes();
+    const vcg = sim.cgVel(), o = sim.out || {}, onG = sim.wheelsOnGround();
+    const Vg = Math.hypot(vcg[0], vcg[1], vcg[2]);
+    const Vt = Math.hypot(vcg[0] - (o.windX || 0), vcg[1] - (o.windY || 0), vcg[2] - (o.windZ || 0));
+    const V = Vt * (o.easK || 1);
+    let nx = -xA[0], nz = -xA[2];
+    const nL = Math.hypot(nx, nz) || 1e-9; nx /= nL; nz /= nL;
+    const hNose = Math.atan2(nz, nx), tl = Math.hypot(vcg[0], vcg[2]);
+    const hTrack = tl > 5 ? Math.atan2(vcg[2], vcg[0]) : hNose;
+    const thRaw = Math.asin(clamp(-xA[1], -1, 1)), phRaw = Math.atan2(-zR[1], yU[1]);
+    // THE FOOT: moving, or held into a turn
+    const p = Number.isFinite(ped) ? ped : 0;
+    if (pedPrev !== null && Math.abs(p - pedPrev) > RA_PED_MOVE * dt) movedT = t;
+    pedPrev = p;
+    const busy = t - movedT < RA_FADE_OUT || Math.abs(p) >= RA_PED_TURN;
+    if (busy) relatch = true;
+    // THE MODE: the take-off run from the throttle past RA_THR_ROLL on the wheels, the landing roll from a touch after
+    // RA_AIR_S off them, the taxi otherwise
+    const thr = ctl.thr || 0;
+    if (onG > 0) {
+      if (airT > RA_AIR_S) { R.mode = 'roll'; R.hT = hTrack; R.thRest = thRaw; }
+      else if (thr > RA_THR_ROLL && R.mode === 'taxi') { R.mode = 'tko'; R.hT = hNose; R.thRest = thRaw; }
+      if (R.mode === 'roll' && thr > RA_THR_ROLL) R.mode = 'tko';                     // a touch-and-go: the line it rolls on
+      else if (R.mode === 'roll' && Vg < RA_VTAXI) R.mode = 'taxi';
+      else if (R.mode === 'tko' && thr <= RA_THR_ROLL) R.mode = Vg > RA_VTAXI ? 'roll' : 'taxi';   // a rejected run rolls out on its line
+      airT = 0;
+    } else { airT += dt; if (airT > RA_AIR_S) R.mode = 'air'; }
+    const line = (R.mode === 'tko' || R.mode === 'roll') && R.hT != null;
+    // the player let go: the line is where they left the nose
+    if (!busy && relatch) { relatch = false; if (line) R.hT = hNose; }
+    // THE SENSING, the autopilot's (43_pilot.js ap.update): the target's angle from the nose (the line on a run; a fixed
+    // reference elsewhere, so the rate terms read the yaw rate), from the track, the attitudes, the slip
+    const tgtH = line ? R.hT : 0, tx = Math.cos(tgtH), tz = Math.sin(tgtH);
+    const e = Math.atan2(tz * nx - tx * nz, tx * nx + tz * nz);
+    let eA = e;
+    if (tl > 5) { const kx = vcg[0] / tl, kz = vcg[2] / tl; eA = Math.atan2(tz * kx - tx * kz, tx * kx + tz * kz); }
+    const beta = (vcg[0] * zR[0] + vcg[1] * zR[1] + vcg[2] * zR[2]) / Math.max(Vt, 5);
+    SV.sense(dt, e, eA, tgtH, thRaw, phRaw, beta, V, Vg, vcg[1], onG);
+    // THE LAW, on the wheels while the foot rests (frozen, not wound, while it works; off the wheels the last one fades)
+    if (!busy && onG > 0) {
+      sc.de = ctl.de || 0; sc.da = ctl.da || 0; sc.thr = thr; sc.brake = ctl.brake || 0; sc.brakeD = 0; sc.dr = 0;
+      if (line) { SV.groundSteer(R.thRest, { ux: tx, uz: tz }); R.law = sc.dr; R.lawBD = sc.brakeD || 0; }
+      else { const kD = SV.steerK(false)[1]; R.law = clamp(-kD * SV.eR, -0.45, 0.45); R.lawBD = 0; }
+    }
+    const fT = busy || onG === 0 ? 0 : 1;
+    const tau = busy ? RA_FADE_OUT : (onG === 0 ? RA_FADE_AIR : RA_FADE_IN);
+    R.fade += clamp(fT - R.fade, -dt / tau, dt / tau);
+    R.share = k * R.fade * R.law;
+    R.brakeD = level === 'full' ? R.fade * R.lawBD : 0;
+    ctl.dr = clamp((ctl.dr || 0) + R.share, -1, 1);
+    if (R.brakeD) ctl.brakeD = clamp((ctl.brakeD || 0) + R.brakeD, -1, 1);
+    return R.share;
+  };
+  return R;
+}

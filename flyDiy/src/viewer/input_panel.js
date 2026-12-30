@@ -174,11 +174,27 @@
   };
   function optRow(g) {
     if (typeof inp.opt !== 'function') return null;
+    if (g === 'flying') return raRow();
     if (g !== 'gearBrakes') return null;
     const w = el('label', 'opt'); const c = el('input', null); c.type = 'checkbox'; c.checked = !!inp.opt('brakeSteer');
     c.onchange = () => { inp.setOpt('brakeSteer', c.checked); c.blur(); };
     w.appendChild(c);
     w.appendChild(el('span', null, 'brake steer: the brake key with the rudder held brakes the inside main more (full pedal: that main alone)'));
+    return w;
+  }
+  // WS-291 (RUDDER ASSIST): Off / Light / Full, and Auto (the default: Light without rudder pedals, Off with them)
+  function raRow() {
+    if (typeof inp.rudderAssist !== 'function') return null;
+    const w = el('div', 'opt'), set = inp.opt('rudderAssist'), now = inp.rudderAssist();
+    w.appendChild(el('span', null, 'rudder assist: '));
+    for (const [v, lab] of [['auto', 'Auto'], ['off', 'Off'], ['light', 'Light'], ['full', 'Full']]) {
+      const b = el('button', 'chip' + ((set || 'auto') === v ? ' on' : ''), lab); b.type = 'button';
+      if ((set || 'auto') === v && b.style) b.style.fontWeight = '700';
+      b.onclick = () => { inp.setOpt('rudderAssist', v); renderRows(); };
+      w.appendChild(b);
+    }
+    w.appendChild(el('span', null, '  ' + ((set || 'auto') === 'auto' ? '(now ' + now + (inp.pedalsFound() ? ': pedals found' : ': no rudder pedals found') + ') ' : '') +
+      'a foot on the rudder for stick-and-throttle flying: it keeps the take-off run and the landing roll straight; your own pedal always wins'));
     return w;
   }
   // SEA-OFF (SEAPLANES-LAND 8 Nov): an action marked `lab` (the gear handle) is listed only while the lab switch is on

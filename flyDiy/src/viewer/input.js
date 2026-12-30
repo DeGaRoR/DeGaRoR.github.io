@@ -289,7 +289,12 @@
   // 0.13-0.27 s) - the hand wrote the stick straight onto the surface at full authority, no curve. NO surface rate limit
   // (a lag is what a pilot-induced oscillation feeds on). A pad axis with its own binding expo (the HOTAS preset) is
   // curved there and not again here
-  const OPTS = { brakeSteer: false };
+  // WS-291 (RUDDER ASSIST): rudderAssist 'auto' | 'off' | 'light' | 'full' - 'auto' (the user's OK of 26 Dec): LIGHT when no
+  // rudder pedals are bound to the yaw, OFF with them (rudderAssist() below resolves it; the Controls sheet changes it)
+  const OPTS = { brakeSteer: false, rudderAssist: 'auto' };
+  const RA_LEVELS = ['off', 'light', 'full'];
+  // a device that is a set of rudder pedals, by its name (Thrustmaster TFRP / TPR, Logitech / Saitek, MFG Crosswind, CH, VKB...)
+  const RA_PEDALS = /pedal|rudder|\bTPR\b|\bTFRP\b|crosswind|\bMFG\b/i;
   // HOTAS-3 (the user 2 Dec: "stick feel is useless, all controls go through a curve" - "every control comes with a
   // default curve: smooth for controls, linear for lights"): EVERY ACTION HAS ITS OWN CURVE - { dead, expo, sat, inv }:
   // the dead band about the centre (an axis) or the idle end (a lever, a button's ramp), the expo (1 - e) x + e x^3 (WS-163's
@@ -1128,6 +1133,8 @@
     // ENGUNITS E2: a lever's WRITER. The default keys are no controller (the menu's sliders were grey for everybody);
     // and a hand on any engine's lever, so the page gives the aeroplane its levers (ctl.eng is null until then)
     const onDevice = id => (profile.bindings[id] || []).some(b => b.type !== 'keys' && b.type !== 'key');
+    // WS-291: rudder pedals found - the yaw bound to an axis of a device named as pedals (RA_PEDALS)
+    const pedalsFound = () => { const dv = devices(); return (profile.bindings.yaw || []).some(b => b.type === 'axis' && dv.some(d => d.key === b.dev && RA_PEDALS.test(String(d.id || '')))); };
 
     return {
       ACTIONS, PREF, VERSION,
@@ -1169,6 +1176,10 @@
       // WS-493: the cockpit's own hand on the blue handle (cockpit.js 'airbrake' pick: a click a fifth further, the drag)
       setAirbrake: v => { abH = clamp(Math.round(fin(v, abH) * 100) / 100, 0, 1); touchedAt = t; },
       opt: k => profile.opts ? profile.opts[k] : undefined,
+      // WS-291: the pedal alone in ctl units (dr > 0 nose left; no trim), and the assist's level ('auto' resolved)
+      pedal: () => clamp(fin(S.yaw.out, 0) * BY_ID.yaw.scale, -1, 1),
+      pedalsFound,
+      rudderAssist: () => { const v = profile.opts && profile.opts.rudderAssist; return RA_LEVELS.includes(v) ? v : (pedalsFound() ? 'off' : 'light'); },
       // HOTAS-2: an action's value (a held button's ramp, an axis' out) - no allocation, read every frame by the head;
       // liveAx: an axis's value while a device owns it (it moved, or it holds it), else null (the dimmers' axes)
       val: id => (S[id] ? fin(S[id].out, 0) : 0),
