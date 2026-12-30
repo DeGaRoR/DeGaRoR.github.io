@@ -25,3 +25,14 @@ ASSETS    PASS    24.7 s
 GATE CARDS: PASS
 CARDS     PASS     2.6 s
 == line 8 start 05:23:51: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=GARAGEBUGS-PAGE
+   line 8 exit 0 05:29:51
+GATE GARAGEBUGS-PAGE: PASS
+GARAGEBUGS-PAGE PASS   359.5 s
+== per gate (smk-WP, 05:29:51)
+FRAMECOST PASS       1 PASS;
+SIMWORKER-PAGE PASS       1 PASS;
+FLIGHTREC PASS       1 PASS;
+ASSETS PASS       1 PASS;
+CARDS PASS       1 PASS;
+GARAGEBUGS-PAGE PASS       1 PASS;
+REDS SMK W P DONE 05:29:51: PASS 6 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
