@@ -1,2 +1,41 @@
                total        used        free      shared  buff/cache   available
 Mem:           16087        1075        7602          16        7756       15011
+=== GDSLICE ===
+PASS N1 makeSteps drained = make(): the same grid to the byte (141x110x49, 16568 airframe cells, 17633 triangles)
+PASS N2 makeSteps yields every 16 triangles (1102 yields for 17633 triangles)
+PASS N3 gdFrame begins the job at its own moment (parked 0.5 s, or 1.5 s on mud) - not the one-picture gdBuild
+PASS N4 gdFrame steps the job every picture, and never begins a second one while it runs
+PASS N5 the first slice runs inside FLOWN_BAKE.withKept (the parked meshes and their craft matrices taken there, as gdBuild); a slice ends at its room
+PASS N6 the room: PACE's workAvg against the picture's length, 0.5-4 ms (the least before an average); ?gdslice=0 the one-slice build
+PASS N7 the build is the gather then the voxels, each a generator (the meshes taken in the first step, then 64 triangles a step)
+PASS N8 the one-shot gdBuild kept (FLYDIY_GD.build, gdRoll, the tools) - the same gather, drained in one call
+FAIL N9 the first step COPIES every mesh's index, position and rest arrays, and the walk reads only the copies (ws859-3's door run: the live arrays, read in later slices, gave 9-14 cells fewer)
+PASS break: the park builds in one picture again caught by 2 check(s)
+PASS break: the job never stepped caught by 2 check(s)
+PASS break: the first slice outside withKept caught by 2 check(s)
+PASS break: the room up to 40 ms caught by 2 check(s)
+PASS break: the voxels never yield caught by 2 check(s)
+PASS break: the walk reads a live array caught by 1 check(s)
+home (341 s)
+  PASS home: the garage boot, the roll-out landed, the grid built (137x90x36)
+  PASS home: made in slices, none past 4.5 ms of the page's clock (1592 slices, the largest 0.52 ms, 813 ms in all over 26667 ms)
+  PASS home: the sliced grid = the one-shot grid of the SAME moment (?gdcheck=1), to the byte (0 cells differ; occupied 13126 / 13126; origin [[-5.469,-3.621,-1.307],[-5.469,-3.621,-1.307]])
+  INFO home: a one-shot FLYDIY_GD.build() made after the job (another moment: the propeller, the gear) - 208 cells differ; occupied 13126 / 13041, origin [-5.469,-3.621,-1.307] / [-5.469,-3.621,-1.307]
+w14 (361 s)
+  PASS w14: the garage boot, the roll-out landed, the grid built (137x90x36)
+  PASS w14: made in slices, none past 4.5 ms of the page's clock (1596 slices, the largest 0.52 ms, 818 ms in all over 26612 ms)
+  PASS w14: the sliced grid = the one-shot grid of the SAME moment (?gdcheck=1), to the byte (0 cells differ; occupied 13323 / 13323; origin [[-5.469,-3.621,-1.307],[-5.469,-3.621,-1.307]])
+  INFO w14: a one-shot FLYDIY_GD.build() made after the job (another moment: the propeller, the gear) - 122 cells differ; occupied 13323 / 13291, origin [-5.469,-3.621,-1.307] / [-5.469,-3.621,-1.307]
+  PASS w14: FLYDIY_ROUTE.spawn('w14') pressed in the shed
+neg (243 s)
+  PASS neg: the garage boot, the roll-out landed, the grid built (137x90x36)
+  PASS neg: ?gdslice=0 builds in ONE slice and the slice rule calls it red (1 slices, the largest 797.34 ms, 797 ms in all over 797 ms) - the rule is not blind
+  INFO neg: a one-shot FLYDIY_GD.build() made after the job (another moment: the propeller, the gear) - 27 cells differ; occupied 13126 / 13103, origin [-5.469,-3.621,-1.307] / [-5.469,-3.621,-1.307]
+GATE GDSLICE: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+GDSLICE   FAIL   945.2 s
+total            945.2 s
+
+BATTERY: FAIL — never deliver red.
