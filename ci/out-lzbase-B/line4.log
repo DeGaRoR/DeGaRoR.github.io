@@ -1,0 +1,98 @@
+=== LAZY ===
+ok   one career_core.<h8>.js beside the page (career_core.8d89651d.js)
+  ok   career_core.8d89651d.js: named by its own sha256 (8d89651d)
+  ok   MANIFEST.career: the fourteen career-only modules (G2741: + 79_story.js; G3260: + 78b_routes.js; G3230: + 79b_tech.js; MISSIONS-P1/P2: + 73b_missions.js, 73c_mission_run.js) (72_contract_data.js, 73_contracts.js, 73b_missions.js, 73c_mission_run.js, 74_career.js, 75_career_wire.js, 76_economy.js, 76_procure.js, 76_pilots.js, 76_freight.js, 77_freight_load.js, 78b_routes.js, 79_story.js, 79b_tech.js)
+  ok   career_core = the nine modules concatenated in MANIFEST.core's order (688.5 KB)
+  ok   index.html inlines none of the nine (a signature each: const CONTRACT_FIELDS = { | const CONTRACT_KINDS = ['con | const MISSION_PACK_WHAT = 'f | const MISSION_RUN_V = 1; | const CAREER_V = 2; | const CAREER_MAP_LOOK = { fi | const ECON_V = 1; | const PROCURE_V = 1; | const FREIGHT_V = 1; | const PILOTS_V = 1; | const FREIGHT_LOAD_V = 1; | const ROUTES_V = 1; | const STORY_V = 1; | const TECH_V = 1;)
+  ok   index.html inlines every other core module (75)
+  ok   the page's career loader names career_core.8d89651d.js
+  ok   dev.html tags exactly the nine data-career (14) and its promote skips them outside the rule
+  ok   dev.html's promote: data-career only under FLYDIY_CAREER_WANT()
+  ok   tools/flight_core.js = every MANIFEST.core module in order, the nine included (5480.5 KB)
+  ok   the page's core runs alone
+  ok   before the career: none of its 717 globals exists
+  ok   career_core.8d89651d.js runs right after it
+  ok   after it, every career global the page names resolves (561 names across app.js, world_boot.js, map_menu.js, freight_load.js and the core)
+  ok   a new career's map record (careerNew + careerMapRecord) = flight_core.js's
+  ok   the price book (KIT_PRICES, the shells) = flight_core.js's
+  ok   the stage maxes (76_stages over CONTRACT_TRACKS) = flight_core.js's
+  ok   the first contract board (contractJobs) = flight_core.js's
+  ok   the physics worker's core list (SIM_HOST_CORE, 16 names) names none of the career's: it imports tools/flight_core.js whole and calls nothing of it
+  ok   one route_draw.<h8>.js beside the page (route_draw.551be74d.js)
+  ok   route_draw.551be74d.js: named by its own sha256 (551be74d)
+  ok   route_draw.551be74d.js = src/viewer/route_draw.js verbatim under its header (32.4 KB)
+  ok   route_draw.551be74d.js runs alone and declares no global (it registers ROUTE_DRAW_UI)
+  ok   index.html inlines none of the drawing (G.ROUTE_DRAW_UI = ROUTE_DRAW; | function drawProfile() { | function hitLeg(bx, by) {)
+  ok   index.html inlines route_lazy.js (window.ROUTE_DRAW, the door app.js calls)
+  ok   index.html keeps 38c_route.js and 44_vprofile.js (the pilot's - core, the worker flies them too)
+  ok   the page's route loader names route_draw.551be74d.js
+  ok   dev.html tags route_draw.js data-routedraw, ahead of route_lazy.js
+  ok   dev.html's promote: data-routedraw only under FLYDIY_ROUTE_WANT()
+  ok   one handbook.<h8>.js beside the page (handbook.8a526809.js)
+  ok   handbook.8a526809.js: named by its own sha256 (8a526809)
+  ok   handbook.8a526809.js = handbook.css (first) and the 11 handbook files verbatim, in MANIFEST.viewer.handbook's order, under its header (185.6 KB)
+  ok   index.html inlines none of the handbook, its sheet neither (window.HANDBOOK = HANDBOOK; | G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = []) | A SCREEN ALREADY UP (HANDBOOK-5 | @keyframes hbFade | .hb-stage)
+  ok   index.html inlines hb_loader.js, with this build's handbook.8a526809.js named ahead of it
+  ok   dev.html tags each handbook source and carries no loader
+  ok   sw.js lists this build's career_core.8d89651d.js (CAREER_KEEP)
+  ok   install with a career page open: career_core.8d89651d.js precached (1 fetch)
+  ok   install with sandbox pages open: nothing fetched, nothing cached
+  ok   the career loader's word: cached
+  ok   a fetch of it is answered from the cache (no network)
+  ok   a fetch of it uncached: from the network, cached on the way through
+  ok   another build's career_core is not this worker's to answer
+  ok   activate sweeps a superseded career_core and keeps this build's (and media/)
+  ok   sw.js lists this build's route_draw.551be74d.js (ROUTE_KEEP)
+  ok   install: route_draw.551be74d.js not fetched (a page asks for it)
+  ok   the page's word (the drawing ran): route_draw.551be74d.js cached
+  ok   a fetch of it is answered from the cache (no network)
+  ok   a fetch of it uncached: from the network, cached on the way through
+  ok   another build's route_draw is not this worker's to answer
+  ok   activate sweeps a superseded route_draw and keeps this build's (and media/)
+  ok   sw.js lists this build's handbook.8a526809.js (HB_KEEP)
+  ok   install: handbook.8a526809.js not fetched (the page asks for it)
+  ok   the page's word (the handbook ran): handbook.8a526809.js cached
+  ok   a fetch of it is answered from the cache (no network)
+  ok   a fetch of it uncached: from the network, cached on the way through
+  ok   another build's handbook is not this worker's to answer
+  ok   activate sweeps a superseded handbook and keeps this build's (and media/)
+  ok   scripts and pages are still never the worker's (app.js passes through)
+  ok   default: app.js ran (24 s, 3085 requests, 1057 from the worker)
+  ok   default: app.js saw no career code (typeof careerNew / procureBuyModel / freightLoadNew undefined)
+  ok   THE DEFAULT SANDBOX NEVER REQUESTS career_core (none of 3085)
+  ok   default: no page error
+  ok   THE DEFAULT SANDBOX NEVER REQUESTS route_draw (none of 3085; app.js saw no drawing)
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  ok   default: handbook.8a526809.js requested once, by an async tag, and run (1 requests, {"async":true,"ran":true})
+  ok   ?career=1: career_core.8d89651d.js requested (request #5 of 1033)
+  ok   ?career=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 210 ms, app.js at 12360 ms
+  ok   ?career=1: requested ahead of the promoted payloads (#5 < #827)
+  ok   ?career=1: app.js's career door is up (FLYDIY_CAREER)
+  ok   ?career=1: no page error
+  ok   ?career=1: sw.js holds career_core.8d89651d.js after the visit
+  ok   OFFLINE: a second ?career=1 boot with career_core.8d89651d.js's network blocked boots the career from sw.js's cache
+  ok   ?map=1: career_core.8d89651d.js requested (request #7 of 2490)
+  ok   ?map=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 175 ms, app.js at 11407 ms
+  ok   ?map=1: requested ahead of the promoted payloads (#7 < #828)
+  ok   ?map=1: app.js's procure door is up (FLYDIY_PROCURE)
+  ok   ?map=1: no page error
+  ok   ?freight=1: career_core.8d89651d.js requested (request #6 of 2924)
+  ok   ?freight=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 713 ms, app.js at 12948 ms
+  ok   ?freight=1: requested ahead of the promoted payloads (#6 < #828)
+  ok   ?freight=1: app.js's freight door is up (FLYDIY_FREIGHT)
+  ok   ?freight=1: no page error
+  ok   armed: route_draw.551be74d.js requested at boot, ahead of the promoted payloads (#9 < #832 of 1044)
+  ok   armed: run BEFORE app.js (its setter saw ROUTE_DRAW_UI bound to the door)
+  ok   armed: the drawing has it armed and the first flight's pilot holds it ({"armed":true,"name":"lazy","drawn":"armed"})
+  ok   armed: no page error
+  ok   armed: sw.js holds route_draw.551be74d.js after the visit
+  ok   OFFLINE: a second armed boot with route_draw.551be74d.js's network blocked runs the drawing from sw.js's cache, before app.js
+  the request lists in 138 s
+GATE LAZY: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+LAZY      FAIL   141.0 s
+total            141.0 s
+
+BATTERY: FAIL — never deliver red.
