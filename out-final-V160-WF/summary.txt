@@ -3,3 +3,8 @@ CHECK (node --check tools/_cover_check.js src/viewer/cover_ring.js) | exit 0
   tools/_cover_check.js OK
   src/viewer/cover_ring.js OK
 BUILD | exit 0
+the 3 h copy | exit 0
+FRAMECOST | exit 0 | 299 s | GATE FRAMECOST;GATE FRAMECOST: PASS;
+== every FAIL row, word for word
+== the timing rows (ms), word for word
+end 2026-12-30T16:41:10Z
