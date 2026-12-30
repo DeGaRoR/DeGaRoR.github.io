@@ -1,13 +1,14 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T02:53:44Z (UTC)
+- updated: 2026-12-30T03:33:14Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - stepcost-5 RUNNING since 02:51Z (CHECK, BUILD 0 done; PROF 0 and PROF 20000 next); c30tv-W8 paused after line 6, resumes at line 7 after it
-- last progress: 02:53Z: c30tv PAUSED after line 6 (CLOUD PASS); stepcost-5 STARTED 02:51Z
-- queue: 1. c30tv-W8 (from * A0 REDS): lines 1-6 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS); PAUSED after line 6 at 02:51Z; resumes with START=7 after stepcost-5
-2. stepcost-5 [RUNNING since 02:51Z] (from * A0 REDS: Pilot, BRUTUS-5 row 6b, WS-858): claude/pilot-stepcost-5-job c71e33d63, fresh tree, bash ci/stepcost-5/run.sh exactly as committed (~40 min); out claude/ci-results-stepcost-5 (ci/stepcost-5-out/), pushed after each step. NOT REFUSED: the profile shares are run; GATE PILOTSTEP's own verdict compares wall-clock ms with STEP_MS, so W8 reads its GATE lines as SKIPPED-TIMING
+- running job: - stepcost-5: PROF 20000 running (PROF 0 pushed @ 9024bff20); then stepcost-8 alone; then c30tv from line 7
+- last progress: 03:33Z: stepcost-5 PROF 0 done; stepcost-8 queued straight after it (A0), alone
+- queue: 1. stepcost-5 (from * A0 REDS: Pilot, BRUTUS-5 row 6b, WS-858) [RUNNING since 02:51Z]: c71e33d63, fresh tree; CHECK 0, BUILD 0, PROF 0 done (exit 1, GATE PILOTSTEP: FAIL (6) = SKIPPED-TIMING here: wall-clock STEP_MS; the shares are in the summary) @ 9024bff20; PROF 20000 running
+2. stepcost-8 (from * A0 REDS: the page's own load, A vs B): claude/pilot-stepcost-8-job 20537564f, fresh tree, bash ci/stepcost-8/run.sh exactly as committed, ALONE (~30 min); out claude/ci-results-stepcost-8. Not refused: its TRACKS compare and counts are exact; the A/B slowest-step ms are reported side by side as box-dependent; its GATE PILOTSTEP lines read SKIPPED-TIMING
+3. c30tv-W8 (from * A0 REDS): lines 1-6 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS); PAUSED after line 6 since 02:51Z; resumes with START=7 in its own tree after stepcost-8
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
