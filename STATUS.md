@@ -1,5 +1,5 @@
-2026-12-30T11:56:38Z
-RUNNING: cand-4-WP since 11:55Z 30 Dec (claude/ready/treefade-1 = 572b586bf7; 7e43db8a23 is its ancestor - checked; alone; commands committed first on claude/ci-results-cand-4-WP): build, 3-hour copy, PROGRAMS, then the gates of ci/cand-4-WN/for-w1.txt (read once PROGRAMS ends), then TREESHEETS | then: IDLE (kept free) | DONE: tsl-4 ad8de10eb (TOWNSLICE FAIL; PREMISES PROGRAMS COMMITHYGIENE PASS; CONTROL LIVE yes x3), w8662p-WT 098a3a048 (ALL PASS), w8662-WT b2cb2ff87 (ALL PASS 3), w866-WT dadbdf800 (PASS 4 / FAIL 2), c30tv-WW, c30tv-WTR, sgp-WT, tsl-3, w8622p-WT, sgl-1, tsl-2, tsl-1, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+2026-12-30T11:57:35Z
+RUNNING: cand-4-WP since 11:55Z 30 Dec (572b586bf7; ancestor ok; alone): build 0, 3-hour copy, PROGRAMS PASS; for-w1.txt lists NONE for W1 (its 8 run on W3); TREESHEETS running. NOTE: my parser misread for-w1.txt and ran 4 non-gates (WN W3 W1 NONE) and began COMMITHYGIENE (killed in ~3 s) - those rows are VOID, noted on the branch | then: IDLE (kept free) | DONE: tsl-4 ad8de10eb (TOWNSLICE FAIL; CONTROL LIVE yes x3), w8662p-WT 098a3a048 (ALL PASS), w8662-WT b2cb2ff87 (ALL PASS 3), w866-WT dadbdf800 (PASS 4 / FAIL 2), c30tv-WW, c30tv-WTR, sgp-WT, tsl-3, w8622p-WT, sgl-1, tsl-2, tsl-1, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
 QUEUE PLACES: 1 cand-4-WP (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
