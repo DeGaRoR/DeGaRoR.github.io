@@ -27,3 +27,25 @@ HULLWARM  PASS     0.0 s
 GATE BOOT: PASS
 BOOT      PASS     0.0 s
 == line 9 start 01:02:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORLDRENDER
+   line 9 exit 0 01:02:21
+GATE WORLDRENDER: PASS
+WORLDRENDER PASS     7.9 s
+== line 10 start 01:02:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SHADOWSKY
+   line 10 exit 0 01:02:22
+GATE SHADOWSKY
+GATE SHADOWSKY: PASS
+SHADOWSKY PASS     0.1 s
+== line 11 start 01:02:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX
+   line 11 exit 0 01:02:22
+GATE GFX
+GATE GFX: PASS
+GFX       PASS     0.5 s
+== line 12 start 01:02:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEFIRST
+   line 12 exit 0 01:02:22
+GATE GARAGEFIRST: PASS
+GARAGEFIRST PASS     0.2 s
+== line 13 start 01:02:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INTROSCENE
+   line 13 exit 0 01:02:22
+GATE INTROSCENE: PASS
+INTROSCENE PASS     0.0 s
+== line 14 start 01:02:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFIRST
