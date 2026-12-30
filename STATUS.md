@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-30T03:59:04Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-30T04:11:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 03:59Z c30tv-W7 DONE: PASS 20 / FAIL 1 (MISSIONFEAS) / NO VERDICT 1 (CONTACT threw 'o is not defined' in _patch_law nearRunway); DERIVED 2/2; FREE
-- queue: (empty)
+- running job: stepcost-9 HERE (alone)
+- last progress: 04:11Z stepcost-9 STARTED
+- queue: stepcost-9 (Pilot WS-858, low priority, timed, alone; 3a609436fa): RUNNING HERE since 04:11Z (a TV3 smoke line would go first)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
