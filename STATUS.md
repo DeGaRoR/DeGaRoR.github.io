@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T03:43:59Z (UTC)
+- updated: 2026-12-30T04:03:38Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: c30tv-W9x. HELD (needs a REDS choice, timing gate): fr-1. savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE. BUSY: the timed-gates read (nothing run). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,14 +64,15 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30tv-W9x (from * A0 REDS: the 32 node gates of c30tv-W9n's held lines, AUDIOENG ROLLANIM HYDRO split out to a timing worker) cc9d827a8f, fresh tree, as committed -> claude/ci-results-c30tv-W9x, a push after each line. RUNNING since 03:43Z. No line held (W9 read every clock use in the 32: printed only).
+- timed-gates READ (from * A0 REDS: read only, nothing run): every gate row of run_gates.js at cc9d827a8f and its file -> the timed gates and the printed-only ones, ci/timed_gates.txt on claude/ci-results-timed-gates. Started 04:1xZ.
 
 ## Queue (in order)
-- fr-1 (from * A0 REDS, 35406fac42): HELD (needs a REDS choice), NOT STARTED. GATE FLIGHTREC check 6 judges a wall-clock time ('the recorder's own time ... asserted < 20 us in node', performance.now over 100 000 frames) and every step of the job runs it on both trees, so it is held whole. Choices in ci/fr-1/HELD.txt on claude/ci-results-fr-1.
 - tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
 - savecyc-1 shard 4 of 6: on hold until REDS says so.
 
 ## Finished
+- fr-1: DROPPED by REDS (held, never started).
+- c30tv-W9x: REDS C30TV W 9x DONE 04:01:00Z on cc9d827a8f, as committed, own fresh tree -> claude/ci-results-c30tv-W9x (cf85dca97): PASS 32 / FAIL 0 / NO VERDICT 0 (BUILD 0; the 32 node gates of c30tv-W9n's held lines).
 - tv3g-WN: REDS TV3G W N DONE 03:40:24Z on 2c5968bd40, as committed, own fresh tree -> claude/ci-results-tv3g-WN (8783f78a0): PASS 5 / FAIL 0 / NO VERDICT 0 - CHECK ok 3 files, BUILD 0, COMMITHYGIENE, WATER, MIRROWN, INTROSCENE, BOOT each PASS by its own GATE line. Well before the 06:20Z deadline.
 - ws859-WN: moved to W6 by REDS before it started; nothing run.
 - c30tv-W9n: REDS C30TV W 9n DONE 03:39:43Z on b68e406b75 -> claude/ci-results-c30tv-W9n (f50f14364): PASS 14 / FAIL 1 / NO VERDICT 35. PASS: STANDYIELD, NOSELEG, SIMWORKER-PAGE, ARMLOAD, TAXICLEAR, DMGWIND, ENGHEADS-PAGE, DMGINTEGRITY, ENERGYBASE, GARAGEFIRST, FLOWNBAKE, BOOT, REFLOCK, IMPHOLD; DERIVED 6 of 6 PASS (list:123 107 9 1 105 54). FAIL: DMGUPLOAD (shards 0 metal and 2 cub: 'a fresh roll-out already holds stale buffers' and 'STALE GPU BUFFERS after crash -> the shed -> roll-out', mesh craftShadowFoldOut.position; shard 1 PASS). NO VERDICT 35 = the gates of the HELD lines 12, 13, 14 (HELD.txt: AUDIOENG, ROLLANIM, HYDRO judge wall-clock times; the hold is per line) - a list splitting those 3 out lets W9 run the other 32. Cut twice for REDS' cut-ins (after line 3: keyh-W9; after line 9: inst-W9, w860b-W9), resumed each time in its own tree.
