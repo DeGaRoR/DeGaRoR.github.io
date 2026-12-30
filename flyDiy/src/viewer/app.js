@@ -5739,6 +5739,7 @@
   function poseLinkOnlyOk() { return !POSE_TOL_OFF && window.FLYDIY_POSE_TOL !== 0 && window.FLYDIY_POSE_LINKONLY !== false && !BRK.recs.length && !/^(held|dmg)$/.test(String(poseTolS.why || '')); }
   function poseTolLog() { const S = poseTolS; if (S.frames % 600 || !window.FLIGHT_REC || !window.FLIGHT_REC.event || inGarage) return;
     window.FLIGHT_REC.event('posetol', null, { frames: S.frames, skipped: S.skipped, linkOnly: S.linkOnly, share: Math.round(1000 * S.skipped / S.frames) / 1000, maxSkipPx: Math.round(S.maxSkipPx * 1000) / 1000, tolMm: Math.round(S.tol * 1e4) / 10, off: POSE_TOL_OFF }); }
+  const TRAVEL_DRAWN = {};   // (TRAVEL-TRY: the drawn linkage's copy, reused)
   function poseModel(catchUp) {
     // a generated model keeps posing in Frame mode: mode 2 hides the covering
     // and shows the tube truss, which is still the same rigged mesh
@@ -5896,7 +5897,15 @@
     // 1/60 moved the control surfaces at half their speed. A rig and the old clock read 1/60, as before.
     // (G2111: a catch-up pose - craftInShed / craftInWorld showing the hidden model - reuses this frame's linkage: the step
     // is stateful and runs once a frame)
-    const link = catchUp && model._lastLink ? model._lastLink : (manual ? model.link.snap(sim.ctl) : model.link.step(sim.ctl, frameDt()));
+    let link = catchUp && model._lastLink ? model._lastLink : (manual ? model.link.snap(sim.ctl) : model.link.step(sim.ctl, frameDt()));
+    // TRAVEL-TRY (WS-899): under ?travel=real the hand's ctl IS the travel in radians (input.js write: full stick = 0.47 or so),
+    // and the drawn hinge is travel x ctl (GEN_TRAVEL's k): full stick would draw half its travel. The drawing reads ctl over the
+    // hand's own stop, so full stick draws the full travel - the hand only (the autopilot's ctl is today's units)
+    if (!catchUp && manual && window.FLYDIY_TRAVEL === 'real' && INP && typeof INP.travelLim === 'function') {
+      const D = TRAVEL_DRAWN; Object.assign(D, link);
+      for (const k of ['de', 'da', 'dr']) if (typeof D[k] === 'number') D[k] = Math.max(-1, Math.min(1, D[k] / INP.travelLim(k)));
+      link = D;
+    }
     model._lastLink = link;
     // G2111 (GARAGE-LAPTOP): NOT DRAWN, NOT DEFORMED. In the shed the editor's cage stands and the flown model hides behind it
     // (applyStand: model.grp.visible false), yet the control check's sweep moved its controls every frame and the skin was
