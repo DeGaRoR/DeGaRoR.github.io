@@ -7,11 +7,15 @@
 // trim), never written over them. The autopilot never runs this; it is called only while the hand flies (sim_host.js
 // H.step, app.js script()), and at OFF it is not called at all: the aeroplane flies today's code to the bit.
 //
-// PIECE 1 (this file now): THE GROUND. The take-off run holds the heading the aeroplane had when the throttle went past
+// PIECE 1: THE GROUND. The take-off run holds the heading the aeroplane had when the throttle went past
 // RA_THR_ROLL (the propeller's torque, P-factor and swirl, the crosswind's weathercock, a taildragger's tail coming up: the
 // autopilot's groundSteer, its tail-state schedule, its integral under power); the landing roll holds the track it touched
 // down on until a walk (RA_VTAXI); a taxi under RA_THR_ROLL only DAMPS (the yaw rate to zero, the player steers the turns).
-// The air: nothing yet (piece 2: rollTo's yaw half, the slip to zero) - in the air the share fades out over RA_FADE_AIR.
+// PIECE 2: THE AIR. rollTo's yaw half alone (39b S.yawTo, the aileron the player's): the slip to zero through its integral
+// (the boot a climb at full power needs, G2080, carried over from the ground's trim at lift-off as the autopilot's is), the
+// yaw damped, the aileron's adverse yaw met - turns coordinated on the stick alone. The flare: below RA_FLARE_M over the
+// ground, descending, the nose goes onto the track (the autopilot's decrab rudder without its bank: the bank is the
+// player's), and at the touch that rudder is handed to the ground law (43's FLARE-RISE gHand) - the landing roll goes on.
 //
 // THE PLAYER'S FEET WIN (the design's section 2, one change - below): the share fades to 0 within RA_FADE_OUT while the
 // pedal moves, or while it is held past RA_PED_TURN (a turn asked); it comes back over RA_FADE_IN once the pedal is still,
@@ -29,12 +33,12 @@ const RA_THR_ROLL = 0.3;     // the throttle past which a ground run is a take-o
 const RA_VTAXI = 3.0;        // m/s: a landing roll is over (a walk: the player taxis)
 const RA_FADE_OUT = 0.3;     // s: the share to 0 while the pedal moves
 const RA_FADE_IN = 1.0;      // s: and back once it is still
-const RA_FADE_AIR = 1.0;     // s: off the wheels (piece 1 has no air law): the ground's rudder let go gently
+const RA_FLARE_M = 2.0;      // m over the ground: the flare's nose onto the track (the design's 2 m)
 const RA_PED_MOVE = 0.5;     // /s: a pedal moving faster than this is the player's foot (a pad's rest noise is ~0.1 /s)
 const RA_PED_TURN = 0.5;     // a pedal held past this is a turn asked: the assist stays out
 const RA_AIR_S = 0.5;        // s off the wheels before a touch is a landing (a bounce on the take-off run is not)
 
-function makeRudderAssist(sim, def) {
+function makeRudderAssist(sim, def, world) {
   const P = (def && def.params) || {}, A = P.ap || {};
   // the aeroplane's geometry, as 43_pilot.js reads it (the trike's nosewheel, the taildragger's rotation, the follower's
   // wheelbase and steering angle - STEER-2's steerAt under ?steer=new, so the assist steers with whichever steering flies)
@@ -60,7 +64,8 @@ function makeRudderAssist(sim, def) {
     features: { trimCalm: true, groundP1D: true, xwBank: true, water: true } });
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const R = { mode: 'taxi', share: 0, brakeD: 0, fade: 0, law: 0, lawBD: 0, hT: null, thRest: null };
-  let pedPrev = null, movedT = -1e9, airT = 0, relatch = false;
+  let pedPrev = null, movedT = -1e9, airT = 0, relatch = false, gearH = null;
+  const groundAt = (world && typeof world.terrainH === 'function') ? (x, z) => world.terrainH(x, z) : null;
 
   // one step, after the hand wrote ctl (dr = pedal + trim, brake, brakeD, thr, da): `ped` the pedal alone (ctl units, the
   // trim not in it), `level` 'off' | 'light' | 'full'. Returns the share added to ctl.dr
@@ -87,8 +92,12 @@ function makeRudderAssist(sim, def) {
     // THE MODE: the take-off run from the throttle past RA_THR_ROLL on the wheels, the landing roll from a touch after
     // RA_AIR_S off them, the taxi otherwise
     const thr = ctl.thr || 0;
+    // the height over the ground, the gear's rest height off (latched on the wheels); no world: no flare
+    const cg = sim.cgPos(), gH = groundAt ? groundAt(cg[0], cg[2]) : null;
+    if (onG > 0 && gH != null) gearH = cg[1] - gH;
+    const agl = gH != null && gearH != null ? cg[1] - gH - gearH : Infinity;
     if (onG > 0) {
-      if (airT > RA_AIR_S) { R.mode = 'roll'; R.hT = hTrack; R.thRest = thRaw; }
+      if (airT > RA_AIR_S) { R.mode = 'roll'; R.hT = hTrack; R.thRest = thRaw; SV.gHand = R.law; }   // the air's rudder handed over
       else if (thr > RA_THR_ROLL && R.mode === 'taxi') { R.mode = 'tko'; R.hT = hNose; R.thRest = thRaw; }
       if (R.mode === 'roll' && thr > RA_THR_ROLL) R.mode = 'tko';                     // a touch-and-go: the line it rolls on
       else if (R.mode === 'roll' && Vg < RA_VTAXI) R.mode = 'taxi';
@@ -106,14 +115,19 @@ function makeRudderAssist(sim, def) {
     if (tl > 5) { const kx = vcg[0] / tl, kz = vcg[2] / tl; eA = Math.atan2(tz * kx - tx * kz, tx * kx + tz * kz); }
     const beta = (vcg[0] * zR[0] + vcg[1] * zR[1] + vcg[2] * zR[2]) / Math.max(Vt, 5);
     SV.sense(dt, e, eA, tgtH, thRaw, phRaw, beta, V, Vg, vcg[1], onG);
-    // THE LAW, on the wheels while the foot rests (frozen, not wound, while it works; off the wheels the last one fades)
-    if (!busy && onG > 0) {
+    // THE LAW while the foot rests (frozen, not wound, while it works)
+    if (!busy) {
       sc.de = ctl.de || 0; sc.da = ctl.da || 0; sc.thr = thr; sc.brake = ctl.brake || 0; sc.brakeD = 0; sc.dr = 0;
-      if (line) { SV.groundSteer(R.thRest, { ux: tx, uz: tz }); R.law = sc.dr; R.lawBD = sc.brakeD || 0; }
-      else { const kD = SV.steerK(false)[1]; R.law = clamp(-kD * SV.eR, -0.45, 0.45); R.lawBD = 0; }
+      R.lawBD = 0;
+      if (onG > 0 && line) { SV.groundSteer(R.thRest, { ux: tx, uz: tz }); R.law = sc.dr; R.lawBD = sc.brakeD || 0; }
+      else if (onG > 0) { const kD = SV.steerK(false)[1]; R.law = clamp(-kD * SV.eR, -0.45, 0.45); }
+      else if (R.mode === 'air' && agl < RA_FLARE_M && vcg[1] < 0 && tl > 5) {
+        // the flare: the track's angle from the nose, on the decrab's own gains (39b SERVO_GAINS, the autopilot's rudder)
+        const kx = vcg[0] / tl, kz = vcg[2] / tl, eT = Math.atan2(kz * nx - kx * nz, kx * nx + kz * nz);
+        R.law = clamp(-SERVO_GAINS.decrabK * eT - SERVO_GAINS.decrabD * SV.eR, -SERVO_GAINS.decrabMax, SERVO_GAINS.decrabMax);
+      } else { SV.yawTo(); R.law = sc.dr; }
     }
-    const fT = busy || onG === 0 ? 0 : 1;
-    const tau = busy ? RA_FADE_OUT : (onG === 0 ? RA_FADE_AIR : RA_FADE_IN);
+    const fT = busy ? 0 : 1, tau = busy ? RA_FADE_OUT : RA_FADE_IN;
     R.fade += clamp(fT - R.fade, -dt / tau, dt / tau);
     R.share = k * R.fade * R.law;
     R.brakeD = level === 'full' ? R.fade * R.lawBD : 0;

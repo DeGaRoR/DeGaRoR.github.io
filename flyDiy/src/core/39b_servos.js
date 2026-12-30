@@ -353,6 +353,11 @@ function makeServos(sim, def, opts) {
     const bs = g('bankSlew') * S.dt;
     S.phCA += clamp(phC - S.phCA, -bs, bs);
     c.da = clamp(g('rollP') * (S.phCA - S.ph) - g('rollD') * S.p, -G.daMax, G.daMax);
+    S.yawTo();
+  };
+  // THE YAW HALF of the roll servo (WS-291: the rudder assist flies it alone, the aileron the player's - c.da as it stands):
+  // the slip to zero through its integral, the yaw damped, the aileron's adverse yaw met. rollTo calls it, unchanged
+  S.yawTo = () => {
     // G2080: the slip's integral is the rudder trim (the beta term alone left the climb at full power 4.8 deg
     // crossed on the Cub: a P loop against a standing yaw keeps a standing error)
     S.drTrim = clamp(S.drTrim - g('betaI') * S.betaIK * S.beta * S.dt, -g('drTrimMax'), g('drTrimMax'));

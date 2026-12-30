@@ -11411,7 +11411,7 @@
       // H.step) - never under the AP box, never at OFF; its memory is the flight's and the hand's (a new sim, pilot or hand: fresh)
       const raL = typeof INP.rudderAssist === 'function' ? INP.rudderAssist() : 'off';
       if ((raL === 'light' || raL === 'full') && !(ap.box && ap.box.on) && typeof makeRudderAssist === 'function') {
-        if (!raInline || raInline.sim !== sim || raInline.ap !== ap) raInline = { sim, ap, ra: makeRudderAssist(sim, def) };
+        if (!raInline || raInline.sim !== sim || raInline.ap !== ap) raInline = { sim, ap, ra: makeRudderAssist(sim, def, world) };
         raInline.ra.step(dt, sim.ctl, INP.pedal(), raL);
       }
       // G202.1: the AP box flies the axes it holds over your hand; the rest
