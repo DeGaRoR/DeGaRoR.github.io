@@ -11,3 +11,11 @@ GATE COMPSTEPS - build e45ab3a38892; inline {"on":false,"used":false}, steps {"o
 GATE COMPSTEPS: PASS
 COMPSTEPS PASS   332.6 s
 == line 5 start 08:18:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER
+   line 5 exit 0 08:24:34
+GATE PATCHWORKER - build e45ab3a38892; the worker child: {"on":true,"seq":2,"asked":4523,"used":4523,"here":0,"batches":142,"workerMs":10232.619712000007,"waitMs":48.989999999955444,"why":"asked","matmap":"worker","matMs":1749} | the house worker {"kept":0}
+GATE PATCHWORKER: PASS
+PATCHWORKER PASS   335.3 s
+== per gate (pa1x-WN, 08:24:34)
+COMPSTEPS PASS       1 PASS;
+PATCHWORKER PASS       1 PASS;
+REDS PA1X W N DONE 08:24:34: PASS 2 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
