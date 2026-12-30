@@ -28,3 +28,12 @@ GATE COVER
 GATE COVER: PASS
 COVER     PASS    61.3 s
 == line 9 start 06:40:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+   line 9 exit 0 06:49:20
+GATE COVERGROW
+GATE COVERGROW: PASS
+COVERGROW PASS   505.7 s
+== line 10 start 06:49:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE
+   line 10 exit 0 06:49:20
+GATE COVERIDLE: PASS
+COVERIDLE PASS     0.0 s
+== line 11 start 06:49:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAWN
