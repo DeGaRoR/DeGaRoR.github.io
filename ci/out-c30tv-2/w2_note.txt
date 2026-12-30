@@ -7,3 +7,4 @@
    PASS: ONEWAYLAND LIGHTWING TREEHIT BOATLAB LIVERYSET VILLAGE AFB0220 PHYSPAGES HYDROTRIM.
    TERRAINMATCH: NO VERDICT (THROW, no GATE line; run_gates' table says FAIL 13.8 s): "ReferenceError: o is not defined at nearRunway
    (eval in tools/ground_drawn.js:77)" called from terrain_match.js:35 - the eval'd nearRunway source uses o.game / o.editing out of scope.
+-- WORKER-2: HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 (checked = 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50); run from the repo root in fresh env -i shells; passes: 5; end 2026-12-30T07:14:13Z; OOM kills: 0
