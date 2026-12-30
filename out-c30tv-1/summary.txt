@@ -12,3 +12,8 @@ TABBACK   PASS   108.4 s
 GATE PAGEPIN: PASS
 PAGEPIN   PASS    64.6 s
 == line 5 start 23:47:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+   line 5 exit 0 02:46:27
+GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
+GATE TREESHEETS: PASS
+TREESHEETS PASS  1141.9 s
+== line 6 start 02:46:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
