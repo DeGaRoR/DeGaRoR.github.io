@@ -11,3 +11,10 @@ GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, a
 GATE TREESHEETS: PASS
 TREESHEETS PASS  2443.8 s
 == line 5 start 09:23:48: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+   line 5 exit 0 09:41:25
+GATE IMPSHARE: PASS
+IMPSHARE  PASS  1056.4 s
+== per gate (w2pg-WB, 09:41:25)
+TREESHEETS PASS       1 PASS;
+IMPSHARE PASS       1 PASS;
+REDS W2PG W B DONE 09:41:25: PASS 2 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
