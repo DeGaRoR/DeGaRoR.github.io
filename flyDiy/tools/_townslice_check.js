@@ -30,13 +30,21 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16
 
 async function child(side, out) {
   const { openPage } = require('./_page_node.js');
+  // THE BOOT UNDER A HOST, AS THE BROWSER'S: the game builds its world with the loading host's budget armed (app.js garage
+  // first: window.FLYDIY_WORLD_BUDGET, deleted when the world is in) and under it the cones' sheets are never baked
+  // (render_world noConeSheet, IMP-SHARE / WS-171) - the node page has no host, baked them with no GL, and read the sheets back
+  // EMPTY (page errors). Here the same: a host whose budget never runs out (no build step yields more than without one),
+  // armed before the scripts run, deleted once the garage is up - the town's late part then runs as in flight (no host)
   const hooks = { afterScript(n, P) { const W = P.win;
+    if (!W.__tslHost && !W.FLYDIY_WORLD_BUDGET) { W.__tslHost = true; W.FLYDIY_WORLD_BUDGET = { left: () => 1e9 }; }
     if (typeof W.GPU_ONLY_GEO === 'function' && !W.GPU_ONLY_GEO.__keep) { W.GPU_ONLY_GEO = function () {}; W.GPU_ONLY_GEO.__keep = true; } } };   // the arrays kept for the digest
   const control = side === 'sliced' && !!process.env.TOWNSLICE_CONTROL;
   const query = 'town=1' + (side === 'today' || control ? '&townslice=0' : '');
   const P = await openPage({ quiet: true, hooks, query, workers: /house_worker\.js/, idb: fs.mkdtempSync(path.join(os.tmpdir(), 'tsl-idb-')), workerWaitMs: 900000 });
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 3600000);
+  try { delete W.FLYDIY_WORLD_BUDGET; } catch (e) { W.FLYDIY_WORLD_BUDGET = null; }   // (the host gone, as app.js's end())
+  await P.frames(2);
   const R = W.WORLD && W.WORLD.premises, res = { side, query, control };
   res.owed = !!(R && R.geoPending && R.geoPending());
   if (!res.owed) { res.why = !R ? 'no premises renderer' : !R.geoPending ? 'no geoPending' : 'the town was not owed at the garage (?town=1 did not defer it)';
