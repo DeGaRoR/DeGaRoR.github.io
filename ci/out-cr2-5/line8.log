@@ -1,0 +1,75 @@
+[run_gates] 0/3 jobs done · running COVERBOOT 30 s
+[run_gates] 0/3 jobs done · running COVERBOOT 60 s
+[run_gates] 0/3 jobs done · running COVERBOOT 90 s
+[run_gates] 0/3 jobs done · running COVERBOOT 120 s
+[run_gates] 0/3 jobs done · running COVERBOOT 150 s
+[run_gates] 0/3 jobs done · running COVERBOOT 180 s
+[run_gates] 0/3 jobs done · running COVERBOOT 210 s
+[run_gates] 0/3 jobs done · running COVERBOOT 240 s
+[run_gates] 1/3 jobs done · running TREEWALK 30 s
+[run_gates] 1/3 jobs done · running TREEWALK 60 s
+[run_gates] 1/3 jobs done · running TREEWALK 90 s
+[run_gates] 1/3 jobs done · running TREEWALK 120 s
+[run_gates] 1/3 jobs done · running TREEWALK 150 s
+[run_gates] 1/3 jobs done · running TREEWALK 180 s
+[run_gates] 1/3 jobs done · running TREEWALK 210 s
+[run_gates] 1/3 jobs done · running TREEWALK 240 s
+[run_gates] 1/3 jobs done · running TREEWALK 270 s
+[run_gates] 1/3 jobs done · running TREEWALK 300 s
+[run_gates] 1/3 jobs done · running TREEWALK 330 s
+[run_gates] 1/3 jobs done · running TREEWALK 360 s
+=== ROCKS ===
+ok   the tree pack has its rocks (rocks, coast_land_rocks_02, coast_land_rocks_03, coast_land_rocks_04, coast_rocks_05, sand_rocks_small_01, coast_rocks_03)  (19 subjects)
+1 THE RECORD
+  ok   a record of placed rocks has no issue  ()
+  ok   a rock without sink or lean composes as before (sink 0, no tilt key)  ({"x":10,"z":5,"key":"coast_rocks_05|coast_rocks_05","size":1.2,"yaw":0.5,"sink":0,"h":12,"id":"o1","placed":true,"y":2.1})
+  ok   its sink reaches the composed record  (0.25)
+  ok   its lean reaches the composed record  ([0.2,-0.1])
+  ok   a tree record is untouched
+  ok   issues() refuses a wild lean and a negative sink  (tree o2: sink is 0 to 3 (x its size) / tree o3: tilt is [rx, rz] in radians, each within 0.6)
+  ok   the save round-trips every rock byte for byte (envelope -> unwrap)
+2 THE SCATTER
+  ok   PG.rockScatter exists
+  ok   twelve records, the same twice (seeded by the rock's id)
+  ok   every one within 10 m, the base's rock, 0.6-1.3 x its size  (farthest 9.61 m)
+  ok   a mixed scatter draws its pool's rocks  (7 kinds)
+  ok   the scattered record has no issue  ()
+3 THE DRAW
+  ok   PG.treeCellsOf exists (render_premises treeCells' grouping)
+  ok   25 boulders + a slab in one 64 m cell: ONE list a kind (one InstancedMesh a rung part each)  (1 cell(s), 2 kind(s))
+  ok   the leaning ones carry their lean into the instance list
+  ok   the page's cells ARE that grouping, the lean turned after the yaw
+4 THE HIT
+  ok   TREE_HITS.lyingTilt exists
+  ok   unleant: lying's chain to the bit
+  ok   leaning 0.3 rad: the same chain, its top lifted 0.89 m
+  ok   the chain holds the rock's middle, not the air over it nor the ground beside it  (footprint 6.01 m, top 1.78 m)
+  ok   without the rock the aeroplane taxies past its spot  (CG reaches x -60.0)
+  ok   with the rock it is stopped by it (or breaks on it): the solver meets a placed rock  (CG reaches x -43.1, 5 members broken, 25448 yielded)
+5 THE EDITOR
+  ok   the OBJECTS section has a rock tool, its keys (treeList('rock')) and its palette select
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== COVERBOOT ===
+ok   1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no 'world: after the build' / 'cover ring:' line)  [0 recorded]
+ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
+ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 24712 inst, 201 live cells; rocks' ring 1149 inst, 577 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== TREEWALK ===
+ok   1 the same trees round HOME, as shipped and the old way  [24 parts, 184843 trees, 0 differ ]
+ok   2 the same trees after edits (code 6 conifer_steep -> conifer_scrub, a no-trees square, a polygon of conifer_scrub)  [18 parts, 135371 trees, 0 differ ]
+ok   3a a stale point answer (planted) changes the trees  [18 of 18 parts differ]
+ok   3b the edge field reading the wrong tile (planted) changes the trees  [18 of 18 parts differ]
+GATE TREEWALK: PASS
+
+──────── summary ────────
+ROCKS     PASS    14.9 s
+COVERBOOT PASS   240.8 s
+TREEWALK  PASS   362.5 s
+total            618.2 s
+wall             618.2 s  (jobs 2)
+
+BATTERY: PASS
