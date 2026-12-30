@@ -1,7 +1,7 @@
 c30tv-WW (A0 REDS), WORKER-10, its own container, alone (nothing beside it: WINCH is timed - its row PERF compares the glider's frame ms with and without the line on this box)
 SHA b4aa511062b57e62fd46176730f31ff9c85faf53 (want b4aa511062b57e62fd46176730f31ff9c85faf53; the list's tree d8d0841379 + ci/c30tv only)
 UTC start 2026-12-30T08:15:53Z
-UTC end running
+UTC end 2026-12-30T08:19:13Z
 nproc 4
 command, from the repo root: bash ci/c30tv/run.sh W "$PWD/out-c30tv-W"  (run.sh and ci/c30tv/c30tv-WW.txt exactly as committed)
-exit 
+exit 0
