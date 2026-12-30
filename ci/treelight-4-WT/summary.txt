@@ -2,3 +2,4 @@ RUNNING treelight-4-WT on WORKER-4 since 16:05Z, alone
 CHECK trees.js, render_world.js | exit 0
 BUILD | exit 0 (log build.log; never committed)
 3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)
+STOPPED by WORKER-4 at 16:05:42Z by A0 REDS's change (the grass row changes, so these runs no longer count): COVERBLOCKS was stopped about 20 s into attempt 2 (its processes killed by pid: wrapper 8427, rsswall 8909, run_gates_long 8910, _coverblocks_check 8917); COVERGROW never ran. COVERBLOCKS: NO VERDICT. COVERGROW: NO VERDICT.
