@@ -1,0 +1,259 @@
+c30f-W9 HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 start 2026-12-30T13:25:46Z
+== line 1 start 13:25:46: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 13:25:49
+== line 2 start 13:25:49: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 13:25:49
+== line 3 start 13:25:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOUR
+   line 3 exit 0 14:48:29
+GATE TOUR: PASS
+TOUR      PASS  4959.0 s
+== line 4 start 14:48:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GDSLICE
+== PAUSED 14:48:31 by [CLOUD] WORKER-9 after line 3 (A0 REDS: the treelight job slotted between two lines); line 4 had only just started: killed, no verdict, re-run on resume (START=4)
+== RESUMED 15:43:43 by [CLOUD] WORKER-9: START=4 (after treelight-2-WN)
+== line 4 start 15:43:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GDSLICE
+   line 4 exit 0 15:59:25
+GATE GDSLICE: PASS
+GDSLICE   PASS   939.7 s
+== line 5 start 15:59:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+== PAUSED 15:59:28 by [CLOUD] WORKER-9 after line 4 (A0 REDS: treelight-4t and treelight-6 slotted between two lines); line 5 had only just started: killed, no verdict, re-run on resume (START=5)
+== RESUMED 16:04:13 by [CLOUD] WORKER-9: START=5 (after treelight-4t-WN, treelight-6-WN)
+== line 5 start 16:04:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+   line 5 STOPPED 16:14:24 by [CLOUD] WORKER-9, by pid (A0 REDS: final-V and final-A before A0's ~16:35Z pick): EDITFASTEQ cut mid-run, NO VERDICT from this try; re-run from its start with START=5 (its partial log: line5_stopped.log)
+== RESUMED 16:21:43 by [CLOUD] WORKER-9: START=5 (after final-V-WN, final-A-WN)
+== line 5 start 16:21:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+   line 5 exit 0 17:22:24
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+EDITFASTEQ PASS  1264.2 s  [4 shards]
+== line 6 start 17:22:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+   line 6 exit 0 17:55:00
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 0/3]
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 1/3]
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 2/3]
+GATE DMGUPLOAD: PASS
+DMGUPLOAD PASS   904.2 s  [3 shards]
+== line 7 start 17:55:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGUNITS
+   line 7 exit 0 18:06:21
+GATE ENGUNITS: PASS
+ENGUNITS  PASS   680.1 s
+== line 8 start 18:06:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH
+   line 8 exit 1 18:25:32
+GATE TREECRASH: PASS
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+GATE TREECRASH: FAIL
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+GATE TREECRASH: FAIL
+TREECRASH FAIL   514.0 s  [3 shards]
+== line 9 start 18:25:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGOCCUPANT
+   line 9 exit 0 18:31:10
+GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Unharmed","Light injuries","Heavy injuries","Life threatening","Fatal injuries"], the criteria behind it here only
+GATE DMGOCCUPANT: PASS
+DMGOCCUPANT PASS   338.0 s
+== line 10 start 18:31:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+   line 10 exit 0 18:37:05
+GATE TREEWALK: PASS
+TREEWALK  PASS   355.4 s
+== line 11 start 18:37:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSKIN
+   line 11 exit 0 18:38:33
+GATE DMGSKIN: PASS
+DMGSKIN   PASS    87.7 s
+== line 12 start 18:38:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFABRIC
+   line 12 exit 0 18:39:49
+GATE DMGFABRIC: PASS
+DMGFABRIC PASS    75.5 s
+== line 13 start 18:39:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGMEMBERS
+   line 13 exit 0 18:40:26
+GATE DMGMEMBERS: PASS
+DMGMEMBERS PASS    37.6 s
+== line 14 start 18:40:26: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,CONTACT,TANKMOUNT,TURNPAD,MONOWHEEL,APHONEST,HANDLE,CABINLAMP,OBSTACLE,PICKHOVER,FINALCLEAR,AIDS
+   line 14 exit 1 19:05:20
+GATE MONOWHEEL: PASS
+GATE FINALCLEAR: PASS
+GATE PICKHOVER: PASS
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202338 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110530 <= 1977)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+  FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+GATE CONTACT: FAIL
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3584838 (patch 473936, pavement 3102710, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3811346 (patch 456000, pavement 3347154, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4362998 (patch 1252096, pavement 3102710, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4643938 (patch 1288592, pavement 3347154, tier 8192))
+GATE TERRAINMATCH: FAIL
+  FAIL BEFORE m_turn_nw: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+  FAIL BEFORE m_turn_nw: level with its runway end (the wheels' ground within 0.10 m)  (end 36.88 m, the pad -4.04 .. +0 m)
+  FAIL BEFORE m_turn_se: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+  FAIL BEFORE m_turn_se: level with its runway end (the wheels' ground within 0.10 m)  (end 26.58 m, the pad -3.14 .. +1.08 m)
+GATE TURNPAD: PASS
+GATE CABINLAMP: PASS
+GATE HANDLE: PASS
+GATE AIDS: PASS
+GATE APHONEST: PASS
+GATE OBSTACLE: PASS
+GATE TANKMOUNT: PASS
+MONOWHEEL PASS   235.2 s
+FINALCLEAR PASS    85.6 s
+PICKHOVER PASS     0.6 s
+CONTACT   FAIL   406.6 s
+TERRAINMATCH FAIL   534.9 s
+TURNPAD   PASS   164.2 s
+CABINLAMP PASS    82.6 s
+HANDLE    PASS   109.6 s
+AIDS      PASS    44.1 s
+APHONEST  PASS   233.6 s
+OBSTACLE  PASS    96.5 s
+TANKMOUNT PASS   295.6 s
+== line 15 start 19:05:20: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CTXRESTORE,LIVERY,SIMWORKER-START,BATTPLACE,DESIGN,RWYKIT,STRIPSURF,TREES,PARKING,RWYLIGHTS,DERELICT
+   line 15 exit 0 19:06:57
+GATE STRIPSURF: PASS
+GATE SIMWORKER-START: PASS
+GATE CTXRESTORE: PASS
+GATE TREES: PASS
+GATE BATTPLACE: PASS
+GATE RWYKIT - the runway kit (WS-138)
+GATE RWYKIT: PASS
+GATE RWYLIGHTS: PASS
+GATE LIVERY: PASS
+GATE DESIGN: PASS
+GATE PARKING: PASS
+GATE MUDLADDER: PASS
+GATE DERELICT: PASS
+STRIPSURF PASS    12.4 s
+SIMWORKER-START PASS    12.8 s
+CTXRESTORE PASS    35.1 s
+TREES     PASS    10.2 s
+BATTPLACE PASS    19.1 s
+RWYKIT    PASS    12.5 s
+RWYLIGHTS PASS     7.2 s
+LIVERY    PASS    25.3 s
+DESIGN    PASS    13.8 s
+PARKING   PASS     5.6 s
+MUDLADDER PASS    31.2 s
+DERELICT  PASS     4.7 s
+== line 16 start 19:06:57: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROCKDARK,ENGUNITS-SELFTEST,PROPFIT,ELEC,FLEET,PERFBENCH,PROPS,ROUTES,ENGINEDIALS,NAV,SHADOWSKY,INTROSCENE
+   line 16 exit 0 19:07:03
+GATE INTROSCENE: PASS
+GATE NAV: PASS
+GATE PROPS: PASS
+GATE SHADOWSKY
+GATE SHADOWSKY: PASS
+GATE ENGINEDIALS: PASS
+GATE ENGUNITS-SELFTEST: PASS
+GATE FLEET: PASS
+GATE PROPFIT: PASS
+GATE ROCKDARK: PASS
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  FAIL 6 cold AND warm: a second launch with the cache kept
+GATE PERFBENCH: PASS
+GATE ROUTES: PASS
+GATE ELEC: PASS
+INTROSCENE PASS     0.0 s
+NAV       PASS     0.1 s
+PROPS     PASS     0.5 s
+SHADOWSKY PASS     0.2 s
+ENGINEDIALS PASS     0.2 s
+ENGUNITS-SELFTEST PASS     2.0 s
+FLEET     PASS     1.1 s
+PROPFIT   PASS     1.1 s
+ROCKDARK  PASS     3.6 s
+PERFBENCH PASS     0.7 s
+ROUTES    PASS     0.6 s
+ELEC      PASS     1.5 s
+== line 17 start 19:07:03: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,REFLOCK,IMPHOLD
+   line 17 exit 0 19:07:03
+GATE BOOT: PASS
+GATE REFLOCK: PASS
+GATE IMPHOLD: PASS
+BOOT      PASS     0.0 s
+REFLOCK   PASS     0.0 s
+IMPHOLD   PASS     0.1 s
+== line 18 start 19:07:03: for n in 123 9 53 21; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 18 exit 0 19:27:47
+## DERIVED list:123
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:9
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:53
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:21
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30f-W9, 19:27:47)
+TOUR PASS       1 PASS;
+GDSLICE PASS       1 PASS;
+EDITFASTEQ PASS       4 PASS;
+DMGUPLOAD PASS       3 PASS;
+ENGUNITS PASS       1 PASS;
+TREECRASH FAIL       2 FAIL;      1 PASS;
+DMGOCCUPANT PASS       1 PASS;
+TREEWALK PASS       1 PASS;
+DMGSKIN PASS       1 PASS;
+DMGFABRIC PASS       1 PASS;
+DMGMEMBERS PASS       1 PASS;
+TERRAINMATCH FAIL       1 FAIL;
+CONTACT FAIL       1 FAIL;
+TANKMOUNT PASS       1 PASS;
+TURNPAD PASS       1 PASS;
+MONOWHEEL PASS       1 PASS;
+APHONEST PASS       1 PASS;
+HANDLE PASS       1 PASS;
+CABINLAMP PASS       1 PASS;
+OBSTACLE PASS       1 PASS;
+PICKHOVER PASS       1 PASS;
+FINALCLEAR PASS       1 PASS;
+AIDS PASS       1 PASS;
+MUDLADDER PASS       1 PASS;
+CTXRESTORE PASS       1 PASS;
+LIVERY PASS       1 PASS;
+SIMWORKER-START PASS       1 PASS;
+BATTPLACE PASS       1 PASS;
+DESIGN PASS       1 PASS;
+RWYKIT PASS       1 PASS;
+STRIPSURF PASS       1 PASS;
+TREES PASS       1 PASS;
+PARKING PASS       1 PASS;
+RWYLIGHTS PASS       1 PASS;
+DERELICT PASS       1 PASS;
+ROCKDARK PASS       1 PASS;
+ENGUNITS-SELFTEST PASS       1 PASS;
+PROPFIT PASS       1 PASS;
+ELEC PASS       1 PASS;
+FLEET PASS       1 PASS;
+PERFBENCH PASS       1 PASS;
+PROPS PASS       1 PASS;
+ROUTES PASS       1 PASS;
+ENGINEDIALS PASS       1 PASS;
+NAV PASS       1 PASS;
+SHADOWSKY PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+BOOT PASS       1 PASS;
+REFLOCK PASS       1 PASS;
+IMPHOLD PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:123 PASS
+list:9 PASS
+list:53 PASS
+list:21 PASS
+REDS C30F W 9 DONE 19:27:47: PASS 47 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
