@@ -17595,7 +17595,7 @@
     }
     // PREM-S2: a flight walked away from (the shed door mid-flight) still flew its time - the clock, nothing moves
     if (!inGarage && started && flSlot && !flEnded) playerFlightEnd('abandoned');
-    inGarage = true; started = false; running = true;
+    inGarage = true; started = false; running = true; if (typeof window !== 'undefined') window.FLYDIY_FLIGHT_SEEN = false;   // (WS-866: the shed - house_tarr.js tarrPace all at once)
     { const cs = $('ctlStrip'); if (cs) cs.hidden = true; }   // CONTROLS-STRIP: the shed has no hands on the controls
     try { fsGarage(); } catch (e) {}   // G2400 (FREIGHT-STRAP): the shed weighs the build (its rigs); the load drawn on the stand
     // THE MODE FOLLOWS THE GARAGE, not the editor's boot (G86). It hung off
@@ -19466,6 +19466,7 @@
   function tripPhase(t, part, done) {
     const plan = tripPlan(part);
     if (!plan.length) { for (const s of TRIP_STEPS) if (s.part === part) tripRun(s, t); done(); return; }
+    if (typeof window !== 'undefined') window.FLYDIY_FLIGHT_SEEN = false;   // WS-866: a screen is up - the town's page draws all at once again (house_tarr.js tarrPace)
     const world = part === 'world';
     holdRender = typeof renderer.compileAsync === 'function';   // the harness renders nothing anyway
     rollHold = true;                   // G690: no step, no pilot, no director until the screen lifts
@@ -23389,6 +23390,7 @@
     rollShotUi(false);                   // G1370: the verbs come back as the reveal hands over
     labCoverBudget();                    // (?coverbudget=K, the lab's: the cover layers' work a frame, set once - AFTER the hand-back: GATE UILAYER U5)
     if (window.FLIGHT_REC && window.FLIGHT_REC.reveal) window.FLIGHT_REC.reveal('the flight');   // G1996: marked with or without a screen
+    window.FLYDIY_FLIGHT_SEEN = true;   // WS-866: the player sees the flight - the town's page draws one a frame from here (house_tarr.js tarrPace)
     if (window.GFX && window.GFX.hw) window.GFX.hw.reveal();   // G1995: the step-down's measuring starts from the hand-over
     flShedBox = worldShedBox();
     flReveal = 0;

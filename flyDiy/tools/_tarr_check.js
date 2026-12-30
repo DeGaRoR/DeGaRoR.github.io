@@ -403,7 +403,7 @@ const gate6 = (async () => {
   check(/return packOff\(px, okA, okN\.map\(\(\[, p\]\) => p\)\)\.then\(D => finish\(D, okA, okN, mA, mN, src\)\);/.test(HT) && /\[\?&\]tarrw=0/.test(HT) &&
         /typeof Worker === 'undefined' \|\| typeof OffscreenCanvas === 'undefined' \|\|\s*typeof createImageBitmap !== 'function'/.test(HT) && /if \(off\) return Promise\.resolve\(local\(\)\);/.test(HT) &&
         /x\.naturalWidth > 0 && x\.naturalWidth <= px && x\.naturalHeight <= px/.test(HT) && /fetch\(x\.src\)\.then\(r => \{ if \(!r\.ok\) throw new Error\(r\.status\); return r\.blob\(\); \}\)\.catch\(\(\) => here\(x\)\) : here\(x\)/.test(HT) &&
-        /const here = x => new Promise\(r => setTimeout\(\(\) => \{ const t = now\(\); r\(pd\(x\)\);/.test(HT) && HT.indexOf('new Blob([PACK_WORKER_SRC()]') > 0 &&
+        /const here = x => new Promise\(r => tarrPace\(\(\) => \{ const t = now\(\); r\(pd\(x\)\);/.test(HT) && HT.indexOf('new Blob([PACK_WORKER_SRC()]') > 0 &&
         /stats\.workerErr = String\(err && err\.message\); return local\(\);/.test(HT) && /\[\?&\]tarrcheck=1/.test(HT) && (HT.match(/getImageData/g) || []).length === 1,
     '6g the host: build() packs through packOff - the worker (its source the two functions\' text) when the page has Worker + OffscreenCanvas + createImageBitmap; a map at most the layer\'s size as its file, one the layer shrinks (or a canvas, or a failed fetch) drawn on the page a task each; the page on ?tarrw=0, without them or on any failure; ?tarrcheck=1; one getImageData in the file');
 })();
