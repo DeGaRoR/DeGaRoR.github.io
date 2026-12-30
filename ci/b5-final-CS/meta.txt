@@ -1,0 +1,10 @@
+job b5-final-CS
+ref a94c29caeffcdd430ccfb348b88eff11185ca67a -> a94c29caeffcdd430ccfb348b88eff11185ca67a
+start 2026-12-30T17:53:00Z
+nproc 4
+build 0
+cwd /workspace/wt-job-b5-final-CS
+cmd:
+cp /tmp/claude-0/s/347597138356/scratchpad/q/qa_b5-final-CS ci/b5-final-CS/commands.txt; cp /tmp/claude-0/s/347597138356/scratchpad/cs_run.sh ci/b5-final-CS/cs_run.sh; ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed; NO build (the built final, its built files committed)" | tee ../ci/b5-final-CS/long_copy.txt ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD b5-final-CS "3-hour copy, CLOUDSOFT starting"
+( cd flyDiy && bash /tmp/claude-0/s/347597138356/scratchpad/cs_run.sh ../ci/b5-final-CS ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD b5-final-CS "after CLOUDSOFT"
+HEADCHECK git rev-parse HEAD = a94c29caeffcdd430ccfb348b88eff11185ca67a = the job's ref a94c29caeffcdd430ccfb348b88eff11185ca67a
