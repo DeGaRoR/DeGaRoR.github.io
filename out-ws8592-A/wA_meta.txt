@@ -1,0 +1,7 @@
+ws8592-WA (A0 REDS), WORKER-10, its own container, BESIDE tgp-1 side A (A0: NOW; GDSLICE and BOOT read virtual clocks, so no verdict comes from the load; tgp-1 probe protected from the OOM killer, oom_score_adj -500)
+SHA 9bb85765e84e8e968b3c220894587ce0bc1b5d30 (want 9bb85765e84e8e968b3c220894587ce0bc1b5d30)
+UTC start 2026-12-30T05:10:20Z
+UTC end running
+nproc 4
+command, from the repo root: bash ci/ws8592/run.sh A "$PWD/out-ws8592-A"  (run.sh and ci/cr2/ws8592-WA.txt exactly as committed)
+exit 
