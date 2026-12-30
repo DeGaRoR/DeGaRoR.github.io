@@ -2,3 +2,5 @@ cand-4-WP (WORKER-5) - ref claude/ready/treefade-1 = 572b586bf7517288ebe2042ba25
 11:55:43 ANCESTOR ok: 7e43db8a23 is an ancestor of 572b586bf7517288ebe2042ba252a287198671d3
 11:56:31 BUILD exit 0
 11:56:31 3-hour copy: 1 line(s) with 10800_000
+11:56:34 == 1 PROGRAMS start
+11:56:39    1 PROGRAMS exit 0: GATE PROGRAMS: PASS
