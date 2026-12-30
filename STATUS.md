@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 21:19Z
+# WORKER-2 status, 2026-12-30 22:14Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1439,6 +1439,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   W2 IDLE
 - 21:17 A0: Pilot wheelloop-3 (88f2175bb on 436de595a; 8c23bbe1d5 an ancestor: checked) STARTED; wheelloop-1/-2 NOT run (as told)
 - 21:19 DONE Pilot wheelloop-3 (88f2175bb): CHECK 2/2, build 0, PROBE exit 0 ('DONE probe'), wall 81 s; probe.txt (C172 and Cub x swirl live/new, every row t/V/hdg/yaw/fin yaw/wheels sum/per wheel Fn slip Fside M) + summary pushed on claude/ci-results-pilot-wheelloop-3. W2 IDLE
+- 22:14 A0: Pilot yawgrow-1 (2790f2dd4 on 436de595a; 8c23bbe1d5 an ancestor: checked) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
