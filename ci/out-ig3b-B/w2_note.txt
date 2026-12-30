@@ -1,1 +1,6 @@
 -- WORKER-2: HEAD fe28f9c109b3cc0171082ede61bb311402308263 (checked = fe28f9c109b3cc0171082ede61bb311402308263); run from the repo root in fresh env -i shells; passes: 1; end 2026-12-30T08:32:27Z; OOM kills: 0
+-- WORKER-2 reading (ig3b-WB): both FAIL by their own GATE lines, and the same way: the page (index.html?gfx=potato, SwiftShader - no GPU here)
+   booted (76 s / 117 s), Go pressed, the loading cover then sat on "laying out the world: patch ground: its fields" until page_rig's 150 s limit
+   on one page call: "Error: page_rig: a page call took over 150 s" (TREESHEETS row P0; IMPSHARE). TREESHEETS' source rows T1-T6 all ok.
+   This is the first page run on this worker that loads the world this way, so I cannot say if it is this slow software GPU/CPU or a stall
+   in the tree: read with care, a GPU box run settles it. PLAYWRIGHT_BROWSERS_PATH was set this time (Chromium found and launched).
