@@ -26,3 +26,11 @@ PROGRAMS  PASS     3.6 s
 GATE PREMISES: PASS
 PREMISES  PASS    68.5 s
 == line 9 start 08:11:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATER
+   line 9 exit 0 08:11:42
+GATE WATER: PASS
+WATER     PASS     6.7 s
+== line 10 start 08:11:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SUNHZ
+   line 10 exit 0 08:11:49
+GATE SUNHZ: PASS
+SUNHZ     PASS     7.5 s
+== line 11 start 08:11:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
