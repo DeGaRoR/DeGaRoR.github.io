@@ -306,6 +306,309 @@
    },
    "pageErrors": [],
    "s": 780
+  },
+  "cut0": {
+   "shots": [
+    {
+     "name": "g0",
+     "file": "cut0_g0.png",
+     "info": {
+      "w": 960,
+      "h": 540,
+      "frame": 21811,
+      "mean": 99.38,
+      "sd": 67.65,
+      "bgShare": 0,
+      "blank": false,
+      "topMean": 169.11,
+      "botMean": 45.21,
+      "eye": [
+       -152.14,
+       34.23,
+       618.15
+      ],
+      "fov": 46
+     }
+    },
+    {
+     "name": "h0",
+     "file": "cut0_h0.png",
+     "info": {
+      "w": 960,
+      "h": 540,
+      "frame": 22476,
+      "mean": 79.98,
+      "sd": 63.88,
+      "bgShare": 0,
+      "blank": false,
+      "topMean": 189.59,
+      "botMean": 45.34,
+      "eye": [
+       -152.14,
+       71.73,
+       618.15
+      ],
+      "fov": 46
+     }
+    },
+    {
+     "name": "g1",
+     "file": "cut0_g1.png",
+     "info": {
+      "w": 960,
+      "h": 540,
+      "frame": 23122,
+      "mean": 111.96,
+      "sd": 75.17,
+      "bgShare": 0,
+      "blank": false,
+      "topMean": 179.43,
+      "botMean": 43.94,
+      "eye": [
+       -152.14,
+       34.23,
+       618.15
+      ],
+      "fov": 46
+     }
+    },
+    {
+     "name": "h1",
+     "file": "cut0_h1.png",
+     "info": {
+      "w": 960,
+      "h": 540,
+      "frame": 23806,
+      "mean": 90.52,
+      "sd": 67.04,
+      "bgShare": 0,
+      "blank": false,
+      "topMean": 200.65,
+      "botMean": 56.41,
+      "eye": [
+       -152.14,
+       71.73,
+       618.15
+      ],
+      "fov": 46
+     }
+    },
+    {
+     "name": "g2",
+     "file": "cut0_g2.png",
+     "info": {
+      "w": 960,
+      "h": 540,
+      "frame": 24471,
+      "mean": 91.45,
+      "sd": 71.21,
+      "bgShare": 0,
+      "blank": false,
+      "topMean": 154.85,
+      "botMean": 51.9,
+      "eye": [
+       -152.14,
+       34.23,
+       618.15
+      ],
+      "fov": 46
+     }
+    },
+    {
+     "name": "h2",
+     "file": "cut0_h2.png",
+     "info": {
+      "w": 960,
+      "h": 540,
+      "frame": 25155,
+      "mean": 111.88,
+      "sd": 71.25,
+      "bgShare": 0,
+      "blank": false,
+      "topMean": 197.71,
+      "botMean": 133.17,
+      "eye": [
+       -152.14,
+       71.73,
+       618.15
+      ],
+      "fov": 46
+     }
+    },
+    {
+     "name": "g3",
+     "file": "cut0_g3.png",
+     "info": {
+      "w": 960,
+      "h": 540,
+      "frame": 25820,
+      "mean": 117.28,
+      "sd": 83.89,
+      "bgShare": 0,
+      "blank": false,
+      "topMean": 186.57,
+      "botMean": 107.44,
+      "eye": [
+       -152.14,
+       34.23,
+       618.15
+      ],
+      "fov": 46
+     }
+    },
+    {
+     "name": "h3",
+     "file": "cut0_h3.png",
+     "info": {
+      "w": 960,
+      "h": 540,
+      "frame": 26466,
+      "mean": 114.66,
+      "sd": 75.48,
+      "bgShare": 0,
+      "blank": false,
+      "topMean": 224.07,
+      "botMean": 63.83,
+      "eye": [
+       -152.14,
+       71.73,
+       618.15
+      ],
+      "fov": 46
+     }
+    }
+   ],
+   "sheets": [
+    "[230511.8,\"prog\",null,{\"n\":209,\"id\":208,\"name\":\"\",\"type\":\"ShaderMaterial\",\"own\":\"forest / impostor bake / sheet statistics (reduce)\",\"mat\":\"<ShaderMaterial>\",\"obj\":\"Mesh\",\"key\":\"1ddbd453\",\"fp\":\"bf3cb592746b6fe3\",\"vs\":1628,\"fs\":2644,\"ctx\":\"render\",\"step\":\"rollout:town\",\"rt\":\"rt 64x64\",\"ks\":\"5,44,high",
+    "[230614.8,\"prog\",null,{\"n\":210,\"id\":209,\"name\":\"\",\"type\":\"ShaderMaterial\",\"own\":\"forest / impostor bake / normals\",\"mat\":\"<ShaderMaterial>\",\"obj\":\"Mesh\",\"key\":\"b9acee30\",\"fp\":\"bac9fe61af1700b2\",\"vs\":1756,\"fs\":2284,\"ctx\":\"render\",\"step\":\"rollout:town\",\"rt\":\"rt 512x512\",\"ks\":\"45,46,highp,srgb-linear,f",
+    "[232404.3,\"prog\",null,{\"n\":211,\"id\":210,\"name\":\"\",\"type\":\"ShaderMaterial\",\"own\":\"forest / impostor bake / normals\",\"mat\":\"<ShaderMaterial>\",\"obj\":\"Mesh\",\"key\":\"65ea177b\",\"fp\":\"63235466359e4da9\",\"vs\":1777,\"fs\":2305,\"ctx\":\"render\",\"step\":\"rollout:town\",\"rt\":\"rt 512x512\",\"ks\":\"45,46,highp,srgb-linear,f",
+    "[345928.8,\"tree\",null,\"impostor sheet L10 spruce_tree.glb|Spruce_LOD0 rungs GOOD cover 14.114 % mean 83.6 bake 2.1 ms read 113426.0 ms try 0\"]",
+    "[345932.9,\"tree\",null,\"impostor sheet L11 spruce_tree.glb|Spruce_LOD0 snag GOOD cover 2.785 % mean 70.2 bake 5.3 ms read 113428.5 ms try 0\"]",
+    "[345933.4,\"tree\",null,\"impostor sheet L12 pine_georgeous.glb|Pine01_LOD0 rungs GOOD cover 2.379 % mean 74.7 bake 2.3 ms read 113422.8 ms try 0\"]",
+    "[345933.7,\"tree\",null,\"impostor sheet L13 pine_georgeous.glb|Pine01_LOD0 snag GOOD cover 1.563 % mean 86.5 bake 2.7 ms read 113420.5 ms try 0\"]",
+    "[345935,\"tree\",null,\"impostor sheet L14 pine_evolveduk.glb|Tree_0 rungs GOOD cover 3.629 % mean 90.1 bake 6.7 ms read 113417.5 ms try 0\"]",
+    "[345936.3,\"tree\",null,\"impostor sheet L15 pine_evolveduk.glb|Tree_0 snag GOOD cover 2.375 % mean 86.7 bake 2.0 ms read 113414.3 ms try 0\"]",
+    "[345937.5,\"tree\",null,\"impostor sheet L16 birch|Birch1_20 rungs GOOD cover 17.095 % mean 48.2 bake 9.1 ms read 113408.8 ms try 0\"]",
+    "[345938.6,\"tree\",null,\"impostor sheet L17 birch|Birch1_20 snag GOOD cover 1.366 % mean 55.5 bake 1.5 ms read 113404.6 ms try 0\"]",
+    "[345941,\"tree\",null,\"impostor sheet L18 birch|Birch2_21 rungs GOOD cover 16.470 % mean 47.6 bake 3.5 ms read 113404.6 ms try 0\"]",
+    "[345945.5,\"tree\",null,\"impostor sheet L19 birch|Birch2_21 snag GOOD cover 1.063 % mean 58.5 bake 1.8 ms read 113406.1 ms try 0\"]",
+    "[345946.4,\"tree\",null,\"impostor sheet L20 birch|Birch3_26 rungs GOOD cover 16.031 % mean 47.5 bake 2.6 ms read 113404.6 ms try 0\"]",
+    "[345947.5,\"tree\",null,\"impostor sheet L21 birch|Birch3_26 snag GOOD cover 1.670 % mean 20.0 bake 1.6 ms read 113403.8 ms try 0\"]",
+    "[345948.7,\"tree\",null,\"impostor sheet L22 oak|Oak_25 rungs GOOD cover 22.604 % mean 57.1 bake 2.7 ms read 113402.5 ms try 0\"]",
+    "[345950.6,\"tree\",null,\"impostor sheet L23 oak|Oak_25 snag GOOD cover 6.789 % mean 27.9 bake 1.3 ms read 113402.6 ms try 0\"]",
+    "[345953.4,\"tree\",null,\"impostor sheet L24 ash|AshTree_1 rungs GOOD cover 20.399 % mean 76.3 bake 2.6 ms read 113403.3 ms try 0\"]",
+    "[345954.4,\"tree\",null,\"impostor sheet L25 ash|AshTree_1 snag GOOD cover 2.055 % mean 73.2 bake 1.4 ms read 113402.3 ms try 0\"]",
+    "[345963.5,\"tree\",null,\"impostor sheet L26 dead_conifer|Coniferous Dead Tree_13 rungs GOOD cover 2.418 % mean 45.9 bake 1.5 ms read 113410.0 ms try 0\"]",
+    "[346001.7,\"tree\",null,\"impostor sheet L28 dead_conifer|Coniferous Dead Tree 2_14 rungs GOOD cover 3.513 % mean 51.2 bake 1.4 ms read 113446.3 ms try 0\"]",
+    "[346017,\"tree\",null,\"impostor sheet L30 dead_deciduous|DeciduousDead1_29 rungs GOOD cover 6.545 % mean 41.5 bake 2380.9 ms read 111087.3 ms try 0\"]",
+    "[346021.3,\"tree\",null,\"impostor sheet L32 dead_deciduous|DeciduousDead2_28 rungs GOOD cover 0.987 % mean 24.7 bake 2429.1 ms read 108655.9 ms try 0\"]",
+    "[346176.1,\"tree\",null,\"impostor sheet L34 pine_lampi.glb|bark04_0 rungs GOOD cover 7.147 % mean 87.3 bake 47.4 ms read 108763.8 ms try 0\"]",
+    "[346178.5,\"tree\",null,\"impostor sheet L35 pine_lampi.glb|bark04_0 snag GOOD cover 1.035 % mean 81.7 bake 2203.0 ms read 106562.7 ms try 0\"]",
+    "[346178.9,\"tree\",null,\"impostor sheet L0 cedar_tree.glb|Cedar_LOD0 rungs GOOD cover 22.819 % mean 60.0 bake 2457.5 ms read 115668.3 ms try 0\"]",
+    "[346180.1,\"tree\",null,\"impostor sheet L1 cedar_tree.glb|Cedar_LOD0 snag GOOD cover 4.946 % mean 66.2 bake 6.9 ms read 113722.6 ms try 0\"]",
+    "[346182.7,\"tree\",null,\"impostor sheet L2 fir_tree_georgeous.glb|Fir01_LOD0 rungs GOOD cover 18.914 % mean 90.7 bake 6.8 ms read 113722.4 ms try 0\"]",
+    "[346183.6,\"tree\",null,\"impostor sheet L3 fir_tree_georgeous.glb|Fir01_LOD0 snag GOOD cover 4.528 % mean 63.8 bake 6.6 ms read 113714.3 ms try 0\"]",
+    "[346184.1,\"tree\",null,\"impostor sheet L4 larch_tree.glb|Larch_LOD0 rungs GOOD cover 14.983 % mean 82.6 bake 6.4 ms read 113706.7 ms try 0\"]",
+    "[346184.6,\"tree\",null,\"impostor sheet L5 larch_tree.glb|Larch_LOD0 snag GOOD cover 2.993 % mean 103.4 bake 1.9 ms read 113705.1 ms try 0\"]",
+    "[346184.9,\"tree\",null,\"impostor sheet L6 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree rungs GOOD cover 18.370 % mean 55.7 bake 7.0 ms read 113698.5 ms try 0\"]",
+    "[346185.7,\"tree\",null,\"impostor sheet L7 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree snag GOOD cover 3.650 % mean 25.1 bake 5.7 ms read 113697.2 ms try 0\"]",
+    "[346186.3,\"tree\",null,\"impostor sheet L8 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 rungs GOOD cover 15.816 % mean 56.1 bake 2.3 ms read 113691.4 ms try 0\"]",
+    "[346189.5,\"tree\",null,\"impostor sheet L9 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 snag GOOD cover 2.888 % mean 24.6 bake 5.3 ms read 113692.8 ms try 0\"]",
+    "[346189.7,\"tree\",null,\"impostor atlas settled #1: 32 layers (of 32 held, 36 series, 512 px), 32 sheets judged, bake 9619 ms in all, 0 retries, 0 held, 0 given up\"]",
+    "[346766.3,\"prog\",null,{\"n\":246,\"id\":245,\"name\":\"\",\"type\":\"MeshStandardMaterial\",\"own\":\"forest / impostors / cards\",\"mat\":\"<MeshStandardMaterial>\",\"obj\":null,\"key\":\"60bba257\",\"fp\":\"d1e4893c8020da35\",\"vs\":21845,\"fs\":102917,\"ctx\":\"compile\",\"step\":\"rollout:upload\",\"rt\":\"rt 240x540\",\"ks\":\"physical,STANDA",
+    "[346879.7,\"prog\",null,{\"n\":251,\"id\":250,\"name\":\"\",\"type\":\"MeshDepthMaterial\",\"own\":\"forest / impostors / shadow depth\",\"mat\":\"<MeshDepthMaterial>\",\"obj\":null,\"key\":\"681d35ad\",\"fp\":\"b680b7259ffb5518\",\"vs\":15809,\"fs\":13522,\"ctx\":\"compile\",\"step\":\"rollout:worldCompile\",\"rt\":\"rt 2048x2048\",\"ks\":\"depth,h",
+    "[346880.2,\"prog\",null,{\"n\":252,\"id\":251,\"name\":\"\",\"type\":\"MeshDepthMaterial\",\"own\":\"forest / impostors / shadow depth\",\"mat\":\"<MeshDepthMaterial>\",\"obj\":null,\"key\":\"faf0ba5f\",\"fp\":\"b680b725a43c0b9d\",\"vs\":15809,\"fs\":13504,\"ctx\":\"compile\",\"step\":\"rollout:worldCompile\",\"rt\":\"rt 2048x2048\",\"ks\":\"depth,h",
+    "[401957.4,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",16,2744306,244560,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,866304,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",12,818824,18538,0],[\"rt 960x540\",\"terrain / premises pa",
+    "[411287.4,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492893964,\"buffers\":610021302,\"targets\":265389232},\"peak\":1368304498,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":801906482,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[412475.8,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",19,2805020,246658,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,866304,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",13,819012,18541,0],[\"rt 960x540\",\"terrain / premises pa",
+    "[421832.6,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492893964,\"buffers\":610654548,\"targets\":265389232},\"peak\":1368937744,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":799720576,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[423040.2,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",21,2815270,247016,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,866304,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",14,820771,18563,0],[\"rt 960x540\",\"terrain / premises pa",
+    "[431417.4,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492893964,\"buffers\":611266188,\"targets\":265389232},\"peak\":1369549384,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":799181374,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[433826.9,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",22,2818330,247122,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,866304,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",14,820771,18563,0],[\"rt 960x540\",\"terrain / premises pa",
+    "[441903.2,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492893964,\"buffers\":611459492,\"targets\":265389232},\"peak\":1369742688,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":799123062,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[444329.5,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",23,2821786,247241,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,866304,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",14,820771,18563,0],[\"rt 960x540\",\"terrain / premises pa",
+    "[451280.6,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492893964,\"buffers\":611957028,\"targets\":265389232},\"peak\":1370240224,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":799318994,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[454899.9,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",25,2839714,247852,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,866304,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",14,820771,18563,0],[\"rt 960x540\",\"terrain / premises pa",
+    "[462110.7,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492895296,\"buffers\":615314180,\"targets\":265389232},\"peak\":1373598708,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":801508010,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[465525.5,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",34,2912612,256582,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",11,861696,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",20,827705,18652,0],[\"rt 960x540\",\"terrain / premises p",
+    "[471419.7,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492895296,\"buffers\":615314180,\"targets\":265389232},\"peak\":1373598708,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":776719790,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[476122.5,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",34,2912612,256582,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",11,861696,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",20,827705,18652,0],[\"rt 960x540\",\"terrain / premises p",
+    "[480602.5,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492895296,\"buffers\":615314180,\"targets\":265389232},\"peak\":1373598708,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":776719790,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[486242.4,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",34,2912612,256582,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",11,861696,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",20,827705,18652,0],[\"rt 960x540\",\"terrain / premises p",
+    "[491218.7,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492895296,\"buffers\":615314180,\"targets\":265389232},\"peak\":1373598708,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":776719790,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[497238.6,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",34,2912612,256582,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",11,861696,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",20,827705,18652,0],[\"rt 960x540\",\"terrain / premises p",
+    "[502071.6,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492895296,\"buffers\":615314180,\"targets\":265389232},\"peak\":1373598708,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":776719790,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[507782.3,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",34,2912612,256582,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",11,861696,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",20,827705,18652,0],[\"rt 960x540\",\"terrain / premises p",
+    "[511346.7,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492895296,\"buffers\":615314180,\"targets\":265389232},\"peak\":1373598708,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":776719790,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[518372.8,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",34,2912612,256582,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",11,861696,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",20,827705,18652,0],[\"rt 960x540\",\"terrain / premises p",
+    "[521778.5,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492895296,\"buffers\":615602260,\"targets\":265389232},\"peak\":1373886788,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":776993466,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[528909.7,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",34,2912612,256582,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",11,861696,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",20,827705,18652,0],[\"rt 960x540\",\"terrain / premises p",
+    "[531250.3,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492895296,\"buffers\":615602260,\"targets\":265389232},\"peak\":1373886788,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":776993466,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[539165.1,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",11,1956822,220128,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,792576,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",7,403820,11119,0],[\"rt 960x540\",\"terrain / premises pat",
+    "[541114.9,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":618476418,\"targets\":265389232},\"peak\":1376788146,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":765296830,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[549595.9,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",11,1956822,220128,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,792576,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",7,403820,11119,0],[\"rt 960x540\",\"terrain / premises pat",
+    "[551379.4,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":618476418,\"targets\":265389232},\"peak\":1376788146,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":765296830,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[559905.6,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":618476418,\"targets\":265389232},\"peak\":1376788146,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":765296830,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[559907.4,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",11,1956822,220128,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,792576,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",7,403820,11119,0],[\"rt 960x540\",\"terrain / premises pat",
+    "[570895.6,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":618476418,\"targets\":265389232},\"peak\":1376788146,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":765296830,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[569941.4,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",11,1956822,220128,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,792576,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",7,403820,11119,0],[\"rt 960x540\",\"terrain / premises pat",
+    "[581549.7,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":618476418,\"targets\":265389232},\"peak\":1376788146,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":765296830,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[580460.5,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",11,1956822,220128,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,792576,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",7,403820,11119,0],[\"rt 960x540\",\"terrain / premises pat",
+    "[591375.7,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":618476418,\"targets\":265389232},\"peak\":1376788146,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":765296830,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[591378.9,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",11,1956822,220128,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,792576,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",7,403820,11119,0],[\"rt 960x540\",\"terrain / premises pat",
+    "[601247.3,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":618476418,\"targets\":265389232},\"peak\":1376788146,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":765296830,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[602373.9,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",11,1956822,220128,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",8,792576,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",7,403820,11119,0],[\"rt 960x540\",\"terrain / premises pat",
+    "[610669.1,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":619027138,\"targets\":265389232},\"peak\":1377338866,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":765847550,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[612397.1,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,794880,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",4,378099,10810,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[619965.8,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":619027138,\"targets\":265389232},\"peak\":1377338866,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":711349724,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[622873.2,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,794880,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",4,378099,10810,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[631398.5,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":619027138,\"targets\":265389232},\"peak\":1377338866,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":711349724,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[633365.5,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,794880,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",4,378099,10810,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[641184.2,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":619027138,\"targets\":265389232},\"peak\":1377338866,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":711349724,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[644237.4,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,794880,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",4,378099,10810,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[651528.8,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":619439218,\"targets\":265389232},\"peak\":1377750946,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":711741200,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[654775.5,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,794880,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",4,378099,10810,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[661207.9,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":619439218,\"targets\":265389232},\"peak\":1377750946,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":711741200,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[665542.4,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,794880,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",4,378099,10810,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[671863.4,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":619553458,\"targets\":265389232},\"peak\":1377865186,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":711849728,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[676089.8,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,794880,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",4,378099,10810,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[681308.9,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":620937430,\"targets\":265389232},\"peak\":1379249158,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":713233700,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[687025.2,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,822528,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",3,373620,10755,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[690056.2,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":622331136,\"targets\":265389232},\"peak\":1380642864,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":712400724,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[697676.9,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,822528,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",3,373620,10755,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[700745.6,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":622331136,\"targets\":265389232},\"peak\":1380642864,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":712400724,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[707891.8,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,822528,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",3,373620,10755,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[711007.5,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":622679856,\"targets\":265389232},\"peak\":1380991584,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":712732008,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[718700.4,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,822528,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",3,373620,10755,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[721378.1,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":622679856,\"targets\":265389232},\"peak\":1380991584,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":712732008,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[729383.2,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,822528,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",3,373620,10755,0],[\"rt 960x540\",\"terrain / premises patc",
+    "[731247,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":622679856,\"targets\":265389232},\"peak\":1380991584,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":712732008,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage /",
+    "[740519.9,\"gpumem\",null,{\"reason\":\"interval\",\"live\":{\"textures\":492922496,\"buffers\":622824496,\"targets\":265389232},\"peak\":1381136224,\"owners\":{\"garage / floor contact shadow / furniture print quad\":4194444,\"unowned\":712869416,\"garage / shed / dark steel\":278352,\"garage / shed / steel\":205920,\"garage",
+    "[739737.6,\"census\",null,{\"main\":[[\"rt 960x540\",\"pavement / runways and aprons / surface\",3,1847622,205646,4297],[\"rt 960x540\",\"terrain / island ground / outer ring\",4,822528,0,0],[\"rt 960x540\",\"pavement / runways and aprons / depth under them\",3,373620,10755,0],[\"rt 960x540\",\"terrain / premises patc"
+   ],
+   "hits": {
+    "_iCut = _bk ? max(uICut, uBarkCu": 1
+   },
+   "errors": [],
+   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "aa": {
+    "tier": "msaa4",
+    "able": true,
+    "ss": 1,
+    "scale": 1,
+    "floor": 0,
+    "drawScale": 1,
+    "auto": false,
+    "dither": 1,
+    "samples": 0,
+    "real": 0,
+    "cover": null,
+    "maxSamples": 4,
+    "depth": "reversed float",
+    "buf": "960x540"
+   },
+   "pageErrors": [],
+   "s": 750
   }
  }
 }
