@@ -1,3 +1,5 @@
 ig3-WN HEAD 607b293293fe956377a0ee3391b82d7aa3bb994b start 2026-12-30T07:49:33Z
 == line 1 start 07:49:35: node --check src/viewer/render_world.js && node --check src/viewer/imp_hold.js && node --check tools/_imphold_check.js && node --check tools/perf/impfill_probe.js && echo "CHECK ok"
    line 1 exit 0 07:49:35
+== line 2 start 07:49:37: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 07:49:40
