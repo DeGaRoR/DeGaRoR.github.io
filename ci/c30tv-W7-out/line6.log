@@ -1,0 +1,733 @@
+[run_gates] 1/12 jobs done · running MOUNTMATCH 30 s, MISSIONFEAS 14 s
+[run_gates] 1/12 jobs done · running MOUNTMATCH 60 s, MISSIONFEAS 44 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 74 s, HOTHIGH 6 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 104 s, HOTHIGH 36 s
+[run_gates] 2/12 jobs done · running MISSIONFEAS 134 s, HOTHIGH 66 s
+[run_gates] 3/12 jobs done · running MISSIONFEAS 164 s, FLATPOST 27 s
+[run_gates] 3/12 jobs done · running MISSIONFEAS 194 s, FLATPOST 57 s
+[run_gates] 3/12 jobs done · running MISSIONFEAS 224 s, FLATPOST 87 s
+[run_gates] 4/12 jobs done · running FLATPOST 118 s, ANGLEDLEG 13 s
+[run_gates] 4/12 jobs done · running FLATPOST 148 s, ANGLEDLEG 43 s
+=== FLATPOST ===
+ok   Cub, crash + 30 s on the ground: the flat loop after the break 8087ece669531784, the old rule 8087ece669531784; the damage the same (30 breaks, 4189 yields, 25 floors)
+  ok   Cub, crash: the post passes live after the impact (floors + ties + tethers 50) - the case the rule is for
+         (ms a step over the 30 s: 2.16 new, 4.52 old - one run each, not a measurement)
+  ok   Cub, drop + 30 s on the ground: the flat loop after the break 03cf54ef873980c6, the old rule 03cf54ef873980c6; the damage the same (0 breaks, 152 yields, 0 floors)
+         (Cub, drop: floors + ties + tethers 0 after the impact)
+         (ms a step over the 30 s: 1.91 new, 4.38 old - one run each, not a measurement)
+  ok   Cessna 172, crash + 30 s on the ground: the flat loop after the break b503c4bc41ef5b96, the old rule b503c4bc41ef5b96; the damage the same (54 breaks, 15315 yields, 16 floors)
+  ok   Cessna 172, crash: the post passes live after the impact (floors + ties + tethers 36) - the case the rule is for
+         (ms a step over the 30 s: 5.81 new, 12.29 old - one run each, not a measurement)
+  ok   Cessna 172, drop + 30 s on the ground: the flat loop after the break 69957dcb586da229, the old rule 69957dcb586da229; the damage the same (10 breaks, 288 yields, 0 floors)
+         (Cessna 172, drop: floors + ties + tethers 0 after the impact)
+         (ms a step over the 30 s: 7.01 new, 15.15 old - one run each, not a measurement)
+  ok   beamBreak hands the rest of its frame back to the old loop (bmFlat = false)
+  ok   the flat loop runs under the post passes; params.flatPost false is the old rule
+GATE FLATPOST: PASS
+[run_gates] 6/12 jobs done · running AUDIO 29 s, ROUGHWHEEL 18 s
+[run_gates] 6/12 jobs done · running AUDIO 59 s, ROUGHWHEEL 48 s
+[run_gates] 7/12 jobs done · running AUDIO 89 s, BENCH 9 s
+[run_gates] 7/12 jobs done · running AUDIO 119 s, BENCH 39 s
+[run_gates] 9/12 jobs done · running AUDIO 149 s, CONTACT 10 s
+[run_gates] 10/12 jobs done · running AUDIO 179 s, RPM 7 s
+[run_gates] 11/12 jobs done · running AUDIO 209 s
+=== AUDIO ===
+ok   STALL
+  ok   CEILING
+  ok   MENUMUSIC
+  ok   MIX
+  ok   NUMBERS
+  ok   CONTACTS
+  ok   BUDGET
+  ok   GESTURE
+  ok   SILENCE
+  ok   SETTINGS
+  ok   SOURCES
+  ok   WIRING
+  ok   MUSIC_CAT
+  ok   MUSIC_CTX
+  ok   MUSIC_SHUFFLE
+  ok   MUSIC_GAPS
+  ok   MUSIC_XFADE
+  ok   MUSIC_DUCK
+  ok   MUSIC_BUDGET
+  ok   MUSIC_CREDITS
+  ok   MUSIC_WIRING
+  ok   RADIO_STATIONS
+  ok   RADIO_PICKER
+  ok   RADIO_TALK
+  ok   RADIO_BUDGET
+  ok   RADIO_WIRING
+  ok   RADIO_CLIPS
+  ok   RADIO_LIVE
+  ok   RADIO_LINT
+  ok   RADIO_HORIZON
+  ok   RADIO_WX
+  ok   RADIO_XFADE
+  ok   VOICE_LICENCE
+  ok   AFMODEL
+  ok   AFVOICE
+  ok   AFALLOC
+  ok   AFFLOWN
+  ok   AFSOURCE
+  ok   CRASH
+  ok   SAMPLES
+  ok   INERT
+  ok   SP_CABIN
+  ok   SP_DOPPLER
+  ok   SP_ABSORB
+  ok   SP_XFADE
+  ok   SP_IR
+  ok   SP_GRAPH
+  ok   SP_BUDGET
+  ok   SP_CRAFT
+  ok   AMBPLACES
+  ok   AMBJOLENE
+  ok   AMBSMOOTH
+  ok   AMBAGL
+  ok   AMBLUFS
+  ok   AMBGESTURE
+  ok   AMBBUDGET
+  ok   AMBALLOC
+  ok   AMBMUFFLE
+  ok   AMBSAMPLES
+  ok   AMBWIRING
+  ok   AMBDRAWN
+  ok   AMBRECORD
+  ok   AMBINERT
+  ok   AMBEDITOR
+  ok   EMITHABITAT
+  ok   EMITRATE
+  ok   EMITAGL
+  ok   EMITOBJECTS
+  ok   EMITGESTURE
+  ok   EMITPLAY
+  ok   EMITBUDGET
+  ok   EMITALLOC
+  ok   EMITWIRING
+  ok   EMITSAMPLES
+  ok   ANIMAP
+  ok   ANIBLOW
+  ok   ANIELK
+  ok   ANILAND
+  ok   ANIGULL
+  ok   ANIMILL
+  ok   ANIPLAY
+  ok   ANIALLOC
+  ok   VOICE_CAT
+  ok   VOICE_PLAY
+  ok   VOICE_WIRING
+  ok   SHUTTER
+  info update(): heap +4968 B over 10 000 frames (0.50 B a frame), 0 GC in the window
+  info update(): 3.50 us mean, 152 us worst over 10 000 frames (node, two sources; budget 300 us)
+  info the INLINE solver (the Cub): 1096.2 B a frame - its wheelContacts() object at 30 Hz, not AUDIO's (the worker, on by default: 0)
+  info RADIO_HORIZON: repeat-free for 2.20 h (the worst of 12 runs: four weathers x three seeds, 22 Radio Jolene tracks, a break every 2), repeat rate over six hours 55 %
+  info wind (ext): 15 m/s -64.6 dB 1857 Hz | 30 m/s -47.8 dB 2539 Hz | 50 m/s -35.0 dB 3308 Hz | 70 m/s -26.6 dB 3987 Hz | 90 m/s -20.4 dB 4591 Hz
+  info the cabin at 50 m/s: open cockpit +15.0 dB over a closed cabin (interior wind)
+  info ground at 15 m/s (row dB): 0 -38.4, 1 -33.5, 2 -33.4, 3 -36.4, 5 -42.5, 6 -34.8, 7 -38.2; the closest pair 0/2 at 2.2 dB
+  info touchdown energy at severity 0.2 / 0.5 / 0.9: -49.7 / -43.7 / -38.1 dB
+  info airframe process(): every layer on 37.4 us per 128-frame block (1.40 % of real time), heap 0.02 B a block, 0 GC
+  info the Cub's firm landing (the real solver): mains touch at 0.58 s, severity 0.65 (sink -1.88 m/s)
+  info cub_firm_landing ext: peak 0.154, -36.8 dB rms, DC 3.5e-5
+  info cub_firm_landing int: peak 0.063, -46.1 dB rms, DC 7.2e-6
+  info cessna_paved_landing ext: peak 0.317, -35.0 dB rms, DC 2.8e-5
+  info cessna_paved_landing int: peak 0.131, -41.9 dB rms, DC 6.1e-6
+  info floats_water_landing ext: peak 0.454, -23.3 dB rms, DC 1.0e-5
+  info floats_water_landing int: peak 0.238, -29.3 dB rms, DC 8.4e-6
+  info the Cessna's stall (the real solver): the reed on at 11.06 s, alpha 0.229 rad, stall 0.304 (band from 0.229)
+  info cessna_stall ext: peak 0.047, -42.9 dB rms, DC -8.9e-8
+  info cessna_stall int: peak 0.034, -44.2 dB rms, DC -1.2e-7
+  info the airframe source in AUDIO.update: 0.03 B a steady frame, 0 GC, 0 params scheduled
+  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process): heap +6888 B over 10 000 frames (0.69 B a frame), 0 GC, 12.0 us a frame (with the test's own node shift), 7.9 params scheduled a frame
+  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process (TurboFan alone, --no-maglev)): heap +5208 B over 10 000 frames (0.52 B a frame), 0 GC, 14.2 us a frame (with the test's own node shift), 7.9 params scheduled a frame
+  info update() with the three sources + space.js, the roll-out shot's aeroplane rolling to and fro by the door at walking pace (a fresh process (THE ROLL-OUT SHOT: in the shed, rolling out of the door)): heap +176648 B over 10 000 frames (17.66 B a frame; the shed's own room mode, the same process: 7.39 B a frame), 0 GC, 10.7 us a frame (with the test's own node shift), 6.3 params scheduled a frame
+  info the ambience on gamer: peak 21.3 / 24 MB decoded, 6 / 6 beds at once, 62 fetches, 54 loops, 51 releases over 3 min
+  info the ambience on potato: peak 5.5 / 8 MB decoded, 3 / 3 beds at once, 49 fetches, 43 loops, 40 releases over 3 min
+  info the ambience in AUDIO.update: 4.90 B a moving frame (~1522 gains scheduled in the window), 0 GC; 0 params scheduled standing still
+  info the emitters over 2 h of walk (gamer): crow 114, eagle 16, gull 48, owl 8, loon 2, dog 4, door 4, pickup 0, creak 0, bell 0, whaleblow 0, orcablow 0, elk 0, bear 0, doe 0, thrush 5; at most 3 at once; the dog 4 in 1440 s of village by day
+  info the emitters on gamer: peak 7.46 / 8 MB decoded (one-shots), 5 releases in 7.5 min, procedural 0 KB
+  info the emitters on potato: peak 2.79 / 3 MB decoded (one-shots), 2 releases in 7.5 min, procedural 0 KB
+  info the emitters in AUDIO.update: 1.98 B a frame over the page without them (47 params, 9 calls in the window; their own after those: -1.94 B a frame), 0 GC
+  info the animals: the reader 1.9 us for 47 rows, 0.00 B a read over a loop doing nothing; the model with them 7.7 us a frame vs 2.3 us without (+5.4 us), 0.37 B a frame over the twin, 2 calls
+  info VOICE_CAT: 352 takes, 34.8 min, 12.15 MB of voice (aim 12 MB)
+  info the music's update(): heap +5096 B over 100 000 frames in the shed with a track playing (0.051 B a frame), 0 GC, 0.094 us a frame
+  info the radio's update() under a talk: heap +7176 B over 100 000 frames, 0 GC
+  info the radio's update() under a talk of TAKES: heap +5320 B over 100 000 frames, 0 GC
+  info engine at pitch 1.212: 70.00 -> 84.84 Hz (x1.2120)
+  info engine at pitch 0.85: 70.00 -> 59.50 Hz (x0.8500)
+  info prop at pitch 1.212: 70.00 -> 84.84 Hz (x1.2120)
+  info prop at pitch 0.85: 70.00 -> 59.50 Hz (x0.8500)
+  info the 60 m/s pass: the ring's doppler within 0.001 % of c/(c - v_r(te)), the delay within 0.07 ms
+  info club 30 x 25 x 7 m: RT60 500 Hz measured 3.12 s, Sabine 3.13 s
+  info club 30 x 25 x 7 m: RT60 1000 Hz measured 3.12 s, Sabine 3.22 s
+  info field 14 x 18 x 3.6 m: RT60 500 Hz measured 2.24 s, Sabine 2.15 s
+  info field 14 x 18 x 3.6 m: RT60 1000 Hz measured 2.28 s, Sabine 2.31 s
+  info a baked craft (the Cub's A-65): 5 loops of 0.85 s at 644 / 1472 / 1815 / 2078 / 2300 rpm; tiers 3 km engine-only, 200 m full, 8 km silent
+  info doppler across a 1 s block (50 m/s toward a still listener, 40 m off): x1.1692; vs the same flight with no block, before swung 11.29 %, now within 0.007 %
+  info the chase camera (riding along 40 m aside): before swung 2.18 %, now within 0.000 %; the travel time held within 2.82 ms
+  info cub (the user's)         prop 2116 / engine 2116 rpm, firing 70.5 Hz (4 cyl), BPF 70.5 Hz (2 blades), tip M 0.622
+  info jodel                    prop 2116 / engine 2116 rpm, firing 70.5 Hz (4 cyl), BPF 70.5 Hz (2 blades), tip M 0.596
+  info cessna (custom flat-4)   prop 2254 / engine 2254 rpm, firing 75.1 Hz (4 cyl), BPF 75.1 Hz (2 blades), tip M 0.661
+  info cessna metal (O-540)     prop 2254 / engine 2254 rpm, firing 75.1 Hz (4 cyl), BPF 75.1 Hz (2 blades), tip M 0.661
+  info cessna on floats         prop 2369 / engine 2369 rpm, firing 79.0 Hz (4 cyl), BPF 79.0 Hz (2 blades), tip M 0.751
+  info twin 582                 prop 2283 / engine 5981 rpm, firing 199.4 Hz (2 cyl, 2-stroke), BPF 76.1 Hz (2 blades), tip M 0.671 | prop 2283 / engine 5981 rpm, firing 199.4 Hz (2 cyl, 2-stroke), BPF 76.1 Hz (2 blades), tip M 0.671
+  ok   SELF-TEST the sources are byte-identical after 425 mutations (530f45bed1ce)
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+=== ANIMOTION ===
+bear: head swing per frame p50 0.43 p99 3.02 max 4.43 deg (limit 5) | turning off a gait 0 of 89995 frames | walking turn radius / length p1 0.46 p50 0.83 | on the spot 130 frames
+  elk: head swing per frame p50 0.34 p99 2.94 max 4.44 deg (limit 5) | turning off a gait 0 of 89995 frames | walking turn radius / length p1 0.54 p50 1.13 | on the spot 10261 frames
+  doe: head swing per frame p50 0.47 p99 3.00 max 4.07 deg (limit 5) | turning off a gait 0 of 89995 frames | walking turn radius / length p1 0.47 p50 1.03 | on the spot 4355 frames
+  $ R.tick for 15 land animals (all in reach, level 0 posed): median 0.296 ms, p99 0.715 ms per frame (19.8 us an animal), node, wall clock
+  H2 every transition the machine makes, from three points: the head's worst frame 4.58 deg (bear idle:Stand_Idle_01 -> toLie:Trans_Stand_to_Lying at 0.2, frame 15)
+  S orca (pod of 4, 6 min): leader surfacings 13, series 3,3,3,4 | members missed 0 | min up.y 0.82 | wake points (most at once) 43, points off a deep pod 0 | wakes.step median 0.003 ms p99 0.105 ms
+  S whale (pod of 2, 6 min): leader surfacings 8, series 3,4 | members missed 0 | min up.y 0.71 | wake points (most at once) 7, points off a deep pod 0 | wakes.step median 0.008 ms p99 0.055 ms
+  S7/S8 whale x8 over a 12 m shelf, 4 min: the closest to the bed -0.00 m above (bed less half its own beam), 7200 lists to the water, 12 capsules at most
+  S12 the guard: 12 capsules near, 0 hidden, 0 at 6 km
+  S9 orca: the trunk capsule centre y -0.49 z 0.42, r 0.50, half-length 1.63 m
+  S9 orca: a section z -2.87..-1.20, r 0.19, on bone joint3_04
+  S9 orca: a section z 2.05..3.37, r 0.46, on bone joint1_010
+  S9 whale: the trunk capsule centre y 0.72 z 1.25, r 1.35, half-length 4.90 m
+  S9 whale: a section z -8.45..-3.65, r 0.55, on bone joint7_06
+  S9 whale: a section z 6.15..10.29, r 0.96, on bone joint1_02
+  F1 elk x6 at 2 km: all shown, frozen on the ground; back in reach 6 stepped, 6 with a clip or moved
+  S10 the slick: r 2.76 m, k 0.80 at 3 s; 6 handed of 10
+  S11 the blow: mist, 28 droplet clouds, up in 0.3 s, gone after 5.1 s
+  L bear (2.20 m): moving skin to 401.13 m (6 px), static cuts 401.13 / 802.27 m (table 40 / 140), 30/30 frames posed at 381.08 m
+  L elk (2.50 m): moving skin to 455.83 m (6 px), static cuts 455.83 / 911.67 m (table 40 / 140), 30/30 frames posed at 433.04 m
+  L doe (1.60 m): moving skin to 291.73 m (6 px), static cuts 291.73 / 583.47 m (table 40 / 140), 30/30 frames posed at 277.15 m
+  L orca (8.50 m): moving skin to 1549.83 m (6 px), static cuts 1549.83 / 3099.67 m (table 90 / 320), 29/30 frames posed at 1472.34 m
+  L whale (25.00 m): moving skin to 4558.33 m (6 px), static cuts 4558.33 / 9116.67 m (table 90 / 320), 30/30 frames posed at 4330.42 m
+  B the body through every transition: 0 bone-frames faster than the clips themselves
+  H3 a fade cut short twice (doe): the head's worst frame 3.00 deg
+  H4/H5 head up from the grass (doe): 54.44 deg over 1.11 s, first frame 0.15 deg (a ramp: 1.64)
+  C the control (motion rules off): the head's worst frame 17.40 deg (bear lie:Lying_Breathing_01 -> fromLie:Trans_Lying_to_Stand at 0.85, frame 6)
+  C the body control (motion rules off): 524 bone-frames over, worst by 6.07 deg (bear browse:Stand_Eating_01 -> idle:Stand_Idle_02 at 0.2, frame 6, RigHead_021 14.21 deg vs the clips own 3.76)
+GATE ANIMOTION: PASS
+=== BATTPLACE ===
+== 1. absent is master, to the bit ==
+  ok    the reference core: this core with the feature taken out
+  ok    Cub: the resolved spec's JSON is the reference's
+  ok    Cub: every node's mass and place, and the CG, to the bit - 97 nodes, 477.7982 kg, CG x 0.667106
+  ok    Cub: a cleared row (null, a non-number) or a cleared key leaves no battPlace, the spec the unplaced one
+  ok    Cub: the rows clamped (st 0.85, y 0, x 1), nothing else kept - {"st":0.85,"y":0,"x":1}
+  ok    C172: the resolved spec's JSON is the reference's
+  ok    C172: every node's mass and place, and the CG, to the bit - 111 nodes, 996.8663 kg, CG x 0.680687
+  ok    C172: a cleared row (null, a non-number) or a cleared key leaves no battPlace, the spec the unplaced one
+  ok    C172: the rows clamped (st 0.85, y 0, x 1), nothing else kept - {"st":0.85,"y":0,"x":1}
+== 2. each row moves the billing as designed (the same airframe) ==
+  ok    Cub: a battery and a harness are billed
+  ok    Cub: the core's rings are the frame's (7 rings) - 0.000 0.990 2.304 2.981 3.658 4.336 5.013 | frame 0.000 0.990 2.304 2.981 3.658 4.336 5.013
+  ok    Cub: every ring station to the bit
+  ok    Cub ring 0, on the floor, centred: placed, the same lattice - ring 0 (engine bay)
+  ok    Cub ring 0, on the floor, centred: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    Cub ring 0, on the floor, centred: the starter cable follows the battery to the engine - harness 3.035 -> 3.035 kg (+0.000, want 0.000)
+  ok    Cub ring 0, on the floor, centred: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    Cub ring 0, on the floor, centred: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6671 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 477.80 kg
+  ok    Cub ring 0, on the floor, centred: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.000, 0.000]
+  ok    Cub ring 0, at the deck, right: placed, the same lattice - ring 0 (engine bay)
+  ok    Cub ring 0, at the deck, right: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    Cub ring 0, at the deck, right: the starter cable follows the battery to the engine - harness 3.035 -> 3.035 kg (+0.000, want 0.000)
+  ok    Cub ring 0, at the deck, right: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    Cub ring 0, at the deck, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6671 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 477.80 kg
+  ok    Cub ring 0, at the deck, right: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.924, 0.342]
+  ok    Cub mid fuselage, half up, left: placed, the same lattice - ring 2 (behind the seats)
+  ok    Cub mid fuselage, half up, left: the ring is never the last (the tailpost's) - ring 2 of 7
+  ok    Cub mid fuselage, half up, left: the starter cable follows the battery to the engine - harness 3.035 -> 5.475 kg (+2.440, want 2.439)
+  ok    Cub mid fuselage, half up, left: the masses move only where billed (the ring's four nodes by y and x) - worst 1.33e-15 kg at S2BL
+  ok    Cub mid fuselage, half up, left: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.6973 m (30.2 mm, want 30.2), m_b 7 kg at 2.304 m, M 480.24 kg
+  ok    Cub mid fuselage, half up, left: the frame's record (parts.battAt) is the core's billed centre - [2.304, 0.635, -0.225]
+  ok    Cub the last allowed station (0.85): placed, the same lattice - ring 5 (aft fuselage)
+  ok    Cub the last allowed station (0.85): the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    Cub the last allowed station (0.85): the starter cable follows the battery to the engine - harness 3.035 -> 7.618 kg (+4.583, want 4.583)
+  ok    Cub the last allowed station (0.85): the masses move only where billed (the ring's four nodes by y and x) - worst 8.88e-16 kg at S0TL
+  ok    Cub the last allowed station (0.85): the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.7237 m (56.6 mm, want 56.6), m_b 7 kg at 4.336 m, M 482.38 kg
+  ok    Cub the last allowed station (0.85): the frame's record (parts.battAt) is the core's billed centre - [4.336, 0.475, 0.000]
+  ok    Cub the last allowed station, high, right: placed, the same lattice - ring 5 (aft fuselage)
+  ok    Cub the last allowed station, high, right: the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    Cub the last allowed station, high, right: the starter cable follows the battery to the engine - harness 3.035 -> 7.618 kg (+4.583, want 4.583)
+  ok    Cub the last allowed station, high, right: the masses move only where billed (the ring's four nodes by y and x) - worst 8.88e-16 kg at S0TL
+  ok    Cub the last allowed station, high, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6671 -> 0.7237 m (56.6 mm, want 56.6), m_b 7 kg at 4.336 m, M 482.38 kg
+  ok    Cub the last allowed station, high, right: the frame's record (parts.battAt) is the core's billed centre - [4.336, 0.891, 0.048]
+  ok    Cub: the unplaced build carries no battAt record
+  ok    C172: a battery and a harness are billed
+  ok    C172: the core's rings are the frame's (7 rings) - 0.000 0.954 1.848 2.824 3.800 4.775 5.751 | frame 0.000 0.954 1.848 2.824 3.800 4.775 5.751
+  ok    C172: every ring station to the bit
+  ok    C172 ring 0, on the floor, centred: placed, the same lattice - ring 0 (engine bay)
+  ok    C172 ring 0, on the floor, centred: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    C172 ring 0, on the floor, centred: the starter cable follows the battery to the engine - harness 3.869 -> 3.869 kg (+0.000, want 0.000)
+  ok    C172 ring 0, on the floor, centred: the masses move only where billed (the ring's four nodes by y and x) - worst 0.00e+0 kg
+  ok    C172 ring 0, on the floor, centred: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6807 -> 0.6807 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 996.87 kg
+  ok    C172 ring 0, on the floor, centred: the frame's record (parts.battAt) is the core's billed centre - [0.000, 0.000, 0.000]
+  ok    C172 ring 0, at the deck, right: placed, the same lattice - ring 0 (engine bay)
+  ok    C172 ring 0, at the deck, right: the ring is never the last (the tailpost's) - ring 0 of 7
+  ok    C172 ring 0, at the deck, right: the starter cable follows the battery to the engine - harness 3.869 -> 3.869 kg (+0.000, want 0.000)
+  ok    C172 ring 0, at the deck, right: the masses move only where billed (the ring's four nodes by y and x) - worst 5.33e-15 kg at S0TR
+  ok    C172 ring 0, at the deck, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6807 -> 0.6807 m (0.0 mm, want 0.0), m_b 7 kg at 0.000 m, M 996.87 kg
+  ok    C172 ring 0, at the deck, right: the frame's record (parts.battAt) is the core's billed centre - [0.000, 1.162, 0.453]
+  ok    C172 mid fuselage, half up, left: placed, the same lattice - ring 3 (aft fuselage)
+  ok    C172 mid fuselage, half up, left: the ring is never the last (the tailpost's) - ring 3 of 7
+  ok    C172 mid fuselage, half up, left: the starter cable follows the battery to the engine - harness 3.869 -> 6.858 kg (+2.989, want 2.988)
+  ok    C172 mid fuselage, half up, left: the masses move only where billed (the ring's four nodes by y and x) - worst 2.89e-15 kg at S0TL
+  ok    C172 mid fuselage, half up, left: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6807 -> 0.6984 m (17.7 mm, want 17.7), m_b 7 kg at 2.824 m, M 999.86 kg
+  ok    C172 mid fuselage, half up, left: the frame's record (parts.battAt) is the core's billed centre - [2.824, 0.518, -0.234]
+  ok    C172 the last allowed station (0.85): placed, the same lattice - ring 5 (aft fuselage)
+  ok    C172 the last allowed station (0.85): the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    C172 the last allowed station (0.85): the starter cable follows the battery to the engine - harness 3.869 -> 8.917 kg (+5.048, want 5.048)
+  ok    C172 the last allowed station (0.85): the masses move only where billed (the ring's four nodes by y and x) - worst 8.88e-16 kg at S0TL
+  ok    C172 the last allowed station (0.85): the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6807 -> 0.7106 m (29.9 mm, want 29.9), m_b 7 kg at 4.775 m, M 1001.91 kg
+  ok    C172 the last allowed station (0.85): the frame's record (parts.battAt) is the core's billed centre - [4.775, 0.269, 0.000]
+  ok    C172 the last allowed station, high, right: placed, the same lattice - ring 5 (aft fuselage)
+  ok    C172 the last allowed station, high, right: the ring is never the last (the tailpost's) - ring 5 of 7
+  ok    C172 the last allowed station, high, right: the starter cable follows the battery to the engine - harness 3.869 -> 8.917 kg (+5.048, want 5.048)
+  ok    C172 the last allowed station, high, right: the masses move only where billed (the ring's four nodes by y and x) - worst 8.88e-16 kg at S0TL
+  ok    C172 the last allowed station, high, right: the CG shift is the battery's moment and the cable's (1 mm) - CG x 0.6807 -> 0.7106 m (29.9 mm, want 29.9), m_b 7 kg at 4.775 m, M 1001.91 kg
+  ok    C172 the last allowed station, high, right: the frame's record (parts.battAt) is the core's billed centre - [4.775, 0.751, 0.076]
+  ok    C172: the unplaced build carries no battAt record
+  REPORT Cub ring 0, on the floor, centred: ring 0 (engine bay, x 0.000 m) CG x 0.6671 -> 0.6671 (0.0 mm); starter feed 1.09 -> 1.09 m, starter cable 1.151 -> 1.151 kg installed; harness 3.035 -> 3.035 kg
+  REPORT Cub ring 0, at the deck, right: ring 0 (engine bay, x 0.000 m) CG x 0.6671 -> 0.6671 (0.0 mm); starter feed 1.09 -> 1.09 m, starter cable 1.151 -> 1.151 kg installed; harness 3.035 -> 3.035 kg
+  REPORT Cub mid fuselage, half up, left: ring 2 (behind the seats, x 2.304 m) CG x 0.6671 -> 0.6973 (30.2 mm); starter feed 1.09 -> 3.40 m, starter cable 1.151 -> 3.590 kg installed; harness 3.035 -> 5.475 kg
+  REPORT Cub the last allowed station (0.85): ring 5 (aft fuselage, x 4.336 m) CG x 0.6671 -> 0.7237 (56.6 mm); starter feed 1.09 -> 5.43 m, starter cable 1.151 -> 5.734 kg installed; harness 3.035 -> 7.618 kg
+  REPORT Cub the last allowed station, high, right: ring 5 (aft fuselage, x 4.336 m) CG x 0.6671 -> 0.7237 (56.6 mm); starter feed 1.09 -> 5.43 m, starter cable 1.151 -> 5.734 kg installed; harness 3.035 -> 7.618 kg
+  REPORT C172 ring 0, on the floor, centred: ring 0 (engine bay, x 0.000 m) CG x 0.6807 -> 0.6807 (0.0 mm); starter feed 1.30 -> 1.30 m, starter cable 1.373 -> 1.373 kg installed; harness 3.869 -> 3.869 kg
+  REPORT C172 ring 0, at the deck, right: ring 0 (engine bay, x 0.000 m) CG x 0.6807 -> 0.6807 (0.0 mm); starter feed 1.30 -> 1.30 m, starter cable 1.373 -> 1.373 kg installed; harness 3.869 -> 3.869 kg
+  REPORT C172 mid fuselage, half up, left: ring 3 (aft fuselage, x 2.824 m) CG x 0.6807 -> 0.6984 (17.7 mm); starter feed 1.30 -> 4.13 m, starter cable 1.373 -> 4.361 kg installed; harness 3.869 -> 6.858 kg
+  REPORT C172 the last allowed station (0.85): ring 5 (aft fuselage, x 4.775 m) CG x 0.6807 -> 0.7106 (29.9 mm); starter feed 1.30 -> 6.08 m, starter cable 1.373 -> 6.420 kg installed; harness 3.869 -> 8.917 kg
+  REPORT C172 the last allowed station, high, right: ring 5 (aft fuselage, x 4.775 m) CG x 0.6807 -> 0.7106 (29.9 mm); starter feed 1.30 -> 6.08 m, starter cable 1.373 -> 6.420 kg installed; harness 3.869 -> 8.917 kg
+== 3-4. the drawn box is where it is billed, inside its ring (the headless cage, the join re-run) ==
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: billed and drawn, the record read
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: drawn on the billed ring (firewall, ring 0) - 1 case(s) in the scene
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: the drawn battBox's centre is within 2 cm of the billed one (on the firewall's forward face) - across the section 0.0 cm, fore/aft 4.2 cm (half its depth 4.0 cm, aft face -0.3 cm off the station); drawn [-0.042, 0.523, 0.136], billed [0.000, 0.523, 0.136]
+  ok    C172 on the firewall (ring 0) {"st":0,"y":0.45,"x":0.3}: the box stays inside its ring's section - y 0.439..0.607 in 0.000..1.162, z 0.047..0.225 in +-0.453
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: billed and drawn, the record read
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: drawn on the billed ring (ring, ring 3) - 1 case(s) in the scene
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.824, 0.339, -0.156], billed [2.824, 0.339, -0.156]
+  ok    C172 on an aft ring {"st":0.45,"y":0.3,"x":-0.4}: the box stays inside its ring's section - y 0.255..0.423 in 0.071..0.965, z -0.245..-0.067 in +-0.390
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: billed and drawn, the record read
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: drawn on the billed ring (ring, ring 2) - 1 case(s) in the scene
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: PASS
+=== CONTACT ===
+ok   SINK.liftIn is a metre or two  (1.5)
+  ok   the side and the edge keep the whole lift
+  ok   from liftIn in the lift is 0 on every class (concrete, grass, gravel)
+  ok   the ground sinks at least what the pavement lost (SINK.pre by the same law), 0..liftIn
+  ok   the deep sink still reaches S past d0 + ramp
+  ok   a strip on the patch pins a row at liftIn inside its edge
+  ok   every strip vertex from liftIn in is AT heightAt  (6.4e-8)
+  ok   off the patch (no sinkD0) a strip keeps its constant lift  (0.0700)
+[stderr]
+<anonymous_script>:12
+    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }
+           ^
+
+ReferenceError: o is not defined
+    at nearRunway (eval at patchLaw (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:42:43), <anonymous>:12:12)
+    at refinedPave (eval at patchLaw (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:42:43), <anonymous>:22:43)
+    at sink0Of (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:45:116)
+    at vertex (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:48:90)
+    at at (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:52:89)
+    at drawnAt (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/ground_surface.js:122:15)
+    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/ground_surface.js:174:15)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+
+Node.js v22.24.0
+node:child_process:955
+    throw err;
+    ^
+
+Error: Command failed: /opt/node22/bin/node /tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/ground_surface.js --grid
+<anonymous_script>:12
+    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }
+           ^
+
+ReferenceError: o is not defined
+    at nearRunway (eval at patchLaw (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:42:43), <anonymous>:12:12)
+    at refinedPave (eval at patchLaw (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:42:43), <anonymous>:22:43)
+    at sink0Of (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:45:116)
+    at vertex (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:48:90)
+    at at (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:52:89)
+    at drawnAt (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/ground_surface.js:122:15)
+    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/ground_surface.js:174:15)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+
+Node.js v22.24.0
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_contact_check.js:62:16)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    '<anonymous_script>:12\n' +
+      '    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }\n' +
+      '           ^\n' +
+      '\n' +
+      'ReferenceError: o is not defined\n' +
+      '    at nearRunway (eval at patchLaw (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:42:43), <anonymous>:12:12)\n' +
+      '    at refinedPave (eval at patchLaw (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:42:43), <anonymous>:22:43)\n' +
+      '    at sink0Of (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:45:116)\n' +
+      '    at vertex (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:48:90)\n' +
+      '    at at (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:52:89)\n' +
+      '    at drawnAt (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/ground_surface.js:122:15)\n' +
+      '    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/ground_surface.js:174:15)\n' +
+      '    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n' +
+      '    at Object..js (node:internal/modules/cjs/loader:1913:10)\n' +
+      '    at Module.load (node:internal/modules/cjs/loader:1505:32)\n' +
+      '\n' +
+      'Node.js v22.24.0\n'
+  ],
+  pid: 10280,
+  stdout: '',
+  stderr: '<anonymous_script>:12\n' +
+    '    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }\n' +
+    '           ^\n' +
+    '\n' +
+    'ReferenceError: o is not defined\n' +
+    '    at nearRunway (eval at patchLaw (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:42:43), <anonymous>:12:12)\n' +
+    '    at refinedPave (eval at patchLaw (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:42:43), <anonymous>:22:43)\n' +
+    '    at sink0Of (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:45:116)\n' +
+    '    at vertex (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:48:90)\n' +
+    '    at at (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/_patch_law.js:52:89)\n' +
+    '    at drawnAt (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/ground_surface.js:122:15)\n' +
+    '    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/c30/wt/flyDiy/tools/ground_surface.js:174:15)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1913:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1505:32)\n' +
+    '\n' +
+    'Node.js v22.24.0\n'
+}
+
+Node.js v22.24.0
+(exit code 1)
+=== BENCH ===
+THE SHEET
+  ok   drawPlaque prints 71 literal rows
+  ok   every row has an explanation
+  ok   every section heading has its line
+  ok   the energy section's two headings are explained
+  ok   climb bound 0.5 m/s, red below it
+  ok   take-off run 500 / 1100 m
+  ok   static margin 0.05 / 0
+  ok   crosswind 4 / 2 m/s
+  ok   prop clearance 0.12 / 0.05 m
+  ok   the four loading corners left the plaque
+  ok   the bench check runs without the corners
+  ok   judge: climb
+  ok   judge: take-off run
+  ok   judge: static margin
+  ok   the band bar's marker stays on the bar and its zone is the judge's
+  ok   the marker moves monotonically with the value
+  ok   the sheet renders headings and rows
+  ok   a red row carries its fix in the hover text
+  ok   a judged row carries its band bar
+  ok   no row went unexplained
+THE WORD
+  ok   a new colour, a new finish and a new name keep the fingerprint
+  ok   a longer wing changes it
+  ok   a cage row changes it
+  ok   the hash is eight hex digits and stable
+  ok   FNV-1a reference values
+  ok   the cosmetic set is paint, finish, meta (+ ENGINE-COOLING's measured cooling)
+  ok   a tank hue, tint or finish keeps it
+  ok   the panel bezel keeps it
+  ok   the lights, who is aboard, a view toggle and a look row keep it
+  ok   a light switched on (the cabin flood, the nav lights) keeps it (G3449)
+  ok   a lamp taken out (li_floodFit) keeps it (G3780 R2: lamps fitted are minor)
+  ok   a smooth tundra tread (whSlick) keeps it (G3852: drawing only)
+  ok   whTread off its default still changes it (G3852: every file signed it)
+  ok   a cage row added at its default keeps it
+  ok   the key order keeps it
+  ok   a float printed to the last digit keeps it
+  ok   a cage row moved off its default changes it
+  ok   a row put back to its default changes it (it was moved)
+  ok   a vessel capacity changes it
+  ok   the systems fit keeps it (G3780 R2: avionics and instruments are minor)
+  ok   without defaults every row counts (a core-only caller)
+  ok   a box build switched to the arch hashes as it was certified on the box (G3451)
+  ok   an arch build through the switch hashes as before
+  ok   after the switch the dash is a look: the box picked again, or other legs, keep it
+  ok   a build born after the switch hashes as an arch build did, whatever dash it wears
+  ok   a cage from before the switch (no dashV) still hashes as it is (the box is not the arch there)
+  ok   through the switch a real cage row still changes it
+  ok   the scheme is named in the tag
+  ok   canonical JSON sorts keys at every depth
+  ok   fpNow reads the default aeroplane garage.js publishes
+  ok   another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)
+  ok   the OLD f2 still folds the versions in
+  ok   M1: an f2 certificate of this body under ANY past version is recognised (and not one of another body)
+  ok   the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)
+  ok   the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)
+  ok   a withdrawn certificate is kept, struck through
+  ok   every settled result is dated
+  ok   BENCH_STATE carries the advised trim only from a live, accepted flight
+  ok   roll-out seeds the hand from the advised trim
+  ok   the pilot publishes the trim it held
+  ok   trim words in clicks of 0.02
+THE RULE
+  ok   f3: the major fingerprint and its five groups (4b6e77f7)
+  ok   keeps: a passenger aboard (T4)
+  ok   keeps: another pilot, the crew hidden (T5)
+  ok   keeps: a GPS and a radio (T6)
+  ok   keeps: the cargo and the fuel aboard
+  ok   keeps: the glazed area and the seats' stations (measured)
+  ok   keeps: the name, the registration and the paint
+  ok   keeps: the floats' station the join measures off the CG (T3) - and another float model is a change
+  ok   keeps: the belly pod fitted, resized and removed (a bolt-on, outside the certificate)
+  ok   the weight & balance line names no pod (the tanks or the seats changed)
+  ok   M1 with a pod: an f2 taken with the pod fitted, or before it was, is still this aeroplane
+  ok   M3 with a pod: the factory p1 signature, taken before or after the pod, still names this airframe
+  ok   withdraws and names it: the wing or the structure changed (structure)
+  ok   withdraws and names it: the engine or the propeller changed (engine)
+  ok   withdraws and names it: the landing gear changed (gear)
+  ok   withdraws and names it: the tail or the controls changed (tail)
+  ok   withdraws and names it: the tanks or the seats changed (wb)
+  ok   M3: procureFp is the bench's f3; a p1 signature of this spec under any version is recognised, another spec's is not
+  ok   DASH x f3: a cage saved after the dash switch hashes its certified dash on both paths (procureFp = the bench's f3; another dash keeps both)
+  ok   M4: an acceptance leg under the live f3 or one of its f2 aliases counts, another build's does not
+THE STRIP
+  ok   the phase strip knows all 24 pilot phases
+  ok   the crosswind leg is cruise, taxi and stopped map to their steps (A9: the ladder has its own card)
+  ok   every roundel of the strip draws on a stub context (RE-PINNED 6 Dec: two - USER 6 Dec: one bench check, two stickers)
+  ok   the master roundel still draws (an old save's; RETIRED 6 Dec - USER 6 Dec: one bench check, two stickers - never worn now): AIRWORTHY, 120 mm, on page 7
+  ok   USER 6 Dec: one bench check, two stickers - the AIRWORTHY master is retired: never placed on the aeroplane, its card never shown
+  ok   the master is dated by the last GATING certificate (a rating does not date it)
+  ok   a roundel is a disc with lettering round it
+  ok   USER 6 Dec: one bench check, two stickers - the strip is the bench check and the test flight; the four retired rows are no test of their own
+  ok   one sticker per declared test, and every test has one (two since USER 6 Dec: one bench check, two stickers; the belly pod's G2410 row, an option measured, wears none)
+  ok   120 mm roundels 15 mm apart: six make a 0.795 m strip, the two worn since USER 6 Dec: one bench check, two stickers a 0.255 m one
+  ok   no decal block = the rear fuselage under the registration
+  ok   the fin place (box side frame), fine-tuned, smaller, turned
+  ok   with a measured fin, the strip is centred on its chord 0.35 m under the top
+  ok   without a chord, hung short of the top's station
+  ok   the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: 1 row(s); 6: 2 x 3)
+  ok   one row asked of a fin too short for it: the roundels shrink to fit, never past the edge
+  ok   no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide
+  ok   the master on the fin, fine-tuned, bigger, turned — on its own keys
+  ok   the master off hides the master and not the strip
+  ok   with a measured wing, the strip lies across the span on its chord station
+  ok   stickers shown off = no strip
+  ok   five named places, each with surfaces and a projection
+  ok   the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)
+  ok   the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows
+  ok   the panel has a stickers block and the finish view a heading for it
+  ok   the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)
+  ok   the shader has the strip's and the master's slots (22: LIVERY-10's ten layers, four texts, two stickers - GATE LIVERY10)
+  ok   aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)
+  ok   the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css
+  ok   the editor can be asked to rebuild its decal list
+THE THREAD
+  ok   the worker imports this module and the core bundle, and names the rig and the ladder
+  ok   the page backend steps under a frame's budget
+  ok   the rig's thread is killed at every way out (5 sites), with terminate()
+  ok   the certificate fails on a break-up or the tip cap, never on the yield proxy
+  ok   WING-WORDS: no "yield proxy" and no "reported, not failed" on the plaque; one function says the load test
+  ok   WING-WORDS: a wing that bends 26.9 % reads 56 % of the stiffness it needs, 1.8 times stiffer (whole %, one decimal)
+  ok   WING-WORDS: a break reads the g it held as a share of the 5.7 g, and the part that went first
+  ok   WING-WORDS: a wing that gives way as a whole says so, and its stiffness share with it
+  ok   WING-WORDS: a held wing says both shares; over the old proxy it still asks the advisor, silently
+  ok   the fix line names rows that exist (fixation, construction, span), not a deeper spar
+  ok   the advisor's levers are the wing page's rows; thickness and spar stations are not offered (measured useless / worse)
+  ok   a cantilever aluminium wing is offered struts, carbon and a metre off — not aluminium again
+  ok   a wing that follows an aluminium fuselage is not offered aluminium either (genSurfKey decides)
+  ok   the advisor runs after the verdict through the bridge, line by line
+  ok   a lever line names the row and the share of what is required it buys (WING-WORDS)
+  ok   the test flight is a flown card: it hands off to the game
+  ok   an arrival on the pilot awards, with the landing run and the trim
+  ok   a refusal is a failed test with its reason
+  ok   an arrival by hand awards, and carries no trim reading
+  ok   logFlight hands every flight to the bench; the offscreen circuit is gone
+  ok   the game pilot publishes the trim it held (the advisor reads the real flight now)
+  ok   the director cuts on the phases and a framing pick ends it
+  ok   2x steps twice a frame (twice what the real time owes, G586), refuses floats, drops itself
+  ok   no watched test left: the crosswind ladder is gone, nothing is live (G3780)
+  ok   the crosswind line is the design check's rudder row against the plaque's bar, said and never withholding
+  ok   USER 6 Dec: one bench check, two stickers - the bench check is one press: quick (it waits for the hydroplane's run on a float build, settles at once otherwise)
+  ok   the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)
+  ok   a member that lets go still fails the bench check, its why said
+  ok   a tip past the 15 % cap at ultimate fails it, as the wing loading did
+  ok   the crosswind and the hot day are said (advisory): they never withhold the certificate
+  ok   on floats, the water take-off gates the bench check, and the fiche still finds it (results.hydro)
+  ok   the page runs the rig unpaced on the bench's thread (page fallback) and the water run to its end
+  ok   the probe publishes its rungs as they land (read-only)
+  ok   the plaque has the crosswind section, from the card's sheet
+  ok   the worker's run is the rig: same verdict, same tip (HELD, 1.022 %)
+THE FLIGHT
+  ok   the default garage build leaves LIFTOFF for CLIMB within 40 s of lifting off (10 s)
+  ok   it flies the whole circuit and stops: completed — ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+  ok   with a landing run (211 m)
+THE FIRST FLIGHT
+  ok   an unarmed arrival settles the flight certificate on the roll-out's fingerprint (4b6e77f7)
+  ok   the first arrival awards the flight quietly and a second changes nothing (0, then 0 cards)
+  ok   the reload restores it valid, with its first day
+  ok   R6: even an arrival fingerprinted out in the world (pre-G700) keeps its flight across the reload - the flight is the airframe's
+  ok   Rufus ships used: its flight awarded 2009-05-16, built 2009-04-25, 5 logged flights, 4.1 h
+  ok   ...restored, its flight holds (2009-05-16) and the player's first landing awards nothing (2009-05-16, 0 cards)
+  ok   a rebuild out in the world (the story's skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (1, 1, 1 of 1 held)
+  ok   the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede it (0 held)
+  ok   app.js hands the bench whether the page is in the garage
+  ok   under the roll-out screen a rebuild is fingerprinted only once the screen goes (1 held while held, 0 at rest), and nothing runs after it (0 running, 1 superseded)
+  ok   a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (0 passes, 1 outdated: "the aeroplane changed", timers left 0)
+  ok   the outdated row says so and asks for the press; an older version's row says so too (USER 2 Dec: on demand only)
+  ok   no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest
+  ok   an f2 stamp of THIS game version restores as it is; an older version's is held and marked older (USER 2 Dec: on demand only)
+  ok   in the garage the belly pod fitted, resized and removed supersedes nothing (1, 1, 1 of 1 held); a tank change does (0 held)
+  ok   app.js rollOut fingerprints the aeroplane before it closes the editor
+  ok   builds/rufus_2026-10-18_certified.json: its bench check holds, the design not failed (FLIES A CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: the test flight held too, so the page reads it passed - RE-PINNED 6 Dec, USER 6 Dec: one bench check, two stickers (the wing loading a line of the bench check) (FLEW THE CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 11; now 10, 11)
+  ok   builds/rufus_2026-10-18_certified.json: the plaque is the stamp recorded here (a2a02271, recorded a2a02271; flight awarded under 58f5a348)
+  ok   builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded 1a66f8b1)
+
+170/170 checks
+GATE BENCH: PASS
+=== MOUNTMATCH ===
+ok   the Lazair on its spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 66 mm above or below its middle (100 allowed)
+ok   the Lazair on its spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair on the spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 83 mm above or below its middle (100 allowed)
+ok   a wing pair on the spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair pushing, on the rear spar: 8 legs drawn on the rear spar, at most 13 mm fore or aft of it (20 allowed) and 73 mm above or below its middle (100 allowed)
+ok   a wing pair pushing, on the rear spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   two pylon legs on the wing: 4 legs drawn, the farthest end 70 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the wing, tubes: 4 legs drawn, the farthest end 39 mm from the structure that holds the engine (at most 200)
+ok   two pylon legs on the fuselage: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the fuselage, tubes: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   a lifted wing pair: 8 legs drawn, the farthest end 141 mm from the structure that holds the engine (at most 200)
+ok   rear fuselage stubs, tubes: 8 legs drawn, the farthest end 177 mm from the structure that holds the engine (at most 200)
+
+GATE MOUNTMATCH: PASS
+=== ROUGHWHEEL ===
+the Cub (list:1), its main wheels changed; one of the strip's stones under each main 6 m ahead, from rest at a fixed
+  throttle: the share of its speed a wheel keeps over the stone, and the CG's peak vertical acceleration there (m/s^2)
+  stone, throttle         0.15 m standard           0.22 m standard (built)   0.30 m standard           0.36 m tundra             
+  15 cm, 0.3              STOPPED                   keeps 39 %, jolt 7.3      keeps 52 %, jolt 5.3      keeps 69 %, jolt 3.5      
+  20 cm, 0.4              keeps 39 %, jolt 11.7     keeps 57 %, jolt 13.3     keeps 67 %, jolt 9.2      keeps 78 %, jolt 8.2      
+  15 cm, 0.3 OLD LAW      keeps 82 %, jolt 9.1      keeps 78 %, jolt 10.0     keeps 73 %, jolt 11.7     keeps 72 %, jolt 11.3     
+  a 10 m/s taxi over a row of 15 cm stones: the CG's peak vertical acceleration and the gear's peak strain
+    0.15 m standard           16.6 m/s^2, 9.86 %
+    0.22 m standard (built)   17.1 m/s^2, 9.36 %
+    0.30 m standard           18.2 m/s^2, 8.30 %
+    0.36 m tundra             13.6 m/s^2, 8.50 %
+  the strip's own field (STRIP_MICRO chaos 0.8, seed 9), a 10 m/s taxi of 380 m:
+    0.15 m standard           41 s, jolt 8.6 m/s^2, gear 6.98 %; the cams read the ground 49.0 times a frame, the solver 7444 us a frame
+    0.36 m tundra             41 s, jolt 8.6 m/s^2, gear 6.88 %; the cams read the ground 77.0 times a frame, the solver 8188 us a frame
+  (69 s)
+GATE ROUGHWHEEL: PASS
+=== ANGLEDLEG ===
+1 THE PETREL'S ANGLED LEG RETRACTS AS ONE ASSEMBLY
+  ok   the Super Petrel V4.2 wears the angled leg (leg 5), retracting  (s1Leg 5, angled true)
+  ok   every mechanism part of a main unit carries its rest base o0 - the join flies it (the inner section was dropped into the static merge)  (edMechR_arm, edMechL_arm)
+  ok   at the gear 0.5 and 0 the inner section turns WITH the leg (one rigid pose), its bend on the leg's top, and it moves  (pose gap 0.0e+0, bend gap 8.3e-17, the bend travels 208 mm)
+2 THE SECTION LENGTHS AND THE ANGLE REACH THE DRAWING AND THE PHYSICS
+  ok   the inner section +0.05 m: the bend and the axle 0.05 m further out, the root where it was  (bend +50.0 mm, axle +50.0 mm)
+  ok   the outer section +0.05 m: the root 0.05 m higher up the side, the wheel at the drop  (root +50.0 mm, axle 0.0 mm)
+  ok   the angle: 90 deg drawn as 90, 100 deg as 100 (between the inner and the outer section)  (90.00 / 100.00 deg)
+  ok   a FIXED angled leg stands on the same sections - its root on the side itself (a retracting one stands 30 mm off it)  (root 613 vs 645 mm out)
+  ok   the physics: the join flies the outer section's oleo, and the inner section +0.05 m widens spec.gear.track by 0.10 m  (oleo, track 1.72 -> 1.8200000000000003)
+3 AN OLD CARD KEEPS ITS LEG BIT-IDENTICAL
+  ok   the Petrel as saved before (s1Leg 0, the rigid L solving its arm and leg) draws the same L as the angled card  (root, bend, axle within 0.000 micron; arm 0.1469 / 0.1469, leg 0.4100 / 0.4100)
+  ok   and the two join the same flown spec (the cage rows aside: the leg's own) - the physics unchanged  (b98d06de692f / b98d06de692f)
+  ok   the cub joins and draws its gear as on master  (spec 1092943d9a09 (pin 1092943d9a09), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+  ok   the c172r joins and draws its gear as on master  (spec 7a87678e72ea (pin 7a87678e72ea), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  ok   the c172r-retract joins and draws its gear as on master  (spec 49f771d56d66 (pin 49f771d56d66), gear 6c9ace20333a (pin 6c9ace20333a))
+GATE ANGLEDLEG: PASS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (920 m)
+  (241 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+=== RPM ===
+GATE RPM: PASS
+=== HOTHIGH ===
+--- 1. the solver reports its own air ---
+  ok   Tyl Strip exists, 103 m up
+  ok   sigma 0.9216 matches the model at 104 m (0.9216)
+  ok   the hot day is thinner than the datum
+  ok   rho is the datum times sigma
+  ok   easK is sqrt(sigma)
+  ok   density altitude 843 m is above the strip's 103 m
+  ok   the piston makes 91.1% of its rated power
+  ok   a 103 m strip on a standard day is sigma 0.9900 — small, and real
+  ok   and the engine notices
+--- 2. the take-off run, flown ---
+  GEN: 296 m standard -> 352 m hot (DA 845 m, sigma 0.921), ratio 1.190
+  ok   GEN take-off run grows: 1.190 in [1.03, 1.6]
+  ok   GEN unstick EAS is unchanged: 0.994 in [0.94, 1.06]
+  ok   GEN unstick TAS is higher: 1.030 in [1.01, 1.12]
+  ok   GEN TAS 95 > EAS 91 km/h in thin air
+--- 3. electric against piston, in the same thin air ---
+  turbine  ISA 154 m / 4.44 m/s  ->  DA 1614 m: 198 m / 4.10 m/s on 100% power  (x1.286)
+  ok   the turbine custom row reached the solver
+  ok   on the piston's own propeller (1.73 m against 1.73 m)
+  ok   flat-rated: still 100% power at DA 1614 m (sigma 0.854)
+  ok   the turbine loses less field length than the piston (x1.286 against x1.480)
+  ok   at sea level the difference is the kerosene, the installation and the gauge's response: +2.76 kg for 50 L (the fuel +4.00, the install -1.58)
+  ok   and the heavier fuel costs a few metres of sea-level run, no more (152 -> 154 m)
+  ok   above the flat band the turbine lapses with its core: 78% at 5 000 m (sigma 0.601)
+  piston   ISA 152 m / 4.45 m/s  ->  DA 1614 m: 225 m / 3.53 m/s on 83% power  (x1.480), service ceiling 6718 m
+  electric ISA 135 m / 3.99 m/s  ->  DA 1614 m: 172 m / 3.68 m/s on 100% power  (x1.274), service ceiling 6214 m
+  ok   both builds really got the engine they asked for (rotax912_warp / emrax228_3blade)
+  ok   and the solver read the declared aspiration off each
+  ok   the piston is down to 83% power up there
+  ok   the motor is not
+  ok   electric loses less field length (x1.274 against x1.480)
+  ok   and the piston really does lose some
+  ok   piston ISA take-off run is a number
+  ok   piston service ceiling is inside the model
+  ok   piston absolute ceiling is at or above the service ceiling
+  ok   electric ISA take-off run is a number
+  ok   electric service ceiling is inside the model
+  ok   electric absolute ceiling is at or above the service ceiling
+--- 4. a whole circuit, off a hot strip, in sheared wind ---
+t=   0.0 -> ROLL V=2.6 alt=104.5 x=-1895 z=0.9
+t=  18.6 -> LIFTOFF V=25.2 alt=104.6 x=-2156 z=-0.3
+t=  29.8 -> CLIMB V=26.5 alt=128.0 x=-2476 z=1.5
+t=  89.0 -> CROSSWIND V=26.9 alt=287.5 x=-4245 z=-0.5
+t= 124.8 -> DOWNWIND V=26.3 alt=370.6 x=-4755 z=-764.6
+t= 124.8 -> BASE V=26.3 alt=370.6 x=-4756 z=-765.0
+t= 179.6 -> FINAL V=23.8 alt=259.9 x=-4655 z=-195.4
+t= 325.2 -> FLARE V=21.0 alt=109.7 x=-2241 z=0.1
+t= 330.3 -> ROLLOUT V=20.5 alt=104.6 x=-2153 z=-0.1
+t= 343.2 -> STOPPED V=2.9 alt=104.5 x=-2056 z=0.3
+TOUCHDOWN: sink=1.18 m/s x=-492 z=-0.1 V=74 km/h
+STOP: x=-2056 z=8790.1 rolloutPitchMin=7.9 strain ch=0.7% gr=10%
+WING (hot afternoon, ~100 m gravel strip, wind sheared off a 10 m reference): flap 2.9..3.2 deg | chatter 0.6 deg/s
+air: sigma 0.922 · DA 843 m · power 91%
+wind over the strip: 2.78 m/s at 2 m agl, 3.49 at 10, 4.94 at 120
+GATE HH-GEN: PASS
+flown and computed at 35 C / 1008.00 hPa; 0 checks failed, 0 circuit(s) failed
+GATE HOTHIGH: PASS
+
+──────── summary ────────
+FLATPOST  PASS   159.8 s
+AUDIO     PASS   211.1 s
+ANIMOTION PASS    15.2 s
+BATTPLACE PASS    16.4 s
+CONTACT   FAIL    33.2 s
+BENCH     PASS    43.6 s
+MOUNTMATCH PASS    84.2 s
+ROUGHWHEEL PASS    69.0 s
+ANGLEDLEG PASS    44.3 s
+MISSIONFEAS FAIL   241.0 s
+RPM       PASS    10.7 s
+HOTHIGH   PASS    68.5 s
+total            997.0 s
+wall             512.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
