@@ -1,2 +1,3 @@
 WS-894 border measure (limit 0.02, SUGGESTED-FIXES.md on 2890fd4314)
 final1: BORDER dsf 1.5: FAIL (18 of 36 sheets over 0.02; the largest border share 0.2746) [944 s]
+final1: BORDER dsf 1: PASS (0 of 36 sheets over 0.02; the largest border share 0.0038) [750 s]
