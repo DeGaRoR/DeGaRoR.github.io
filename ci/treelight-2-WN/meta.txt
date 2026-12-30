@@ -1,0 +1,8 @@
+id: treelight-2-WN (from * A0 REDS; slotted between c30f-W9 lines 3 and 4, alone)
+ref: claude/ready/treelight-2 = b945ee431b4f8f614bf4fb17e12e720e71f73731 (cand-4 572b586bf7 and treelight-1 b64133603c ancestors: checked)
+HEAD: b945ee431b4f8f614bf4fb17e12e720e71f73731
+start UTC: 2026-12-30T14:48:47Z
+nproc: 4
+runner: [CLOUD] WORKER-9, alone (c30f paused)
+commands: ci/treelight-2-WN/commands.txt, each from flyDiy/
+peak RSS: no /usr/bin/time here - ps -o rss of every process under the line, polled every 10 s; max of one process and max of the sum
