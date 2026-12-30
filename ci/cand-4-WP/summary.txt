@@ -7,3 +7,5 @@ cand-4-WP (WORKER-5) - ref claude/ready/treefade-1 = 572b586bf7517288ebe2042ba25
 11:56:43 for-w1.txt read from claude/ci-results-cand-4-WN at 5d199f4328dba701866720ec9bfb63df44643ef9: WN W3 W1 NONE COMMITHYGIENE FADES TREES IMPHOLD TREEWALK SMALLFAR PATCHFAR COVERBLOCKS W3 PROGRAMS TREESHEETS W1 
 11:56:43 == 2 WN start
 11:56:43    2 WN exit 2: NO VERDICT (exit 2, no GATE line)
+11:56:46 == 3 W3 start
+11:56:46    3 W3 exit 2: NO VERDICT (exit 2, no GATE line)
