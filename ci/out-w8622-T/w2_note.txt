@@ -1,1 +1,5 @@
 -- WORKER-2: HEAD f56832f60d4488d0751fee7767c4dd5259a6aa1f (checked = f56832f60d4488d0751fee7767c4dd5259a6aa1f); run from the repo root in fresh env -i shells; passes: 1; end 2026-12-30T08:20:20Z; OOM kills: 0
+-- WORKER-2 reading (w8622-WT): PASS 13 / FAIL 1. The one FAIL, LAZY (1), is this WORKER's environment, not the code: its row is
+   "FAIL the request lists: browserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1243/...".
+   My runner starts each line under env -i, which dropped PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers (where this container's Chromium is).
+   Read LAZY as NO VERDICT (ENV) here. A LAZY rerun with that variable set follows on this branch (out-w8622-T-lazy). No other run of mine hit this.
