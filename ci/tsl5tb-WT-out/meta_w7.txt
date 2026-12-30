@@ -1,0 +1,1 @@
+job tsl5tb-WT (* A0 REDS); ref ed6319e48883a5bafffa969d6f6fd4edebe620d9 (claude/ci/tsl5tb-1); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/tsl5tb/run.sh T "$PWD/out-tsl5tb-T" (read first, node only); one lane; WORKER-7 start 2026-12-30T10:53:51Z
