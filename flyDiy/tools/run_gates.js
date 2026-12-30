@@ -54,6 +54,7 @@ const GATES = [
   { id: 'INTROSCENE', file: '_introscene_check.js', tier: 'core' },
   { id: 'INTROSTATE', file: '_introstate_check.js', tier: 'core' },
   { id: 'PACKINPUTS', file: '_packinputs_check.js', tier: 'core' },
+  { id: 'TARRPACE', file: '_tarrpace_check.js', tier: 'core' },   // Game 30 Dec, WS-866: the town pack's page draws one a frame while the flight is seen (live control: today's all-at-once fails)
   { id: 'HULLWARM', file: '_hullwarm_check.js', tier: 'core' },
   { id: 'COOKWAIT', file: '_cookwait_check.js', tier: 'core' },   // CDP deadlines are cancelled after settled cook requests
   { id: 'FLIGHTEVIDENCE', file: '_flightevidence_check.js', tier: 'core' },
@@ -756,6 +757,10 @@ const GATES = [
   // task - the overlay's records, the world's aerodromes and every family built from them, byte for byte; the standing
   // premises in force until the swap. Two page processes in node, ~4 min.
   { id: 'COMPSTEPS', file: '_compsteps_check.js', tier: 'core', wall: 300 },
+  // GATE TOWNSLICE (WS-857, SMOOTH-BRUTUS-5 row 6, 30 Dec): the town's late part (G2063) cut finer in flight (the slice's clock
+  // asked inside a road's ribbon, a chunk's rows, a level's chunks) is the town's late part - every family byte for byte - and
+  // its longest road and patch steps are half today's or less (?townslice=0). Two page processes in node, ~5 min.
+  { id: 'TOWNSLICE', file: '_townslice_check.js', tier: 'core', wall: 600 },
   // PERF-LEAD (23 Nov): ?boot=garagefirst - the page without it boots as before; the background run's own logic on fakes
   { id: 'GARAGEFIRST', file: '_garagefirst_check.js', tier: 'core' },
   { id: 'XRAYLATE', file: '_xraylate_check.js', argv: ['--selftest'], tier: 'full', timeout: 3600_000, weight: 2, wall: 1500 },   // WS-774 c (the user 28 Dec via A0: "chopping off the 100 seconds"): potato and laptop link the see-through twins at the switch's first use, under a note, the garage live
