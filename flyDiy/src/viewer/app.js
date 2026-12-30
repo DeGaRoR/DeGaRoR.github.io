@@ -11691,6 +11691,12 @@
     // G2480: in the air the pilot's rudder and aileron become the hand's trims (the elevator always did); on the
     // ground they start centred. Hand -> pilot: what only the hand writes leaves with it (sim_host handOff, the same)
     if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0, takeover: by === 'takeover' }); stillT = 0; if (INP.syncSwitchesLater) INP.syncSwitchesLater(); }   // HOTAS-3: the switches where they stand
+    // WS-291 (RUDDER ASSIST): THE AUTOMATIC LIGHT IS SAID ONCE (A0 30 Dec: the user's OK of 26 Dec, "said once, changeable") - the
+    // first hand-flown flight with the level on Auto and no rudder pedals found; the Controls sheet changes it
+    if (on && typeof INP.rudderAssist === 'function' && (INP.opt('rudderAssist') || 'auto') === 'auto' && INP.rudderAssist() === 'light' && prefGet('flydiy.raSaid', '0') !== '1') {
+      prefSet('flydiy.raSaid', '1');
+      apWhyPush({ kind: 'assist', head: 'Rudder assist: Light, no pedals found', line: 'Change it in Controls' });
+    }
     else {
       sim.ctl.brakeD = 0; sim.ctl.wr = null;
       ap.reEngage({ phase: resyncPhase() });
@@ -11960,7 +11966,7 @@
   // newest on top, three at most; a click clears them. The hand giving the aeroplane back says what it flies now
   // (setManual -> apWhyPlan: AP_WHY.plan). window.FLYDIY_APWHY { rows(), log(), seen() } is the rigs' read (GATE APHONEST,
   // tools/evidence/AP-HONEST.js).
-  const APWHY_S = { divert: 30, 'gave-up': 30, energy: 30, abort: 25, declined: 25, 'go-around': 20, committed: 15, dest: 12, route: 12, plan: 10 };
+  const APWHY_S = { assist: 12, divert: 30, 'gave-up': 30, energy: 30, abort: 25, declined: 25, 'go-around': 20, committed: 15, dest: 12, route: 12, plan: 10 };
   let apWhyEl = null, apWhyRows = [], apWhyLog = [], apWhySeen = { ap: null, n: 0 }, apWhyN = 0;
   const apWhyNow = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
   function apWhyPush(ev) {
@@ -20852,7 +20858,7 @@
     if (!on) { CS.trail.length = 0; return; }
     const E = CS.E || (CS.E = { tag: $('csTag'), trimT: $('csTrimT'), trim: $('csTrim'), dot: $('csDot'), tr: el.querySelectorAll('.csTr'),
       rud: $('csRud'), toeL: $('csToeL'), toeR: $('csToeR'), thr: $('csThr'), thrT: $('csThrT'), flap: $('csFlap'), flapT: $('csFlapT'),
-      gearC: $('csGearC'), gear: $('csGear'), gearT: $('csGearT'), eng: $('csEng') });
+      gearC: $('csGearC'), gear: $('csGear'), gearT: $('csGearT'), eng: $('csEng'), ra: $('csRA') });
     const c = sim.ctl, o = sim.out || {}, K = CS.k;
     const cl = (v, a, b) => Math.max(a, Math.min(b, +v || 0));
     const put = (key, node, v) => { if (node && K[key] !== v) { K[key] = v; node.style.transform = v; } };
@@ -20876,6 +20882,19 @@
     const tp = Math.round(Math.abs(tr) * 100);
     txt('trimT', E.trimT, tp === 0 ? 'TRIM 0' : 'TRIM ' + (tr > 0 ? 'up ' : 'dn ') + tp);
     put('rud', E.rud, 'translateX(' + (cl(-c.dr, -1, 1) * 28).toFixed(1) + 'px)');
+    // WS-291: THE RUDDER ASSIST'S CHIP beside the trim - by hand with the assist on: RUD A and its level, dim while the
+    // player's own foot works (the pedal moving or past half: the assist stands back, 39d_rudder_assist.js)
+    if (E.ra) {
+      const raL = !ap && INP && typeof INP.rudderAssist === 'function' ? INP.rudderAssist() : 'off', raOn = raL === 'light' || raL === 'full';
+      if (E.ra.hidden === raOn) E.ra.hidden = !raOn;
+      if (raOn) {
+        const pd = INP.pedal(), busy = Math.abs(pd) >= 0.5 || Math.abs(pd - (CS.raPd ?? pd)) > 0.05;
+        CS.raPd = pd;
+        txt('ra', E.ra, 'RUD A ' + (raL === 'full' ? 'FULL' : 'LIGHT'));
+        const op = busy ? '0.45' : '1';
+        if (K.raOp !== op) { K.raOp = op; E.ra.style.opacity = op; }
+      }
+    }
     const bk = cl(c.brake, 0, 1), bd = cl(c.brakeD, -1, 1);
     put('toeL', E.toeL, 'scaleX(' + cl(bk - bd, 0, 1).toFixed(2) + ')');
     put('toeR', E.toeR, 'scaleX(' + cl(bk + bd, 0, 1).toFixed(2) + ')');
