@@ -23,3 +23,4 @@ KTX2  GATE KTX2: PASS  | exit 0, wall 81 s
 LAKEBED  GATE LAKEBED: PASS  | exit 0, wall 12 s
 LAWN  GATE LAWN: PASS  | exit 0, wall 36 s
 LIFE  GATE LIFE: PASS  | exit 0, wall 0 s
+LIGHT  GATE LIGHT: PASS  | exit 0, wall 9 s
