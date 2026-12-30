@@ -1,4 +1,4 @@
-RUNNING stepcost-4 on WORKER-4, 03:27Z; run.sh's summary so far (ci/stepcost-4/out-stepcost-4/summary.txt):
+run.sh exit 143; its summary word for word (also ci/stepcost-4/out-stepcost-4/summary.txt):
 stepcost-4 HEAD d1774e4222c886b4a8a79c97b4c5c7720110d22a node v22.23.5 nproc 4
 CHECK tools/_pilotstep_check.js | exit 0
 CHECK src/core/29_obstacles.js | exit 0
@@ -116,3 +116,28 @@ SHOW A 60000 | exit 1 | GATE PILOTSTEP: FAIL (7)
   A 60000   FAIL Cub HOME circuit: B. no pilot step asks the world over 2000 questions (7101)
   A 60000 GATE PILOTSTEP: FAIL (7)
 BUILD B | exit 0
+SHOW B 60000 | exit 1 | GATE PILOTSTEP: FAIL (7)
+  B 60000   Cub HOME > w7, then w6: 54000 steps, track 780dbb4f, median 0.110 ms, drawn trees at the end 124 sets / 817227 trunks (--fill=60000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+  B 60000     first air t 116.0 s, air steps 47042
+  B 60000     said t 116 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  B 60000     said t 176 new-destination: the destination is now Old Community Runway - re-planning the arrival from here
+  B 60000     slowest: t 174.93 CLIMB>ENROUTE 43.52 ms, 20067 world questions, VPROFILE.plan x1 28.0 ms at (1174, 1504) 201 m up
+  B 60000     most questions: t 174.93 CLIMB>ENROUTE 43.52 ms, 20067 world questions, VPROFILE.plan x1 28.0 ms at (1174, 1504) 201 m up
+  B 60000   FAIL Cub HOME > w7, then w6: A. no pilot step over 5 ms (43.5 ms, machine median 0.110 ms)
+  B 60000   FAIL Cub HOME > w7, then w6: B. no pilot step asks the world over 2000 questions (20067)
+  B 60000   Cub w14 circuit: 5 steps, track d89dcdc0, median 0.144 ms, drawn trees at the end 101 sets / 617015 trunks (--fill=60000 a km2), end TAXI
+  B 60000     first air NEVER, air steps 0
+  B 60000     slowest: t 0 DEPART>TAXI 13.66 ms, 7101 world questions at (-4804, -13487) 1 m up
+  B 60000     most questions: t 0 DEPART>TAXI 13.66 ms, 7101 world questions at (-4804, -13487) 1 m up
+  B 60000   FAIL Cub w14 circuit: A. no pilot step over 5 ms (13.7 ms, machine median 0.144 ms)
+  B 60000   FAIL Cub w14 circuit: B. no pilot step asks the world over 2000 questions (7101)
+  B 60000   FAIL Cub w14 circuit: C. the flight reaches the air (first CLIMB off the ground: never, end TAXI)
+  B 60000   Cub HOME circuit: 29977 steps, track 7c1493bc, median 0.083 ms, drawn trees at the end 127 sets / 858757 trunks (--fill=60000 a km2), end STOPPED (completed)
+  B 60000     first air t 116.0 s, air steps 23019
+  B 60000     said t 116 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  B 60000     slowest: t 0 DEPART>TAXI 8.84 ms, 7101 world questions at (-152, 618) 1 m up
+  B 60000     most questions: t 0 DEPART>TAXI 8.84 ms, 7101 world questions at (-152, 618) 1 m up
+  B 60000   FAIL Cub HOME circuit: A. no pilot step over 5 ms (8.8 ms, machine median 0.083 ms)
+  B 60000   FAIL Cub HOME circuit: B. no pilot step asks the world over 2000 questions (7101)
+  B 60000 GATE PILOTSTEP: FAIL (7)
+TRACKS 60000 | SAME | steps, track 780dbb4f steps, track d89dcdc0 steps, track 7c1493bc 
