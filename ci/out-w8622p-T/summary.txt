@@ -7,3 +7,4 @@ w8622p-WT HEAD 89ced7e9748dbea4a0801105ca238dfb948a6c3d start 2026-12-30T07:41:4
    line 3 exit 0 07:42:04
 == per gate (w8622p-WT, 07:42:04)
 REDS W8622P W T DONE 07:42:04: PASS 0 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
