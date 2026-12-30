@@ -55,3 +55,5 @@ swirlnew-4 (WORKER-5) - ref claude/ready/swirlnew-4 = fffaadbc6eaedfdaa6944beca0
       INFO   three      | nose + wing pair|  25 |     680 |     366 | as the single: falls switched   (rudder 5452 -> 4657, torque sum 594.2, side 147 -> 79 N)
       INFO   Twin Otter at 14 m/s: fin strips off each disc's axis 2.76/2.76, 2.90/2.90, 3.38/3.38 m against wake radii 0.94 / 0.94 m; torque roll 3560 N.m (both discs); P-factor yaw at alpha 2.4 deg, 30 m/s: 123.8 N.m
       GATE ENGTORQUE: PASS
+22:29:49 step 5 selftest exit 0, wall 312 s: caught 15 of 15 selftest rows
+      GATE ENGTORQUE: PASS
