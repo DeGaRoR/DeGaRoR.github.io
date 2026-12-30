@@ -1,1 +1,2 @@
 job c30f-W7 (* A0 REDS); ref 17e83898244be244ee27c31dee75b2468a9d37f0 (claude/ci/c30f-1); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/c30f/run.sh 7 "$PWD/out-c30f-7" (read first, node only); one lane; WORKER-7 start 2026-12-30T13:27:57Z
+run.sh rc 0 end 2026-12-30T16:52:24Z; HEAD after 17e83898244be244ee27c31dee75b2468a9d37f0; tracked files changed after: 9; OOM kills during 0
