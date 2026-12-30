@@ -171,3 +171,77 @@ GATE BAY: PASS
 SMALLFAR  PASS     0.1 s
 BAY       PASS     0.0 s
 == line 22 start 03:36:41: for n in 8 10 18 57; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 22 exit 0 03:55:50
+## DERIVED list:8
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:10
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:18
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:57
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30tv-W3, 03:55:50)
+COMMITHYGIENE PASS       1 PASS;
+BUILT PASS       1 PASS;
+SEATCULL PASS       1 PASS;
+GARAGEIDS PASS       1 PASS;
+EDITFASTEQ PASS       4 PASS;
+FLOATCG PASS       1 PASS;
+CABINFAR PASS       1 PASS;
+GLIDE PASS       1 PASS;
+DMGHEAL PASS       1 PASS;
+DMGWALL PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+DMGHULL PASS       1 PASS;
+WATERDAMP PASS       1 PASS;
+PILOTACT PASS       1 PASS;
+POSEBACK PASS       1 PASS;      1 the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline;
+QSPARITY PASS       1 PASS;
+GPSFACE PASS       1 PASS;
+STOL PASS       1 PASS;
+ROOMMERGE PASS       1 PASS;
+SKISFLY PASS       1 PASS;
+STAGES PASS       1 PASS;
+DMGNOSEOVER PASS       1 PASS;
+ROLLSND PASS       1 PASS;
+DMGDAMP FAIL       1 FAIL (4);
+BOXCRAFT PASS       1 PASS;
+LODS PASS       1 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5;      1 PASS;
+AIDS PASS       1 PASS;
+MUDLADDER PASS       1 PASS;
+INTERIORCUT PASS       1 PASS;
+WHEELSIZE PASS       1 PASS;
+CERTGATES PASS       1 PASS;
+FREIGHT PASS       1 PASS;
+GAMEPREM PASS       1 PASS;
+RWYKIT PASS       1 PASS;
+WORLDRENDER PASS       1 PASS;
+TREES PASS       1 PASS;
+SHOULDER PASS       1 PASS;
+MASS PASS       1 PASS;
+DERELICT PASS       1 PASS;
+STORY PASS       1 PASS;
+GROUNDLIB PASS       1 PASS;
+PHONEBENCH PASS       1 PASS;
+ELEC PASS       1 PASS;
+SEATS PASS       1 PASS;
+GEO PASS       1 PASS;
+PERFBENCH PASS       1 PASS;
+WIRES PASS       1 PASS;
+LOADS PASS       1 PASS;
+NODUMMY PASS       1 PASS;
+TREEPACKJS PASS       1 PASS;
+BC7 PASS       1 PASS;
+SCENERYLIGHTS PASS       1 PASS;
+SMALLFAR PASS       1 PASS;
+BAY PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:8 PASS
+list:10 PASS
+list:18 PASS
+list:57 PASS
+REDS C30TV W 3 DONE 03:55:50: PASS 53 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

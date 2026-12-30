@@ -1,0 +1,247 @@
+c30tv-W3 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 start 2026-12-29T23:41:06Z
+== line 1 start 23:41:06: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 23:41:09
+== line 2 start 23:41:09: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE,BUILT   # as in t29b-1
+   line 2 exit 0 23:41:18
+GATE COMMITHYGIENE: PASS
+GATE BUILT: PASS
+COMMITHYGIENE PASS     4.3 s
+BUILT     PASS     4.3 s
+== line 3 start 23:41:18: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 23:41:18
+== line 4 start 23:41:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SEATCULL
+   line 4 exit 0 00:03:56
+GATE SEATCULL - from the seat the aeroplane's rigid parts wholly outside the view are not drawn; nothing that can be seen is left out
+GATE SEATCULL: PASS
+SEATCULL  PASS  1357.7 s
+== line 5 start 00:03:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEIDS
+   line 5 exit 0 00:34:44
+GATE GARAGEIDS: PASS
+GARAGEIDS PASS  1848.3 s
+== line 6 start 00:34:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+   line 6 exit 0 01:41:22
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+EDITFASTEQ PASS  1429.4 s  [4 shards]
+== line 7 start 01:41:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
+== line 7 start 02:16:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
+   line 7 exit 0 02:32:09
+GATE FLOATCG: PASS
+FLOATCG   PASS   929.7 s
+== line 8 start 02:32:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+   line 8 exit 0 02:45:49
+GATE CABINFAR: PASS
+CABINFAR  PASS   819.9 s
+== line 9 start 02:45:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLIDE
+   line 9 exit 0 02:55:15
+GATE GLIDE: PASS
+GLIDE     PASS   565.9 s
+== line 10 start 02:55:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
+   line 10 exit 0 03:04:25
+GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+GATE DMGHEAL: PASS
+DMGHEAL   PASS   549.9 s
+== line 11 start 03:04:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+   line 11 exit 0 03:12:03
+GATE DMGWALL: PASS
+DMGWALL   PASS   457.9 s
+== line 12 start 03:12:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   line 12 exit 0 03:15:57
+GATE COVERBOOT: PASS
+COVERBOOT PASS   234.1 s
+== line 13 start 03:15:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
+   line 13 exit 0 03:18:32
+GATE DMGHULL: PASS
+DMGHULL   PASS   155.2 s
+== line 14 start 03:18:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATERDAMP
+   line 14 exit 0 03:20:29
+GATE WATERDAMP: PASS
+WATERDAMP PASS   117.0 s
+== line 15 start 03:20:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTACT
+   line 15 exit 0 03:21:53
+GATE PILOTACT: PASS
+PILOTACT  PASS    84.1 s
+== line 16 start 03:21:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEBACK
+   line 16 exit 0 03:22:50
+GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+GATE POSEBACK: PASS
+POSEBACK  PASS    56.9 s
+== line 17 start 03:22:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
+   line 17 exit 0 03:23:10
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+GATE QSPARITY: PASS
+QSPARITY  PASS    19.9 s
+== line 18 start 03:23:10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,STOL,ROOMMERGE,SKISFLY,STAGES,DMGNOSEOVER,ROLLSND,DMGDAMP,BOXCRAFT,LODS,AIDS,MUDLADDER
+   line 18 exit 1 03:34:45
+GATE STOL: PASS
+GATE SKISFLY: PASS
+GATE DMGNOSEOVER: PASS
+GATE DMGDAMP: FAIL (4)
+GATE ROLLSND: PASS
+GATE BOXCRAFT
+GATE BOXCRAFT: PASS
+GATE ROOMMERGE: PASS
+GATE AIDS: PASS
+GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5
+GATE LODS: PASS
+GATE MUDLADDER: PASS
+GATE STAGES
+GATE STAGES: PASS
+GATE GPSFACE: PASS
+STOL      PASS   221.7 s
+SKISFLY   PASS   195.6 s
+DMGNOSEOVER PASS    50.9 s
+DMGDAMP   FAIL    67.8 s
+ROLLSND   PASS    86.9 s
+BOXCRAFT  PASS     0.1 s
+ROOMMERGE PASS   181.1 s
+AIDS      PASS    43.9 s
+LODS      PASS    40.8 s
+MUDLADDER PASS    32.1 s
+STAGES    PASS   148.7 s
+GPSFACE   PASS   307.8 s
+== line 19 start 03:34:45: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTERIORCUT,WHEELSIZE,CERTGATES,FREIGHT,GAMEPREM,RWYKIT,WORLDRENDER,TREES,SHOULDER,MASS,DERELICT,STORY
+   line 19 exit 0 03:36:35
+GATE MASS: PASS
+GATE WORLDRENDER: PASS
+GATE TREES: PASS
+GATE RWYKIT - the runway kit (WS-138)
+GATE RWYKIT: PASS
+GATE INTERIORCUT: PASS
+GATE SHOULDER: PASS
+GATE WHEELSIZE: PASS
+GATE GAMEPREM: PASS
+GATE STORY: PASS
+GATE CERTGATES: PASS
+GATE FREIGHT: PASS
+GATE DERELICT: PASS
+MASS      PASS     5.5 s
+WORLDRENDER PASS    10.6 s
+TREES     PASS    10.7 s
+RWYKIT    PASS    14.8 s
+INTERIORCUT PASS    24.1 s
+SHOULDER  PASS     6.5 s
+WHEELSIZE PASS    25.1 s
+GAMEPREM  PASS    14.9 s
+STORY     PASS     3.3 s
+CERTGATES PASS    19.2 s
+FREIGHT   PASS    76.3 s
+DERELICT  PASS     5.4 s
+== line 20 start 03:36:35: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PHONEBENCH,ELEC,SEATS,GEO,PERFBENCH,WIRES,LOADS,NODUMMY,TREEPACKJS,BC7,SCENERYLIGHTS
+   line 20 exit 0 03:36:41
+GATE SCENERYLIGHTS: PASS
+GATE PHONEBENCH: PASS
+GATE LOADS: PASS
+GATE SEATS: PASS
+GATE TREEPACKJS - the page's tree pack is the json's
+GATE TREEPACKJS: PASS
+GATE GEO: PASS
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+GATE GROUNDLIB: PASS
+GATE WIRES: PASS
+GATE BC7: PASS
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  FAIL 6 cold AND warm: a second launch with the cache kept
+GATE PERFBENCH: PASS
+GATE NODUMMY: PASS
+GATE ELEC: PASS
+SCENERYLIGHTS PASS     0.0 s
+PHONEBENCH PASS     2.1 s
+LOADS     PASS     0.3 s
+SEATS     PASS     1.0 s
+TREEPACKJS PASS     0.1 s
+GEO       PASS     1.3 s
+GROUNDLIB PASS     3.1 s
+WIRES     PASS     0.9 s
+BC7       PASS     0.1 s
+PERFBENCH PASS     0.8 s
+NODUMMY   PASS     1.0 s
+ELEC      PASS     1.5 s
+== line 21 start 03:36:41: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SMALLFAR,BAY
+   line 21 exit 0 03:36:41
+GATE SMALLFAR
+GATE SMALLFAR: PASS
+GATE BAY: PASS
+SMALLFAR  PASS     0.1 s
+BAY       PASS     0.0 s
+== line 22 start 03:36:41: for n in 8 10 18 57; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 22 exit 0 03:55:50
+## DERIVED list:8
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:10
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:18
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:57
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30tv-W3, 03:55:50)
+COMMITHYGIENE PASS       1 PASS;
+BUILT PASS       1 PASS;
+SEATCULL PASS       1 PASS;
+GARAGEIDS PASS       1 PASS;
+EDITFASTEQ PASS       4 PASS;
+FLOATCG PASS       1 PASS;
+CABINFAR PASS       1 PASS;
+GLIDE PASS       1 PASS;
+DMGHEAL PASS       1 PASS;
+DMGWALL PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+DMGHULL PASS       1 PASS;
+WATERDAMP PASS       1 PASS;
+PILOTACT PASS       1 PASS;
+POSEBACK PASS       1 PASS;      1 the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline;
+QSPARITY PASS       1 PASS;
+GPSFACE PASS       1 PASS;
+STOL PASS       1 PASS;
+ROOMMERGE PASS       1 PASS;
+SKISFLY PASS       1 PASS;
+STAGES PASS       1 PASS;
+DMGNOSEOVER PASS       1 PASS;
+ROLLSND PASS       1 PASS;
+DMGDAMP FAIL       1 FAIL (4);
+BOXCRAFT PASS       1 PASS;
+LODS PASS       1 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5;      1 PASS;
+AIDS PASS       1 PASS;
+MUDLADDER PASS       1 PASS;
+INTERIORCUT PASS       1 PASS;
+WHEELSIZE PASS       1 PASS;
+CERTGATES PASS       1 PASS;
+FREIGHT PASS       1 PASS;
+GAMEPREM PASS       1 PASS;
+RWYKIT PASS       1 PASS;
+WORLDRENDER PASS       1 PASS;
+TREES PASS       1 PASS;
+SHOULDER PASS       1 PASS;
+MASS PASS       1 PASS;
+DERELICT PASS       1 PASS;
+STORY PASS       1 PASS;
+GROUNDLIB PASS       1 PASS;
+PHONEBENCH PASS       1 PASS;
+ELEC PASS       1 PASS;
+SEATS PASS       1 PASS;
+GEO PASS       1 PASS;
+PERFBENCH PASS       1 PASS;
+WIRES PASS       1 PASS;
+LOADS PASS       1 PASS;
+NODUMMY PASS       1 PASS;
+TREEPACKJS PASS       1 PASS;
+BC7 PASS       1 PASS;
+SCENERYLIGHTS PASS       1 PASS;
+SMALLFAR PASS       1 PASS;
+BAY PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:8 PASS
+list:10 PASS
+list:18 PASS
+list:57 PASS
+REDS C30TV W 3 DONE 03:55:50: PASS 53 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
