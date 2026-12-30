@@ -723,7 +723,13 @@ const TREE_HITS = (() => {
     for (let c = 0; c < nx * nz; c++) start[c + 1] += start[c];
     const idx = new Int32Array(start[nx * nz]), at = start.slice(0, nx * nz);
     for (let i = 0; i < n; i++) each(i, c => { idx[at[c]++] = i; });
-    return { arr, n, x0, z0, x1, z1, top, cell, cx0, cz0, nx, nz, start, idx };
+    // STEPCOST (SMOOTH BRUTUS-5 row 6b, A0 30 Dec): EACH CELL'S HIGHEST CROWN, built once here (the worker's tset op, never a
+    // pilot step) - the crown as VPROFILE.obstAbove reads a trunk (foot + (trunk top - foot) / 0.65), in doubles from the same
+    // Float32 values, so a cell whose highest crown is under the top found so far holds no tree that could raise it: the walk
+    // skips it and the maximum is the same to the bit (the solver's trunk walk does not read it)
+    const crown = new Float64Array(nx * nz).fill(-Infinity); let crownMax = -Infinity;
+    for (let c = 0; c < nx * nz; c++) for (let j = start[c], j1 = start[c + 1]; j < j1; j++) { const q = idx[j] * STRIDE, y = arr[q + 2] + (arr[q + 4] - arr[q + 2]) / 0.65; if (y > crown[c]) crown[c] = y; if (y > crownMax) crownMax = y; }
+    return { arr, n, x0, z0, x1, z1, top, cell, cx0, cz0, nx, nz, start, idx, crown, crownMax };
   }
   function make() {
     const sets = new Map();

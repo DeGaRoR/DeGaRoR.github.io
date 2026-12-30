@@ -120,10 +120,13 @@ const VPROFILE = (() => {
     if (T && T.list && T.count) {
       for (const S of T.list) {
         if (x + r < S.x0 || x - r > S.x1 || z + r < S.z0 || z - r > S.z1) continue;
+        // STEPCOST: a set (or a cell) whose highest crown is under the top found so far cannot raise it (TREE_HITS bin's crown)
+        const CR = S.crown; if (CR && S.crownMax - g <= top) continue;
         const A = S.arr, a0 = Math.max(0, Math.floor((x - r) / S.cell) - S.cx0), a1 = Math.min(S.nx - 1, Math.floor((x + r) / S.cell) - S.cx0);
         const b0 = Math.max(0, Math.floor((z - r) / S.cell) - S.cz0), b1 = Math.min(S.nz - 1, Math.floor((z + r) / S.cell) - S.cz0);
         for (let b = b0; b <= b1; b++) for (let a = a0; a <= a1; a++) {
           const c = b * S.nx + a;
+          if (CR && CR[c] - g <= top) continue;
           for (let j = S.start[c], j1 = S.start[c + 1]; j < j1; j++) {
             const q = S.idx[j] * 5, dx = A[q] - x, dz = A[q + 1] - z;
             if (dx * dx + dz * dz > r * r) continue;
