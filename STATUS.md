@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-30T04:11:10Z (UTC)
+- updated: 2026-12-30T04:32:47Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: stepcost-9 HERE (alone)
-- last progress: 04:11Z stepcost-9 STARTED
+- running job: stepcost-9 HERE (alone); stepcost-9b next
+- last progress: 04:32Z stepcost-9: SHOW A 20000 PASS; stepcost-9b queued behind it
 - queue: stepcost-9 (Pilot WS-858, low priority, timed, alone; 3a609436fa): RUNNING HERE since 04:11Z (a TV3 smoke line would go first)
+stepcost-9b (Pilot WS-858, low priority, timed, alone; 67661632e9): NEXT, starts by itself after stepcost-9
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
