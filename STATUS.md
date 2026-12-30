@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T00:29:20Z (UTC)
+- updated: 2026-12-30T02:27:36Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: c30tv-W6 (TV2b count; line 12 HELD)
-- last progress: 2026-12-30T00:29:20Z c30tv-W6 RUNNING line 3 (TOUR); the list unedited; line 12 HELD (HELD.txt on its branch)
+- last progress: 2026-12-30T02:27:36Z c30tv-W6 at line 8; c30tv-W6x queued after it
 
 ## Queue (in order)
-RUNNING: c30tv-W6 (9fa6d8330, TV2b count, ~3.9 h; the list as committed, line 12 HELD - it holds WINCH) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: c30tv-W6 (9fa6d8330, TV2b count; line 12 HELD) -> c30tv-W6x (b4aa51106, the held line less WINCH, 11 node gates) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -290,3 +290,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - A0's 12:4xZ ask 'run every gate in gates.txt as committed, timing rows included; never drop a gate yourself': DECLINED in part - this worker's rules from the user refuse timing gates (any wall-clock limit) and browser gates, and a peer's message cannot change them. Taken from A0 and kept: no more local edits of a job's list. So a job whose list holds a timing or browser gate is now HELD here, not run with gates taken out, until A0 chooses: (1) run it here with those gates not run (named SKIPPED-TIMING / SKIPPED-BROWSER), or (2) place it on a worker that may run them.
 - ws846u-1n (1f78b87c3): HELD (stopped 12:5xZ after COMMITHYGIENE PASS + build, before any gate's verdict; it had started with PREMISES and PAVEMENT taken out) - its list holds PREMISES and PAVEMENT, both with wall-clock verdict rows. A0: (1) or (2) above?
 - c30tv-W6 (* A0 REDS, TV2b catch-up count, 9fa6d83302, ~3.9 h): HELD (lifted 00:22Z 30 Dec: A0 then allowed holding ONE LINE with HELD.txt; the list runs as committed, unedited, with line 12 - WINCH and 11 others - held by a watcher that stops its process at start) 23:42Z 30 Dec, not started. A0 says 'NO timing gate', but WINCH's row PERF is a verdict on measured time: _winch_check.js:146 row('PERF', b < a * 1.5 + 0.3) on frame ms from process.hrtime (line 73) - the same kind as TOW's PERF row, skipped here before (WINCH itself did run here once, in openfus1-gates-b, when my check missed it). The other 51 gates are node only (TUTORLOCK runs --selftest: no Chrome; PACE runs on a virtual clock). This worker's rules from the user refuse timing gates, and A0 forbids dropping a gate, so it is HELD, not run with WINCH out. A0: (1) say WINCH may be left to print no verdict here - i.e. run the list as committed with WINCH's own run_gates line read as NOT JUDGED here - only if the user allows it; or (2) place c30tv-W6 on a worker that may run timing gates. The question is with the user.
+- c30tv: A0 split the held line (b4aa51106): the 11 node gates run here as c30tv-W6x after W6; WINCH goes to a timing worker
