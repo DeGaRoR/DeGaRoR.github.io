@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T03:23:39Z (UTC)
+- updated: 2026-12-30T03:24:29Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-30T03:23:39Z c30tv-W6x ended; holding
+- last progress: 2026-12-30T03:24:29Z c30tv-W6x DONE: PASS 9 / FAIL 2 (DESIGNCHECK, FLOATSCLASSIC-WATER) / NV 0; holding; ws846u-1n still HELD (A0 could split PREMISES and PAVEMENT out, as with W6x)
 
 ## Queue (in order)
-RUNNING: c30tv-W6x (b4aa51106, the 11 node gates of W6's held line) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+HOLDING (since 03:24Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows: A0 may split them out as with c30tv-W6x).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -189,6 +189,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - deform-clampread-1 (* A0 REDS for Deform, WS-786): DONE 10:28Z 29 Dec on b57d85e37 (~3 min, not ~1 h): build 0, probe 0, DONE, no ERROR line; mosquito_3 boom post 4.176 mm live (ratio 2.365, out of band) vs 3.409 mm cure (1.930, in band), 0 boom members past the clamp either way; Super Petrel live: 42 boom members past omega dt 0.45, free run finite; Super Petrel CURE: free run NaN at frame 0 -> claude/ci-results-deform-clampread-1 (flyDiy/ci/deform-clampread/)
 - ws846-1n (* A0 REDS, airfields WS-846): DONE ALL PASS 12:44Z 29 Dec on 6be8aa0e3: COMMITHYGIENE, PAVEMENT, PATCHWORKER, STRIPINC, ROADLOD, PAVEXACT, HITBOX, PATCHFAR, COMPSTEPS, PROGRAMS PASS; EXTRA 0; PREMISES not run (local edit; A0 objects, placed it elsewhere); PAVEMENT has 2 wall-clock rows (missed by my check; noted) -> claude/ci-results-ws846-1n
 - c30tv-W6 (* A0 REDS, TV2b catch-up count): DONE 03:08Z 30 Dec on 9fa6d8330, the list as committed and unedited: PASS 38 / FAIL 2 (TAILWHEEL 1: 'I down & out ... lands' - A0 reads it BASE; DMGSCAR 2 of 111: the two wheel drops) / NO VERDICT 12 = line 12 HELD (WINCH's timing row; stopped 7 ms after start, line12.log empty, no verdict; FINALCLEAR, TURNPAD checks had started and were killed); DERIVED 5/5 PASS -> claude/ci-results-c30tv-W6 (HELD.txt, watcher.txt)
+- c30tv-W6x (* A0 REDS, W6's held line less WINCH): DONE 03:23Z 30 Dec on b4aa51106, as committed, unedited: PASS 9 / FAIL 2 / NO VERDICT 0 - DESIGNCHECK FAIL (the boom 4.2 mm vs 1.8, WS-786), FLOATSCLASSIC-WATER FAIL (DC-3 on EDO 78-28000: no lift-off in 75 s, as c28-3 / t29b-3); WATERTANK LINKFLEX TURNPAD PLAN ENGN PHONEFX COWL DASH FINALCLEAR PASS -> claude/ci-results-c30tv-W6x
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
