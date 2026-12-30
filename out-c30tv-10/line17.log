@@ -329,3 +329,26 @@ ok   every option of every covered table has a segment (162 options, 24 groups)
 all tech rows hold
 GATE TECH: PASS
 [run_gates] 11/12 jobs done · running PROCURE 30 s
+[run_gates] 11/12 jobs done · running PROCURE 60 s
+[run_gates] 11/12 jobs done · running PROCURE 90 s
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+
+──────── summary ────────
+FMIST     PASS     2.4 s
+FARSLOTS  PASS     5.4 s
+PROPS     PASS     0.4 s
+FADES     PASS     0.7 s
+FIT       PASS     6.0 s
+QUADWIN   PASS     0.9 s
+SAVE      PASS     0.8 s
+CARDFUTURE PASS     1.7 s
+PARKING   PASS     4.8 s
+STOREDRAW PASS     0.4 s
+TECH      PASS     1.2 s
+PROCURE   PASS    92.5 s
+total            117.2 s
+wall              92.5 s  (jobs 2)
+
+BATTERY: PASS
