@@ -10097,33 +10097,48 @@
     if (t === 'laptop' || t === 'potato' || t === 'phone') return 0;
     return t === 'retro' || t === 'current' ? 0.1 : GROUND_DEPOSIT.DEF.h;
   }
-  function gdGather(U) {
-    const inv = U.uCraftInv.value, M4 = new THREE.Matrix4(), v = new THREE.Vector3(), T = [], part = [];
-    const WW = U.uWxW.value, WD = U.uWxWd.value, nW = Math.round(U.uWxN.value.y);
+  function gdGather(U) { const g = gdGatherSteps(U); let r; while (!(r = g.next()).done); return r.value; }
+  // WS-859 (Game 30 Dec, A0's row 4: 0.55-0.73 s in ONE standing picture at every start - gdBuild, 698-735 ms on the 3080):
+  // THE GATHER AS A GENERATOR. Its first step takes every mesh and its craft matrix (uCraftInv x matrixWorld) and the wheels'
+  // uniforms, all at that moment (the first step runs where gdBuild ran: inside FLOWN_BAKE.withKept); then it walks the
+  // triangles, yielding every 64 - so a grid made over many pictures is the grid of its first step's moment, to the byte.
+  // gdGather (above) drains it in one call: gdBuild, gdRoll and the tools as before.
+  function* gdGatherSteps(U) {
+    const inv = U.uCraftInv.value, v = new THREE.Vector3(), L = [];
+    const WW = U.uWxW.value.map(w => w.clone()), WD = U.uWxWd.value.map(w => w.clone()), nW = Math.round(U.uWxN.value.y);
     const A = [0, 0, 0], B = [0, 0, 0], C = [0, 0, 0];
     model.grp.updateMatrixWorld(true);
+    let nT = 0;
     model.grp.traverse(o => {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
       if (/^edVessel_|^edFuel_|^edCrew|^edWellGhost/.test(o.name || '')) return;
       const m = Array.isArray(o.material) ? o.material[0] : o.material, ud = m && m.userData;
       if (!m || (ud && (ud.flownBaked || ud.aeroFinish === 'glass')) || (m.transparent && m.opacity < 0.3)) return;   // (the bake's folds share the live meshes' arrays)
-      const g = o.geometry, P = g.attributes.position, R = g.attributes.aRest, ix = g.index, n = ix ? ix.count : P.count;
-      M4.multiplyMatrices(inv, o.matrixWorld);
+      const g = o.geometry, n = g.index ? g.index.count : g.attributes.position.count;
+      L.push({ g, n, M4: new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld) }); nT += Math.floor(n / 3);
+    });
+    const T = new Float32Array(nT * 9), part = new Uint8Array(nT);   // (the arrays at their size: no copy at the end)
+    yield 0;
+    let t = 0;
+    for (const e of L) {
+      const g = e.g, M4 = e.M4, P = g.attributes.position, R = g.attributes.aRest, ix = g.index, n = e.n;
       const at = (i, out) => { const k = ix ? ix.getX(i) : i;
         if (R && R.getW(k) > 2.5) { out[0] = R.getX(k); out[1] = R.getY(k); out[2] = R.getZ(k); return; }   // WS-063: already craft
         if (R && R.getW(k) > 1.5) v.set(R.getX(k), R.getY(k), R.getZ(k)); else v.set(P.getX(k), P.getY(k), P.getZ(k));
         v.applyMatrix4(M4); out[0] = v.x; out[1] = v.y; out[2] = v.z; };
       for (let i = 0; i + 2 < n; i += 3) {
+        if ((t & 63) === 63) yield t;
         at(i, A); at(i + 1, B); at(i + 2, C);
         const cx = (A[0] + B[0] + C[0]) / 3, cy = (A[1] + B[1] + C[1]) / 3, cz = (A[2] + B[2] + C[2]) / 3;
         let p = 1;
         for (let j = 0; j < nW; j++) { const w = WW[j], Rr = Math.max(w.w, 0.05), hw = Math.max(WD[j].x, 0.02);
           if (Math.abs(cx - w.x) <= hw * 1.4 && Math.hypot(cy - w.y, cz - (w.z + Rr)) <= Rr * 1.08) { p = 2; break; } }
-        T.push(A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2]); part.push(p);
+        const b = t * 9; T[b] = A[0]; T[b + 1] = A[1]; T[b + 2] = A[2]; T[b + 3] = B[0]; T[b + 4] = B[1]; T[b + 5] = B[2]; T[b + 6] = C[0]; T[b + 7] = C[1]; T[b + 8] = C[2];
+        part[t++] = p;
       }
-    });
+    }
     let zLow = Infinity; for (let j = 0; j < nW; j++) zLow = Math.min(zLow, WW[j].z);
-    return { tris: Float32Array.from(T), part: Uint8Array.from(part), zLow: isFinite(zLow) ? zLow : null };
+    return { tris: t === nT ? T : T.slice(0, t * 9), part: t === nT ? part : part.slice(0, t), zLow: isFinite(zLow) ? zLow : null };
   }
   function gdBuild() {
     const U = gdU(), h = gdCell();
@@ -10133,7 +10148,47 @@
     const t0 = performance.now(), FBk = window.FLOWN_BAKE && window.FLOWN_BAKE.withKept, gat = FBk ? FBk(() => gdGather(U)) : gdGather(U);
     if (!gat.tris.length) return null;
     const G = GROUND_DEPOSIT.make(gat.tris, gat.part, { h, zLow: gat.zLow });
-    if (!G) return null;
+    return G ? gdTake(U, G, t0) : null;
+  }
+  // WS-859: THE SAME GRID IN SLICES (gdFrame's own moment - parked 0.5 s, or 1.5 s on mud - begins it; each picture then gives
+  // it the room it has left, as WS-836's woods: PACE's workAvg against the picture's length, between 0.5 and 4 ms; a plane
+  // that rolls before it is done goes on the same way, no catch-up). The first slice runs inside FLOWN_BAKE.withKept, as
+  // gdBuild. ?gdslice=0: the whole of it in the first slice (the old one-picture build: GATE GDSLICE's planted negative).
+  // GDX.slice and a 'gdslice' recorder event: how many slices, the largest, the sum, the wall time.
+  const GD_ROOM = { min: 0.5, max: 4, share: 0.9 };
+  function* gdBuildSteps() {
+    const U = gdU(), h = gdCell();
+    if (!U || !U.uGdDim || !model || !model.grp || !(h > 0) || typeof GROUND_DEPOSIT === 'undefined' || !GROUND_DEPOSIT.makeSteps) return null;
+    const t0 = performance.now(), gat = yield* gdGatherSteps(U);
+    if (!gat.tris.length) return null;
+    const G = yield* GROUND_DEPOSIT.makeSteps(gat.tris, gat.part, { h, zLow: gat.zLow });
+    return G ? gdTake(U, G, t0) : null;
+  }
+  function gdRoom() {
+    if (typeof location !== 'undefined' && /[?&]gdslice=0(&|$)/.test(location.search)) return Infinity;
+    const PC = window.FLYDIY_PACE, w = PC && PC.workAvg ? PC.workAvg() : 0, f = PC && PC.frameMs ? PC.frameMs() : 0;
+    if (!(w > 0) || !(f > 0)) return GD_ROOM.min;   // (no average yet: the least)
+    return Math.max(GD_ROOM.min, Math.min(GD_ROOM.max, GD_ROOM.share * f - w));
+  }
+  function gdJobStart() { GDX.job = { g: gdBuildSteps(), key: def, n: 0, max: 0, sum: 0, t0: performance.now() }; gdJobRun(); }
+  function gdJobRun() {
+    const J = GDX.job;
+    if (!J) return;
+    if (J.key !== def) { GDX.job = null; return; }   // (another aeroplane: its own grid, from its own park)
+    const FBk = J.n === 0 && window.FLOWN_BAKE && window.FLOWN_BAKE.withKept, t0 = performance.now(), end = t0 + gdRoom();
+    let r;
+    try {
+      r = FBk ? FBk(() => J.g.next()) : J.g.next();
+      while (!r.done && performance.now() < end) r = J.g.next();
+    } catch (e) { GDX.job = null; console.warn('flyDiy (the dirt grid):', e && e.message); return; }
+    const ms = performance.now() - t0; J.n++; J.sum += ms; if (ms > J.max) J.max = ms;
+    if (!r.done) return;
+    GDX.job = null;
+    const G = r.value;
+    GDX.slice = { slices: J.n, maxMs: Math.round(J.max * 100) / 100, sumMs: Math.round(J.sum), wallMs: Math.round(performance.now() - J.t0), grid: G ? [G.nx, G.ny, G.nz] : null };
+    if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gdslice', GDX.slice.maxMs, GDX.slice);
+  }
+  function gdTake(U, G, t0) {
     const mk = (data, fmt) => { const t = new THREE.Data3DTexture(data, G.nx, G.ny, G.nz); t.format = fmt; t.type = THREE.UnsignedByteType;
       t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.ClampToEdgeWrapping; t.unpackAlignment = 1; t.generateMipmaps = false; t.needsUpdate = true; return t; };
     gdDispose();
@@ -10217,11 +10272,12 @@
     if (def !== GDX.key) { GDX.key = def; gdDispose(); GDX.parkT = GDX.mudT = 0; GDX.rainW = 0; }
     const v = sim.cgVel ? sim.cgVel() : [0, 0, 0], V = Math.hypot(v[0], v[1], v[2]);
     const o = sim.out || {}, water = o.hydroWet > 0 || !!(typeof sim.wheelContacts === 'function' && (sim.wheelContacts() || {}).water);
-    // the grid: once an aeroplane, parked (or after 1.5 s rolling on mud)
-    if (!GDX.G && dt > 0 && model && gdCell() > 0) {
+    // the grid: once an aeroplane, parked (or after 1.5 s rolling on mud) - WS-859: begun there, made in slices (gdJob), one a picture
+    if (GDX.job) gdJobRun();
+    if (!GDX.G && !GDX.job && dt > 0 && model && gdCell() > 0) {
       GDX.parkT = V < 0.5 ? GDX.parkT + dt : 0;
       if (mudCoat > 0.002) GDX.mudT += dt;
-      if (GDX.parkT > 0.5 || GDX.mudT > 1.5) { GDX.parkT = GDX.mudT = -1e9; gdBuild(); }
+      if (GDX.parkT > 0.5 || GDX.mudT > 1.5) { GDX.parkT = GDX.mudT = -1e9; gdJobStart(); }
     }
     const G = GDX.G, PB = GROUND_DEPOSIT.PBR, SPp = GROUND_DEPOSIT.SP, RN = GROUND_DEPOSIT.RAIN;
     if (G && dt > 0) {
