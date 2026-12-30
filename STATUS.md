@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 22:21Z
+# WORKER-2 status, 2026-12-30 22:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -44,6 +44,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **wheelloop-3**, started 21:17Z: wheelloop-3 HEAD 88f2175bb8c6c94d006295e4c78c1a9091de5240 node v22.23.5 nproc 4; CHECK src/core/30_solver.js | exit 0; CHECK ../ci/wheelloop-3/probe.js | exit 0; BUILD | exit 0; PROBE | exit 0; DONE probe; DONE wheelloop-3
 - **yawgrow-1**, started 22:15Z: yawgrow-1 HEAD 2790f2dd4c6c009843cec93a09c756d1642cb330 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; ##### SUMMARY; DONE probe; DONE yawgrow-1
 - **spittrace-1**, started 22:17Z: spittrace-1 HEAD 3457d63f4e4e9ec34b94ca7ca1294261b990a176 node v22.23.5 nproc 4; CHECK src/core/30_solver.js | exit 0; CHECK ../ci/spittrace-1/probe.js | exit 0; BUILD | exit 0; PROBE | exit 0; ##### (A) SPITFIRE hands-off from the brakes, 6 s; ##### (B) CUB, the tail held down to 0.7 Vs; DONE spitt
+- **yawgrow-2**, started 22:21Z: yawgrow-2 HEAD 3cc266cbaaf94e7bfbeb4003ee13cef8da1ee8a3 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; ##### SUMMARY; DONE probe; DONE yawgrow-2
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1453,6 +1454,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     END Cub -3 (new): 12 s, stick forward at 6.8 s, swing 114.7 deg
   W2 IDLE
 - 22:21 A0: Pilot yawgrow-2 (3cc266cba on 436de595a; 8c23bbe1d5 an ancestor: checked) STARTED
+- 22:23 DONE Pilot yawgrow-2 (3cc266cba): CHECK 0, build 0, PROBE exit 0 ('DONE probe'), wall 111 s; probe.txt + summary (20 SUMMARY rows, the heading over the whole run) pushed on claude/ci-results-pilot-yawgrow-2. The 5 GROWING cases, word for word (to the textbook column):
+    Cub | 15 m/s | stick back | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 1.53 s, -> 8 in 3.00 s (doubling 1.47 s); yaw rate doubles every 2.40 s (fit from 2 s)
+    Cub | 15 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 1.62 s, -> 8 in 3.27 s (doubling 1.65 s); yaw rate doubles every 2.14 s (fit from 2 s)
+    Cub | 20 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 7.85 s, -> 8 in 9.32 s (doubling 1.47 s); yaw rate doubles every 1.73 s (fit from 2 s)
+    stock single (GEN_DEFAULT) | 15 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 1.25 s, -> 8 in 2.53 s (doubling 1.28 s); yaw rate doubles every 2.19 s (fit from 2 s)
+    stock single (GEN_DEFAULT) | 20 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 4.18 s, -> 8 in 5.13 s (doubling 0.95 s); yaw rate doubles every 1.48 s (fit from 2 s)
+  every other case holds (error ~1.2-2.7 deg after 10 s) or halves. W2 IDLE
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
