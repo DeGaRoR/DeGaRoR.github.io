@@ -2,3 +2,4 @@ final-V160-WN readers HEAD 19c27d9b65a9a5d0f4cd567114f5727712dc1014 start 2026-1
 BUILD exit 0
 ATMO  GATE ATMO: PASS  | exit 0, wall 1 s
 BOXCRAFT  GATE BOXCRAFT: PASS  | exit 0, wall 1 s
+CITYHOST  GATE CITYHOST: PASS  | exit 0, wall 24 s
