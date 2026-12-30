@@ -20,3 +20,5 @@ FADES PASS
    (5 s)
 GREENGRASS PASS
    (45 s)
+LAWN PASS
+   (50 s)
