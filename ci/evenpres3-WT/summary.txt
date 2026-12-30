@@ -6,3 +6,5 @@ COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | peak RSS 232 MiB summed tree
 COMMITHYGIENE PASS    13.8 s
 FLIGHTREC | exit 0 | GATE FLIGHTREC: PASS | peak RSS 239 MiB summed tree / 160 MiB largest process | wall 1.5 s | 19:01:28-19:01:30Z
 FLIGHTREC PASS     1.1 s
+AA | exit 0 | GATE AA: PASS | peak RSS 14 MiB summed tree / 46 MiB largest process | wall 0.5 s | 19:01:32-19:01:33Z
+AA        PASS     0.0 s
