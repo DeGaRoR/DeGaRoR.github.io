@@ -1,0 +1,27 @@
+=== EDITFASTEQ ===
+--- shard 0/4 (644.4 s) ---
+cub     sliders moved 40 of 40 (every 9th of 356, from 0) | rays checked 193974, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (644 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+--- shard 1/4 (1429.4 s) ---
+dc3     sliders moved 38 of 38 (every 10th of 376, from 0) | rays checked 794070, sections checked 6336 | differing 0  SAME  (1429 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (970.2 s) ---
+cessna  sliders moved 37 of 37 (every 12th of 441, from 0) | rays checked 158496, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (970 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (953.8 s) ---
+pc6     sliders moved 38 of 38 (every 10th of 374, from 0) | rays checked 324660, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (954 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+
+──────── summary ────────
+EDITFASTEQ PASS  1429.4 s  [4 shards]
+total           1429.4 s
+
+BATTERY: PASS

@@ -19,3 +19,10 @@ SEATCULL  PASS  1357.7 s
 GATE GARAGEIDS: PASS
 GARAGEIDS PASS  1848.3 s
 == line 6 start 00:34:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+   line 6 exit 0 01:41:22
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+EDITFASTEQ PASS  1429.4 s  [4 shards]
+== line 7 start 01:41:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
