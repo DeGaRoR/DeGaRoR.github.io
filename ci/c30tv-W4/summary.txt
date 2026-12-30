@@ -1,2 +1,2 @@
-RUNNING c30tv-W4 on WORKER-4, 07:37Z; run.sh's summary so far is ci/c30tv-W4/out-c30tv-4/summary.txt; its last line:
-== line 11 start 07:37:09: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-FLOAT,PROPCLEAR,SOAR,DRAGPAUSE,ENGINELESS,COOKRETRY,SLOPE,HANDLE,OBSTACLE,DESIGNSIM,NACELLE,PICKHOVER
+RUNNING c30tv-W4 on WORKER-4, 07:59Z; run.sh's summary so far is ci/c30tv-W4/out-c30tv-4/summary.txt; its last line:
+== line 12 start 07:59:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYED,MUDDEPOSIT,TUTORWALK,CTXRESTORE,SUBSTEP,SIMWORKER-START,CITYCOOK,WEARPRICE,ROCKS,DRAFTING,PARTS,WINGSTRUCT
