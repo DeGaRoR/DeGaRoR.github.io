@@ -15,3 +15,7 @@ run_gates.js gate id CARDMATCH: 0
 === CMD exit=0 2026-12-30T23:49:07Z
 === CMD 2026-12-30T23:49:07Z: [ -f ci/ws897-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/ws897_list.sh
 CARDMATCH exit 2, wall 0 s
+pushed (after CARDMATCH): a0933ab20c
+IMPSHARE exit 0, wall 436 s
+GATE IMPSHARE: PASS
+IMPSHARE  PASS   436.6 s
