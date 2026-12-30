@@ -1,0 +1,7 @@
+c30f-W10 (A0 REDS), WORKER-10, its own container, alone (NOTHING beside it: the list holds 12 timed gates, each alone)
+SHA 17e83898244be244ee27c31dee75b2468a9d37f0 (want 17e83898244be244ee27c31dee75b2468a9d37f0: the job commit on cand-4 572b586bf7)
+UTC start 2026-12-30T13:32:01Z
+UTC end running
+nproc 4
+command, from the repo root: bash ci/c30f/run.sh 10 "$PWD/out-c30f-10"  (run.sh and ci/c30f/c30f-W10.txt exactly as committed)
+exit 
