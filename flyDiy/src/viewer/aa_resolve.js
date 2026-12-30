@@ -566,8 +566,8 @@
     // (every caller but the loop's, and the loop's when evenpres is off or may not keep) this function is today's, call for call.
     // (keep comes as the third argument or from keepNext(t) just before the call - app.js's loop, so its call reads as GATE AA wants;
     // either way only this one call takes it)
-    function render(scene, camera, keepArg) {
-      const keep = keepArg || S.keepNext; S.keepNext = 0;
+    function render(scene, camera) {
+      const keep = S.keepNext; S.keepNext = 0;   // WS-847: the keep comes only from aa.keepNext(t), so the signature stays the one GATE INTROSCENE lifts
       if (S.kept) { S.kept = null; S.ks.over++; }   // (a render while one is kept - a caller outside the loop: the new picture replaces it)
       if (!S.rt) { renderer.render(scene, camera); return false; }
       // TONE MAPPING AND EXPOSURE ARE NOT TOUCHED. The materials do both, into
