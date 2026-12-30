@@ -12,3 +12,22 @@
 1797-  { id: 'DASH', file: '_dash_check.js', tier: 'core' },
 1798-  // ...and session 4: the bus — a battery that drains, an alternator that
 1799-  // cuts in, a starter that asks, loads that sum
+-- WORKER-2 reading: CHECK 10/10 exit 0, BUILD exit 0. GATE RUDDERASSIST (RA_TRACE=1): NO VERDICT (cut) - "GATE | exit 124": the job's own timeout 1500 killed it, no GATE line printed.
+   It reached row 2b (Cub HOME -8 deg off the other way, its OFF / DIR 50 / POS 100 printed) and never row 3 (the feet win), so NO row-3 trace. Row 1 OFF IS TODAY ok.
+   Every FAIL row printed before the cut, word for word:
+   4:      DIR 50 : worst 4.7 m off the start's line, 4.7 m off the middle (start -0.0), heading 6.9 deg, ground yaw rate 9.0 deg/s, lift-off t 10.9 s - FAIL: heading 6.9 deg > 5
+   9:      DIR 50 : worst 19.3 m off the start's line, 19.3 m off the middle (start -0.0), heading 16.0 deg, ground yaw rate 8.8 deg/s, lift-off t 10.8 s - FAIL: off the line 19.3 m > 6
+   10:      DIR 100: worst 4.8 m off the start's line, 4.8 m off the middle (start -0.0), heading 6.3 deg, ground yaw rate 9.8 deg/s, lift-off t 10.8 s - FAIL: off the line 4.8 m > 3
+   11:      POS 100: worst 3.3 m off the start's line, 3.3 m off the middle (start -0.0), heading 5.1 deg, ground yaw rate 10.2 deg/s, lift-off t 10.8 s - FAIL: off the middle 3.3 m > 3 + the start's 0.0
+   14:      DIR 50 : worst 2.1 m off the start's line, 2.1 m off the middle (start -0.0), heading 9.4 deg, ground yaw rate 10.4 deg/s, lift-off t 15.2 s - FAIL: heading 9.4 deg > 5
+   15:      DIR 100: worst 2.7 m off the start's line, 2.7 m off the middle (start -0.0), heading 6.6 deg, ground yaw rate 13.5 deg/s, lift-off t 15.1 s - FAIL: heading 6.6 deg > 5
+   16:      POS 100: worst 1.6 m off the start's line, 1.7 m off the middle (start -0.0), heading 6.1 deg, ground yaw rate 13.4 deg/s, lift-off t 15.1 s - FAIL: heading 6.1 deg > 5
+   20:      DIR 100: worst 4.1 m off the start's line, 4.1 m off the middle (start -0.0), heading 5.6 deg, ground yaw rate 17.0 deg/s, lift-off t 14.7 s - FAIL: off the line 4.1 m > 3
+   24:      DIR 50 : worst 5.4 m off the start's line, 5.4 m off the middle (start -0.0), heading 5.6 deg, ground yaw rate 4.5 deg/s, lift-off t 19.0 s - FAIL: heading 5.6 deg > 5
+   25:      DIR 100: worst 5.1 m off the start's line, 5.1 m off the middle (start -0.0), heading 3.6 deg, ground yaw rate 3.1 deg/s, lift-off t 19.0 s - FAIL: off the line 5.1 m > 3
+   29:      DIR 50 : worst 65.1 m off the start's line, 65.1 m off the middle (start -0.0), heading 20.5 deg, ground yaw rate 16.9 deg/s, lift-off t 19.3 s - FAIL: off the line 65.1 m > 6
+   30:      DIR 100: worst 7.7 m off the start's line, 7.7 m off the middle (start -0.0), heading 5.0 deg, ground yaw rate 3.8 deg/s, lift-off t 19.1 s - FAIL: off the line 7.7 m > 3
+   31:      POS 100: worst 3.4 m off the start's line, 3.4 m off the middle (start -0.0), heading 6.3 deg, ground yaw rate 3.8 deg/s, lift-off t 19.0 s - FAIL: off the middle 3.4 m > 3 + the start's 0.0
+   34:      DIR 50 : worst 4.5 m off the start's line, 4.5 m off the middle (start -0.0), heading 6.7 deg, ground yaw rate 9.0 deg/s, lift-off t 11.3 s - FAIL: heading 6.7 deg > 5
+   38:      DIR 50 : worst 14.7 m off the start's line, 14.8 m off the middle (start -0.1), heading 13.0 deg from 6 s, 8.1 at lift-off, ground yaw rate 10.5 deg/s, lift-off t 10.9 s - FAIL: off the line 14.7 m > 6
+   A labelled extra follows on this branch (ci/out-rudassist-1e-long): the same gate in the same kind of fresh tree, with RA_TRACE=1 and a 3600 s limit instead of 1500, so row 3's trace can print.
