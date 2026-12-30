@@ -1,14 +1,13 @@
-2026-12-30T00:47:15Z
-RUNNING: evsw-4 since 00:46:29Z 30 Dec (* A0 REDS: the SMOOTHNESS job WS-847; 61afe51751; ci/evsw/evsw-W5.txt, 19 lines as committed; claude/ci-results-evsw4-W5, ci/out-evsw4-5/, pushed after every line) | c30tv-W5 HELD after line 9 (b758b00e5: lines 1-9 exit 0) | next: c30tv-WT (b68e406b75; run.sh T; claude/ci-results-c30tv-WT), then c30tv-W5 lines 10-23 (START=10, same tree) | DONE: evsw-3 e2f32aa33 (STOPPED after line 12 of 19, superseded; not counted), pav36off-2n 6e8c6e2aa (ALL PASS), planes-chinookknown-1 16836fb3c (ALL PASS), ws828-3 126dbc818 (ALL PASS), ws828-2 aaa008a21 (WORKSHOP FAIL (1)), c1delta-a 1e12006c3 (ALL PASS), poselist-5b 94c94b805 (FAIL 3), t29b-9 ab8857fa3 (PASS 27 / FAIL 1 / NO VERDICT 0) | DROPPED: evsw, evsw-2 (A0: replaced, never started); out of this release: poselist-11-surf, insidetol-6-surf, keptlag-2-surf; also poselist-7b, insidetol-2-b, bootlift-hard-4, rwysrc-5b, poselist-2b, standprobe-3, bootlift-hard-3, poselist-1b, ws784-1-master's lone rerun, reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 evsw-4 (here) / 2 c30tv-WT / 3 c30tv-W5 lines 10-23
+2026-12-30T01:38:06Z
+RUNNING: c30tv-WT since 01:37Z 30 Dec (* A0 REDS: 6 timing gates each alone, moved off W9; b68e406b75; run.sh T; claude/ci-results-c30tv-WT, ci/out-c30tv-T/) | c30tv-W5 HELD after line 9 (b758b00e5: lines 1-9 exit 0) | next: c30tv-W5 lines 10-23 (START=10, same tree) | DONE: evsw-4 a959885a9 PUSHED 01:38Z (19 lines as committed: PASS 20 / FAIL 0 / NO VERDICT 1 - INTROSCENE: no GATE line twice, '_introscene_check.js:4 assert(a>0&&b>a)' at load), evsw-3 e2f32aa33 (STOPPED after line 12, superseded; not counted), pav36off-2n 6e8c6e2aa (ALL PASS), planes-chinookknown-1 16836fb3c (ALL PASS), ws828-3 126dbc818 (ALL PASS), ws828-2 aaa008a21 (WORKSHOP FAIL (1)), c1delta-a 1e12006c3 (ALL PASS), poselist-5b 94c94b805 (FAIL 3), t29b-9 ab8857fa3 (PASS 27 / FAIL 1 / NO VERDICT 0) | DROPPED: evsw, evsw-2 (A0: replaced, never started); out of this release: poselist-11-surf, insidetol-6-surf, keptlag-2-surf; also poselist-7b, insidetol-2-b, bootlift-hard-4, rwysrc-5b, poselist-2b, standprobe-3, bootlift-hard-3, poselist-1b, ws784-1-master's lone rerun, reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 c30tv-WT (here) / 2 c30tv-W5 lines 10-23
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 280; every result is on its claude/ci-results-<id> branch)
-deform-ws681h
+(last 36 of 281; every result is on its claude/ci-results-<id> branch)
 deform-ws681h-a
 dragdoor-1
 doors-2
@@ -44,3 +43,4 @@ ws828-3
 planes-chinookknown-1
 pav36off-2n
 evsw3-5
+evsw4-5
