@@ -6,3 +6,27 @@ RUDDERASSIST FAIL  1366.8 s
 BATTERY: FAIL — never deliver red.
 == every FAIL row, word for word (gate.txt):
 == every FAIL row, word for word (run_gates.txt):
+== CORRECTION by WORKER-10 (22:27Z): the FAIL-row lists above came out empty because the gate writes its failing rows as '... - FAIL: ...' mid-line, not at the line's start; every row of gate.txt holding FAIL (the trace lines and the GATE line aside), word for word:
+4:      DIR 50 : worst 8.9 m off the start's line, 8.9 m off the middle (start -0.0), heading 9.3 deg, ground yaw rate 8.9 deg/s, lift-off t 10.9 s - FAIL: off the line 8.9 m > 6
+9:      DIR 50 : worst 25.1 m off the start's line, 25.1 m off the middle (start -0.0), heading 21.0 deg, ground yaw rate 9.5 deg/s, lift-off t 10.9 s - FAIL: off the line 25.1 m > 6
+10:      DIR 100: worst 4.8 m off the start's line, 4.8 m off the middle (start -0.0), heading 6.3 deg, ground yaw rate 9.8 deg/s, lift-off t 10.8 s - FAIL: off the line 4.8 m > 3
+11:      POS 100: worst 3.3 m off the start's line, 3.3 m off the middle (start -0.0), heading 5.1 deg, ground yaw rate 10.2 deg/s, lift-off t 10.8 s - FAIL: off the middle 3.3 m > 3 + the start's 0.0
+14:      DIR 50 : worst 5.2 m off the start's line, 5.2 m off the middle (start -0.0), heading 9.7 deg, ground yaw rate 9.1 deg/s, lift-off t 15.2 s - FAIL: heading 9.7 deg > 5
+15:      DIR 100: worst 2.7 m off the start's line, 2.7 m off the middle (start -0.0), heading 6.6 deg, ground yaw rate 13.5 deg/s, lift-off t 15.1 s - FAIL: heading 6.6 deg > 5
+16:      POS 100: worst 1.6 m off the start's line, 1.7 m off the middle (start -0.0), heading 6.1 deg, ground yaw rate 13.4 deg/s, lift-off t 15.1 s - FAIL: heading 6.1 deg > 5
+19:      DIR 50 : worst 13.5 m off the start's line, 13.5 m off the middle (start -0.0), heading 13.9 deg, ground yaw rate 15.8 deg/s, lift-off t 14.6 s - FAIL: off the line 13.5 m > 6
+20:      DIR 100: worst 4.1 m off the start's line, 4.1 m off the middle (start -0.0), heading 5.6 deg, ground yaw rate 17.0 deg/s, lift-off t 14.7 s - FAIL: off the line 4.1 m > 3
+24:      DIR 50 : worst 41.1 m off the start's line, 41.1 m off the middle (start -0.0), heading 9.1 deg, ground yaw rate 4.8 deg/s, lift-off t 19.1 s - FAIL: off the line 41.1 m > 6
+25:      DIR 100: worst 5.1 m off the start's line, 5.1 m off the middle (start -0.0), heading 3.6 deg, ground yaw rate 3.1 deg/s, lift-off t 19.0 s - FAIL: off the line 5.1 m > 3
+29:      DIR 50 : worst 95.5 m off the start's line, 95.5 m off the middle (start -0.0), heading 24.7 deg, ground yaw rate 5.8 deg/s, lift-off t 20.3 s - FAIL: off the line 95.5 m > 6
+30:      DIR 100: worst 7.7 m off the start's line, 7.7 m off the middle (start -0.0), heading 5.0 deg, ground yaw rate 3.8 deg/s, lift-off t 19.1 s - FAIL: off the line 7.7 m > 3
+31:      POS 100: worst 3.4 m off the start's line, 3.4 m off the middle (start -0.0), heading 6.3 deg, ground yaw rate 3.8 deg/s, lift-off t 19.0 s - FAIL: off the middle 3.4 m > 3 + the start's 0.0
+34:      DIR 50 : worst 9.0 m off the start's line, 9.0 m off the middle (start -0.0), heading 9.3 deg, ground yaw rate 9.0 deg/s, lift-off t 11.3 s - FAIL: off the line 9.0 m > 6
+38:      DIR 50 : worst 13.4 m off the start's line, 13.5 m off the middle (start -0.1), heading 12.4 deg from 6 s, 7.4 at lift-off, ground yaw rate 11.1 deg/s, lift-off t 10.9 s - FAIL: off the line 13.4 m > 6
+42:      DIR 50 : worst 6.3 m off the start's line, 6.2 m off the middle (start 0.1), heading 6.5 deg from 6 s, 1.6 at lift-off, ground yaw rate 6.6 deg/s, lift-off t 11.3 s - FAIL: off the line 6.3 m > 6
+46:      DIR 50 : worst 8.4 m off the start's line, 8.4 m off the middle (start -0.0), heading 9.0 deg, ground yaw rate 8.9 deg/s, lift-off t 11.1 s - FAIL: off the line 8.4 m > 6
+50:      DIR 50 : worst 43.3 m off the start's line, 43.3 m off the middle (start -0.0), heading 9.2 deg, ground yaw rate 4.7 deg/s, lift-off t 20.3 s - FAIL: off the line 43.3 m > 6
+54:      DIR 50 : worst 57.7 m off the start's line, 57.9 m off the middle (start -0.2), heading 12.7 deg from 6 s, 11.1 at lift-off, ground yaw rate 8.8 deg/s, lift-off t 19.4 s - FAIL: off the line 57.7 m > 6
+58:      DIR 50 : worst 47.5 m off the start's line, 47.4 m off the middle (start 0.2), heading 9.8 deg from 6 s, 8.2 at lift-off, ground yaw rate 2.1 deg/s, lift-off t 20.4 s - FAIL: off the line 47.5 m > 6
+62:      DIR 50 : worst 41.9 m off the start's line, 41.9 m off the middle (start -0.0), heading 9.3 deg, ground yaw rate 4.7 deg/s, lift-off t 23.4 s - FAIL: off the line 41.9 m > 6
+  (22 rows)
