@@ -16,3 +16,7 @@ IDLELAYOUT PASS    83.4 s
 GATE SIMWORKER-EDGES: PASS
 SIMWORKER-EDGES PASS  1526.8 s
 == line 6 start 14:00:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS109
+   line 6 exit 0 14:23:45
+GATE WS109: PASS
+WS109     PASS  1387.4 s
+== line 7 start 14:23:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ALTIPORT
