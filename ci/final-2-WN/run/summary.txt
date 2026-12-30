@@ -44,3 +44,4 @@ SHMOVE  GATE SHMOVE: PASS  | exit 0, wall 0 s
 SITE  GATE SITE: PASS  | exit 0, wall 15 s
 SPLAT  GATE SPLAT: PASS  | exit 0, wall 5 s
 STAND  GATE STAND: PASS  | exit 0, wall 1 s
+SWAY  GATE SWAY: PASS  | exit 0, wall 0 s
