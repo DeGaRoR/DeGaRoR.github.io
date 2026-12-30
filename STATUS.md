@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 22:19Z
+# WORKER-2 status, 2026-12-30 22:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1452,6 +1452,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     END Cub -1 (new, finCap 0): GROUND LOOP, stick forward at 6.8 s, swing 123.2 deg
     END Cub -3 (new): 12 s, stick forward at 6.8 s, swing 114.7 deg
   W2 IDLE
+- 22:21 A0: Pilot yawgrow-2 (3cc266cba on 436de595a; 8c23bbe1d5 an ancestor: checked) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
