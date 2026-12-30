@@ -1,0 +1,29 @@
+=== PIECECEIL ===
+PASS 1 a C172 standing at w17, 600 frames: every frame's cg and every node at the end the bits of the one box (the same); frames in pieces 0
+PASS 1 the crash [12,26,15] on w17: its first break at frame 35 (the one box: 35), every frame before it the bits of the one box (the same)
+PASS 1 the crash, all 900 frames (91 members broken, 0 frames in pieces): the bits of the exact ground (the same)
+     (row 1 from 154 s)
+     (row 2 near ON from 186 s)
+     (row 2 near exact from 224 s)
+     (row 2 near one box from 255 s)
+PASS 2a near: the wreck of [12,26,15] in 3 pieces, 61 nodes moved, 300 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the one box (the same)
+PASS 2b near: every frame in pieces (300 of 300, at least 3 a frame) and 3401 node-substeps skipped (the one box: 489369; the exact ground 0)
+FAIL 2c near, THE WALK: 486 m2 a frame against the one box's 49769 m2 (0 answers past the span); 4735099 ground reads against the one box's 4249131; ms a step 30.12 against 26.84 (the exact ground 31.58) - a reading
+PASS 3 every piece's ceiling 0.5 m low leaves the exact flight (at frame 16) - the comparison is live
+     (row 2 far ON from 317 s)
+     (row 2 far exact from 352 s)
+     (row 2 far one box from 385 s)
+PASS 2a far: the wreck of [12,26,15] in 3 pieces, 61 nodes moved, 300 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the one box (the same)
+FAIL 2b far: every frame in pieces (300 of 300, at least 3 a frame) and 0 node-substeps skipped (the one box: 0; the exact ground 0)
+FAIL 2c far, NO MORE EVERY NODE EVERY SUBSTEP: the one box past the span on 300 answers of 300 frames; 542 m2 a frame walked by the pieces; 4738500 ground reads against the one box's 0; ms a step 28.65 against 29.59 (the exact ground 27.88) - a reading
+     (rows 2-3 from 385 s)
+PASS 4 the source: FLYDIY_PIECECEIL=0 the off switch, PB_SPAN 96, the substep skips over its piece's ceiling in its piece's box
+(384.9 s)
+GATE PIECECEIL: FAIL
+(exit code 1)
+
+──────── summary ────────
+PIECECEIL FAIL   385.1 s
+total            385.1 s
+
+BATTERY: FAIL — never deliver red.
