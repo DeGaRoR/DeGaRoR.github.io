@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T10:55:21Z (UTC)
+- updated: 2026-12-30T10:57:28Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: cand-2-WN (cand-2 32c9ee64fa and cand-2nw 41302b3522 PUSHED). savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE, IDLE, STAND BY. savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,16 +64,19 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- cand-2-WN (from * A0 REDS). A) MERGES DONE 10:55Z, every merge-tree rc 0:
-    cand-2   = 32c9ee64fa32e94939b58116d2e6f5ed0acae132 -> claude/ci/cand-2
-    cand-2nw = 41302b3522ada350d7ef135700526ce27a0dff5e -> claude/ci/cand-2nw (no water-prem-4)
-    parents + folds: ci/cand-2-WN/merges.txt on claude/ci-results-cand-2-WN. B) the gates on cand-2: starting (commands.txt on the same branch).
+- (none) - IDLE since 10:57Z. STAND BY.
 
 ## Queue (in order)
 - tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
 - savecyc-1 shard 4 of 6: on hold until REDS says so.
 
 ## Finished
+- cand-2-WN (from * A0 REDS) -> claude/ci-results-cand-2-WN (5c6c929c0).
+    A) MERGES pushed 10:55Z, every merge-tree rc 0 (no conflict):
+       cand-2   = 32c9ee64fa32e94939b58116d2e6f5ed0acae132 -> claude/ci/cand-2
+       cand-2nw = 41302b3522ada350d7ef135700526ce27a0dff5e -> claude/ci/cand-2nw (no water-prem-4)
+       the 7 parents and every fold: ci/cand-2-WN/merges.txt (+ merge.sh).
+    B) on cand-2, CAND-2 WN DONE 10:57:08Z: PASS 5 / FAIL 0 / NO VERDICT 0 - BUILD 0; COMMITHYGIENE, IMPHOLD, GDSLICE (--no-page, exit 0), WATER, SUNHZ each PASS by its own GATE line. The exact command list: ci/cand-2-WN/commands.txt (committed before the run). No line held (SUNHZ: ms printed only, it judges read counts and geometry).
 - w8663-WN: REDS W8663 W N DONE 10:27:17Z on 1d1955671a, as committed, alone, own fresh tree -> claude/ci-results-w8663-WN: PASS 4 / FAIL 0 / NO VERDICT 0 - CHECK ok (7 files), BUILD 0, COMMITHYGIENE, TARRPACE, TARR, PACKINPUTS each PASS by its own GATE line. No line held. Before the 11:15Z stop. THE TARRPACE ROWS (asked; also ci/w8663-WN/TARRPACE_rows.txt):
     PASS T1 paced: one draw a frame, none before the first frame, in order, resolved, nothing left (draws before the first frame 0, then per frame 1 1 1 1 1 1; order 1,2,3,4,5,6; left 0)
     PASS T2 unpaced (no flag: a screen, the garage): all at once in the first tasks, as today (first round 6)
