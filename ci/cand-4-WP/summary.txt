@@ -11,3 +11,5 @@ cand-4-WP (WORKER-5) - ref claude/ready/treefade-1 = 572b586bf7517288ebe2042ba25
 11:56:46    3 W3 exit 2: NO VERDICT (exit 2, no GATE line)
 11:56:49 == 4 W1 start
 11:56:49    4 W1 exit 2: NO VERDICT (exit 2, no GATE line)
+11:56:52 == 5 NONE start
+11:56:52    5 NONE exit 2: NO VERDICT (exit 2, no GATE line)
