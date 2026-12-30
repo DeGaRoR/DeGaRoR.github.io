@@ -135,6 +135,29 @@ const GEN_CERT_RING = /^flown(Elev|Rud)/;
 // from GEN_CERT: the envelope (and its cache key, DMGCERTCOST's reference) does not depend on it.
 const GEN_CERT_FLOOR = { body: 0.5 };
 const GEN_CERT_V = 9;        // the certificate's own version (a cached answer is only valid for the rules that made it);
+// WS-772 (Deform, 30 Dec): THE BOAT'S OWN WATER CASES - the regulation's text AS RECALLED (23.527 / 23.529 for a hull,
+// 23.535 for its auxiliary floats: A0 opens the text before any of its numbers becomes a gate). Before them a boat's
+// certificate had no water case at all (its parts.floats is the hull plus two tip floats or sponsons, never the twin
+// pair the water branch asked for): its hull and its float ties were sized by the wheel cases on the hull's gunwales and
+// the gear joints' floor (0.25 W), the tip and sponson ties 1.4-2.5 % of their physics (ws772-11b, W9). The constants are
+// kept apart from GEN_CERT and enter the certificate's and the sizing map's keys ONLY on the builds they apply to
+// (genCertWaterOn): a land plane's certificate, its key and its map are the same to the bit.
+//   C5        23.535(b): the auxiliary float's step load L = C5 V_S0^2 W^(2/3) / (tan^(2/3) beta (1 + r_y^2)^(2/3)) (kt, lb)
+//   betaMin   23.535(b): the deadrise read at the step, not less than 15 deg
+//   capSub    23.535(b): L need not exceed this many times the weight of the water the float displaces submerged
+//   ausUp     23.535(d): the unsymmetrical step load's upward part, x L
+//   ausSide   23.535(d): its side part, x tan(beta) L, inboard and outboard
+//   hullUnsSide 23.529(b): the hull's unsymmetrical step landing, the side part x tan(beta) of the upward 0.75
+//   rhoW      fresh water, kg/m3
+const GEN_CERT_WATER = { v: 1, C5: 0.0053, betaMin: 15, capSub: 3, ausUp: 0.75, ausSide: 3.25, hullUnsSide: 0.25, rhoW: 1000 };
+function genCertWaterOn(spec) {   // the builds a hull (61_gen_frame hullGear) or amphibian floats (AMPH_FLOATS) are drawn on
+  const g = spec && spec.gear; if (!g) return false;
+  if (g.hull && Array.isArray(g.hull.sta) && (g.type === 'hull' || g.type === 'tricycle')) return true;
+  return g.type === 'floats' && !!(g.floats && g.floats.amph && g.retract);
+}
+function genCertWaterKey(spec, params) {
+  return genCertWaterOn(spec) ? (params && params.certWaterOld ? ':wold' : ':water' + JSON.stringify(GEN_CERT_WATER)) : '';
+}
                              // 2: G1835-G1836 (DMG-D2b) - the gear's cases, the ground and water loads, the flaps;
                              // 3: G1891 (DMG-CERTCOST) - the settle shared, a wheel landing's window 1.2 s (the same envelope);
                              // 4: G1826 (DMG-DRIVE) - the engine's torque, side and gyroscopic loads on its mount (23.361 / .363 / .371)
@@ -193,6 +216,7 @@ function genCertKey(def) {
   if (def.spec) mix(JSON.stringify(genCertKeySpec(def.spec), (k, v) => k === 'cage' && typeof genStolCageOff === 'function' ? genStolCageOff(v)
     : (typeof v === 'number' && isFinite(v) && !Number.isInteger(v) ? +v.toPrecision(12) : v)));
   if (def.spec) { const mt = genCertMatTag(def.spec); if (mt) mix(mt); }   // (HULL-B50: a carbon / glass frame's rows)
+  if (def.spec) mix(genCertWaterKey(def.spec, def.params));   // (WS-772: the boats' and amphibians' water cases, theirs alone)
   else {
     for (const nd of def.nodes) mix(nd.p.join(',') + ':' + nd.m);
     for (const b of def.beams) mix(b.a + ',' + b.b + ',' + b.k + ',' + (b.kTrue || '') + ',' + (b.cls || ''));
@@ -986,7 +1010,9 @@ function genCertGroundLoads(def, nTD) {
   const add = (F, i, fx, fy, fz) => { F[i * 3] += fx; F[i * 3 + 1] += fy; F[i * 3 + 2] += fz; };
   const G = GEN_CERT.ground;
   const FL = def.parts && def.parts.floats;
-  if (FL && FL.length === 2) {
+  const wOld = !!(def.params && def.params.certWaterOld);   // WS-772's control: the certificate as it was before it
+  const boat = !!(FL && FL.some(f => f.hull));
+  if (FL && FL.length === 2 && (wOld || !boat)) {
     // 23.527: the water reaction load factor n_w = C1 V_S0^2 / (tan^(2/3) beta W^(1/3)) (V_S0 kt, W lb, beta the
     // deadrise at the step), with the wing's lift taken as 2/3 of the weight (as 23.473's); 23.529: the step landing
     // (the reaction through the step, both floats alike), the unsymmetrical step landing (0.75 of it on each float
@@ -1003,7 +1029,47 @@ function genCertGroundLoads(def, nTD) {
       for (const f of FL) onFloat(F, f, up, sg * 0.25 * tb * up); out.push([sg > 0 ? 'wUnsymR' : 'wUnsymL', F]); }
     for (const f of FL) { const F = grav(); lift(F); onFloat(F, f, (nw - G.lift) * W * G.oneFloat, 0); out.push([f.side > 0 ? 'wOneR' : 'wOneL', F]); }
     out.nw = nw;
-    return out;
+    // WS-772: AMPHIBIAN FLOATS land on their wheels too (refs.mains are the wheels, refs.tw the left float's nose wheel):
+    // their wheel cases below as well (the PC-6 on Wiplines' axle and nose-wheel ties sat at the joints' floor)
+    if (wOld || !def.parts.amph) return out;
+  } else if (boat && !wOld) {
+    // WS-772: THE BOAT. 23.527's n_w on the hull's own deadrise; 23.529 (a) the step landing on the hull alone and (b) the
+    // unsymmetrical step landing (0.75 of it up, a side part of hullUnsSide tan(beta) of that, either way), at the hull's
+    // step station (keel and both chines, the record's middle station); 23.535 (b) each auxiliary float's step load at
+    // three quarters of the way from its bow to its step, capped at capSub times its submerged displacement, and (d) the
+    // unsymmetrical step load (ausUp of it up, ausSide tan(beta) of it across, inboard and outboard). Every case with the
+    // weight on every node and the wing's 2/3 lift, the rest the rigid body's acceleration (genCertRelieve). Then the
+    // wheel cases as before (on the gunwales of a pure boat, on the wheels of an amphibian): nothing a case loaded is
+    // dropped, so no member's certified load can fall. Not here yet (the text to read first): 23.529's bow and stern
+    // landings, 23.535 (c) / (e) the bow and the immersed float, 23.533's bottom pressures.
+    const H = GEN_CERT_WATER, g = (def.params && def.params.gen) || {}, Vso = (g.VsFlap || g.Vs || 25) / 0.5144, Wlb = W / 4.4482;
+    const lift = F => { const wl = genCertDist(def, ['wing'], null); if (wl) for (let i = 0; i < n; i++) F[i * 3 + 1] += G.lift * W * wl[i]; };
+    const hull = FL.find(f => f.hull), mid = a => a[(a.length - 1) >> 1];
+    const bH = ((hull.P && hull.P.beta) || 22) * Math.PI / 180, tbH = Math.tan(bH);
+    const nw = Math.max(G.nwMin, G.C1 * Vso * Vso / (CORE_MATH.pow(tbH, 2 / 3) * CORE_MATH.pow(Wlb, 1 / 3)));
+    const onStep = (F, f, up, side) => { for (const i of [mid(f.K), mid(f.DL), mid(f.DR)]) add(F, i, 0, up / 3, side / 3); };
+    { const F = grav(); lift(F); onStep(F, hull, (nw - G.lift) * W, 0); out.push(['wHullStep', F]); }
+    for (const sg of [1, -1]) { const F = grav(); lift(F); const up = 0.75 * (nw - G.lift) * W;
+      onStep(F, hull, up, sg * H.hullUnsSide * tbH * up); out.push([sg > 0 ? 'wHullUnsR' : 'wHullUnsL', F]); }
+    // the pitch radius of gyration (23.535's r_y: the float's lateral distance from the CG over it)
+    let Ip = 0; for (const nd of def.nodes) Ip += nd.m * ((nd.p[0] - c[0]) ** 2 + (nd.p[1] - c[1]) ** 2);
+    const kP = Math.sqrt(Ip / M) || 1;
+    for (const f of FL) {
+      if (!(f.tip || f.spon) || !(f.K && f.K.length >= 2)) continue;
+      const bA = Math.max(H.betaMin, (f.P && f.P.beta) || 22) * Math.PI / 180, tbA = Math.tan(bA);
+      const ry = Math.abs(f.pos ? f.pos[2] - c[2] : def.nodes[f.K[1]].p[2] - c[2]) / kP;
+      let L = 4.4482 * H.C5 * Vso * Vso * CORE_MATH.pow(Wlb, 2 / 3) / (CORE_MATH.pow(tbA, 2 / 3) * CORE_MATH.pow(1 + ry * ry, 2 / 3));
+      let vol = null; try { if (typeof HYDRO !== 'undefined' && f.P) vol = HYDRO.makeFloat(f.P).volDeck; } catch (e) { vol = null; }
+      if (vol > 0) L = Math.min(L, H.capSub * H.rhoW * 9.81 * vol);
+      // three quarters of the way from the bow (pos - xs) to the step (pos): between the record's first two stations
+      const xs = (f.P && f.P.xs) || 0, x0 = def.nodes[f.K[0]].p[0], x1 = def.nodes[f.K[1]].p[0];
+      const xt = (f.pos ? f.pos[0] : x1) - 0.25 * xs, w1 = Math.abs(x1 - x0) > 1e-6 ? Math.max(0, Math.min(1, (xt - x0) / (x1 - x0))) : 1;
+      const put = (F, up, side) => { for (const [k, w] of [[0, 1 - w1], [1, w1]]) for (const i of [f.K[k], f.DL[k], f.DR[k]]) add(F, i, 0, w * up / 3, w * side / 3); };
+      const nm = (f.spon ? 'wSpon' : 'wTip') + (f.side > 0 ? 'R' : 'L');
+      { const F = grav(); lift(F); put(F, L, 0); out.push([nm, F]); }
+      for (const sg of [1, -1]) { const F = grav(); lift(F); put(F, H.ausUp * L, sg * H.ausSide * tbA * L); out.push([nm + (sg * (f.side || 1) > 0 ? 'Out' : 'In'), F]); }
+    }
+    out.nw = nw;
   }
   const Mn = (R.mains || []).filter(i => i >= 0);
   if (Mn.length !== 2 && Mn.length !== 1) return out;
@@ -1767,6 +1833,7 @@ function genSizeSig(beams, spec, cat) {
   // (the build flies unsized and says so), never flown silently. A solver change that does not bump PHYSICS_V is still
   // invisible here, as it is to the certificate store: PHYSICS_V is the handle, bump it when the loads move
   mix(':cert' + GEN_CERT_V + JSON.stringify(GEN_CERT) + ':phys' + (typeof PHYSICS_V !== 'undefined' ? PHYSICS_V : ''));
+  mix(genCertWaterKey(spec, null));   // (WS-772: a boat's or an amphibian's map was cut on other water cases: refused)
   for (const b of beams) mix('|' + b.a + ',' + b.b + ',' + (b.cls || '') + ',' + (b.mat || '') + ',' + (b.seam || ''));
   return h.toString(16);
 }

@@ -1115,7 +1115,14 @@ function makeSim(def, world) {
   let CERT_NOSE = -1, CERT_ARCH = 'bungee', CERT_W = 0;
   if (PHY) {
     for (const G of DGR) for (const j of G.t1) CERT_GEAR[j] = 1;
-    const isEng = i => /^(ENG|CGE)/.test(def.nodes[i].tag || ''), isFlt = i => /^FL[KD]/.test(def.nodes[i].tag || '');
+    // WS-772 (Deform, 30 Dec): A BOAT'S FLOAT TIES ARE FLOAT ATTACHMENTS. The float rule (compression at 1.5 F_l m x uMember,
+    // no oleo's crush and travel: a float's strut is not a leg) read only the twin floats' tags (FLK / FLD); a hull's (HLK /
+    // HLD), its tip floats' (TFK / TFD) and its sponsons' (SPK / SPD) ties took the wheel leg's crush. Now every node of a
+    // boat's water records (parts.floats' keel and chine stations: the hull, the tips, the sponsons) is a float node -
+    // read from the records, not from tags; the twin floats' set is the tags' as before. params.certWaterOld: as it was
+    const FLN = new Uint8Array(def.nodes.length), FLW = def.parts && def.parts.floats;
+    if (FLW && !P_.certWaterOld && FLW.some(f => f && f.hull)) for (const f of FLW) for (const a of [f.K, f.DL, f.DR]) if (a) for (const i of a) if (i >= 0) FLN[i] = 1;
+    const isEng = i => /^(ENG|CGE)/.test(def.nodes[i].tag || ''), isFlt = i => FLN[i] === 1 || /^FL[KD]/.test(def.nodes[i].tag || '');
     for (let bi = 0; bi < nb; bi++) { const b = beams[bi];
       if (b.cls === 'gear' && b.seam) CERT_GEAR[bi] = 1;
       if (b.cls !== 'gear') CERT_GEAR[bi] = 0;
