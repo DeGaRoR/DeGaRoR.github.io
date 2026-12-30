@@ -68,3 +68,4 @@ GATE TREECRASH: FAIL
 GATE TREECRASH: FAIL
 TREECRASH FAIL   520.1 s  [3 shards]
 == WORKER-5 03:35:56: the list is HELD here, after line 14, for covr (A0: a TV3 job before c30tv, the 05:00Z cut-off waits on it). run.sh was frozen while line 14 ran, so it never started line 15; the 'line 14 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 14's process status). It resumes in this same tree with START=15 bash ci/c30tv/run.sh 5 <same OUT>.
+== line 15 start 04:17:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STEERNEW
