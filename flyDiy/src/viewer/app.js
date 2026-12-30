@@ -10144,6 +10144,23 @@
     U.uGdBox.value.set(G.o[0], G.o[1], G.o[2], G.h); U.uGdDim.value.set(G.nx, G.ny, G.nz, 2);
     return G;
   }
+  // WS-859 (A0 30 Dec, row 4 of SMOOTH-BRUTUS-5: 0.55-0.73 s at the start of every flight, the plane standing): the grid
+  // above was made by gdFrame in ONE picture once the plane had stood 0.5 s - 301 ms of the 734 ms of a home C172's first
+  // standing picture (gdGather's walk of every vertex, 187 ms, and the voxels). The roll-out's 'frames' step now makes it
+  // here, after its two frames under the screen (the pose those frames drew) and before the screen lifts, with its two
+  // textures sent there too; gdFrame finds the grid made and the park clock spent, exactly as after its own build. A plane
+  // changed in the world (a repair, a new def) still gets gdFrame's build. ?gdpre=0: the old moment, for the gate's A/B.
+  function gdPrebuild() {
+    if (GDX.G || inGarage || !model || !sim || !def || !(gdCell() > 0)) return null;
+    if (typeof location !== 'undefined' && /[?&]gdpre=0(&|$)/.test(location.search)) return null;
+    if (def !== GDX.key) { GDX.key = def; gdDispose(); GDX.parkT = GDX.mudT = 0; GDX.rainW = 0; }   // (gdFrame's own first line)
+    GDX.parkT = GDX.mudT = -1e9;   // (gdFrame's own, at its build)
+    const t0 = performance.now(), G = gdBuild();
+    if (G && typeof renderer.initTexture === 'function') { try { renderer.initTexture(GDX.tMud); renderer.initTexture(GDX.tFw); } catch (e) {} }
+    GDX.pre = { ok: !!G, ms: Math.round(performance.now() - t0), grid: G ? [G.nx, G.ny, G.nz] : null };
+    if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gdpre', GDX.pre.ms, GDX.pre);
+    return G;
+  }
   function gdDispose() {
     const U = gdU();
     if (GDX.tMud) GDX.tMud.dispose(); if (GDX.tFw) GDX.tFw.dispose();
@@ -19167,7 +19184,7 @@
             return (LAB.gfS.warm ? worldViewWarmDraw(craftInWorldNow).then(n => { LAB.gfS.warmDrawn = n; return shadowWarm(); }).then(() => LAB.gfS.bufWarm ? worldBuffersWarm() : null).then(() => { LAB.gfS.cloudLate = Math.round(performance.now()); cloudsWarm(); LAB.gfS.warmMs = Math.round(performance.now() - t0); })
               .catch(e => { LAB.gfS.warmErr = String(e && e.message); }) : Promise.resolve()).then(() => hviewBoot()); }
           if (inGarage) return Promise.resolve(worldWarmDraw()).then(shadowWarm).then(cloudsWarm).then(() => revealPlant(120, 0, () => inGarage)).then(() => hviewBoot());
-          return shadowWarm().then(() => { cloudsWarm(); holdRender = false; return framesRendered(2); }); }));   // (REVEAL-HITCH: the stand's grass; W6: the shadow pass's first draws, every program's first use; G1998e: the clouds' march; G3630: the view out of the door)
+          return shadowWarm().then(() => { cloudsWarm(); holdRender = false; return framesRendered(2); }).then(() => { gdPrebuild(); }); }));   // (WS-859: the dirt grid after the two frames, under the screen) (REVEAL-HITCH: the stand's grass; W6: the shadow pass's first draws, every program's first use; G1998e: the clouds' march; G3630: the view out of the door)
     } },
   ];
   // PHONE-LIGHT (WS-391): the field has nothing that streams, parks, grows or settles - its whole world is there after 'world'

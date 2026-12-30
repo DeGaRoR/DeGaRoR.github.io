@@ -1464,6 +1464,7 @@ const GATES = [
   // C172's legs and fairings hold mud, the wing tops, windscreen, cowl and fuselage tops none, a leg's lee under a third of its
   // front; rain and water wash it; seeded (~12 s; --selftest, --show)
   { id: 'DEPOSITCOST', file: '_depositcost_check.js', tier: 'core', wall: 10 },   // PERF-LEAD 10 Dec: the mud and dust blurred only where there can be any (22 ms every 0.25 s of a roll) - the old function's numbers to the bit
+  { id: 'GDPRE', file: '_gdpre_check.js', tier: 'core', wall: 10 },   // Game 30 Dec, WS-859: the dirt grid made in the roll-out's 'frames' step under the screen (gdPrebuild), not in the first standing picture; the five breaks run in every run (REDS)
   { id: 'TREEROOM', file: '_treeroom_check.js', tier: 'core', wall: 5 },   // WS-836 Perf Lead 29 Dec: the forest fill's 'room' mode (?treepace=room) takes the room left in the picture - at least 1 ms, at most 4 moving, never more for a slower picture; the flat 4 ms stays the default
   { id: 'SHMOVE', file: '_shmove_check.js', tier: 'core', wall: 5 },   // WS-384 Perf Lead 29 Dec: ?shmove=1 redraws the big sun map when the aeroplane moved 6 m, the sun turned, a near animal moved or 30 frames passed - never more often than today; off = today's count
   { id: 'MIRROWN', file: '_mirrown_check.js', tier: 'core', wall: 20 },   // PERF-LEAD 10 Dec: the water's mirror captured only for the water that can read it (?mirown=1, off)
