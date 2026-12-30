@@ -1,0 +1,3 @@
+job sm5-WN (* A0 REDS, TV3, TV3 step 5: ref claude/ci/sm5-1, list ci/sm5/sm5-WN.txt as committed: check, build, COMMITHYGIENE COVERBLOCKS COVER LAWN COVERBOOT, ~35 min) on WORKER-4, 4 CPUs; commands from the repo root: bash ci/sm5/run.sh N "$PWD/out-sm5-N"
+claude/ci/sm5-1 = c6bd10e8cbf6aa3f9bb261dcb90cc884194eb8d7
+HEAD c6bd10e8cbf6aa3f9bb261dcb90cc884194eb8d7 (fresh detached worktree); cmd from the repo root: bash ci/sm5/run.sh N "$PWD/out-sm5-N"; summary.txt + line*.log pushed to ci/sm5-WN/out-sm5-N/ whenever the summary changes; nothing built is pushed
