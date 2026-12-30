@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 03:26Z
+# WORKER-2 status, 2026-12-30 03:42Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1342,6 +1342,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 02:52 c30tv-W2: line 7 DMGDRIVE PASS; line 8 (PROFILE) running. A0 insert: w860-W2 (209f79e73, WS-860 release-red cure, due Wed 12:00; 14 lines) after line 8; pushes on every new summary line (each GATE line); then c30tv resumes at line 9
 - 03:03 w860-W2: CHECK ok, build 0, COMMITHYGIENE, FOLDWRITTEN selftest PASS (10/10 red), CABINFOLD selftest FAIL (6/7 red), FOLDWRITTEN PASS, CABINFOLD PASS; DMGUPLOAD (3 shards) running
 - 03:26 w860-W2: DMGUPLOAD still running
+- 03:42 w860-W2: DMGUPLOAD PASS (3 shards); DMGHEAL, ROUNDTRIP, CABINFAR, FRAMECOST to go
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
