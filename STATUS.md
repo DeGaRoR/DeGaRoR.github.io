@@ -1,6 +1,6 @@
-2026-12-30T16:10:52Z
-RUNNING: c30f-W5 since 13:25Z 30 Dec (THE BRUTUS-5 FULL COUNT; 17e8389824 on cand-4; ALONE; claude/ci-results-c30f-W5) - lines 1-16 done + the extra line TAKEOFF PASS 317.0 s (A0: moved from W6 line 8); line 17 DESTTO running since 16:09:45, then HELD for final-V-WG (ae4a7c9b3d, ancestor treelight-7 ok: COVERGROW alone with peak RSS and wall time -> claude/ci-results-final-V-WG), then lines 18-27 (START=18) | then: IDLE (kept free) | DONE: vegdesk-1-WP 7f5c5f256 (PASS 1), cand-4-WP 15c15f6d4 (PASS 2), tsl-4 ad8de10eb, w8662p-WT 098a3a048, w8662-WT b2cb2ff87, w866-WT dadbdf800, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 c30f-W5 line 17 (here) / 2 final-V-WG / 3 c30f-W5 lines 18-27
+2026-12-30T16:38:14Z
+RUNNING: c30f-W5 since 13:25Z 30 Dec (THE BRUTUS-5 FULL COUNT; 17e8389824 on cand-4; ALONE; claude/ci-results-c30f-W5) - lines 1-16 done + the extra line TAKEOFF PASS 317.0 s; line 17 DESTTO running since 16:09:45, then HELD for final-V160-WG (19c27d9b65, ancestor final-V ae4a7c9b3d ok: COVERGROW alone, peak RSS + wall -> claude/ci-results-final-V160-WG; it REPLACES final-V, which had not started and pushed nothing), then lines 18-27 (START=18) | then: IDLE (kept free) | DONE: vegdesk-1-WP 7f5c5f256 (PASS 1), cand-4-WP 15c15f6d4 (PASS 2), tsl-4 ad8de10eb, w8662p-WT 098a3a048, w8662-WT b2cb2ff87, w866-WT dadbdf800, and earlier (see older STATUS) | DROPPED: final-V-WG (A0: replaced by final-V160, never started) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 c30f-W5 line 17 (here) / 2 final-V160-WG / 3 c30f-W5 lines 18-27
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
