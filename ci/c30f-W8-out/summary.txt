@@ -39,3 +39,7 @@ DMGHEAL   PASS   519.0 s
 GATE DMGWALL: PASS
 DMGWALL   PASS   427.9 s
 == line 9 start 16:36:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTACT
+   line 9 exit 0 16:38:19
+GATE PILOTACT: PASS
+PILOTACT  PASS    89.9 s
+== line 10 start 16:38:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
