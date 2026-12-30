@@ -9,3 +9,11 @@ CHECK src/viewer/app.js | exit 0
 CHECK tools/run_gates.js | exit 0
 BUILD | exit 0
 RUNGATES RUDDERASSIST | exit 0 | GATE RUDDERASSIST: PASS
+RUNGATES FLIGHTREC | exit 0 | GATE FLIGHTREC: PASS
+  3 THE FEET WIN (Cub, DIR 50): ok (after the release the assist's rudder at most 0.00 /s)
+  A0 THE ROWS GO RED: a run half the strip's width off the middle -> off the middle 22.5 m > a quarter of the strip's 45.0 m; a share of 0.1 under the pedal -> the share 0.100 0.35 s after the pedal step - ok
+GATE RUDDERASSIST: PASS
+
+──────── summary ────────
+RUDDERASSIST PASS  1441.2 s
+DONE rudassist-1g
