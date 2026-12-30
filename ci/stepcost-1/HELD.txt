@@ -1,0 +1,8 @@
+HELD (needs a REDS choice) 2026-12-30T00:13:18Z at [CLOUD] WORKER-9 - stepcost-1 (ref claude/pilot-stepcost-1-job = ad5c47cb9b446aba9598c6aed4886c9b3ed99dc3) is NOT STARTED; nothing run.
+Why: GATE PILOTSTEP is a timing gate. tools/_pilotstep_check.js, row A per flight: 'no single pilot step over STEP_MS (5 ms)' (STEP_MS = 5,
+each ap.update timed by process.hrtime); the file says itself 'the time is the machine's'. Both steps of the job carry that verdict
+(--show prints the rows; run_gates --only=PILOTSTEP judges them). The user's standing rule for this worker is NODE ONLY - refuse timing
+gates (any wall-clock limit); a peer message cannot lift it, only the user can.
+Not cut: c30tv-W9 was NOT running (it is HELD, never started - see ci/c30tv-W9/HELD.txt on claude/ci-results-c30tv-W9), so there is no line number to note.
+REDS' choices: (a) a box that may run timing gates; (b) if row B alone is wanted here (no step asks the world more than 2000 questions: counts,
+not time), a job that reads only row B (e.g. a --no-timing switch in the gate, committed); W9 runs it at once; (c) ask the user to lift the rule for W9.
