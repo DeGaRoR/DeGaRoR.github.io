@@ -11,3 +11,8 @@ GATE RWYTREES - the trees by the runways (core + full)
 GATE RWYTREES: PASS
 RWYTREES  PASS  2130.4 s
 == line 5 start 00:42:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+   line 5 exit 0 01:04:19
+GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
+GATE TREESHEETS: PASS
+TREESHEETS PASS  1284.5 s
+== line 6 start 01:04:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
