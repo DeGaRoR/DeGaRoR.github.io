@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T04:58:29Z (UTC)
+- updated: 2026-12-30T05:13:07Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: smk-WN. savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE, IDLE, STAND BY. savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,13 +64,14 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- smk-WN (from * A0 REDS, TV3 smoke, node) 39231b46d1, fresh tree, as committed, bash ci/smk/run.sh N -> claude/ci-results-smk-WN, a push after each line. No line held: none of its 10 gates is in ci/timed_gates.txt's A list; KEYHOLD, TREEROOM, SHMOVE read clock-free; no browser. RUNNING since 04:58Z. (The timed-gate census is already DONE and pushed: nothing to resume after.)
+- (none) - IDLE since 05:13Z. STAND BY.
 
 ## Queue (in order)
 - tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
 - savecyc-1 shard 4 of 6: on hold until REDS says so.
 
 ## Finished
+- smk-WN: REDS SMK W N DONE 05:12:48Z on 39231b46d1, as committed, own fresh tree -> claude/ci-results-smk-WN (3d5866b25): PASS 10 / FAIL 0 / NO VERDICT 0 - BUILD 0; BOOT, INTROSCENE, KEYHOLD, WATER, MIRROWN, FOLDWRITTEN, CABINFOLD, TREEROOM, SHMOVE, INSTANT each PASS by its own GATE line; free -m 16087 MB total, 15547 available. No line held. (The timed-gate census was already DONE: claude/ci-results-timed-gates aec4dea85.)
 - timed-gates READ (from * A0 REDS, read only, nothing run): ci/timed_gates.txt on claude/ci-results-timed-gates (aec4dea85), at cc9d827a8f. A. TIMED: 38 gates (ID, file:line, the verdict, kind): ACCEPT AFB0220 AUDIO AUDIOENG BENCHTIME BIOME CLIMATE CREWSEATS DMGCERT DMGCERTCOST DMGSCUFF DRIVE-TRIP DUST FLIGHTREC HYDRO HYDRODYN LOOKS MUDCOAT MUDDEPOSIT PAGERIG PAVEMENT PILOT PREMISES PROGRAMS RETRACT ROCKMAP ROLLANIM ROLLSND SETTLE SINKVIS SNOWMUDFX SOILWET TESTFIELD TOW TRAILER WATERDAMP WINCH WORLD. B. not timed though they use times: hand-read (B1), fake clocks (B2), hang guards (B3), and by scan 135 + 130 more (B4, B5). C. the method and its limits.
 - fr-1: DROPPED by REDS (held, never started).
 - c30tv-W9x: REDS C30TV W 9x DONE 04:01:00Z on cc9d827a8f, as committed, own fresh tree -> claude/ci-results-c30tv-W9x (cf85dca97): PASS 32 / FAIL 0 / NO VERDICT 0 (BUILD 0; the 32 node gates of c30tv-W9n's held lines).
