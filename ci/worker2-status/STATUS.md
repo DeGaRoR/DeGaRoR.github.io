@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 05:39Z
+# WORKER-2 status, 2026-12-30 05:47Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1350,6 +1350,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:15 queued sm5-WP (c6bd10e8c, FRAMECOST alone) after smk-WT. tv3s4-WN: DMGUPLOAD still running
 - 05:38 DONE tv3s4-WN (44fb9ca07): PASS 3 / FAIL 0 / NV 0 (COMMITHYGIENE, CABINFOLD, DMGUPLOAD x3) + CABINFOLD selftest PASS (7/7 red); pushed on claude/ci-results-tv3s4-WN. smk-WT starting
 - 05:39 DONE smk-WT (39231b46d): AA PASS, MATONCE PASS; EVENPRES ENV (unknown gate id on this ref; nearest is EVENWAIT, not run unasked); pushed on claude/ci-results-smk-WT. sm5-WP started
+- 05:47 DONE sm5-WP (c6bd10e8c): FRAMECOST PASS; pushed on claude/ci-results-sm5-WP. c30tv-W2 RESUMED at line 9 (the cut one, rerun whole)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
