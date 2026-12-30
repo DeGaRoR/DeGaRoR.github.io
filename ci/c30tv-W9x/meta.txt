@@ -1,0 +1,7 @@
+id: c30tv-W9x (from * A0 REDS)
+ref: cc9d827a8f4fbaae02c0501e266ce52813b0795c (claude/ci/c30tv-W9x), fresh detached worktree, HEAD cc9d827a8f4fbaae02c0501e266ce52813b0795c
+start UTC: 2026-12-30T03:43:24Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/c9x/run.sh "$PWD/out-c30tv-9x" 
+out: ci/c30tv-W9x-out/ = out-c30tv-9x/ copied after every step; ci/c30tv-W9x/summary.txt = its summary.txt
