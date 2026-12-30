@@ -372,7 +372,7 @@ var COVER_RING = (() => {
   const DENSITY = {
     full: { ring: Object.assign({ on: true, reach: 220, density: 2, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0 }, CUT),
             rocks: { reach: 800, near: 200, cell: 64, maxCells: 3000, aglFull: 536, aglOff: 1064, aglPre: 1144 }, wideSparse: 1,   // (GRASS-PANEL 30 Dec: the user's wideK 1 - no far thinning; was 0.5)
-            field: { off: false, near: 5, reach: 310, taper: 1.1, aglFull: 27, aglOff: 100, aglPre: 160, tufts: 20, hK: 2.2, sigmaK: 0, minH: 0.8, block: 6, maxCells: 4000, wideD: [15, 110], plainGreen: 0 } },   // GRASS-PANEL (the user's panel, 30 Dec 14:54; was near 15, reach 100, taper 0, tufts 49, hK 1, sigmaK 1, minH 0.3, block 2, cells 1400, wideD 20-45)
+            field: { off: false, near: 5, reach: 220, taper: 1.1, aglFull: 27, aglOff: 100, aglPre: 160, tufts: 20, hK: 2.2, sigmaK: 0, minH: 0.8, block: 4, maxCells: 4000, wideD: [15, 110], plainGreen: 0 } },   // GRASS-PANEL (the user's panel, 30 Dec 14:54; reach 310 -> 220 and block 6 -> 4 after the flights: +1.6 ms work at the take-off with 310 / 6; was near 15, reach 100, taper 0, tufts 49, hK 1, sigmaK 1, minH 0.3, block 2, cells 1400, wideD 20-45)
     lean: { ring: Object.assign({ on: true, reach: 120, density: 1, castMinH: 1, castMinDebris: 1.0, castMinShrub: 1.2 }, CUT),
             rocks: ROCKS_AS,
             field: { off: false, near: 8, reach: 50, taper: 1, aglFull: 15, aglOff: 50, aglPre: 110, tufts: Math.round(42 * CUT.grass), hK: 1, sigmaK: 1, minH: 0.3, block: 2, maxCells: 1400, wideD: [20, 45], plainGreen: 1 } },   // plainGreen: GRASS ON GREEN by the imagery on the plain ground (below, at the nodes)
