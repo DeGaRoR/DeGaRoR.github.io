@@ -1,3 +1,8 @@
+DONE aas2-W7 (World-rocks WS-850 AA-REAL ready -2 897df5e335, node part; ref claude/ci/aas-2 9667cbda16; WORKER-7, one lane, nothing beside it; 01:43-01:58Z 30 Dec; run.sh exit 0; 0 OOM kills; the list run as committed; build never committed (8 tracked built files changed, left in the worktree, which is removed)): PASS 9 / FAIL 0 / NO VERDICT 0.
+  check (5 files) ok, BUILD exit 0, COMMITHYGIENE PASS; AA, CLOUD, GFX, INTROSCENE, PROGRAMS PASS (line 5, 15 min); TREES, SHADOWSKY, IMPHOLD PASS (line 6, 8 s: source checks, each with its own ok rows in line6.log).
+  aas (59fd7e1588) was dropped unstarted, replaced by this on REDS' correction.
+
+== run.sh's own summary (word for word):
 aas-W7 HEAD 9667cbda1687193c0c39bc0012d73fb9fa92ad4e start 2026-12-30T01:43:20Z
 == line 1 start 01:43:20: for f in src/viewer/aa_resolve.js src/viewer/app.js src/viewer/flight_recorder.js src/viewer/render_world.js tools/perf/impfill_probe.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 5 fi
    line 1 exit 0 01:43:21
