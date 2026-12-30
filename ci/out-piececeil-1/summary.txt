@@ -1,1 +1,12 @@
-RUNNING piececeil-W2: started 00:43 UTC on 2346a60baabb6b586e80be044eeadca86c3e6a60 (HEAD checked)
+piececeil-W2 HEAD 2346a60baabb6b586e80be044eeadca86c3e6a60 start 2026-12-30T00:43:19Z
+== line 1 start 00:43:19: for f in src/core/30_solver.js tools/_piececeil_check.js tools/run_gates.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
+   line 1 exit 0 00:43:20
+== line 2 start 00:43:20: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 00:43:23
+== line 3 start 00:43:23: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 00:43:23
+== line 4 start 00:43:23: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 4 exit 0 00:43:29
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     6.6 s
+== line 5 start 00:43:29: node tools/run_gates.js --no-build --jobs=1 --verbose --only=PIECECEIL
