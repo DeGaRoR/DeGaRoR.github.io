@@ -1,0 +1,9 @@
+HELD by WORKER-6: two lines of ci/ws859/ws859-WN.txt, as committed - each a single gate with a verdict row on measured time:
+  line 7  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DEPOSITCOST
+     tools/_depositcost_check.js:92 verdict(r.tN < 0.5 * r.tO, 'the same work timed in turn: ... ms against ... (under half)')
+  line 9  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDCOAT
+     tools/_mudcoat_check.js:107 yes(us < 1, 'E the law a frame under 1 us')
+WHY: this worker's rules from the user refuse timing gates (any verdict on wall-clock time).
+HOW: the list is NOT edited (its blob f0dc6db0fc7eefeaaaec9d8ed8e7adbf2654d0f7 = the commit's f0dc6db0fc7eefeaaaec9d8ed8e7adbf2654d0f7). run.sh runs every line in order; a watcher (polling every 20 ms)
+  stops each held line's run_gates process tree the moment it appears. The line ends non-zero with no GATE line, and its gate shows
+  NO VERDICT in run.sh's per-gate rows: that is this HOLD, not a fault. The watcher's own log is watcher.txt.
