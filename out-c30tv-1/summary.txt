@@ -51,3 +51,31 @@ DMGFLOATTO PASS    98.4 s
 GATE DMGMEMBERS: PASS
 DMGMEMBERS PASS    36.3 s
 == line 14 start 03:12:19: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GAUGECULL,WALKSKIP,ACCEPT,WS087,SPECFIX,GEARFALL,ENGTORQUE,KITHOST,DRAG,QSCUT,SHMOVE,WATER
+   line 14 exit 143 04:30:11
+GATE DRAG: PASS
+GATE GEARFALL: PASS
+GATE GAUGECULL: PASS
+GATE WALKSKIP - on by default (?mwfix=0 off): the standing scenery out of the matrix walk, everything else as it was (the page in node)
+GATE WALKSKIP: PASS
+GATE QSCUT - quickshot --cut side draws the Cub's pilot, seats, controls and dash whole
+GATE QSCUT: PASS
+GATE SPECFIX: PASS
+GATE WS087: PASS
+GATE KITHOST: PASS
+GATE WATER: PASS
+GATE SHMOVE: PASS
+GATE ACCEPT: PASS
+GATE ENGTORQUE: PASS
+DRAG      PASS    30.1 s
+GEARFALL  PASS    63.6 s
+GAUGECULL PASS   613.8 s
+WALKSKIP  PASS   304.0 s
+QSCUT     PASS    11.4 s
+SPECFIX   PASS   126.9 s
+WS087     PASS   263.4 s
+KITHOST   PASS    26.5 s
+WATER     PASS     7.1 s
+SHMOVE    PASS     0.0 s
+ACCEPT    PASS   276.0 s
+ENGTORQUE PASS    68.5 s
+== line 15 start 04:30:11: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTRACTS,ATMOS,REF,SCENEDETAIL,GROUNDBOX,LIFE
