@@ -13,3 +13,7 @@ READERS: COVER COVERBLOCKS COVERGROW DMGSCAR FADES GREENGRASS LAWN SWAY
   FAIL 13 grass: standing, the corridor was planted (and only with it on)  (0 cells planted ahead, 0 held; 1304 live against 1304)
 == COVERGROW start 15:40:52 (A0: the 3-hour copy, NODE_OPTIONS=--max-old-space-size=13000, peak RSS and wall time)
    COVERGROW exit 0 15:55:36: PASS; wall 884 s, peak RSS 3532 MB in one process / 3571 MB the whole tree (W8 sampled /proc every 2 s)
+== DMGSCAR start 15:55:38
+   DMGSCAR exit 1 16:06:17: FAIL (2 of 111); 
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
