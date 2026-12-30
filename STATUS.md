@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-30T17:37:36Z (UTC)
+- state: RUNNING
+- updated: 2026-12-30T18:56:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 17:37Z: c30f-W8 DONE @ a055e85e7 (PASS 43 / FAIL 3 / NO VERDICT 0, DERIVED 6/6); queue empty
-- queue: (empty: every job asked of W8 is done)
+- running job: - chinookknown-2-WN RUNNING. Note: this container restarted at ~18:55Z with nothing running
+- last progress: 18:56Z: chinookknown-2-WN STARTED
+- queue: 1. chinookknown-2-WN (from * A0 REDS, housekeeping) [RUNNING since 18:5xZ]: claude/ready/planes-chinookknown-2 64bde48b7 (read only), fresh tree; its parent is ef0180cd8e (checked); diffstat (git diff --stat ef0180cd8e^ 64bde48b7f); node --check _wingflex_check.js; build; COMMITHYGIENE; WINGFLEX via the 3-hour copy, each alone; out claude/ci-results-chinookknown-2-WN after each step
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
