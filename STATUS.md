@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T14:33:21Z (UTC)
+- updated: 2026-12-30T14:42:55Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: c30f-W9 line 3 (TOUR), then treelight-2-WN between lines 3 and 4. savecyc-1 shard 4 of 6 on hold.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30f-W9 (the Brutus-5 full count, from * A0 REDS): ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0, started 13:25:46Z, held: none. Line 3 (TOUR) running since 13:25:49Z. It PAUSES after line 3 (A0: the treelight job between two lines), then resumes START=4 -> claude/ci-results-c30f-W9.
+- c30f-W9 (the Brutus-5 full count, from * A0 REDS): ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0, started 13:25:46Z, held: none. Line 3 (TOUR) running since 13:25:49Z (77 min at 14:43Z, alive at 100% CPU; run_gates prints at its end; its own limit here is 3 h by run_gates_long). It PAUSES after line 3 (A0: the treelight job between two lines), then resumes START=4 -> claude/ci-results-c30f-W9.
 - treelight-2-WN (from * A0 REDS), slotted after c30f line 3, alone: claude/ready/treelight-2 = b945ee431b4f8f614bf4fb17e12e720e71f73731 (cand-4 572b586bf7 and treelight-1 b64133603c ancestors: checked). CHECK, BUILD, then COMMITHYGIENE TREES IMPHOLD FADES COVER COVERBLOCKS COVERGROW GREENGRASS LAWN (COVERBLOCKS, COVERGROW with a 13000 MB heap; wall time and peak RSS by ps every 10 s) -> claude/ci-results-treelight-2-WN. treelight-1: not run (moved to -2 before any gate) -> claude/ci-results-treelight-1-WN NOTE.txt.
 
 ## Queue (in order)
