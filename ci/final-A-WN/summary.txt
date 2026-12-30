@@ -5,3 +5,7 @@ CHECK ok trees.js render_world.js
 == line 2 start 16:20:00: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # never committed
    line 2 exit 0 16:20:10 wall 10 s, peak RSS one process 0 MB, all processes 0 MB (ps every 10 s)
 BUILD exit 0
+== line 3 start 16:20:12: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 3 exit 0 16:20:22 wall 10 s, peak RSS one process 0 MB, all processes 0 MB (ps every 10 s)
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     3.6 s
