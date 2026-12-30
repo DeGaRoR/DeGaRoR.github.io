@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-30T10:28:05Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-30T10:41:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: tsl4b-WT HERE (alone; hard stop 10:50Z)
-- last progress: 10:28Z tsl4b-WT STARTED
-- queue: tsl4b-WT (Airfields ws857-2, TOWNSLICE twice, timed, alone; 62a69b6bf8; hard stop 10:50Z): RUNNING HERE since 10:28Z
+- running job: nothing
+- last progress: 10:41Z tsl4b-WT DONE: TOWNSLICE FAIL twice, the same one row (longest road step not halved: 112.1->61.4, 91.3->55.3 ms); FREE
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -237,6 +237,7 @@
 - stepcost-9b (* A0 REDS, Pilot WS-858; 67661632e9; 05:07-05:59Z 30 Dec): DONE A PASS/PASS, B FAIL 3/3 (B2 not measurable on the old core); tracks SAME; plan re-timed x9 medians A 8.88/8.27, B 6.07/8.45 ms; out 835787058
 - ig2-WT (* A0 REDS, World-rocks impguard-2; fa6aafe79a): CANCELLED by REDS before it started (read only, no worktree, no run, no results branch)
 - mrg-WT (* A0 REDS, A0 30 Dec 14:00 candidate dry merge; 01b36729ec; 08:10-08:26Z 30 Dec): DONE all PASS (REDS MRG W T DONE 08:26:18: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)); out 94fe110f2
+- tsl4b-WT (* A0 REDS, Airfields ws857-2; 62a69b6bf8; 10:29-10:40Z 30 Dec, alone): DONE TOWNSLICE FAIL x2, one row each (road step 112.1->61.4, 91.3->55.3 ms); out 814bb90c9
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
