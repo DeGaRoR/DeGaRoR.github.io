@@ -1,0 +1,4 @@
+# JOB w8622p-WT (Engines WS-862 probe-2 2ca6254952 on ws862-2, information only: kept ask, wear, premises and island parts) (W5, timing, alone)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node tools/_ws862_probe.js; echo "## probe exit $?"
+node tools/_ws862_probe.js; echo "## probe (2nd run) exit $?"
