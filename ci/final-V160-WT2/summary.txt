@@ -3,3 +3,5 @@ BUILD | exit 0 (log build.log; never committed)
 3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)
 LOOKS | exit 0 | GATE LOOKS: PASS | peak RSS 692 MiB summed tree / 658 MiB largest process | wall 7.6 s | 16:49:09-16:49:16Z
 LOOKS     PASS     7.5 s
+SCENERYED | exit 0 | GATE SCENERYED: PASS | peak RSS 2341 MiB summed tree / 2302 MiB largest process | wall 44.8 s | 16:49:19-16:50:04Z
+SCENERYED PASS    44.6 s
