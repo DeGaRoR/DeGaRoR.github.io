@@ -1,0 +1,382 @@
+[run_gates] 1/12 jobs done · running FETCHQUIET 30 s, WATERRAMP 3 s
+[run_gates] 3/12 jobs done · running WATERRAMP 33 s, LIVERYSTICKERS 2 s
+[run_gates] 7/12 jobs done · running CITYCOOK 7 s, ZONES 0 s
+=== HONEST ===
+-- S1: the undercarriage has drag --
+  ok     gear: the stock build is the reference — its drag delta is ~zero (0.0000 m²)
+  ok     gear: spats BUY drag back (0.380 < 0.475 m² axial)
+  ok     gear: doubling the tyres COSTS drag (0.676 m²)
+  ok     gear: dropping the lift struts shows up (0.442 m²)
+  ok     gear: a nosewheel spat buys drag on a trike (0.475 < 0.488 m²)
+  ok     gear: a tailwheel spat buys drag now the castor draws one (0.470 < 0.475 m²)
+  ok     gear: a leg fairing alone buys drag (0.429 < 0.475 m²)
+  ok     gear: the tail droplet shades the spat's own Cd (0.432 < 0.436 m²)
+  ok     gear: spats weigh (465.0 vs 459.9 kg) and carbon is lighter (463.0)
+-- S2: the ground has a surface --
+  ok     surface: the same aeroplane accelerates further on pavement (69 m vs 64 m grass in 8 s)
+  ok     surface: all eight ground classes, the five soft ones and the two wet rungs carry a row (15), the weather codes their dry rung's (true)
+  ok     surface: scree rolls hard, water harder, and brakes do NOTHING in water
+  ok     surface: the same run over scree falls short of the grass datum (42 m vs 64 m)
+  ok     surface: and a lakebed run barely moves at all (2 m) — ditching decelerates like it means it
+  ok     surface: HOME rolls like its declared grass, not like the forest (64 m vs stub 64 m)
+-- S4: the fin is real --
+  ok     fin: its own lift slope, off its own AR (3.03 < the stab's 3.34)
+  ok     fin: a taller fin has the steeper slope (3.80)
+  ok     fin: the stock weathervane number is in the fleet's band (0.114)
+  ok     fin: halving the fin area weakens the weathervane (0.066 < 0.114)
+-- S9: the truss pays (G185) --
+  ok     brace: a wired biplane pays its truss (0.194 m² > 0.10)
+  ok     brace: no wires, less drag (0.098 < 0.194 - 0.05)
+  ok     brace: an I-strut is cleaner than an N (0.075 < 0.098)
+  ok     brace: the sesquiplane's short plane flies its own lower slope (4.18 < 4.25)
+  ok     brace: a monoplane pays nothing here (0)
+-- S7/S8: the plaque agrees with itself --
+  ok     plaque: TORun IS roll + air, no padding factor (148 + 68 = 216)
+  ok     plaque: a weak climber pays a LONGER air segment (178 m vs 68 m)
+  ok     plaque: the displayed stall IS the measured one
+  ok     plaque: Vs, VsFlap and VsRatio are one instrument (0.856 vs 0.862)
+GATE HONEST: PASS
+=== WEIGHT ===
+| card | empty ours / real | band | seats / fuel L | design gross | gauge fus/wing/tail/gear | gear % W0 | structure % empty |
+| cub        | 356 / 345 (3 %) | +-15 % | 2 / 45 | 558 | 1.00/1.01/1.01/1.01 | 4.9 | 52 |
+  ok     cub: empty 356 kg within 15 % of 345 (J-3C-65: 308-345 published; 345 with the 65 hp)
+  ok     cub: the gear is 2-9 % of the design gross
+  ok     cub: the structure is 40-72 % of the empty weight
+  ok     cub: every gauge inside GEN_GAUGE's clamp
+  ok     cub: the design gross carries a load over the empty weight
+| pietenpol  | 343 / 280 (22 %) | +-25 % | 2 / 60 | 566 | 0.96/1.01/1.01/0.90 | 4.2 | 50 |
+  ok     pietenpol: empty 343 kg within 25 % of 280 (Air Camper (A-65): 250-300 by builder)
+  ok     pietenpol: the gear is 2-9 % of the design gross
+  ok     pietenpol: the structure is 40-72 % of the empty weight
+  ok     pietenpol: every gauge inside GEN_GAUGE's clamp
+  ok     pietenpol: the design gross carries a load over the empty weight
+| jodel      | 337 / 360 (-6 %) | +-15 % | 2 / 22 | 523 | 0.94/0.98/0.98/0.85 | 4.8 | 53 |
+  ok     jodel: empty 337 kg within 15 % of 360 (D.119: 360)
+  ok     jodel: the gear is 2-9 % of the design gross
+  ok     jodel: the structure is 40-72 % of the empty weight
+  ok     jodel: every gauge inside GEN_GAUGE's clamp
+  ok     jodel: the design gross carries a load over the empty weight
+| c172       | 644 / 736 (-12 %) | +-15 % | 4 / 212 | 1157 | 1.01/1.02/1.02/1.03 | 3.7 | 53 |
+  ok     c172: empty 644 kg within 15 % of 736 (172R: 736 (1620 lb) standard empty)
+  ok     c172: the gear is 2-9 % of the design gross
+  ok     c172: the structure is 40-72 % of the empty weight
+  ok     c172: every gauge inside GEN_GAUGE's clamp
+  ok     c172: the design gross carries a load over the empty weight
+| rv         | 456 / 500 (-9 %) | +-15 % | 2 / 159 | 750 | 0.89/0.83/0.85/0.74 | 4.5 | 48 |
+  ok     rv: empty 456 kg within 15 % of 500 (RV-7 (IO-360, fixed pitch): 490-510)
+  ok     rv: the gear is 2-9 % of the design gross
+  ok     rv: the structure is 40-72 % of the empty weight
+  ok     rv: every gauge inside GEN_GAUGE's clamp
+  ok     rv: the design gross carries a load over the empty weight
+| savannah   | 347 / 300 (16 %) | +-35 % | 2 / 68 | 566 | 0.82/0.72/0.76/0.60 | 4.3 | 59 |
+  ok     savannah: empty 347 kg within 35 % of 300 (Savannah S (912): 295-305)
+  ok     savannah: the gear is 2-9 % of the design gross
+  ok     savannah: the structure is 40-72 % of the empty weight
+  ok     savannah: every gauge inside GEN_GAUGE's clamp
+  ok     savannah: the design gross carries a load over the empty weight
+| tigermoth  | 555 / 506 (10 %) | +-20 % | 2 / 87 | 797 | 1.06/1.20/1.16/1.17 | 4.1 | 55 |
+  ok     tigermoth: empty 555 kg within 20 % of 506 (DH.82A: 506)
+  ok     tigermoth: the gear is 2-9 % of the design gross
+  ok     tigermoth: the structure is 40-72 % of the empty weight
+  ok     tigermoth: every gauge inside GEN_GAUGE's clamp
+  ok     tigermoth: the design gross carries a load over the empty weight
+| stearman   | 881 / 878 (0 %) | +-15 % | 2 / 174 | 1206 | 1.27/1.47/1.38/1.80 | 4.4 | 58 |
+  ok     stearman: empty 881 kg within 15 % of 878 (PT-17 (W-670): 878)
+  ok     stearman: the gear is 2-9 % of the design gross
+  ok     stearman: the structure is 40-72 % of the empty weight
+  ok     stearman: every gauge inside GEN_GAUGE's clamp
+  ok     stearman: the design gross carries a load over the empty weight
+| beaver     | 1123 / 1361 (-18 %) | +-30 % | 8 / 360 | 2062 | 1.20/1.35/1.29/1.59 | 2.1 | 48 |
+  ok     beaver: empty 1123 kg within 30 % of 1361 (DHC-2 (R-985): 1361; wheels, no floats)
+  ok     beaver: the gear is 2-9 % of the design gross
+  ok     beaver: the structure is 40-72 % of the empty weight
+  ok     beaver: every gauge inside GEN_GAUGE's clamp
+  ok     beaver: the design gross carries a load over the empty weight
+| caravan    | 1184 / 2145 (-45 %) | +-50 % | 10 / 1257 | 2824 | 1.32/1.58/1.47/2.01 | 2.2 | 55 |
+  ok     caravan: empty 1184 kg within 50 % of 2145 (208 (PT6A-114A): 2145 typical equipped)
+  ok     caravan: the gear is 2-9 % of the design gross
+  ok     caravan: the structure is 40-72 % of the empty weight
+  ok     caravan: every gauge inside GEN_GAUGE's clamp
+  ok     caravan: the design gross carries a load over the empty weight
+| mw5        | 206 / 160 (28 %) | +-45 % | 1 / 20 | 300 | 0.83/0.74/0.78/0.63 | 6.8 | 62 |
+  ok     mw5: empty 206 kg within 45 % of 160 (MW5 Sorcerer (503): 160)
+  ok     mw5: the gear is 2-9 % of the design gross
+  ok     mw5: the structure is 40-72 % of the empty weight
+         JOIN mw5: prop: through the wing (42 of 288 points), through the body (14 points), through the rod boom (149 mm of blade past it)
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
+=== GRASSSIDES ===
+GATE GRASSSIDES
+  ok   1 the default law is 'sides' (train 44, the user: grass on the sides and the grass runway); 'today' stays a dial
+  ok   1 under 'today': HOME bare on its surface and across its 40 m band, the grass strip's surface bare (G665), no cut / surf in the answer  (HOME +30 m kill 1, tw_ski surface kill 1)
+  ok   2 the pave half (rocks, debris, trees) answers the same under both laws  (168 probes)
+  ok   3 'sides': HOME bare on its surface and its drawn side (0 m)  (at -930 m along: surface 1, +0.0 m 1)
+  ok   3 'sides': cut grass across the 40 m band and the 1.5 m mow band past it  (+30 m cut 1, +40.5 m cut 1)
+  ok   3 'sides': wild past the blend  (+44.5 m cut 0)
+  ok   3 'sides': the grass strip's running surface is cut grass (surf 1)  (tw_ski kill 0 surf 1)
+  ok   3 'sides': the grass strip's trail - its wheel lanes nearly bare, its middle thinned, cut grass beside  (tw_ski lane 0.85, middle 0.17, 5 m out 0)
+  ok   3 'sides': past the narrow drawn track (trackW 2.7 m) the trail strip grows the wild grass  (tw_ski 2.85 m off the centreline (on its 6 m surface): cut 0 surf 0)
+  ok   3 'sides': a soft (gravel) strip's torn edge lets the grass in past 0.3 m (wild since GRASS TO THE EDGE, 7)  (w3 +1 m kill 0 cut 1)
+  ok   3 'sides' with stripGrass 0: the grass strip's surface bare again (G665's answer)
+  ok   4 the dials: an unknown law and key refused, a negative clamped to 0, a number read
+  ok   4 back to GRASS_SIDES_DEF
+  ok   5a world.setGrassSides sets and reads the premises law
+  ok   5b a margin point's wheels' ground follows the law: given way under hard 1, the strip's gravel under hard 0  (surface 0 -> 5)
+  ok   5c a world made with opts.grassSides (the worker's, sim_link worldMsg) takes the page's law first
+  ok   5d the worker gets it: sim_link WORLD_FNS + worldMsg, sim_host SIM_HOST_WORLD_FNS
+  ok   5e the editor's grass rows set the law through the world (gsSet), never PREMISES_GEN alone
+  ok   6 the page (no process): hard stays the default unless window.FLYDIY_GRASS_HARD is set  (1 / 0 / 0)
+  ok   7a the defaults: softBandK 0, mowBand 1.5 m (the user's refinement: a narrow TALL cut band, then the wild grass)  (softBandK 0, mowBand 1.5)
+  ok   7b Cabin Strip (gravel, its own band 4 m): wild grass 3 m and 4 m past the edge (past mowBand 1.5 + the 1 m blend) - no cut, no kill  (+3 m cut 0 kill 0, +4 m cut 0)
+  ok   7f 1 m past a soft strip the cut is TALL (the field draws it at tallH); HOME's lawn is not  (+1 m cut 1 tall 1, HOME +20 m tall 0)
+  ok   7c HOME (old concrete): its 40 m band stays cut  (+20 m cut 1)
+  ok   7d softBandK 1 puts the strip's own cut band back; mowBand 3 m cuts a slight band and no further  (+3.5 m cut 1 (K 1), +2 m 1 / +4.5 m 0 (mowBand 3))
+  ok   7e look only: past the edge the surface is never the strip's (the wheels read the ground)
+  ok   8 town plots: the lawn by default (townLawn 1); townLawn 0 none on 92 %), the street verge keeps its cut grass (1863 points), townLawn 1 the lawn back (99 %)  (22713 points on 120 plots)
+GATE GRASSSIDES: PASS
+=== FETCHQUIET ===
+PASS 0 the silence clock is 15 s, 3 tries (15000 ms, 3)
+PASS 1 a held request fails at 15 s and the next try delivers the bytes (bytes true, tries 2, at 15000 ms, silent 1, retried 1)
+PASS 2 held on every try: rejected after 3 tries with the failure message ("asset fetch: media/geo/test/thing.bin -> no bytes for 15 s (3 tries)", tries 3, at 45000 ms)
+PASS 3 a body that stops mid-way fails 15 s after its last chunk, the next try delivers (bytes true, tries 2, at 17000 ms)
+PASS 4 A SLOW-BUT-MOVING FETCH IS NOT FAILED: a byte every 10 s, 7 bytes over 80000 ms, delivered whole (tries 1, silent 0)
+PASS 5 a request queued silent while another streams is NOT failed; it fails 15 s after the door went quiet (B done at 70000 ms with 0 silent; A failed once and delivered at 80000 ms, tries 2)
+PASS 6 a hidden page fails nothing (60 s held: still pending); shown again, the held try fails and the next delivers at 60250 ms
+PASS 7 an HTTP error is an error at once, no retry ("asset fetch: media/geo/test/thing.bin -> 404", tries 1, at 0 ms)
+PASS 8 a .gz.bin read in 16 KB chunks is byte-identical to the file gunzipped, and to the off switch's path (ch20.704853cc.gz.bin, 1182560 -> 1732740 bytes)
+PASS 9 an answer with no body reader is read whole, bytes identical (whole 1)
+PASS 10 the service worker's first load (a miss: the network's answer, cached on the way) reads through the reader, bytes identical, no silence, no retry (1732740 bytes, cached 1)
+PASS 10 A RELOAD OFFLINE: the cache's stored Response reads through the reader, bytes identical, no silence, no retry (1732740 bytes, network asked 0 times)
+PASS 10 offline with nothing cached: the network's error at once, no retry, as before (Failed to fetch)
+PASS 11 the off switch: the plain fetch of before - a held request still pends after 120 s (on false, tries 1)
+PASS 12 THE PAGE (its clock 300 ms: 300): the phone garage with its pilot's first character request held - the door's retry dresses the pilot (held 1, ch20 asked 2 times, retried 1, bodies edCrew1:ch20, boot failures none)
+GATE FETCHQUIET: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 79 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== ZONES ===
+the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w6 (Old Community Runway) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w6 (Old Community Runway) has no stand: no park a plane taxis from)
+  selftest red   a spot of no known kind (1 zone a15: a spot is for car | plane, not "boat")
+  selftest red   a spot with a field it has no use for (1 zone a15: a spot has no field `car` (x, z, yaw, kind))
+  selftest red   a STANDLESS strip given a stand back (2 runway w7 is STANDLESS (the user's row of ten tyres (o147-o160), 4.4 m off the centr...))
+the editor round trip: placed a70 (moved, r 14 m, 2 spots), moved zc_w2 with its spot, deleted zc_xw_rough; shipped as 3 ops (del areas zc_xw_rough, set areas a70, set areas zc_w2)
+the built game: 88 zones (record 88; the composed record's own areas 0, the overlay's 258)
+
+GATE ZONES: PASS
+=== BLDLIGHT ===
+WARN 1 (WS-150, 1 Dec 2026, the user to rule: QUESTIONS-FOR-USER-2026-12-01 q10): 24 bags under 2 % - HOUSE_GEN|shore cabin|deck 0.57 %; HOUSE_GEN|modern dark|metal 0.58 %; HOUSE_GEN|lighthouse|metal 0.58 %; HOUSE_GEN|lighthouse octagon|metal 0.58 %; HOUSE_GEN|school|metal 0.58 %; HOUSE_GEN|police|metal 0.58 %; HOUSE_GEN|bear tours|deck 0.57 %; HOUSE_GEN|vet clinic|metal 0.59 %; HOUSE_GEN|garage|deck 0.57 %; HOUSE_GEN|woodshed|deck 0.57 %; HOUSE_GEN|saltbox farmhouse|deck 0.57 %; HOUSE_GEN|gambrel barn|siding 0.86 %; HOUSE_GEN|gambrel barn|deck 0.57 %; HOUSE_GEN|gambrel barn|siding2 0.86 %; HOUSE_GEN|gambrel barn|siding3 0.86 %; HOUSE_GEN|control tower|metal 0.58 %; HOUSE_GEN|flight service|metal 0.58 %; HOUSE_GEN|tram top station|deck 0.57 %; HOUSE_GEN|tram base station|deck 0.57 %; HOUSE_GEN|log cabin|deck 0.57 %; SHED_GEN|wood shed|siding 0.57 %; SHED_GEN|tool shed|siding 0.57 %; SHED_GEN|trapper cabin|siding 0.57 %; SHED_GEN|lean-to|siding 0.57 %
+  1: 1747 bags estimated; the darkest 0.57 % (HOUSE_GEN shore cabin deck)
+  2: meteo 96 % snow
+  2: HOME 0 % snow
+130 checks
+GATE BLDLIGHT: PASS
+=== WATERRAMP ===
+1 THE ROW
+  ok   the catalogue has marine/seaplane ramp  (marine/trestle pier, marine/trestle pier, long, marine/landing float, marine/seaplane float, marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/wharf deck, marine/wharf deck, small, marine/net pens, marine/net pens, large, marine/seaplane ramp)
+  ok   its ground is a slip (the world cut to its deck)
+  ok   its knobs reach the editor (width, platform, height, slope, toe, material)
+  ok   it takes no lot dressing (no fence round a ramp)
+  ok   the defaults: a 15 x 12 m platform 1.2 m over the water, 1 in 9 to 1.0 m under it  (slope 19.80 m)
+  ok   concrete: it builds, no NaN, a lamp list  (152 triangles in steel + slab)
+  ok   concrete: only the slab and the steel bollards draw  (steel, slab)
+  ok   concrete: two draws, a few hundred triangles at most  (2 draws, 152 tris)
+  ok   timber: it builds, no NaN, a lamp list  (384 triangles in steel + slab + planks)
+  ok   timber: only the slab, the planks and the steel bollards draw  (steel, slab, planks)
+  ok   the ramp's concrete (the house kit's scanned set) is as bright as the island's aprons, within 15 %  (luma: aprons 104, ramp 103, its flat stand-in 106 (the old flat 159))
+  ok   the deck's materials are the world's ground (hitGround) - and the pontoons' are not
+  ok   both obstacle rasters (shapeOf, packedShape) skip the world's ground
+  ok   the island (jolene) loads
+  ok   the island's record ships one seaplane ramp (site ws131_ramp)  (-2739.2, -2748.5)
+2 THE SURFACE
+  ok   the ramp is placed and its ground is cut  ()
+  ok   no issue (the toe is in the water)  ()
+  ok   the ramp reads the sea (level 0)  (0.000)
+  ok   the cut: the platform 1.2 m over the water, the toe 1.0 m under  (1.200 / -1.000)
+  ok   the ground under the deck IS the drawn deck (207 points on three lines; drawn 2 cm over it)  (worst 2.0 cm at u 16.9 v 5.5)
+  ok   the platform is level and the slope 1 in 9  (flat 0.0000000 m, slope 1 in 9.00)
+  ok   the deck is PAVED to the wheels  (207 of 207)
+  ok   the water stands over the toe and past it, the platform is dry  (water 0.00 at the toe, -Infinity on the platform)
+  ok   the solver's ceiling over the ramp is never under its ground (300 rectangles)  (least margin 0.0000 m)
+  ok   2c the island's ramp has room: nothing of the record within 40 m of its deck (the town on), a road within 60 m, no issue  (nearest 1281 m, road 58 m)
+2b THE DRAWN GROUND AND THE FIRST WORLD
+  ok   (a) the drawn ground (2 m and 0.5 m lattices, both phases) never stands over the deck: the cut is flat 3.0 m past it  (7280 points, 0 over; the highest -2.0 cm vs the deck at lattice 0.5 / 0 / 16.6 / 6.2)
+  ok   (b) composed with NO generator (the boot's first world, the lazy kit not in), the ground is the same cut  (largest difference 0.0000 mm)
+  ok   (b) ...and the item itself waits for its kit (nothing drawn without it)
+  ok   (b) the core's slipway profile and the kit's are twins (the preset and two wild ones)
+  ok   (d) with the island's own record round it (the stills' spot, town plots beside it), no plot stands on the deck or its apron  (2 plots within 80 m, 0 on it)
+  ok   (c) nothing grows on the deck: the cover is killed on every point of it (both of the query's laws)  (455 points, 0 where it may grow)
+3 INTO THE WATER
+  ok   the card is an amphibian: floats with four wheels (mains on the steps, one in each bow)
+  ok   the amphibian rolls from the platform down the slope and floats off past the toe  (afloat 12.0 m past the toe at 19.0 s)
+  ok   upright all the way, nothing broken  (roll 1.2 deg, pitch -7.3..2.1 deg, 2.87 m/s at most on the ramp)
+4 OUT OF THE WATER
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.3 deg)
+GATE WATERRAMP: PASS
+=== CITYCOOK ===
+GATE CITYCOOK
+1. the manifest
+  ok   src/core/city_packs.json names jolene/metlakatla, v 2 (tools/city_cook.js --island jolene)
+  ok   the grid (512 m, world) and the LOD distances are the format's (far 1000 m, the dial)
+  ok   13 cell files and the lot kit named, all on disk
+  ok   every MEANS map is a shipped file (31 maps)
+2. determinism
+     cooked twice: 17.5 s (with the compose) + 0.3 s
+  ok   two cooks, the same 13 cells and lot kit byte for byte (hash 8241b668fa5e08bc / 8241b668fa5e08bc)
+3. the pack is fresh
+  ok   the hash as committed (8241b668fa5e08bc / 8241b668fa5e08bc)
+  ok   every cell as committed, byte for byte (13 cells, 0 differ)
+  ok   the lot kit as committed, byte for byte (27 pieces, 107452 B)
+  ok   the manifest entry as committed (inputs fixture 89e66138, record 45128d24, places a20e1553, kitPack 2e8c3968, kitTable cb87d05b, cook da552056, means 6623a4a6, lotKit 078a44c2)
+4. coverage
+  ok   the town record has its plots (381 in the mk_ zones, less the town-OFF record)
+  ok   every plot of the record in exactly one cell (381 plots; 0 missing or twice, 0 not the record's)
+  ok   each plot in the cell of its anchor (0 elsewhere)
+  ok   every plot a row of the kit TABLE (381 of 381; 0 assigned by the cook - re-sow: node tools/town_kit.js --table)
+  ok   every town item (61, the uniques) and object (42, props) in exactly one cell
+  ok   nothing of the town-OFF record in the pack (568 default things; 0 leaked)
+5. the draw
+  ok   per cell: walls + roofs in order, ONE draw (13 far draws over 13 cells), the owners' ranges tiling each bucket; the shell within 14 tris a kit row / 10 a box; indices in range; at most 1770 far tris a cell
+6. the ids
+  ok   439 kit rows through townkit.js decodeInstances (WORLD, pack 2e8c3968b3e6): archetypes < 33, houses / outbuildings on their kind, finishes of the roof kind, the plots naming their rows; 3760 props, keys and owners in range; 36032 lot rows on the 27 pieces of the lot kit
+  ok   every cell's far vertices decode inside its box
+7. the lots
+  ok   13426 bays, each between two posts (0 not)
+  ok   414 owners' fences cover their plans' fenced edges, clipped to the land (41153 of 41146 m; 0 short, 0 over)
+  ok   every fence row on its plan's own edge, 5 cm (0 off)
+  ok   every lot row's corners on the composed ground, 2 cm (worst 0.88 cm, 0 off)
+  ok   no ground piece past 8 m (0), none a lawn: half a plot or more (0) - the terrain is the lot
+     36032 lot rows: post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031
+8. TOWN_OFF intact
+  ok   PREMISES_GEN.TOWN_OFF is the default variant's (drop ["mk_"], keep ["mk_sea","mk_mp_air","mk_mf_air"])
+  ok   the default places re-hash to their manifest hash from their own 78 files (944a1ce2af9c0d2a)
+  ok   none of the kept seaplane base (mk_sea, mk_mp_air, mk_mf_air) is in the pack
+  ok   the cooks left premises_packs.json, townkit_pack.json and city_packs.json byte-identical
+  ok   the cook writes neither premises_packs.json nor townkit_pack.json (its writes: media/city, city_packs.json)
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== WINGSTRUCT ===
+cub plane 0R cub 8532t
+  cub plane 0L cub 8532t
+  jodel plane 0R dbox 5798t
+  jodel plane 0L dbox 5798t
+  metal plane 0R alloy 10488t
+  metal plane 0L alloy 10488t
+  floats plane 0R alloy 11064t
+  floats plane 0L alloy 11064t
+  twinFloats plane 0R cub 10146t
+  twinFloats plane 0L cub 10146t
+  petrel plane 0R carbon 1224t
+  petrel plane 0L carbon 1224t
+  petrel plane 1R carbon 1176t
+  petrel plane 1L carbon 1176t
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== MISSIONS ===
+MISSIONS: 962 checks, 3 pack(s)
+GATE MISSIONS: PASS
+=== CERTGATES ===
+selftest the need: a board job needs nothing: red (ok)
+  selftest the plane: a modified maker's plane keeps its certificate: red (ok)
+  selftest the plane: any fingerprint holds: red (ok)
+  selftest accept: no refusal: red (ok)
+  selftest the stop: no refusal: red (ok)
+  selftest the save: the signature kept on a new f3: red (ok)
+  selftest shady: pays the board rate: red (ok)
+  selftest shady: a passenger: red (ok)
+  selftest shady: no crash loss: red (ok)
+  selftest shady: offered at the first refresh: red (ok)
+  selftest the page: no sign at the roll-out: red (ok)
+  selftest the page: no certificate at the stop: red (ok)
+  selftest the page: no fleet card line: red (ok)
+  ok   need: a board job needs the commercial certificate (job:field:0:0)
+  ok   need: a board survey needs the commercial certificate (A)
+  ok   need: the Trust's loan job needs the commercial certificate
+  ok   need: a client order needs the commercial certificate
+  ok   need: a timed competition needs the commercial certificate
+  ok   need: an unpaid empty flight needs the airworthiness certificate
+  ok   need: an unpaid flight with a passenger needs the commercial certificate
+  ok   need: a shady job needs nothing
+  ok   plane: a maker's airframe holds both
+  ok   plane: a modified airframe with no signature holds none
+  ok   plane: the story's starter (pre-certified) holds both
+  ok   plane: the story's starter modified holds none
+  ok   plane: the client's Cub holds none until its bench
+  ok   plane: a signature pass + warn holds both (a warn is a certificate)
+  ok   plane: a signature with a commercial fail holds the airworthiness one only
+  ok   plane: a failed bench holds none
+  ok   plane: a signature on another fingerprint holds none
+  ok   plane: a signature on its own fingerprint holds both
+  ok   plane: the fleet card says "airworthy ✓ · commercial ✗ (doors)"
+  ok   plane: the fleet card of an unsigned plane says "run the bench"
+  ok   bench: no current check signs nothing
+  ok   bench: held + a commercial fail signs safe only, "doors" named
+  ok   bench: the airworthiness tests not held sign neither
+  ok   bench: careerSign writes a clone
+  ok   bench: the same signature leaves the same document
+  ok   accept: a job refused with no certified plane, the words name it (This job needs a commercial certificate, and none of your aeroplanes holds one: run the bench)
+  ok   accept: an airworthy-only fleet is refused a board job
+  ok   accept: a commercially certified plane takes the job
+  ok   accept: a maker's plane takes the job
+  ok   accept: a fleet with no plane at all (a new career before its voucher) is not refused
+  ok   stop: an uncertified plane moves nothing, the job stays accepted (not certified for this job (it needs a commercial certificate; no commercial certificate): nothing picked up, nothing delivered)
+  ok   stop: a certified plane is judged exactly as a stop with no certificate facts (moved)
+  ok   stop: the record carries the certificate only when handed one
+  ok   stop: careerOnStop keeps the job accepted (B)
+  ok   save: a new f3 drops the signature
+  ok   save: a signature on the saved build is kept
+  ok   shady: none at the first refresh (epoch 0)
+  ok   shady: exactly one per refresh from the second (40/40)
+  ok   shady: never a passenger
+  ok   shady: a parcel weighs 5-20 kg
+  ok   shady: a parcel, a survey, a ferry ({"survey":15,"parcel":18,"ferry":7})
+  ok   shady: leans to the short strips (33/40 to a strip of 400 m or less)
+  ok   shady: pays 1.5x the board's pay for the same record
+  ok   shady: no reputation
+  ok   shady: accepted with no certified plane
+  ok   shady: an uncertified plane is not refused at the stop (Cabin Strip was not overflown)
+  ok   shady: a crash fails it and costs every provider 0.5
+  ok   shady: a crashed one is not offered again
+  ok   page: app.js signs (careerSignNow)
+  ok   page: the bench's change signs (syncGoLabel)
+  ok   page: the roll-out signs and warns
+  ok   page: the next leg warns
+  ok   page: the stop record carries the flying plane's certificate
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+
+──────── summary ────────
+HONEST    PASS    16.3 s
+WEIGHT    PASS    27.2 s
+GRASSSIDES PASS    10.9 s
+FETCHQUIET PASS    36.1 s
+LIVERYSTICKERS PASS     6.7 s
+ZONES     PASS     9.2 s
+BLDLIGHT  PASS     5.7 s
+WATERRAMP PASS    54.7 s
+CITYCOOK  PASS    18.7 s
+WINGSTRUCT PASS    17.9 s
+MISSIONS  PASS     8.0 s
+CERTGATES PASS    21.9 s
+total            233.3 s
+wall             117.8 s  (jobs 2)
+
+BATTERY: PASS

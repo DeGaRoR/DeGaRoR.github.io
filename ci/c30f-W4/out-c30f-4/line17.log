@@ -1,0 +1,409 @@
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== STEADY20 ===
+GATE STEADY20
+  ok   the STEADY-20 block sits in PACE, before frame()
+  ok   1 38 ms frames at the 30 cap (all 50 ms): the even 20 within the 10 s window
+  ok   1 ...at 20 every interval is 50 ms and every frame three solver steps (the game's time unchanged)
+  ok   1 ...and the flight log has a 'pace' event { to: 20, missed }
+  ok   1 ...a trial of 30 after 10 s misses and goes back to 20, the next hold doubled to 20 s
+  ok   2 frames missing half their refreshes (33 / 50 by turns) stay at 30 (the bar is 70 %)
+  ok   2 ...three in four missed goes to the even 20
+  ok   3 once the frame fits (25 ms) the next trial keeps 30 and every interval is 33 ms again
+  ok   3 ...with a 'pace' event { to: 30 }
+  ok   4 a frame that fits 33 ms never goes to 20 (120 s)
+  ok   5 auto / 60 / uncapped never take the even 20
+  ok   5 ...nor ?steady=0
+  ok   5 ...and FLYDIY_PACE.steady(false) (the menu's row) turns it off and drops a 20 at once
+  ok   6 stalls (400 ms frames) are no reading: no even 20 from them
+  ok   6b a frame of 15 ms + 16 ms solver steps (47 ms at 30, 63 at 20) never takes the 20 (it would miss 20 too)
+  ok   6b ...and a 20 the frame outgrows (70 ms) is left within a batch, said by a cantHold event
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== ATMOS ===
+--- 1. ISA table (published vs computed, tol 0.2%) ---
+  ok   T   @0 m: 288.1500 vs 288.15 (0.0000%)
+  ok   p   @0 m: 101325.0 vs 101325 (0.0000%)
+  ok   rho @0 m: 1.225000 vs 1.225 (0.0000%)
+  ok   a   @0 m: 340.2939 vs 340.294 (0.0000%)
+  ok   T   @1000 m: 281.6500 vs 281.65 (0.0000%)
+  ok   p   @1000 m: 89874.56 vs 89876.3 (0.0019%)
+  ok   rho @1000 m: 1.111642 vs 1.11164 (0.0002%)
+  ok   a   @1000 m: 336.4339 vs 336.435 (0.0003%)
+  ok   T   @2000 m: 275.1500 vs 275.15 (0.0000%)
+  ok   p   @2000 m: 79495.20 vs 79501.4 (0.0078%)
+  ok   rho @2000 m: 1.006490 vs 1.00655 (0.0060%)
+  ok   a   @2000 m: 332.5291 vs 332.529 (0.0000%)
+  ok   T   @5000 m: 255.6500 vs 255.65 (0.0000%)
+  ok   p   @5000 m: 54019.88 vs 54048.3 (0.0526%)
+  ok   rho @5000 m: 0.7361154 vs 0.736429 (0.0426%)
+  ok   a   @5000 m: 320.5294 vs 320.545 (0.0049%)
+  ok   T   @8000 m: 236.1500 vs 236.15 (0.0000%)
+  ok   p   @8000 m: 35599.78 vs 35651.6 (0.1454%)
+  ok   rho @8000 m: 0.5251670 vs 0.525786 (0.1177%)
+  ok   a   @8000 m: 308.0625 vs 308.063 (0.0002%)
+  ok   T   @11000 m: 216.6500 vs 216.65 (0.0000%)
+  ok   p   @11000 m: 22632.03 vs 22632.1 (0.0003%)
+  ok   rho @11000 m: 0.3639175 vs 0.363918 (0.0001%)
+  ok   a   @11000 m: 295.0695 vs 295.07 (0.0002%)
+--- 2. the sea-level identity (exact, not approximate) ---
+  ok   rho(0): 1.225 === 1.225
+  ok   RHO0 is the declared datum: 1.225 === 1.225
+  ok   sigma(0): 1 === 1
+  ok   densityAlt(0): 0 === 0
+  ok   pressureAlt(0): 0 === 0
+  ok   ISA offset: 0 === 0
+  ok   sqrt(sigma(0)) — the EAS factor: 1 === 1
+  ok   propScale.kT at sigma=1 (na): 1 === 1
+  ok   propScale.kV at sigma=1 (na): 1 === 1
+  ok   powerRatio at sigma=1 (na): 1 === 1
+  ok   propScale.kT at sigma=1 (electric): 1 === 1
+  ok   propScale.kV at sigma=1 (electric): 1 === 1
+  ok   powerRatio at sigma=1 (electric): 1 === 1
+  ok   propScale.kT at sigma=1 (turbine): 1 === 1
+  ok   propScale.kV at sigma=1 (turbine): 1 === 1
+  ok   powerRatio at sigma=1 (turbine): 1 === 1
+  ok   propScale.kT at sigma=1 (turbo): 1 === 1
+  ok   propScale.kV at sigma=1 (turbo): 1 === 1
+  ok   powerRatio at sigma=1 (turbo): 1 === 1
+  ok   propScale.kT at sigma=1 (super): 1 === 1
+  ok   propScale.kV at sigma=1 (super): 1 === 1
+  ok   powerRatio at sigma=1 (super): 1 === 1
+  ok   powerRatio at sigma=1 (turbine, margin 1.6): 1 === 1
+  ok   makeAtmos() with no argument is ISA: 1.225 === 1.225
+--- 3. shape ---
+  ok   T strictly falls to the tropopause
+  ok   p strictly falls to the tropopause
+  ok   rho strictly falls to the tropopause
+  ok   isothermal above 11 km: 216.6500 vs 216.64999999999998 (0.0000%)
+  ok   p keeps falling above the tropopause
+  ok   measured lapse rate: 0.006500000 vs 0.0065 (0.0000%)
+--- 4. density altitude round-trip ---
+  ok   DA(ISA 0 m): 0.000000 vs 0 (0.0000%)
+  ok   DA(ISA 500 m): 500.0000 vs 500 (0.0000%)
+  ok   DA(ISA 1000 m): 1000.000 vs 1000 (0.0000%)
+  ok   DA(ISA 2500 m): 2500.000 vs 2500 (0.0000%)
+  ok   DA(ISA 5000 m): 5000.000 vs 5000 (0.0000%)
+  ok   PA(ISA 0 m): 0.000000 vs 0 (0.0000%)
+  ok   PA(ISA 500 m): 500.0000 vs 500 (0.0000%)
+  ok   PA(ISA 1000 m): 1000.000 vs 1000 (0.0000%)
+  ok   PA(ISA 2500 m): 2500.000 vs 2500 (0.0000%)
+  ok   PA(ISA 5000 m): 5000.000 vs 5000 (0.0000%)
+--- 5. the offset day ---
+  ok   oatC 35 is ISA+20: 20.00000 vs 20 (0.0000%)
+  ok   hot day is thinner (sigma 0.9351)
+  ok   cold day is denser (sigma 1.0549)
+  ok   hot sea level has a positive DA (694 m)
+  ok   cold sea level has a negative DA (-560 m)
+  ok   temperature alone leaves PA at 0: 0.000000 vs 0 (0.0000%)
+  ok   10 hPa low reads 83.6 m of pressure altitude (~8.4 m/hPa)
+  ok   low QNH is thinner air
+  ok   420 m strip at 35 C flies like 1133 m
+--- 6. the power lapse ---
+  ok   piston power rises monotonically with density ratio
+  ok   an electric motor does not care about the air
+  ok   piston at sigma 0.8 makes 77.4% power
+  ok   Gagg-Ferrar is WORSE than linear in sigma (that is why it is carried)
+  ok   the lapse clamps at zero, never negative
+  ok   a turbine at sigma 1 is exactly rated
+  ok   flat-rated: sigma 0.85 still makes rated power on a 1.26 margin
+  ok   above the flat band the core lapses with sigma (0.6 x 1.26 = 0.756)
+  ok   and a turbine beats a piston in the same thin air
+  ok   with no margin declared a turbine lapses like its core from sea level
+  ok   a margin below 1 reads as 1 — a rating above the core is not a thing
+  ok   the prop scaling is the same three lines with the turbine's own power ratio
+  ok   a blown engine at sigma 1 is exactly rated
+  ok   and still rated AT its critical altitude (sigma 0.864 for 1 500 m)
+  ok   above it the lapse is the piston's own from the critical air — and beats an NA engine
+  ok   the law above the critical altitude is Gagg-Ferrar in sigma / sigmaCrit
+  ok   a ground-boosted blower (critSig 1) is the NA law exactly
+  ok   and so is a blown row that declares no ceiling
+  ok   continuous through the critical altitude
+  ok   the prop scaling passes the blower's ceiling through
+--- 7. the prop scaling is the synthesis, re-derived ---
+  ok   Tstatic  sigma 1 na: 1258.070 vs 1258.069775703301 (0.0000%)
+  ok   kV2      sigma 1 na: 0.1474187 vs 0.14741865492810258 (0.0000%)
+  ok   Tstatic  sigma 1 electric: 1258.070 vs 1258.069775703301 (0.0000%)
+  ok   kV2      sigma 1 electric: 0.1474187 vs 0.14741865492810258 (0.0000%)
+  ok   Tstatic  sigma 0.93 na: 1162.242 vs 1162.2422917353704 (0.0000%)
+  ok   kV2      sigma 0.93 na: 0.1370993 vs 0.13709934908313537 (0.0000%)
+  ok   Tstatic  sigma 0.93 electric: 1228.002 vs 1228.0019177115098 (0.0000%)
+  ok   kV2      sigma 0.93 electric: 0.1370993 vs 0.13709934908313537 (0.0000%)
+  ok   Tstatic  sigma 0.8 na: 984.1902 vs 984.1901900745825 (0.0000%)
+  ok   kV2      sigma 0.8 na: 0.1179349 vs 0.11793492394248208 (0.0000%)
+  ok   Tstatic  sigma 0.8 electric: 1167.889 vs 1167.888524562035 (0.0000%)
+  ok   kV2      sigma 0.8 electric: 0.1179349 vs 0.11793492394248202 (0.0000%)
+  ok   Tstatic  sigma 0.65 na: 778.5227 vs 778.5226522355825 (0.0000%)
+  ok   kV2      sigma 0.65 na: 0.09582213 vs 0.09582212570326674 (0.0000%)
+  ok   Tstatic  sigma 0.65 electric: 1089.789 vs 1089.7892369616577 (0.0000%)
+  ok   kV2      sigma 0.65 electric: 0.09582213 vs 0.09582212570326666 (0.0000%)
+  ok   kV2 scales as sigma for BOTH families (sigma 0.93)
+  ok   electric keeps more static thrust (0.976 vs 0.924) at sigma 0.93
+  ok   kV2 scales as sigma for BOTH families (sigma 0.8)
+  ok   electric keeps more static thrust (0.928 vs 0.782) at sigma 0.8
+  ok   kV2 scales as sigma for BOTH families (sigma 0.65)
+  ok   electric keeps more static thrust (0.866 vs 0.619) at sigma 0.65
+--- 8. every powerplant declares what it breathes ---
+  ok   all 75 rows declare an aspiration
+  ok   every value is 'na', 'turbo', 'super', 'electric' or 'turbine'; only a turbine carries flatK, only a blown row a critAlt
+  ok   the table has both kinds (10 electric, 65 breathing)
+  ok   and 9 turbine row(s) since 2026-09-05
+  ok   and 8 blown row(s) since the blower model (2026-09-05)
+  ok   RHO and ATM.RHO0 are the same datum: 1.225 === 1.225
+--- 9. the surface layer ---
+  ok   no wind set is exactly zero at every height
+  ok   a wind with no reference height is the same at every height
+  ok   the reported wind IS the wind at 10 m: 3.000000 vs 3 (0.0000%)
+  ok   it shears: 2.17 / 3.00 / 3.76 / 4.56 m/s at 1 / 10 / 50 / 200 m
+  ok   and it stops shearing above the surface layer
+  ok   the power law is floored rather than allowed to reach zero
+  ok   rougher ground shears more (5.46 vs 4.05 m/s at 200 m)
+  ok   gusts are milder near the ground (1.73 vs 3.29 m/s of spread)
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+=== REALREFS ===
+selftest red on a take-off roll with no surface: REFS.cub.rows.TO: surface undefined
+  selftest red on a stall with no flaps: REFS.cub.rows.Vs1: flaps undefined (degrees, up or unknown)
+  selftest red on a climb with no weight: REFS.cub.rows.roc: kg undefined (a mass, [lo, hi], gross or unknown)
+  selftest red on a zero tolerance: REFS.cub.rows.roc: tol 0
+  selftest red on a land roll on water: REFS.cub.rows.TO: surface water on a land figure
+  selftest red on a new reference with no trail: REFS.newtype: no trail (variant, sources, each row's from) - a new reference must carry it
+  selftest red on a sourced reference whose rows name no source: REFS.newtype.rows.empty: no from (the source id)
+  selftest red on a source of unknown quality: REFS.newtype.sources.poh: quality forum (one of poh, maker, typeSheet, review, encyclopedia, ruling, thin)
+  selftest red on a plane on a missing reference: PLANES.x: ref nope is no REFS row
+  note: 14 references still without their trail (url, date read, quality per source): cub d112 c172r c172f pa18f petrel chinook dc3 ruckus camel tigermoth stearman skymaster carboncub
+GATE REALREFS: PASS
+=== FADES ===
+GATE FADES
+  ok   1 2-blade: analysed
+  ok   1 2-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 2-blade: the blade count off the silhouette  (2)
+  ok   1 2-blade: the swept coverage at 30 % = N chord / circumference  (0.1367 vs 0.1338)
+  ok   1 2-blade: the swept coverage at 70 % = N chord / circumference  (0.0547 vs 0.0573)
+  ok   1 2-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 2-blade: the blade's colour inboard  (149,118,80)
+  ok   1 2-blade: the ghost varies round the circle at 30 %  (46..183)
+  ok   1 2-blade: the ghost varies round the circle at 50 %  (28..127)
+  ok   1 2-blade: the ghost varies round the circle at 70 %  (19..87)
+  ok   1 2-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.081)
+  ok   1 2-blade: from the seat the runway keeps at least 80 % of its contrast through the disc, 30 % of the reach out (B21)  (0.926)
+  ok   1 2-blade: ...no station of the seat's fill denser than the world's  (0)
+  ok   1 2-blade: ...and from outside still a disc (its mean at 70 % at least the true coverage)  (0.1138 vs 0.0547)
+  ok   1 3-blade: analysed
+  ok   1 3-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 3-blade: the blade count off the silhouette  (3)
+  ok   1 3-blade: the swept coverage at 30 % = N chord / circumference  (0.2070 vs 0.2006)
+  ok   1 3-blade: the swept coverage at 70 % = N chord / circumference  (0.0840 vs 0.0860)
+  ok   1 3-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 3-blade: the blade's colour inboard  (149,118,80)
+  ok   1 3-blade: the ghost varies round the circle at 30 %  (69..208)
+  ok   1 3-blade: the ghost varies round the circle at 50 %  (43..144)
+  ok   1 3-blade: the ghost varies round the circle at 70 %  (29..99)
+  ok   1 3-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.083)
+  ok   1 3-blade: from the seat the runway keeps at least 80 % of its contrast through the disc, 30 % of the reach out (B21)  (0.888)
+  ok   1 3-blade: ...no station of the seat's fill denser than the world's  (0)
+  ok   1 3-blade: ...and from outside still a disc (its mean at 70 % at least the true coverage)  (0.1742 vs 0.0840)
+  ok   2 the blades are the meshes that reach out; the spinner is not one  (2)
+  ok   2 the disc is a child of the spinning part (it rides its pose)
+  ok   2 stopped: no disc, the blades  (false 0 true true)
+  ok   2 under rpmLo (a slow windmill): the blades alone  (false 0 true true)
+  ok   2 half-way: the disc half-grown, the blades still drawn  (true 0.5 true true)
+  ok   2 at 2 400 rpm: the disc whole, the blades hidden, the spinner turning  (true 1 false true)
+  ok   2 the texture counter-turns the part's own angle (the ghosts do not strobe with it)  (0.250000)
+  ok   2 ...and drifts `drift` turns a second the engine's way  (0.1100)
+  ok   2 from the seat (B21): the seat's fill, the disc's light held to litIn, the opacity the crossover's  (in 0.30 1)
+  ok   2 ...and back outside: the world's fill and its full light  (out 1.00)
+  ok   2 wound down: the blades come back  (false 0 true true)
+  ok   2 app.js makes a disc for every prop part (the cage build)  (328451 / 327059)
+  ok   2 ...and updates it in the spin loop at the shaft's rpm
+  ok   2 ...and tells the discs, once a frame, when the eye is the pilot's seat (B21)
+  ok   2 ...and links its program at the build, not on the first frame that shows it
+  ok   2 ...and sorts in the craft's see-through band (renderOrder AERO_CLEAR = 2e6), after every pavement (renderOrder <= 3)
+  ok   2 build.js ships prop_disc.js
+  ok   3 FADE_VS found in trees.js
+  ok   3 no instance switches on its threshold any more
+  ok   3 the band, then the birth, then the shrink of `transformed`  (1295 1424 1512)
+  ok   3 the shrink BEFORE <project_vertex>, the throw-away after it
+  ok   3 aBorn is declared for instanced programs only (a batch has none)
+  ok   3 the band: whole at _fk 1, gone at 0, monotone between
+  ok   4 planted in the open: every block instance carries aBorn = its birth  (16 meshes, 7872 instances)
+  ok   4 the batched rocks are the same instances with and without the grow  (7872 / 7872)
+  ok   4 a near cell's batched rocks start small (grown on the CPU)  (2460 of 7872)
+  ok   4 ...and end exactly where the ring with no grow puts them  (max |d| 0)
+  ok   4 between aglOff and aglPre the ring plants while hidden  (agl 205, live 192)
+  ok   4 ...born hidden: nothing grows when the fade lets it show  (16)
+  ok   4 over aglPre the ring is dropped, as before  (0)
+  ok   4 the lead: what the eye flies toward is planted first  (lead 132 m: mean dx 85 m (no lead 8 m))
+  ok   5 the RISE block found in render_premises.js (RISE .. STREAM)
+  ok   5 a streamed item is hooked, every mesh of it
+  ok   5 the draw is scaled in y about the foot, x and z untouched  (y 11.7344 k 0.5781)
+  ok   5 ...and the matrix is back, bit for bit, after the draw (nothing else sees the rise)
+  ok   5 the rise over: the hooks are gone
+  ok   5 the bench (o.game false) hooks nothing
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+  ok   6 20 builds (1-4 props each, every 5th cached): LIVE never holds a disc of a dropped model; a dropped disc holds no blades or raster; a disc LIVE let go of keeps no raster and stays on its kept model, still turning; app.js's swap drops a model no cache holds  (50 discs, 15 models dropped, LIVE 13)
+GATE FADES: PASS
+=== QUADWIN ===
+ok     1 FOLLOW plain: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW plain: cut watertight  [2 loops, over-shared 0]
+  ok     1 FOLLOW trapezoid: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW trapezoid: cut watertight  [2 loops, over-shared 0]
+  ok     1 FOLLOW parallelogram: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW parallelogram: cut watertight  [2 loops, over-shared 0]
+  ok     1 FOLLOW four radii: the unplaced quad is its rectangle  [outlines 0.00 mm apart (cage units)]
+  ok     1 FOLLOW four radii: cut watertight  [2 loops, over-shared 0]
+  ok     2 the Cub's rear window is a quad, not refused
+  ok     2 the Cub's quad cuts watertight, one loop a flank  [2 loops, pane edges 140 = loop points 140, over-shared 0]
+  ok     2 the starboard loop
+  ok     2 stbd corner Q1 lands where it was put (r 0.010)  [arc 5.1 mm from the corner, wants 5.3 mm (cage units)]
+  ok     2 stbd corner Q2 lands where it was put (r 0.190)  [arc 62.3 mm from the corner, wants 61.0 mm (cage units)]
+  ok     2 stbd corner Q3 lands where it was put (r 0.190)  [arc 80.9 mm from the corner, wants 80.1 mm (cage units)]
+  ok     2 stbd corner Q4 lands where it was put (r 0.010)  [arc 4.3 mm from the corner, wants 4.1 mm (cage units)]
+  ok     2 stbd: no loop point outside the asked quad  [0 outside]
+  ok     2 the port loop
+  ok     2 port corner Q1 lands where it was put (r 0.010)  [arc 5.1 mm from the corner, wants 5.3 mm (cage units)]
+  ok     2 port corner Q2 lands where it was put (r 0.190)  [arc 62.3 mm from the corner, wants 61.0 mm (cage units)]
+  ok     2 port corner Q3 lands where it was put (r 0.190)  [arc 80.9 mm from the corner, wants 80.1 mm (cage units)]
+  ok     2 port corner Q4 lands where it was put (r 0.010)  [arc 4.3 mm from the corner, wants 4.1 mm (cage units)]
+  ok     2 port: no loop point outside the asked quad  [0 outside]
+  ok     3 FORE PART the fore edge stands on the old window's  [31 loop points, worst 0.34 mm (cage units)]
+  ok     3 FORE PART the top edge follows the old window's wing line  [31 loop points, worst 1.76 mm (cage units)]
+  ok     4 REFUSAL a concave quad is refused, with its reason  [quad: corner Q2 folds in (not convex) - not cut, the knife cuts convex outlines]
+  ok     4 REFUSAL the concave quad is not cut, the row-2 window is, the sheet watertight  [2 loops, over-shared 0]
+  ok     4 REFUSAL a crossed quad is refused, with its reason  [quad: two edges cross (a bow-tie) - not cut, the knife cuts convex outlines]
+  ok     4 REFUSAL the crossed quad is not cut, the row-2 window is, the sheet watertight  [2 loops, over-shared 0]
+  ok     5 SAVE a build with no quad (the Cub) saves no corner row  []
+  ok     5 SAVE the quad's corners save and load back exact  [8 rows]
+30 checks
+GATE QUADWIN: PASS
+=== ENGID ===
+ok     CAGE_ENG_FACTS exported
+  ok     the LATENT rows are in no default dict
+  ok     every panel row key has a default in engDefaults()
+  ok     a preset applied after a turbo preset carries no turbo (the audit leaves it alone)
+  ok     untouched 912 preset -> null (certified row flies)
+  ok     the custom engine keeps its saved slot (41): the catalogue before it, the presets added since after it
+  ok     the saved indices hold: 17 the O-320, 18 the O-540, 40 the PT6A-60A, 41 custom, 42 the Clerget, 43 the Merlin
+  ok     a bored-out dial under a CATALOGUE 912 does not fly: the row does
+  ok     the same dials under the custom engine ship facts
+  ok     and are named for what they are (custom Flat (boxer) 4-cyl 4952.6 L)
+  ok     912-derived family/cooling ride (four/liquid)
+  ok     a deviating catalogue build is flipped to the custom engine on load
+  ok     an untouched catalogue build is left alone
+  ok     a dress dial does not flip it
+  ok     more barrel fins is still a 912 -> null
+  ok     layout -> radial leads the list to the first radial (Verner Scarlett 7U)
+  ok     and that catalogue radial flies its own row
+  ok     layout -> V leads to the first V
+  ok     the custom engine follows no list
+  ok     and a custom radial is named for what it is (custom Radial 9-cyl 6.3 L)
+  ok     untouched flat twin -> its own facts (custom Flat (boxer) 2-cyl 1.4 L), not the A-65's
+  ok     untouched EMRAX -> null
+  ok     custom, rpm change -> custom Axial pancake electric 56 kW
+  ok     aspiration rides electric
+  ok     pack volts alone leaves the custom motor's power where it was
+  ok     engine layer off -> null
+  ok     the display order is a permutation of every option, the custom engine included
+  ok     the options read by non-decreasing power
+  ok     and the custom engine is the last option
+  ok     a Rotax 277 reads before a Twin Wasp
+  ok     every non-fantasy preset maps to a registry row
+  ok     CAGE_ENG_PRESET_LABELS exported
+  ok     rotax 582 option quotes its registry row: "rotax 582 · 43 kg · 48 kW"
+  ok     flat twin option quotes its own resolve, marked ≈: "flat twin · ≈41 kg · ≈26 kW"
+  ok     one label per option, the saved order, the custom engine at its slot
+  ok     untouched PT6A-34 -> null (certified row flies)
+  ok     the preset set the powertrain row to turbine
+  ok     custom, margin change -> custom PT6 reverse-flow turboprop 520 kW
+  ok     aspiration/family ride turbine, cooling air
+  ok     and the margin (1.43) and length (1.49 m) ride with it
+  ok     a fatter custom core makes more power (695 kW)
+  ok     powertrain flipped to piston leads the list to the first piston (continental A-65), a catalogue row
+  ok     the stacks are dress: a bare PT6A-114A is still a PT6A-114A -> null
+  ok     GEN_ENG_CG matches the bench for 74 rows
+  ok     a longer core moves the facts' CG aft (0.705 m behind the flange)
+  ok     the layer publishes its installation set and its panel items
+  ok     every installation key is a panel row
+  ok     a catalogue engine shows installation rows and nothing else (but the gearbox ratio and the maximum rpm)
+  ok     a catalogue piston engine shows its gearbox ratio and its maximum rpm (ENGINE ROWS, 21 Dec) — shown: gearRatio, rpmMax
+  ok     a catalogue 912 keeps 'exStyle'
+  ok     a catalogue 912 keeps 'exDrop'
+  ok     a catalogue 912 keeps 'exOut'
+  ok     a catalogue 912 keeps 'exAim'
+  ok     a catalogue 912 keeps 'exOutX'
+  ok     a catalogue 912 keeps 'exOutY'
+  ok     a catalogue 912 keeps 'exOutZ'
+  ok     a catalogue 912 keeps 'radX'
+  ok     a catalogue 912 keeps 'radY'
+  ok     a catalogue 912 keeps 'radZ'
+  ok     a catalogue 912 keeps 'radW'
+  ok     a catalogue 912 keeps 'radH'
+  ok     a catalogue 912 keeps 'radD'
+  ok     a catalogue 912 keeps 'airbox'
+  ok     a catalogue 912 keeps 'airStyle'
+  ok     a catalogue 912 keeps 'genOn'
+  ok     a catalogue 912 keeps 'mags'
+  ok     a catalogue 912 keeps 'leads'
+  ok     a catalogue 912 keeps 'leadR'
+  ok     a catalogue 912 keeps 'starter'
+  ok     a catalogue 912 keeps 'oilFilter'
+  ok     a catalogue 912 keeps 'battOn'
+  ok     a catalogue 912 keeps 'ecuOn'
+  ok     a catalogue 912 keeps 'mount'
+  ok     a catalogue 912 keeps 'mountGap'
+  ok     a catalogue 912 keeps 'fuelX'
+  ok     a catalogue 912 keeps 'thrY'
+  ok     a catalogue 912 offers its cylinder plate row 'coverStyle'
+  ok     a catalogue 912 offers its cylinder plate row 'coverW'
+  ok     a catalogue 912 offers its cylinder plate row 'coverH'
+  ok     a catalogue 912 offers its cylinder plate row 'coverD'
+  ok     a catalogue 912 offers its cylinder plate row 'coverTop'
+  ok     a catalogue 912 offers its cylinder plate row 'coverScrews'
+  ok     and hides 'bore' — that would be another engine
+  ok     and hides 'stroke' — that would be another engine
+  ok     and hides 'cyl' — that would be another engine
+  ok     and hides 'rpm' — that would be another engine
+  ok     and hides 'finN' — that would be another engine
+  ok     and hides 'finR' — that would be another engine
+  ok     and hides 'rodPos' — that would be another engine
+  ok     and hides 'twoStroke' — that would be another engine
+  ok     and hides 'liquid' — that would be another engine
+  ok     and hides 'geared' — that would be another engine
+  ok     and hides 'blower' — that would be another engine
+  ok     and hides 'boost' — that would be another engine
+  ok     and hides 'critAlt' — that would be another engine
+  ok     and hides 'injected' — that would be another engine
+  ok     and hides 'stagger' — that would be another engine
+  ok     and hides 'bmepK' — that would be another engine
+  ok     and hides 'massK' — that would be another engine
+  ok     the custom engine shows 'bore'
+  ok     the custom engine shows 'stroke'
+  ok     the custom engine shows 'cyl'
+  ok     the custom engine shows 'finN'
+  ok     the custom engine shows 'blower'
+  ok     the custom engine shows 'exStyle'
+  ok     the custom engine shows 'radY'
+  ok     a catalogue inline can be clocked (cylinders point)
+  ok     and so can a catalogue V
+  ok     a boxer cannot: the row is not offered
+  ok     nor a radial
+  ok     a turboprop keeps its stacks (the exhaust is the airframe's)
+  ok     an electric keeps its cables, not its can
+  ok     rotax 912 (flat): no installation row moves the facts or the name
+  ok     P&W R-985: no installation row moves the facts or the name
+  ok     DH Gipsy Major: no installation row moves the facts or the name
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
+=== PLAYER ===
+54 checks
+GATE PLAYER: PASS

@@ -1,2 +1,2 @@
-RUNNING c30f-W4 on WORKER-4, 15:37Z; run.sh's summary so far is ci/c30f-W4/out-c30f-4/summary.txt; its last line:
-== line 16 start 15:37:25: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERRAMP,FETCHQUIET,WEIGHT,CERTGATES,CITYCOOK,HONEST,GRASSSIDES,ZONES,MISSIONS,WINGSTRUCT,BLDLIGHT,LIVERYSTICKERS
+RUNNING c30f-W4 on WORKER-4, 15:39Z; run.sh's summary so far is ci/c30f-W4/out-c30f-4/summary.txt; its last line:
+== line 17 start 15:39:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE,REALREFS,ANIMALS,ATMOS,QUADWIN,FADES,PANEL,PLAYER,PACECADENCE,GROUNDBOX,ENGID,STEADY20
