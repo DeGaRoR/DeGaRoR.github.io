@@ -1,0 +1,8 @@
+NOTES on final-2's reds (WORKER-6, read by hand):
+- CLOUD (NEW: passed on V160 19c27d9b65, on cand-4 in c30f-W6 and in c30tv-W6): 1 of 260, the row
+    'ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows'
+  is tools/_cloud_check.js:125, a SOURCE-TEXT pin: yes(/CLOUDS\.inject\(sh\)/.test(at) && /renderer\.setScissor\(0, 0, AP_N \* AP_W, AP_H\)/.test(at), ...).
+  final-2's atmo.js (line ~1248) now reads renderer.setScissor(0, 0, AP_N * AP_W * k, AP_H * k) with k = 1 / renderer.getPixelRatio() (the
+  pixel-ratio change to every render target's viewport / scissor, V160 -> final-2), so the regex no longer matches. The gate was not edited.
+- MEDIA, DMGSCAR, TERRAINMATCH, CONTACT: the same FAIL rows, word for word, as on V160 (claude/ci-results-final-V160-WN readers/): CONTACT's 7 are
+  master's (contact-master-1); MEDIA: a fresh build writes handbook.8a526809.js, the tree tracks handbook.d79f29c5.js (on da78e1c307 too).
