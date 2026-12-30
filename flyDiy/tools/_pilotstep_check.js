@@ -89,6 +89,13 @@ const setCache = new Map(), live = new Set();
 // (REDS 30 Dec: a world without the clearing test would put the trees back on the strip silently - row C would catch it, this names it)
 let noClearSaid = false;
 const NOCLEAR = () => { if (!noClearSaid) { noClearSaid = true; console.log('  NOTE: W.treeAeroBlocked missing - the made-up sets stand on the strips too (row C will say whether the taxi still flies)'); } return false; };
+const blocked = (x, z) => (W.treeAeroBlocked || NOCLEAR)(x, z);
+const I_ = W.island, WC = I_ && I_.WC, PMo = W.premises && W.premises.overlay;
+const plantable = (x, z, y0) => {
+  if (I_ && I_.effClass && WC) { const k = I_.effClass(x, z); if (k !== WC.TREE && k !== WC.SHRUB) return false; }
+  if (PMo && PMo.excludeAt && (PMo.excludeAt(x, z, 'trees') || PMo.excludeAt(x, z, 'lot'))) return false;
+  return !(W.waterH(x, z) > y0);
+};
 const trunks = (key, n, x0, z0, w, hMin, hMax) => {
   if (setCache.has(key)) return setCache.get(key);
   let h_ = 2166136261; for (let i = 0; i < key.length; i++) h_ = Math.imul(h_ ^ key.charCodeAt(i), 16777619);
@@ -97,13 +104,7 @@ const trunks = (key, n, x0, z0, w, hMin, hMax) => {
   // (STEPCOST-4e: and only where the woodland plants (20_world.js): the woods by the island's class map (tree, shrub; not grass, whose
   //  taxi paths no test here can see; never built, bare, crop or water), off the premises' tree and lot excludes - stepcost-4 at 20000
   //  still blocked w14's taxiway)
-  const R = rngOf(h_), a = new Float32Array(n * 5), tk = [0, 0], blocked = W.treeAeroBlocked || NOCLEAR;
-  const I_ = W.island, WC = I_ && I_.WC, PMo = W.premises && W.premises.overlay;
-  const plantable = (x, z, y0) => {
-    if (I_ && I_.effClass && WC) { const k = I_.effClass(x, z); if (k !== WC.TREE && k !== WC.SHRUB) return false; }
-    if (PMo && PMo.excludeAt && (PMo.excludeAt(x, z, 'trees') || PMo.excludeAt(x, z, 'lot'))) return false;
-    return !(W.waterH(x, z) > y0);
-  };
+  const R = rngOf(h_), a = new Float32Array(n * 5), tk = [0, 0];
   let m = 0;
   for (let i = 0; i < n; i++) {
     const x = x0 + R() * w, z = z0 + R() * w, H = hMin + R() * (hMax - hMin), rr = R();
@@ -131,7 +132,23 @@ function fillPass(cg) {
   for (const key of Array.from(live)) if (key.startsWith('rocks:')) { const [a, b] = key.slice(6).split(',').map(Number); if (Math.abs(a - ri) > rk + 1 || Math.abs(b - rj) > rk + 1) { TH.drop(key); live.delete(key); } }
   for (let a = ri - rk; a <= ri + rk; a++) for (let b = rj - rk; b <= rj + rk; b++) { const key = 'rocks:' + a + ',' + b; if (!live.has(key)) { TH.set(key, trunks(key, 20, a * RC, b * RC, RC, 1, 3)); live.add(key); } }
 }
-const fillReset = () => { if (W.treeHits) W.treeHits.clear(); live.clear(); };
+// --wood (STEPCOST-4g, A0 30 Dec: "how many trunks and sets the page sends the worker"): THE WOODLAND AS THE PAGE SENDS IT -
+// render_world.js plantWoodland registers it whole as ONE set ('wood', G1330): each physics tree of the world (world.trees, the 64 m
+// jittered grid) with its clump of 2-4 neighbours (here 3, 6-14 m round it, 0.55-1.25 of its size, where the woodland may plant)
+const WOOD = process.argv.includes('--wood');
+let woodArr = null;
+const woodSet = () => {
+  if (woodArr) return woodArr;
+  const T_ = W.trees || [], R = rngOf(0x5eed), out = [], tk = [0, 0];
+  const put = (x, z, H) => { const y0 = W.terrainH(x, z); C.TREE_HITS.trunkOf(H, 0.3, tk); out.push(x, z, y0, tk[0], y0 + tk[1]); };
+  for (const t of T_) {
+    const H0 = 16 * (t.s || 1); put(t.x, t.z, H0);
+    for (let k = 0; k < 3; k++) { const a = R() * 6.283, d = 6 + 8 * R(), x = t.x + d * Math.cos(a), z = t.z + d * Math.sin(a), sc = 0.55 + 0.7 * R();
+      if (blocked(x, z) || !plantable(x, z, W.terrainH(x, z))) continue; put(x, z, H0 * sc); }
+  }
+  return (woodArr = new Float32Array(out));
+};
+const fillReset = () => { if (W.treeHits) W.treeHits.clear(); live.clear(); if (WOOD && W.treeHits) { const a = woodSet(); if (a.length) W.treeHits.set('wood', a); } };
 
 const CUB = 'builds/cub_2026-09-20_corrected.json';
 const defs = {};
