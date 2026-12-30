@@ -1,1 +1,19 @@
-w8596-WN at [CLOUD] WORKER-9, HEAD 823dc74fe0173322ffba0f0905004e5833738c5c. RUNNING since 07:41:57Z
+w8596-WN at [CLOUD] WORKER-9, HEAD 823dc74fe0173322ffba0f0905004e5833738c5c.
+
+w8596-WN HEAD 823dc74fe0173322ffba0f0905004e5833738c5c start 2026-12-30T07:41:59Z
+== line 1 start 07:41:59: node --check tools/_gdslice_check.js && echo "CHECK ok"
+   line 1 exit 0 07:41:59
+== line 2 start 07:41:59: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 07:42:03
+== line 3 start 07:42:03: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 07:42:03
+== line 4 start 07:42:03: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 4 exit 0 07:42:07
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     4.2 s
+== line 5 start 07:42:07: node tools/_gdslice_check.js --no-page; echo "## gdslice --no-page exit $?"
+   line 5 exit 0 07:42:08
+GATE GDSLICE: PASS
+== per gate (w8596-WN, 07:42:08)
+COMMITHYGIENE PASS       1 PASS;
+REDS W8596 W N DONE 07:42:08: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
