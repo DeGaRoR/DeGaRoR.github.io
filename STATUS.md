@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T07:11:55Z (UTC)
+- updated: 2026-12-30T10:55:50Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-30T07:11:55Z w862-WN DONE: PASS 8 / FAIL 0 / NV 0 (no line held); holding
+- running: deform-physfig-1 (Deform, alone, hard stop 13:45Z)
+- last progress: 2026-12-30T10:55:50Z deform-physfig-1 starts: job.sh as written (both trees built, real_check --quick)
 
 ## Queue (in order)
-HOLDING (since 07:11Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: deform-physfig-1 (9e5073fdf, Deform physics figures, alone, hard stop 13:45Z) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
