@@ -1,0 +1,4 @@
+ws889-2 (A0 REDS), WORKER-10, its own container, ALONE, node only; UTC start 2026-12-30T23:54:32Z; nproc 4; node v22.24.0
+A: claude/ready/ws889-2 09938a2c35d3ecf800159625733407e00e991064 (fetched; parents 09938a2c3 6344c6498 f1d6ed05a , on final-3 e7faf15733003d270e918d59c9cc1a7e53a397a7: yes)
+B: THE MUTANT: a worktree on final-3 e7faf15733003d270e918d59c9cc1a7e53a397a7 + only ws889-2's tools/_cover_check.js and tools/_greengrass_check.js (git show 09938a2c35d3ecf800159625733407e00e991064:<path>)
+every gate: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<ID> (the 3 h copy: 1800_000 -> 10800_000), under a python getrusage wrapper (exit, wall, peak RSS); COMMITHYGIENE through run_gates.js --no-build --jobs=1 --verbose
