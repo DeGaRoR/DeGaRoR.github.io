@@ -16,3 +16,22 @@ GATE COVERBLOCKS: PASS
 COVERBLOCKS PASS   893.6 s
 == WORKER-5 03:54:04: the list is HELD here, after line 5, for ws859-WT (A0: a 2-gate TV3 job, DEPOSITCOST + MUDCOAT timed). run.sh was frozen while line 5 ran, so it never started line 6; the 'line 5 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 5's process status). It resumes in this same tree with START=6 bash ci/covr/run.sh 3 <same OUT>.
 == line 6 start 03:55:18: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVER,COVERGROW,COVERIDLE,LAWN,GRASSSIDES,GREENGRASS
+   line 6 exit 0 04:03:43
+GATE COVERIDLE: PASS
+GATE COVER
+GATE COVER: PASS
+GATE COVERGROW
+GATE COVERGROW: PASS
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GATE LAWN
+GATE LAWN: PASS
+COVERIDLE PASS     0.0 s
+COVER     PASS    61.2 s
+COVERGROW PASS   503.4 s
+GRASSSIDES PASS    13.5 s
+GREENGRASS PASS    35.8 s
+LAWN      PASS    42.1 s
+== WORKER-5 04:03:43: the list is HELD here, after line 6, for ep2g-8 (A0: FIRST at the next line boundary, needed by 04:25Z). run.sh was frozen while line 6 ran, so it never started line 7; the 'line 6 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 6's process status). It resumes in this same tree with START=7 bash ci/covr/run.sh 3 <same OUT>.
