@@ -28,3 +28,16 @@ SHOW A page | exit 0 | GATE PILOTSTEP: PASS
   A page     slowest: t 0 DEPART>TAXI 8.62 ms, 7101 world questions, 11618 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
   A page     most trunks walked: t 0 DEPART>TAXI 8.62 ms, 7101 world questions, 11618 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
 BUILD B | exit 0
+SHOW B 20000 | exit 1 | GATE PILOTSTEP: FAIL (3)
+  B 20000   Cub HOME > w7, then w6: 54000 steps, track fa2de31c, median 0.143 ms, drawn trees at the end 115 sets / 235021 trunks (--fill=20000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+  B 20000     first air t 146.2 s, air steps 45227
+  B 20000     slowest: t 242.78 CLIMB>ENROUTE 35.94 ms, 18415 world questions, no trunk count [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 21.4 ms (9608 of the questions) at (-1848, -1124) 303 m up
+  B 20000     most trunks walked: no trunk count (a core without VPROFILE.stats)
+  B 20000   Cub w14 circuit from the line-up: 14553 steps, track 59ec5b87, median 0.121 ms, drawn trees at the end 106 sets / 108646 trunks (--fill=20000 a km2), end STOPPED (completed)
+  B 20000     first air t 21.9 s, air steps 13241
+  B 20000     slowest: t 80.33 CLIMB>CROSSWIND 10.07 ms, 8682 world questions, no trunk count [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-6461, -13014) 219 m up
+  B 20000     most trunks walked: no trunk count (a core without VPROFILE.stats)
+  B 20000   Cub HOME circuit: 29643 steps, track 8594cda1, median 0.089 ms, drawn trees at the end 123 sets / 176520 trunks (--fill=20000 a km2), end STOPPED (completed)
+  B 20000     first air t 146.2 s, air steps 20870
+  B 20000     slowest: t 0 DEPART>TAXI 8.05 ms, 7101 world questions, no trunk count [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  B 20000     most trunks walked: no trunk count (a core without VPROFILE.stats)
