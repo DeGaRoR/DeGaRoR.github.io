@@ -1,0 +1,8 @@
+=== SKISEL ===
+GATE SKISEL: PASS
+
+──────── summary ────────
+SKISEL    PASS   625.4 s
+total            625.4 s
+
+BATTERY: PASS
