@@ -21,3 +21,12 @@ TREESHEETS PASS  1237.3 s
 GATE SOFTGPU: PASS
 SOFTGPU   PASS   357.1 s
 == line 7 start 15:44:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT
+   line 7 exit 0 15:44:59
+GATE SPLAT: PASS
+SPLAT     PASS     6.4 s
+== line 8 start 15:44:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLLOSS
+   line 8 exit 0 15:44:59
+GATE GLLOSS
+GATE GLLOSS: PASS
+GLLOSS    PASS     0.1 s
+== line 9 start 15:44:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUTE
