@@ -12,3 +12,12 @@ GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice
 GATE TOWNSLICE: FAIL
 TOWNSLICE FAIL   330.3 s
 == line 5 start 10:35:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE
+   line 5 exit 1 10:40:44
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1); children 168 s / 169 s
+  FAIL the longest road step was not halved: 91.3 -> 55.3 ms
+GATE TOWNSLICE: FAIL
+TOWNSLICE FAIL   337.3 s
+== per gate (tsl4b-WT, 10:40:44)
+TOWNSLICE FAIL       2 FAIL;
+TOWNSLICE FAIL       2 FAIL;
+REDS TSL4B W T DONE 10:40:44: PASS 0 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

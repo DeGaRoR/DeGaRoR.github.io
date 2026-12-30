@@ -1,1 +1,2 @@
 job tsl4b-WT (* A0 REDS); ref 62a69b6bf8611f27150225193f98a34fdff7dd87 (claude/ci/tsl4b-1); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/tsl4b/run.sh T "$PWD/out-tsl4b-T" (read first, node only); one lane; WORKER-7 start 2026-12-30T10:29:32Z
+run.sh rc 0 end 2026-12-30T10:40:44Z; HEAD after 62a69b6bf8611f27150225193f98a34fdff7dd87; tracked files changed after: 8; OOM kills during 0
