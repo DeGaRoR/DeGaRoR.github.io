@@ -833,7 +833,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // and grass ... simulate better the look of forests"): x = how much darker the foot is (0 = none), y = where it ends, as a share of the
   // tree's height. By the height over the foot, not the picture's: seen from above a crown keeps its colour. TREE_LOD.imp({ root, rootH })
   // TREELIGHT (30 Dec): the 3D trees take the same foot, on the same pair - this object is TREE_LEAF.treeRoot when trees.js is there (one slider for both)
-  const uIRoot = (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRoot) ? TREE_LEAF.treeRoot : { value: new THREE.Vector2(0.6, 0.75) };
+  const uIRoot = (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRoot) ? TREE_LEAF.treeRoot : { value: new THREE.Vector4(0.84, 0.15, 1.0, 0.08) };   // (TREELIGHT-3: x, y0, y1, the per-tree variation)
   // THE FAR TREES' ROUND LIGHT (the user 19 Dec: "the same sort of shading as for the bushes and flowers ... they too look odd when hard
   // shaded"): how far the baked normal leans to the crown's own (trees.js CROWN_VS: out from the trunk, up at the middle). TREE_LOD.imp({ crown })
   // A QUARTER on the far trees, HALF on the 3D ones (the user, 19 Dec evening, from the pictures; LEAFK below, trees.js CROWN_FS turns the backs
@@ -5763,7 +5763,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', '#include <common>\n' +
             'uniform vec3 uCam;\nuniform float uNearB, uFarB, uFadeB, uFadeW;\nuniform vec2 uThin;\n' + SWAY_GLSL + '\nuniform vec3 uKeyD;\nvarying vec3 vFarP;\n' +
-            'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH;\n' +
+            'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH; varying vec2 vImpR;\n' +
             (rdy ? 'uniform highp sampler2D uRdy;\nuniform vec4 uRdyG;\n' : '') +
             (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nuniform float uImpMaxD;\nflat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
           // The quad is built around the instance's own axes, NOT the screen's.
@@ -5819,7 +5819,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // inside the near band the 3D tier draws these trees for real;
             // the window before it is shared with the last rung (dithered)
             'vImpD = dCam;',
-            'vImpH = 0.5 + 0.5 * upv.y * position.y * uDiam / max(uCy, 0.01);',   // the point's height, a share of the tree's (its centre stands at half): uIRoot
+            'vImpH = 0.5 + 0.5 * upv.y * position.y * uDiam / max(uCy, 0.01);',
+            'vImpR = ' + (LEAF && LEAF.trootRnd && LEAF.swayGlsl ? LEAF.trootRnd('(iPos.xz + modelMatrix[3].xz)') : 'vec2(0.5)') + ';',   // TREELIGHT-3: the foot's variation, the 3D tree's own number (trees.js TROOT_RND)   // the point's height, a share of the tree's (its centre stands at half): uIRoot
             // G2930 (TREE-STREAM, the user: "far away everything is OK, then a transition with nothing"): A STAND CARD
             // STANDS IN for the fill inside the ring's edge until the fill's chunk under it is BUILT. The cell's readiness
             // (0 nothing built .. 1 built, rising over FILL.rdyS) against the card's own hash: a built chunk dissolves its
@@ -5837,7 +5838,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'uniform float uG, uILit, uLeaf, uWrapK, uSSSK, uSSSP, uISpec, uNearB, uFadeW, uIGainK, uISolid, uTile;\nuniform vec4 uITone;\n' +
             (inst ? 'flat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uIGain, uICut, uHue, uSat, uLight, uLightB, uLayerK;\n' : 'uniform float uIGain, uICut, uHue, uSat, uLight, uBark, uLightB, uLayerK;\n') +
             '#include <packing>\nuniform float uTrunkOn, uIFar, uFarOn, uISoft;\nuniform vec4 uSoftT;\nuniform sampler2D uFarMap;\nuniform mat4 uFarVP;\nvarying vec3 vFarP;\n' +
-            'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit;\nuniform highp sampler2DArray uImpC, uImpN;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH;\nuniform vec2 uIRoot;\nuniform float uICrown;\n' +
+            'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit;\nuniform highp sampler2DArray uImpC, uImpN;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH; varying vec2 vImpR;\nuniform vec4 uIRoot;\nuniform float uICrown;\n' +
             // (impSRGB is kept for the bench's dials; the sheet itself is decoded by
             // the sampler since r186 - see the map_fragment replacement)
             'vec3 impSRGB(vec3 c) { return mix(pow((c + 0.055) / 1.055, vec3(2.4)), c / 12.92, step(c, vec3(0.04045))); }')
@@ -5896,7 +5897,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // the realistic fir 1.30 against 0.64), its hue and saturation and the foliage contrast - on the trunk too. The
             // bark geometry is hue 0, sat 1, contrast 1 at its own light (trees.js retint): so is its texel here
             'diffuseColor.rgb = mix(clamp(_raw * uLightB, 0.0, 1.0), diffuseColor.rgb, _lf);',
-            'diffuseColor.rgb *= 1.0 - uIRoot.x * (1.0 - smoothstep(0.0, uIRoot.y, vImpH));',   // the foot in the forest's own shade (uIRoot)
+            (LEAF && LEAF.trootLaw ? LEAF.trootLaw('uIRoot', 'vImpH', 'vImpR', '') : 'diffuseColor.rgb *= 1.0 - uIRoot.x * (1.0 - smoothstep(uIRoot.y, max(uIRoot.z, uIRoot.y + 1e-3), vImpH));'),   // the foot in the forest's own shade (uIRoot)
             // the other half of the G-buffer, un-premultiplied by the albedo's coverage (G2590; sampled above)
             'float nW = _cov;',   // (G2590: the normal's alpha is the leaf fraction now; the mask is the albedo's)
             'vec3 nBake = (n0.rgb * wB.x + n1.rgb * wB.y + n2.rgb * wB.z) / max(nW, 1e-4) * 2.0 - 1.0;',
@@ -5992,7 +5993,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // and the card share the instance colour), so a crown that is dark up close is dark as a card too.
     const treeVary = (x, z) => { const v = IMPK.vary; if (!(v > 0)) return 1;
       const h = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return 1 + (2 * (h - Math.floor(h)) - 1) * v; };
-    treeLod.imp = o => { if (o) { if (o.gain !== undefined) uIGainK.value = +o.gain; if (o.solid !== undefined) uISolid.value = +o.solid; if (o.far !== undefined) uIFar.value = +o.far; if (o.soft !== undefined) IMPK.soft = +o.soft; if (o.root !== undefined) uIRoot.value.x = +o.root; if (o.crown !== undefined) uICrown.value = +o.crown; if (o.leaf !== undefined) LEAFK.crown = +o.leaf; if (o.rootH !== undefined) uIRoot.value.y = +o.rootH; if (o.lit !== undefined) uILit.value = +o.lit;
+    treeLod.imp = o => { if (o) { if (o.gain !== undefined) uIGainK.value = +o.gain; if (o.solid !== undefined) uISolid.value = +o.solid; if (o.far !== undefined) uIFar.value = +o.far; if (o.soft !== undefined) IMPK.soft = +o.soft; if (o.root !== undefined) uIRoot.value.x = +o.root; if (o.crown !== undefined) uICrown.value = +o.crown; if (o.leaf !== undefined) LEAFK.crown = +o.leaf; if (o.rootH !== undefined) uIRoot.value.z = +o.rootH; if (o.rootLo !== undefined) uIRoot.value.y = +o.rootLo; if (o.rootVar !== undefined) uIRoot.value.w = +o.rootVar; if (o.root3d !== undefined && typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRootK) TREE_LEAF.treeRootK.value = +o.root3d; if (o.lit !== undefined) uILit.value = +o.lit;
         if (o.trunk !== undefined) uTrunkOn.value = +o.trunk ? 1 : 0;   // G2590
         for (const k of ['flat', 'mean', 'vary', 'barkWrap', 'barkSSS', 'barkFlat', 'barkSolid', 'barkCut', 'barkLit']) if (o[k] !== undefined) IMPK[k] = +o[k];
         uIFlat.value = IMPK.flat; uIFlatMean.value = IMPK.mean;

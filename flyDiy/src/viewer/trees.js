@@ -103,6 +103,21 @@
   // is THE TREES (tree + dead) as every caller before the biomes expects; treeList(kind) one
   // kind; treeList('all') everything with geometry.
   const isTree = c => !c.kind || c.kind === 'tree' || c.kind === 'dead';
+  // WS-878 THE WHITE TRUNKS (the user 30 Dec 15:34: "we have a lot of white trunks still, the straight ones"): tools/tree_prep.py stick_for
+  // makes the far rungs' stand-in stem (a 7-sided open cylinder, 16 vertices, 14 triangles) with u = i/7, v 0..1 - the WHOLE bark picture
+  // round it, its pale patches (cut ends, the light twigs' corner) included, where the real trunk reads only its own patch. At load, a part
+  // of that exact shape on a far rung is put on the UV box of the specimen's own largest part in the same material (L0's record: uvMin,
+  // uvScl): the same texels as the trunk it stands for. No pack change, no hand number; a box of the whole picture changes nothing; the
+  // sheets bake from these rungs, so the far cards' trunks follow. ?treelight=old = as before
+  const stickBark = (d, p, sub) => {
+    if (!d || d.pos.length !== 48 || d.idx.length !== 42 || !p.uvMin || !p.uvScl || p.uvMin[0] !== 0 || p.uvMin[1] !== 0 || p.uvScl[0] !== 1 || p.uvScl[1] !== 1) return false;
+    const L0 = sub && sub.rungs && sub.rungs[0]; let src = null;
+    for (const q of (L0 && L0.parts) || []) if (q !== p && q.mat === p.mat && q.uvMin && q.uvScl && (!src || (q.len || 0) > (src.len || 0))) src = q;
+    if (!src) return false;
+    const [u0, v0] = src.uvMin, [us, vs] = src.uvScl; if (u0 === 0 && v0 === 0 && us === 1 && vs === 1) return false;
+    for (let i = 0; i < d.uv.length; i += 2) { d.uv[i] = u0 + d.uv[i] * us; d.uv[i + 1] = v0 + d.uv[i + 1] * vs; }
+    return true;
+  };
   const treeTop = c => { let n = 0, t = 0; for (const s of c.subjects || []) { const h = s.bb ? s.bb[4] : (s.h || 0); if (h > 0) { n++; t += h; } } return n ? t / n : 0; };   // (TREELIGHT: 0 = no foot)
   function treeList(kind) {
     if (!PACK) return [];
@@ -651,8 +666,17 @@
   // rootH }) moves the cards and the 3D trees at once. A material with no top (uTTop 0: every plant but the trees; ?treelight=old: the
   // trees too) takes 1.0 exactly - today's picture to the bit. One varying, the same programs
   let TREELIGHT_OLD = false; try { TREELIGHT_OLD = /[?&]treelight=old(?:&|$)/.test(location.search || ''); } catch (e) {}
-  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2(0.6, 0.75) : { x: 0.6, y: 0.75 } }, U_TTOP_OFF = { value: 0 };
-  const TROOT_VS = 'vTH = uTTop > 0.0 ? position.y / uTTop : 1e4;', TROOT_FS = 'if (uBakeAlb < 0.5) diffuseColor.rgb *= 1.0 - uTRoot.x * (1.0 - smoothstep(0.0, uTRoot.y, vTH));';   // (never in the sheets' bake: the card takes its own uIRoot - A0's catch, treelight-2)
+  // TREELIGHT-3 (the user 30 Dec 15:28 "84 and 100%"; 15:31 "the bottom of the gradient should be set too, or the middle point. In the forest,
+  // trees are shaded high up. Could we have random variation per tree, just a little?"): FOUR values, x how dark, y0 dark up to here, y1 full
+  // light from here, w the variation - each tree shifts y0 and y1 by +-w and x by +-w/2, from a hash of ITS FOOT in the world (treeSwayPh, the
+  // sway's own: the card and its 3D tree read the same foot, so nothing jumps). factor = 1 - x' (1 - smoothstep(y0', y1', h)). ?treelight=old:
+  // the cards' law of before (0.6, 0 .. 0.75, no variation) and no 3D foot. treeRootK: the 3D side's share of x (1 = the cards')
+  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? (TREELIGHT_OLD ? new THREE.Vector4(0.6, 0, 0.75, 0) : new THREE.Vector4(0.84, 0.15, 1.0, 0.08)) : { x: 0.84, y: 0.15, z: 1.0, w: 0.08 } }, U_TTOP_OFF = { value: 0 }, U_TROOTK = { value: 1 };
+  const TROOT_RND = rnd => '(vec2(treeSwayPh(' + rnd + ' + vec2(37.0, 11.0)), treeSwayPh(' + rnd + ' + vec2(-53.0, 71.0))) * 0.15915494)';   // (two numbers 0..1 from a foot; the cards' too, render_world)
+  const TROOT_LAW = (U, h, r, k) => '{ vec2 _tr = ' + r + ' * 2.0 - 1.0; float _tx = clamp(' + U + '.x' + k + ' + 0.5 * ' + U + '.w * _tr.y, 0.0, 1.0), _t0 = ' + U + '.y + ' + U + '.w * _tr.x;\n'
+    + '  diffuseColor.rgb *= 1.0 - _tx * (1.0 - smoothstep(_t0, max(' + U + '.z + ' + U + '.w * _tr.x, _t0 + 1e-3), ' + h + ')); }';   // (a material with no top: h 1e4, the factor 1.0 exactly)
+  const TROOT_VS = 'vTH = uTTop > 0.0 ? position.y / uTTop : 1e4;\n{ mat4 _trM = modelMatrix;\n#ifdef USE_INSTANCING\n  _trM = _trM * instanceMatrix;\n#elif defined( USE_BATCHING )\n  _trM = _trM * batchingMatrix;\n#endif\n  vTR = ' + TROOT_RND('_trM[3].xz') + '; }';
+  const TROOT_FS = 'if (uBakeAlb < 0.5) ' + TROOT_LAW('uTRoot', 'vTH', 'vTR', ' * uTRootK');   // (never in the sheets' bake: the card takes its own uIRoot - A0's catch, treelight-2)
   // WS-064 THE ROOT'S FLOOR (the user 30 Nov ~11:05: "If it's too dark, then don't darken it anymore ... it could very well be the dead
   // grass ... or maybe a very dark green grass already. But really there's a point it shouldn't cross, and I think that should be the key.
   // Pay attention not to implement something heavy"): after the tuft's own colour (color_fragment), the root may darken a fragment's
@@ -859,12 +883,12 @@
       sh.uniforms.uCut = mat.userData.uCut; sh.uniforms.uSharp = U_SHARP; sh.uniforms.uSoft = U_SOFT; sh.uniforms.uCrownN = mat.userData.uCrownN || U_CROWN;   // (a bush's own, cover_ring.js: round by day too)
       sh.uniforms.uFlat = mat.userData.uFlat; sh.uniforms.uFlatMean = mat.userData.uFlatMean;
       sh.uniforms.uWind = windOf(mat);
-      sh.uniforms.uTRoot = U_TROOT; sh.uniforms.uTTop = mat.userData.uTTop || U_TTOP_OFF;   // (TREELIGHT: the trees' foot)
+      sh.uniforms.uTRoot = U_TROOT; sh.uniforms.uTRootK = U_TROOTK; sh.uniforms.uTTop = mat.userData.uTTop || U_TTOP_OFF;   // (TREELIGHT: the trees' foot)
       { let vs = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAoV = aoV;\n' + TROOT_VS);
         vs = swayOnce(vs);   // a tree sways on its foot's phase (the one law; it was gl_InstanceID's, which a rebuilt block re-sorts)
         vs = declOnce(vs, SWAY_DECL);
         vs = declOnce(vs, 'varying float vAoV;');
-        vs = declOnce(vs, 'uniform float uTTop; varying float vTH;');
+        vs = declOnce(vs, 'uniform float uTTop; varying float vTH; varying vec2 vTR;');
         if (isLeaf) { vs = declOnce(vs, 'uniform float uCrownN;'); vs = vs.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + CROWN_VS).replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\n' + CROWN_V); vs = declOnce(vs, 'varying vec3 vCrownV;'); }
         sh.vertexShader = declOnce(vs, 'attribute float aoV;'); }
       if (mat.userData.fade) fadeInject(sh, mat.userData.fadeSet, mat);
@@ -877,7 +901,7 @@
       // chunk that reads it, is the material's own choice.
       sh.fragmentShader = '#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_PCF\n#endif\n' +
         'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb, uGround, uGSpec, uGBack, uGDay;\nuniform vec4 uGTone;\n' +
-        'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nuniform vec3 uBark;\nvarying float vAoV;\nuniform vec2 uTRoot;\nvarying float vTH;\n' + (isLeaf ? 'varying vec3 vCrownV;\n' : '') +
+        'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nuniform vec3 uBark;\nvarying float vAoV;\nuniform vec4 uTRoot;\nuniform float uTRootK;\nvarying float vTH;\nvarying vec2 vTR;\n' + (isLeaf ? 'varying vec3 vCrownV;\n' : '') +
         sh.fragmentShader
           .replace('#include <map_fragment>',
             '#include <map_fragment>\n' + TINT_LIVE + '\n' + TROOT_FS + (isLeaf ? '\n' + EDGE_GLSL : ''))
@@ -919,7 +943,7 @@
     swayGlsl: SWAY_DECL,   // the one sway law (LOOK-1, 2 Dec): the impostor cards call treeSway with the same foot and height
     swayMark: SWAY_MARK,
     grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK, grassSSSK: U_GSSSK, grassTone: U_GTONE, grassFoot: U_GFOOT, grassDay: U_GDAYK, grassDayW: dayWeight, plant: PLANT, noSpec: NOSPEC,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
-    treeRoot: U_TROOT, treeLightOld: TREELIGHT_OLD,   // TREELIGHT: the trees' foot, the cards' uIRoot (render_world) the same object
+    treeRoot: U_TROOT, treeRootK: U_TROOTK, treeLightOld: TREELIGHT_OLD, trootRnd: TROOT_RND, trootLaw: TROOT_LAW,   // TREELIGHT: the trees' foot, the cards' uIRoot (render_world) the same object
     rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
     // the ring's fade (G454.13): the hook and the four dials, shared by every faded material
     wideMat: (THREE, base, n) => { const U = base.userData, url = ((typeof FLYDIY_ASSET_BASE !== 'undefined') ? FLYDIY_ASSET_BASE : '') + 'media/tex/trees/' + (GRASS_WIDE[n] || GRASS_WIDE[3]);
@@ -1002,6 +1026,7 @@
     const parts = [];
     for (const p of rung.parts) {
       const d = decodeTreePart(found.sub.bb, p, bin);
+      if (!TREELIGHT_OLD) stickBark(d, p, found.sub);   // WS-878: a generated stem (a far rung's, a stand's) wears its real trunk's patch of the bark
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(d.pos, 3));
       g.setAttribute('normal', new THREE.BufferAttribute(d.nrm, 3));
