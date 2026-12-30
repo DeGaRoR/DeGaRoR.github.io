@@ -121,7 +121,7 @@ function run(code, st) {
   const evenOn = /[?&]evenpres=1/.test(window.location.search);
   let ts0 = 0;
   if (code.ref) S.keep = () => {
-    if (code.may === 'ALWAYS') return true;
+    if (code.may === 'ALWAYS') return evenOn;                                     // (the switch still read: a fault that kept off too would make off as late as on, and row 2 compares them)
     if (code.may === 'OFFTOO') return clk.t < ts0 + iv;
     if (!evenOn || fpsPref !== 30) return false;
     if (code.may !== 'NOSTATES' && (window.navigator.webdriver || st.garage || st.paused || st.photo || st.shot || document.hidden)) return false;
@@ -236,7 +236,8 @@ const neg = [
   [1, 'never kept: the pass always at once (today\'s code with the switch on)', Object.assign({ ref: true, may: 'REF' }, TODAY)],
   [1, 'a drawn frame does not present what is still pending', refSources('noPendingFirst')],
   // (row 2's faults are ones THIS screen can show: the modelled browser hands a passed refresh out the moment the page stops (GATE
-  //  PACETRAP's browser), so a pass kept past its refresh alone is presented 0.1 ms later and shows nothing later - selftest 30 Dec, REDS W4)
+  //  PACETRAP's browser), so a pass kept past its refresh is presented 0.1 ms later when a refused refresh follows - selftest 30 Dec, REDS W4;
+  //  and the 'keep always' fault must read the switch: kept off too, off was as late as on and row 2, which compares them, saw nothing - evenpres-2)
   [2, 'the kept pass waits for the next drawn frame (not presented in the refused refresh)', refSources('noRefusedPresent')],
   [2, 'work over a refresh kept too, and the kept pass waits for the next drawn frame', refSources('keepAlways+noRefusedPresent')],
   [3, 'kept with the switch off', refSources('keepOff')],
