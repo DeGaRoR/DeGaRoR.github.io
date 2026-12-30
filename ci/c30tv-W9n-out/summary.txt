@@ -49,3 +49,7 @@ DMGWIND   PASS   479.3 s
    line 10 exit 0 03:16:32
 GATE ENGHEADS-PAGE: PASS
 ENGHEADS-PAGE PASS   448.9 s
+== line 11 start 03:16:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY
+   line 11 exit 0 03:17:29
+GATE DMGINTEGRITY: PASS
+DMGINTEGRITY PASS    55.3 s
