@@ -6,3 +6,10 @@ lzcand-WB HEAD 34fd4412b70f7ef2ee90bf76312f45f7ad73b6ec start 2026-12-30T10:59:2
 == line 3 start 10:59:32: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 3 exit 0 10:59:32
 == line 4 start 10:59:32: env -i PATH="$PATH" HOME="$HOME" PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/run_gates.js --no-build --jobs=1 --verbose --only=LAZY
+   line 4 exit 1 11:01:47
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+GATE LAZY: FAIL (1)
+LAZY      FAIL   135.0 s
+== per gate (lzcand-WB, 11:01:47)
+LAZY FAIL       1 FAIL (1);
+REDS LZCAND W B DONE 11:01:47: PASS 0 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
