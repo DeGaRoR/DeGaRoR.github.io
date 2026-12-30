@@ -23,3 +23,6 @@ HEADCHECK after the restart: HEAD 1c3e2fa53b0efd1a25c56d243401217502dbd3cf is th
 MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-30T15:01:33Z)
 === CMD 2026-12-30T15:01:33Z: [ -f ci/treelight-2-WP/CHECK_OK ] && ( cd flyDiy && T0=$(date +%s); node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS > ../ci/treelight-2-WP/TREESHEETS.log 2>&1; e=$?; echo "TREESHEETS exit $e, wall $(($(date +%s)-T0)) s" | tee -a ../ci/treelight-2-WP/TREESHEETS.log; grep -E "^GATE TREESHEETS:|^TREESHEETS +(PASS|FAIL)" ../ci/treelight-2-WP/TREESHEETS.log ); [ -f ci/treelight-2-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD treelight-2-WP "after TREESHEETS"
 Terminated
+pushed (after TREESHEETS): 6de2500fae
+Terminated
+TREESHEETS exit 143, wall 307 s
