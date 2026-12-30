@@ -1,0 +1,16 @@
+diff --git a/flyDiy/src/viewer/render_world.js b/flyDiy/src/viewer/render_world.js
+index cefa2adba8..39418c91cd 100644
+--- a/flyDiy/src/viewer/render_world.js
++++ b/flyDiy/src/viewer/render_world.js
+@@ -5873,6 +5873,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
+             // (sharpened: the trunk is 2-3 texels of a tile, so once mip-filtered a trunk pixel reads 0.6-0.8 leaf - measured, the
+             // linear blend darkened the trunk 7-16 % of the 40-50 % the tints differ by; mostly bark takes the bark's)
+             'float _lf = mix(1.0, smoothstep(0.3, 0.8, clamp(dot(wB, vec3(n0.a, n1.a, n2.a)) / max(_cov, 1e-4), 0.0, 1.0)), uTrunkOn);',
++            // TREELIGHT-5 (WS-878, the user 30 Dec: "Look at the 3d tree, it's bark is definitely not that white. You gotta match it"): A LEAFY
++            // SHEET'S TRUNK TEXELS ARE LIT AS BARK. The card is uLeaf 1 whole, so its trunk took the LEAVES' wrap and sun-through-leaf glow (LEAF.terms),
++            // which the 3D bark never gets (trees.js: uLeaf 0 on bark): against a low sun a far trunk glowed cream. The bark's share of the texel now
++            // takes the bark-only sheet's own terms (IMPK.barkWrap / barkSSS / barkLit, G1975) - one rule, every species; ?treelight=old = as before
++            (TREELIGHT_OLD ? '' : 'uWrap = mix(uWrapK * uBarkW, uWrap, _lf); uSSS = mix(uSSSK * uBarkS, uSSS, _lf); _iLit = mix(uBarkL * uLayerK, _iLit, _lf);'),
+             // NO HAND DECODE ANY MORE (W0.5a): the sheet is an sRGB8 target on r186 and
+             // the sampler decodes it in hardware; impSRGB on top of that darkened every
+             // impostor (the user saw it in the first forest shot)

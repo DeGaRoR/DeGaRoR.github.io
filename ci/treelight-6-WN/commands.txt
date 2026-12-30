@@ -1,0 +1,7 @@
+# W9 command list for treelight-6-WN (A0 REDS): claude/ready/treelight-6 = ebbd68afd39bdd756fcd62246fdd96fef5f2d7b4 (61660b763d and treelight-5 d563dfc556 ancestors: checked), fresh worktree, from flyDiy/, alone, in order
+node --check src/viewer/render_world.js && node --check tools/_cover_check.js && echo "CHECK ok render_world.js _cover_check.js"
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # never committed
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVER
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=IMPHOLD
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=FADES

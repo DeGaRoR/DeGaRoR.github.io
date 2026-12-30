@@ -1,0 +1,3 @@
+ flyDiy/src/viewer/render_world.js | 5 +++++
+ flyDiy/tools/_cover_check.js      | 4 +++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
