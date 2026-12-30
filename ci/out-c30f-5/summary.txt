@@ -27,3 +27,7 @@ AUDIO     PASS   229.0 s
 GATE WATERDAMP: PASS
 WATERDAMP PASS   156.8 s
 == line 8 start 13:56:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HYDRODYN
+   line 8 exit 0 13:58:27
+GATE HYDRODYN: PASS
+HYDRODYN  PASS   122.5 s
+== line 9 start 13:58:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CREWSEATS
