@@ -1,1 +1,0 @@
-QUEUED c30tv-W4 on WORKER-10 (23:55Z 29 Dec, A0 REDS: moved from W4, held for the user's smoothness jobs): runs after c30tv-W10 in a fresh tree at 9fa6d83302, bash ci/c30tv/run.sh 4 "$PWD/out-c30tv-4" as committed.

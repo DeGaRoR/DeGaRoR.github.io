@@ -1,0 +1,7 @@
+c30tv-W4 (A0 REDS), WORKER-10, its own container, alone (nothing beside it: ROCKMAP is a timing gate, run alone; the list moved from W4, held for the user's smoothness jobs)
+SHA 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 (want 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50; the list's tree d8d0841379 + ci/c30tv only)
+UTC start 2026-12-30T08:19:15Z
+UTC end running
+nproc 4
+command, from the repo root: bash ci/c30tv/run.sh 4 "$PWD/out-c30tv-4"  (run.sh and ci/c30tv/c30tv-W4.txt exactly as committed)
+exit 
