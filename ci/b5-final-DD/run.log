@@ -1,3 +1,6 @@
 18:19:55 fresh detached worktree /workspace/wt-b5-final-DD HEAD a94c29caeffcdd430ccfb348b88eff11185ca67a (the BUILT final; NOT built here)
 18:19:55 require('playwright') resolves from flyDiy/
 18:19:55 3 h copy: 1 line(s)
+18:42:25 DMGDETERMINISM FAIL (1346 s, exit 1)
+18:42:25 git status at the end (tracked): 
+18:42:31 worktree removed
