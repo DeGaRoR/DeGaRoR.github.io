@@ -2,3 +2,6 @@
 2026-12-30T03:38:16.503Z DEPOSITCOST line stopped (HELD)
 2026-12-30T03:39:10.304Z MUDCOAT line started: pid 22775 (tree: 22775 22776 22777 22778 22779 22780 22792 ) - node tools/run_gates_long.js --no-build --jobs=1 --verbose -|
 2026-12-30T03:39:10.313Z MUDCOAT line stopped (HELD)
+line7.log: 0 bytes, GATE lines 0
+line9.log: 0 bytes, GATE lines 0
+the list blob at the end f0dc6db0fc7eefeaaaec9d8ed8e7adbf2654d0f7 (commit's f0dc6db0fc7eefeaaaec9d8ed8e7adbf2654d0f7)

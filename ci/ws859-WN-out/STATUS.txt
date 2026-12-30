@@ -1,1 +1,1 @@
-RUNNING 03:39Z: line 13 exit 0 03:39:19 (lines 7 and 9 HELD, see HELD.txt)
+DONE 03:39Z 30 Dec, run.sh exit 0: REDS WS859 W N DONE 03:39:19: PASS 7 / FAIL 0 / NO VERDICT 2 (run_gates gates; DERIVED rows above) (lines 7 and 9 HELD: DEPOSITCOST and MUDCOAT NO VERDICT are the hold)
