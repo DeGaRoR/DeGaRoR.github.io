@@ -10,3 +10,11 @@ mirw-W8 HEAD 8fb0f8668cf0469c016e9b79db7cfab5cd69801c start 2026-12-30T00:38:54Z
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     2.9 s
 == line 5 start 00:39:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MIRROWN
+   line 5 exit 1 00:39:13
+GATE MIRROWN: FAIL (2)
+MIRROWN   FAIL    12.3 s
+== line 6 start 00:39:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATER
+   line 6 exit 0 00:39:21
+GATE WATER: PASS
+WATER     PASS     7.7 s
+== line 7 start 00:39:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAKEBED
