@@ -42,3 +42,8 @@ GATE COVERBLOCKS
 GATE COVERBLOCKS: PASS
 COVERBLOCKS PASS   832.4 s
 == W8: PAUSED after line 9 at 05:05:02 for A0's smk-WA (TV3 smoke); resumes with START=10 in this tree
+== line 10 start 06:07:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGNOSE
+   line 10 exit 0 06:13:17
+GATE DMGNOSE: PASS
+DMGNOSE   PASS   372.1 s
+== line 11 start 06:13:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSKIN
