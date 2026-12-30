@@ -25359,6 +25359,10 @@
   // steerMax), the yaw's small dead band, the garage's steering row; live (the default, no parameter) is today's to the bit.
   // The page's sims read it at their making, the worker's through its init (sim_link)
   try { const m = /[?&]steer=(new|live)(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_STEER = m[1]; } catch (e) {}
+  // WS-899 SWIRL-NEW (A0 30 Dec): ?swirl=new|live - the slipstream kept inside its wake (30_solver: the swirl stops at the wake
+  // radius, a fin strip flies its share inside the wake in the wash and the rest in the free stream); live (the default) is
+  // today's to the bit. Read at each sim's making, the worker's through its init (sim_link)
+  try { const m = /[?&]swirl=(new|live)(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_SWIRL = m[1]; } catch (e) {}
   // (the garage row's follow: the computed angle of the aeroplane on the stand, degrees)
   window.FLYDIY_STEER_AUTO = () => (def && def.nodes && typeof steerAutoDeg === 'function' ? Math.round(steerAutoDeg(def) * 2) / 2 : null);
   // AEROSTEP (dev, the user's test 22 Dec: the old stepping and the new on the same build): ?aerostep=1 the air every substep, 3 the shipped
