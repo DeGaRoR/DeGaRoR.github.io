@@ -1,0 +1,33 @@
+=== LAKEBED ===
+GATE LAKEBED
+  ok   1 the island ground hook found (islandGroundHookFor(side, rock, mir): no `dry` twin)
+  ok   1 no ground program discards for the lake field
+  ok   1 the hook's only discards are the fine disc's (the near ring inside it, a fine tile outside it)  (4 discard(s))
+  ok   1 the far terrain is one material (the lake-free twin and its quadrant split are gone)
+  ok   1 the far terrain's patches take the carved bed (the asset is the raw DEM)
+  ok   1 the near ring and the fine tiles sample world.terrainH (the carved ground)
+  ok   1 the fine tiles are the carved surface at a shore too (no blend back to the ring's 17.6 m chords within 30 m of a lake)
+  ok   2 Jolene composed with its premises (island_node)
+  ok   2 the renderer's lake field, quad rules and quad level found in render_world.js (lakeR, lakeTexels .. isSea, lakeY)
+  ok   2 the island carries the bed and its law  (edge 0.5 m at the line, 3 m by 12 m in, the bank to 30 m out)
+  (drawn lakes 254, filled by the premises 63, left to the sea 0; 178034 field texels a metre or more inside a drawn line)
+  (THE OLD CUT: the raw ground stood over the drawn water at 3882 of them, in 165 lakes, up to 21.93 m - the gap the cut showed)
+  ok   2 every texel a metre inside a drawn lake has its ground under the drawn water  (0 over; 0 a premises modifier holds over it)
+  ok   2 no lake is drawn over ground the premises hold above its level (a runway's graded side in a pond)  (37 of 4577904 points (<= 50), 7 at 02/20's pond (<= 10))
+  ok   2 02/20's pond: no more water than the user accepted (rev 28: 28 texels left - the user's ruling, 14 Oct)  (texels 25)
+  ok   2 the bed only ever lowers the ground (every ceiling the codec gives still holds)
+  ok   3 the walk crosses every drawn lake's line  (9856 line points)
+  ok   3 the ground is continuous across every line (no jump over the raw DEM's own + 0.5 m on a 0.1 m walk)  (0 steps; worst +0.42 m at 3097, -17955)
+  ok   3 two metres in, the ground is under the drawn water  (0 dry)
+  ok   3 ...and the physics has water there (the floats ride what is drawn)  (0 without)
+  (the bank: 54049 texels within 30 m out of a lake line; the shelf 2-4 m out under a bank: 1192 of 1192 within 1.5 m of the water)
+  ok   4 the bank never cuts more than `cap` (6 m) under the LAKE-HOLES bank (s + s^2/16)  (0 over)
+  ok   4 the ground is continuous over the bank reach (no jump over the raw DEM own + 0.5 m on a 0.25 m walk)  (0 steps; worst +0.30 m)
+  ok   4 the bank shelves into the water (2-4 m out, under a bank a metre and a half over the water: the ground within 1.5 m of it)  (1192 of 1192)
+GATE LAKEBED: PASS
+
+──────── summary ────────
+LAKEBED   PASS    11.0 s
+total             11.0 s
+
+BATTERY: PASS

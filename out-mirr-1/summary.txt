@@ -18,3 +18,18 @@ WATER     PASS     7.2 s
 GATE MIRROWN: PASS
 MIRROWN   PASS    10.7 s
 == line 7 start 02:16:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAKEBED
+   line 7 exit 0 02:16:29
+GATE LAKEBED
+GATE LAKEBED: PASS
+LAKEBED   PASS    11.0 s
+== line 8 start 02:16:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SHMOVE
+   line 8 exit 0 02:16:29
+GATE SHMOVE: PASS
+SHMOVE    PASS     0.0 s
+== per gate (mirr-W3, 02:16:29)
+COMMITHYGIENE PASS       1 PASS;
+WATER PASS       1 PASS;
+MIRROWN PASS       1 PASS;
+LAKEBED PASS       1 PASS;
+SHMOVE PASS       1 PASS;
+REDS MIRR W 3 DONE 02:16:29: PASS 5 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

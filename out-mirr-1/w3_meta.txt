@@ -1,1 +1,2 @@
 02:15:50 fresh detached worktree /workspace/wt-mirr-W3 HEAD 656d82b70df8a8dc213c0fa2cd8aed7da15a5a59; from the root: bash ci/mirr/run.sh 3 "$PWD/out-mirr-1" (run.sh + list read first; the list as committed; nothing committed under flyDiy/; built files never pushed)
+02:16:30 run.sh exit 0; git status at the end (tracked, built aside): 
