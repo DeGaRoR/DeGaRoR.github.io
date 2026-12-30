@@ -1,0 +1,12 @@
+job: treelight-3-WN (* A0 REDS, Brutus-5, slotted after c30f-W6 line 12 - its last line, so no pause)
+ref: claude/ready/treelight-3 = 5941004a8ef1679962d026cc5ab2230fc03356a3 (worktree HEAD 5941004a8ef1679962d026cc5ab2230fc03356a3)
+treelight-2 b945ee431b an ancestor: yes
+origin/master 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d, merge-base 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d
+nproc 4, node v22.24.0
+start 2026-12-30T15:18:45Z
+commands, from /workspace/wt-treelight-3-WN/flyDiy:
+  node --check src/viewer/trees.js && node --check src/viewer/render_world.js
+  rm -rf tools/.joincache && node tools/build.js
+  node tools/run_gates.js --no-build --jobs=1 --verbose --only=X   for X in COMMITHYGIENE TREES IMPHOLD FADES COVER GREENGRASS LAWN (each alone)
+  COVERGROW, COVERBLOCKS: HELD (HELD.txt)
+peak RSS: ps -o rss of the run_gates tree every 2 s (no /usr/bin/time on this box): the tree sum and the biggest process

@@ -1,0 +1,8 @@
+HELD by WORKER-6: COVERGROW and COVERBLOCKS (not run). Each has a verdict that depends on this machine's speed:
+  tools/_covergrow_check.js:166-169  pops(stage(), { v: 25, dt: 55, slow: 2, secs: 8 }) then ok(q.n > 1000 && q.pop <= 20,
+     '25 m/s, late: no plant of the cover/grass appears whole') - the rings plant under budgets of REAL ms (line 20: "the budgets
+     are real ms"; performance.now = real hrtime x slow, line 24), so how much is planted in time, and the pops, follow the CPU.
+  tools/_coverblocks_check.js:278-281  the same run (slow: 2, real ms budgets), row '7 25 m/s, late: no plant ... appears whole'.
+  (Their look-clock rows, 173/175 and 285+, are machine-free; the gates run whole, so both are held whole.)
+WHY: this worker's rules from the user refuse timing gates (a verdict that hangs on wall-clock time). A0: "hold only that line and
+  write its name". So no peak RSS or wall time for these two from this worker: they go to a timing worker.
