@@ -1,0 +1,4 @@
+JOB tsl-3 (* A0 REDS: tsl-3, after w8622p-WT, needed by 09:30Z; TOWNSLICE + extra.sh (two controls; run by run.sh itself as in tsl-1/2); alone); out claude/ci-results-tsl-3, ci/tsl-3-out/ (out.meta.txt is WORKER-5's)
+start 2026-12-30T07:42:22Z; RUNNING
+fresh detached worktree at 4dce9826d83108680a0be7961bba232ffbcf7481, HEAD ; from its root: bash ci/tsl-3/run.sh $PWD/ci/tsl-3-out; nothing committed by WORKER-5
+nproc 4; 15 GB, no swap; node v22.23.5; 1.03 1.25 1.33 load at start; alone (nothing beside it, as A0 asked: node pages up to 6 GB; TOWNSLICE times two children)
