@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 20:06Z
+# WORKER-2 status, 2026-12-30 20:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -36,7 +36,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **lzbase-B2**, started 11:04Z: lzbase-B2 HEAD 0c5865650acb573424219d23d0b17502cac6c90e start 2026-12-30T11:05:10Z; BUILD exit 0; DEBUG345 count 1; LAZY run_gates exit 1; GATE LAZY: FAIL (1)
 - **rudassist-1**, started 19:01Z: rudassist-1 HEAD c67420d4c94f81891250e33aed4a81f6c8247e32 node v22.23.5 nproc 4; CHECK src/core/39d_rudder_assist.js | exit 0; CHECK tools/_rudderassist_check.js | exit 0; CHECK src/viewer/input.js | exit 0; CHECK src/viewer/input_panel.js | exit 0; CHECK src/viewer/sim_host.js | exit 0; CHECK src/v
 - **rudassist-1e**, started 19:40Z: rudassist-1e HEAD dfa0fa8394ee6b1516c9dfba9ea034a60d275140 node v22.23.5 nproc 4; CHECK src/core/39d_rudder_assist.js | exit 0; CHECK tools/_rudderassist_check.js | exit 0; CHECK src/viewer/input.js | exit 0; CHECK src/viewer/input_panel.js | exit 0; CHECK src/viewer/sim_host.js | exit 0; CHECK src/
-- **pullprobe-1**, started 20:06Z: RUNNING pullprobe-1 20:06:28
+- **pullprobe-1**, started 20:06Z: pullprobe-1 HEAD 36d3243aa6bf94d0dc169c39e52ecfb5e64dc290 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; tools/flight_core.js (5495.7 KB), index.html (22564.6 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB)
+- **rudassist-1e-long**, started 20:11Z: rudassist-1e-long HEAD dfa0fa8394ee6b1516c9dfba9ea034a60d275140 start 2026-12-30T20:11:54Z; BUILD | exit 0
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1390,6 +1391,24 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 19:35 DONE Pilot rudassist-1 (c67420d4c): CHECK 10/10, build 0; GATE RUDDERASSIST: FAIL (13) in both the direct run and run_gates (no PASS line): all 12 LIGHT/FULL take-offs (Cub, Jodel, C172 x calm / 3 m/s across) over the off-the-line 6 m / 3 m or heading 5 deg limits, + row 3 THE FEET WIN (Cub LIGHT): the rudder moved 35.22 /s after the release; row 1 OFF IS TODAY ok. Pushed on claude/ci-results-pilot-rudassist-1. W2 IDLE
 - 19:40 A0: Pilot rudassist-1e (job dfa0fa839 on 689030dbe; 19c27d9b65 an ancestor: checked) STARTED, its ci/rudassist-1e/run.sh as committed (10 checks, build, the gate whole with RA_TRACE=1, no run_gates) -> claude/ci-results-pilot-rudassist-1e
 - 20:06 rudassist-1e (dfa0fa839): CHECK 10/10, build 0; GATE RUDDERASSIST NO VERDICT (cut: the job's timeout 1500, exit 124), stopped after row 2b, no row-3 trace; FAIL rows before the cut in the note. Extra queued after pullprobe: the gate with a 3600 s limit (out-rudassist-1e-long). pullprobe-1 running
+- 20:11 DONE Pilot pullprobe-1 (36d3243aa): CHECK 0, build 0, PROBE exit 0, wall 302 s; probe.txt + summary pushed on claude/ci-results-pilot-pullprobe-1. The END rows, word for word:
+    END C172 a as is: t 8.5 s, GROUND LOOP (heading 131 deg), heading 131.1 deg, worst yaw rate 26.7 deg/s
+    END C172 b swirl off: t 16.0 s, reached 25 m/s, heading 0.3 deg, worst yaw rate 0.0 deg/s
+    END C172 c torque reaction off: t 8.5 s, GROUND LOOP (heading 131 deg), heading 131.2 deg, worst yaw rate 26.7 deg/s
+    END C172 d P-factor off: t 8.5 s, GROUND LOOP (heading 131 deg), heading 131.0 deg, worst yaw rate 26.7 deg/s
+    END C172 e precession off: t 8.5 s, GROUND LOOP (heading 132 deg), heading 131.5 deg, worst yaw rate 27.2 deg/s
+    END C172 f all four off: t 16.0 s, reached 25 m/s, heading -0.2 deg, worst yaw rate 0.0 deg/s
+    END C172 g as is, throttle 50 %: t 16.0 s, GROUND LOOP (heading 123 deg), heading 123.3 deg, worst yaw rate 12.7 deg/s
+    END C172 h all four off, FLAT world: t 19.0 s, reached 25 m/s, heading -0.3 deg, worst yaw rate 0.0 deg/s
+    END Cub a as is: t 7.0 s, GROUND LOOP (heading 125 deg), heading 124.6 deg, worst yaw rate 57.9 deg/s
+    END Cub b swirl off: t 14.5 s, reached 25 m/s, heading -6.5 deg, worst yaw rate 1.3 deg/s
+    END Cub c torque reaction off: t 7.0 s, GROUND LOOP (heading 128 deg), heading 127.7 deg, worst yaw rate 59.0 deg/s
+    END Cub d P-factor off: t 7.0 s, GROUND LOOP (heading 124 deg), heading 123.9 deg, worst yaw rate 57.6 deg/s
+    END Cub e precession off: t 7.0 s, GROUND LOOP (heading 128 deg), heading 128.1 deg, worst yaw rate 59.5 deg/s
+    END Cub f all four off: t 14.5 s, reached 25 m/s, heading -0.0 deg, worst yaw rate 0.0 deg/s
+    END Cub g as is, throttle 50 %: t 15.0 s, GROUND LOOP (heading 141 deg), heading 141.4 deg, worst yaw rate 52.9 deg/s
+    END Cub h all four off, FLAT world: t 17.0 s, reached 25 m/s, heading -0.0 deg, worst yaw rate 0.0 deg/s
+  = with swirl ON every case loops (a, c, d, e, g); swirl off (b) or all off (f, h) runs straight to 25 m/s. Extra rudassist-1e-long (3600 s) STARTED 20:11
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
