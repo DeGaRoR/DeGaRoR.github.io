@@ -1,1 +1,2 @@
 swirlnew-1: ref claude/ready/swirlnew-1 = d66dfa1eb92e730fd71926013a37951b39ad4939; started 2026-12-30T20:22:02Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone
+HEAD d66dfa1eb92e730fd71926013a37951b39ad4939
