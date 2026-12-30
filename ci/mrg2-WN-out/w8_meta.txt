@@ -2,3 +2,4 @@ job mrg2-WN (from * A0 REDS: the 14:00 candidate dry merge, TERRAINMATCH then CO
 W8 start 2026-12-30T08:13:30Z; ref claude/ci/mrg2-1 7e92e6305212540862670d0d37df6b3128288498; HEAD 7e92e6305212540862670d0d37df6b3128288498; nproc 4; node v22.24.0
 cmd (repo root, a fresh shell): bash ci/mrg2/run.sh N "$PWD/out-mrg2-N" (list ci/mrg2/mrg2-WN.txt, exactly as committed); pushed as ci/mrg2-WN-out/ after every line; nothing under flyDiy/ committed
 W8 screen: neither gate file names a browser launcher or reads a clock
+W8 run.sh exit 0 at 2026-12-30T08:30:40Z
