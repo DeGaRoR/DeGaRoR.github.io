@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 22:24Z
+# WORKER-2 status, 2026-12-30 22:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -45,6 +45,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **yawgrow-1**, started 22:15Z: yawgrow-1 HEAD 2790f2dd4c6c009843cec93a09c756d1642cb330 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; ##### SUMMARY; DONE probe; DONE yawgrow-1
 - **spittrace-1**, started 22:17Z: spittrace-1 HEAD 3457d63f4e4e9ec34b94ca7ca1294261b990a176 node v22.23.5 nproc 4; CHECK src/core/30_solver.js | exit 0; CHECK ../ci/spittrace-1/probe.js | exit 0; BUILD | exit 0; PROBE | exit 0; ##### (A) SPITFIRE hands-off from the brakes, 6 s; ##### (B) CUB, the tail held down to 0.7 Vs; DONE spitt
 - **yawgrow-2**, started 22:21Z: yawgrow-2 HEAD 3cc266cbaaf94e7bfbeb4003ee13cef8da1ee8a3 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; ##### SUMMARY; DONE probe; DONE yawgrow-2
+- **spitnose-1**, started 22:24Z: spitnose-1 HEAD 52b5b125825809d8ce0714ded548d394a7a826c8 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; card: engine Rolls-Royce Merlin 66 1283 kW (1721 hp); prop Tstatic 14588 N; ##### (1) BY HAND (on the brakes, full power 2 s); ##### (2) FLOWN; DONE probe; DONE spitn
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1462,6 +1463,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     stock single (GEN_DEFAULT) | 20 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 4.18 s, -> 8 in 5.13 s (doubling 0.95 s); yaw rate doubles every 1.48 s (fit from 2 s)
   every other case holds (error ~1.2-2.7 deg after 10 s) or halves. W2 IDLE
 - 22:24 A0: Pilot spitnose-1 (52b5b1258 on d7c7bf641; 19c27d9b65 an ancestor: checked) STARTED
+- 22:26 DONE Pilot spitnose-1 (52b5b1258): CHECK 0, build 0, PROBE exit 0, wall 49 s; probe.txt + summary pushed on claude/ci-results-pilot-spitnose-1. (1) by hand: W d -14063 N m; 'thrust on the brakes 0 N' (T h 0, ratio 0.00) though the tail rises 68.8 deg on the brakes - the probe's thrust readout looks wrong, noted. (2) END rows:
+    END a  Engines harness, stick 0: 6 s, the tail's highest rise 66.4 deg = ON ITS NOSE, swing 130.4 deg
+    END b  harness, stick full back (ctl 1): 6 s, the tail's highest rise -0.1 deg, swing 1062.8 deg
+    END c  harness, stick back 0.35 (deMax): 6 s, the tail's highest rise 17.2 deg (tail up, past level), swing 1061.7 deg
+    END d  take-off power 1,175 hp, 3,357 kg, throttle over 2 s, stick full back: 6 s, the tail's highest rise -0.0 deg, swing 10.4 deg
+    END e  take-off power 1,175 hp, 3,357 kg, throttle over 2 s, stick 0: 6 s, the tail's highest rise 0.0 deg, swing 241.6 deg
+  W2 IDLE
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
