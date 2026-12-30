@@ -52,3 +52,11 @@ BOXCRAFT  PASS     0.1 s
 GATE PREMISES: PASS
 PREMISES  PASS    64.8 s
 == line 15 start 00:43:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+   line 15 exit 0 00:47:49
+GATE ROCKMAP: PASS
+ROCKMAP   PASS   270.9 s
+== line 16 start 00:47:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   line 16 exit 0 00:47:49
+GATE BOOT: PASS
+BOOT      PASS     0.0 s
+== line 17 start 00:47:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
