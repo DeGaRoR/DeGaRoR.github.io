@@ -1,1 +1,2 @@
 swirlnew-5 (WORKER-5) - ref claude/ready/swirlnew-5 = 14660022f1ca7de9bb174fa82653582059746ad5
+DROPPED (WORKER-5 22:32:27Z): no step ran. A0's swap came while its runner was pushing the command list (no tree made, no check, no build, no gate): swirlnew-6 (7e1a23bc62, which contains -5) runs in its place.
