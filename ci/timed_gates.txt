@@ -1,0 +1,114 @@
+TIMED GATES - read by [CLOUD] WORKER-9 for * A0 REDS, 2026-12-30T04:26:49Z. READ ONLY: nothing was run.
+ref claude/ci/c30tv-9x = cc9d827a8f4fbaae02c0501e266ce52813b0795c; flyDiy/tools/run_gates.js: 574 gate rows, every row's file scanned with its local modules (3 levels of require); every flagged line read by hand (section C).
+
+THE RULE (W9's): a gate is TIMED when one of its verdicts (a pass/fail row, a check, a fail line counted into its GATE line) compares a value measured on the REAL clock
+(performance.now / process.hrtime / Date.now, directly or through a helper or a module) against a limit, a window or another measured time (a ratio).
+NOT timed: a time that is only printed; a fake or virtual clock; a constant read as source text; a hang guard (a cap that only stops a stuck run, judging 'finished at all', not 'how fast').
+
+== A. TIMED: 38 gates (send these to the timing workers) ==
+ID | file:line (flyDiy/tools/) | the verdict | kind; clock
+ACCEPT | _accept_check.js:216 | ok(ms < 50, 'every static kind on six builds: N ms a pass') | speed; hrtime
+AFB0220 | _afb0220_check.js:307 | yes(tCompose < 60000, 'the island composes in N s in node with the part') | speed; Date.now
+AUDIO | audio/_audio_check.js:401, :408, :1152, :3255 | 'update() costs N ms a frame over its first 200 (budget 0.3)' / 'update() costs N ms a frame (budget 0.3)' / 'process() costs N ms a block with every layer (budget 0.5)' / 'update() with space.js costs N ms a frame (budget 0.3)' - each a fail line counted into GATE AUDIO | speed; performance.now (the file says 'THE TIME, on the real clock')
+AUDIOENG | audio/_engine_check.js:494; audio/_prop_check.js:412 | rows.push([ms < 1.0, 'N ms per 128-frame block (< 1.0)']); rows.push([tProp < 0.5 && tDrv < 0.3, 'prop N ms per 128-frame block (< 0.5)']) | speed; hrtime
+BENCHTIME | _benchtime_check.js:75, :76, :77 | tShake <= CEIL.shake (6000 ms), tDalt <= CEIL.dalt (1000 ms), tLoad <= CEIL.load (8000 ms) and <= max(2000, 2 x tShake) | speed; now() = wall
+BIOME | test_biome.js:133 | checks['surface perf<5us'] = us < 5 | speed; Date.now
+CLIMATE | test_climate.js:150, :287 | yes(R.ms < 6000, 'the raster built in N ms'); yes(us < 60, 'a full sample is N us here') | speed; wall
+CREWSEATS | _crewseats_check.js:176, :178 | row('9a', ... a.ms >= 380 && a.ms < 1500, 'a body that lands in 0.4 s: the copy waits for it'); row('9b', ... b.ms >= 2950 && b.ms < 4500, 'a body that never lands: the copy goes at the 3 s cap') | timer test: a real wait judged by a window; Date.now
+DMGCERT | _dmg_cert_check.js:211 | yes(c.cacheSame && c.cacheMs < 50, 'computed once per build (N ms in node ...)') | speed; Date.now (line 79)
+DMGCERTCOST | _dmg_certcost_check.js:138, :221, :252 | 'the second page load stamps from the store in N ms (< 50)' (dt < 50); 'page 2: read from the store and stamped in N ms (< 50)' (p2.ms < 50); check(r.ms <= B.s * 1000, '1. N s in node (ceiling ...)') | speed; performance.now / Date.now. NOTE: :221 is measured inside a Chromium page (require('playwright'), line 157): this gate also opens a browser
+DMGSCUFF | _dmg_scuff_check.js:239 | yes(r.placeUs < 3 && r.tick2000.worst < 25, 'the pass is cheap enough to budget (a place under 3 us, a 2000-place tick under 25 ms in node)') | speed
+DRIVE-TRIP | _drive_trip_check.js:236 | row('PERF', car_ms < 2.5 && drv_ms < 1 && dmax < 3000, 'a 60 Hz frame: the physics N ms ..., the driver N ms; setDest ...') | speed; hrtime
+DUST | _dust_check.js:379, :387 | yes(ts[15] < 3, 'the draw's sync with the shadow ...: median N ms (node)'); yes(dry.ms99 < 1.0, 'p99 under 1 ms a frame (node, this machine)') | speed; hrtime
+FLIGHTREC | _flightrec_check.js:453 | verdict(own < 20, '6 the recorder's own time: N us a frame over 100000 frames ... asserted < 20 us in node') | speed; performance.now (its other time rows use a fake clock: not timed)
+HYDRO | test_hydro.js:128 | checks['bake budget'] = W.hydro.bakeMs < 1500 | speed; Date.now in src/core/21_world_hydro.js:462
+HYDRODYN | _hydro_check.js:229 | verdict(water / dry <= 2.5, 'the water costs N x the dry step (bound 2.5)') | ratio of two wall times; hrtime (helper best(), line 216)
+LOOKS | _looks_check.js:86 | ok(ms < 1500, '2 the field is made in the scene's build time') | speed; Date.now
+MUDCOAT | _mudcoat_check.js:107 | yes(us < 1, 'E the law a frame under 1 us') | speed; hrtime
+MUDDEPOSIT | _muddeposit_check.js:96 | ok(st.msGrid < 600, 'NAME grid under 600 ms') | speed; performance.now in src/viewer/app.js:10142
+PAGERIG | _pagerig_check.js:158 | ok(m.r && /no frame drawn in 5 s/.test(m.r.miss) && Date.now() - t < 7000, '4j a frame never drawn: a MISS after 5 s, not a hang') | timer test on a fake page (node): a real 5 s wait judged under 7 s
+PAVEMENT | _pavement_check.js:452, :464, :1289/:1295 (+ the slicer rows that use them) | verdict(ms < 2000, '100 000 coverAt calls in N ms'); verdict(bestP <= bestF * 1.1, '... no dearer a call (best of 5 interleaved ...)'); the slicer law max <= BUD + worst + 0.25 on now()-timed slices | speed / ratio; wall
+PILOT | test_pilot.js:697 | check(... && dtq < 40, 'STOL: the gain rides the shakedown and the sheet (the first read N ms ...)') | speed; Date.now
+PREMISES | _premises_check.js:231, :529 | check(ms < 500 && isFinite(acc), '6 two hundred thousand terrainH calls under 500 ms'); check(Date.now() - t0 < 8000, '9c the built solve is under 8 s') | speed; wall
+PROGRAMS | _progid_check.js:317 | ok(nsChar < 12 && S.resolves <= 4, '6g the registry's own cost: ... N ns a char') | speed; hrtime (line 315)
+RETRACT | _retract_check.js:350 | check(F.f.ms < 300, 'the fit is quick enough for a slider') | speed; performance.now in _cage_gear.js foldFit (real clock under _scene_headless.js:165)
+ROCKMAP | _rockmap_check.js:95 | ok(live > 500 && mean <= 1.5 && inst <= 80000, '5 THE COST ...: the mean plan of a live cell <= 1.5 ms ...') | speed; performance.now
+ROLLANIM | _rollanim_check.js:655 | check(us < 200, 'a hooked frame costs N us (bound 200)') | speed; hrtime
+ROLLSND | _rollsnd_check.js:378 | if (!(ms < 0.3)) F.push('SPACE: a shot frame of the space costs N ms (bound 0.3)') | speed; hrtime
+SETTLE | test_settle.js:122 | checks['bake budget'] = RN.bakeMs < 700 | speed; Date.now in src/core/23_world_settle.js:376
+SINKVIS | _sinkvis_check.js:98 | yes(us < 5, 'F the frame's work under 5 us') | speed; hrtime
+SNOWMUDFX | _snowmud_fx_check.js:111 | yes(c.p99 < 1.0 && ..., 'E the cost on K: the frame's simulation p99 under 1 ms (node)') | speed; hrtime
+SOILWET | _soilwet_check.js:116, :117 | yes(per < 0.01, 'a frame's call under 10 us'); yes(win < 60, 'a cold hour under 60 ms') | speed
+TESTFIELD | _testfield_check.js:134 | check(msF < 100, 'the test field is made in < 100 ms') | speed; Date.now
+TOW | _tow_check.js:206 | row('PERF', b < a * 1.5 + 0.3, 'the glider's frame N ms without the line, N ms with it') | ratio of wall times
+TRAILER | _trailer_check.js:175, :208 | row('PERF', a < b * 1.5 + 0.5 && tr < 0.05, 'the floatplane's frame ...'); ms < 600 (Date.now, the trailer model's build) inside row('MODEL', ok ...) | speed / ratio; hrtime, Date.now
+WATERDAMP | _waterdamp_check.js:108 | verdict(W.msSink <= 2 * fl.msFloat, 'NAME: no runaway cost - the median frame sinking N ms within 2 x the floating ditch's N ms') | ratio of wall times; performance.now
+WINCH | _winch_check.js:146 | row('PERF', b < a * 1.5 + 0.3, 'the glider's frame N ms without the line, N ms with it') | ratio of wall times; hrtime
+WORLD | test_world.js:209 | checks['perf terrainH<2.5us'] = ms < 2500 | speed; Date.now
+
+== B. NOT TIMED although they measure or print times ==
+-- B1. read by hand (why not timed) --
+ARMLOAD, SIMWORKER-PAGE, TAXICLEAR, DMGWIND: times printed only (read for c30tv-W9n)
+DMGINTEGRITY: the break cost (us) is printed in a REPORT line, no verdict on it
+INSTANT: wall and row times printed; its verdict counts differences, captures and poses
+IMPHOLD: fixed ms constants, no measured time
+GARAGEFIRST, BENCH, PATCHBOUNDS, WATER (the SEEN_FRESH rows): a time constant or clock call read as SOURCE TEXT (regex on the code), nothing measured
+PREMCOOK, STORESPOT, PHONETRIP, MUDFLY, POD, SOFTGROUND, DMGPOD, CARDCORPUS, NAMES, ENGUNITS-SELFTEST: times printed only (read for c30tv-W9x)
+MISSIONS, TABBACK, UPDATE, GAMEPREM: the clock appears only in a self-test's planted sabotage string
+NEWPLANE, NEWPLANE-BUILDS: Date.now only in a busy-wait helper that makes a slow step; nothing judged by the clock
+WATER: its calmField ms printed; its poll test moves pollT back 5 s to stage a gap (no clock judged)
+SIMWORKER: latency and pose-age percentiles printed only; LOG.late is a count
+HOUSEWORKER: step wall / waited times printed only
+COMPSTEPS: the inline step ms reported only
+DMGSKINGPU: S.ms.* accumulated and printed; no verdict compares them
+GROUNDCEIL: ms printed beside each row; the verdicts judge ground-read counts
+DMGLOOK: planMs judged only isFinite
+DMGMEMBERS: x.ms > 0 (it ran at all), not a limit
+EDITFASTEQ: seconds printed only
+-- B2. a fake or virtual clock --
+WORLDRENDER: performance.now = () => vt (a virtual clock): its 'ms a frame' budget rows are virtual
+BOOT: adv(3000): a fake clock
+MIRROWN: performance.now = () => clock (line 9): a fake clock
+PACE: drive() steps its own clock: simS vs wallS are both virtual
+BOOTLIFT: settle.ms < bound.ms are page times; tools/_page_node.js:265/408/409 makes performance.now and Date a virtual page clock
+every gate on tools/_page_node.js: page-side times run on the virtual page clock (as BOOTLIFT)
+-- B3. hang guards only --
+FETCHQUIET: an 8-min deadline that marks HUNG (a hang guard)
+FLYTANK: HANG_MS throws HUNG
+BOOTSTALL: wall-clock wait loops (until held / until end); the verdicts judge the notice and the boot
+FLIGHTSCRIPT, TUTORFLY, TUTORWALK: tools/flight_script.js: the slot / wall caps stop a stuck step (cap x 3 + 120 s); its other caps are sim time
+the 70 gates on tools/_page_node.js: its drain stops after maxMs with an error (a hang guard); waitedMs / maxWaitMs are judged by no gate
+PHONETAP, HBPHONE and the other remote_chrome.js gates: their waits and lock caps are hang guards (and these gates open a browser anyway)
+-- B4. a clock in the gate's own file, no verdict compares a clock-derived value (by the scan; each flagged line read by hand; not read top to bottom): 135 gates --
+ALTIPORT ANIMALS ANIMOTION APHONEST ASSETS BENCHTORN BIPLANE BOOMBOX BOXCRAFT CANDIDATES CARDFUZZ CESSNAVREF
+CITYCOOK CITYHOST CLIP CLOUD CLOUDSOFT COCKPITCTL COVER COVERBLOCKS COVERGROW CREWLOAD DEPOSITCOST DERIVED
+DESTTO DMGCLUSTERS DMGCOMPOSITE DMGDETERMINISM DMGDRIVE DMGFABRIC DMGFLOATTO DMGFPS DMGGEAR DMGGLASS DMGHULL DMGNOSE
+DMGOCCUPANT DMGPAGEW DMGPLOUGH DMGSCAR DMGSETTLE DMGSKIN DMGWALL DMGWRECK ENGUNITS EVENWAIT FINALCLEAR FITMANUAL
+FLATPOST FLOATDUP FRAMECOST FREIGHT GFXLOOK GLLOSS GROUNDLIB HBCLEAR HBENDS HEADING HITBOX HUDQUIET
+IDLELAYOUT IMPSHARE KITHOST KTX2 LABEND LAZY LINEUP MAPBAKE MATLIB METKIT MISSIONFEAS MONOWHEEL
+MUDLADDER NACLAG NOCONES OBSTACLE OBSTARM OPENORDER PAGEPIN PANELGEAR PANELRULES PARKED PATCHWORKER PAVEXACT
+PBLUR PHONEBENCH PHYSPAGES PILOTCANFLY PILOTPAGE PILOTS PODEDITOR POSEBACK POSTFX PREMRASTER PROFILE REALBAND
+RESTCAREFUL ROADLOD ROUGHWHEEL ROUNDTRIP ROUTE RWYTREES SCENEDETAIL SCENERYED SHEETWORKER SHOULDER SIMWORKER-EDGES SIMWORKER-PLACE
+SKISARDENT SNOWFLY SPECFIX SPLAT STAGES STEERNEW STOL STRIPINC STRIPSURF STRIPWORKER SUNHZ TAILWHEEL
+TAKEOFF TOUR TOWNKIT TREECRASH TREEHIT TREESHEETS UISMOKE UISMOKE-PHONE UISMOKE-PHONEFLY VEHICLE WAKELOCK WEATHERPLAN
+WHEELSIZE WS109 XRAYLATE
+-- B5. a clock only in a shared module (_scene_headless, _page_node, island_node, _bake_joined, _treecrash_lib, pilot_trace ...), none compared by the gate (by the scan): 130 gates --
+AIDS ASSETBUDGET BATTPLACE BEAMSIMD BLDLIGHT BOATLAB BRAKEDRAW BUGBATCH CABINFAR CABINFIRST CARS CLOCKBAKE
+CONTACT COOKRETRY COOL COVERBOOT COVERIDLE CTXRESTORE DASH DESIGNCHECK DESIGNSIM DMGCRASHUI DMGDAMP DMGFALL
+DMGHEAL DMGINST DMGNOSEOVER DMGTYRE DMGUPLOAD DRAFTING DRAG DRAGPAUSE DRYHULL ENGHEADS ENGHEADS-PAGE ENGINELESS
+ENGN ENGTORQUE FENCES FIN FLIGHTQ FLOATBITS FLOATCG FLOATKIT FLYPOSE FMIST GARAGEIDS GARAGERES
+GARAGEVIEW GAUGECULL GE GEARFALL GEOPARITY GLARESEAT GLIDE GPSFACE GRASSSIDES HANDLE HINGE HONESTY
+HOUSE HUB INSTANTREL INTERIORCUT LAKEBED LEAVES LIGHTWING LINKFLEX LIVERYFRAME LOADS MICRO MIXLEAD
+NACELLE NOSELEG ONEWAYLAND PARKING PETRELTRIM PHONEFX PILLAR PLAN POSEHIDDEN POSETOL PROPCLEAR PROPS
+QSPARITY RADIALDIV RECDIVERGE RODROW ROOMMERGE RWYKIT RWYLIGHTS SAILPLANE SCENERY SEATCULL SHEDSHADOW SIMDIVERGE
+SIMWORKER-FLOAT SIMWORKER-START SITE SKIP-AMPHIB SKIS SKISEL SKISFLY SLOPE SNAPSAME SOAR SPAWNSEAT STABILATOR
+STANDYIELD STICKERFIT TAILSKIN TANKMOUNT TERRAINMATCH TOTEM TREES TREEWALK TURNPAD TUTORLOCK ULTRALIGHT UNIFY
+WALKSKIP WATERRAMP WATERTANK WEIGHT WETFX-PAGE WILGAGEAR WINGFLEX WINGROWS WS087 ZONES
+
+== C. HOW (and its limits) ==
+A scan of every gate's files: the values that come from a clock DIFFERENCE (or a helper / module field that returns one) were followed through plain arithmetic,
+and every verdict line that compares one, or whose text carries a time unit (N ms / us) beside a comparison, was listed: about 200 lines, each read by hand
+with its source traced (the clock real or fake, the value measured or a constant, the line a verdict or a guard). The scan was checked against the 13 timed gates
+found by hand before (all caught) and widened twice when it missed one (HYDRODYN's helper, PROGRAMS' Math.min).
+Limits: a time judged far from where it is measured (passed through several calls or objects) can slip the scan; B4 and B5 are scan results, not line-by-line reads.
+Browser gates were not surveyed here (only noted where met: DMGCERTCOST's page 2, the remote_chrome.js gates). PILOTSTEP is not a run_gates row (it was a stepcost job row).
