@@ -2,3 +2,4 @@ WORKER-10 01:35:15Z 30 Dec: tgp-1's node process alive: yes (11409, on side B, 0
 WORKER-10 02:00:13Z 30 Dec: tgp-1's node process alive: yes (11409, on side B, 01:35:50 elapsed, 7615 MB resident, 101 % of one core); sides done so far: 
 WORKER-10 02:29:47Z 30 Dec: tgp-1's node process alive: yes (11409, on side B, 02:05:24 elapsed, 7641 MB resident, 101 % of one core); sides done so far: 
 WORKER-10 02:54:20Z 30 Dec: tgp-1's node process alive: yes (11409, on side B, 02:29:57 elapsed, 7642 MB resident, 101 % of one core); sides done so far: 
+WORKER-10 03:10:53Z 30 Dec: tgp-1's node process alive: yes (20684, on side A, 07:11 elapsed, 7514 MB resident, 101 % of one core); sides done so far: == side B (9559 s)
