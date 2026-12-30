@@ -1,0 +1,510 @@
+[run_gates] 0/12 jobs done · running AFB0220 30 s, LIGHTWING 30 s
+[run_gates] 0/12 jobs done · running AFB0220 60 s, LIGHTWING 60 s
+[run_gates] 0/12 jobs done · running AFB0220 90 s, LIGHTWING 90 s
+[run_gates] 0/12 jobs done · running AFB0220 120 s, LIGHTWING 120 s
+[run_gates] 0/12 jobs done · running AFB0220 150 s, LIGHTWING 150 s
+[run_gates] 0/12 jobs done · running AFB0220 180 s, LIGHTWING 180 s
+[run_gates] 0/12 jobs done · running AFB0220 210 s, LIGHTWING 210 s
+[run_gates] 0/12 jobs done · running AFB0220 240 s, LIGHTWING 240 s
+[run_gates] 0/12 jobs done · running AFB0220 270 s, LIGHTWING 270 s
+[run_gates] 0/12 jobs done · running AFB0220 300 s, LIGHTWING 300 s
+[run_gates] 0/12 jobs done · running AFB0220 330 s, LIGHTWING 330 s
+[run_gates] 0/12 jobs done · running AFB0220 360 s, LIGHTWING 360 s
+[run_gates] 0/12 jobs done · running AFB0220 390 s, LIGHTWING 390 s
+[run_gates] 1/12 jobs done · running AFB0220 420 s, BOATLAB 21 s
+[run_gates] 1/12 jobs done · running AFB0220 450 s, BOATLAB 51 s
+[run_gates] 2/12 jobs done · running BOATLAB 81 s, LINEUP 24 s
+[run_gates] 2/12 jobs done · running BOATLAB 111 s, LINEUP 54 s
+[run_gates] 2/12 jobs done · running BOATLAB 142 s, LINEUP 84 s
+[run_gates] 2/12 jobs done · running BOATLAB 172 s, LINEUP 114 s
+[run_gates] 2/12 jobs done · running BOATLAB 202 s, LINEUP 144 s
+[run_gates] 2/12 jobs done · running BOATLAB 232 s, LINEUP 174 s
+[run_gates] 2/12 jobs done · running BOATLAB 262 s, LINEUP 204 s
+[run_gates] 2/12 jobs done · running BOATLAB 292 s, LINEUP 234 s
+[run_gates] 2/12 jobs done · running BOATLAB 322 s, LINEUP 264 s
+[run_gates] 2/12 jobs done · running BOATLAB 352 s, LINEUP 294 s
+[run_gates] 2/12 jobs done · running BOATLAB 382 s, LINEUP 324 s
+[run_gates] 3/12 jobs done · running LINEUP 354 s, TERRAINMATCH 7 s
+[run_gates] 4/12 jobs done · running LINEUP 384 s, HYDROTRIM 23 s
+[run_gates] 4/12 jobs done · running LINEUP 414 s, HYDROTRIM 54 s
+=== LINEUP ===
+FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>@lbl0a>@lbl0b>@lbl0c>@lbd0>@lbhold0 | calm 0.0 m/s, taxi 404 m
+GATE LINEUP: FAIL (1)
+(exit code 1)
+[run_gates] 5/12 jobs done · running HYDROTRIM 84 s, TRAILER 30 s
+[run_gates] 5/12 jobs done · running HYDROTRIM 114 s, TRAILER 60 s
+[run_gates] 5/12 jobs done · running HYDROTRIM 144 s, TRAILER 90 s
+[run_gates] 6/12 jobs done · running TRAILER 120 s, PHYSPAGES 5 s
+[run_gates] 6/12 jobs done · running TRAILER 150 s, PHYSPAGES 35 s
+[run_gates] 6/12 jobs done · running TRAILER 180 s, PHYSPAGES 65 s
+[run_gates] 6/12 jobs done · running TRAILER 210 s, PHYSPAGES 95 s
+[run_gates] 6/12 jobs done · running TRAILER 240 s, PHYSPAGES 125 s
+[run_gates] 6/12 jobs done · running TRAILER 270 s, PHYSPAGES 155 s
+[run_gates] 6/12 jobs done · running TRAILER 300 s, PHYSPAGES 185 s
+[run_gates] 6/12 jobs done · running TRAILER 330 s, PHYSPAGES 215 s
+[run_gates] 7/12 jobs done · running TRAILER 360 s, VILLAGE 5 s
+[run_gates] 7/12 jobs done · running TRAILER 390 s, VILLAGE 35 s
+[run_gates] 7/12 jobs done · running TRAILER 420 s, VILLAGE 65 s
+[run_gates] 8/12 jobs done · running VILLAGE 95 s, ONEWAYLAND 30 s
+[run_gates] 8/12 jobs done · running VILLAGE 125 s, ONEWAYLAND 60 s
+[run_gates] 8/12 jobs done · running VILLAGE 155 s, ONEWAYLAND 90 s
+[run_gates] 9/12 jobs done · running ONEWAYLAND 120 s, LIVERYSET 20 s
+=== ONEWAYLAND ===
+4680 of 4680 land the named way
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
+  180 of 180 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+=== LIGHTWING ===
+A. THE ROW AND THE TILE
+  ok   A the Wing structure tile's 9th option (wgCons 8) writes 'dtube'; the row is built for 250 kg, carbon's phys, no floor
+B. LIGHT
+  ok   B the Archaeopteryx's wing 44.99 kg moulded -> 31.17 kg D-tube, its empty 97.13 -> 81.14 kg; its gauge 0.94 under its cap 1.14
+C. CERTIFIED WHERE IT BELONGS
+  ok   C the Archaeopteryx (W0 166 kg) on its D-tube wing holds the ultimate: BROKE AT 6.21 g (moulded: BROKE AT 6.12 g)
+D. IT BREAKS ON HEAVIER AEROPLANES
+  ok   D cub (W0 494 kg) on the D-tube wing (30.25 kg): BROKE AT 4.92 g, at wing0R:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D c172 (W0 779 kg) on the D-tube wing (30.92 kg): BROKE AT 2.73 g, at wing0L:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D caravan (W0 1631 kg) on the D-tube wing (44.68 kg): BROKE AT 1.09 g, at wing0R:strut - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D the heavier the sooner: archaeopteryx 6.21 g, cub 4.92 g, c172 2.73 g, caravan 1.09 g
+E. SOFTER
+  ok   E on the C172 its wing springs average 3500 kN/m against the moulded carbon's 6448 (x0.54)
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+=== TRAILER ===
+ok   FIT      the floatplane (510 kg) at rest on its trailer: 4 pads on 2 float keels (fore and aft of the step, 0.87 m out), the cradle 6 deg nose-up; the bunks carry 100 % of the weight, give 2.6 cm; the ball 894 N down (9.8 % of the train behind it); the nose 2.02 m behind the ball; the latch shut
+ok   FLOATS   the floatplane down 13/31 behind the Conquer (to 101 km/h, 1.6 VRot): the latch open 10.5 s on at 23.3 m/s (1.33 VRot), 138 m down the runway - the wing carries it (the cradle 10 % of the weight); off the bunks 13.4 s; 223 m up at 48 s; the car stopped 393 m down the runway (of 2245), on it (0 samples off), the ball 1.46 kN at most
+ok   HULL     the classic-V flying boat (904 kg, a pylon O-540): 2 keel pads (rollers), 4 chine pads (bunks); the latch open 12.3 s on at 26.8 m/s (1.11 VRot), 182 m down; off the bunks 16.1 s, 228 m up; the car stopped 504 m down the runway (0 samples off)
+ok   HOLD     the floatplane at idle, the car at 54 km/h (under its 1.05 VRot): the run abandoned 28 s on - no lift-off 20 s at 54 km/h: stopping with the plane on its bunks; the latch shut; the keel -0.1 cm over its bunks at most; at the end the car at -0.00 m/s, the bunks carrying 100 %
+ok   JOINED   the floatplane as the game loads it (the garage's chain), 3 s on its bunks: 0 members broken, the bunks carry 100 %, give 3.1 cm
+ok   AUTOPILOT the floatplane launched by the autopilot: the launch's hands to 17.9 s, 20 m up, then the pilot: CLIMB -> ENROUTE, 353 m up 90 s on; it plans its landing on water (Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead)
+FAIL PERF     the floatplane's frame 8.798 ms on the runway, 15.858 ms on its trailer (the cradle: 4 pads a substep, their impulses); the trailer's pose and loads 19.1 us a frame; the car 0.1 ms (GATE DRIVE-TRIP); the run's 0.436 ms car + trailer
+ok   MODEL    the trailer's model (three.js r186 in node) - floats: 37112 triangles, 15 draw calls (10 materials + the wheels instanced x5), 5.30 x 2.58 m, built in 502 ms, no point inside a tyre; hull: 37632 triangles, 16 draw calls (11 materials + the wheels instanced x5), 5.30 x 2.20 m, built in 285 ms, no point inside a tyre; the car's ball mount 4 parts; THE SURFACES: UV0 + UV1 on every mesh yes, the AO atlas 512 x 512 (1562 charts, 30449 texels x 24 rays, baked in 4206 ms in node), mean 0.69, the faces looking up 0.71 vs down 0.64; the 4 bunks' tops on 4 different boards of the deckwood set; THE CAR DECK (the roadster's): ramps up: 44008 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 136 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); ramps down: 44072 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 134 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); THE WEATHERING: 16 / 16 materials patched (the planes' grunge sheet, the program 'trl-wx'), the macros age 0.45 mud 0.35 rain 0.40 (one shared write), the wood at 0.7 x its saturation
+ok   PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, chooser; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 43 places, its four own, no runway end, the village reaches the town, a given car driven: yes, a loop the harbour front > the town hall > the harbour front: back in 2.4 min; trailer.js, trailer_model.js lazy
+GATE TRAILER: FAIL
+(exit code 1)
+[run_gates] 10/12 jobs done · running LIVERYSET 50 s, TREEHIT 1 s
+[run_gates] 10/12 jobs done · running LIVERYSET 80 s, TREEHIT 31 s
+[run_gates] 10/12 jobs done · running LIVERYSET 110 s, TREEHIT 61 s
+[run_gates] 11/12 jobs done · running TREEHIT 91 s
+[run_gates] 11/12 jobs done · running TREEHIT 121 s
+[run_gates] 11/12 jobs done · running TREEHIT 151 s
+[run_gates] 11/12 jobs done · running TREEHIT 181 s
+[run_gates] 11/12 jobs done · running TREEHIT 211 s
+[run_gates] 11/12 jobs done · running TREEHIT 241 s
+[run_gates] 11/12 jobs done · running TREEHIT 271 s
+[run_gates] 11/12 jobs done · running TREEHIT 302 s
+[run_gates] 11/12 jobs done · running TREEHIT 332 s
+[run_gates] 11/12 jobs done · running TREEHIT 362 s
+[run_gates] 11/12 jobs done · running TREEHIT 392 s
+[run_gates] 11/12 jobs done · running TREEHIT 422 s
+[run_gates] 11/12 jobs done · running TREEHIT 452 s
+=== TREEHIT ===
+1. the island's collidable woodland
+  ok   Jolene composes in node
+  ok   trees rooted over the analytic treeline (165 m) are collidable: 5417 of 24636
+  ok   every collidable tree stands on the tree map's TREE class (0 off it)
+  ok   HOME stands over 24 m (31.7 m): the case the old altitude gate missed
+2. the solver meets a trunk at any elevation
+  ok   the three runs finite and rolling (8.5 m/s at the most)
+  ok   with no tree the aeroplane rolls through the place (83.4 m)
+  ok   at 0 m the trunk stops it (the CG got to 58.3 m of 60)
+  ok   at 300 m the trunk stops it too (58.3 m of 60) - the altitude gate is gone
+  ok   with the woodland cylinders off (world.woodSolid false: the game page and its worker) the same tree is not met (83.4 m)
+3. the trunk rule, the bins, the worker's world
+  ok   a 15 m realistic fir (crown 0.28 H): r 0.3 m, the trunk to 10.05 m
+  ok   a 25 m maple (crown 0.45 H): r 0.5 m, the trunk splits at 12.5 m
+  ok   20 000 points (half beside a trunk) against the brute force: 0 differ; 3400 trunks in 2 sets, the island-wide set on 64 m cells
+  ok   a set dropped goes whole (400 left)
+  ok   the worker's world takes the page's tset / tdrop (3000 trunks, version 1)
+  ok   and its tclear
+  ok   the worker world takes wsolid (woodSolid false); a world no viewer stands on keeps its cylinders
+4. a flight into a forest-fill trunk
+  ok   the fill's rule, a 15 m fir: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the fill's rule, a 15 m fir: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the fill's rule, a 15 m fir: flown at it (4 m AGL, 30 m/s): 23825 beam contacts, 18.3 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+5. the census: every tree drawn within 1 km of the aeroplane on HOME's stand (the page in node)
+  ok   the page booted and rolled out (349 s)
+       kind       drawn   collidable now   before
+       fill       44390            44390        3
+       wood           0                0        0
+       prem          30               30        0
+  ok   every fill tree drawn is collidable (44390 of 44390; before: 3)
+  ok   every woodland tree drawn - its neighbours and the placed ones too - is collidable (0 of 0; before: 0)
+  ok   every premises tree drawn is collidable (30 of 30; before: 0)
+  ok   the world holds 163540 trunks in 376 sets (20 fill chunk parts round the aeroplane, the premises)
+  ok   no woodland cylinder collides unseen (112 physics seeds within 1000 m, woodSolid false, 0 woodland trees drawn)
+  ok   no page error
+       the page's fill trunk nearest the stand (59 m): r 0.30 m, 3.7 m long
+  ok   a fill trunk of 8 m or more round the stand
+       the nearest of 8 m or more (76 m): r 0.30 m, 8.0 m long
+  ok   the page's own fill trunk: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the page's own fill trunk: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the page's own 8.0 m fill trunk: flown at it (4 m AGL, 30 m/s): 23825 beam contacts, 18.3 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+  30/30 checks
+GATE TREEHIT: PASS
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 8 rows (8 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 40 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 40 (want 0)
+  ok   /flyDiy/index.html: 8 boat lab rows of 52 (want 8)
+  ok   /flyDiy/dev.html (dev): 8 boat lab rows of 124 (want 8)
+card aftBlade
+  ok   aftBlade: B1 loads, joins, 0 error lines
+  ok   aftBlade: B2 the joined spec is finite
+  ok   aftBlade: B2 built, 137 finite nodes, 775 kg
+  ok   aftBlade: B3 upright (up axis 1.00)
+  ok   aftBlade: B3 the water carries it (lift/weight 1.002)
+  ok   aftBlade: B3 deck 0.40 m over the water, roll 2.3 deg
+  ok   aftBlade: B3 the propellers stay dry
+card seawind
+  ok   seawind: B1 loads, joins, 0 error lines
+  ok   seawind: B2 the joined spec is finite
+  ok   seawind: B2 built, 144 finite nodes, 841 kg
+  ok   seawind: B3 upright (up axis 1.00)
+  ok   seawind: B3 the water carries it (lift/weight 1.004)
+  ok   seawind: B3 deck 0.49 m over the water, roll 2.7 deg
+  ok   seawind: B3 the propellers stay dry
+card pylonTractor
+  ok   pylonTractor: B1 loads, joins, 0 error lines
+  ok   pylonTractor: B2 the joined spec is finite
+  ok   pylonTractor: B2 built, 133 finite nodes, 904 kg
+  ok   pylonTractor: B3 upright (up axis 1.00)
+  ok   pylonTractor: B3 the water carries it (lift/weight 0.998)
+  ok   pylonTractor: B3 deck 0.31 m over the water, roll 2.5 deg
+  ok   pylonTractor: B3 the propellers stay dry
+card be103
+  ok   be103: B1 loads, joins, 0 error lines
+  ok   be103: B2 the joined spec is finite
+  ok   be103: B2 built, 142 finite nodes, 1010 kg
+  ok   be103: B3 upright (up axis 1.00)
+  ok   be103: B3 the water carries it (lift/weight 1.000)
+  ok   be103: B3 deck 0.58 m over the water, roll 0.0 deg
+  ok   be103: B3 the propellers stay dry
+card tandem
+  ok   tandem: B1 loads, joins, 0 error lines
+  ok   tandem: B2 the joined spec is finite
+  ok   tandem: B2 built, 136 finite nodes, 842 kg
+  ok   tandem: B3 upright (up axis 1.00)
+  ok   tandem: B3 the water carries it (lift/weight 0.998)
+  ok   tandem: B3 deck 0.32 m over the water, roll 0.4 deg
+  ok   tandem: B3 the propellers stay dry
+card rodBoat
+  ok   rodBoat: B1 loads, joins, 0 error lines
+  ok   rodBoat: B2 the joined spec is finite
+  ok   rodBoat: B2 built, 133 finite nodes, 750 kg
+  ok   rodBoat: B3 upright (up axis 1.00)
+  ok   rodBoat: B3 the water carries it (lift/weight 1.001)
+  ok   rodBoat: B3 deck 0.41 m over the water, roll 0.5 deg
+  ok   rodBoat: B3 the propellers stay dry
+card twoStep
+  ok   twoStep: B1 loads, joins, 0 error lines
+  ok   twoStep: B2 the joined spec is finite
+  ok   twoStep: B2 built, 133 finite nodes, 902 kg
+  ok   twoStep: B3 upright (up axis 1.00)
+  ok   twoStep: B3 the water carries it (lift/weight 0.997)
+  ok   twoStep: B3 deck 0.36 m over the water, roll 2.4 deg
+  ok   twoStep: B3 the propellers stay dry
+card fourBare
+  ok   fourBare: B1 loads, joins, 0 error lines
+  ok   fourBare: B2 the joined spec is finite
+  ok   fourBare: B2 built, 142 finite nodes, 996 kg
+  ok   fourBare: B3 upright (up axis 1.00)
+  ok   fourBare: B3 the water carries it (lift/weight 1.001)
+  ok   fourBare: B3 deck 0.28 m over the water, roll 0.6 deg
+  ok   fourBare: B3 the propellers stay dry
+  ok   aftBlade: B4 the drawn keel -0.0 cm from the keel the water floats (median of 53 stations, p10 -1.9, p90 +56.8; within 3 cm)
+  ok   seawind: B4 the drawn keel +5.0 cm from the keel the water floats (median of 55 stations, p10 +3.7, p90 +77.5; OPEN WS-502, held within 8 cm: the drawn keel stands ~6 cm over the floated keel (master +64.6 cm): the join calibrates on its own frame, 7.4 kg lighter than the game def, its CG 5 cm aft and 5 cm up - WS-504)
+  ok   pylonTractor: B4 the drawn keel +0.3 cm from the keel the water floats (median of 60 stations, p10 -0.3, p90 +71.9; within 3 cm)
+  ok   be103: B4 the drawn keel +0.1 cm from the keel the water floats (median of 53 stations, p10 -1.0, p90 +45.9; within 3 cm)
+  ok   tandem: B4 the drawn keel +0.0 cm from the keel the water floats (median of 53 stations, p10 -0.6, p90 +46.4; within 3 cm)
+  ok   rodBoat: B4 the drawn keel -0.0 cm from the keel the water floats (median of 38 stations, p10 -1.0, p90 +6.8; within 3 cm)
+  ok   twoStep: B4 the drawn keel +0.0 cm from the keel the water floats (median of 55 stations, p10 -2.8, p90 +81.1; within 3 cm)
+  ok   fourBare: B4 the drawn keel +0.2 cm from the keel the water floats (median of 56 stations, p10 -0.5, p90 +65.0; within 3 cm)
+  ok   superpetrel_V4_2: B4 the drawn keel -0.0 cm from the keel the water floats (median of 36 stations, p10 -1.0, p90 +101.2; within 3 cm)
+BOATLAB: 81 ok, 0 failed
+GATE BOATLAB: PASS
+=== TERRAINMATCH ===
+ok   the bounds: East Point's over-runs as they were are red, and 40 mm on another strip is red
+[stderr]
+<anonymous_script>:12
+    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }
+           ^
+
+ReferenceError: o is not defined
+    at nearRunway (eval at <anonymous> (/workspace/c30/flyDiy/tools/ground_drawn.js:77:36), <anonymous>:12:12)
+    at Object.<anonymous> (/workspace/c30/flyDiy/tools/ground_drawn.js:112:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at /workspace/c30/flyDiy/tools/terrain_match.js:35:76
+
+Node.js v22.23.5
+node:child_process:955
+    throw err;
+    ^
+
+Error: Command failed: /opt/node22/bin/node /workspace/c30/flyDiy/tools/terrain_match.js --preset gamer --brief --json /tmp/terrainmatch-1pzpkw/tm_gamer.json
+<anonymous_script>:12
+    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }
+           ^
+
+ReferenceError: o is not defined
+    at nearRunway (eval at <anonymous> (/workspace/c30/flyDiy/tools/ground_drawn.js:77:36), <anonymous>:12:12)
+    at Object.<anonymous> (/workspace/c30/flyDiy/tools/ground_drawn.js:112:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at /workspace/c30/flyDiy/tools/terrain_match.js:35:76
+
+Node.js v22.23.5
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at node (/workspace/c30/flyDiy/tools/_terrainmatch_check.js:35:28)
+    at Object.<anonymous> (/workspace/c30/flyDiy/tools/_terrainmatch_check.js:77:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    '<anonymous_script>:12\n' +
+      '    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }\n' +
+      '           ^\n' +
+      '\n' +
+      'ReferenceError: o is not defined\n' +
+      '    at nearRunway (eval at <anonymous> (/workspace/c30/flyDiy/tools/ground_drawn.js:77:36), <anonymous>:12:12)\n' +
+      '    at Object.<anonymous> (/workspace/c30/flyDiy/tools/ground_drawn.js:112:77)\n' +
+      '    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n' +
+      '    at Object..js (node:internal/modules/cjs/loader:1913:10)\n' +
+      '    at Module.load (node:internal/modules/cjs/loader:1505:32)\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1309:12)\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n' +
+      '    at Module.require (node:internal/modules/cjs/loader:1527:12)\n' +
+      '    at require (node:internal/modules/helpers:147:16)\n' +
+      '    at /workspace/c30/flyDiy/tools/terrain_match.js:35:76\n' +
+      '\n' +
+      'Node.js v22.23.5\n'
+  ],
+  pid: 5249,
+  stdout: '',
+  stderr: '<anonymous_script>:12\n' +
+    '    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }\n' +
+    '           ^\n' +
+    '\n' +
+    'ReferenceError: o is not defined\n' +
+    '    at nearRunway (eval at <anonymous> (/workspace/c30/flyDiy/tools/ground_drawn.js:77:36), <anonymous>:12:12)\n' +
+    '    at Object.<anonymous> (/workspace/c30/flyDiy/tools/ground_drawn.js:112:77)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1913:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1505:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1309:12)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1527:12)\n' +
+    '    at require (node:internal/modules/helpers:147:16)\n' +
+    '    at /workspace/c30/flyDiy/tools/terrain_match.js:35:76\n' +
+    '\n' +
+    'Node.js v22.23.5\n'
+}
+
+Node.js v22.23.5
+(exit code 1)
+=== LIVERYSET ===
+ok     the donor's livery (the Carbon Cub SS) holds its kit layers and section tints, and neither the paint job nor the wear
+  ok     cub: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     cub: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     cub: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     jodel: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     jodel: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     jodel: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     metal: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     metal: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     metal: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     floats: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     floats: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     floats: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     twin: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     twin: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     twin: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     rufus: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     rufus: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     rufus: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     OPS an old save opens as one "Livery 1", unmodified, and the envelope writes nothing (latent)
+  ok     OPS an edit marks the worn livery modified
+  ok     OPS save-as adds a named livery, worn, unmodified
+  ok     OPS wearing "Livery 1" again gives back the plane's own colours
+  ok     OPS remove: never the worn one, never the last, the other goes
+  ok     OPS the round trip through the envelope is exact (1592 bytes for two liveries)
+  ok     OPS a locked registration's measured width never reads as an edit; an unlocked one does
+  ok     OPS a hand-edited list is cleaned, never a throw
+  ok     SWATCH the Cessna T-RUEX: the white body, the cheat line's red, the lower band's grey (#f4f4f0 #c8102e #8e959e; 18 patterns read)
+  ok     SWATCH every chip follows its livery: the first layer's colour moves the second chip, the next layer's the third, the body tint the first
+  ok     SWATCH no layer on: the global tone, the paint's trim and base - as before
+  ok     SWATCH livery_ui.js draws the card's chips from liverySwatch (never paint.trim / paint.base again)
+  ok     DOOR garage.js: the envelope spreads liveries / livery in only when present; the unwrap hands them back
+  selftest the swap takes the donor's paint job: red (ok)
+  selftest the swap drops the plane's wear: red (ok)
+  selftest the swap drops a section's wear: red (ok)
+  selftest a measured width reads as an edit: red (ok)
+  selftest the key sees the registration: red (ok)
+  selftest the key loses the paint job: red (ok)
+  selftest the card's chips skip the liveries: red (ok)
+  selftest the envelope always writes: red (ok)
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== VILLAGE ===
+seed 3: 9 plots, 9 houses, 5 piers, 29 fence runs
+seed 11: 13 plots, 13 houses, 5 piers, 43 fence runs
+seed 27: 10 plots, 10 houses, 5 piers, 31 fence runs
+seed 5: 13 plots, 13 houses, 6 piers, 43 fence runs
+seed 8: 11 plots, 11 houses, 5 piers, 36 fence runs
+seed 20: 10 plots, 10 houses, 6 piers, 31 fence runs
+seed 44: 13 plots, 13 houses, 6 piers, 42 fence runs
+seed 61: 13 plots, 13 houses, 6 piers, 43 fence runs
+13237 checks
+GATE VILLAGE: PASS
+=== AFB0220 ===
+1. the splice
+  ok   the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: the shipped files are the part, byte for byte)
+2. the runways
+  ok   w2 is the central band: 15 m wide, band 1.5 m, falloff 8 m - the manifest's fieldPatch is the fixture's
+  ok   the rough lane runs beside it, parallel, 0.75 m between their boxes, on the east (v -17.25)
+  ok   the lane is 1000 m (u 330-1330), inside the band's length, its ends clear of 13/31 and the turnaround
+  ok   its bumps are on: micro chaos 0.55 (w8 0.4 vetted, a rough bush strip 0.8), plain bumpy gravel (look gravel, surface 6 GRAVEL, pav.wet 0 - the user 29 Nov: "plain bumpy gravel")
+  ok   the manifest's fieldPatch is the fixture's lane (look, surface, pav) - a re-ship of the user's save keeps the gravel
+  ok   none of the 130 hand-cut pieces (crumble, core, remnant, slab) is in the record
+  ok   the band is the strip's own worn concrete, edge to edge: no pavement polygon of the record lies over it (25170 points, 67 polygons)
+  ok   issues() names neither w2 nor any xw_ entry (0 issues on the record)
+  ok   the band is one straight strip 1757.8 m long (the spot landing, the drag race): no terraform of the part on it
+3. the clearances
+  ok   no object on the band or the lane (1 m margin): 79 objects
+  ok   nothing over 0.5 m tall within 18 m of the centreline (a DC-3's half span 14.5 m off the band's edge, 3.5 m to spare)
+  ok   10 objects past the strip's ends, every one a young tree on the turnaround 28 m+ off the extended centreline, 5.5 m at most (5.2 m the tallest)
+4. the assets
+  ok   39 props, every key a baked prop (12 keys)
+  ok   1 generated prop(s) in the record (gen:winch): every key one the page builds, its generator on disk
+  ok   every prop over 2 000 triangles has its LODs (the _l1.. rungs)
+  ok   40 tree-system pieces, every key the tree pack's and of its role's kind (21 ground pieces: fallen trees, stumps, the lodge, boulders)
+  ok   every species the vegetation areas plant is a tree-pack collection (4 areas)
+  ok   no tree is a prop: every tree, log and stump goes through the tree system
+  ok   2 poles, every one a trunk too (`trunk: true`, TREE_HITS.pole: the beams meet it - the nodes alone miss a 0.3 m pole)
+5. the ground (the island composed in node)
+  ok   the lane's centreline lies on the band's at its five profile points (-0 / 0 / 0 / -0 / 0 mm)
+  ok   the lane is dry along its centreline; the band is dry but 9 station(s) at its north end (LOOKS 2's declared pond: u 1525-1735)
+  ok   every prop stands on dry ground (39)
+  ok   the beaver lodge stands in the DEM's own pond, back beside the band now its grade stops 8 m out (u 1440)
+6. the props collide (their own triangles, 0.5 m columns, an OBSTACLES registry)
+  ok   39 props registered from 12 shapes: a point at mid-height inside each is pushed out
+  ok   a point 2 m clear of each prop's box touches nothing
+7. the ground pieces collide (TREE_HITS.lying, the game's own registration)
+  ok   21 ground pieces as 223 cylinders: each is hit at its middle
+  ok   a point 1 m past each piece's end, or 0.3 m over its top, is clear
+  ok   a fallen tree lies along its length: xw_t_blow5 14.3 m of chain in 32 cylinders (a trunk's upright cylinder would be a post at its middle)
+8. the solver meets them (the stock build, a flat world at 28 m)
+  ok   with nothing there the aeroplane rolls through the place (85.6 m)
+  ok   taxied at a fallen trunk lying across its track (TREE_HITS): 32472 contacts (beam-trunk + node-obstacle), stopped (the CG to 35.8 m of 40)
+  ok   taxied at the slide's boulder group (TREE_HITS): 644 contacts (beam-trunk + node-obstacle), stopped (the CG to 37.0 m of 40), 2 members broken, a crash (a fus member broke)
+  ok   taxied at the trailer camp's crashed car (OBSTACLES, its own 0.5 m columns): 36 contacts (beam-trunk + node-obstacle), stopped (the CG to 39.5 m of 40), 1 members broken, a crash (a fus member broke)
+     (the pole as a prop alone: 11 contacts, the CG to 48.2 m)
+  ok   taxied with its wing past the dead power line's pole, 3.5 m off the track: 51605 contacts, the aeroplane slews round it, the CG 3.6 m past its line (3 members broken, a crash) - as a prop alone 11 contacts and 8.2 m past (free: 45.6)
+9. the cost (static: what the part draws; FRAMECOST measures the frame on a GPU)
+     props 39 (12 keys, 133738 triangles at full detail, 20 instanced batches); tree-system pieces 40 (60183 triangles; the ground pieces 9 cells, 18 batches)
+  ok   the part's full-detail triangles 193921 <= 260 000 (the record's budget 400 000; every heavy prop drops to its LODs past its band)
+  ok   its batches 38 <= 90, its prop keys 12 <= 20 (a few strong pieces, repeated: drums, tyres, fences, poles instanced)
+  ok   the planting: 20.3 ha of scrub and wood, ~2926 trees by density - the forest fill's own instanced rungs and impostors, not a draw each
+  ok   the island composes in 9.8 s in node with the part (the premises cook carries it in play)
+10. the C172 on the rough lane (the pilot, the composed island; gravel since WS-114)
+  ok   the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED; the CG 0.34 m across, 52 m along from xw_rough's centre - ON xw_rough; none crashed, 0 members broken)
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.64 m, 280 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+=== PHYSPAGES ===
+cub   ok   81 checks, data 24 KB
+        load HELD tip 2.2 cm, worst 17 %
+        destroy BROKE AT 6.01 g, first bend 6.01 g, wing0R:strut > wing0L:strut > wing0L:root > wing0R:root
+        drag cruise 113 km/h, 8 parts
+        elec night 19.52 A of 20 A, battery alone 49.3 min
+        perf Vy 95 km/h 2.32 m/s, top 142 km/h, ceiling 3836 m
+        cooling measured, climb 2.0756 x, cdA 0.0112
+  c172  ok   81 checks, data 29 KB
+        load HELD — over yield tip 10.5 cm, worst 50 %
+        destroy BROKE AT 6.50 g, first bend 3.85 g, wing0R:strut > wing0L:strut > wing0R:root > wing0L:root
+        drag cruise 192 km/h, 7 parts
+        elec night 22.04 A of 60 A, battery alone 43.6 min
+        perf Vy 153 km/h 2.94 m/s, top 231 km/h, ceiling 3739 m
+        cooling measured, climb 1.9904 x, cdA 0.0173
+  twin  ok   81 checks, data 35 KB
+        load HELD tip 1.3 cm, worst 32 %
+        destroy BROKE UP, first bend 6.96 g, 
+        drag cruise 164 km/h, 7 parts
+        elec night 18.9 A of 20 A, battery alone 50.8 min
+        perf Vy 129 km/h 3.98 m/s, top 188 km/h, ceiling 4390 m
+        cooling measured, climb 1.3478 x, cdA 0.0228
+  (241 s)
+GATE PHYSPAGES: PASS
+=== HYDROTRIM ===
+TANK (the 172R's Wipline 2350 hull, 578 kg, 8.5 m/s, trim held, heave free)
+   trim  6 deg: afterbody   1 % of the lift, R/W 0.223 (L/W 1.00)  | the H0 wake: afterbody   0 %, R/W 0.216
+   trim  9 deg: afterbody  13 % of the lift, R/W 0.208 (L/W 1.00)  | the H0 wake: afterbody   0 %, R/W 0.229
+   trim 12 deg: afterbody  27 % of the lift, R/W 0.206 (L/W 1.00)  | the H0 wake: afterbody   2 %, R/W 0.249
+PASS the afterbody's share rises with the trim (1 % -> 13 % -> 27 %; >= 15 % at 12 deg): the wake stands on it
+PASS ...where the H0 wake left it dry at the hump (0 % / 0 % / 2 %): the trim had nothing to hold it
+PASS the tank carries its load (L/W 1.00 / 1.00 / 1.00), finite
+
+HUMP and LIFT-OFF (172R + Wipline 2350, STC prop 82x43, 1,157 kg, calm, damage on)
+   POH      : 1157 kg | hump R/W 0.177 at 9.0 m/s (C_V 3.34), trim 10.3 deg | at 16 m/s R/W 0.132 | swing 8.6 deg | lift-off 32.0 s, 26.4 m/s, 466 m
+   G3390 rig: 1157 kg | hump R/W 0.188 at 9.6 m/s (C_V 3.57), trim 8.9 deg | at 16 m/s R/W 0.157 | swing 7.7 deg | lift-off 39.8 s, 33.4 m/s, 704 m
+PASS the hump: R/W 0.177 at C_V 3.34 (bound 0.12-0.21 at C_V 2.2-4.5)
+PASS the trim at the hump 10.3 deg (bound 11.5; G3390 read 9.8-14, held there)
+PASS past the hump the drag falls: R/W 0.132 at 16 m/s against 0.177 (bound 0.85 x)
+PASS airborne in 32.0 s, 466 m (bound 18-36 s, 250-500 m)
+PASS the heading held on the run (the rudder and ailerons of G3446 against the propeller's torque, G2080): swing 8.6 / 7.7 deg (bound 15)
+PASS the G3390 rig's own technique gets off too: 39.8 s, 704 m (bound 60 s)
+
+GATE HYDROTRIM: PASS
+
+──────── summary ────────
+LINEUP    FAIL   414.5 s
+ONEWAYLAND PASS   148.8 s
+LIGHTWING PASS   399.0 s
+TRAILER   FAIL   420.2 s
+TREEHIT   PASS   453.2 s
+BOATLAB   PASS   404.5 s
+TERRAINMATCH FAIL    13.8 s
+LIVERYSET PASS   114.3 s
+VILLAGE   PASS   164.6 s
+AFB0220   PASS   456.5 s
+PHYSPAGES PASS   240.5 s
+HYDROTRIM PASS   168.6 s
+total           3398.5 s
+wall            1893.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
