@@ -185,3 +185,85 @@ LIVERYTEXT PASS     0.2 s
 HANGARVIEW PASS     0.1 s
 WS156     PASS     0.2 s
 == line 22 start 05:31:15: for n in 97 128 2 17 23; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 22 exit 0 06:03:35
+## DERIVED list:97
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:128
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:2
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:17
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:23
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30tv-W5, 06:03:35)
+DMGCERT PASS       1 PASS;
+BENCHTIME PASS       1 PASS;
+DUST PASS       1 PASS;
+SNOWMUDFX PASS       1 PASS;
+DEPOSITCOST PASS       1 PASS;
+IDLELAYOUT PASS       1 PASS;
+SIMWORKER-EDGES PASS       1 PASS;
+WS109 PASS       1 PASS;
+ALTIPORT FAIL       1 FAIL (4);
+ROUTE PASS       1 PASS;
+ENGUNITS PASS       1 PASS;
+TREECRASH FAIL       2 FAIL;      1 PASS;
+STEERNEW PASS       4 PASS;
+DMGFALL PASS       1 PASS;
+DMGWRECK PASS       1 PASS;
+PARKED PASS       1 PASS;
+RODROW PASS       1 PASS;
+BENCHTORN PASS       1 PASS;
+CLOCKBAKE PASS       1 PASS;
+APHONEST PASS       1 PASS;
+WILGAGEAR PASS       1 PASS;
+COOL PASS       1 PASS;
+DMGINST PASS       1 PASS;
+SKIS PASS       1 PASS;
+LABEND PASS       1 PASS;      1 the Lab test field, the take-off way from the stand;
+FLYPOSE PASS       1 PASS;
+PETRELTRIM PASS       1 PASS;
+NEWPLANE PASS       1 PASS;
+METKIT PASS       1 PASS;
+MAPBAKE PASS       1 PASS;
+PANELGEAR PASS       1 PASS;
+MIXLEAD PASS       1 PASS;
+TOWNKIT PASS       1 PASS;
+FITMANUAL PASS       1 PASS;
+HEADING PASS       1 PASS;
+STORYPACK PASS       1 PASS;
+GRASSSIDES PASS       1 PASS;
+DRYHULL PASS       1 PASS;
+JOIN PASS       1 PASS;
+SITE PASS       1 PASS;
+PLANELISTS PASS       1 PASS;
+MUDCOAT PASS       1 PASS;
+SKIN PASS       1 PASS;
+STRUT PASS       1 PASS;
+PICADDR PASS       1 PASS;      1 the lists' pictures, indexes and plane lists at an address no older cache has seen;
+GENPAIRS PASS       1 PASS;
+WINGSPLIT PASS       1 PASS;
+ENGINE PASS       1 PASS;
+DEFAULT PASS       1 PASS;
+BOOMBOX PASS       1 PASS;
+PLAYER PASS       1 PASS;
+NAVAID PASS       1 PASS;
+NAV PASS       1 PASS;
+LIVERYTEXT PASS       1 PASS;
+FLIGHTEVIDENCE PASS       1 PASS;
+HWCOV PASS       1 PASS;
+HANGARVIEW PASS       1 PASS;
+WS156 PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:97 PASS
+list:128 PASS
+list:2 PASS
+list:17 PASS
+list:23 PASS
+REDS C30TV W 5 DONE 06:03:35: PASS 56 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
