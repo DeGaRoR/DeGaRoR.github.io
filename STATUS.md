@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-30T07:47:59Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-30T08:08:31Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 07:47Z ig2-WT CANCELLED before it started (no run, no results branch). The stepcost work is all done and pushed (stepcost-6 stopped for 6b; 6b, 9, 9b DONE): nothing to resume. FREE
-- queue: (empty)
+- running job: mrg-WT HERE (needed by 10:00Z)
+- last progress: 08:08Z mrg-WT STARTED
+- queue: mrg-WT (A0 30 Dec, the 14:00 candidate dry merge; 01b36729ec; needed by 10:00Z): RUNNING HERE since 08:08Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
