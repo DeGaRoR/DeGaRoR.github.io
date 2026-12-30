@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T23:49:11Z (UTC)
+- updated: 2026-12-30T23:56:24Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-birdq-1 (FLIGHTQ Birdman bisect, ~2 h)
-- last progress: 2026-12-30T23:49:11Z pilot-birdq-1 starts: run.sh as committed (it unshallows the clone; a disk watchdog at 2.5 GB free)
+- running: none: HOLDING
+- last progress: 2026-12-30T23:56:24Z pilot-birdq-1 ended; holding
 
 ## Queue (in order)
 RUNNING: pilot-birdq-1 (cde4a800c8, the FLIGHTQ Birdman bisect, ~2 h; unshallows the clone, disk watchdog) -> then HOLDING. HELD for a decision: ws846u-1n.
