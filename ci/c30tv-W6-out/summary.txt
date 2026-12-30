@@ -33,3 +33,7 @@ DMGSCAR   FAIL   559.2 s
 GATE APSMOOTH: PASS
 APSMOOTH  PASS   597.0 s
 == line 9 start 02:36:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+   line 9 exit 0 02:42:31
+GATE PILOTMATRIX: PASS
+PILOTMATRIX PASS   377.3 s
+== line 10 start 02:42:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
