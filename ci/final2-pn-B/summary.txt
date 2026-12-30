@@ -34,3 +34,7 @@ POSETOL   PASS   499.8 s
    line 9 exit 0 23:08:04 wall 211 s, peak RSS one process 5433 MB, all processes 5471 MB (ps every 10 s)
 GATE RECDIVERGE: PASS
 RECDIVERGE PASS   209.9 s
+== line 10 start 23:08:06: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROOMMERGE
+   line 10 exit 0 23:10:46 wall 160 s, peak RSS one process 6306 MB, all processes 6306 MB (ps every 10 s)
+GATE ROOMMERGE: PASS
+ROOMMERGE PASS   155.9 s
