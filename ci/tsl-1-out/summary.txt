@@ -10,6 +10,7 @@ PREMISES | exit 0 | 78 s | GATE PREMISES: PASS;
 PAVEMENT | exit 0 | 64 s | GATE PAVEMENT: PASS;
 ROADLOD | exit 0 | 2 s | GATE ROADLOD: PASS;
 TERRAINMATCH | exit 1 | 9 s | NO VERDICT
+COMPSTEPS | exit 0 | 437 s | GATE COMPSTEPS: PASS;
 == FAIL rows, word for word
 TOWNSLICE |   FAIL today: page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
 TOWNSLICE |   FAIL sliced: page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
