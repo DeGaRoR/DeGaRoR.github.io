@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T06:08:41Z (UTC)
+- updated: 2026-12-30T06:19:36Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c30tv-W8: RESUMED 06:0xZ at line 10 (DMGNOSE), START=10; ~2.5 h left. WATCH: its 4 --jobs=2 lines may hit the OOM kills that smk-WA's jobs=2 lines hit; a killed gate gets one ALONE rerun after the list (A0's default)
-- last progress: 06:08Z: smk-WA DONE @ 4101290dd (19/19 PASS with 3 alone reruns after OOM kills); c30tv resumed at line 10
-- queue: 1. c30tv-W8 (from * A0 REDS) [RUNNING]: lines 1-9 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS, SIMDIVERGE PASS, SKIP-AMPHIB PASS, COVERBLOCKS PASS); paused 3 times for A0's cut-ins (after line 4: mirw-W8; after 6: stepcost-5 + stepcost-8; after 9: smk-WA); RESUMED 06:0xZ with START=10 (DMGNOSE) in its own tree (same OUT); then 4 single lines, 4 jobs=2 lines, DERIVED x2
+- running job: - c30tv-W8: line 13 (12 gates, now --jobs=1) running since 06:18Z; lines 14-16 also --jobs=1, then DERIVED list:131 and list:27
+- last progress: 06:19Z: c30tv lines 1-12 done; lines 13-16 at --jobs=1 per A0
+- queue: 1. c30tv-W8 (from * A0 REDS) [RUNNING]: lines 1-12 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS, SIMDIVERGE PASS, SKIP-AMPHIB PASS, COVERBLOCKS PASS, DMGNOSE, DMGSKIN, DMGFABRIC PASS - see summary); A0's 06:1xZ resume note ('from line 9') was behind: lines 9-12 were already done in the intact built tree. At A0's word the 4 multi-gate lines 13-16 now run --jobs=1 (list copy edited in the tree, never committed); line 13's jobs=2 run was stopped 2.5 min in and restarted at jobs=1 (START=13, 06:18Z); then DERIVED x2; then an alone rerun of any killed gate
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
