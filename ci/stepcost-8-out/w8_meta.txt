@@ -2,3 +2,4 @@ job stepcost-8 (from * A0 REDS: Pilot, BRUTUS-5 row 6b, WS-858, the page's own l
 W8 start 2026-12-30T04:05:00Z; ref claude/pilot-stepcost-8-job 20537564f5ef1437b6328f62722606f700356a78; HEAD 20537564f5ef1437b6328f62722606f700356a78; nproc 4; node v22.24.0
 cmd (repo root, a fresh shell): bash ci/stepcost-8/run.sh "$PWD/out-stepcost-8", exactly as committed; pushed as ci/stepcost-8-out/ after each step; nothing under flyDiy/ committed
 W8 TIMING NOTE: GATE PILOTSTEP's verdict compares a step's wall-clock ms with STEP_MS, so W8 reads its GATE lines as SKIPPED-TIMING (no verdict from this box). The rest is reported as it prints: the TRACKS compare (exact, not timing), the question/trunk counts, and the slowest-step ms of A and B side by side on this one box (box-dependent: compare A with B only).
+W8 run.sh exit 0 at 2026-12-30T04:29:41Z
