@@ -6,3 +6,4 @@ ep2t-W5 HEAD a94592c90334d06e7501b2fa55eb1d1dc9f8bb46 start 2026-12-30T03:15:28Z
 GATE EVENPRES: FAIL (3)
 == per gate (ep2t-W5, 03:15:31)
 REDS EP2T W 5 DONE 03:15:31: PASS 0 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
