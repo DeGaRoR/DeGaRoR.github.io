@@ -1,2 +1,2 @@
-RUNNING sm5-WN on WORKER-4, 05:10Z; run.sh's summary so far is ci/sm5-WN/out-sm5-N/summary.txt; its last line:
-== line 5 start 05:10:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+RUNNING sm5-WN on WORKER-4, 05:22Z; run.sh's summary so far is ci/sm5-WN/out-sm5-N/summary.txt; its last line:
+== line 6 start 05:22:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER

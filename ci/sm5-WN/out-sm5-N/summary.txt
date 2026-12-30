@@ -10,3 +10,8 @@ sm5-WN HEAD c6bd10e8cbf6aa3f9bb261dcb90cc884194eb8d7 start 2026-12-30T05:10:13Z
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     2.7 s
 == line 5 start 05:10:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 5 exit 0 05:22:24
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   725.3 s
+== line 6 start 05:22:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
