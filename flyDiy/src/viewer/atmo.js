@@ -1149,7 +1149,8 @@ ${STAR_FIELD_GLSL}
     const vp = new THREE.Vector4(), sc = new THREE.Vector4(); renderer.getViewport(vp); renderer.getScissor(sc);
     const st = renderer.getScissorTest();
     G.quad.material = mat; renderer.setRenderTarget(G.rtAP); renderer.autoClear = false;
-    renderer.setViewport(MIST_X, MIST_Y, N, N); renderer.setScissor(MIST_X, MIST_Y, N, N); renderer.setScissorTest(true);
+    { const k = 1 / renderer.getPixelRatio();   // a render target's rectangle is in ITS OWN pixels, and setViewport / setScissor multiply by the canvas's pixel ratio whatever is bound
+      renderer.setViewport(MIST_X * k, MIST_Y * k, N * k, N * k); renderer.setScissor(MIST_X * k, MIST_Y * k, N * k, N * k); } renderer.setScissorTest(true);
     renderer.render(G.scene, G.cam);
     renderer.setScissorTest(st); renderer.setViewport(vp); renderer.setScissor(sc);
     renderer.setRenderTarget(prevRT); renderer.autoClear = ac; G.quad.material = pm;
@@ -1172,7 +1173,7 @@ ${STAR_FIELD_GLSL}
     const vp = new THREE.Vector4(), sc = new THREE.Vector4(); renderer.getViewport(vp); renderer.getScissor(sc);
     const st = renderer.getScissorTest();
     G.quad.material = mat; renderer.setRenderTarget(G.rtAP); renderer.autoClear = false;
-    renderer.setViewport(x, y, N, N); renderer.setScissor(x, y, N, N); renderer.setScissorTest(true);
+    { const k = 1 / renderer.getPixelRatio(); renderer.setViewport(x * k, y * k, N * k, N * k); renderer.setScissor(x * k, y * k, N * k, N * k); } renderer.setScissorTest(true);
     renderer.render(G.scene, G.cam);
     renderer.setScissorTest(st); renderer.setViewport(vp); renderer.setScissor(sc);
     renderer.setRenderTarget(prevRT); renderer.autoClear = ac; G.quad.material = pm;
@@ -1244,7 +1245,7 @@ ${STAR_FIELD_GLSL}
     if (installed && G.rtAP) {   // the AP pass writes its own rows of the shared atlas (the clouds' tile keeps the rest)
       G.quad.material = G.apMat; renderer.setRenderTarget(G.rtAP);
       renderer.getViewport(_vp); renderer.getScissor(_sc); const st = renderer.getScissorTest();
-      renderer.setViewport(0, 0, AP_N * AP_W, AP_H); renderer.setScissor(0, 0, AP_N * AP_W, AP_H); renderer.setScissorTest(true);
+      { const k = 1 / renderer.getPixelRatio(); renderer.setViewport(0, 0, AP_N * AP_W * k, AP_H * k); renderer.setScissor(0, 0, AP_N * AP_W * k, AP_H * k); } renderer.setScissorTest(true);
       renderer.render(G.scene, G.cam);
       renderer.setScissorTest(st); renderer.setViewport(_vp); renderer.setScissor(_sc);
       G.quad.material = G.skyMat;

@@ -1235,7 +1235,7 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
     U.uShadowK.value.set(S.shadowSteps, S.shadowSoft);   // the softness: the light that scatters through and round a cloud (a sigma gain < 1)
     const prev = r.getRenderTarget(), ac = r.autoClear;
     r.getViewport(_vp); r.getScissor(_sc); const st = r.getScissorTest();
-    r.setRenderTarget(shadowRT); r.setViewport(0, a.TILE_Y, a.TILE, a.TILE); r.setScissor(0, a.TILE_Y, a.TILE, a.TILE); r.setScissorTest(true); r.autoClear = false;
+    r.setRenderTarget(shadowRT); { const k = 1 / r.getPixelRatio(); r.setViewport(0, a.TILE_Y * k, a.TILE * k, a.TILE * k); r.setScissor(0, a.TILE_Y * k, a.TILE * k, a.TILE * k); } r.setScissorTest(true); r.autoClear = false;   // a render target's rectangle is in ITS OWN pixels, and setViewport / setScissor multiply by the canvas's pixel ratio whatever is bound
     quad.material = shadowMat; r.render(fsScene, fsCam);
     r.setScissorTest(st); r.setViewport(_vp); r.setScissor(_sc); r.autoClear = ac;
     r.setRenderTarget(prev);

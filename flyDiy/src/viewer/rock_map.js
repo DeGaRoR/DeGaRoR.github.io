@@ -89,7 +89,8 @@ var ROCK_MAP = (() => {
         cam.left = -r0; cam.right = r0; cam.top = r0; cam.bottom = -r0; cam.updateProjectionMatrix();
         cam.position.set(0, 100, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0);
         const i = k % perRow, j = Math.floor(k / perRow), x = i * S.slot, y = j * S.slot;
-        renderer.setViewport(x, y, S.slot, S.slot); renderer.setScissor(x, y, S.slot, S.slot); renderer.setScissorTest(true);
+        { const kp = 1 / renderer.getPixelRatio();   // a render target's rectangle is in ITS OWN pixels, and setViewport / setScissor multiply by the canvas's pixel ratio whatever is bound
+          renderer.setViewport(x * kp, y * kp, S.slot * kp, S.slot * kp); renderer.setScissor(x * kp, y * kp, S.slot * kp, S.slot * kp); } renderer.setScissorTest(true);
         renderer.render(sc, cam);
         slots.set(p.key, { u0: x / S.atlasPx, v0: y / S.atlasPx, du: S.slot / S.atlasPx, dv: S.slot / S.atlasPx, r0, proto: p, c });
         k++;
