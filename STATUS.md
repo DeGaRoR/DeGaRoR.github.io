@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-30T01:05:45Z
-RUNNING: idle
+2026-12-30T01:35:03Z
+RUNNING: stepcost-3 (A0 REDS) since 01:35Z
 QUEUE PLACES: 1 FREE for smoothness jobs (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
