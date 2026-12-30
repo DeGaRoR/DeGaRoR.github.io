@@ -31,3 +31,7 @@ FLOATCG   PASS  1269.1 s
 GATE CABINFAR: PASS
 CABINFAR  PASS  1057.3 s
 == line 9 start 15:05:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+   line 9 exit 0 15:21:45
+GATE SKIP-AMPHIB: PASS
+SKIP-AMPHIB PASS   978.7 s
+== line 10 start 15:21:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDRIVE
