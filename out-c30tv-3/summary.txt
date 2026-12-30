@@ -35,3 +35,7 @@ FLOATCG   PASS   929.7 s
 GATE CABINFAR: PASS
 CABINFAR  PASS   819.9 s
 == line 9 start 02:45:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLIDE
+   line 9 exit 0 02:55:15
+GATE GLIDE: PASS
+GLIDE     PASS   565.9 s
+== line 10 start 02:55:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
