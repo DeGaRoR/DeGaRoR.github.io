@@ -17,3 +17,8 @@ COVER     PASS    50.7 s
 GATE GREENGRASS
 GATE GREENGRASS: PASS
 GREENGRASS PASS    30.8 s
+== line 6 start 11:53:34: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 6 exit 0 12:07:12
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   817.9 s
