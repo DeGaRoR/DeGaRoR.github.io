@@ -52,13 +52,19 @@ const setCache = new Map(), live = new Set();
 const trunks = (key, n, x0, z0, w, hMin, hMax) => {
   if (setCache.has(key)) return setCache.get(key);
   let h_ = 2166136261; for (let i = 0; i < key.length; i++) h_ = Math.imul(h_ ^ key.charCodeAt(i), 16777619);
-  const R = rngOf(h_), a = new Float32Array(n * 5), tk = [0, 0];
+  // (STEPCOST-4: never on the strip's clearing - the fill's own rule, 20_world.js treeAeroBlocked, G1091; stepcost-3's sets stood on
+  //  the runway and the taxiway, the taxi stopped at every trunk and no flight left the ground)
+  const R = rngOf(h_), a = new Float32Array(n * 5), tk = [0, 0], blocked = W.treeAeroBlocked || (() => false);
+  let m = 0;
   for (let i = 0; i < n; i++) {
-    const x = x0 + R() * w, z = z0 + R() * w, H = hMin + R() * (hMax - hMin), y0 = W.terrainH(x, z);
-    C.TREE_HITS.trunkOf(H, 0.2 + 0.2 * R(), tk);
-    a.set([x, z, y0, tk[0], y0 + tk[1]], i * 5);
+    const x = x0 + R() * w, z = z0 + R() * w, H = hMin + R() * (hMax - hMin), rr = R();
+    if (blocked(x, z)) continue;
+    const y0 = W.terrainH(x, z);
+    C.TREE_HITS.trunkOf(H, 0.2 + 0.2 * rr, tk);
+    a.set([x, z, y0, tk[0], y0 + tk[1]], m * 5); m++;
   }
-  setCache.set(key, a); return a;
+  const out = a.slice(0, m * 5);
+  setCache.set(key, out); return out;
 };
 function fillPass(cg) {
   const TH = W.treeHits; if (!TH || !FILL) return;
@@ -118,7 +124,7 @@ function fly(name, card, fromId, toId, capS, events) {
   }
   const ms = steps.map(q => q.ms).sort((x, y) => x - y), med = ms[ms.length >> 1] || 0;
   const TH = W.treeHits;
-  return { name, track: hash.toString(16), steps, med, sets: TH ? TH.sets : 0, trunks: TH ? TH.count : 0, end: ap.phase, outcome: ap.report.outcome, events: ev.map(e => (e.label || '') + ': ' + (e.done ? (e.said || 'done') : 'not reached')) };
+  return { name, track: hash.toString(16), steps, med, firstAir, said: (ap.report.verdicts || []).slice(-4), sets: TH ? TH.sets : 0, trunks: TH ? TH.count : 0, end: ap.phase, outcome: ap.report.outcome, events: ev.map(e => (e.label || '') + ': ' + (e.done ? (e.said || 'done') : 'not reached')) };
 }
 
 const FLIGHTS = [
@@ -136,6 +142,8 @@ for (const F of FLIGHTS) {
   const worst = r.steps.reduce((m, q) => q.ms > m.ms ? q : m, { ms: -1 }), most = r.steps.reduce((m, q) => q.q > m.q ? q : m, { q: -1 });
   const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions' + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
   console.log('  ' + r.name + ': ' + r.steps.length + ' steps, track ' + r.track + ', median ' + r.med.toFixed(3) + ' ms, drawn trees at the end ' + r.sets + ' sets / ' + r.trunks + ' trunks (--fill=' + FILL + ' a km2), end ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.events.length ? ' | ' + r.events.join(' / ') : ''));
+  console.log('    first air ' + (r.firstAir == null ? 'NEVER' : 't ' + r.firstAir.toFixed(1) + ' s') + ', air steps ' + (r.firstAir == null ? 0 : r.steps.filter(q => q.t >= r.firstAir).length));
+  for (const v of r.said) console.log('    said t ' + v.t + ' ' + v.code + ': ' + String(v.note || '').slice(0, 200));
   console.log('    slowest: ' + line(worst));
   console.log('    most questions: ' + line(most));
   if (SHOW) {
@@ -145,7 +153,11 @@ for (const F of FLIGHTS) {
   const okA = worst.ms <= STEP_MS, okB = most.q <= PROBE_MAX;
   console.log('  ' + (okA ? 'ok  ' : 'FAIL') + ' ' + r.name + ': A. no pilot step over ' + STEP_MS + ' ms (' + worst.ms.toFixed(1) + ' ms, machine median ' + r.med.toFixed(3) + ' ms)');
   console.log('  ' + (okB ? 'ok  ' : 'FAIL') + ' ' + r.name + ': B. no pilot step asks the world over ' + PROBE_MAX + ' questions (' + most.q + ')');
-  if (!okA) fails.push(r.name + ' A'); if (!okB) fails.push(r.name + ' B');
+  // C (STEPCOST-4): the probe must FLY - a flight that never leaves the ground times no phase change in the air (stepcost-3's taxi
+  // loop at the stand passed nothing it claimed to look at)
+  const okC = r.firstAir != null;
+  console.log('  ' + (okC ? 'ok  ' : 'FAIL') + ' ' + r.name + ': C. the flight reaches the air (first CLIMB off the ground: ' + (okC ? 't ' + r.firstAir.toFixed(1) + ' s' : 'never, end ' + r.end) + ')');
+  if (!okA) fails.push(r.name + ' A'); if (!okB) fails.push(r.name + ' B'); if (!okC) fails.push(r.name + ' C');
 }
 console.log('(' + Math.round((Date.now() - t0) / 1000) + ' s)');
 console.log('GATE PILOTSTEP: ' + (fails.length ? 'FAIL (' + fails.length + ')' : 'PASS'));
