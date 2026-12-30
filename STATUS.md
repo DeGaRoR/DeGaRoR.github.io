@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T03:37:54Z (UTC)
+- updated: 2026-12-30T03:39:41Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: ws859-WN (TV3 smoothness; lines 7, 9 HELD)
-- last progress: 2026-12-30T03:37:54Z ws859-WN starts (c30tv-6x was already DONE 03:23Z)
+- running: none: HOLDING
+- last progress: 2026-12-30T03:39:41Z ws859-WN ended; holding
 
 ## Queue (in order)
 RUNNING: ws859-WN (5b056e0bf, TV3 smoothness; list as committed, lines 7 DEPOSITCOST and 9 MUDCOAT HELD - timing rows) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT). (c30tv-W6x DONE 03:23Z.)
