@@ -118,6 +118,25 @@
     for (let i = 0; i < d.uv.length; i += 2) { d.uv[i] = u0 + d.uv[i] * us; d.uv[i + 1] = v0 + d.uv[i + 1] * vs; }
     return true;
   };
+  // WS-878 THE INSIDE-OUT STICK (the user 30 Dec 16:5x: "It's lod1 and lod2 screwing up, between the full tree and its impostor"): stick_for
+  // winds every triangle of the generated stem INWARD (idx a,c,d / a,d,b round i/7 - measured on the pack: 14 of 14 against their own
+  // normals on every species' L1, the L0 trunks all agree). The bark is FrontSide, so the eye saw the stem's FAR wall from inside, its
+  // normals pointing away: lit from behind - pale against a low sun, dark with the sun at the back - on L1 / L2 / the stands, and on the
+  // cards' trunks, whose normal sheet bakes from the last rung. A small part (the stick: 14 triangles) whose triangles mostly face against
+  // their normals is turned the right way out: computed, every species, a part already right is left alone. ?treelight=old = as before
+  const stickWind = d => {
+    const I = d && d.idx, P = d && d.pos, N = d && d.nrm; if (!I || I.length > 192) return false;
+    let s = 0;
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
+      const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+      const fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx;
+      s += Math.sign(fx * (N[a] + N[b] + N[c]) + fy * (N[a + 1] + N[b + 1] + N[c + 1]) + fz * (N[a + 2] + N[b + 2] + N[c + 2]));
+    }
+    if (s >= 0) return false;
+    for (let t = 0; t < I.length; t += 3) { const k = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = k; }
+    return true;
+  };
   const treeTop = c => { let n = 0, t = 0; for (const s of c.subjects || []) { const h = s.bb ? s.bb[4] : (s.h || 0); if (h > 0) { n++; t += h; } } return n ? t / n : 0; };   // (TREELIGHT: 0 = no foot)
   function treeList(kind) {
     if (!PACK) return [];
@@ -1026,7 +1045,7 @@
     const parts = [];
     for (const p of rung.parts) {
       const d = decodeTreePart(found.sub.bb, p, bin);
-      if (!TREELIGHT_OLD) stickBark(d, p, found.sub);   // WS-878: a generated stem (a far rung's, a stand's) wears its real trunk's patch of the bark
+      if (!TREELIGHT_OLD) { stickBark(d, p, found.sub); if (d.mode !== 'MASK' && d.mode !== 'BLEND') stickWind(d); }   // WS-878: a generated stem (a far rung's, a stand's) wears its real trunk's patch of the bark
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(d.pos, 3));
       g.setAttribute('normal', new THREE.BufferAttribute(d.nrm, 3));
