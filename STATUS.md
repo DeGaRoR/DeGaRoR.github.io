@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: RUNNING
-- updated: 2026-12-30T06:19:36Z (UTC)
+- state: IDLE
+- updated: 2026-12-30T07:37:05Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c30tv-W8: line 13 (12 gates, now --jobs=1) running since 06:18Z; lines 14-16 also --jobs=1, then DERIVED list:131 and list:27
-- last progress: 06:19Z: c30tv lines 1-12 done; lines 13-16 at --jobs=1 per A0
-- queue: 1. c30tv-W8 (from * A0 REDS) [RUNNING]: lines 1-12 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS, SIMDIVERGE PASS, SKIP-AMPHIB PASS, COVERBLOCKS PASS, DMGNOSE, DMGSKIN, DMGFABRIC PASS - see summary); A0's 06:1xZ resume note ('from line 9') was behind: lines 9-12 were already done in the intact built tree. At A0's word the 4 multi-gate lines 13-16 now run --jobs=1 (list copy edited in the tree, never committed); line 13's jobs=2 run was stopped 2.5 min in and restarted at jobs=1 (START=13, 06:18Z); then DERIVED x2; then an alone rerun of any killed gate
+- running job: - none (idle, waiting for jobs)
+- last progress: 07:37Z: c30tv-W8 DONE @ 6794f75c3 (54 PASS / DMGGEAR FAIL / DERIVED 2/2 PASS); queue empty
+- queue: (empty: every job asked of W8 is done)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -183,6 +183,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - stepcost-5 DONE 04:0xZ @ 43cffbf81 (ci/stepcost-5-out/ on claude/ci-results-stepcost-5), on c71e33d63, fresh tree, exactly as committed: CHECK 0, BUILD 0; PROF 0 exit 1 (3 flights, each profiled; GATE PILOTSTEP: FAIL (6) = SKIPPED-TIMING here); PROF 20000 exit 124 = CUT by the job's own timeout 2400 (no GATE line: NO VERDICT; 2 of 3 flights printed, both profiled - Cub HOME>w7 251573 trunks, slowest CLIMB>ENROUTE 35.44 ms, own time obstAbove 6.05 / treesNear 3.83 / terrainH 2.45 ms ...). NOTE for A0: in every profiled step the biggest 'own time' entry is 'post node:inspector:118' (140-185 ms of a 170-190 ms sample), i.e. the inspector's own cost swamps the step: the shares of the game's functions are the few ms after it
 - stepcost-8 DONE 04:29Z @ c73e6ccd3 (ci/stepcost-8-out/ on claude/ci-results-stepcost-8), on 20537564f, fresh tree, ALONE, exactly as committed: CHECK 0, BUILD A 0, BUILD B 0. GATE PILOTSTEP lines = SKIPPED-TIMING here (A: FAIL (1), the 40 ms row only: 46.8 ms; B: FAIL (error)). A (the cure): 3 flights, every count row ok (most questions 18418 < 25000, most trunks 11618 < 30000, all reach the air); slowest step CLIMB>ENROUTE 46.80 ms (plan 27.9 ms). B (TV2b's two core files): flight 1 flown (slowest the same step 37.99 ms, plan 21.3 ms, the same 18418 questions), then THE CHECK THREW: 'TypeError: Cannot read properties of undefined (reading toFixed)' (B prints 'no trunk count' - the check reads the cure's trunk counter), so flights 2-3 never ran on B. TRACKS 'DIFFER' is ONLY that: B has 1 track, A 3; flight 1's track is the SAME on both (2cae057e). Box-dependent ms, read A against B only: on this box A's worst step was 46.8 ms vs B's 38.0 ms
 - smk-WA DONE 06:0xZ @ 4101290dd (ci/smk-WA-out/ on claude/ci-results-smk-WA), on claude/ci/smk-1 39231b46d, fresh tree, list exactly as committed: BUILD 0; 19 gates: 19 PASS once each gate's ALONE rerun stands for it - the list gave 16 PASS + PAVEXACT FAIL and COMPSTEPS FAIL (both 'child: exit null' = their children OOM-killed at 05:3xZ, ~6.9 GB each, in the --jobs=2 line 5) + STRIPINC NO VERDICT (OOM-killed at 05:1xZ in line 4); alone (--jobs=1): STRIPINC PASS, PAVEXACT PASS, COMPSTEPS PASS (rerun.txt). PAVEMENT PASS but read as SKIPPED-TIMING (an absolute ms row). NOTE: the jobs=2 lines of smk-WA do not fit this 15 GB box (3 kills)
+- c30tv-W8 DONE 07:34Z @ 6794f75c3 (ci/c30tv-W8-out/ on claude/ci-results-c30tv-W8), on claude/ci/c30tv 9fa6d8330, one built tree throughout: 55 gates PASS 54 / FAIL 1 / NO VERDICT 0 + DERIVED list:131 PASS, list:27 PASS; no alone rerun needed, no OOM kill, no Chrome process seen (chrome_watch.txt). The one red: DMGGEAR FAIL (6 rows, e.g. 'a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)'). How it ran: paused 3 times for A0's cut-ins (after line 4: mirw-W8; after 6: stepcost-5 + stepcost-8; after 9: smk-WA), each line finished before the pause; at A0's word lines 13-16 ran --jobs=1 (list copy edited in the tree, never committed; line 13's jobs=2 start was stopped 2.5 min in and rerun)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
