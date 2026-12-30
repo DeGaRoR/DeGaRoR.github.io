@@ -8,3 +8,18 @@ smk-WA HEAD 39231b46d1dfc0c67d606acfb91c2ab6d7f4db60 start 2026-12-30T05:05:20Z
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     2.7 s
 == line 4 start 05:05:26: node tools/run_gates_long.js --no-build --verbose --jobs=2 --only=GROUNDCEIL,PAVEMENT,PATCHWORKER,PREMISES,STRIPINC,ROADLOD
+   line 4 exit 1 05:26:05
+GATE ROADLOD
+GATE ROADLOD: PASS
+GATE PATCHWORKER - build 2c3c5fd73a9e; the worker child: {"on":true,"seq":2,"asked":4523,"used":4523,"here":0,"batches":142,"workerMs":12635.196500000115,"waitMs":48.989999999955444,"why":"asked","matmap":"worker","matMs":1504} | the house worker {"kept":0}
+GATE PATCHWORKER: PASS
+GATE PREMISES: PASS
+GATE GROUNDCEIL: PASS
+GATE PAVEMENT: PASS
+ROADLOD   PASS     2.0 s
+STRIPINC  FAIL   194.1 s
+PATCHWORKER PASS   464.2 s
+PREMISES  PASS    82.0 s
+GROUNDCEIL PASS   960.0 s
+PAVEMENT  PASS    67.2 s
+== line 5 start 05:26:05: node tools/run_gates_long.js --no-build --verbose --jobs=2 --only=PAVEXACT,HITBOX,PATCHFAR,COMPSTEPS,PROGRAMS,GE

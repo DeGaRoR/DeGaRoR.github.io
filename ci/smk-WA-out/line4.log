@@ -1,0 +1,481 @@
+[run_gates] 0/6 jobs done · running STRIPINC 30 s, PATCHWORKER 30 s
+[run_gates] 0/6 jobs done · running STRIPINC 60 s, PATCHWORKER 60 s
+[run_gates] 0/6 jobs done · running STRIPINC 90 s, PATCHWORKER 90 s
+[run_gates] 0/6 jobs done · running STRIPINC 120 s, PATCHWORKER 120 s
+[run_gates] 0/6 jobs done · running STRIPINC 150 s, PATCHWORKER 150 s
+[run_gates] 0/6 jobs done · running STRIPINC 180 s, PATCHWORKER 180 s
+=== ROADLOD ===
+GATE ROADLOD
+PASS pavement.js exports ROADLOD, roadLod and roadLodTick
+PASS the two roads merge into one mesh (1 meshes)
+PASS the merged mesh carries its two parts' grids (2)
+PASS 1. roadLod registers it and holds no far index while off (far null, chunks null)
+PASS 2. full: the mesh's own index (80420 triangles), its draw range whole, still no far index built
+PASS 1b. the first tick that turns it on builds it: 126 chunks, far index 32176 of 80420 triangles
+PASS 3a. coarse, 20 km off: the far index alone, 32176 of 80420 triangles (0 far triangles missing, 0 chunks without far triangles)
+PASS 3b. coarse on the crossing, 450 m: 22 of 126 chunks full, the rest far - 40624 triangles drawn, exactly the near chunks' full ones and the others' far ones (40624)
+PASS 4a. a longer distance, 900 m (auto's view factor 2 over 450 m) with the eye unmoved: composed at once, 39 chunks full (450 m: 22), ROADLOD.dist 900
+PASS 4b. back to 450 m: the coarse step's index again (40624 triangles)
+PASS 4c. a 7 m move at the same distance composes nothing (the 40 m wait)
+PASS 5. full again: the mesh's own index and draw range
+PASS 6a. render_world ticks the roads with the row: on for coarse, and for auto while ROADLOD.auto is finite (at ROADLOD.auto x STRIPLOD.k); coarse at ROADLOD.near; the view camera passed (ROAD-CULL)
+PASS 6b. ...from dayApply, before the strips' apply
+PASS 6c. the row reads 'far strips and roads', auto by default
+PASS 6d. ROADLOD.near 450 m, ROADLOD.auto 450 m (THE USER 13 Dec via A0, "seem to look ok, do it": coarse past 450 m x the view's factor under auto, on every preset - the row is free, auto its default), and 'full' still a step of the row
+PASS 6e. an on tick reads no clock (timing false, 0 performance.now() over 32 ticks)
+PASS 6f. the throttle counts frames: every 15 ticks, 2 ticks ran of 32 (the eye 50 m on each)
+PASS 7. ROADLOD.cull on by default, zero (a turn sends only the chunks that change) (margin 35 deg, a turn past 10 deg composes at once: inside the margin)
+PASS 7a [compact]. on the crossing looking east: the near chunks whole (22) + the far chunks in the wedge (33 of 104) - 22512 triangles, exactly those (450 m layout: 40624), 18112 far triangles cut
+PASS 7b [compact]. a snap to the view behind composes AT ONCE with the throttle shut (1 compose): the west wedge (28 far chunks), the near ones whole
+PASS 7c [compact]. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: 40624 triangles, every one of the level view's 21248 among them
+PASS 7f [compact]. 3 km up looking straight down: nothing cut (0 far triangles cut, 32176 drawn)
+PASS 7d [compact]. cull.on = false: the 450 m layout again, every far chunk (40624 triangles)
+PASS 7e [compact]. no camera (a node rig, the old callers): the layout as before
+PASS 7a [zero]. on the crossing looking east: the near chunks whole (22) + the far chunks in the wedge (33 of 104) - 22512 triangles, exactly those (450 m layout: 40624), 18112 far triangles cut
+PASS 7b [zero]. a snap to the view behind composes AT ONCE with the throttle shut (1 compose): the west wedge (28 far chunks), the near ones whole
+PASS 7c [zero]. a pitch alone (60 deg down, the same heading) composes at once and only KEEPS more: 40624 triangles, every one of the level view's 21248 among them
+PASS 7f [zero]. 3 km up looking straight down: nothing cut (0 far triangles cut, 32176 drawn)
+PASS 7d [zero]. cull.on = false: the 450 m layout again, every far chunk (40624 triangles)
+PASS 7e [zero]. no camera (a node rig, the old callers): the layout as before
+PASS 7g [zero]. a 12 deg turn sends only the chunks that changed state: 25152 indices, under half of what compact sends for it (81936)
+PASS 8a. roadCullView's span = the brute-force sweep's widest ray in 14 of 14 views (level, down to the nadir, UP to the zenith, roll, zoom, portrait, 5K, a jitter, a tile: exact; the nadir on the bottom edge: never narrower)
+PASS 8b. the composing camera (east, level, 30 m): its culled index (18112 far triangles cut), 34 chunks in view, 0 drawn empty
+PASS 8d. THE WHIP: turned 180 deg in one frame, no compose yet: that draw takes the UNCUT LAYOUT (master's; its range 138768 = layW, never the full index) (fallbacks 0 -> 1), 33 chunks in view, 0 empty; the culled index back after the draw
+PASS 8d2. the next tick composes at once (the throttle aside) and the draw is culled again: 33 chunks in view, 0 empty
+PASS 8c. the checker's selftest: a guard fooled (the wedge claimed whole) drawing the east cut to a north view -> 26 chunks in view drawn EMPTY (red, as it must); a far chunk in view zeroed by hand -> 1 empty; put back -> 0
+PASS 8e. a 6 deg turn + 3 deg nod + 20 m move with no compose, and a sub-pixel jitter: the culled index both times, no hole (0, 0 empty)
+PASS 8f. a clone of the main camera (identical matrices) and an orthographic top view take the uncut layout (identity first), no hole; the main camera itself its culled one
+PASS 8g. the sweep: 288 views (30 m and 2.5 km; heading x pitch x roll), 0 with a hole after the compose, 0 fell back, 0 holes when whipped 180 deg; 144 views cut, 42 % of their far triangles on average
+PASS 8j. the fallback = master's layout at that eye: 40624 triangles drawn, the cut-off layout 40624 (the same set), layLive 40624 = 40624
+PASS 8j2. no draw took the full-resolution index while the LOD was on (0)
+PASS 8k. a 'rollanim' camera over 60 frames: 60 fallbacks, 2437440 triangles (60 x the uncut layout's 40624), versions 1/1/0 -> 1/1/0 (no upload), 0 holes; the main camera counted under road:main (500 draws)
+PASS 8l. a 12 deg turn composes the cut (1 compose) and sends 0 indices to the uncut layout
+PASS 8l2. a 60 m move: 1 chunks came or left near, 41088 indices sent to the uncut layout = their places + the near part (41088)
+PASS 8h. the under copy links to its road (roadCullUnderLink, underMerged's)
+PASS 8h2. east: 71 runs of the copy zeroed (9056 triangles), every chunk's run as its chunk stands (0 wrong), every run its own chunk's triangles (0 wrong)
+PASS 8h3. whipped west with no compose, the copy's draw takes its own index (fallbacks 0 -> 1); after the compose the runs follow the west wedge (0 wrong)
+PASS 8h4. cull off: the copy's own index; on again: its culled one
+PASS 8i. render_premises passes the road mesh to roadLod; underMerged records the copy's source triangles and links it
+PASS 8i2. the off switch: ?roadcull=0 -> false, sessionStorage flydiy.roadcull=0 -> false, neither -> true
+PASS 9a. at the setup: the road's own index untouched (80420 triangles, no copy of it, nothing made for it); the under copy primed [itself | its cut copy], drawn 0..48252; 1 attribute made (want 1, the copy's)
+PASS 9b. the first cut compose (18112 far triangles cut) makes 1 attribute: ONE buffer [the cut 0..138768 of 337788 | the uncut layout 337788.. (138768)], the main camera drawing its cut half - so its first draw sends both; the copy drawn on its cut half
+PASS 9c. a whip with no compose: the road draws the SAME buffer's layout half (337788, 138768), 33 chunks in view, 0 holes; the copy draws its own half (0, 48252); the cut half back after
+PASS 9d. 24 composes after it (turns, nods, moves up to 920 m): 0 attributes made, the cut + layout buffer and the copy the same objects
+PASS 9e. 'full': the road its own index, the copy its own first half; on again: no attribute made, the cut + layout buffer and the copy's cut half again
+PASS 9f. ?roadcull=0 (cull off at the setup) primes nothing: the mesh's own index untouched, no layout made, the copy would keep its own index (master's path)
+PASS 10a. the load: 2.08 MB made on the card (own indices, the copies, the cut + layout buffers); the short road's layout F + n = 24216 > its N 20040 (-5's room too small: its own buffer then), both roads cut (6656, 512 far triangles)
+PASS 10b. the roll-out, 40 frames, the main camera still + rollanim's 80 fallback draws: 0 bytes of bufferData, 0 of bufferSubData, 0 stale draws (want 0 / 0 / 0)
+PASS 10c. a slow flight, 240 frames (144 m, 60 deg) + rollanim's draws: 0 bytes of bufferData; 3 frames wrote, 237 wrote nothing and sent 0 bytes; 458.3 KB sent for 2065.0 KB written (1.91 KB a frame); 0 stale draws
+PASS 10d. the short road undrawn over 8 composes (turns + 45 m moves), then drawn: 0 stale draws (every range written while it was out of view sent), 138.8 KB sent for it, under its whole buffers (256.5 KB), no buffer made
+GATE ROADLOD: PASS
+=== STRIPINC ===
+
+(exit code null)
+[run_gates] 2/6 jobs done · running PATCHWORKER 210 s, PREMISES 14 s
+[run_gates] 2/6 jobs done · running PATCHWORKER 240 s, PREMISES 44 s
+[run_gates] 2/6 jobs done · running PATCHWORKER 270 s, PREMISES 74 s
+[run_gates] 3/6 jobs done · running PATCHWORKER 300 s, GROUNDCEIL 22 s
+[run_gates] 3/6 jobs done · running PATCHWORKER 330 s, GROUNDCEIL 52 s
+[run_gates] 3/6 jobs done · running PATCHWORKER 360 s, GROUNDCEIL 82 s
+[run_gates] 3/6 jobs done · running PATCHWORKER 390 s, GROUNDCEIL 112 s
+[run_gates] 3/6 jobs done · running PATCHWORKER 420 s, GROUNDCEIL 142 s
+[run_gates] 3/6 jobs done · running PATCHWORKER 450 s, GROUNDCEIL 172 s
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+GATE PATCHWORKER - build 2c3c5fd73a9e; the worker child: {"on":true,"seq":2,"asked":4523,"used":4523,"here":0,"batches":142,"workerMs":12635.196500000115,"waitMs":48.989999999955444,"why":"asked","matmap":"worker","matMs":1504} | the house worker {"kept":0}
+  the roads and the aprons (?roadw=1): {"on":true,"seq":141,"epoch":1,"asked":141,"used":141,"here":0,"missed":0,"workerMs":21152.102337000077,"waitMs":0,"why":"asked","late":false} | the worker {}
+  the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 1504 ms in the worker)
+  family           meshes    vertices   triangles   digest inline      digest worker
+  far terrain          16      571428     1078272   d51185283d8bcd68   d51185283d8bcd68
+  pave                 16      522544     1020336   86fd628866d62611   86fd628866d62611
+  pavement             56     1964032     2403422   098573edf90a7501   098573edf90a7501
+  poles               251      480400      886592   105849a62e36f26e   105849a62e36f26e
+  premises:patch     1437     7256428    13248752   29a15f43fe1a0c7d   29a15f43fe1a0c7d
+  rail                143     3426054     1142018   306b4bf132a4430b   306b4bf132a4430b
+  road                 46     2968518     3937818   3ed85e170156ebd7   3ed85e170156ebd7
+  the world step by family, the page's thread, node ms (inline -> worker): patch 28479 -> 8135, strips 37648 -> 37168, roads 28205 -> 7873, paved 5666 -> 27, other 20524 -> 19549
+GATE PATCHWORKER: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  588 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+[run_gates] 4/6 jobs done · running GROUNDCEIL 202 s, PAVEMENT 16 s
+[run_gates] 4/6 jobs done · running GROUNDCEIL 232 s, PAVEMENT 46 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 262 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 292 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 322 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 352 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 382 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 412 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 443 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 473 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 503 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 533 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 563 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 593 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 623 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 653 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 683 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 713 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 743 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 773 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 803 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 833 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 863 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 893 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 923 s
+[run_gates] 5/6 jobs done · running GROUNDCEIL 953 s
+=== GROUNDCEIL ===
+PASS the raster on in one world, off in the other
+PASS raster on: the ceiling bounds the ground: 1737 boxes, 4331099 points, 0 above it
+PASS raster on: the bound lowered by 1 cm is red on 324 boxes (the check sees a centimetre)
+PASS raster on: the new ceiling is never above the old one (1334 boxes lower, 403 the same)
+PASS raster on: the tight ceiling is lower on 1334 of 1737 boxes
+PASS raster off: the ceiling bounds the ground: 1737 boxes, 4331099 points, 0 above it
+PASS raster off: the bound lowered by 1 cm is red on 167 boxes (the check sees a centimetre)
+PASS raster off: the new ceiling is never above the old one (0 boxes lower, 1737 the same)
+PASS raster off: the ceiling is the old one to the bit on every box (nothing changes off the raster)
+     (row 4 from 41 s)
+PASS w15, a C172's box along the strip: the ceiling over the ground median 0.27 m (the old 3.65 m), at most 0.59 m
+     (row 5 from 42 s)
+PASS every bush strip's stoneMax bounds its stones: 26 strips, the tallest sampled 0.174 m, 0 over
+     (row 6 from 44 s)
+PASS a C172 at w15, raster on, 700 frames (stand + taxi): the cg every 10 frames and every node at the end the same bits with the tight ceiling as with the old (0 differ; cg 1109.9688, 281.3597, -9084.5274)
+PASS and it reads the ground less: 338850 node reads against 6701032 (5 %), 5721 ms against 10061 ms
+     (row 8 from 70 s)
+PASS a C172 at w15: full power, lift-off (frame 1397, 31.1 m/s), the throttle closed, touchdown (frame 1552, 29.7 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low: leaves it at frame 1844; the skip at the ceiling itself, no 3 cm: the same)
+PASS a Cub on skis at tw_ski: full power, lift-off (frame 944, 19.4 m/s), the throttle closed, touchdown (frame 1153, 20.2 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low, the skis never skipped: the same)
+PASS a C172 on w21, its wear at 2.5: rolled 738 m over the worn strip (no lift-off asked), full power, lift-off (frame 2154, 30.2 m/s), the throttle closed, touchdown (frame 2314, 29.0 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low, the tyres on the rough strip cams never skipped: the same)
+PASS the deliberately low bound (the skip 0.5 m under the ceiling) leaves the exact flight in 1 of the 1 cases whose tyres the skip can reach (the comparison is live)
+     (the skip at the ceiling with no 3 cm margin, the first version, on the first case: the same)
+     (ground reads and ms, the ceiling / the exact ground: a C172 at w15 797711/0 reads, 9591/29985 ms; a Cub on skis at tw_ski 496024/0 reads, 4661/12696 ms; a C172 on w21, its wear at 2.5 4477401/0 reads, 22964/70288 ms)
+PASS 12b SHARED WORLD: the C172's hop at w15 after the worn strip on the shared world, against a world of its own: the same bits
+     (row 9 from 303 s)
+PASS the wear at 2.5 and at 0.3 (w18, w7): 38400 points, 0 above the ceiling
+PASS 10a raster on: the ceiling bounds the ground over cells of 1.2-2.6 m: 528 cells (528 finite), 232679 points, 0 above it
+PASS 10a raster on: lowered by 1 cm it is red on 68 cells
+PASS 10a raster off: the ceiling bounds the ground over cells of 1.2-2.6 m: 528 cells (528 finite), 232679 points, 0 above it
+PASS 10a raster off: lowered by 1 cm it is red on 24 cells
+     (row 10 from 306 s)
+PASS 10b a C172 standing at w17, 600 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the box's one ceiling (the same); 600 frames cut
+PASS 10c standing at w17: 3767863 ground reads against the box's 8913669 (42 %), 8445 ms against 13946 ms (the exact ground 0 reads, 14159 ms)
+PASS 10b a C172 standing at w5, 600 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the box's one ceiling (the same); 600 frames cut
+PASS 10c standing at w5: 486000 ground reads against the box's 4615134 (11 %), 4792 ms against 7166 ms (the exact ground 0 reads, 10377 ms)
+PASS 10b a C172 crashing on w17, 900 frames (50 members broken): every frame's cg and every node at the end the bits of the exact ground (the same) and of the box's one ceiling (the same); 818 frames cut
+PASS 10b the crash broke the airframe (50 members) - the case reaches the pieces
+PASS 10d every cell 0.5 m low leaves the exact flight standing at w17 (at frame 90) - the comparison is live
+PASS 10e the C172 at w15, stand, taxi, take-off and climb (7200 frames, 2784 over 5 m, up to 384 m): 0 frames cut in the air (1635 on the ground)
+PASS 10e and the flight the bits of the box's one ceiling (the same): 3531771 ground reads against 7960459, 41633 ms against 43806 ms
+     (10: ms grid / the box's one ceiling / the exact ground: standing at w17 8445/13946/14159 ms; standing at w5 4792/7166/10377 ms; crashing on w17 15376/15719/21653 ms)
+     (row 11 from 520 s)
+PASS 11a raster on: the ceiling bounds the ground over 240 boxes round the water aerodromes, 321404 points, 0 above it
+PASS 11a raster on: lowered by 1 cm it is red on 32 boxes
+PASS 11a raster on: never above the coast-blind ceiling, lower on 120 of 240 boxes
+PASS 11a raster off: the ceiling bounds the ground over 240 boxes round the water aerodromes, 321404 points, 0 above it
+PASS 11a raster off: lowered by 1 cm it is red on 32 boxes
+PASS 11a raster off: never above the coast-blind ceiling, lower on 120 of 240 boxes
+PASS 11b a C172 seated on the ground at mk_sea, 600 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the coast-blind ceiling (the same)
+PASS 11c seated at mk_sea: 6304 ground reads against the coast-blind 5435799 (0 %), 6747 ms against 10709 ms (the exact ground 12639 ms)
+PASS 11b a C172 seated on the ground at SEA, 600 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the coast-blind ceiling (the same)
+PASS 11c seated at SEA: 7299 ground reads against the coast-blind 3409754 (0 %), 4949 ms against 7672 ms (the exact ground 10855 ms)
+PASS 11b a C172 seated on the ground at w10, 600 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the coast-blind ceiling (the same)
+PASS 11c seated at w10: 15842 ground reads against the coast-blind 4424356 (0 %), 5743 ms against 8713 ms (the exact ground 10957 ms)
+PASS 11d a C172 seated on the ground at the lake cb_sea, 600 frames: the bits of the exact ground (the same) and of the coast-blind ceiling (the same), 2228344 ground reads against 2228344 - the coast's bound leaves a lake alone
+PASS 11d a C172 seated on the ground at the lake w19, 600 frames: the bits of the exact ground (the same) and of the coast-blind ceiling (the same), 2226002 ground reads against 2226002 - the coast's bound leaves a lake alone
+     (11: ms coast-ceil / coast-blind / the exact ground: mk_sea 6747/10709/12639 ms; SEA 4949/7672/10855 ms; w10 5743/8713/10957 ms; cb_sea (lake) 6199/6065/10805 ms; w19 (lake) 6079/5689/10057 ms)
+     (row 11e from 646 s)
+PASS 11e mk_sea, the Petrel taxiing out onto the beach (the shore 520 m from the lane), 900 frames: the cg 0.83 m over the water at the start (-2..3), the fastest node 4.2 m/s (<= 150); the bits of the exact ground (the same); the nodes came within -0.12 m of the ground (< 0.3: the shore reached); 7386372 reads, 27676 / 42172 ms
+PASS 11e mk_sea, the float Cub drifting into the shore (the shore 520 m from the lane), 900 frames: the cg 1.54 m over the water at the start (-2..3), the fastest node 4.6 m/s (<= 150); the bits of the exact ground (the same); the nodes came within -0.10 m of the ground (< 0.3: the shore reached); 161350 reads, 6707 / 13036 ms
+PASS 11e SEA, the Petrel taxiing out onto the beach (the shore 495 m from the lane), 900 frames: the cg 0.83 m over the water at the start (-2..3), the fastest node 9.0 m/s (<= 150); the bits of the exact ground (the same); the nodes came within -0.37 m of the ground (< 0.3: the shore reached); 17027374 reads, 39870 / 48777 ms
+PASS 11e SEA, the float Cub drifting into the shore (the shore 495 m from the lane), 900 frames: the cg 1.54 m over the water at the start (-2..3), the fastest node 4.6 m/s (<= 150); the bits of the exact ground (the same); the nodes came within -0.72 m of the ground (< 0.3: the shore reached); 1876827 reads, 7731 / 12629 ms
+PASS 12a SHARED WORLD: after every run on it, a C172 standing at w17 (the same bits) and the Petrel onto the beach at mk_sea (the same bits) against a world of its own; 8581 / 8782 ms
+     (row 7 from 960 s)
+PASS hMaxRect: the lattice's ceiling only under the raster, the lower of the two, the off switch first
+PASS FLYDIY_GROUNDCEIL=0 (node) / FLYDIY_GROUNDCEIL = 0 (a page) turn it off
+PASS the solver: the skip 3 cm over the ceiling (the box's, or its cell's), never a ski node nor a tyre on the rough strip's cams
+PASS CEIL-GRID: each cell's ceiling is groundMaxRect over the cell grown by CG_EPS, + the 3 cm, never above the box's; FLYDIY_CEILGRID=0 the off switch
+PASS COAST-CEIL: the island's ceiling takes seaFloor(the rectangle's highest coast) only where that is under 0, the sea floor's law the one it bounds (non-decreasing in sd); FLYDIY_COASTCEIL=0 the off switch
+PASS the world: the wear margin is the live scales' own, never under 0.35
+PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rockIn gives (0.07 + 0.2)
+(959.7 s)
+GATE GROUNDCEIL: PASS
+=== PAVEMENT ===
+1. THE BUILDERS - a strip and a road, draped
+PASS strip: 3950 vertices, 0 with a NaN
+PASS strip: every vertex inside the box + shoulder (0 out)
+PASS strip: dEdge = the box SDF at every vertex (0 off by > 1e-4)
+PASS strip: the pavement's edge is a vertex row (304 vertices at |v| = wid/2, 0 with dEdge != 0)
+PASS strip: y = heightAt + lift at every vertex (0 off)
+PASS strip: field.at agrees with the attributes at every vertex (0 off)
+PASS strip: the tangent is the heading, the shoulder keep 1, the class row right (0 off)
+PASS strip: u monotone along (158 columns x 25 rows, 0 steps back)
+PASS strip: 22608 indices, all in range
+PASS strip: every triangle faces up (0 wound down)
+PASS road: 3190 vertices (290 x 11), 0 with a NaN
+PASS road: dEdge = w/2 - |v| at every vertex (0 off)
+PASS road: u = the polyRoad's arclength, 0..837.5, monotone (0 out, 0 back)
+PASS road: field.at on the centre row returns the row's own (u, 0) (0 off)
+PASS road: the tangent never folds (0 turns of more than 90 deg)
+PASS road: the shoulder keep rides in aPavT.y (0 off)
+PASS road: the two outer rows differ in length on the curve (836.0 vs 839.0 m)
+PASS road: 17340 indices, all in range
+PASS road's border: without the rule the drawn ground stands over it, 6662 of 15360 samples, to 630 mm (the planted fault)
+PASS road's border: over the drawn ground beside a bank (31 of 15360 samples under it past 0.4 m from the edge, 276 nearer, to 182 mm; 6662 without the rule)
+PASS road's border: the road and its edge do not move (0 vertices), the border only rises (0 otherwise), 2304 triangles either way
+PASS road's border: beside an 8 m drop no vertex climbs more than SIDE.capAll 1 m (584 raised, the most 1000 mm)
+PASS road's border: over another pavement it stays as it was
+PASS road's border: its lattice is the patch's near level (2 m; render_premises PL.res[0] 2)
+PASS border laid later: a merged mesh's two roads, 3 slices, 522 heights raised, every position and normal a side-on build's (0 off)
+PASS border laid later: a road's own mesh the side-on bytes (0 off); another road's answer refused
+PASS border laid into the game's points (56-byte points: 3 x float normals, 2052 vertices): every position and normal the tagged side-on build's (0 off), 0 normals off unit length (worst 3.8e-8)
+PASS border laid: render_premises lays it through PAV.sideApply and uploads the normal by its item size
+PASS polygon: every triangle faces up (0 wound down)
+PASS polygon: dEdge's sign is inPoly's at every vertex (0 off)
+PASS polygon: a ray down onto the L's inner corner hits it
+PASS a long polygon across the axes: no hole within its shoulder (0 of 2662 points)
+PASS ...and nothing built past it: 0 triangles out of reach, 35735 m2 drawn (its reach 39184; its box 219000), no vertex unused
+PASS a far strip: its coarse form out of the refined one (350776 -> 2664 triangles) is the builder's, byte for byte (every attribute), 0 ground reads
+PASS ...and a strip that does not hold its stations gives null (the caller builds it)
+3. THE RECORDER - sitePaintStrip on the analytic HOME
+PASS every opaque fill recorded: 73 of 73 (7 translucent mowing stripes skipped)
+PASS the chevrons: 4 segments from 2 strokes
+PASS every rect inside the strip's box (13 rects/rules from 73 fills)
+PASS the centre dashes are ONE rule: period 29 m, 11 m dashes, 0.6 m wide
+PASS the threshold bars: a v-rule of period 4 m at each end (2)
+PASS the hold-short lines are yellow (kind 1): 4 rects/rules
+PASS every kind is 0 (white), 1 (yellow) or 2 (mown)
+PASS road marks: asphalt 6 m = 2 edge lines + a centre rule (3), 4 m = edge lines only (2), gravel none (0)
+4. THE HOOK RULES - one program for every pavement
+PASS ATMO.inject is the hook's first statement
+PASS no textureGrad / textureLod on the arrays (fxc)
+PASS the hex fetches keep their corner across an edge: 0 of 167 straddling pairs change a weighted corner (master's order: 167 of 167)
+PASS every loop's bound is a uniform or a small constant without a texture read (19 loops)
+PASS 2 samplers declared (the budget is 8 beside three's own)
+PASS every anchor the hook replaces is in r186's standard shaders
+PASS every GLSL uniform is in the material's table (54)
+PASS the program key is the hook's, the same for a concrete strip and a gravel road
+PASS the per-material rows: the marks, the lanes (concrete), the ruts (gravel)
+PASS the material is transparent (the fade) and does not write depth
+PASS PAV-FAST: every one of its 9 cuts is in today's text (9) and gone from the fast one (0 left)
+PASS PAV-FAST: the vertex text the same, 8 samplers (the budget is 8), the fbm table (2048 x 2048) on the fast material alone
+PASS PAV-FAST: its own program key (fast:pavement:756:exit:l...: fast: + today's); off, the strip's near pieces at STRIPNEAR.px
+PASS PAV-TILE: the fast pvTile is R2 for gravel and concrete alike (3 turned cell reads, no plain read of the tile, no far fade, no class switch)
+5. THE RECIPE - the classes name baked sets
+PASS every class slot names a set the prep baked (8 classes x 7 slots)
+PASS every set has a size in metres and is CC0 (35 sets)
+PASS the library's 167 files for the pavement's 35 sets (4 maps + the cooked layers each; 8 flat maps are constants) are on disk
+PASS a paved class turns its hex tiles by 10 deg at most, a loose one freely
+PASS export -> set -> export is bit-identical
+PASS every knob's default is a finite number (143 knobs)
+6. COVERAT - what the cover ring may plant
+PASS PAVE_BAND (the core) equals CLASS_DEF.band (the viewer) for every class
+PASS PAVE_FADE 6 = the recipe's fadeW 6
+PASS PAVE_SIDE 1.8 = the recipe's drawn side: sideW 1.2 + edgeChip 0.6 (sideFade 1)
+PASS PAV_KEYS (the core's validator) = ENTRY_KNOBS + marks (the viewer's): bareSide crackK laneW marks mossK paintAge patchK rubberK rutBand stoneThin stoneW wet
+PASS pav.marks may say auto | none | edges | centre
+PASS four stands paint eight rects (a lead-in line and a nose stop each): 8
+PASS every mark sits at a POSITIVE u about the polygon's centre (min 46.000) - polyGeometry writes aPav.x = u + halfW, so a mark written about zero lands off the mesh
+PASS the row is pitched 10 m and centred on the polygon: v -15 -5.0 5.00 15.000
+PASS a stand is painted YELLOW (kind 1)
+PASS STAND_KEYS (the core's validator) = the knobs standMarks reads (the viewer's): bar lead n pitch u0 vOff
+PASS 13/31's centre: kill 1 on concrete
+PASS the band (1 m inside its edge): kill 1
+PASS the fade (3 m past the band): kill 0.500, boost 0.247
+PASS 20 m past the band: nothing (null)
+PASS the far field answers null
+PASS a residential plot's middle (townLawn 1, the default): {"kill":0,"boost":0,"kind":"lawn","cls":null,"grass":{"kind":"lawn","h":0.12,"density":1}}
+PASS townLawn 0 (the cost measure): no lawn: {"kill":0,"boost":0,"kind":"none","cls":null,"grass":{"kind":"none","town":true}}
+PASS the zone rule: industrial none, an override wins
+PASS the analytic road: {"kill":1,"boost":0,"kind":null,"cls":"gravel","grass":null}
+PASS the analytic HOME (a grass strip thins, never bare): {"kill":0.6,"boost":0,"kind":null,"cls":"grass","grass":null}
+PASS 100 000 coverAt calls in 53 ms
+PASS coverAt(x, z, `pave`) gives the same kill and never a plot
+PASS and is no dearer a call (best of 5 interleaved: 36 ms against 40, within 10 %) - the tree fill runs it on every lattice point
+PASS the 'sides' law: 13/31's centre kill 1, the band (1 m inside its edge) kill 0 cut 1, its pave half kill 1
+PASS the forest fill / stand cards / colour bake keeps the pavement law (src/viewer/render_world.js)
+PASS the open-ground fill keeps the pavement law (src/viewer/render_world.js)
+PASS `paved` itself keeps the pavement law (src/viewer/render_world.js)
+PASS the rocks and the debris (and the far rock map through it) keeps the pavement law (src/viewer/cover_ring.js)
+PASS r_taxi_ne refuses a tree out to 20.0 m from its centreline (its edge is at 12.0)
+7. THE GUARDRAIL - the rule, the runs, the beam
+PASS a flat straight road rails nothing
+PASS the shelf bend: 1 run, side 1 (the outside)
+PASS a 6.3 m fall takes one beam (the second wants 8 m)
+PASS a 18.5 m cliff gets the picture's second beam
+PASS no NaN in the beam
+PASS every vertex outside the pavement (r 123.39..123.99; the road's edge is 123.0, the post line 123.55)
+PASS the beam between -0.25 and 0.76 m over the ground
+PASS 28.5 triangles a metre (the beam and a post every 4 m)
+PASS an 18 m rule drops a single 8 m dip
+PASS keep() false forbids every run (a plot, a junction)
+PASS a road under 3.2 m wide carries no rail (a track)
+PASS the bare bed reads a 40 m fall and takes two beams
+PASS filled, the same bank falls 6.00 m to the WATER and takes one
+PASS and on the same side either way
+PASS GRAPHICS > guardrails off hides every rail, and one built while off
+PASS and on shows them again
+PASS a road's `rail: 'off'` builds nothing
+PASS `rail: 'on'` rails both sides whole
+8. THE POWER LINE - the poles, the side, the cable
+PASS a road under 70 m carries no line
+PASS nor one under 3.2 m wide (a track)
+PASS 18 poles, every 30.1-37.4 m (34 +- 4)
+PASS all on ONE side, 3.05 m off the centreline (the edge plus 0.55)
+PASS a street lamp on every 2 (9 of 18)
+PASS a keep that refuses the inland verge moves the line to the other (side -1 -> 1, 18 poles)
+PASS keep() false leaves the road bare
+PASS 4 wires a pole (3 conductors and the service cable)
+PASS every hook over 6 m and under the pole's top (8.28 m)
+PASS the conductors spread 0.84 m across the crossarm
+PASS 18 poles, 17 spans
+PASS the cable in 2 meshes (a chunk every 10 spans, so the frustum can drop one)
+PASS no NaN in the cable
+PASS the cable between 15.36 and 17.76 m (the pole's top is 18.28)
+PASS a chunk's bounding sphere is 164 m (the road is 600)
+PASS a 34 m span is drawn to hang 0.62 m
+PASS a road's `poles: 'off'` builds nothing
+PASS GRAPHICS > power lines hides every line, and shows them again
+PASS a 25 km road: 737 poles, the last 18 m from its end (the budget 40 a km, no total)
+PASS its 369 lamps come in the cable's 74 chunks (at most 6 a chunk)
+PASS its cable: 736 spans in 74 chunks, 279 k triangles in all
+PASS the eye at its middle draws 8 of 74 chunks (those within 1200 m)
+PASS ...and of its lamps 40 in 8 meshes (the rest culled with their chunks; one merged mesh drew all 369)
+PASS the eye at its start: the first chunk drawn (cable and lamps), the last not
+PASS the game bags a line's lamps by its chunks, marks them for the cull, and a culled chunk's lamps lend no light
+PASS a reach past the road draws it all
+9. THE LANES - how many by width, and what is painted between them
+PASS under 5.2 m a road is ONE lane (a single shared track)
+PASS a 6-7.5 m road is two lanes
+PASS 11 m -> 3, 14 m -> 4, 30 m -> 6 (the cap)
+PASS a soft road has lanes but no paint
+PASS two solid white edge lines, 35 cm in from the pavement edge
+PASS a single-lane road carries its edges and no centre line
+PASS two lanes: one DASHED YELLOW down the middle, 3 m on and 9 m off
+PASS four lanes: a DOUBLE SOLID yellow between the directions
+PASS and a white dashed divider between the lanes going the same way
+PASS lanesOf is the one lane rule (roadMarks and the uniform both call it)
+PASS the paint wears where the traffic runs (the marks' keep takes the polish)
+PASS a 2.2 m track's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 0.77 m <= 0.77
+PASS a 6 m road's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 2.10 m <= 2.10
+PASS a 24 m taxiway's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 8.40 m <= 8.40
+PASS a straight road is left alone: 3 points, 100.0 m
+PASS the two ends are never moved
+PASS a corner between SHORT legs is still rounded and stays between them: 7.5 deg
+PASS a repeated point does not produce NaN
+PASS no road on the island doubles back on itself (138 roads, and every corner of them rounded)
+12. THE TABLE - one material, a row a part; THE MERGE - per cell, in draw order
+PASS the table shader is the shipped text with every replacement anchored (none lost)
+PASS no per-mesh uniform array and no aPavK / vPavK left in the table text
+PASS the row id is a FLAT varying on both sides, rounded (never an interpolated input, G1046)
+PASS the row is loaded at the top of the chain; cls/seed/halfW/halfL from it, the seed still snapped
+PASS the table text: no textureGrad / textureLod (fxc)
+PASS every table loop bounded by a row count or a small constant (19 loops)
+PASS PAVTEST t1's anchor is in the table text too ("// ---- 7 the markings")
+PASS PAVTEST t1's anchor is in the table text too ("// ---- 8 the rubber")
+PASS PAVTEST t2's anchor is in the table text too ("diffuseColor.rgb = col; diffuseColor.a =")
+PASS PAVTEST t5's anchor is in the table text too ("gPavN = normalize(T * nTn.x + Bv * nTn.y")
+PASS PAVTEST t8's anchor is in the table text too ("dE = vPav.z, shW")
+PASS a concrete strip, marks + segs + two keep boxes: the row is the old material's uniforms, texel for texel (200 texels)
+PASS a concrete strip, marks + segs + two keep boxes: row 0 on all 3950 vertices; aPavK and uv dropped (the old path keeps them)
+PASS a concrete strip, marks + segs + two keep boxes: 56 bytes a point by default, place and u, v to the bit
+PASS a concrete strip, marks + segs + two keep boxes: the depth within 0.00 mm, the keep 0.0e+0, the tangent 0.0e+0, the normal 0.0e+0
+PASS a gravel road, faded ends: the row is the old material's uniforms, texel for texel (200 texels)
+PASS a gravel road, faded ends: row 1 on all 2665 vertices; aPavK and uv dropped (the old path keeps them)
+PASS a gravel road, faded ends: 56 bytes a point by default, place and u, v to the bit
+PASS a gravel road, faded ends: the depth within 0.00 mm, the keep 0.0e+0, the tangent 0.0e+0, the normal 0.0e+0
+PASS an apron with stands, its own recipe: the row is the old material's uniforms, texel for texel (200 texels)
+PASS an apron with stands, its own recipe: row 2 on all 1504 vertices; aPavK and uv dropped (the old path keeps them)
+PASS an apron with stands, its own recipe: 56 bytes a point by default, place and u, v to the bit
+PASS an apron with stands, its own recipe: the depth within 0.00 mm, the keep 0.0e+0, the tangent 0.0e+0, the normal 0.0e+0
+PASS ONE material for all three (transparent, no depth write), its program key the table hook's
+PASS the table text declares 7 uniforms, all on the one material (uPavA uPavN uPavOn uPavDbg uPavWet uPavHexC uPavT)
+PASS setKeep re-packs the row (1 keep box)
+PASS whole parts, grouped by reach: the merge keeps every triangle once, with its row: 15408 of 15408 in 2 meshes (0 twice, 0 strange)
+PASS whole parts, grouped by reach: inside every merged mesh the parts' triangles run in DRAW ORDER (the crossing strip first, then the longer)
+PASS whole parts, grouped by reach: every pair of overlapping triangles of the two crossing strips is in ONE mesh (6836 pairs, 0 split)
+PASS whole parts, grouped by reach: culled on their own - 2 meshes, the far strip in none of the others', the largest sphere 465 m
+PASS whole parts, grouped by reach: each part's row is owned by exactly one merged geometry (the sources hold none)
+PASS whole parts, grouped by reach: disposing the merged geometries gives the three rows back
+PASS split per 256 m cell: the merge keeps every triangle once, with its row: 15408 of 15408 in 8 meshes (0 twice, 0 strange)
+PASS split per 256 m cell: inside every merged mesh the parts' triangles run in DRAW ORDER (the crossing strip first, then the longer)
+PASS split per 256 m cell: every pair of overlapping triangles of the two crossing strips is in ONE mesh (6836 pairs, 0 split)
+PASS split per 256 m cell: culled on their own - 8 meshes, the far strip in none of the others', the largest sphere 315 m
+PASS split per 256 m cell: each part's row is owned by exactly one merged geometry (the sources hold none)
+PASS split per 256 m cell: disposing the merged geometries gives the three rows back
+PASS every row and every own material given back (0 rows, 0 materials left)
+13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatever the surface; the look per surface type
+PASS every strip kind and road class draws its declared width: drawn - declared 0.02 .. 1.91 m over 16 kinds, the opaque core >= declared - 2 x opaqueDepth, the side within its reach (paved 1.8 m, soft / grass the old torn edge's 3.05 x its spread)
+PASS the grass strip draws what the dirt strip draws (19.91 vs 19.91 m of 18; its opaque core 17.00 m - it was 45 % over its whole width)
+PASS the CPU twin's laws are the shader's (5 of 5 lines found in GLSL.map)
+PASS the runway look: 59 knobs (pv, sf, gr, sn x 10), each a KNOBS row, its default in range
+PASS mud: a dirt strip's marks / relief / passes dry [12,3,0,0], a rung at mud 0 the same, at mud 1 [16,7,1,1], the rung off [12,3,0,0]; a fixed mud class's marks 1
+PASS the surface saturation: 1 by default for every type (1), 0 read (0)
+PASS the graded mean: x1 the same bits, x0 grey (0.3323 0.3323 0.3323)
+PASS the defaults: the multipliers 1, the paved side the edge zone's (1.2 m from 0.35), the soft and grass sides the old torn edge over edgeSoft 2.6 m (PAVE_SIDE_SOFT 7.9 = its reach, 3.05 x)
+PASS a tint keeps its mean (hue .33 x .5 -> 0.76, 1.50, 0.74, mean 1.000): brightness alone moves the light
+PASS a grass strip's part carries its look: surface x 1.461/1.648/0.791, side 3 m from 0.2, wear 0.5 on the wheel band and the ruts
+PASS the live overlay reaches a made part (surface r 1.461 -> 0.674), takes only look keys, and clearing it gives the premises' back
+PASS opaqueDepth: a soft edge and a grass strip's own lawn as deep as a paved chip (0.8 m), a grass road still never sunk
+PASS a grass strip is a trail through its own drawn tundra (grMatch 1): not sunk, its tufts the ground's colour, the tundra drawn round the worn lanes and faded into the ground over a ragged ~2 m, the tracks in it - two look keys, the law in GLSL.map
+PASS snow is its own surface type (sn): under the island's runway look (sfBright 0.76, sfTint 0.2) a snow strip's surface is snow's - linear 0.718 0.719 0.721 (luma 0.719 > 0.55, saturation 0.005 < 0.12), not the dirt look's olive
+PASS a snow strip reads the ground's snow: matched (snMatch 1), the ground under it not sunk (a strip, a platform), its row the wash 0.45 / edge 3.0 m / drifts 1.00 over 2.5 m, the cover off the world's snowline (in its row, re-applied when it moves); the law in GLSL.map
+PASS its edge blends: the wash at most 0.45 (<= snPackA 0.45 <= 0.6: the ground's snow shows through), at the declared edge 0.17 of it (no step), 10-90 % over 2.32 m (>= 1.5), its half line wandering 0.72 m along the strip (>= 0.4: no straight edge)
+PASS the soft classes' own lift: under the island's record (sfBright 0.76, sfGravelK 0.4474) gravel draws its old 0.34 look (0.349 0.394 0.277), dirt / sand / mud the 0.76 lift (dirt 0.779 0.881 0.620), grass its own (unmoved); without the factors (each 1) the soft type's brightness alone
+PASS no other surface changed: 21 class x kind rows equal to master's
+PASS the twin is the shader's: pvTile's lattice, weights, hash, turn and offset are in the GLSL as the twin reads them
+PASS the concrete's base is hex-tiled (hexOn 1, 2.0 cells a 2.00 m tile, turned up to 8.0 deg a cell)
+PASS the negative control: a plain tiling repeats at its tile (100.0 % of the samples the same 2.00 m on, 100.0 % at 6.00 m)
+PASS no repeat under 300 m: over 1200 lattice shifts (u, v, diagonal, every 1.00 m) at most 0.00 % of 600 samples land on the same fetches
+14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip's two rows; absent, every strip as it was
+PASS no shipped strip moves but the user's: no fixture but the record and the AFB (41) save carries rutBand / bareSide; w11 at the user's 2 / 0.5 (1 of 1); the other Jolene runways of 33 (28 soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0
+PASS the band law: absent = today's (squeeze 1, dilation 0, half 1.948 m on a 20 m strip); the drawn rutLaw = the felt laneLaw over 6 cases; the shader's law in pavement.js (9 of 9 lines); both keys a strip's pav
+PASS the rows: a gravel strip with rutBand 8, bareSide 1.5 carries 8 / 2.5 (uTile2.w / uLayer2.w, the bare side + 1); the same pav on concrete and on a gravel road: 0 / 0, 0 / 0
+PASS the bare sides draw: a 20 m gravel strip 21.83 m drawn as today (a rut band alone moves no edge: 21.83); band 8 + bare 1.5 each side: 12.91 m (11 + today's tear 1.83); bare 0 over today's band: 5.85 m
+PASS the felt ruts follow the band: a 20 m bumpy strip (rut 10 cm) with rutBand 10 sits 6.6 cm lower 3.2-3.8 m out (the lanes spread there), 0.00 um apart 9 m out; no rutBand: the same field to the bit
+PASS the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip
+PASS strip near: 209 k triangles drawn as 10.3 to 208.9 k over 10 eyes, the ground covered once, no seam (12 random grids too), what is left out 0.21 px at most
+PASS strip reach: 121036 triangles left out over 14 grids, none that reaches inside 8 m, none new; a paved, a banded, a snow strip whole; 7.98 m for Plateau
+PASS an apron 100.000 m deep: 2590 triangles past the 65.5 m stop, 0 of them with a point under 20 m; no triangle spans more than 2.828 m of depth
+12b. POINTS36 - the same gate with ?pav36=1
+PASS ?pav36=1: every row of this gate holds (247 pass, 3 of 3 parts carry 36-byte points)
+17. THE BORDER STONES, THEIR OWN WIDTH (WS-389) - a strip with its own stoneW and stoneThin; every other strip as it was
+PASS only 02/20 carries them (w2: band 1.5 m, stones to 25 m, stoneThin 2); every other strip resolves them to 0
+PASS stones to 25 m, stoneThin 2: 2469 stones, by 5 m out 1119 / 754 / 393 / 160 / 41 / 2 - fewer each step, none on the strip or past their width; without stoneThin 2520, 243 / 388 / 474 / 590 / 637 / 188 (no more stones than that); absent = 0, the very same stones
+PASS the page plants them over stoneW, or over the band where a strip has none
+18. THE EYE ORIGIN (WS-812) - the island-wide roads and aprons stand at the eye; the tag is a convention, and every other pavement mesh stands at whole metres
+PASS the chunk opens the table's vertex body (the tag test at 1e-3), and the depth copy's program carries it
+PASS eyeAdd + eyeTick: the mesh at the cell + tag (23552.25, -23551.75), every vertex exact through the origin, the sphere's world centre kept (0.0e+0 m), the ray hits where it hit (0.0e+0 m)
+PASS a cell crossed: the mesh at the next cell (24064.25), the sphere's world centre kept
+PASS eyeAdd refuses a mesh under a turned parent and a placed mesh
+PASS eyeAudit: 3 pavement meshes (2 eye, 1 whole), clean; each of five strays red
+PASS frozen as the roads group is: the drawn matrix is the origin (23552.25, -23551.75), the depth child's too, the mesh in the frustum at the eye, the audit clean
+PASS a frozen eye mesh whose drawn matrix lags the origin is red (the matrix and the sphere rows)
+PASS the next tick writes it back
+19. THE BORDER'S ASK GATHERED (SIDEGATHER) - a slice of the roads a picture under its budget, the refine test the same booleans, the same list
+PASS the SIDE GATHER block and the old refine test lift from render_premises.js (REFINE_NEAR 150)
+PASS (a) the refine test through the boxes built once answers as the old one: 205 roads and polygons (88 near a runway), 1516 points about the reach (421 in) - 0 differ
+PASS (b) the gather: 138 roads in 2 slice(s), the worst 2.10 ms (budget 2 ms + the worst road 4.584 ms); the list = the one-frame list built with the old test, far first: true
+PASS (b2) the gather holds its budget on the OLD test's load too: 31 slices, the worst 23.06 ms (the worst road 22.566 ms)
+PASS CONTROL: the ask WITHOUT the gather (one frame, the old test) breaks the same law - 131.1 ms in 1 slice > 2 + 22.560 ms (the one-frame build: 131.9 ms)
+PASS the slicer stops at the first road past the budget: roads a slice 3 3 3 1, each once in order
+PASS (c) the wiring: sideTick gathers a slice a picture and posts the next, ?sidegather=0 builds and posts in the one frame with the old test
+GATE PAVEMENT: PASS
+
+──────── summary ────────
+ROADLOD   PASS     2.0 s
+STRIPINC  FAIL   194.1 s
+PATCHWORKER PASS   464.2 s
+PREMISES  PASS    82.0 s
+GROUNDCEIL PASS   960.0 s
+PAVEMENT  PASS    67.2 s
+total           1769.5 s
+wall            1238.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
