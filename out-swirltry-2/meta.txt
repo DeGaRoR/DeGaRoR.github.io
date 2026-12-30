@@ -1,0 +1,7 @@
+pilot-swirltry-2 (A0 REDS), WORKER-10, alone
+HEAD 72c3943001e7e21addf2db08f743a35119640457 (want 72c3943001e7e21addf2db08f743a35119640457)
+19c27d9b65 an ancestor: yes
+d66dfa1eb9 (swirlnew-1) an ancestor: yes
+parent: 8c23bbe1d572960306775e7d4089d5e725e71ff6
+UTC start 2026-12-30T22:23:52Z; nproc 4; node v22.24.0
+command, from the repo root: bash ci/swirltry-2/run.sh "$PWD/out-swirltry-2" (run.sh exactly as committed: node --check of its 9 files, build, pull.js then travel.js under FLYDIY_SWIRL=new, each under timeout 2400)
