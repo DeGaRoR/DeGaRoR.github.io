@@ -5,3 +5,8 @@ final2-pn-B HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 start 2026-12-30T22:17
    line 2 exit 0 22:25:34 wall 451 s, peak RSS one process 8263 MB, all processes 8263 MB (ps every 10 s)
 GATE PARKED: PASS
 PARKED    PASS   446.8 s
+== line 3 start 22:25:36: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+   line 3 exit 0 22:31:27 wall 351 s, peak RSS one process 7509 MB, all processes 7548 MB (ps every 10 s)
+GATE PAVEXACT - build 2d2107ee4ebb; old: polygon bound false, height reuse false | new: true, true
+GATE PAVEXACT: PASS
+PAVEXACT  PASS   346.8 s
