@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-30T03:28:47Z
-RUNNING: stepcost-4 (A0 REDS) since 02:11Z
+2026-12-30T03:37:04Z
+RUNNING: idle
 QUEUE PLACES: 1 stepcost-4 RUNNING (A0 REDS): B 60000 + TRACKS 60000, then stopped (its run_gates door line skipped: stepcost-7's supersedes) / 2 stepcost-7 (A0 REDS, the ready's run, bce30afbf6, TV3 cut-off 05:00Z, timed, ALONE) right after; PARTIAL after RUNGATES / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
