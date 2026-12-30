@@ -1,0 +1,6 @@
+id: ig3-WN (from * A0 REDS, impguard-3 58c7faab35, the replacement for the cancelled ig1-WN)
+ref: 607b293293fe956377a0ee3391b82d7aa3bb994b (claude/ci/ig3-1), fresh detached worktree, HEAD 607b293293fe956377a0ee3391b82d7aa3bb994b, tree not edited
+start UTC: 2026-12-30T07:49:33Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, alone
+command: the lines of ci/ig3/ig3-WN.txt as bash ci/ig3/run.sh N "$PWD/out-ig3-N" runs them, but lines 7 (TREESHEETS) and 8 (IMPSHARE) HELD (HELD.txt: browser gates); then START=13 bash ci/ig3/run.sh N "$PWD/out-ig3-N" for the per-gate table (its START path skips every line)
