@@ -13,3 +13,14 @@ CABINFIRST PASS  1343.1 s
 GATE BOOTLIFT: PASS
 BOOTLIFT  PASS  2043.2 s
 == W8: PAUSED after line 4 at 00:38:31 for A0's mirw-W8 (World water, MIRROR WARM); resumes with START=5 in this tree
+== line 5 start 02:12:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGGEAR
+   line 5 exit 1 02:32:34
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+GATE DMGGEAR: FAIL
+DMGGEAR   FAIL  1233.1 s
+== line 6 start 02:32:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
