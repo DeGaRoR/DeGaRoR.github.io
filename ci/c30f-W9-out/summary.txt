@@ -9,3 +9,4 @@ GATE TOUR: PASS
 TOUR      PASS  4959.0 s
 == line 4 start 14:48:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GDSLICE
 == PAUSED 14:48:31 by [CLOUD] WORKER-9 after line 3 (A0 REDS: the treelight job slotted between two lines); line 4 had only just started: killed, no verdict, re-run on resume (START=4)
+== RESUMED 15:43:43 by [CLOUD] WORKER-9: START=4 (after treelight-2-WN)
