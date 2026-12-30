@@ -1,0 +1,1 @@
+swirlnew-3: ref claude/ready/swirlnew-3 = 5fa9843a852ec8a3c9c267fc6f9017baef26f830; started 2026-12-30T20:58:16Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone
