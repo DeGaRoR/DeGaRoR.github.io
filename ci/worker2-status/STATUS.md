@@ -1442,6 +1442,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:19 DONE Pilot wheelloop-3 (88f2175bb): CHECK 2/2, build 0, PROBE exit 0 ('DONE probe'), wall 81 s; probe.txt (C172 and Cub x swirl live/new, every row t/V/hdg/yaw/fin yaw/wheels sum/per wheel Fn slip Fside M) + summary pushed on claude/ci-results-pilot-wheelloop-3. W2 IDLE
 - 22:14 A0: Pilot yawgrow-1 (2790f2dd4 on 436de595a; 8c23bbe1d5 an ancestor: checked) STARTED
 - 22:17 DONE Pilot yawgrow-1 (2790f2dd4): CHECK 0, build 0, PROBE exit 0 ('DONE probe'), wall 81 s; probe.txt + summary (20 SUMMARY rows) pushed on claude/ci-results-pilot-yawgrow-1. Only one case GROWS: 'Cub | 15 m/s | stick back | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 5.32 s, -> 8 in 7.13 s (doubling 1.82 s)'; every other case HALVED (stable)
+- 22:17 A0: Pilot spittrace-1 (3457d63f4 on 4c6b3bbd9; 5fa9843a85 an ancestor: checked) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
