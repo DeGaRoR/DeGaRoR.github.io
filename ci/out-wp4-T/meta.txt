@@ -1,5 +1,5 @@
 JOB wp4-T (* A0 REDS: wp4-WT, MATONCE timed, first after ws8593-WA (A0), list ci/wp4/wp4-WT.txt run EXACTLY as committed); out claude/ci-results-wp4-WT, ci/out-wp4-T/ (the folder out-wp4-T as the job names it: summary.txt + line*.log; nothing built is pushed)
-start 2026-12-30T06:23:18Z; RUNNING
+start 2026-12-30T06:23:18Z; end 2026-12-30T06:24:16Z
 the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/wp4-1 fetched by name; fresh detached worktree at 992500ff511c7f097b0c7b8643b4b0ed014cee65, HEAD 992500ff511c7f097b0c7b8643b4b0ed014cee65; from its root: bash ci/wp4/run.sh T $PWD/out-wp4-T (its line 1 builds the sources; never committed; the list unedited, no line skipped)
 afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine

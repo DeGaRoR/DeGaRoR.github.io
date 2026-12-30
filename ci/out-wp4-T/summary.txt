@@ -12,3 +12,4 @@ MATONCE   PASS     0.1 s
 == per gate (wp4-WT, 06:23:54)
 MATONCE PASS       1 PASS;
 REDS WP4 W T DONE 06:23:55: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
