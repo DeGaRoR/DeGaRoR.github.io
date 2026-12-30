@@ -27,3 +27,4 @@ LIGHT  GATE LIGHT: PASS  | exit 0, wall 9 s
 MATLIB  GATE MATLIB: PASS  | exit 0, wall 48 s
 MEDIA  GATE MEDIA: FAIL  | exit 1, wall 2 s
       FAIL index.html names handbook.8a526809.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+MIRROWN  GATE MIRROWN: PASS  | exit 0, wall 13 s
