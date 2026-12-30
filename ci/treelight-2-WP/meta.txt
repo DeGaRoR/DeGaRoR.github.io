@@ -1,0 +1,13 @@
+job treelight-2-WP
+ref b945ee431b4f8f614bf4fb17e12e720e71f73731 -> b945ee431b4f8f614bf4fb17e12e720e71f73731
+start 2026-12-30T14:57:23Z
+nproc 4
+build 0
+cwd /workspace/wt-job-treelight-2-WP
+cmd:
+cp /tmp/claude-0/s/347597138356/scratchpad/q/pw_treelight-2-WP ci/treelight-2-WP/commands.txt; ( cd flyDiy && node --check src/viewer/render_world.js && node --check src/viewer/trees.js ) > ci/treelight-2-WP/check.txt 2>&1; e=$?; if [ $e = 0 ]; then echo 'CHECK ok (render_world.js, trees.js)' | tee -a ci/treelight-2-WP/check.txt; touch ci/treelight-2-WP/CHECK_OK; else echo "CHECK FAIL exit $e: STOPPED, nothing else run" | tee -a ci/treelight-2-WP/check.txt; fi; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD treelight-2-WP check
+[ -f ci/treelight-2-WP/CHECK_OK ] && ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/treelight-2-WP/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/treelight-2-WP/build.txt ); [ -f ci/treelight-2-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD treelight-2-WP build
+[ -f ci/treelight-2-WP/CHECK_OK ] && ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" | tee ../ci/treelight-2-WP/long_copy.txt )
+[ -f ci/treelight-2-WP/CHECK_OK ] && ( cd flyDiy && T0=$(date +%s); node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS > ../ci/treelight-2-WP/PROGRAMS.log 2>&1; e=$?; echo "PROGRAMS exit $e, wall $(($(date +%s)-T0)) s" | tee -a ../ci/treelight-2-WP/PROGRAMS.log; grep -E "^GATE PROGRAMS:|^PROGRAMS +(PASS|FAIL)" ../ci/treelight-2-WP/PROGRAMS.log ); [ -f ci/treelight-2-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD treelight-2-WP "after PROGRAMS"
+[ -f ci/treelight-2-WP/CHECK_OK ] && ( cd flyDiy && T0=$(date +%s); node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS > ../ci/treelight-2-WP/TREESHEETS.log 2>&1; e=$?; echo "TREESHEETS exit $e, wall $(($(date +%s)-T0)) s" | tee -a ../ci/treelight-2-WP/TREESHEETS.log; grep -E "^GATE TREESHEETS:|^TREESHEETS +(PASS|FAIL)" ../ci/treelight-2-WP/TREESHEETS.log ); [ -f ci/treelight-2-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD treelight-2-WP "after TREESHEETS"
+HEADCHECK git rev-parse HEAD = b945ee431b4f8f614bf4fb17e12e720e71f73731 = the job's ref b945ee431b4f8f614bf4fb17e12e720e71f73731
