@@ -1,1 +1,6 @@
 final-V-WF on ae4a7c9b3d748c7bbefe82a5d395853a1fdad874, start 2026-12-30T16:27:45Z (a RE-RUN: the first try at 16:25Z stopped at the 3 h copy - WORKER-10's lane script lost its folder after a push; FRAMECOST never started then)
+CHECK (node --check src/viewer/trees.js src/viewer/render_world.js tools/_cover_check.js) | exit 0
+  src/viewer/trees.js OK
+  src/viewer/render_world.js OK
+  tools/_cover_check.js OK
+BUILD | exit 0
