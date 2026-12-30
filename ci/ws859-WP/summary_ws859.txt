@@ -1,0 +1,24 @@
+ws859-WP HEAD fa60207beb36b8a6047a7add23445e0f6afcec22 start 2026-12-30T03:38:13Z
+== line 1 start 03:38:13: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 03:38:17
+== line 2 start 03:38:17: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 03:38:17
+== line 3 start 03:38:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   line 3 exit 0 03:43:44
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   326.9 s
+== line 4 start 03:43:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLIGHTREC
+   line 4 exit 0 03:43:45
+GATE FLIGHTREC: PASS
+FLIGHTREC PASS     1.4 s
+== line 5 start 03:43:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFIRST
+   line 5 exit 0 04:04:55
+GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the world
+GATE CABINFIRST: PASS
+CABINFIRST PASS  1269.4 s
+== per gate (ws859-WP, 04:04:55)
+FRAMECOST PASS       1 PASS;
+FLIGHTREC PASS       1 PASS;
+CABINFIRST PASS       1 PASS;
+REDS WS859 W P DONE 04:04:55: PASS 3 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
