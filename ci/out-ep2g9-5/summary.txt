@@ -26,3 +26,4 @@ EVENPRES  PASS     4.1 s
 FLIGHTREC PASS       2 PASS;
 EVENPRES PASS       3 PASS;
 REDS EP2G9 W 5 DONE 04:16:51: PASS 2 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
