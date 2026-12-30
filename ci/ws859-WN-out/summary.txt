@@ -29,3 +29,26 @@ MUDDEPOSIT PASS    53.8 s
 GATE BOOT: PASS
 BOOT      PASS     0.0 s
 == line 11 start 03:39:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORLDRENDER
+   line 11 exit 0 03:39:18
+GATE WORLDRENDER: PASS
+WORLDRENDER PASS     8.4 s
+== line 12 start 03:39:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX
+   line 12 exit 0 03:39:19
+GATE GFX
+GATE GFX: PASS
+GFX       PASS     0.6 s
+== line 13 start 03:39:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INTROSCENE
+   line 13 exit 0 03:39:19
+GATE INTROSCENE: PASS
+INTROSCENE PASS     0.0 s
+== per gate (ws859-WN, 03:39:19)
+GDPRE PASS       2 PASS;
+COMMITHYGIENE PASS       1 PASS;
+DEPOSITCOST NO VERDICT (no GATE line)
+MUDDEPOSIT PASS       1 PASS;
+MUDCOAT NO VERDICT (no GATE line)
+BOOT PASS       1 PASS;
+WORLDRENDER PASS       1 PASS;
+GFX PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+REDS WS859 W N DONE 03:39:19: PASS 7 / FAIL 0 / NO VERDICT 2 (run_gates gates; DERIVED rows above)
