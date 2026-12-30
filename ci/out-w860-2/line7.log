@@ -1,0 +1,28 @@
+=== FOLDWRITTEN ===
+GATE FOLDWRITTEN
+  ok   app.js: the fold code found (SHADOW_FOLD .. shadowFoldBuild)
+  ok   app.js: brkPosMirror found (a heal's copy into the merged copies that draw a bucket)
+  ok   1 five casters in ONE fold, three of them rig-written; no 'written' skip  ({"from":5,"to":1,"written":3,"skip":{}})
+  ok   1 the written ones LAST in the fold (one contiguous block)  (fuselage,wheel,wingL,wingR,strut)
+  ok   1 they stop casting themselves and cast through the fold (foldCast); FLYDIY_SHADOW_FOLD.written 3
+  ok   2 a frame with no write: no upload range  (0)
+  ok   2 the written positions reach the fold bit for bit on the next update
+  ok   2 ONE upload range over the frame's copies  ([{"start":300,"count":612}] want 300..912)
+  ok   2 a second frame's write before the upload: still one range, the union  ([{"start":300,"count":612}])
+  ok   2 after an upload (ranges cleared) the next range is that frame's alone  ([{"start":792,"count":120}])
+  ok   3 a written caster moved by its hinge: its bone = grp^-1 x matrixWorld
+  ok   4 a replaced position attribute: out of the fold for good (bone zero), casting itself again
+  ok   5 window.FLYDIY_FOLD_WRITTEN = 0: the written casters kept apart ('written' 3), as before  ({"from":2,"skip":{"written":3}})
+  ok   5 ?foldwritten=0: the same  ({"written":3})
+  ok   6 the frustum's yes copies a rig's write and owes its range BEFORE the upload  ({"yes":true,"atYes":true,"ranges":[{"start":300,"count":246}]})
+  ok   6 the yes, the upload, the skeleton: nothing owed after the skeleton - the shadow drawn with this picture's shape, the GPU's copy = the CPU's  ({"owed":false,"ranges":[]})
+  ok   7 a whole upload waiting: the copy keeps it whole (no range cuts it to the copy)  ([])
+  ok   7 a heal's mirror into the fold with a B4 range waiting: one range covers both (brkPosMirror owes through the fold)  ({"ent":true,"r7":[{"start":0,"count":546}],"want":[0,546]})
+  ok   6 the outside mesh (craftShadowFoldOut) shares the fold's positions and its yes copies before its upload  ({"fo":true,"yes2":true,"ranges":[{"start":300,"count":246}]})
+GATE FOLDWRITTEN: PASS
+
+──────── summary ────────
+FOLDWRITTEN PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
