@@ -38,3 +38,7 @@ ROUTE     PASS  1097.3 s
 GATE DMGWIND: PASS
 DMGWIND   PASS   702.4 s
 == line 11 start 16:40:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY
+   line 11 exit 0 16:42:10
+GATE DMGINTEGRITY: PASS
+DMGINTEGRITY PASS    78.3 s
+== line 12 start 16:42:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGLOOK
