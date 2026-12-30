@@ -1,0 +1,1 @@
+job b5-final-W7 (* A0 REDS); ref a94c29caeffcdd430ccfb348b88eff11185ca67a (claude/ci-input-b5-final); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash /tmp/claude-0/s/037449165271/scratchpad/b5fjob/job.sh "$PWD/out-b5f-7" (read first, node only); one lane; WORKER-7 start 2026-12-30T19:03:02Z
