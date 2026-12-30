@@ -1,6 +1,6 @@
-2026-12-30T16:56:07Z
-RUNNING: c30f-W5 RESUMED 16:55Z 30 Dec at line 18 of 27 (START=18; THE BRUTUS-5 FULL COUNT; 17e8389824 on cand-4; ALONE; claude/ci-results-c30f-W5) - lines 1-17 done + the extra line TAKEOFF PASS 317.0 s; held after 16 (TAKEOFF) and after 17 (final-V160-WG) | then: IDLE (kept free) | DONE: final-V160-WG 248848075 PUSHED 16:55Z (19c27d9b65, ancestor final-V ok; CHECK ok (2 files), build 0; COVERGROW PASS - wall 216.8 s, peak RSS 1151 MB (whole tree, 1 s samples), largest single process 1112 MB; no FAIL row), vegdesk-1-WP 7f5c5f256 (PASS 1), cand-4-WP 15c15f6d4 (PASS 2), tsl-4 ad8de10eb, w8662p-WT 098a3a048, w8662-WT b2cb2ff87, w866-WT dadbdf800, and earlier (see older STATUS) | DROPPED: final-V-WG (A0: replaced by final-V160, never started) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 c30f-W5 lines 18-27 (here)
+2026-12-30T18:16:41Z
+RUNNING: c30f-W5 since 13:25Z 30 Dec (THE BRUTUS-5 FULL COUNT; 17e8389824 on cand-4; ALONE; claude/ci-results-c30f-W5) - lines 1-21 done + the extra line TAKEOFF PASS; reds so far: TOWNSLICE run 1 FAIL (run 2 PASS), DMGSCAR FAIL (2 of 111: 'FAIL 1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar', 'FAIL 1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar'); line 22 POSEBACK running, then 4 group lines + DERIVED | then: IDLE (kept free) | DONE: final-V160-WG 248848075 (COVERGROW PASS, wall 216.8 s, peak RSS 1151 MB), vegdesk-1-WP 7f5c5f256, cand-4-WP 15c15f6d4, tsl-4 ad8de10eb, w8662p-WT 098a3a048, w8662-WT b2cb2ff87, w866-WT dadbdf800, and earlier (see older STATUS) | DROPPED: final-V-WG (A0: replaced by final-V160, never started) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 c30f-W5 lines 22-27 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
