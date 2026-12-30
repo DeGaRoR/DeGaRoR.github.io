@@ -53,3 +53,17 @@ AA PASS       1 PASS;
 INTROSCENE PASS       1 PASS;
 REDS EP2G8 W 5 DONE 04:04:42: PASS 6 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
 WORKER-5: no gate killed or without a GATE line: no lone rerun
+
+== WORKER-5 04:05:19: FLIGHTREC's FAIL rows start at column 0, so run.sh's grep misses them. Word for word (line 4 = the check straight, line 5 = through run_gates):
+line4.log:FAIL   app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
+line4.log:FAIL   app.js: a held frame (holdRender) reports itself to PACE.end flagged held, and the pace counts nothing of it (REVEAL)
+line4.log:FAIL   app.js: the pilot's script and each solver step pushed (slots 0 and 1 are script and solver)
+line4.log:FAIL   app.js: the six laps in the loop - missing other, world, scene, hud, mirror, render
+line4.log:GATE FLIGHTREC: FAIL
+line4.log:## flightrec plain exit 1
+line5.log:FAIL   app.js: begin after the frame clock says the frame is ours, end before PACE.end, end(false) on the boot's hold
+line5.log:FAIL   app.js: a held frame (holdRender) reports itself to PACE.end flagged held, and the pace counts nothing of it (REVEAL)
+line5.log:FAIL   app.js: the pilot's script and each solver step pushed (slots 0 and 1 are script and solver)
+line5.log:FAIL   app.js: the six laps in the loop - missing other, world, scene, hud, mirror, render
+line5.log:GATE FLIGHTREC: FAIL
+  COUNT by each gate's own GATE line: PASS 6 / FAIL 1 (FLIGHTREC, 4 rows) / NO VERDICT 0. EVENPRES PASS on all three (selftest, EVENPRES_TRACE=1, run_gates). 13 lines as committed (A0's message said 14).
