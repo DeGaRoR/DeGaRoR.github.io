@@ -20,3 +20,4 @@ GDSLICE   PASS   939.7 s
 == line 5 start 16:04:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
    line 5 STOPPED 16:14:24 by [CLOUD] WORKER-9, by pid (A0 REDS: final-V and final-A before A0's ~16:35Z pick): EDITFASTEQ cut mid-run, NO VERDICT from this try; re-run from its start with START=5 (its partial log: line5_stopped.log)
 == RESUMED 16:21:43 by [CLOUD] WORKER-9: START=5 (after final-V-WN, final-A-WN)
+== line 5 start 16:21:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
