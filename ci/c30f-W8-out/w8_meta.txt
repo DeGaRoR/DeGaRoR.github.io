@@ -1,0 +1,5 @@
+job c30f-W8 (from * A0 REDS: THE BRUTUS-5 FULL COUNT on cand-4 572b586bf, the job commit 17e83898244be244ee27c31dee75b2468a9d37f0; WORKER-8, node only, one lane, ALONE)
+W8 start 2026-12-30T13:27:55Z; HEAD 17e83898244be244ee27c31dee75b2468a9d37f0; nproc 4; node v22.24.0
+cmd (repo root, a fresh shell): bash ci/c30f/run.sh 8 "$PWD/out-c30f-8"; the list ci/c30f/c30f-W8.txt EXACTLY as committed (no line changed, skipped or reordered; its jobs=2 lines run as jobs=2); pushed as ci/c30f-W8-out/ after every line; nothing under flyDiy/ committed
+W8 screen: no gate on box_c30f.txt; no browser launcher; the clock reads are on virtual clocks (WORLDRENDER, HULLOVER) or a --pops table with no verdict (COVERGROW)
+W8 rule (A0's default): a gate killed for memory or with no GATE line stays NO VERDICT in run.sh's count; it is run once more ALONE after the list (rerun.txt), reported apart
