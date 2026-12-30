@@ -69,3 +69,8 @@ GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady,
 GATE POSEBACK: PASS
 POSEBACK  PASS    56.9 s
 == line 17 start 03:22:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
+   line 17 exit 0 03:23:10
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+GATE QSPARITY: PASS
+QSPARITY  PASS    19.9 s
+== line 18 start 03:23:10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,STOL,ROOMMERGE,SKISFLY,STAGES,DMGNOSEOVER,ROLLSND,DMGDAMP,BOXCRAFT,LODS,AIDS,MUDLADDER
