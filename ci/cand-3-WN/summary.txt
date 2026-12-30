@@ -7,3 +7,8 @@ cand-3-WN HEAD 7e43db8a235633d950ceeb3c7fdb45187ce8e61a start 2026-12-30T11:51:5
    line 3 exit 0 11:52:06
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     3.0 s
+== line 4 start 11:52:08: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVER
+   line 4 exit 0 11:52:59
+GATE COVER
+GATE COVER: PASS
+COVER     PASS    50.7 s
