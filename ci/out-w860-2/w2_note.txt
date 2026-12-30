@@ -1,0 +1,1 @@
+-- WORKER-2: pass from line 1 stopped at 'line 12' (it started after 3800 s of the pass); it reruns whole from its start next pass
