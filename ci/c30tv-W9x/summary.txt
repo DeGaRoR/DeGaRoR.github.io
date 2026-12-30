@@ -32,3 +32,30 @@ STORESPOT PASS   218.5 s
 POD       PASS    97.9 s
 DMGPOD    PASS    44.5 s
 == line 4 start 03:58:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,HULL,NAMES,HOUSE,LIVERY,FLOATS,LIVERYFRAME,SPAWNSEAT,LAKEBED,STRESS,MISSIONS
+   line 4 exit 0 04:00:48
+GATE STRESS: PASS
+GATE SPAWNSEAT: PASS
+GATE LAKEBED
+GATE LAKEBED: PASS
+GATE LIVERY: PASS
+GATE LIVERYFRAME: PASS
+GATE CARDCORPUS - 134 frozen plane files, format v10
+GATE CARDCORPUS: PASS
+GATE HOUSE: PASS
+GATE FLOATS: PASS
+GATE HULL: PASS
+GATE MISSIONS: PASS
+GATE NAMES - 19 real names held out of 322 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+GATE NAMES: PASS
+STRESS    PASS     8.5 s
+SPAWNSEAT PASS    10.3 s
+LAKEBED   PASS     9.2 s
+LIVERY    PASS    22.6 s
+LIVERYFRAME PASS    38.6 s
+CARDCORPUS PASS    51.6 s
+HOUSE     PASS    24.5 s
+FLOATS    PASS    26.8 s
+HULL      PASS    36.3 s
+MISSIONS  PASS     6.0 s
+NAMES     PASS    42.7 s
+== line 5 start 04:00:48: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHT,RWYLIGHTS,TREE,GROUNDQUERY,ENGUNITS-SELFTEST,OBSTFRAME,CARDNAME,FLEET,MISSIONLIVE,CARDESC
