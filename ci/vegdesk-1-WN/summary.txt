@@ -16,3 +16,5 @@ COVER PASS
   ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
   ok   21j under the moon every plant's smoothness rises with the trees'; by day each keeps its own whatever the trees' is (the lawn 0.5); the flowers' dials still move the lilies  (moon 0.9 0.9 0.9, day 0.8 0.76 0.5)
   ok   24 the plants' look is the user's (shine / glow per group = the panel's table), the trees' leaves without specular, the panel only behind its flag  (grass 0.05/1.05, bushes 0.17/0.54, trees 0/0.88, distant 0.21/1)
+FADES PASS
+   (5 s)
