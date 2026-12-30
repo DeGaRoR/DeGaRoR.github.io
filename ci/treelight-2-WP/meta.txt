@@ -13,3 +13,4 @@ cp /tmp/claude-0/s/347597138356/scratchpad/q/pw_treelight-2-WP ci/treelight-2-WP
 HEADCHECK git rev-parse HEAD = b945ee431b4f8f614bf4fb17e12e720e71f73731 = the job's ref b945ee431b4f8f614bf4fb17e12e720e71f73731
 resumed 2026-12-30T15:01:33Z (container restart)
 HEADCHECK after the restart: HEAD 1c3e2fa53b0efd1a25c56d243401217502dbd3cf is this job's own result commits on top of the ref b945ee431b4f8f614bf4fb17e12e720e71f73731 (only ci/ differs; the code is exactly the ref)
+end 2026-12-30T15:02:53Z
