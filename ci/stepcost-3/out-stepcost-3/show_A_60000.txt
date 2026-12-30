@@ -1,0 +1,63 @@
+  Cub HOME > w7, then w6: 54000 steps, track de28bda6, median 0.047 ms, drawn trees at the end 101 sets / 630760 trunks (--fill=60000 a km2), end TAXI | setDest w6 60 s into the climb: not reached
+    slowest: t 0 DEPART>TAXI 24.06 ms, 7101 world questions at (-152, 618) 1 m up
+    most questions: t 0 DEPART>TAXI 24.06 ms, 7101 world questions at (-152, 618) 1 m up
+      slow t 0 DEPART>TAXI 24.06 ms, 7101 world questions at (-152, 618) 1 m up
+      slow t 0.12 TAXI 2.04 ms, 9 world questions at (-152, 618) 1 m up
+      slow t 471.68 DEPART>TAXI 1.34 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 470.1 HOLD 1.10 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 451.7 TAXI 1.09 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 516.1 TAXI 0.99 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 464.87 TAXI 0.89 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 857.72 TAXI 0.82 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 352.27 TAXI 0.82 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 423.38 TAXI 0.81 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 87.02 TAXI 0.81 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 334.55 TAXI 0.81 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 515.23 TAXI 0.80 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 432.23 TAXI 0.79 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 268.45 TAXI 0.78 ms, 9 world questions at (-147, 614) 1 m up
+      phase t 0 DEPART>TAXI 24.06 ms, 7101 world questions at (-152, 618) 1 m up
+      phase t 469.63 TAXI>STOP 0.20 ms, 9 world questions at (-147, 614) 1 m up
+      phase t 469.65 STOP>HOLD 0.34 ms, 9 world questions at (-147, 614) 1 m up
+      phase t 471.67 HOLD>DEPART 0.42 ms, 13 world questions at (-147, 614) 1 m up
+      phase t 471.68 DEPART>TAXI 1.34 ms, 9 world questions at (-147, 614) 1 m up
+  FAIL Cub HOME > w7, then w6: A. no pilot step over 5 ms (24.1 ms, machine median 0.047 ms)
+  FAIL Cub HOME > w7, then w6: B. no pilot step asks the world over 2000 questions (7101)
+  Cub w14 circuit: 5 steps, track d89dcdc0, median 0.123 ms, drawn trees at the end 101 sets / 630760 trunks (--fill=60000 a km2), end TAXI
+    slowest: t 0 DEPART>TAXI 7.03 ms, 7101 world questions at (-4804, -13487) 1 m up
+    most questions: t 0 DEPART>TAXI 7.03 ms, 7101 world questions at (-4804, -13487) 1 m up
+      slow t 0 DEPART>TAXI 7.03 ms, 7101 world questions at (-4804, -13487) 1 m up
+      slow t 0.02 TAXI 0.14 ms, 9 world questions at (-4804, -13487) 1 m up
+      slow t 0.03 TAXI 0.12 ms, 9 world questions at (-4804, -13487) 1 m up
+      slow t 0.05 TAXI 0.11 ms, 9 world questions at (-4804, -13487) 1 m up
+      slow t 0.07 TAXI 0.11 ms, 9 world questions at (-4804, -13487) 1 m up
+      phase t 0 DEPART>TAXI 7.03 ms, 7101 world questions at (-4804, -13487) 1 m up
+  FAIL Cub w14 circuit: A. no pilot step over 5 ms (7.0 ms, machine median 0.123 ms)
+  FAIL Cub w14 circuit: B. no pilot step asks the world over 2000 questions (7101)
+  Cub HOME circuit: 36000 steps, track 8e1e2675, median 0.046 ms, drawn trees at the end 101 sets / 630760 trunks (--fill=60000 a km2), end TAXI
+    slowest: t 0 DEPART>TAXI 6.11 ms, 7101 world questions at (-152, 618) 1 m up
+    most questions: t 0 DEPART>TAXI 6.11 ms, 7101 world questions at (-152, 618) 1 m up
+      slow t 0 DEPART>TAXI 6.11 ms, 7101 world questions at (-152, 618) 1 m up
+      slow t 521.72 TAXI 1.00 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 363.55 TAXI 0.99 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 453.57 TAXI 0.96 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 454.52 TAXI 0.89 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 529.08 TAXI 0.88 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 548.45 TAXI 0.86 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 445.47 TAXI 0.82 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 361.65 TAXI 0.82 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 499.92 TAXI 0.81 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 497.52 TAXI 0.81 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 426.3 TAXI 0.80 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 592.3 TAXI 0.79 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 586.22 TAXI 0.78 ms, 9 world questions at (-147, 614) 1 m up
+      slow t 517.37 TAXI 0.78 ms, 9 world questions at (-147, 614) 1 m up
+      phase t 0 DEPART>TAXI 6.11 ms, 7101 world questions at (-152, 618) 1 m up
+      phase t 469.63 TAXI>STOP 0.10 ms, 9 world questions at (-147, 614) 1 m up
+      phase t 469.65 STOP>HOLD 0.08 ms, 9 world questions at (-147, 614) 1 m up
+      phase t 471.67 HOLD>DEPART 0.10 ms, 13 world questions at (-147, 614) 1 m up
+      phase t 471.68 DEPART>TAXI 0.66 ms, 9 world questions at (-147, 614) 1 m up
+  FAIL Cub HOME circuit: A. no pilot step over 5 ms (6.1 ms, machine median 0.046 ms)
+  FAIL Cub HOME circuit: B. no pilot step asks the world over 2000 questions (7101)
+(833 s)
+GATE PILOTSTEP: FAIL (6)

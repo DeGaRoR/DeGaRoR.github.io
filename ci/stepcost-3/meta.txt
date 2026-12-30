@@ -1,2 +1,3 @@
 job stepcost-3 (* A0 REDS, SMOOTHNESS, moved off W10: Pilot timing probe + new gate PILOTSTEP, A vs B legs, about 1 h on one core; it TIMES every pilot step: alone, no helper; run as committed); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-30T01:35:05Z
 ref claude/pilot-stepcost-3-job = f2a7fc6d8d9a916a513e08355bc05fa61366ebcd, HEAD f2a7fc6d8d9a916a513e08355bc05fa61366ebcd (fresh detached worktree); cmd from the repo root: bash ci/stepcost-3/run.sh "$PWD/out-stepcost-3"; its out copied whole to ci/stepcost-3/out-stepcost-3/
+run.sh exit 143 start 2026-12-30T01:35:21Z end 2026-12-30T02:11:29Z; kernel kills 0

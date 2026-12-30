@@ -1,4 +1,4 @@
-RUNNING stepcost-3 on WORKER-4, 01:57Z; run.sh's summary so far (ci/stepcost-3/out-stepcost-3/summary.txt):
+run.sh exit 143; its summary word for word (also ci/stepcost-3/out-stepcost-3/summary.txt):
 stepcost-3 HEAD f2a7fc6d8d9a916a513e08355bc05fa61366ebcd node v22.23.5 nproc 4
 CHECK tools/_pilotstep_check.js | exit 0
 CHECK src/core/29_obstacles.js | exit 0
@@ -14,3 +14,14 @@ SHOW A 20000 | exit 1 | GATE PILOTSTEP: FAIL (6)
   A 20000   Cub HOME circuit: 36000 steps, track 47436e51, median 0.040 ms, drawn trees at the end 101 sets / 211330 trunks (--fill=20000 a km2), end TAXI
   A 20000     slowest: t 0 DEPART>TAXI 6.03 ms, 7101 world questions at (-152, 618) 1 m up
   A 20000     most questions: t 0 DEPART>TAXI 6.03 ms, 7101 world questions at (-152, 618) 1 m up
+SHOW A 60000 | exit (not recorded: run.sh was paused) | GATE PILOTSTEP: FAIL (6)   [line written by WORKER-4 from show_A_60000.txt, with run.sh's own grep]
+  A 60000   Cub HOME > w7, then w6: 54000 steps, track de28bda6, median 0.047 ms, drawn trees at the end 101 sets / 630760 trunks (--fill=60000 a km2), end TAXI | setDest w6 60 s into the climb: not reached
+  A 60000     slowest: t 0 DEPART>TAXI 24.06 ms, 7101 world questions at (-152, 618) 1 m up
+  A 60000     most questions: t 0 DEPART>TAXI 24.06 ms, 7101 world questions at (-152, 618) 1 m up
+  A 60000   Cub w14 circuit: 5 steps, track d89dcdc0, median 0.123 ms, drawn trees at the end 101 sets / 630760 trunks (--fill=60000 a km2), end TAXI
+  A 60000     slowest: t 0 DEPART>TAXI 7.03 ms, 7101 world questions at (-4804, -13487) 1 m up
+  A 60000     most questions: t 0 DEPART>TAXI 7.03 ms, 7101 world questions at (-4804, -13487) 1 m up
+  A 60000   Cub HOME circuit: 36000 steps, track 8e1e2675, median 0.046 ms, drawn trees at the end 101 sets / 630760 trunks (--fill=60000 a km2), end TAXI
+  A 60000     slowest: t 0 DEPART>TAXI 6.11 ms, 7101 world questions at (-152, 618) 1 m up
+  A 60000     most questions: t 0 DEPART>TAXI 6.11 ms, 7101 world questions at (-152, 618) 1 m up
+STOPPED by WORKER-4 at 02:11:29Z: withdrawn by its owner (A0 REDS: the probe never left the ground). Leg B, the tracks comparison and run_gates were NOT run: no verdict for them.
