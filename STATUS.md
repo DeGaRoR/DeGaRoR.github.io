@@ -1,6 +1,6 @@
-2026-12-30T22:46:14Z
-RUNNING: IDLE since 22:46Z 30 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: swirlnew-6 8729e833c PUSHED 22:46Z (7e1a23bc62; check ok, build 0; DONE PASS 2 / FAIL 0: COMMITHYGIENE 3.7 s, ENGTORQUE PASS 391.1 s (48 INFO lines on the branch); selftest caught 15 of 15, 346 s), swirlnew-4 f905c3037 (PASS 2 / FAIL 0; selftest 15/15), swirlnew-3 cbfff9904 (PASS 10 / FAIL 1: ENGTORQUE), swirlnew-2 14e2f95d9 (PASS 6 / FAIL 1: ENGTORQUE), swirlnew-1 5609fb484 (PASS 7 / FAIL 0), c30f-W5 83d559913, final-V160-WG 248848075, and earlier (see older STATUS) | DROPPED: swirlnew-5 (A0 swap: replaced by swirlnew-6; no step ran) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: (empty)
+2026-12-30T23:47:30Z
+RUNNING: pilot-swirltry-6 since 23:47Z 30 Dec (A0: Pilot's pair run, the one that clears the user's page; claude/pilot-swirltry-6-job = 9b872459cc on 21e7c16afb - rudassist-1g ff643991ee and swirlnew-6 7e1a23bc62 both ancestors, checked; alone; ci/swirltry-6/run.sh exactly as committed: RUDDERASSIST, FLIGHTREC, then the probes; ~80 min; claude/ci-results-pilot-swirltry-6) | then: IDLE (kept free) | DONE: swirlnew-6 8729e833c (PASS 2 / FAIL 0; selftest 15/15), swirlnew-4 f905c3037 (PASS 2 / FAIL 0), swirlnew-3 cbfff9904 (PASS 10 / FAIL 1), swirlnew-2 14e2f95d9 (PASS 6 / FAIL 1), swirlnew-1 5609fb484 (PASS 7 / FAIL 0), c30f-W5 83d559913, and earlier (see older STATUS) | DROPPED: swirlnew-5 (replaced by -6, no step ran) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 pilot-swirltry-6 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
