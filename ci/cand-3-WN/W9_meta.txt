@@ -4,3 +4,4 @@ start UTC: 2026-12-30T11:51:54Z
 nproc: 4
 runner: [CLOUD] WORKER-9, own container, alone
 commands: ci/cand-3-WN/commands.txt (this branch), each line from flyDiy/
+hard stop UTC: 2026-12-30T12:45:05Z
