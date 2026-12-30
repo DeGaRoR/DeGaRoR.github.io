@@ -18,3 +18,5 @@ COVER PASS
   ok   24 the plants' look is the user's (shine / glow per group = the panel's table), the trees' leaves without specular, the panel only behind its flag  (grass 0.05/1.05, bushes 0.17/0.54, trees 0/0.88, distant 0.21/1)
 FADES PASS
    (5 s)
+GREENGRASS PASS
+   (45 s)
