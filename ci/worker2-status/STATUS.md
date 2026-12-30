@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 19:01Z
+# WORKER-2 status, 2026-12-30 19:35Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -34,7 +34,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **planes-boomprobe-1**, started 09:59Z: DONE planes-boomprobe-1; build 0; probe 0
 - **w8622-lazy**, started 08:32Z
 - **lzbase-B2**, started 11:04Z: lzbase-B2 HEAD 0c5865650acb573424219d23d0b17502cac6c90e start 2026-12-30T11:05:10Z; BUILD exit 0; DEBUG345 count 1; LAZY run_gates exit 1; GATE LAZY: FAIL (1)
-- **rudassist-1**, started 19:01Z
+- **rudassist-1**, started 19:01Z: rudassist-1 HEAD c67420d4c94f81891250e33aed4a81f6c8247e32 node v22.23.5 nproc 4; CHECK src/core/39d_rudder_assist.js | exit 0; CHECK tools/_rudderassist_check.js | exit 0; CHECK src/viewer/input.js | exit 0; CHECK src/viewer/input_panel.js | exit 0; CHECK src/viewer/sim_host.js | exit 0; CHECK src/v
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1385,6 +1385,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:51 c30f-W2 pass 3: DMGPLOUGH PASS; line 15 bundle 11 PASS + LINEUP FAIL (1) (jolene HOME cub, calm air by the V's right arm for 31, G772); lines 16-18 PASS 12+12+4 (fast source gates, real GATE lines); line 19 DERIVED list:106 113 6 running
 - 17:15 DONE c30f-W2 (17e838982 / cand-4 572b586bf), the Brutus-5 full count: REDS C30F W 2 DONE 17:14:43: PASS 49 / FAIL 3 / NO VERDICT 0; DERIVED list:106 113 6 PASS. FAILs: LAZY (1) = row :345 only (accepted, WS-871); DMGTYRE (3) taxi-turn radii x0.689-0.780 vs band 0.80-1.10 (Jodel r0.2, metal Cessna r0.2 and r0.4); LINEUP (1) jolene HOME cub G772. Pushed on claude/ci-results-c30f-W2 (last subject carries the DONE line; push3's '101 pass 6 fail' prefix counts GATE lines over every file, each gate twice). W2 IDLE
 - 19:01 A0: Pilot rudassist-1 (job c67420d4c on 92c1e81ea, 19c27d9b65 an ancestor: checked) STARTED, its ci/rudassist-1/run.sh as committed (10 node --check, build, the gate, run_gates --only=RUDDERASSIST) -> claude/ci-results-pilot-rudassist-1
+- 19:35 DONE Pilot rudassist-1 (c67420d4c): CHECK 10/10, build 0; GATE RUDDERASSIST: FAIL (13) in both the direct run and run_gates (no PASS line): all 12 LIGHT/FULL take-offs (Cub, Jodel, C172 x calm / 3 m/s across) over the off-the-line 6 m / 3 m or heading 5 deg limits, + row 3 THE FEET WIN (Cub LIGHT): the rudder moved 35.22 /s after the release; row 1 OFF IS TODAY ok. Pushed on claude/ci-results-pilot-rudassist-1. W2 IDLE
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
