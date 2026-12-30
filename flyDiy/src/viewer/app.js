@@ -25447,7 +25447,7 @@
   const EVEN2_ON_MS = 28.5, EVEN2_ON_N = 2, EVEN2_WIN = 60, EVEN2_OFF_MS = 27, EVEN2_OFF_RUN = 300;
   const EVEN2_PAST_MS = 4;   // =2 holds a picture whose scene pass ends up to 4 ms PAST the drawn refresh (A0 30 Dec): the edge is held whole - its callback comes right after the task, the last pass alone lands at +50; past it nothing reaches +33 any more and it goes out at once
   const EVK = { run: 0 };
-  const EV2 = { hold: false, win: [], over: 0, run: 0, q: null, ch: null };
+  const EV2 = { hold: false, win: [], over: 0, run: 0, q: null, ch: null, cont: null };
   function evenMayKeep(s) { return !!(s.on && s.pace && s.aa && !s.garage && !s.paused && !s.photo && !s.hold && !s.hidden); }
   const PRES = (typeof window !== 'undefined') ? (window.FLYDIY_PRES = { on: EVENPRES, mode: EVEN2 ? 2 : (EVENPRES ? 1 : 0), n: 0, t: 0, kept: 0, shownKept: 0, late: 0, dropped: 0, now: 0, hold: false, modes: 0, split: 0, lost: 0 }) : { n: 0 };
   function evenHoldMode(workMs) {   // =2's slow switch: one call a finished frame, its work from the callback's time to the frame's end (ms)
@@ -25457,13 +25457,17 @@
       if (EV2.run >= EVEN2_OFF_RUN) { EV2.hold = false; EV2.win = []; EV2.over = 0; PRES.modes++; console.info('flyDiy: evenpres=2 hold OFF (' + PRES.modes + ' changes)'); } }
     PRES.hold = EV2.hold; return EV2.hold;
   }
-  function evenRest2() { const q = EV2.q; EV2.q = null; if (q) loop(q.ts, q); }   // =2: the frame's work, in its own task after the drawn callback
-  function evenHead2(ts, pc, timed) {   // =2, a picture held: true = this callback presented it ALONE and queued the frame's work as its own task
-    if (!pc) { if (aa.keptAge() > EVEN_STALE_MS) { aa.dropKept(); PRES.dropped++; } return false; }   // a refused refresh: it waits for the drawn one
+  // (-3: the rest re-enters loop(ts) itself with EV2.cont set, and its frame clock - PACE.frame(ts), the same ts - runs THERE, in the rest's
+  // task, as the head's would have: GATE FLIGHTREC's wiring reads the loop as '  function loop(ts) {' ... 'const pc = PACE.frame(ts);' ...
+  // FR.begin. So the head tells a drawn refresh from a refused one the pacer's own way, before asking it: a callback before P.due - 2 is
+  // refused (frame(), PACE.keepUntil(2) = P.due - 2; 0 before the first due, a drawn one))
+  function evenRest2() { const q = EV2.q; EV2.q = null; if (q) { EV2.cont = q; loop(q.ts); } }   // =2: the frame's work, in its own task after the drawn callback
+  function evenHead2(ts, timed) {   // =2, a picture held: true = this callback presented it ALONE and queued the frame's work as its own task
+    if (ts < PACE.keepUntil(2)) { if (aa.keptAge() > EVEN_STALE_MS) { aa.dropKept(); PRES.dropped++; } return false; }   // a refused refresh: it waits for the drawn one
     evenPresent(false);   // the drawn refresh: the held last pass alone in this callback - the canvas leaves when this task ends
     if (!EV2.ch && typeof MessageChannel === 'function') { EV2.ch = new MessageChannel(); EV2.ch.port1.onmessage = evenRest2; }
     if (!EV2.ch) return false;   // (no channel - a test harness: the frame goes on in this callback)
-    EV2.q = { ts, pc, timed }; EV2.ch.port2.postMessage(0); PRES.split++;
+    EV2.q = { ts, timed }; EV2.ch.port2.postMessage(0); PRES.split++;
     return true;
   }
   function presMark(kind) { PRES.n++; PRES.t = perfNow(); if (kind === 'late') { PRES.late++; PRES.shownKept++; } else if (kind === 'kept') PRES.shownKept++; }
@@ -25475,16 +25479,19 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden && aa && aa.dropKept && aa.dropKept()) PRES.dropped++; });
   if (EVENPRES && renderer && renderer.domElement && renderer.domElement.addEventListener)
     renderer.domElement.addEventListener('webglcontextlost', () => { if (aa && aa.dropKept && aa.dropKept()) PRES.dropped++; });
-  function loop(ts, cont) {   // (cont: =2's queued rest of a drawn callback's frame - evenRest2 - its ts, pc and timed; none from the refresh)
+  function loop(ts) {
+    const cont = EV2.cont; EV2.cont = null;   // (=2's queued rest of a drawn callback's frame - evenRest2 - its ts and timed; null from the refresh)
     const timed = cont ? cont.timed : evenRun; if (!cont) evenRun = false;
     if (!timed && !cont) requestAnimationFrame(loop);   // (a timed frame: the refresh asked for at the refused one is still pending; =2's rest: asked by its callback)
     POSE_LERP.back();                  // G1100: a frame that threw between the swap and its restore leaves nothing drawn behind
     if (!cont && EV2.q) { EV2.q = null; PRES.lost++; }   // =2's WATCHDOG: a queued rest that never ran - this callback draws its own frame
-    const pc = cont ? cont.pc : PACE.frame(ts);
+    // WS-847 =2: a held picture goes out ALONE at the drawn refresh and the frame's work - its frame clock included - is queued as its
+    // own task (evenHead2); at a refused refresh it waits
+    if (!cont && EVEN2 && aa && aa.kept && aa.kept() && evenHead2(ts, timed)) return;
+    const pc = PACE.frame(ts);
     // WS-847: a kept picture goes out first, before anything of this callback can move the camera, the scene or the target -
-    // at a refused refresh (the plan) or, the safety net, at the head of a drawn one (counted late); =2: alone at the drawn one, the
-    // frame's work queued as its own task (evenHead2)
-    if (!cont && EVENPRES && aa && aa.kept && aa.kept()) { if (!EVEN2) evenPresent(!!pc); else if (evenHead2(ts, pc, timed)) return; }
+    // at a refused refresh (the plan) or, the safety net, at the head of a drawn one (counted late) - =1's
+    if (EVENPRES && !EVEN2 && aa && aa.kept && aa.kept()) evenPresent(!!pc);
     if (!pc) {                         // the cap: this refresh is not ours
       const left = evenT ? -1 : PACE.waitMs(perfNow());
       if (left >= 0) evenT = setTimeout(() => { evenT = 0; if (!document.hidden) { evenRun = true; loop(perfNow()); } }, Math.max(0, left - 1));
