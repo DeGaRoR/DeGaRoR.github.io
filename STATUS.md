@@ -1,6 +1,6 @@
-2026-12-30T10:45:42Z
-RUNNING: IDLE since 10:46Z 30 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: tsl-4 ad8de10eb PUSHED 10:45Z, inside the 10:50Z hard stop (alone: COMMITHYGIENE PASS, build 0, TOWNSLICE FAIL - one row: 'FAIL the longest road step was not halved: 140.2 -> 70.4 ms' (no load failure: both sides built the town, 924 / 34419 steps); PREMISES PASS 82 s, PROGRAMS PASS 4 s; extra.sh: CONTROL LIVE yes (steps), yes (errors), yes (guard)), w8662p-WT 098a3a048 (ALL PASS: HOUSEWORKER 905.5 s, FRAMECOST 336.3 s), w8662-WT b2cb2ff87 (ALL PASS 3), w866-WT dadbdf800 (PASS 4 / FAIL 2), c30tv-WW 7da5e90db, c30tv-WTR eb37582e2, sgp-WT 0dfff2c0f, tsl-3 36cea326d, w8622p-WT 81cd9666c, sgl-1 acbf8e04c, tsl-2 eada01821, tsl-1 0d37cbe49, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: (empty)
+2026-12-30T11:51:53Z
+RUNNING: ARMED since 11:51Z 30 Dec: cand-4-WP (A0's Brutus-5 job, alone) - polling claude/ready/treefade-1 every 2 min (not there yet, last poll 11:51:39Z); when it lands: check 7e43db8a23 is its ancestor (else STOP, said here), build, the 3-hour copy, PROGRAMS, the gates of ci/cand-4-WN/for-w1.txt, TREESHEETS -> claude/ci-results-cand-4-WP, commands committed first | nothing else will start | DONE: tsl-4 ad8de10eb (TOWNSLICE FAIL: 'the longest road step was not halved: 140.2 -> 70.4 ms'; PREMISES PROGRAMS COMMITHYGIENE PASS; CONTROL LIVE yes x3), w8662p-WT 098a3a048 (ALL PASS), w8662-WT b2cb2ff87 (ALL PASS 3), w866-WT dadbdf800 (PASS 4 / FAIL 2), c30tv-WW, c30tv-WTR, sgp-WT, tsl-3, w8622p-WT, sgl-1, tsl-2, tsl-1, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 cand-4-WP (armed, waiting for its ref)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
