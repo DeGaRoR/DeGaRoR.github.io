@@ -13,3 +13,12 @@ FRAMECOST PASS   326.9 s
 GATE FLIGHTREC: PASS
 FLIGHTREC PASS     1.4 s
 == line 5 start 03:43:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFIRST
+   line 5 exit 0 04:04:55
+GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the world
+GATE CABINFIRST: PASS
+CABINFIRST PASS  1269.4 s
+== per gate (ws859-WP, 04:04:55)
+FRAMECOST PASS       1 PASS;
+FLIGHTREC PASS       1 PASS;
+CABINFIRST PASS       1 PASS;
+REDS WS859 W P DONE 04:04:55: PASS 3 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
