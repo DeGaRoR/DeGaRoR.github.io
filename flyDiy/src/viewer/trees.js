@@ -671,7 +671,7 @@
   // light from here, w the variation - each tree shifts y0 and y1 by +-w and x by +-w/2, from a hash of ITS FOOT in the world (treeSwayPh, the
   // sway's own: the card and its 3D tree read the same foot, so nothing jumps). factor = 1 - x' (1 - smoothstep(y0', y1', h)). ?treelight=old:
   // the cards' law of before (0.6, 0 .. 0.75, no variation) and no 3D foot. treeRootK: the 3D side's share of x (1 = the cards')
-  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? (TREELIGHT_OLD ? new THREE.Vector4(0.6, 0, 0.75, 0) : new THREE.Vector4(0.84, 0.15, 1.0, 0.08)) : { x: 0.84, y: 0.15, z: 1.0, w: 0.08 } }, U_TTOP_OFF = { value: 0 }, U_TROOTK = { value: 1 };
+  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? (TREELIGHT_OLD ? new THREE.Vector4(0.6, 0, 0.75, 0) : new THREE.Vector4(0.84, 0, 1.0, 0.08)) : { x: 0.84, y: 0, z: 1.0, w: 0.08 } }, U_TTOP_OFF = { value: 0 }, U_TROOTK = { value: 1 };
   const TROOT_RND = rnd => '(vec2(treeSwayPh(' + rnd + ' + vec2(37.0, 11.0)), treeSwayPh(' + rnd + ' + vec2(-53.0, 71.0))) * 0.15915494)';   // (two numbers 0..1 from a foot; the cards' too, render_world)
   const TROOT_LAW = (U, h, r, k) => '{ vec2 _tr = ' + r + ' * 2.0 - 1.0; float _tx = clamp(' + U + '.x' + k + ' + 0.5 * ' + U + '.w * _tr.y, 0.0, 1.0), _t0 = ' + U + '.y + ' + U + '.w * _tr.x;\n'
     + '  diffuseColor.rgb *= 1.0 - _tx * (1.0 - smoothstep(_t0, max(' + U + '.z + ' + U + '.w * _tr.x, _t0 + 1e-3), ' + h + ')); }';   // (a material with no top: h 1e4, the factor 1.0 exactly)
