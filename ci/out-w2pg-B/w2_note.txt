@@ -1,1 +1,11 @@
 -- WORKER-2: HEAD 358a54afa8bfcbaabb3e055ad6c687f5403d3937 (checked = 358a54afa8bfcbaabb3e055ad6c687f5403d3937); run from the repo root in fresh env -i shells; passes: 1; end 2026-12-30T09:41:37Z; OOM kills: 0
+-- WORKER-2 reading (w2pg-WB, TV3 tip, alone): TREESHEETS PASS (2444 s), IMPSHARE PASS - both page gates boot and fly on this worker.
+   The Chrome here (what A0 asked): page_rig finds /usr/bin/google-chrome (no CHROME set) = a sh wrapper that adds --no-sandbox when root and execs
+   /opt/pw-browsers/chromium -> /opt/pw-browsers/chromium-1243/chrome-linux64/chrome = "Google Chrome for Testing 158.0.8127.88", the FULL browser
+   (not the headless shell), started by page_rig with --headless=new; GPU process flags --use-angle=swiftshader-webgl --enable-unsafe-swiftshader:
+   WebGL on SwiftShader (no GPU), ~350% CPU in the GPU process while it works.
+   ig3b vs this run, same worker, same Chrome: here the loading cover passed "patch ground: its fields" in <32 s (then patch block, ground under the
+   premises, field 0/58, forest 0/147, first light, flying at 122 s). On ig3b's impguard-3 tree both gates sat on "patch ground: its fields" until
+   page_rig's 150 s per-call limit (console: nothing else printed at the hang; no page error lines). So the stall follows ig3b's tree, not this box.
+   LAZY (w8622): its first "no headless shell" was my runner's env -i dropping PLAYWRIGHT_BROWSERS_PATH; the rerun with it kept found Chromium and
+   gave a real verdict, FAIL (1) on one route_draw row - see ci/out-w8622-T-lazy on claude/ci-results-w8622-WT.
