@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T11:49:18Z (UTC)
+- updated: 2026-12-30T11:52:26Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: cand-3-WN (cand-3 7e43db8a235633d950ceeb3c7fdb45187ce8e61a PUSHED). savecyc-1 shard 4 of 6 on hold.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- cand-3-WN (from * A0 REDS, by 12:45Z). A) cand-3 = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a PUSHED -> claude/ci/cand-3 (cand-2 32c9ee64fa + grassvals-3 7f5b5c1af2; merge-tree rc 0, tree ced80dbe90, 4 files: plant_desk.js, render_world.js, trees.js, tools/_cover_check.js). B) files.txt / readers.txt next, then C) the node gates.
+- cand-3-WN (from * A0 REDS, by 12:45Z). A) cand-3 = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a PUSHED 11:49Z -> claude/ci/cand-3 (cand-2 32c9ee64fa + grassvals-3 7f5b5c1af2; merge-tree rc 0, tree ced80dbe90 = A0's, 4 files). B) PUSHED before any run on claude/ci-results-cand-3-WN: files.txt, readers.txt (72 gates), for-w1.txt (WORKER-1: 7 timed DRIVE-TRIP FLIGHTREC LOOKS PAVEMENT PREMISES PROGRAMS TOWNSLICE + 4 page IMPSHARE NOCONES SPLAT TREESHEETS), commands.txt. C) RUNNING: the 61 node gates one by one, the floor first (COMMITHYGIENE COVER GREENGRASS COVERBLOCKS FADES LAWN TREES IMPHOLD), a push after each.
 
 ## Queue (in order)
 - tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
