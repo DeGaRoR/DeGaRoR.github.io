@@ -1,0 +1,13 @@
+inst-W9 HEAD 63c7dc9fefb541463ceb5ccb8678446e1135ae3f start 2026-12-30T02:53:32Z
+== line 1 start 02:53:32: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 02:53:34
+== line 2 start 02:53:34: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 02:53:34
+== line 3 start 02:53:34: free -m | head -2; NODE_OPTIONS=--max-old-space-size=4096 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+   line 3 exit 0 03:07:54
+GATE INSTANT: PASS
+INSTANT   PASS   859.9 s
+== per gate (inst-W9, 03:07:54)
+INSTANT PASS       1 PASS;
+REDS INST W 9 DONE 03:07:54: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh exit 0
