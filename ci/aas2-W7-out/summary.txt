@@ -24,3 +24,22 @@ CLOUD     PASS   903.5 s
 GFX       PASS     0.6 s
 PROGRAMS  PASS     3.6 s
 == line 6 start 01:58:31: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SHADOWSKY,TREES,IMPHOLD
+   line 6 exit 0 01:58:39
+GATE TREES: PASS
+GATE SHADOWSKY
+GATE SHADOWSKY: PASS
+GATE IMPHOLD: PASS
+TREES     PASS     8.5 s
+SHADOWSKY PASS     0.2 s
+IMPHOLD   PASS     0.1 s
+== per gate (aas-W7, 01:58:39)
+COMMITHYGIENE PASS       1 PASS;
+AA PASS       1 PASS;
+CLOUD PASS       1 PASS;
+GFX PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+PROGRAMS PASS       1 PASS;
+SHADOWSKY PASS       1 PASS;
+TREES PASS       1 PASS;
+IMPHOLD PASS       1 PASS;
+REDS AAS W 7 DONE 01:58:39: PASS 9 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
