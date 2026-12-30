@@ -1,0 +1,16 @@
+# JOB c30f-W8: ref=572b586bf7517288ebe2042ba252a287198671d3 (46 gates, 0 timing alone, + DERIVED 6 of 44; ~4.1 h at the last count's times; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATBITS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLIDE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTACT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,WETFX-PAGE,GPSFACE,MISSIONFEAS,STOL,BOATLAB,POD,PHONEFX,LABEND,NACELLE,PANELRULES,BIPLANE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INPUT,ANGLEDLEG,KITHOST,FITMANUAL,WETFX,HEADING,LAKEBED,WORLDRENDER,ENGHEADS,WEATHERPLAN,PLANELISTS,SKINMAT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STORY,GROUNDQUERY,BUILD,ASSETBUDGET,GEO,HULLOVER,MISSIONPROPS,PILOTS,CARS,POSTFX,WINGSMITH,LIFE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAND,BLUEPRINT
+for n in 103 131 2 22 85 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED

@@ -1,0 +1,58 @@
+W1  cap 0.5 |  26 gates ( 0 timing) + DERIVED  2 | ~2.0 h
+W2  cap 1.0 |  51 gates ( 0 timing) + DERIVED  3 | ~4.1 h
+W3  cap 1.0 |  63 gates ( 0 timing) + DERIVED  6 | ~4.1 h
+W4  cap 1.0 |  50 gates ( 1 timing) + DERIVED  4 | ~4.1 h
+W5  cap 1.0 |  57 gates ( 9 timing) + DERIVED  5 | ~4.1 h
+W6  cap 1.0 |  49 gates ( 0 timing) + DERIVED  4 | ~4.1 h
+W7  cap 1.0 |  58 gates (12 timing) + DERIVED  6 | ~4.1 h
+W8  cap 1.0 |  46 gates ( 0 timing) + DERIVED  6 | ~4.1 h
+W9  cap 1.0 |  50 gates ( 0 timing) + DERIVED  4 | ~4.1 h
+W10 cap 1.0 |  62 gates (12 timing) + DERIVED  4 | ~4.1 h
+ids 578 | cloud 514 | box 61 | + BUILT COMMITHYGIENE DERIVED(44 planes) | excluded 0: | dup 0 | missing: - | timing not in REF: ID | times t29b 436 b4 68 wall 52 guess 17
+  not timed in t29b, > 300 s: FLOATBITS wall 7200 s
+  not timed in t29b, > 300 s: STRIPWORKER b4 715 s
+  not timed in t29b, > 300 s: HOUSEWORKER wall 1040 s
+  not timed in t29b, > 300 s: RESTCAREFUL wall 1800 s
+  not timed in t29b, > 300 s: HBPHONE wall 1800 s
+  not timed in t29b, > 300 s: DMGDETERMINISM b4 1201 s
+  not timed in t29b, > 300 s: FLOATDUP wall 600 s
+  not timed in t29b, > 300 s: GARAGEBUGS-PAGE wall 1440 s
+  not timed in t29b, > 300 s: TUTORFLY b4 1357 s
+  not timed in t29b, > 300 s: OBSTARM wall 840 s
+  not timed in t29b, > 300 s: HUDQUIET wall 4800 s
+  not timed in t29b, > 300 s: IDLELAYOUT wall 2400 s
+  not timed in t29b, > 300 s: DMGFPS wall 800 s
+  not timed in t29b, > 300 s: GARAGETAPS wall 600 s
+  not timed in t29b, > 300 s: DMGCERT b4 459 s
+  not timed in t29b, > 300 s: FLATPOST wall 480 s
+  not timed in t29b, > 300 s: TREESHEETS b4 1050 s
+  not timed in t29b, > 300 s: WAKELOCK wall 7200 s
+  not timed in t29b, > 300 s: TESTFIELD wall 360 s
+  not timed in t29b, > 300 s: SEATCULL wall 4800 s
+  not timed in t29b, > 300 s: SIMWORKER-EDGES b4 2081 s
+  not timed in t29b, > 300 s: SKISEL b4 878 s
+  not timed in t29b, > 300 s: CLOUDSOFT wall 2400 s
+  not timed in t29b, > 300 s: ROUNDTRIP wall 1600 s
+  not timed in t29b, > 300 s: NOCONES b4 661 s
+  not timed in t29b, > 300 s: DMGCERTCOST wall 600 s
+  not timed in t29b, > 300 s: ARMLOAD wall 1200 s
+  not timed in t29b, > 300 s: UISMOKE wall 440 s
+  not timed in t29b, > 300 s: IMPSHARE wall 2400 s
+  not timed in t29b, > 300 s: ROCKMAP wall 2400 s
+  not timed in t29b, > 300 s: BETA wall 1800 s
+  not timed in t29b, > 300 s: INSTANTREL wall 1800 s
+  not timed in t29b, > 300 s: PAGEPIN wall 1200 s
+  not timed in t29b, > 300 s: PHONETAP wall 1200 s
+  not timed in t29b, > 300 s: GDSLICE wall 1800 s
+  not timed in t29b, > 300 s: ENGINELESS b4 309 s
+  not timed in t29b, > 300 s: TOW b4 379 s
+  not timed in t29b, > 300 s: PILOTPAGE wall 4800 s
+  not timed in t29b, > 300 s: FRAMECOST wall 360 s
+  not timed in t29b, > 300 s: CABINFIRST wall 4800 s
+  not timed in t29b, > 300 s: PBLUR wall 1800 s
+  not timed in t29b, > 300 s: BOOTLIFT b4 1772 s
+  not timed in t29b, > 300 s: DMGSKINGPU wall 480 s
+  not timed in t29b, > 300 s: SOFTGPU b4 352 s
+  not timed in t29b, > 300 s: COVERGROW b4 524 s
+  not timed in t29b, > 300 s: TABBACK wall 1800 s
+  not timed in t29b, > 300 s: DESTTO b4 1130 s
