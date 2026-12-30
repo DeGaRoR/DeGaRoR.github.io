@@ -1,1 +1,1 @@
-QUEUED (WORKER-5 06:23:15Z): not started. Its runner had only pushed a RUNNING placeholder when A0's new order came (wp4-WT, then c30tv-WT2, then TRAILER); c30tv-WW moved after them, last in the queue.
+RUNNING since 2026-12-30T08:12:50Z (WORKER-5)
