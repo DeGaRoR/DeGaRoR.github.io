@@ -1,1 +1,32 @@
-RUNNING yawgrow-1 22:15:17
+yawgrow-1 HEAD 2790f2dd4c6c009843cec93a09c756d1642cb330 node v22.23.5 nproc 4
+CHECK probe | exit 0
+BUILD | exit 0
+PROBE | exit 0
+##### SUMMARY
+  Cub | 5 m/s | stick back | tail down (tail wheel 7 % of weight) || measured: error HALVED in 0.08 s (stable) || textbook wheels halves in 0.08 s, + fin halves in 0.08 s || Izz 1894 (k_z 1.99 vs C172-scaled 1.41)
+  Cub | 5 m/s | stick forward | tail down (tail wheel 7 % of weight) || measured: error HALVED in 0.08 s (stable) || textbook wheels halves in 0.08 s, + fin halves in 0.08 s || Izz 1894 (k_z 1.99 vs C172-scaled 1.41)
+  Cub | 10 m/s | stick back | TAIL UP (tail wheel 5 % of weight) || measured: error HALVED in 0.15 s (stable) || textbook wheels halves in 0.27 s, + fin halves in 0.26 s || Izz 1893 (k_z 1.99 vs C172-scaled 1.40)
+  Cub | 10 m/s | stick forward | TAIL UP (tail wheel 2 % of weight) || measured: error HALVED in 0.17 s (stable) || textbook wheels halves in 0.88 s, + fin halves in 0.81 s || Izz 1893 (k_z 1.99 vs C172-scaled 1.40)
+  Cub | 15 m/s | stick back | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 5.32 s, -> 8 in 7.13 s (doubling 1.82 s) || textbook wheels doubles in 0.65 s, + fin doubles in 0.81 s || Izz 1892 (k_z 1.99 vs C172-scaled 1.40)
+  Cub | 15 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error HALVED in 0.22 s (stable) || textbook wheels doubles in 0.87 s, + fin doubles in 1.06 s || Izz 1909 (k_z 2.00 vs C172-scaled 1.42)
+  Cub | 20 m/s | stick back | TAIL UP (tail wheel 0 % of weight) || measured: error HALVED in 0.58 s (stable) || textbook wheels halves in - s, + fin halves in - s || Izz 1909 (k_z 2.00 vs C172-scaled 1.41)
+  Cub | 20 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error HALVED in 0.18 s (stable) || textbook wheels halves in 0.24 s, + fin halves in 0.24 s || Izz 1602 (k_z 1.83 vs C172-scaled 1.32)
+  stock single (GEN_DEFAULT) | 5 m/s | stick back | tail down (tail wheel 7 % of weight) || measured: error HALVED in 0.10 s (stable) || textbook wheels halves in 0.07 s, + fin halves in 0.07 s || Izz 1594 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 5 m/s | stick forward | tail down (tail wheel 7 % of weight) || measured: error HALVED in 0.10 s (stable) || textbook wheels halves in 0.08 s, + fin halves in 0.08 s || Izz 1594 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 10 m/s | stick back | tail down (tail wheel 6 % of weight) || measured: error HALVED in 0.13 s (stable) || textbook wheels halves in 0.16 s, + fin halves in 0.15 s || Izz 1594 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 10 m/s | stick forward | TAIL UP (tail wheel 4 % of weight) || measured: error HALVED in 0.15 s (stable) || textbook wheels halves in 0.38 s, + fin halves in 0.36 s || Izz 1594 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 15 m/s | stick back | TAIL UP (tail wheel 4 % of weight) || measured: error HALVED in 0.22 s (stable) || textbook wheels halves in 0.38 s, + fin halves in 0.27 s || Izz 1593 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 15 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error HALVED in 0.25 s (stable) || textbook wheels doubles in 0.58 s, + fin doubles in 0.72 s || Izz 1601 (k_z 1.87 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 20 m/s | stick back | TAIL UP (tail wheel 1 % of weight) || measured: error HALVED in 0.45 s (stable) || textbook wheels doubles in 1.83 s, + fin halves in 0.86 s || Izz 1592 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 20 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error HALVED in 0.35 s (stable) || textbook wheels halves in 0.35 s, + fin halves in 0.35 s || Izz 1275 (k_z 1.66 vs C172-scaled 1.22)
+  C172 | 5 m/s | stick 0 | tricycle || measured: error HALVED in 0.07 s (stable) || textbook wheels halves in 0.32 s, + fin halves in 0.32 s || Izz 3364 (k_z 1.77 vs C172-scaled 1.50)
+  C172 | 10 m/s | stick 0 | tricycle || measured: error HALVED in 0.12 s (stable) || textbook wheels halves in 0.77 s, + fin halves in 0.72 s || Izz 3364 (k_z 1.77 vs C172-scaled 1.50)
+  C172 | 15 m/s | stick 0 | tricycle || measured: error HALVED in 0.17 s (stable) || textbook wheels halves in 2.24 s, + fin halves in 1.38 s || Izz 3364 (k_z 1.77 vs C172-scaled 1.50)
+  C172 | 20 m/s | stick 0 | tricycle || measured: error HALVED in 0.23 s (stable) || textbook wheels doubles in 4.19 s, + fin halves in 2.70 s || Izz 3364 (k_z 1.77 vs C172-scaled 1.50)
+DONE probe
+  MEASURED: error HALVED in 0.08 s (stable)
+  at +0.5 s: error -0.01 deg, wheels 12 N m [main0 M 4 (F 7 N on 2050 N load, F / F_linear 1.00); main1 M 3 (F 5 N on 1932 N load, F / F_linear 1.00); tail M 6 (F 1 N on 346 N load, F / F_linear 1.00)], fin 1 N m (+ = nose left)
+  MEASURED: error HALVED in 0.08 s (stable)
+  at +0.5 s: error -0.01 deg, wheels 7 N m [main0 M 3 (F 7 N on 2048 N load, F / F_linear 1.00); main1 M 2 (F 5 N on 1931 N load, F / F_linear 1.00); tail M 1 (F 0 N on 320 N load, F / F_linear -)], fin 1 N m (+ = nose left)
+  MEASURED: error HALVED in 0.15 s (stable)
+DONE yawgrow-1

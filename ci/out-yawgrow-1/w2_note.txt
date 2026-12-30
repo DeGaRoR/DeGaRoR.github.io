@@ -1,1 +1,2 @@
 -- WORKER-2: HEAD 2790f2dd4c6c009843cec93a09c756d1642cb330 checked; 8c23bbe1d5 an ancestor (checked); its ci/yawgrow-1/run.sh run as committed from the repo root of a fresh worktree, in a fresh env -i shell (node only)
+   run.sh wall 81 s; PROBE | exit 0

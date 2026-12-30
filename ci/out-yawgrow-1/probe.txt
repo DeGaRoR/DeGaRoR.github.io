@@ -1,0 +1,142 @@
+=== Cub | 5 m/s | stick back | tail down (tail wheel 7 % of weight)
+  plane: mass 477 kg, Izz 1894 kg m2 (k_z 1.99 m; the C172 scaled by span + length 16.94 m gives k_z 1.41 m)
+  wheels: main0 x 0.48 m ahead of CG, C 15908 N/rad, load 1989; main1 x 0.48 m ahead of CG, C 15908 N/rad, load 1989; tail x -4.70 m ahead of CG, C 3459 N/rad, load 346
+  fin static yaw stiffness -141 N m/rad (+ = restoring); textbook wheels only: halves in 0.08 s; wheels + fin: halves in 0.08 s
+  MEASURED: error HALVED in 0.08 s (stable)
+  at +0.5 s: error -0.01 deg, wheels 12 N m [main0 M 4 (F 7 N on 2050 N load, F / F_linear 1.00); main1 M 3 (F 5 N on 1932 N load, F / F_linear 1.00); tail M 6 (F 1 N on 346 N load, F / F_linear 1.00)], fin 1 N m (+ = nose left)
+=== Cub | 5 m/s | stick forward | tail down (tail wheel 7 % of weight)
+  plane: mass 477 kg, Izz 1894 kg m2 (k_z 1.99 m; the C172 scaled by span + length 16.94 m gives k_z 1.41 m)
+  wheels: main0 x 0.48 m ahead of CG, C 15897 N/rad, load 1987; main1 x 0.48 m ahead of CG, C 15897 N/rad, load 1987; tail x -4.70 m ahead of CG, C 3197 N/rad, load 320
+  fin static yaw stiffness -142 N m/rad (+ = restoring); textbook wheels only: halves in 0.08 s; wheels + fin: halves in 0.08 s
+  MEASURED: error HALVED in 0.08 s (stable)
+  at +0.5 s: error -0.01 deg, wheels 7 N m [main0 M 3 (F 7 N on 2048 N load, F / F_linear 1.00); main1 M 2 (F 5 N on 1931 N load, F / F_linear 1.00); tail M 1 (F 0 N on 320 N load, F / F_linear -)], fin 1 N m (+ = nose left)
+=== Cub | 10 m/s | stick back | TAIL UP (tail wheel 5 % of weight)
+  plane: mass 477 kg, Izz 1893 kg m2 (k_z 1.99 m; the C172 scaled by span + length 16.94 m gives k_z 1.40 m)
+  wheels: main0 x 0.48 m ahead of CG, C 12056 N/rad, load 1507; main1 x 0.48 m ahead of CG, C 12056 N/rad, load 1507; tail x -4.70 m ahead of CG, C 2183 N/rad, load 218
+  fin static yaw stiffness -596 N m/rad (+ = restoring); textbook wheels only: halves in 0.27 s; wheels + fin: halves in 0.26 s
+  MEASURED: error HALVED in 0.15 s (stable)
+  at +0.5 s: error 0.14 deg, wheels 7 N m [main0 M 19 (F 39 N on 1610 N load, F / F_linear 1.00); main1 M 16 (F 33 N on 1410 N load, F / F_linear 1.00); tail M -27 (F 6 N on 218 N load, F / F_linear 1.00)], fin -1 N m (+ = nose left)
+=== Cub | 10 m/s | stick forward | TAIL UP (tail wheel 2 % of weight)
+  plane: mass 477 kg, Izz 1893 kg m2 (k_z 1.99 m; the C172 scaled by span + length 16.93 m gives k_z 1.40 m)
+  wheels: main0 x 0.48 m ahead of CG, C 12019 N/rad, load 1502; main1 x 0.48 m ahead of CG, C 12019 N/rad, load 1502; tail x -4.70 m ahead of CG, C 1134 N/rad, load 113
+  fin static yaw stiffness -615 N m/rad (+ = restoring); textbook wheels only: halves in 0.88 s; wheels + fin: halves in 0.81 s
+  MEASURED: error HALVED in 0.17 s (stable)
+  at +0.5 s: error 0.26 deg, wheels -0 N m [main0 M 28 (F 59 N on 1606 N load, F / F_linear 1.00); main1 M 24 (F 50 N on 1405 N load, F / F_linear 1.00); tail M -53 (F 11 N on 113 N load, F / F_linear 1.00)], fin -5 N m (+ = nose left)
+=== Cub | 15 m/s | stick back | TAIL UP (tail wheel 0 % of weight)
+  plane: mass 477 kg, Izz 1892 kg m2 (k_z 1.99 m; the C172 scaled by span + length 16.93 m gives k_z 1.40 m)
+  wheels: main0 x 0.49 m ahead of CG, C 5611 N/rad, load 701; main1 x 0.49 m ahead of CG, C 5611 N/rad, load 701; tail x -4.69 m ahead of CG, C 0 N/rad, load 0 OFF
+  fin static yaw stiffness -1373 N m/rad (+ = restoring); textbook wheels only: doubles in 0.65 s; wheels + fin: doubles in 0.81 s
+  MEASURED: error 2 -> 4 deg in 5.32 s, -> 8 in 7.13 s (doubling 1.82 s)
+  at +0.5 s: error 1.17 deg, wheels 111 N m [main0 M 63 (F 129 N on 804 N load, F / F_linear 1.00); main1 M 48 (F 98 N on 609 N load, F / F_linear 1.00); tail off], fin -37 N m (+ = nose left)
+=== Cub | 15 m/s | stick forward | TAIL UP (tail wheel 0 % of weight)
+  plane: mass 477 kg, Izz 1909 kg m2 (k_z 2.00 m; the C172 scaled by span + length 17.08 m gives k_z 1.42 m)
+  wheels: main0 x 0.26 m ahead of CG, C 14190 N/rad, load 1774; main1 x 0.26 m ahead of CG, C 14190 N/rad, load 1774; tail x -4.81 m ahead of CG, C 0 N/rad, load 0 OFF
+  fin static yaw stiffness -1426 N m/rad (+ = restoring); textbook wheels only: doubles in 0.87 s; wheels + fin: doubles in 1.06 s
+  MEASURED: error HALVED in 0.22 s (stable)
+  at +0.5 s: error 0.54 deg, wheels 71 N m [main0 M 38 (F 122 N on 1678 N load, F / F_linear 1.00); main1 M 33 (F 106 N on 1368 N load, F / F_linear 1.00); tail off], fin -21 N m (+ = nose left)
+=== Cub | 20 m/s | stick back | TAIL UP (tail wheel 0 % of weight)
+  plane: mass 477 kg, Izz 1909 kg m2 (k_z 2.00 m; the C172 scaled by span + length 17.03 m gives k_z 1.41 m)
+  wheels: main0 x 0.40 m ahead of CG, C 0 N/rad, load 0 OFF; main1 x 0.40 m ahead of CG, C 0 N/rad, load 0 OFF; tail x -4.77 m ahead of CG, C 0 N/rad, load 0 OFF
+  fin static yaw stiffness -2394 N m/rad (+ = restoring); textbook wheels only: halves in - s; wheels + fin: halves in - s
+  MEASURED: error HALVED in 0.58 s (stable)
+  at +0.5 s: error 1.34 deg, wheels 220 N m [main0 M 154 (F 439 N on 1952 N load, F / F_linear 1.00); main1 M 65 (F 184 N on 1533 N load, F / F_linear 1.00); tail off], fin -52 N m (+ = nose left)
+=== Cub | 20 m/s | stick forward | TAIL UP (tail wheel 0 % of weight)
+  plane: mass 477 kg, Izz 1602 kg m2 (k_z 1.83 m; the C172 scaled by span + length 15.97 m gives k_z 1.32 m)
+  wheels: main0 x -0.38 m ahead of CG, C 26408 N/rad, load 3301; main1 x -0.38 m ahead of CG, C 26408 N/rad, load 3301; tail x -3.99 m ahead of CG, C 0 N/rad, load 0 OFF
+  fin static yaw stiffness -2145 N m/rad (+ = restoring); textbook wheels only: halves in 0.24 s; wheels + fin: halves in 0.24 s
+  MEASURED: error HALVED in 0.18 s (stable)
+  at +0.5 s: error -0.24 deg, wheels 55 N m [main0 M 38 (F 95 N on 3345 N load, F / F_linear 1.00); main1 M 17 (F 43 N on 3095 N load, F / F_linear 1.00); tail off], fin 39 N m (+ = nose left)
+=== stock single (GEN_DEFAULT) | 5 m/s | stick back | tail down (tail wheel 7 % of weight)
+  plane: mass 460 kg, Izz 1594 kg m2 (k_z 1.86 m; the C172 scaled by span + length 16.39 m gives k_z 1.36 m)
+  wheels: main0 x 0.44 m ahead of CG, C 15971 N/rad, load 1996; main1 x 0.44 m ahead of CG, C 15971 N/rad, load 1996; tail x -4.65 m ahead of CG, C 3257 N/rad, load 326
+  fin static yaw stiffness -207 N m/rad (+ = restoring); textbook wheels only: halves in 0.07 s; wheels + fin: halves in 0.07 s
+  MEASURED: error HALVED in 0.10 s (stable)
+  at +0.5 s: error -0.06 deg, wheels -5 N m [main0 M -9 (F 21 N on 2020 N load, F / F_linear 1.00); main1 M -10 (F 23 N on 1977 N load, F / F_linear 1.00); tail M 14 (F 3 N on 325 N load, F / F_linear 1.00)], fin -2 N m (+ = nose left)
+=== stock single (GEN_DEFAULT) | 5 m/s | stick forward | tail down (tail wheel 7 % of weight)
+  plane: mass 460 kg, Izz 1594 kg m2 (k_z 1.86 m; the C172 scaled by span + length 16.39 m gives k_z 1.36 m)
+  wheels: main0 x 0.44 m ahead of CG, C 15967 N/rad, load 1996; main1 x 0.44 m ahead of CG, C 15967 N/rad, load 1996; tail x -4.65 m ahead of CG, C 2965 N/rad, load 297
+  fin static yaw stiffness -209 N m/rad (+ = restoring); textbook wheels only: halves in 0.08 s; wheels + fin: halves in 0.08 s
+  MEASURED: error HALVED in 0.10 s (stable)
+  at +0.5 s: error -0.07 deg, wheels -6 N m [main0 M -9 (F 21 N on 2019 N load, F / F_linear 1.00); main1 M -10 (F 23 N on 1977 N load, F / F_linear 1.00); tail M 13 (F 3 N on 296 N load, F / F_linear 1.00)], fin -2 N m (+ = nose left)
+=== stock single (GEN_DEFAULT) | 10 m/s | stick back | tail down (tail wheel 6 % of weight)
+  plane: mass 460 kg, Izz 1594 kg m2 (k_z 1.86 m; the C172 scaled by span + length 16.39 m gives k_z 1.36 m)
+  wheels: main0 x 0.45 m ahead of CG, C 13812 N/rad, load 1726; main1 x 0.45 m ahead of CG, C 13812 N/rad, load 1726; tail x -4.65 m ahead of CG, C 2794 N/rad, load 279
+  fin static yaw stiffness -840 N m/rad (+ = restoring); textbook wheels only: halves in 0.16 s; wheels + fin: halves in 0.15 s
+  MEASURED: error HALVED in 0.13 s (stable)
+  at +0.5 s: error -0.00 deg, wheels 31 N m [main0 M 6 (F 14 N on 1807 N load, F / F_linear 1.00); main1 M 5 (F 10 N on 1656 N load, F / F_linear 1.00); tail M 20 (F 4 N on 279 N load, F / F_linear 1.00)], fin -2 N m (+ = nose left)
+=== stock single (GEN_DEFAULT) | 10 m/s | stick forward | TAIL UP (tail wheel 4 % of weight)
+  plane: mass 460 kg, Izz 1594 kg m2 (k_z 1.86 m; the C172 scaled by span + length 16.39 m gives k_z 1.36 m)
+  wheels: main0 x 0.44 m ahead of CG, C 13802 N/rad, load 1725; main1 x 0.44 m ahead of CG, C 13802 N/rad, load 1725; tail x -4.65 m ahead of CG, C 1627 N/rad, load 163
+  fin static yaw stiffness -857 N m/rad (+ = restoring); textbook wheels only: halves in 0.38 s; wheels + fin: halves in 0.36 s
+  MEASURED: error HALVED in 0.15 s (stable)
+  at +0.5 s: error 0.07 deg, wheels 4 N m [main0 M 13 (F 29 N on 1816 N load, F / F_linear 1.00); main1 M 11 (F 24 N on 1644 N load, F / F_linear 1.00); tail M -19 (F 4 N on 162 N load, F / F_linear 1.00)], fin -4 N m (+ = nose left)
+=== stock single (GEN_DEFAULT) | 15 m/s | stick back | TAIL UP (tail wheel 4 % of weight)
+  plane: mass 460 kg, Izz 1593 kg m2 (k_z 1.86 m; the C172 scaled by span + length 16.39 m gives k_z 1.36 m)
+  wheels: main0 x 0.46 m ahead of CG, C 10177 N/rad, load 1272; main1 x 0.46 m ahead of CG, C 10177 N/rad, load 1272; tail x -4.65 m ahead of CG, C 1938 N/rad, load 194
+  fin static yaw stiffness -1874 N m/rad (+ = restoring); textbook wheels only: halves in 0.38 s; wheels + fin: halves in 0.27 s
+  MEASURED: error HALVED in 0.22 s (stable)
+  at +0.5 s: error 0.29 deg, wheels 37 N m [main0 M 31 (F 69 N on 1399 N load, F / F_linear 1.00); main1 M 25 (F 55 N on 1157 N load, F / F_linear 1.00); tail M -19 (F 4 N on 193 N load, F / F_linear 1.00)], fin -7 N m (+ = nose left)
+=== stock single (GEN_DEFAULT) | 15 m/s | stick forward | TAIL UP (tail wheel 0 % of weight)
+  plane: mass 460 kg, Izz 1601 kg m2 (k_z 1.87 m; the C172 scaled by span + length 16.37 m gives k_z 1.36 m)
+  wheels: main0 x 0.38 m ahead of CG, C 12239 N/rad, load 1530; main1 x 0.38 m ahead of CG, C 12239 N/rad, load 1530; tail x -4.71 m ahead of CG, C 0 N/rad, load 0 OFF
+  fin static yaw stiffness -1944 N m/rad (+ = restoring); textbook wheels only: doubles in 0.58 s; wheels + fin: doubles in 0.72 s
+  MEASURED: error HALVED in 0.25 s (stable)
+  at +0.5 s: error 0.61 deg, wheels 99 N m [main0 M 55 (F 149 N on 1729 N load, F / F_linear 1.00); main1 M 44 (F 116 N on 1372 N load, F / F_linear 1.00); tail off], fin -38 N m (+ = nose left)
+=== stock single (GEN_DEFAULT) | 20 m/s | stick back | TAIL UP (tail wheel 1 % of weight)
+  plane: mass 460 kg, Izz 1592 kg m2 (k_z 1.86 m; the C172 scaled by span + length 16.39 m gives k_z 1.36 m)
+  wheels: main0 x 0.47 m ahead of CG, C 5023 N/rad, load 628; main1 x 0.47 m ahead of CG, C 5023 N/rad, load 628; tail x -4.64 m ahead of CG, C 580 N/rad, load 58
+  fin static yaw stiffness -3281 N m/rad (+ = restoring); textbook wheels only: doubles in 1.83 s; wheels + fin: halves in 0.86 s
+  MEASURED: error HALVED in 0.45 s (stable)
+  at +0.5 s: error 0.90 deg, wheels 45 N m [main0 M 45 (F 96 N on 735 N load, F / F_linear 1.00); main1 M 32 (F 69 N on 527 N load, F / F_linear 1.00); tail M -33 (F 7 N on 58 N load, F / F_linear 1.00)], fin -43 N m (+ = nose left)
+=== stock single (GEN_DEFAULT) | 20 m/s | stick forward | TAIL UP (tail wheel 0 % of weight)
+  plane: mass 460 kg, Izz 1275 kg m2 (k_z 1.66 m; the C172 scaled by span + length 14.72 m gives k_z 1.22 m)
+  wheels: main0 x -0.59 m ahead of CG, C 16016 N/rad, load 2002; main1 x -0.59 m ahead of CG, C 16016 N/rad, load 2002; tail x -3.84 m ahead of CG, C 0 N/rad, load 0 OFF
+  fin static yaw stiffness -2011 N m/rad (+ = restoring); textbook wheels only: halves in 0.35 s; wheels + fin: halves in 0.35 s
+  MEASURED: error HALVED in 0.35 s (stable)
+  at +0.5 s: error 0.57 deg, wheels -183 N m [main0 M -110 (F 172 N on 2499 N load, F / F_linear 1.00); main1 M -73 (F 137 N on 2062 N load, F / F_linear 1.00); tail off], fin 25 N m (+ = nose left)
+=== C172 | 5 m/s | stick 0 | tricycle
+  plane: mass 1069 kg, Izz 3364 kg m2 (k_z 1.77 m; the C172 scaled by span + length 18.09 m gives k_z 1.50 m)
+  wheels: main0 x -0.31 m ahead of CG, C 32384 N/rad, load 4048; main1 x -0.31 m ahead of CG, C 32398 N/rad, load 4050; nose x 1.34 m ahead of CG, C 18024 N/rad, load 2253
+  fin static yaw stiffness -355 N m/rad (+ = restoring); textbook wheels only: halves in 0.32 s; wheels + fin: halves in 0.32 s
+  MEASURED: error HALVED in 0.07 s (stable)
+  at +0.5 s: error -0.16 deg, wheels 5 N m [main0 M 18 (F 57 N on 3786 N load, F / F_linear 1.00); main1 M 20 (F 64 N on 4326 N load, F / F_linear 1.00); nose M -32 (F 24 N on 2241 N load, F / F_linear 1.00)], fin 2 N m (+ = nose left)
+=== C172 | 10 m/s | stick 0 | tricycle
+  plane: mass 1069 kg, Izz 3364 kg m2 (k_z 1.77 m; the C172 scaled by span + length 18.09 m gives k_z 1.50 m)
+  wheels: main0 x -0.31 m ahead of CG, C 30742 N/rad, load 3843; main1 x -0.31 m ahead of CG, C 30785 N/rad, load 3848; nose x 1.34 m ahead of CG, C 17853 N/rad, load 2232
+  fin static yaw stiffness -1319 N m/rad (+ = restoring); textbook wheels only: halves in 0.77 s; wheels + fin: halves in 0.72 s
+  MEASURED: error HALVED in 0.12 s (stable)
+  at +0.5 s: error -0.06 deg, wheels 17 N m [main0 M -0 (F 1 N on 3648 N load, F / F_linear 1.00); main1 M -0 (F 1 N on 4055 N load, F / F_linear 1.00); nose M 17 (F 13 N on 2219 N load, F / F_linear 1.00)], fin 5 N m (+ = nose left)
+=== C172 | 15 m/s | stick 0 | tricycle
+  plane: mass 1069 kg, Izz 3364 kg m2 (k_z 1.77 m; the C172 scaled by span + length 18.09 m gives k_z 1.50 m)
+  wheels: main0 x -0.31 m ahead of CG, C 28073 N/rad, load 3509; main1 x -0.31 m ahead of CG, C 28158 N/rad, load 3520; nose x 1.34 m ahead of CG, C 17549 N/rad, load 2194
+  fin static yaw stiffness -2847 N m/rad (+ = restoring); textbook wheels only: halves in 2.24 s; wheels + fin: halves in 1.38 s
+  MEASURED: error HALVED in 0.17 s (stable)
+  at +0.5 s: error 0.14 deg, wheels 33 N m [main0 M -28 (F 91 N on 3495 N load, F / F_linear 1.00); main1 M -29 (F 92 N on 3546 N load, F / F_linear 1.00); nose M 90 (F 68 N on 2181 N load, F / F_linear 1.00)], fin -3 N m (+ = nose left)
+=== C172 | 20 m/s | stick 0 | tricycle
+  plane: mass 1069 kg, Izz 3364 kg m2 (k_z 1.77 m; the C172 scaled by span + length 18.09 m gives k_z 1.50 m)
+  wheels: main0 x -0.31 m ahead of CG, C 24467 N/rad, load 3058; main1 x -0.31 m ahead of CG, C 24597 N/rad, load 3075; nose x 1.33 m ahead of CG, C 17084 N/rad, load 2136
+  fin static yaw stiffness -4917 N m/rad (+ = restoring); textbook wheels only: doubles in 4.19 s; wheels + fin: halves in 2.70 s
+  MEASURED: error HALVED in 0.23 s (stable)
+  at +0.5 s: error 0.37 deg, wheels 63 N m [main0 M -56 (F 180 N on 3214 N load, F / F_linear 1.00); main1 M -51 (F 163 N on 2930 N load, F / F_linear 1.00); nose M 171 (F 128 N on 2124 N load, F / F_linear 1.00)], fin -28 N m (+ = nose left)
+##### SUMMARY
+  Cub | 5 m/s | stick back | tail down (tail wheel 7 % of weight) || measured: error HALVED in 0.08 s (stable) || textbook wheels halves in 0.08 s, + fin halves in 0.08 s || Izz 1894 (k_z 1.99 vs C172-scaled 1.41)
+  Cub | 5 m/s | stick forward | tail down (tail wheel 7 % of weight) || measured: error HALVED in 0.08 s (stable) || textbook wheels halves in 0.08 s, + fin halves in 0.08 s || Izz 1894 (k_z 1.99 vs C172-scaled 1.41)
+  Cub | 10 m/s | stick back | TAIL UP (tail wheel 5 % of weight) || measured: error HALVED in 0.15 s (stable) || textbook wheels halves in 0.27 s, + fin halves in 0.26 s || Izz 1893 (k_z 1.99 vs C172-scaled 1.40)
+  Cub | 10 m/s | stick forward | TAIL UP (tail wheel 2 % of weight) || measured: error HALVED in 0.17 s (stable) || textbook wheels halves in 0.88 s, + fin halves in 0.81 s || Izz 1893 (k_z 1.99 vs C172-scaled 1.40)
+  Cub | 15 m/s | stick back | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 5.32 s, -> 8 in 7.13 s (doubling 1.82 s) || textbook wheels doubles in 0.65 s, + fin doubles in 0.81 s || Izz 1892 (k_z 1.99 vs C172-scaled 1.40)
+  Cub | 15 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error HALVED in 0.22 s (stable) || textbook wheels doubles in 0.87 s, + fin doubles in 1.06 s || Izz 1909 (k_z 2.00 vs C172-scaled 1.42)
+  Cub | 20 m/s | stick back | TAIL UP (tail wheel 0 % of weight) || measured: error HALVED in 0.58 s (stable) || textbook wheels halves in - s, + fin halves in - s || Izz 1909 (k_z 2.00 vs C172-scaled 1.41)
+  Cub | 20 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error HALVED in 0.18 s (stable) || textbook wheels halves in 0.24 s, + fin halves in 0.24 s || Izz 1602 (k_z 1.83 vs C172-scaled 1.32)
+  stock single (GEN_DEFAULT) | 5 m/s | stick back | tail down (tail wheel 7 % of weight) || measured: error HALVED in 0.10 s (stable) || textbook wheels halves in 0.07 s, + fin halves in 0.07 s || Izz 1594 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 5 m/s | stick forward | tail down (tail wheel 7 % of weight) || measured: error HALVED in 0.10 s (stable) || textbook wheels halves in 0.08 s, + fin halves in 0.08 s || Izz 1594 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 10 m/s | stick back | tail down (tail wheel 6 % of weight) || measured: error HALVED in 0.13 s (stable) || textbook wheels halves in 0.16 s, + fin halves in 0.15 s || Izz 1594 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 10 m/s | stick forward | TAIL UP (tail wheel 4 % of weight) || measured: error HALVED in 0.15 s (stable) || textbook wheels halves in 0.38 s, + fin halves in 0.36 s || Izz 1594 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 15 m/s | stick back | TAIL UP (tail wheel 4 % of weight) || measured: error HALVED in 0.22 s (stable) || textbook wheels halves in 0.38 s, + fin halves in 0.27 s || Izz 1593 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 15 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error HALVED in 0.25 s (stable) || textbook wheels doubles in 0.58 s, + fin doubles in 0.72 s || Izz 1601 (k_z 1.87 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 20 m/s | stick back | TAIL UP (tail wheel 1 % of weight) || measured: error HALVED in 0.45 s (stable) || textbook wheels doubles in 1.83 s, + fin halves in 0.86 s || Izz 1592 (k_z 1.86 vs C172-scaled 1.36)
+  stock single (GEN_DEFAULT) | 20 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error HALVED in 0.35 s (stable) || textbook wheels halves in 0.35 s, + fin halves in 0.35 s || Izz 1275 (k_z 1.66 vs C172-scaled 1.22)
+  C172 | 5 m/s | stick 0 | tricycle || measured: error HALVED in 0.07 s (stable) || textbook wheels halves in 0.32 s, + fin halves in 0.32 s || Izz 3364 (k_z 1.77 vs C172-scaled 1.50)
+  C172 | 10 m/s | stick 0 | tricycle || measured: error HALVED in 0.12 s (stable) || textbook wheels halves in 0.77 s, + fin halves in 0.72 s || Izz 3364 (k_z 1.77 vs C172-scaled 1.50)
+  C172 | 15 m/s | stick 0 | tricycle || measured: error HALVED in 0.17 s (stable) || textbook wheels halves in 2.24 s, + fin halves in 1.38 s || Izz 3364 (k_z 1.77 vs C172-scaled 1.50)
+  C172 | 20 m/s | stick 0 | tricycle || measured: error HALVED in 0.23 s (stable) || textbook wheels doubles in 4.19 s, + fin halves in 2.70 s || Izz 3364 (k_z 1.77 vs C172-scaled 1.50)
+DONE probe
