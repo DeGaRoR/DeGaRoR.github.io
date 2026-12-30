@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 21:07Z
+# WORKER-2 status, 2026-12-30 21:17Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1436,6 +1436,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     Plain push-pull, rear forced to the front hand (centreline fin) | swirl live: GROUND LOOP at 6.0 s, 10.4 m/s, heading 135.3 deg, peak yaw rate 60.1 deg/s, lateral 19.4 m
     Plain push-pull, rear forced to the front hand (centreline fin) | swirl new: GROUND LOOP at 6.0 s, 9.4 m/s, heading 145.9 deg, peak yaw rate 64.9 deg/s, lateral 18.3 m
   W2 IDLE
+- 21:17 A0: Pilot wheelloop-3 (88f2175bb on 436de595a; 8c23bbe1d5 an ancestor: checked) STARTED; wheelloop-1/-2 NOT run (as told)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
