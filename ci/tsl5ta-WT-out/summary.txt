@@ -1,3 +1,8 @@
+DONE tsl5ta-WT (TOWNSLICE on ws866-3 f4548f9e14; ref claude/ci/tsl5ta-1 d9f5eec951; WORKER-7, ALONE on the box (tsl5tb's tree made BEFORE this run, nothing beside it); 10:47:54-10:53:34Z 30 Dec; run.sh exit 0; 0 OOM kills; build never committed): BUILD exit 0; GATE TOWNSLICE: PASS.
+  4. the longest step (node ms): road 74.6 -> 34.9, patch 77.0 -> 19.4, aprons 53.7 -> 31.0, the rest 38.0 -> 13.2; overall 77.0 -> 34.9
+  REPORT today: 924 steps, 6096 ms in all;REPORT sliced: 34419 steps, 6015 ms in all;
+
+== run.sh's own summary (word for word):
 tsl5ta-WT HEAD d9f5eec95137bffbea42dd00d3d56d3ab8934397 start 2026-12-30T10:47:51Z
 == line 1 start 10:47:51: echo "CHECK ok"
    line 1 exit 0 10:47:51
