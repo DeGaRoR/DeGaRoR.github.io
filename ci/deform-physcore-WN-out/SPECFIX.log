@@ -1,0 +1,23 @@
+=== SPECFIX ===
+-- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
+-- the five validated builds --
+-- the corpus (offsets, the envelope, the nulls) --
+-- every offset lands exactly once --
+-- B8 / B9 / B13 --
+-- JOIN: the page's join, headless; on -> off -> commit through the garage's merge --
+  (joins: 85.3 s)
+-- TAIL-GUARD: the Chinook STOL's tail wheel, blade -> PC-6 strut -> blade -> strut, by the garage's row --
+  (tail guard: 33.0 s)
+
+GATE SPECFIX: PASS
+[stderr]
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (fb2d28c0, v6): flown UNSIZED
+SIZING STALE: the card's map (of 122c380f, v6) is not this build (78f2e30a, v6): flown UNSIZED
+SIZING STALE: the card's map (of ca78a533, v6) is not this build (b17c0108, v6): flown UNSIZED
+SIZING STALE: the card's map (of b1b67de5, v6) is not this build (4918eb2, v6): flown UNSIZED
+
+──────── summary ────────
+SPECFIX   PASS   128.7 s
+total            128.7 s
+
+BATTERY: PASS
