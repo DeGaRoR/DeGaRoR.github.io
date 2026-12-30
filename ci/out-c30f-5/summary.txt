@@ -23,3 +23,7 @@ AFB0220   PASS   317.7 s
 GATE AUDIO: PASS
 AUDIO     PASS   229.0 s
 == line 7 start 13:53:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATERDAMP
+   line 7 exit 0 13:56:24
+GATE WATERDAMP: PASS
+WATERDAMP PASS   156.8 s
+== line 8 start 13:56:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HYDRODYN
