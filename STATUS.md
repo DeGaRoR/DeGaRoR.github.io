@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-30T19:41:20Z (UTC)
+- state: RUNNING
+- updated: 2026-12-30T22:15:12Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 19:41Z: b5-final2-WB DONE @ 6f06899e8 (BUILT, COMMITHYGIENE, MEDIA PASS); queue empty
-- queue: (empty: every job asked of W8 is done)
+- running job: - final2-pn-A RUNNING (30 gates one at a time; FLOATBITS ~23 min, BOOTLIFT ~35 min, DMGCRASHUI ~19 min, CABINFIRST ~22 min on this box). Note: this container restarted at ~22:14Z with nothing running
+- last progress: 22:15Z: final2-pn-A STARTED
+- queue: 1. final2-pn-A (from * A0 REDS: HALF A of the page-node gates, due 07:00Z) [RUNNING since 22:1xZ]: claude/ci-input-b5-final2 cd3d1f5c6 (read only), fresh tree, NO build, the 3-hour copy, NODE_OPTIONS=--max-old-space-size=13000, each alone: APHONEST BOOTLIFT CABINFAR CABINFIRST CLOCKBAKE COMPSTEPS COVERBOOT CTXRESTORE DMGCRASHUI DMGHEAL DMGOCCUPANT DMGUPLOAD DRAGPAUSE EDITFASTEQ ENGHEADS ENGHEADS-PAGE FETCHQUIET FLOATBITS FLOATCG FLYPOSE FLYTANK GARAGEIDS GAUGECULL GLARESEAT HITBOX HUDQUIET IDLELAYOUT LINKFLEX NOSELEG OPENORDER (30); out ci/final2-pn-A-out/ on claude/ci-results-final2-pn-A, pushed after every gate (GATE line, wall time, FAIL rows word for word)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
