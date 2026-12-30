@@ -1,0 +1,6 @@
+job: deform-physfig-1 (* A0 REDS for Deform)
+ref: claude/ci-input-deform-physfig-2 = 9e5073fdfcb2a68faea901e0174af640f750893e (worktree HEAD 9e5073fdfcb2a68faea901e0174af640f750893e)
+command (from /workspace/wt-deform-physfig-1): bash flyDiy/ci_input/deform-physfig/job.sh /workspace/wt-deform-physfig-1 /workspace/worker6/out-deform-physfig-1/ci/deform-physfig-1/out
+BEFORE d8d08413790b0d6229ce9345083a61b263a01e17  AFTER 46c25b648884d8dc0376a0f20ef7b0fa76adcd53 (job.sh defaults)
+nproc 4, node v22.24.0
+start 2026-12-30T10:55:59Z
