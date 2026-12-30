@@ -23,3 +23,13 @@ FRAMECOST PASS   340.4 s
 GATE CARDS: PASS
 CARDS     PASS     3.0 s
 == line 8 start 02:04:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
+   line 8 exit 0 02:17:02
+GATE GARAGEBUGS-PAGE: PASS
+GARAGEBUGS-PAGE PASS   769.7 s
+== per gate (keyh-W1, 02:17:02)
+FLIGHTREC PASS       1 PASS;
+ASSETS PASS       1 PASS;
+FRAMECOST PASS       1 PASS;
+CARDS PASS       1 PASS;
+GARAGEBUGS-PAGE PASS       1 PASS;
+REDS KEYH W 1 DONE 02:17:02: PASS 5 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
