@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T03:43:07Z (UTC)
+- updated: 2026-12-30T06:33:38Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-30T03:43:07Z ws859-WN DONE: PASS 7 / FAIL 0 / NV 2 = lines 7 and 9 HELD (DEPOSITCOST, MUDCOAT timing rows); holding
+- running: w862-WN (Engines WS-862, by 10:30Z)
+- last progress: 2026-12-30T06:33:37Z w862-WN starts: 8 node gates one at a time, the list as committed, no line held
 
 ## Queue (in order)
-HOLDING (since 03:43Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: w862-WN (a9ef1f22d, Engines WS-862, needed by 10:30Z; no line held) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
