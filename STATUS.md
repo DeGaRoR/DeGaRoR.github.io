@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T05:06:02Z
+2026-12-30T05:06:12Z
 RUNNING: idle
-QUEUE PLACES: 1 cr4-WN RUNNING since 04:54Z (A0 REDS, TV3, 0d33e3cdf5, COMMITHYGIENE + COVERBLOCKS, ~15 min, needed by 05:20Z) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE (A0 REDS: TV3 jobs may come) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-deform-perfrest-a DONE 14:47Z (A0 REDS, Deform): DONE; build 0, 4 gates PASS, probe PASS with 1 PERFS line (4f9ff4a0bd)
 deform-perfrest-b DONE 16:04Z (A0 REDS, Deform): DONE ALL PASS (COMMITHYGIENE, build, SIMWORKER-EDGES 1745 s, -PAGE, -PLACE, -FLOAT) (75afbffb8f)
 deform-perfrest-a2 DONE 16:18Z (A0 REDS, Deform): DONE; build 0, 4 gates PASS, probe PASS, 1 PERFS line (ageMs now 13-18) (21b2ac5c7e)
 mw4-d DONE 17:44Z (A0 REDS, tonight's test tree, deadline 18:05Z): DONE ALL PASS (COMMITHYGIENE, build, CABIN, SWAY, STAGES, PREMISES, PARKED, TURNPAD) (557e550bfb)
@@ -56,3 +55,4 @@ tv3def-W4 DONE 01:05Z (A0 REDS, TV3 defaults): PASS 18 / FAIL 0 / NO VERDICT 0, 
 stepcost-3 STOPPED 02:12Z (A0 REDS: withdrawn by its owner): leg A build 0; SHOW A 20000 and A 60000 PILOTSTEP FAIL; leg B, tracks, run_gates not run (74dc9eb170)
 stepcost-4 DONE 03:37Z (A0 REDS): probe flies at 0 trees; PILOTSTEP FAIL (4/7/7/7/7) at A0, A20000, B20000, A60000, B60000; TRACKS 20000 SAME, 60000 SAME; w14 circuit never airborne with trees; run_gates line skipped (c245488c14)
 stepcost-7 STOPPED 04:20Z (A0 REDS): door PILOTSTEP PASS (740 s); SHOW A 20000 PASS, A 60000 PASS; B 20000 FAIL (error, gate bug); B 60000 + TRACKS 60000 skipped (af13e3deac)
+cr4-WN DONE 05:06Z (A0 REDS, TV3): COMMITHYGIENE PASS, COVERBLOCKS PASS (699 s): PASS 2 / FAIL 0 / NO VERDICT 0 (8181e6d874)
