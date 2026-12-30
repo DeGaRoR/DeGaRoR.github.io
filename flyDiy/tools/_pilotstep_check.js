@@ -60,6 +60,18 @@ function profSum(p, k) {
 // tree, 18415 at 20000 (the trees ask no world question: the walk is B2's); B2 30000 - 10005 trunks at the stand at 20000, w14 from
 // the line-up not yet measured (to be tightened with the second cure: treesNear, treeAeroBlocked, roadDistNear, stepcost-5's profile)
 const STEP_MS = 40, PROBE_MAX = 25000, TRUNK_MAX = 30000;
+// ROW A ON ANY MACHINE (STEPCOST-4i, REDS 30 Dec: stepcost-8 on W8, a machine ~1.8x slower, put the same step at 46.8 ms): A0's
+// 40 ms was ruled on W4 (stepcost-7, A at 20000), whose flights' own median steps are the REFERENCE below. The limit is 40 ms x
+// max(1, the run's own median over ALL its steps / the reference median): exactly 40 on W4 or any faster machine, raised only on a
+// slower one (never lowered, never above 40 where the machine is as fast); one slow phase cannot lift it (the median of 15-54 000
+// steps). The row prints its scale and its limit; each flight also reads the row on a PLANTED step, a copy of its steps with one
+// padded to 1.5 x the limit, which must go red (else the gate is red: A0. the planted step)
+const MED_REF = { 'Cub HOME > w7, then w6': 0.092, 'Cub w14 circuit from the line-up': 0.076, 'Cub HOME circuit': 0.060 };
+const rowA = (steps, name) => {
+  const ms = steps.map(q => q.ms).sort((x, y) => x - y), med = ms[ms.length >> 1] || 0, ref = MED_REF[name];
+  const scale = ref ? Math.max(1, med / ref) : 1, lim = STEP_MS * scale, worst = ms[ms.length - 1] || 0;
+  return { ok: worst <= lim, worst, med, scale, lim, ref };
+};
 const VS = C.VPROFILE && C.VPROFILE.stats;
 const t0 = Date.now();
 
@@ -237,8 +249,12 @@ for (const F of FLIGHTS) {
   }
   const mostT = r.steps.reduce((m, q) => q.tr > m.tr ? q : m, { tr: -1 });
   console.log('    most trunks walked: ' + (mostT.t != null ? line(mostT) : 'no trunk count (a core without VPROFILE.stats)'));
-  const okA = worst.ms <= STEP_MS, okB = most.q <= PROBE_MAX, okB2 = !!VS && mostT.tr <= TRUNK_MAX;
-  console.log('  ' + (okA ? 'ok  ' : 'FAIL') + ' ' + r.name + ': A. no pilot step over ' + STEP_MS + ' ms (' + worst.ms.toFixed(1) + ' ms, machine median ' + r.med.toFixed(3) + ' ms)');
+  const RA = rowA(r.steps, r.name), okA = RA.ok;
+  const planted = r.steps.slice(); planted[planted.length >> 2] = Object.assign({}, planted[planted.length >> 2], { ms: 1.5 * RA.lim });
+  const RP = rowA(planted, r.name), okA0 = !RP.ok;
+  const okB = most.q <= PROBE_MAX, okB2 = !!VS && mostT.tr <= TRUNK_MAX;
+  console.log('  ' + (okA ? 'ok  ' : 'FAIL') + ' ' + r.name + ': A. no pilot step over ' + RA.lim.toFixed(1) + ' ms (A0 30 Dec: 40 ms on W4 x scale ' + RA.scale.toFixed(2) + ' = this run\'s median ' + RA.med.toFixed(3) + ' ms / W4\'s ' + (RA.ref != null ? RA.ref.toFixed(3) : 'none - no reference, scale 1') + '; worst ' + RA.worst.toFixed(1) + ' ms)');
+  console.log('  ' + (okA0 ? 'ok  ' : 'FAIL') + ' ' + r.name + ': A0. the planted step (one step at 1.5 x the limit, ' + (1.5 * RA.lim).toFixed(1) + ' ms) goes red (limit then ' + RP.lim.toFixed(1) + ' ms)');
   console.log('  ' + (okB ? 'ok  ' : 'FAIL') + ' ' + r.name + ': B1. no pilot step asks the world over ' + PROBE_MAX + ' questions (' + most.q + ')');
   console.log('  ' + (okB2 ? 'ok  ' : 'FAIL') + ' ' + r.name + ': B2. no pilot step walks over ' + TRUNK_MAX + ' drawn trunks (' + (VS ? mostT.tr : 'no VPROFILE.stats in this core') + ')');
   // C (STEPCOST-4): the probe must FLY - a flight that never leaves the ground times no phase change in the air (stepcost-3's taxi
@@ -258,7 +274,7 @@ for (const F of FLIGHTS) {
       console.log('        with calls: ' + S_.incl.join(' | '));
     }
   }
-  if (!okA) fails.push(r.name + ' A'); if (!okB) fails.push(r.name + ' B1'); if (!okB2) fails.push(r.name + ' B2'); if (!okC) fails.push(r.name + ' C');
+  if (!okA) fails.push(r.name + ' A'); if (!okA0) fails.push(r.name + ' A0'); if (!okB) fails.push(r.name + ' B1'); if (!okB2) fails.push(r.name + ' B2'); if (!okC) fails.push(r.name + ' C');
 }
 console.log('(' + Math.round((Date.now() - t0) / 1000) + ' s)');
 console.log('GATE PILOTSTEP: ' + (fails.length ? 'FAIL (' + fails.length + ')' : 'PASS'));
