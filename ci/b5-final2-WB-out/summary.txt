@@ -25,3 +25,5 @@ W8 built-only check: every path above is a build output - the 7 of build.js's GE
    BUILT exit 0 19:39:07: PASS;
 == COMMITHYGIENE start 19:39:09 (no build: the committed built files)
    COMMITHYGIENE exit 0 19:39:15: PASS;
+== MEDIA start 19:39:17 (no build: the committed built files)
+   MEDIA exit 0 19:39:19: PASS;
