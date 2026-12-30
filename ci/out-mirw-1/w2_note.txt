@@ -1,1 +1,6 @@
 -- WORKER-2: HEAD 8fb0f8668cf0469c016e9b79db7cfab5cd69801c (checked = 8fb0f8668cf0469c016e9b79db7cfab5cd69801c); run from the repo root in fresh env -i shells; passes: 1; end 2026-12-30T02:35:40Z; OOM kills: 0
+-- WORKER-2 reading (mirw-W1): CHECK ok, build 0, FRAMECOST PASS (a real page run in headless Chromium), MATONCE PASS.
+   INSTANT: NO VERDICT (no GATE line). Its process died of "FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed -
+   JavaScript heap out of memory" at ~2 GB heap after 740 s (the default node heap: run_gates spawns it with no --max-old-space-size),
+   in the cub's slider walk (after thrX; every slider before it "same"). The same crash FLOATBITS had here before its 6144 MB relaunch.
+   A V8 heap limit, not a kernel OOM kill (dmesg: 0 killed). It goes to the box set, or needs the gate to run with a bigger heap.
