@@ -56,3 +56,8 @@ SETTLE    PASS     4.3 s
 GATE STANDYIELD: PASS
 STANDYIELD PASS  3232.9 s
 == line 15 start 14:53:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+   line 15 exit 0 15:32:30
+GATE RWYTREES - the trees by the runways (core + full)
+GATE RWYTREES: PASS
+RWYTREES  PASS  2322.4 s
+== line 16 start 15:32:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEIDS
