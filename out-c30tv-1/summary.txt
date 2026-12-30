@@ -34,3 +34,7 @@ GATE GLLOSS
 GATE GLLOSS: PASS
 GLLOSS    PASS     0.1 s
 == line 10 start 02:51:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RADIALDIV
+   line 10 exit 0 03:03:57
+GATE RADIALDIV: PASS
+RADIALDIV PASS   740.1 s
+== line 11 start 03:03:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGOCCUPANT
