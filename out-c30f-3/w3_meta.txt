@@ -1,2 +1,4 @@
 13:25:45 fresh detached worktree /workspace/wt-c30f-W3 HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 (cand-4 572b586bf7 + ci/c30f only); cmd from the root: bash ci/c30f/run.sh 3 "$PWD/out-c30f-3" (run.sh + c30f-W3.txt read first: 18 lines as committed, build, COMMITHYGIENE,BUILT, run_gates_long copy (untracked), 63 gates, DERIVED list:12,126,25,61,109,13; nothing committed under flyDiy/; built files never pushed)
 16:56:15 run.sh exit 0; git status at the end (tracked, built aside): 
+16:56:20 worktree removed
+16:56:20 FINAL: REDS C30F W 3 DONE 16:56:01: PASS 63 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
