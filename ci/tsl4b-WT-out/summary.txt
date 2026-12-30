@@ -6,3 +6,9 @@ tsl4b-WT HEAD 62a69b6bf8611f27150225193f98a34fdff7dd87 start 2026-12-30T10:29:34
 == line 3 start 10:29:37: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 3 exit 0 10:29:37
 == line 4 start 10:29:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE
+   line 4 exit 1 10:35:07
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1); children 167 s / 163 s
+  FAIL the longest road step was not halved: 112.1 -> 61.4 ms
+GATE TOWNSLICE: FAIL
+TOWNSLICE FAIL   330.3 s
+== line 5 start 10:35:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE
