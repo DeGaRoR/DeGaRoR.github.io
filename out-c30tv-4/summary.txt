@@ -29,3 +29,7 @@ SKISEL    PASS   791.8 s
 GATE FLEX: PASS
 FLEX      PASS   431.6 s
 == line 9 start 09:39:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
+   line 9 exit 1 09:42:06
+GATE DMGTYRE: FAIL (3)
+DMGTYRE   FAIL   160.7 s
+== line 10 start 09:42:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
