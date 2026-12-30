@@ -4314,6 +4314,11 @@ function makeSim(def, world) {
   const TYRE_ = P_.tyre || {}, TYRE_OLD = !!P_.tyreCoulomb;
   const iCnM = TYRE_OLD ? 0 : 1 / (TYRE_.main || TYRE_CN.standard),
         iCnT = TYRE_OLD ? 0 : 1 / (TYRE_.tw || (P_.twSteer < 0 ? TYRE_CN.nosewheel : TYRE_CN.tailwheel));
+  // WS-901 (A0 30 Dec, DEBUG ONLY): THE ROLLING WHEELS, READ. PAR.wheelDbg truthy at the sim's making publishes out.wheelDbg
+  // { node: Float64Array [Fn, the side force kL vl, vr, vl, kL, its cap m/dt, C_alpha = cN Fn, simT] } - the last substep's,
+  // overwritten in place; off (the default) nothing is allocated and the contact pass is the one it was, to the bit
+  const WDBG = (typeof PAR !== 'undefined' && PAR.wheelDbg) ? {} : null;
+  if (WDBG !== null) out.wheelDbg = WDBG;
   // SNOW-MUD: each wheel's tread width, diameter and footprint on a soft layer (tyreFootprint: the carcass's proportions on the
   // wheel's own radius), made the first time the wheel meets one. The mains' carcass is the build's (62_gen_aero `tyre`:
   // its cornering class, read back - tundra 4.5, slim 10, else standard), the third wheel's what it is. out.softZ (the
@@ -5336,6 +5341,8 @@ function makeSim(def, world) {
         // tightened the Jodel's taxi turn at 0.2 of rudder from 31.8 to 25.1 m (GATE DMGTYRE: x0.62 of the old law) and the
         // arc's breakout does not need it)
         const kL = XWK[i] === 2 ? 0 : Math.min(su[2] * Fn / Math.max(Math.abs(vl), 0.02, Math.abs(vr_) * su[2] * (isTW ? iCnT : iCnM)), m[i]/dt);   // (LAZAIR: a castoring extra wheel takes no side force)
+        if (WDBG !== null) { const q = WDBG[i] || (WDBG[i] = new Float64Array(8)), iC = isTW ? iCnT : iCnM;
+          q[0] = Fn; q[1] = kL * vl; q[2] = vr_; q[3] = vl; q[4] = kL; q[5] = m[i] / dt; q[6] = iC > 0 ? Fn / iC : 0; q[7] = simT; }
         if (flat) {
         if (isTW && TWL) TWL.F[twQ] = kL * vl;                          // the side force (the fork's springs read it next substep)
         f[i3]   -= kR*vr_*hx + kL*vl*lx;
