@@ -12,3 +12,6 @@ COVER  GATE COVER: FAIL (1)  | exit 1, wall 61 s, peak RSS tree 1233 MB, biggest
       FAIL 8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: full)
 GREENGRASS  GATE GREENGRASS: PASS  | exit 0, wall 37 s, peak RSS tree 631 MB, biggest process 592 MB
 LAWN  GATE LAWN: PASS  | exit 0, wall 41 s, peak RSS tree 2655 MB, biggest process 2616 MB
+COVERGROW  HELD (not run: real-ms budget verdict, HELD.txt)
+COVERBLOCKS  HELD (not run: real-ms budget verdict, HELD.txt)
+treelight-3-WN DONE 15:21Z: PASS 6 / FAIL 1 / NO VERDICT 0 / HELD 2 (COVERGROW, COVERBLOCKS)

@@ -10,3 +10,4 @@ commands, from /workspace/wt-treelight-3-WN/flyDiy:
   node tools/run_gates.js --no-build --jobs=1 --verbose --only=X   for X in COMMITHYGIENE TREES IMPHOLD FADES COVER GREENGRASS LAWN (each alone)
   COVERGROW, COVERBLOCKS: HELD (HELD.txt)
 peak RSS: ps -o rss of the run_gates tree every 2 s (no /usr/bin/time on this box): the tree sum and the biggest process
+end 2026-12-30T15:21:48Z
