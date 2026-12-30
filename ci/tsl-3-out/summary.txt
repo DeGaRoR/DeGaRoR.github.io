@@ -1,9 +1,31 @@
-RUNNING tsl-3
+DONE ALL PASS tsl-3
 JOB tsl-3
 HEAD 4dce9826d83108680a0be7961bba232ffbcf7481
 node v22.23.5 nproc 4 start 2026-12-30T07:42:57Z
+end 2026-12-30T08:04:39Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 TOWNSLICE | exit 0 | 420 s | GATE TOWNSLICE: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1&townslice=0) - THE CONTROL: the sliced side with ?townslice=0 (TOWNSLICE_CONTROL); children 216 s / 221 s
+1. today: the town owed at the garage, built in 924 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. sliced: the town owed at the garage, built in 924 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. the no-GL bake verdicts: today 38, sliced 38 - the same list (ash|AshTree_1 rungs sheet EMPTY, ash|AshTree_1 snag sheet EMPTY, birch|Birch1_20 rungs sheet EMPTY, birch|Birch1_20 snag sheet EMPTY, birch|Birch2_21 rungs sheet EMPTY, birch|Birch2_21 snag sheet EMPTY, birch|Birch3_26 rungs sheet EMPT
+2. the slice's clock: today 0 yields asked, sliced 0 (switch off); sliced steps after a ribbon's yield 0, patch levels 51
+3. the families: far terrain 16 meshes, 582417 v | pave 17 meshes, 540573 v | pavement 57 meshes, 1966962 v | poles 312 meshes, 557408 v | premises:patch 1474 meshes, 7996369 v | rail 143 meshes, 3426054 v | road 53 meshes, 3188364 v | town:far 13 meshes, 12240 v | townkit 2 meshes, 1232338 v - the 
+4. the longest step (node ms): road 130.3 -> 126.0, patch 370.8 -> 181.7, aprons 60.1 -> 48.0, the rest 35.2 -> 35.6; overall 370.8 -> 181.7
+  FAIL the sliced side's clock never asked (townSlice().yields 0): nothing was cut
+  FAIL no ribbon yielded ('roads: its ribbon'): the roads were not cut
+  FAIL the longest road step was not halved: 130.3 -> 126.0 ms
+GATE TOWNSLICE: FAIL
+CONTROL LIVE yes (steps)
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1) - THE CONTROL: a page error raised on the sliced side (TOWNSLICE_CONTROL=err); children 220 s / 219 s
+1. today: the town owed at the garage, built in 924 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. sliced: the town owed at the garage, built in 34419 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. the no-GL bake verdicts: today 38, sliced 38 - the same list (ash|AshTree_1 rungs sheet EMPTY, ash|AshTree_1 snag sheet EMPTY, birch|Birch1_20 rungs sheet EMPTY, birch|Birch1_20 snag sheet EMPTY, birch|Birch2_21 rungs sheet EMPTY, birch|Birch2_21 snag sheet EMPTY, birch|Birch3_26 rungs sheet EMPT
+  FAIL sliced: page errors (not a bake verdict): TOWNSLICE control: a page error that is not a bake verdict
+GATE TOWNSLICE: FAIL
+CONTROL LIVE yes (errors)
