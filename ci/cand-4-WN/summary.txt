@@ -15,3 +15,5 @@ TREEWALK PASS
    (430 s)
 SMALLFAR PASS
    (5 s)
+PATCHFAR PASS
+   (5 s)
