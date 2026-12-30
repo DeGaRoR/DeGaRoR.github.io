@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 22:23Z
+# WORKER-2 status, 2026-12-30 22:24Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1461,6 +1461,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     stock single (GEN_DEFAULT) | 15 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 1.25 s, -> 8 in 2.53 s (doubling 1.28 s); yaw rate doubles every 2.19 s (fit from 2 s)
     stock single (GEN_DEFAULT) | 20 m/s | stick forward | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 4.18 s, -> 8 in 5.13 s (doubling 0.95 s); yaw rate doubles every 1.48 s (fit from 2 s)
   every other case holds (error ~1.2-2.7 deg after 10 s) or halves. W2 IDLE
+- 22:24 A0: Pilot spitnose-1 (52b5b1258 on d7c7bf641; 19c27d9b65 an ancestor: checked) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
