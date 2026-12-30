@@ -28,3 +28,11 @@ TRAILER   PASS   217.5 s
 GATE ROLLSND: PASS
 ROLLSND   PASS    90.0 s
 == line 9 start 13:50:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
+   line 9 exit 0 13:51:30
+GATE PREMISES: PASS
+PREMISES  PASS    76.6 s
+== line 10 start 13:51:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BIOME
+   line 10 exit 0 13:51:34
+GATE BIOME: PASS
+BIOME     PASS     4.6 s
+== line 11 start 13:51:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDDEPOSIT
