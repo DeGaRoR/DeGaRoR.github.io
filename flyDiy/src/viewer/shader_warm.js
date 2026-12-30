@@ -202,11 +202,17 @@ var PROG_WARM = (() => {
     const fhC = new WeakMap();
     const holdsFrame = (o, m) => { if (m && (m.groundFamily || m.heavyLink)) return true; if (!opt.frameHold || !o) return false;
       let v = fhC.get(o); if (v === undefined) { try { v = !!opt.frameHold(o, m); } catch (x) { v = false; } fhC.set(o, v); } return v; };
-    const pxOf = (o, cam) => { try {
-      const g = o && o.geometry; if (!g || !cam || !cam.isPerspectiveCamera) return null; if (!g.boundingSphere) return null;
-      const c = g.boundingSphere.center.clone().applyMatrix4(o.matrixWorld), r = g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis();
+    // (Assist 30 Dec: "nothing visible missing" needs evidence) sizeOf: the held object's bounding sphere at the eye - px (its radius on the
+    // screen), d (m from the eye), c (its centre in the world: the reader measures it from the plane), n (an instanced batch's instances;
+    // its sphere is the batch's own, the instances' union, when three has it)
+    const sizeOf = (o, cam) => { try {
+      const g = o && o.geometry; if (!g || !cam || !cam.isPerspectiveCamera) return null;
+      const S = (o.isInstancedMesh && o.boundingSphere) ? o.boundingSphere : g.boundingSphere; if (!S) return null;
+      const c = S.center.clone().applyMatrix4(o.matrixWorld);   // (both spheres are in the object's own space)
+      const r = S.radius * o.matrixWorld.getMaxScaleOnAxis();
       const d = Math.max(0.01, c.distanceTo(cam.getWorldPosition(c.clone().set(0, 0, 0)))), H = (renderer.domElement && renderer.domElement.height) || 1080;
-      return Math.round(r / (d * Math.tan(cam.fov * Math.PI / 360)) * H / 2); } catch (x) { return null; } };
+      return { px: Math.round(r / (d * Math.tan(cam.fov * Math.PI / 360)) * H / 2), d: Math.round(d), c: [Math.round(c.x), Math.round(c.y), Math.round(c.z)], n: o.isInstancedMesh ? o.count : null };
+    } catch (x) { return null; } };
     const wrapProg = p => {
       if (!KEYON || !p || p.__gk || typeof p.getUniforms !== 'function' || typeof p.isReady !== 'function') return;
       p.__gk = 1; const gu = p.getUniforms;
@@ -226,7 +232,8 @@ var PROG_WARM = (() => {
             e = { t: now, p: 0, f: -1, frames: 0, shadow: inShadow > 0, w: null };
             keyHeld.set(p, e); G.stats.keyPrograms++; if (e.shadow) G.stats.keyShadow++;
             const d = { prog: p.name, mat: m ? (m.name || m.type) : null, obj: o ? (o.name || o.type) : null, owner: own, pass: e.shadow ? 'shadow' : 'scene',
-              frame: !e.shadow && holdsFrame(o, m), px: e.shadow ? null : pxOf(o, curCam) };
+              frame: !e.shadow && holdsFrame(o, m) };
+            if (!e.shadow) { const z = sizeOf(o, curCam); if (z) { d.px = z.px; d.d = z.d; d.c = z.c; if (z.n != null) d.n = z.n; } }
             e.frame = d.frame;
             if (G.stats.keyWhat.length < 40) G.stats.keyWhat.push(e.w = [d.obj + '/' + d.mat + (own ? ' <' + own + '>' : ''), d.prog, d.pass, 0, 0]);
             const F = FR(); if (F && F.event) F.event('guardkey', null, d);

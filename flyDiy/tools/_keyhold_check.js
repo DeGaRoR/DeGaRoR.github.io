@@ -135,7 +135,7 @@ function rig(opt) {
   R.renderer.render(R.scene, R.cam); G.settle(R.cam);
   const ev = R.events.filter(e => e[0] === 'guardkey' && e[2] && e[2].pass === 'scene'), evP = ev.find(e => e[2].mat === 'MeshStandardMaterial'), evT = ev.find(e => e[2].obj === 'tree');
   ok(S.waits === 0 && G.waitGround > 0 && evP && evP[2].frame === true, 'K7 the own plane (under the craft) held: it holds the frame (waitGround ' + G.waitGround + '), no wait');
-  ok(evT && evT[2].frame === false && typeof evT[2].px === 'number' && evT[2].px > 0, 'K7 a tree held alone, its size on the screen logged (px ' + (evT && evT[2].px) + ')');
+  ok(evT && evT[2].frame === false && typeof evT[2].px === 'number' && evT[2].px > 0 && evT[2].d > 0 && Array.isArray(evT[2].c) && evT[2].c[0] === 3, 'K7 a tree held alone, its size on the screen, its distance from the eye and its place logged (px ' + (evT && evT[2].px) + ', d ' + (evT && evT[2].d) + ' m, c ' + (evT && JSON.stringify(evT[2].c)) + ')');
   G.flush(R.cam); S.notReady.clear(); S.slow = false; R.frame();
   const rd = R.events.filter(e => e[0] === 'guardkeyready');
   ok(rd.length >= 2 && rd.every(e => typeof e[1] === 'number' && e[2].frames >= 1), 'K7 how long each was held logged (guardkeyready: ms + pictures, ' + rd.length + ' programs)');
