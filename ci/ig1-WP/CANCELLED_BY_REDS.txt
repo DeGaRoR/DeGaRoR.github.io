@@ -1,0 +1,1 @@
+CANCELLED BY REDS (2026-12-30T07:50:18Z): ig1-WP's change is out of the release. Stopped at 07:49:21Z: line 4 PROGRAMS had PASSED; line 5 (impfill_probe control,row0cut,rowbig) was killed by me in its first case (control, flying), so its ## exit is the kill's. Nothing was pushed to claude/ci-results-impfill-3 from this run.
