@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/pa1x/run.sh "$PWD/out-pa1x-N" 
 out: ci/pa1x-WN-out/ = out-pa1x-N/ copied after every step; ci/pa1x-WN/summary.txt = its summary.txt
+end UTC: 2026-12-30T08:24:40Z
