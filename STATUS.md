@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-30T13:26:24Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-30T16:54:13Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: c30f-W7 HERE (alone, ~4 h)
-- last progress: 13:26Z c30f-W7 STARTED (the Brutus-5 full count; none of its 58 gates is in box_c30f.txt)
-- queue: c30f-W7 (THE BRUTUS-5 FULL COUNT on cand-4 572b586bf7; 17e8389824; 58 gates + DERIVED 6; ~4 h; ALONE): RUNNING HERE since 13:26Z
+- running job: nothing
+- last progress: 16:54Z c30f-W7 DONE: PASS 57 / FAIL 1 (DMGCLUSTERS) / NO VERDICT 0; DERIVED 6/6; FREE
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -240,6 +240,7 @@
 - tsl4b-WT (* A0 REDS, Airfields ws857-2; 62a69b6bf8; 10:29-10:40Z 30 Dec, alone): DONE TOWNSLICE FAIL x2, one row each (road step 112.1->61.4, 91.3->55.3 ms); out 814bb90c9
 - tsl5ta-WT (* A0 REDS, TOWNSLICE on ws866-3; d9f5eec951; 10:47-10:53Z 30 Dec, alone): DONE TOWNSLICE PASS; out 2d72ff8e5
 - tsl5tb-WT (* A0 REDS, TOWNSLICE on ws857-1; ed6319e488; 10:53-10:59Z 30 Dec, alone): DONE TOWNSLICE FAIL (road 79.3->40.1 ms, 0.45 over half); out 37d8f673b
+- c30f-W7 (* A0 REDS, THE BRUTUS-5 FULL COUNT on cand-4 572b586bf7; 17e8389824; 13:28-16:52Z 30 Dec, alone): DONE PASS 57 / FAIL 1 (DMGCLUSTERS, 3 rows) / NO VERDICT 0; DERIVED 6/6; out 0f7d4cda0
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
