@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T17:54:38Z (UTC)
+- updated: 2026-12-30T18:56:34Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-30T17:54:38Z final-V160 readers DONE: PASS 37 / FAIL 4 / NV 0 of 41; 6 for a timing/Chrome worker; holding
+- running: final-2-WN readers (51 node gates, due 07:30Z)
+- last progress: 2026-12-30T18:56:34Z final-2 readers start: 51 node gates each alone; Chrome/timing/page-in-node listed for W1/W3/W4 (readers.txt)
 
 ## Queue (in order)
-HOLDING (since 17:56Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: final-2-WN readers (da78e1c307, 51 node gates each alone, due 07:30Z) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
