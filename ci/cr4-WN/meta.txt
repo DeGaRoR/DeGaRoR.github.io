@@ -1,0 +1,3 @@
+job cr4-WN (* A0 REDS, TV3, needed by 05:20Z: ref claude/ci/cr4-1, list ci/cr4/cr4-WN.txt as committed: check, build, COMMITHYGIENE, COVERBLOCKS alone, ~15 min) on WORKER-4, 4 CPUs; commands from the repo root: bash ci/cr4/run.sh N "$PWD/out-cr4-N"
+claude/ci/cr4-1 = 0d33e3cdf5a7f5540621cbd04a8f68fe893c2af2
+HEAD 0d33e3cdf5a7f5540621cbd04a8f68fe893c2af2 (fresh detached worktree); cmd from the repo root: bash ci/cr4/run.sh N "$PWD/out-cr4-N"; summary.txt + line*.log pushed to ci/cr4-WN/out-cr4-N/ whenever the summary changes; nothing built is pushed
