@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-30T18:43:04Z)
+# WORKER-3 status (2026-12-30T19:00:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2767,6 +2767,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
     FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
   Reading (mine, data only): every one of the 18 page hashes differs from node's; 'the census' names 2 STRAY builtin sites, 43_pilot.js:4155 hAt sin / cos; THE CORE'S Math in the page still differs from node in tan, atan, atan2, asin, acos, exp, log, cbrt, tanh (sin, cos, pow, sqrt, hypot 0). The broken counts mostly agree (cub/trunk0/on 104 vs 103 is the one count that differs); the joules differ (cub/noseover/on 10813.0 J in the page vs 6222.5 J in node). No gate edited; worktree removed. Queue EMPTY; W3 free (c30f was finished, nothing to resume).
+[19:00Z] * A0 REDS: ws894-border STARTED 18:58Z ALONE (one Chrome at a time). Read 2890fd4314 (PERF-REVIEW-2026-12-30): SUGGESTED-FIXES.md's border measure taken as written (alpha >= 100 on each cell's 1-texel border, share per sheet, limit 0.02), prof_stage.js's read of WORLD.treeAtlases() / a.read(px). My scratch script border.js (NOT in the repo; committed only as ci/ws894-border/border.js on the results branch): page_rig.start as TREESHEETS starts it (needGpu false, soft, q gfx=potato, boot 900, 960x540) + metrics.deviceScaleFactor = --dsf + args ['--no-sandbox'] (Chrome runs as root here; the first try at 18:56Z died 'Chrome never opened its debugging port' for that reason, dropped, nothing read), CHROME = playwright's Chromium 158; fly; settle as TREESHEETS (every sheet judged, the far count steady 5x); one row a sheet; NO VERDICT if the renderer's pixel ratio is not min(dsf, 1.75). Order: final-1 a94c29caef (built, not rebuilt) dsf 1.5 -> STOP if it passes; final-1 dsf 1; final-2 da78e1c307 (fresh tree, build) dsf 1.5, dsf 1. Push after each run to claude/ci-results-ws894-border.
 
 ## Running now
 none
