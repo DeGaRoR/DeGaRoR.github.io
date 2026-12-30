@@ -14,7 +14,8 @@ const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--
 const ROOT = path.resolve(opt('root', '.')), DSF = +opt('dsf', 1), LIMIT = 0.02, SIZE = opt('size', '960x540');
 const [W, H] = SIZE.split('x').map(Number);
 const t0 = Date.now(), at = () => '[' + Math.round((Date.now() - t0) / 1000) + ' s]';
-const CARDS = "(() => { let n = 0; FLIGHT_PROBE.scene().traverse(o => { if (o.isInstancedMesh) n += o.count | 0; }); return n; })()";
+// the scene's instanced count, from the top of the aircraft's tree as GATE TREESHEETS's CARDS finds the scene (FLIGHT_PROBE has no scene() in this build)
+const CARDS = "(() => { let top = FLIGHT_PROBE.craft(); while (top.parent) top = top.parent; let n = 0; top.traverse(o => { if (o.isInstancedMesh) n += o.count | 0; }); return n; })()";
 (async () => {
   const P = require(path.join(ROOT, 'flyDiy', 'tools', 'page_rig.js'));
   let rig; let verdict = 'NO VERDICT (the page never got that far)';

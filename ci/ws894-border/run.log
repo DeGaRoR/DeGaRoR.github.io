@@ -9,3 +9,4 @@
 18:58:42 fresh detached worktree /workspace/wt-ws894-f1 HEAD a94c29caeffcdd430ccfb348b88eff11185ca67a
 18:58:42 final1 dsf 1.5 start
 19:10:11 final1 BORDER dsf 1.5: NO VERDICT (the run threw: page: TypeError: FLIGHT_PROBE.scene is not a function (exit 2)
+19:10:14 final1 dsf 1 start
