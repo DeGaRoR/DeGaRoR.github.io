@@ -27,3 +27,7 @@ pushed (after ATMO): 26b106825c
 CLOUD exit 1, wall 1140 s
 GATE CLOUD: FAIL (1 of 260)
 CLOUD     FAIL  1140.6 s
+pushed (after CLOUD): 24647406ac
+ROCKMAP exit 0, wall 325 s
+GATE ROCKMAP: PASS
+ROCKMAP   PASS   325.0 s
