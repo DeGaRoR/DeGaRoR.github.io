@@ -56,3 +56,7 @@ COVERBOOT PASS   234.1 s
 GATE DMGHULL: PASS
 DMGHULL   PASS   155.2 s
 == line 14 start 03:18:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATERDAMP
+   line 14 exit 0 03:20:29
+GATE WATERDAMP: PASS
+WATERDAMP PASS   117.0 s
+== line 15 start 03:20:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTACT
