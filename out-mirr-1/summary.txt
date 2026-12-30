@@ -14,3 +14,7 @@ COMMITHYGIENE PASS     3.9 s
 GATE WATER: PASS
 WATER     PASS     7.2 s
 == line 6 start 02:16:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MIRROWN
+   line 6 exit 0 02:16:18
+GATE MIRROWN: PASS
+MIRROWN   PASS    10.7 s
+== line 7 start 02:16:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAKEBED
