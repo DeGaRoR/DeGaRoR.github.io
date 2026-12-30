@@ -5,3 +5,4 @@ COMMITHYGIENE  GATE COMMITHYGIENE: PASS  | exit 0, wall 6 s, peak RSS tree 160 M
 COVER  GATE COVER: PASS  | exit 0, wall 63 s, peak RSS tree 1238 MB, biggest process 1199 MB
 GREENGRASS  GATE GREENGRASS: PASS  | exit 0, wall 37 s, peak RSS tree 684 MB, biggest process 646 MB
 LAWN  GATE LAWN: PASS  | exit 0, wall 40 s, peak RSS tree 2813 MB, biggest process 2774 MB
+treelight-3-WN DONE 16:39Z: PASS 4 / FAIL 0 / NO VERDICT 0
