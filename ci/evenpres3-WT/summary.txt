@@ -4,3 +4,5 @@ BUILD | exit 0 (log build.log; never committed)
 3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)
 COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | peak RSS 232 MiB summed tree / 187 MiB largest process | wall 14.1 s | 19:01:11-19:01:25Z
 COMMITHYGIENE PASS    13.8 s
+FLIGHTREC | exit 0 | GATE FLIGHTREC: PASS | peak RSS 239 MiB summed tree / 160 MiB largest process | wall 1.5 s | 19:01:28-19:01:30Z
+FLIGHTREC PASS     1.1 s
