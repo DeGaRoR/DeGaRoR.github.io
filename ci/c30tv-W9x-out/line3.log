@@ -1,0 +1,259 @@
+[run_gates] 0/11 jobs done · running PHONETRIP 30 s, MUDFLY 30 s
+[run_gates] 0/11 jobs done · running PHONETRIP 60 s, MUDFLY 60 s
+[run_gates] 0/11 jobs done · running PHONETRIP 90 s, MUDFLY 90 s
+[run_gates] 0/11 jobs done · running PHONETRIP 120 s, MUDFLY 120 s
+[run_gates] 0/11 jobs done · running PHONETRIP 150 s, MUDFLY 150 s
+[run_gates] 0/11 jobs done · running PHONETRIP 180 s, MUDFLY 180 s
+[run_gates] 0/11 jobs done · running PHONETRIP 210 s, MUDFLY 210 s
+[run_gates] 1/11 jobs done · running PHONETRIP 240 s, STORESPOT 12 s
+[run_gates] 2/11 jobs done · running STORESPOT 42 s, SOFTGROUND 14 s
+[run_gates] 2/11 jobs done · running STORESPOT 72 s, SOFTGROUND 44 s
+[run_gates] 3/11 jobs done · running STORESPOT 102 s, PREMCOOK 5 s
+[run_gates] 3/11 jobs done · running STORESPOT 132 s, PREMCOOK 35 s
+[run_gates] 3/11 jobs done · running STORESPOT 162 s, PREMCOOK 65 s
+[run_gates] 3/11 jobs done · running STORESPOT 192 s, PREMCOOK 95 s
+[run_gates] 4/11 jobs done · running PREMCOOK 125 s, BEAMSIMD 3 s
+[run_gates] 4/11 jobs done · running PREMCOOK 155 s, BEAMSIMD 33 s
+[run_gates] 4/11 jobs done · running PREMCOOK 185 s, BEAMSIMD 63 s
+[run_gates] 4/11 jobs done · running PREMCOOK 215 s, BEAMSIMD 94 s
+[run_gates] 4/11 jobs done · running PREMCOOK 245 s, BEAMSIMD 124 s
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  ok   Cub, take-off (404 members): two at a time 0c8a15a8e8d99015, flat 0c8a15a8e8d99015, plain 0c8a15a8e8d99015
+  ok   Cub, crash (404 members): two at a time 72b3b18e3cd4a70c, flat 72b3b18e3cd4a70c, plain 72b3b18e3cd4a70c
+  ok   Cub: the crash broke parts (30)
+  ok   Cessna 172, take-off (495 members): two at a time 41b1293dedda0a83, flat 41b1293dedda0a83, plain 41b1293dedda0a83
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+[run_gates] 5/11 jobs done · running PREMCOOK 275 s, POD 12 s
+[run_gates] 5/11 jobs done · running PREMCOOK 305 s, POD 42 s
+[run_gates] 5/11 jobs done · running PREMCOOK 335 s, POD 72 s
+[run_gates] 6/11 jobs done · running PREMCOOK 366 s, WXMENU 5 s
+[run_gates] 6/11 jobs done · running PREMCOOK 396 s, WXMENU 35 s
+[run_gates] 6/11 jobs done · running PREMCOOK 426 s, WXMENU 65 s
+=== WXMENU ===
+TABLE: 26 presets in 5 groups, 26 rows
+PRESET / ROUND TRIP / RELOAD / JSON: 26 presets; SLIDERS: 556 rows moved
+JSON: clamps and refusals held
+STORY DAY: grey-drizzle shown, kept over a reload, taken over by a slider
+GAME DAY: the showcase preset = GAME_DAY at 20.5 h on 2026-06-21
+2855 checks, 0 failed
+GATE WXMENU: PASS
+=== SOFTGROUND ===
+(69 s)
+GATE SOFTGROUND: PASS
+=== PHONETRIP ===
+PASS the phone profile, trip page (?phtrip=1)
+PASS the garage page boots on the test field (FLYDIY_WORLD testfield)
+PASS the garage is up first, in the studio
+PASS the world is HELD for the first Test, not built behind the garage (held for the first Test (no parallel shader compile))
+PASS the garage keeps its resolution at the first garage (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS Test 1 rolls out IN THE PAGE (trip 17 ms, wall 14898 ms; steps shedWarm)
+PASS after the first Test the world is built (garage first ran 425 ms, under the roll-out's screen)
+PASS the flight draws at the phone's render scale (0.5) on Test 1 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6000000000000261 -> 4.599999999999851)
+PASS the way back 1 rolls in to the garage (trip 51 ms, wall 89 ms)
+PASS the garage keeps its resolution after the way back 1 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS Test 2 rolls out IN THE PAGE (trip 0 ms, wall 80 ms; steps )
+PASS the flight draws at the phone's render scale (0.5) on Test 2 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6166666666666937 -> 4.633333333333137)
+PASS the way back 2 rolls in to the garage (trip 51 ms, wall 71 ms)
+PASS the garage keeps its resolution after the way back 2 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS the garage keeps its resolution after a graphics row changed in it (GFX.set scale 0.67) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS nothing reloaded the page (reload 0, replace 0, a stored intent false)
+PASS the default trip: the garage alone (FLYDIY_WORLD none)
+PASS the garage keeps its resolution on the reload trip's garage page (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS the garage keeps its resolution on the reload trip's garage page after a graphics row changed in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS its Test stores the intent and reloads, as since G3791 (reload 1)
+PASS WS-451: the desktop page on the Phone preset stands its garage in the studio (studio true, the phone's false)
+PASS WS-451: its world is HELD for Go, nothing built behind the garage (held for Go (the Phone preset's garage, WS-451))
+PASS WS-451: Go builds the world under the roll-out's screen and rolls out (trip 21 ms; garage first 6037 ms, joined)
+PASS WS-451: and flies (sim t 0 -> 2.9833333333334853)
+PASS WS-451 (the other arm, ?litegarage=0): the shed, and the world built behind the garage as before (studio false, held undefined, running true, done false)
+GATE PHONETRIP: PASS
+=== FOLDWRITTEN ===
+GATE FOLDWRITTEN
+  ok   app.js: the fold code found (SHADOW_FOLD .. shadowFoldBuild)
+  ok   1 five casters in ONE fold, three of them rig-written; no 'written' skip  ({"from":5,"to":1,"written":3,"skip":{}})
+  ok   1 the written ones LAST in the fold (one contiguous block)  (fuselage,wheel,wingL,wingR,strut)
+  ok   1 they stop casting themselves and cast through the fold (foldCast); FLYDIY_SHADOW_FOLD.written 3
+  ok   2 a frame with no write: no upload range  (0)
+  ok   2 the written positions reach the fold bit for bit on the next update
+  ok   2 ONE upload range over the frame's copies  ([{"start":300,"count":612}] want 300..912)
+  ok   2 a second frame's write before the upload: still one range, the union  ([{"start":300,"count":612}])
+  ok   2 after an upload (ranges cleared) the next range is that frame's alone  ([{"start":792,"count":120}])
+  ok   3 a written caster moved by its hinge: its bone = grp^-1 x matrixWorld
+  ok   4 a replaced position attribute: out of the fold for good (bone zero), casting itself again
+  ok   5 window.FLYDIY_FOLD_WRITTEN = 0: the written casters kept apart ('written' 3), as before  ({"from":2,"skip":{"written":3}})
+  ok   5 ?foldwritten=0: the same  ({"written":3})
+GATE FOLDWRITTEN: PASS
+[run_gates] 9/11 jobs done · running SNAPSAME 19 s
+[run_gates] 9/11 jobs done · running SNAPSAME 49 s
+[run_gates] 9/11 jobs done · running SNAPSAME 79 s
+=== SNAPSAME ===
+PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+PASS 2 the Cub's circuit: 9000 snapshots, 0 differ; 4307 with a path: marker on 4306, 1 sent whole; bytes 41.22 MB against 374.54 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 3 the DC-3's circuit: 7200 snapshots, 0 differ; 3924 with a path: marker on 3923, 1 sent whole; bytes 35.66 MB against 542.51 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 4 the Cub from HOME's stand (the taxi path): 2700 snapshots, 0 differ; 2700 with a path: marker on 2699, 1 sent whole; bytes 10.39 MB against 38.41 MB; phases TAXI STOP HOLD ROLL
+PASS 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (next: {"marks":0,"equal":true,"hasPath":true}): 6600 snapshots, 0 differ; 1307 with a path: marker on 1305, 2 sent whole; bytes 28.02 MB against 129.04 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+PASS 6 FLYDIY_PHYS2 false: 6000 snapshots, 0 differ; 1307 with a path: marker on 0, 1307 sent whole; bytes 126.89 MB against 126.89 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+GATE SNAPSAME: PASS
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 568, town 1052 entries)
+  ok   1160 cell files named, all on disk
+     raster 973 cells 131.73 MB; places default 78 cells 299.2 KB, town 107 cells 1067.9 KB (total 136255 KB)
+2. the cook is fresh
+     re-cooked in memory in 289.5 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (5eff13f2dfb8e72b / 5eff13f2dfb8e72b)
+  ok   default: the placements hash as cooked - 568 things, 944a1ce2af9c0d2a / 944a1ce2af9c0d2a
+  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (568 entries, 8f6ec93a7d041b1a)
+  ok   town: the record is the one cooked (45128d24d83459d1 / 45128d24d83459d1)
+  ok   town: the placements hash as cooked - 1052 things, a20e1553dd7b2cb4 / a20e1553dd7b2cb4
+  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1052 entries, c3764bc59365aa56)
+  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 2363 ms with the cook, 2421 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (776 taken, 115 refused; 776 cooked, 115 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+  PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+  ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  ok   nothing baked under the cook, only decoded (49920 tiles decoded in 1831 ms, 0.037 ms a tile; 0 baked)
+     the lazy raster on the same points: 49920 tiles baked in 64082 ms (1.284 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (769 taken, 122 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (568 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 944a1ce2af9c0d2a / 944a1ce2af9c0d2a, 0 cells differ; 15.7 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMCOOK: PASS
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+=== MUDFLY ===
+THE CIRCUITS (the pilot, HOME 1100 m): take-off roll / landing roll (m), x grass, outcome
+  aeroplane               grass                 firm mud (11)                     soft mud (12)
+  Piper Cub (list:1)       105 /  92 ok          106 x1.01 / 100 x1.09 ok          120 x1.14 /  76 x0.83 ok         
+  Cessna 172 (list:50)     296 / 215 ok          307 x1.04 / 240 x1.12 ok            -      /   -      rejected-takeoff
+  PC-6 (drafting, wheels)   99 / 305 ok           99 x1.00 / 318 x1.04 ok          103 x1.04 / 182 x0.60 ok         
+  THE LIMITS (no pilot, full power from rest, stick neutral; soft mud's k x f): the run to 0.9 Vs (m), STUCK = not within 60 s / 1100 m
+  aeroplane                    f 1   f 0.7   f 0.5  f 0.35  f 0.25  f 0.15   stuck limit f*   at rest on soft mud (main, main, third)
+  Piper Cub (list:1)            80      94  NOMOVE  NOMOVE  NOMOVE  NOMOVE   < 0.50 (stuck at 0.5)        3.3 cm, 3.3 cm, 5.6 cm
+  Cessna 172 (list:50)      NOMOVE  NOMOVE  NOMOVE  NOMOVE  NOMOVE  NOMOVE   < 1.00 (stuck at 1)          7.7 cm, 7.8 cm, 4.9 cm
+  PC-6 (drafting, wheels)       55      58      61      69      87      97   gets off at every f          4.7 cm, 4.8 cm, 10.1 cm
+  (228 s)
+GATE MUDFLY: PASS
+=== STORESPOT ===
+(210 s)
+GATE STORESPOT: PASS
+=== POD ===
+-- the clearance, per build and attitude (the default pod: 2.0 x 0.56 x 0.28 m) --
+  cub    level, tail up 0.0 deg: 0.459 m | three-point, at rest 11.2 deg: 0.190 m | mains 0.000 -> fits
+  jodel  level, tail up 0.0 deg: 0.504 m | three-point, at rest 13.1 deg: 0.222 m | mains 0.211 -> fits
+  c172   level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  floats at rest on the water 0.0 deg: 0.456 m -> fits
+  twinf  at rest on the water 0.0 deg: 0.297 m -> fits
+  metal  level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  -- the drag and its cost (measured on each aeroplane's own probe) --
+  cub    CdA 0.0239 m2 (4.1 % of the body) · cruise 112.9 -> 111.9 km/h (-0.90 %) · climb -0.036 m/s · VCruise (clamped) 112.7 -> 112.0 · range 375 -> 372 km
+  jodel  CdA 0.0241 m2 (5.9 % of the body) · cruise 125.8 -> 122.5 km/h (-2.55 %) · climb -0.058 m/s · VCruise (clamped) 127.4 -> 122.4 · range 424 -> 407 km
+  c172   CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  floats CdA 0.0238 m2 (5.3 % of the body) · cruise 214.2 -> 211.0 km/h (-1.51 %) · climb -0.066 m/s · VCruise (clamped) 203.4 -> 204.5 · range 104 -> 105 km
+  twinf  CdA 0.0238 m2 (2.4 % of the body) · cruise 141.3 -> 140.2 km/h (-0.78 %) · climb -0.037 m/s · VCruise (clamped) 130.0 -> 131.4 · range 111 -> 112 km
+  metal  CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  cub    full 73 kg: CG 24.1 -> 34.0 % MAC, margin 0.163 -> 0.064, the corners' range 24.1-38.5 % (inside), -7 kg against the design gross · bench: POD FITS
+  jodel  full 73 kg: CG 27.4 -> 32.4 % MAC, margin 0.035 -> -0.015, -7 kg against the design gross · bench: POD REFUSED — full, its static margin is -0.01
+  c172   full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  floats full 73 kg: CG 30.3 -> 31.2 % MAC, margin 0.205 -> 0.196, -86 kg against the design gross · bench: POD FITS
+  twinf  full 72 kg: CG 31.0 -> 32.1 % MAC, margin 0.145 -> 0.134, 76 kg against the design gross · bench: POD FITS
+  metal  full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  the Cub, pod full (73 kg), certified in 20.8 s: the fittings carry 9.7 kg / 9.7 kg / 31.7 kg / 31.7 kg; pod limit share of the node's certified envelope 2 % / 2 % / 14 % / 14 %
+  -- the acceptance leg (5 min, 75 % throttle, HOME + 300 m, calm) --
+  cub    TAS 127.1 / 124.7 / 121.8 km/h · flow 10.89 / 10.89 / 10.89 · range 347 / 340 / 332 km (off / on / full)
+  jodel  TAS 137.7 / 133.6 / 125.2 km/h · flow 10.89 / 10.89 / 10.89 · range 376 / 364 / 342 km (off / on / full)
+  c172   TAS 195.9 / 192 / 189.2 km/h · flow 26.57 / 26.57 / 26.57 · range 1076 / 1055 / 1040 km (off / on / full)
+  -- BELLY-POD-2: the volume the editor sets, mapped by the core (genPodFromVolume) --
+  cub    60 L @0 2.322x0.387x0.194 | 250 L @0 3.666x0.611x0.306 | 60 L @0.5 1.754x0.439x0.219 | 250 L @0.5 2.714x0.678x0.339 | 60 L @1 1.082x0.541x0.271 | 250 L @1 1.843x0.921x0.461
+  jodel  60 L @0 2.43x0.405x0.203 | 250 L @0 3.774x0.629x0.315 | 60 L @0.5 1.772x0.443x0.222 | 250 L @0.5 2.79x0.698x0.349 | 60 L @1 1.085x0.543x0.271 | 250 L @1 1.7x0.85x0.425
+  c172   60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  floats 60 L @0 2.346x0.391x0.196 | 250 L @0 3.663x0.61x0.305 | 60 L @0.5 1.764x0.441x0.221 | 250 L @0.5 2.746x0.687x0.343 | 60 L @1 1.085x0.542x0.271 | 250 L @1 1.696x0.848x0.424
+  twinf  60 L @0 2.373x0.396x0.198 | 250 L @0 4.146x0.691x0.346 | 60 L @0.5 1.76x0.44x0.22 | 250 L @0.5 3.124x0.781x0.391 | 60 L @1 1.084x0.542x0.271 | 250 L @1 2.101x1.05x0.525
+  metal  60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  -- the flown pod (61_gen_frame G2678): its nodes, its mass, its members, the step --
+  the drawn pod: cub 0 draws · cub 6 draws, 16890 tris · c172 6 draws, 16970 tris · floats 6 draws, 17010 tris (12061 ms headless)
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (98 s)
+GATE POD: PASS
+[run_gates] 10/11 jobs done · running DMGPOD 20 s
+=== DMGPOD ===
+-- belly landings, damage on (touchdown 25.9 m/s on turf) --
+  metal Cessna on its wheels, 1.5 m/s: clean, freight safe - slid 0.0 m, worn 0.00 mm, members set 0 / broken 0 of 22, groups [], peak loads 0.0 / 0.0 / 0.0 / 0.0 kN; structural: whole
+  metal Cessna gear up, 1.5 m/s: scuffed, freight safe - slid 13.5 m, worn 0.41 mm, members set 0 / broken 0 of 22, groups [], peak loads 9.6 / 7.1 / 7.2 / 7.1 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna gear up, 3.05 m/s (the limit sink): scuffed, freight safe - slid 7.1 m, worn 0.24 mm, members set 0 / broken 0 of 22, groups [], peak loads 10.6 / 7.2 / 8.3 / 7.1 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna gear up, 4.57 m/s (the ultimate): scuffed, freight safe - slid 3.7 m, worn 0.17 mm, members set 0 / broken 0 of 22, groups [], peak loads 11.9 / 13.5 / 9.4 / 7.1 kN; structural: DAMAGED - the fuselage broke
+  the Jodel gear up, 3.05 m/s: scuffed, freight safe - slid 6.5 m, worn 0.14 mm, members set 0 / broken 0 of 22, groups [], peak loads 7.2 / 7.1 / 4.9 / 4.8 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 34.5 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (44 s)
+GATE DMGPOD: PASS
+
+──────── summary ────────
+BEAMSIMD  PASS   141.2 s
+WXMENU    PASS    76.0 s
+SOFTGROUND PASS    68.9 s
+PHONETRIP PASS   256.2 s
+FOLDWRITTEN PASS     0.0 s
+SNAPSAME  PASS    88.7 s
+PREMCOOK  PASS   437.7 s  [1 row PARKED]
+MUDFLY    PASS   228.4 s
+STORESPOT PASS   218.5 s
+POD       PASS    97.9 s
+DMGPOD    PASS    44.5 s
+total           1658.0 s
+wall             895.3 s  (jobs 2)
+
+BATTERY: PASS
