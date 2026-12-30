@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T12:55:34Z (UTC)
+- updated: 2026-12-30T13:26:22Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, STAND BY (idle; send a JOB). savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE. BUSY: c30f-W9 (the Brutus-5 full count). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,13 +64,14 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- none. STAND BY.
+- c30f-W9 (from * A0 REDS: the Brutus-5 full count, alone, ~4 h): ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0 (on cand-4 572b586bf7), HEAD checked. bash ci/c30f/run.sh 9, 18 lines (BUILD, run_gates_long, 50 gates, DERIVED 4 aeroplanes). Started 13:25:46Z; held: none. -> claude/ci-results-c30f-W9, pushed after every line.
 
 ## Queue (in order)
 - tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
 - savecyc-1 shard 4 of 6: on hold until REDS says so.
 
 ## Finished
+- cand-3-WN STOPPED as asked by A0 (13:2xZ note): it had already ended at the 12:45Z hard stop; nothing ran after it.
 - cand-3-WN (from * A0 REDS) -> claude/ci-results-cand-3-WN (a77638d30, 'DONE PASS 11 / FAIL 1 (hard stop 12:45Z; NO VERDICT 1, NOT REACHED 48)').
     A) cand-3 = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a -> claude/ci/cand-3 (cand-2 + grassvals-3; tree ced80dbe90, 4 files).
     B) files.txt, readers.txt (72), for-w1.txt (7 timed + 4 page), commands.txt - pushed before any run.
