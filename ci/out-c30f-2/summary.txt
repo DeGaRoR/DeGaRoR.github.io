@@ -9,3 +9,8 @@ c30f-W2 HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 start 2026-12-30T13:29:09Z
 GATE LAZY: FAIL (1)
 LAZY      FAIL   153.1 s
 == line 4 start 13:31:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFIRST
+   line 4 exit 0 14:01:24
+GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the world
+GATE CABINFIRST: PASS
+CABINFIRST PASS  1778.0 s
+== line 5 start 14:01:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RESTCAREFUL
