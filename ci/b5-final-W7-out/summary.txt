@@ -1,1 +1,8 @@
-RUNNING b5-final-W7 on WORKER-7 since 19:03:02
+b5-final-W7 HEAD a94c29caeffcdd430ccfb348b88eff11185ca67a node v22.24.0 nproc 4 start 2026-12-30T19:03:04Z; NO build (the built files are committed: version.json {"build":"34dc7efab75e","date":"2026-12-30T16:48:33.152Z"})
+tracked files changed before: 0
+LONG COPY | exit 0  (the uncommitted 3 h-timer copy tools/run_gates_long.js)
+== MEDIA start 19:03:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MEDIA
+   MEDIA exit 0 19:03:06; peak RSS of all node processes 15 MB, of the biggest one 15 MB (15820 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MEDIA); OOM kills during 0
+GATE MEDIA: PASS
+MEDIA     PASS     1.9 s
+== PATCHWORKER start 19:03:06: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER

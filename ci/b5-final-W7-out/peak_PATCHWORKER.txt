@@ -1,0 +1,1 @@
+1427264 1339504 1339504 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/b5f/wt/flyDiy/tools/_patchworker_check.js --c
