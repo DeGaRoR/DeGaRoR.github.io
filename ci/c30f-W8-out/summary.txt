@@ -20,3 +20,8 @@ GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev
 GATE DMGCRASHUI: PASS
 DMGCRASHUI PASS  1144.1 s
 == line 5 start 15:02:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
+   line 5 exit (not read: W8 held run.sh at this line's end for A0's treelight-2b-WN, then ended it by pid; the rows below are the log's own) 15:17:47
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
+TAILWHEEL FAIL   904.2 s
+== W8: PAUSED after line 5 at 15:17:47 for A0's treelight-2b-WN; resumes with START=6 in this tree
