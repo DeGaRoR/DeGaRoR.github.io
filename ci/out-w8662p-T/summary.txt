@@ -11,3 +11,11 @@ GATE HOUSEWORKER
 GATE HOUSEWORKER: PASS
 HOUSEWORKER PASS   905.5 s
 == line 5 start 10:05:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   line 5 exit 0 10:10:59
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   336.3 s
+== per gate (w8662p-WT, 10:10:59)
+HOUSEWORKER PASS       1 PASS;
+FRAMECOST PASS       1 PASS;
+REDS W8662P W T DONE 10:10:59: PASS 2 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
