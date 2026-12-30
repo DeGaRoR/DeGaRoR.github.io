@@ -11,3 +11,4 @@ W8 RESUMED 2026-12-30T06:07:05Z: START=10 bash ci/c30tv/run.sh 8 "$PWD/out-c30tv
 W8 06:18Z, at A0's word: line 13 (jobs=2) stopped 2.5 min in; the list copy in this tree edited (never committed): lines 13-16 '--jobs=2' -> '--jobs=1' (the same gates, the same order); resumed START=13
 W8 RESUMED 2026-12-30T06:18:55Z: START=13 bash ci/c30tv/run.sh 8 (same tree, same OUT; lines 13-16 at --jobs=1)
 W8 run.sh (START=13) exit 0 at 2026-12-30T07:34:38Z
+W8 end 2026-12-30T07:34:40Z; alone reruns: none
