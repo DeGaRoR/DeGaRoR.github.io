@@ -8,3 +8,6 @@ READERS: COVER COVERBLOCKS COVERGROW DMGSCAR FADES GREENGRASS LAWN SWAY
 == COVER start 15:18:36
    COVER exit 1 15:19:34: FAIL (1); 
   FAIL 8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: full)
+== COVERBLOCKS start 15:19:37 (A0: the 3-hour copy, NODE_OPTIONS=--max-old-space-size=13000, peak RSS and wall time)
+   COVERBLOCKS exit 1 15:40:49: FAIL (1); wall 1272 s, peak RSS 9169 MB in one process / 9208 MB the whole tree (W8 sampled /proc every 2 s)
+  FAIL 13 grass: standing, the corridor was planted (and only with it on)  (0 cells planted ahead, 0 held; 1304 live against 1304)
