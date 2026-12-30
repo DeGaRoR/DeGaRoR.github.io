@@ -1,0 +1,80 @@
+# READERS of cand-3's change (W9): grep -l of each changed file's basename (plant_desk, render_world, trees.js, _cover_check) and of the changed dial / key names
+# (U_GGROUND U_GTONE U_GFOOT U_GDAYK U_GDAY DAY_EL uGDay uGFoot grassFoot grassDay FOOT_* GRASS_HOLD_FS PLANT.shrub PLANT.tree uISpec uIWrapK uITone PLANTDESK grassGround grassTone grassSSSK grassWrapK)
+# in flyDiy/tools/_*_check.js and on run_gates.js's own row lines, mapped to their run_gates rows; + A0's floor (COMMITHYGIENE COVER COVERBLOCKS FADES LAWN TREES IMPHOLD PROGRAMS TREESHEETS) + World-rocks' GREENGRASS.
+# IDS (72):
+ASSETS ATMO BOXCRAFT CITYHOST CLOCK CLOUD COMMITHYGIENE COMPSTEPS CONTACT COVER COVERBLOCKS COVERBOOT COVERGROW DMGSCAR DRIVE-TRIP FADES FARSLOTS FLIGHTREC FRAMECOST GAMEPREM GARAGEVIEW GFX GREENGRASS GROUNDBOX HANGARVIEW IMPHOLD IMPSHARE LAKEBED LAWN LIFE LIGHT LOOKS MATLIB MEDIA MICRO MIRROWN MUDLADDER NIGHTEXPOSURE NIGHTVISIBILITY NOCONES OBSTFRAME PATCHBOUNDS PATCHFAR PAVEMENT PREMISES PROGRAMS ROADLOD ROCKDARK ROCKS ROOMMERGE ROUNDTRIP RWYKIT RWYLIGHTS SCENERYED SHADOWSKY SHMOVE SIMDIVERGE SITE SPLAT STAND STRIPINC STRIPWORKER SWAY TERRAINMATCH TOWNSLICE TREEHIT TREEROOM TREES TREESHEETS TREEWALK UILAYER WATER
+# the hits (file -> gate : what it names):
+_asset_check.js -> ASSETS : render_world(\.js)?\b
+_atmo_check.js -> ATMO : render_world(\.js)?\b, \btrees\.js\b
+_boxcraft_check.js -> BOXCRAFT : render_world(\.js)?\b
+_cityhost_check.js -> CITYHOST : render_world(\.js)?\b
+_clock_check.js -> CLOCK : render_world(\.js)?\b
+_cloud_check.js -> CLOUD : render_world(\.js)?\b, \btrees\.js\b
+_compsteps_check.js -> COMPSTEPS : render_world(\.js)?\b
+_contact_check.js -> CONTACT : render_world(\.js)?\b
+_cover_check.js -> COVER : plant_desk(\.js)?\b, render_world(\.js)?\b, \btrees\.js\b, _cover_check(\.js)?\b, U_GGROUND, U_GTONE, U_GFOOT, U_GDAYK, PLANT\.tree, uISpec, uIWrapK, uITone
+_coverblocks_check.js -> COVERBLOCKS : \btrees\.js\b
+_coverboot_check.js -> COVERBOOT : render_world(\.js)?\b
+_covergrow_check.js -> COVERGROW : render_world(\.js)?\b, \btrees\.js\b
+_dmg_scar_check.js -> DMGSCAR : \btrees\.js\b
+_drive_trip_check.js -> DRIVE-TRIP : render_world(\.js)?\b
+_fades_check.js -> FADES : \btrees\.js\b
+_farslots_check.js -> FARSLOTS : render_world(\.js)?\b
+_flightrec_check.js -> FLIGHTREC : render_world(\.js)?\b
+_framecost_check.js -> FRAMECOST : render_world(\.js)?\b, \btrees\.js\b
+_gameprem_check.js -> GAMEPREM : render_world(\.js)?\b
+_garageview_check.js -> GARAGEVIEW : render_world(\.js)?\b
+_gfx_check.js -> GFX : render_world(\.js)?\b
+_greengrass_check.js -> GREENGRASS : render_world(\.js)?\b, \btrees\.js\b, _cover_check(\.js)?\b
+_groundbox_check.js -> GROUNDBOX : render_world(\.js)?\b
+_hangarview_check.js -> HANGARVIEW : render_world(\.js)?\b
+_imphold_check.js -> IMPHOLD : render_world(\.js)?\b
+_impshare_check.js -> IMPSHARE : render_world(\.js)?\b
+_lakebed_check.js -> LAKEBED : render_world(\.js)?\b
+_lawn_check.js -> LAWN : render_world(\.js)?\b, \btrees\.js\b
+_life_check.js -> LIFE : render_world(\.js)?\b
+_light_check.js -> LIGHT : render_world(\.js)?\b
+_looks_check.js -> LOOKS : render_world(\.js)?\b
+_matlib_check.js -> MATLIB : render_world(\.js)?\b, \btrees\.js\b
+_media_check.js -> MEDIA : render_world(\.js)?\b, \btrees\.js\b
+_micro_check.js -> MICRO : render_world(\.js)?\b
+_mirrown_check.js -> MIRROWN : render_world(\.js)?\b
+_mudladder_check.js -> MUDLADDER : render_world(\.js)?\b
+_nightexposure_check.js -> NIGHTEXPOSURE : render_world(\.js)?\b
+_nightvisibility_check.js -> NIGHTVISIBILITY : render_world(\.js)?\b
+_nocones_check.js -> NOCONES : render_world(\.js)?\b, \btrees\.js\b
+_obstframe_check.js -> OBSTFRAME : render_world(\.js)?\b
+_patchbounds_check.js -> PATCHBOUNDS : render_world(\.js)?\b
+_patchfar_check.js -> PATCHFAR : render_world(\.js)?\b
+_pavement_check.js -> PAVEMENT : render_world(\.js)?\b
+_premises_check.js -> PREMISES : render_world(\.js)?\b
+_roadlod_check.js -> ROADLOD : render_world(\.js)?\b
+_rockdark_check.js -> ROCKDARK : render_world(\.js)?\b, \btrees\.js\b
+_rocks_check.js -> ROCKS : \btrees\.js\b
+_roommerge_check.js -> ROOMMERGE : render_world(\.js)?\b
+_roundtrip_check.js -> ROUNDTRIP : render_world(\.js)?\b
+_rwykit_check.js -> RWYKIT : render_world(\.js)?\b
+_rwylights_check.js -> RWYLIGHTS : render_world(\.js)?\b
+_scenery_ed_check.js -> SCENERYED : render_world(\.js)?\b
+_shadowsky_check.js -> SHADOWSKY : render_world(\.js)?\b
+_shmove_check.js -> SHMOVE : render_world(\.js)?\b
+_simdiverge_check.js -> SIMDIVERGE : render_world(\.js)?\b
+_site_check.js -> SITE : render_world(\.js)?\b
+_splat_check.js -> SPLAT : render_world(\.js)?\b
+_stand_check.js -> STAND : render_world(\.js)?\b
+_stripinc_check.js -> STRIPINC : render_world(\.js)?\b
+_stripworker_check.js -> STRIPWORKER : render_world(\.js)?\b
+_sway_check.js -> SWAY : render_world(\.js)?\b, \btrees\.js\b
+_terrainmatch_check.js -> TERRAINMATCH : render_world(\.js)?\b
+_townslice_check.js -> TOWNSLICE : render_world(\.js)?\b
+_tree_check.js -> TREES : \btrees\.js\b
+_treehit_check.js -> TREEHIT : render_world(\.js)?\b
+_treeroom_check.js -> TREEROOM : render_world(\.js)?\b
+_treesheets_check.js -> TREESHEETS : render_world(\.js)?\b, \btrees\.js\b
+_treewalk_check.js -> TREEWALK : render_world(\.js)?\b
+_ui_layer_check.js -> UILAYER : render_world(\.js)?\b
+_water_check.js -> WATER : render_world(\.js)?\b
+run_gates.js row SWAY : \btrees\.js\b
+run_gates.js row COVER : _cover_check(\.js)?\b
+run_gates.js row GROUNDBOX : render_world(\.js)?\b
+# floor gates the grep did not find (kept as the floor): COMMITHYGIENE PROGRAMS

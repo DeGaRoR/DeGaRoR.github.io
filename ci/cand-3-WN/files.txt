@@ -1,0 +1,5 @@
+# git diff --name-only 32c9ee64fa 7e43db8a23 (cand-2 -> cand-3)
+flyDiy/src/viewer/plant_desk.js
+flyDiy/src/viewer/render_world.js
+flyDiy/src/viewer/trees.js
+flyDiy/tools/_cover_check.js
