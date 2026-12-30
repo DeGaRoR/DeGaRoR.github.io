@@ -1,0 +1,7 @@
+id: w8596-WN (from * A0 REDS)
+ref: 823dc74fe0173322ffba0f0905004e5833738c5c (claude/ci/w8596-WN), fresh detached worktree, HEAD 823dc74fe0173322ffba0f0905004e5833738c5c
+start UTC: 2026-12-30T07:41:57Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/w8596/run.sh "$PWD/out-w8596-N" 
+out: ci/w8596-WN-out/ = out-w8596-N/ copied after every step; ci/w8596-WN/summary.txt = its summary.txt
