@@ -1,0 +1,21 @@
+cand-2 / cand-2nw merges, [CLOUD] WORKER-9, pushed 2026-12-30T10:55:18Z (from * A0 REDS). Pure git: T=$(git merge-tree --write-tree X Y) && X=$(git commit-tree T -p X -p Y -m scratch); every merge-tree rc 0 (no conflict).
+cand-2   = 32c9ee64fa32e94939b58116d2e6f5ed0acae132  (claude/ci/cand-2)
+cand-2nw = 41302b3522ada350d7ef135700526ce27a0dff5e  (claude/ci/cand-2nw, no water-prem-4)
+the 7 parents:
+  ws859-6 7bfc9de5d880e217bb7022e74485d059ce8c90d6
+  ws866-3 f4548f9e14c3c37f413c641c51831850b2eb09f7
+  sidegather-lift-1 d0a026df25754cd2984d8d4098783c0e6944b9e4
+  ws862-2 1dd145ee87c406d525d2ad6fe595773b4df4227d
+  water-prem-4 cc124ee174bab603f81b0ae3662347b29b37ea50
+  impguard-4 b7a4638d98bfa030096e174016b191d3ca411ffe
+    fold 7bfc9de5d880e217bb7022e74485d059ce8c90d6 -> 703e16d2cbe1fa7cddc304955610804d5407ea49
+the folds (each X after the fold):
+  fold 7bfc9de5d880e217bb7022e74485d059ce8c90d6 -> 703e16d2cbe1fa7cddc304955610804d5407ea49
+  fold f4548f9e14c3c37f413c641c51831850b2eb09f7 -> a4238322e8eef6883915ea08116a1b4ae566b8d8
+  fold d0a026df25754cd2984d8d4098783c0e6944b9e4 -> a92a882cfd42a6f5471591b3eef1e55d1016c219
+  fold 1dd145ee87c406d525d2ad6fe595773b4df4227d -> fb8aeb3004c3a57688503f28dc6736615c6aa6be
+  fold cc124ee174bab603f81b0ae3662347b29b37ea50 -> 31ff0e96904b663c2c2611a8479fcd0dc35f081a
+  fold b7a4638d98bfa030096e174016b191d3ca411ffe -> 32c9ee64fa32e94939b58116d2e6f5ed0acae132
+  fold b7a4638d98bfa030096e174016b191d3ca411ffe -> 41302b3522ada350d7ef135700526ce27a0dff5e (no water-prem-4)
+cand-2 vs base f596644994: 27 commits, 19 files, +878 -59; cand-2 vs cand-2nw: 3 files, +42 -4.
+the script: merge.sh beside this file (run from the main clone, no worktree touched).

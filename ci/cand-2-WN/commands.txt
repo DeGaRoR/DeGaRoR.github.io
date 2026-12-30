@@ -1,0 +1,7 @@
+# W9 command list for cand-2-WN (B): on cand-2 = 32c9ee64fa32e94939b58116d2e6f5ed0acae132, a fresh detached worktree, each line from flyDiy/, one at a time, alone; a push after each line
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build, never committed
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=IMPHOLD
+node tools/_gdslice_check.js --no-page; echo "## gdslice --no-page exit $?"
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=WATER
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=SUNHZ
