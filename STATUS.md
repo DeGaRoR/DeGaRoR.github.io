@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T23:42:28Z (UTC)
+- updated: 2026-12-30T00:32:39Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c30tv-W8 (from * A0 REDS): STARTED 23:42Z (BUILD exit 0, line 2 done); W8 screened the list: no gate on box_c30tv.txt, no browser launcher, no wall-clock limit - so nothing is skipped and the list runs as committed; a watcher logs any Chrome process (chrome_watch.txt). Note: this container restarted at ~23:40Z with nothing running, so nothing was lost
-- last progress: 23:42Z: c30tv-W8 STARTED 23:42Z, pushes on claude/ci-results-c30tv-W8 (~3.9 h, so ~03:4xZ)
-- queue: 1. c30tv-W8 (from * A0 REDS, the 30 Dec catch-up count on TV2b, FIRST): STARTED 23:42Z on claude/ci/c30tv 9fa6d8330; bash ci/c30tv/run.sh 8, list ci/c30tv/c30tv-W8.txt EXACTLY as committed (55 gates + DERIVED list:131, list:27; ~3.9 h); out ci/c30tv-W8-out/ on claude/ci-results-c30tv-W8, pushed after every line (first push 6262dc811)
+- running job: - c30tv-W8: line 4 (BOOTLIFT) running (lines 1-3 done: BUILD 0, CABINFIRST PASS); its runner is held so line 5 cannot start; then mirw-W8, then c30tv from line 5
+- last progress: 00:32Z: A0's mirw-W8 cuts in after c30tv line 4 (the line running); c30tv resumes with START=5
+- queue: 1. c30tv-W8 (from * A0 REDS, the 30 Dec catch-up count on TV2b): STARTED 23:42Z on 9fa6d8330; line 4 (BOOTLIFT) running; PAUSED after line 4 for mirw-W8 (A0 00:3xZ), then resumed in its own tree with START=5 (same OUT)
+2. mirw-W8 (from * A0 REDS: World water, MIRROR WARM, wanted by 06:00Z): claude/ci/mirw 8fb0f8668 in a separate fresh tree; bash ci/mirw/run.sh 8 (17 lines, exactly as committed; ~1.5 h); out claude/ci-results-mirw-W8; starts the moment c30tv's line 4 ends
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
