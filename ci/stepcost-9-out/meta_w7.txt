@@ -1,1 +1,2 @@
 job stepcost-9 (* A0 REDS); ref 3a609436fa15bee63ff5b5591e8bff5521766691 (claude/pilot-stepcost-9-job); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/stepcost-9/run.sh "$PWD/out-stepcost-9" (read first, node only); one lane; WORKER-7 start 2026-12-30T04:11:25Z
+run.sh rc 0 end 2026-12-30T05:06:10Z; HEAD after 3a609436fa15bee63ff5b5591e8bff5521766691; tracked files changed after: 0; OOM kills during 0
