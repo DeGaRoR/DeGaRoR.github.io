@@ -39,3 +39,7 @@ pushed (after CLOUDSOFT): de190db961
 TABBACK exit 0, wall 115 s
 GATE TABBACK: PASS
 TABBACK   PASS   115.2 s
+pushed (after TABBACK): f50529bfc9
+PAGEPIN exit 0, wall 71 s
+GATE PAGEPIN: PASS
+PAGEPIN   PASS    71.1 s
