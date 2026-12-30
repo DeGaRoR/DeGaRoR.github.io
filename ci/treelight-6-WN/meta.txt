@@ -1,0 +1,8 @@
+id: treelight-6-WN (from * A0 REDS; slotted between c30f-W9 lines 4 and 5, alone)
+ref: ebbd68afd39bdd756fcd62246fdd96fef5f2d7b4 (ancestors checked: see STATUS)
+HEAD: ebbd68afd39bdd756fcd62246fdd96fef5f2d7b4
+start UTC: 2026-12-30T16:01:50Z
+nproc: 4
+runner: [CLOUD] WORKER-9, alone (c30f paused)
+commands: ci/treelight-2-WN/commands.txt, each from flyDiy/
+peak RSS: no /usr/bin/time here - ps -o rss of every process under the line, polled every 10 s; max of one process and max of the sum
