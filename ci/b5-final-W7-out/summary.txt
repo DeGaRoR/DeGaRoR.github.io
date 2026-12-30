@@ -1,3 +1,9 @@
+DONE b5-final-W7 (the BUILT Brutus-5 final; ref claude/ci-input-b5-final a94c29caef 'fin: rebuild ... (built)', version.json build 34dc7efab75e; fresh worktree, HEAD checked before and after; NO build run; tracked files changed before 0 / after 0; WORKER-7, each gate ALONE on the box; 19:03-19:11Z 30 Dec; the 3 h copy of run_gates.js (uncommitted, deleted after); my own job script job_w7.sh, read here): BOTH PASS, no FAIL row, 0 OOM kills.
+  1. MEDIA: GATE MEDIA: PASS (1.9 s). It reads the named chunk 'handbook.8a526809.js' (MEDIA.log line 3), the fresh one you named.
+  2. PATCHWORKER (NODE_OPTIONS=--max-old-space-size=13000): GATE PATCHWORKER: PASS (505.1 s). Peak RSS (sampled every 2 s): all node processes 7570 MB; the biggest one 7484 MB, the check's child '_patchworker_check.js --child ...'. OOM kills (dmesg 'Killed process') during: 0.
+     Note: that child is spawned with its own '--max-old-space-size=6144' on its command line (_patchworker_check.js:82), which overrides NODE_OPTIONS in node, so the 13000 reaches the parent only; the child still peaked at 7.3 GB RSS (heap plus outside-heap memory) and was not killed on this 15 GB box with nothing beside it.
+
+== the job's own summary (word for word):
 b5-final-W7 HEAD a94c29caeffcdd430ccfb348b88eff11185ca67a node v22.24.0 nproc 4 start 2026-12-30T19:03:04Z; NO build (the built files are committed: version.json {"build":"34dc7efab75e","date":"2026-12-30T16:48:33.152Z"})
 tracked files changed before: 0
 LONG COPY | exit 0  (the uncommitted 3 h-timer copy tools/run_gates_long.js)
