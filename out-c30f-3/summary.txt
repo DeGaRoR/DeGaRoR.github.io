@@ -26,3 +26,8 @@ SIMWORKER-PAGE PASS  1309.1 s
 GATE SIMWORKER-PLACE: PASS
 SIMWORKER-PLACE PASS  1261.4 s
 == line 8 start 14:45:40: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT
+   line 8 exit 0 15:03:37
+GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
+GATE GLARESEAT: PASS
+GLARESEAT PASS  1076.8 s
+== line 9 start 15:03:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
