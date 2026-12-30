@@ -1,0 +1,6 @@
+# swirlnew-4 (WORKER-5), A0 for Engines; claude/ready/swirlnew-4 = fffaadbc6eaedfdaa6944beca07881ebbecb8782; fresh detached tree; from flyDiy; alone
+1  node --check tools/_engtorque_check.js && node --check tools/run_gates.js   (stop on failure)
+2  rm -rf tools/.joincache && node tools/build.js   (not committed); sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js
+3  node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+4  node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGTORQUE   (as A0 wrote it)
+5  node tools/_engtorque_check.js --selftest
