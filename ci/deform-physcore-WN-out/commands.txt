@@ -1,0 +1,17 @@
+# deform-physcore-WN (from * A0 REDS, a physics job for Deform, A0's OK; WORKER-8, node only, ALONE, hard stop 13:45Z) - the exact commands, in order
+git fetch -q origin; git rev-parse 46c25b6488^{commit}   # = 46c25b648884d8dc0376a0f20ef7b0fa76adcd53
+git worktree add -f --detach /workspace/wt-dpc 46c25b648884d8dc0376a0f20ef7b0fa76adcd53
+cd flyDiy
+rm -rf tools/.joincache && node tools/build.js
+sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIZING > SIZING.log 2>&1   # read-only, never --write
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIZECORE > SIZECORE.log 2>&1   # read-only, never --write
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGMEMBERS > DMGMEMBERS.log 2>&1   # read-only, never --write
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY > DMGINTEGRITY.log 2>&1   # read-only, never --write
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FINKEEL > FINKEEL.log 2>&1   # read-only, never --write
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STOL > STOL.log 2>&1   # read-only, never --write
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPECFIX > SPECFIX.log 2>&1   # read-only, never --write
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOWNBAKE > FLOWNBAKE.log 2>&1   # read-only, never --write
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CERTGATES > CERTGATES.log 2>&1   # read-only, never --write
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REALBAND > REALBAND.log 2>&1   # read-only, never --write
+# not run: AUDIOENG (timed, another day, as A0 said)
