@@ -1,0 +1,6 @@
+WORKER-10's reading of b5-final-WB (30 Dec 21:1xZ), beside summary.txt (left as the lane wrote it):
+- PARENT: one, 19c27d9b65a9a5d0f4cd567114f5727712dc1014. DIFF 19c27d9b65..a94c29caef: 8 files, every one a built file (parent_and_diff.txt, word for word).
+- BUILT: GATE BUILT: PASS (2.6 s, no build first): "HEAD a94c29caef's committed outputs = the fresh build".
+- DERIVED (run_gates.js --no-build --jobs=1, as sent; 18 shards one after another, 14956 s): 17 shards GATE DERIVED: PASS; 0 FAIL rows.
+  Shard 6/18 is CUT, NO VERDICT (not a FAIL of the code): run_gates' own per-job limit stopped it - "[spawn error] ETIMEDOUT after 1800000 ms" - after its first two aeroplanes read ok ("list:12 DC-3: ok", 990 s, peak 6.0 GB; "list:56 Skymaster: ok", 478 s, peak 5.4 GB); its third was never flown, so the partition line reads "none" for it and run_gates printed "DERIVED   FAIL  1800.1 s  [18 shards]" / "BATTERY: FAIL".
+  So read by the rules (a timeout is no verdict): DERIVED 17 of 18 shards PASS, shard 6 NO VERDICT (cut by the 30 min limit on this 4-core box; the 3 h copy was not asked for here). Re-running shard 6 alone (or with run_gates_long.js) is possible on A0's word.
