@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 21:17Z
+# WORKER-2 status, 2026-12-30 21:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -41,6 +41,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **tyreprobe-1**, started 20:19Z: tyreprobe-1 HEAD ab88a86b5f0ed49bf13bb793c5cfef24637ca3ee node v22.23.5 nproc 4; CHECK src/core/30_solver.js | exit 0; CHECK ../ci/tyreprobe-1/probe.js | exit 0; BUILD | exit 0; tools/flight_core.js (5483.5 KB), index.html (22545.6 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_
 - **washpair-1**, started 21:01Z: washpair-1 HEAD 511c8a5bbde01daca8fa07cdbad696dd172bcad5 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; tools/flight_core.js (5505.0 KB), index.html (22578.4 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB) 
 - **washpair-2**, started 21:05Z: washpair-2 HEAD 332e28dc13130feaec1f617ad2946bbda6cb90de node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; tools/flight_core.js (5505.0 KB), index.html (22578.4 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB) 
+- **wheelloop-3**, started 21:17Z: wheelloop-3 HEAD 88f2175bb8c6c94d006295e4c78c1a9091de5240 node v22.23.5 nproc 4; CHECK src/core/30_solver.js | exit 0; CHECK ../ci/wheelloop-3/probe.js | exit 0; BUILD | exit 0; PROBE | exit 0; DONE probe; DONE wheelloop-3
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1437,6 +1438,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     Plain push-pull, rear forced to the front hand (centreline fin) | swirl new: GROUND LOOP at 6.0 s, 9.4 m/s, heading 145.9 deg, peak yaw rate 64.9 deg/s, lateral 18.3 m
   W2 IDLE
 - 21:17 A0: Pilot wheelloop-3 (88f2175bb on 436de595a; 8c23bbe1d5 an ancestor: checked) STARTED; wheelloop-1/-2 NOT run (as told)
+- 21:19 DONE Pilot wheelloop-3 (88f2175bb): CHECK 2/2, build 0, PROBE exit 0 ('DONE probe'), wall 81 s; probe.txt (C172 and Cub x swirl live/new, every row t/V/hdg/yaw/fin yaw/wheels sum/per wheel Fn slip Fside M) + summary pushed on claude/ci-results-pilot-wheelloop-3. W2 IDLE
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
