@@ -24,6 +24,10 @@
 //             and lift-off, every fin share in [0, 1] and THE REFEREE - the roll the fin takes back out of the wake no
 //             more than Qs x the share of the wake's spin in the band it stands in (1 - (dmin/Rw)^4); the C172's push
 //             falls, the Cub's within 0.5-1.5 x. The pairs (push, rudder power, pedal) printed live -> new as INFO
+//   CASES WS-899 (the user 21:3x via A0, switched, each live beside it, expected written first - see casesMeasure):
+//             1 contra (the push-pull +1/-1: push within a quarter of the single's, torques cancel, rudder kept),
+//             2 wing twins (Twin Otter, DC-3: no wash on the fin, switched = live to the bit), 3 handed (torques and push
+//             ~0), 4 one out (the fin unchanged, thrust x arm printed), 5 the three (the nose's push does not grow)
 //
 //   node tools/_engtorque_check.js             -> "GATE ENGTORQUE: PASS|FAIL"
 //   node tools/_engtorque_check.js --selftest  -> a doctored record each way must go red
@@ -37,10 +41,16 @@ const only = k => Object.assign({}, NONE, { [k]: 1 });
 const f = (x, n = 3) => (typeof x === 'number' && Number.isFinite(x)) ? x.toFixed(n) : String(x);
 
 const _defs = {};
+const clone = o => JSON.parse(JSON.stringify(o));
+const layoutSpec = lay => { const s = clone(C.GEN_DEFAULT); s.engines = C.genEngLayoutEngines(lay, s.engines[0].type); return s; };
+// the stock single; the push-pull (nose + pusher on the centreline, the CONTRA-ROTATING case: two discs of opposite sense
+// on one line - the garage has no coaxial contra-prop); the three (nose + a wing pair, WS-403's type)
+const LAYS = { single: () => clone(C.GEN_DEFAULT), pushpull: () => layoutSpec('pushPull'), tri: () => layoutSpec('tri') };
 function defOf(key, sense) {
   const id = key + ':' + sense.join(',');
   if (_defs[id]) return _defs[id];
-  const d = L.defOf(key, { elastic: true });
+  // (WS-899's layouts off the stock airframe, as GATE ENGCONFIG builds them: the generator's own engine list for the layout)
+  const d = LAYS[key] ? C.buildGen(LAYS[key]()) : L.defOf(key, { elastic: true });
   const o = Object.assign({}, d, { params: Object.assign({}, d.params, { engines: d.params.engines.map((e, i) => Object.assign({}, e, { sense: sense[i] })) }) });
   return (_defs[id] = o);
 }
@@ -156,16 +166,34 @@ L.BUILDS.dc3 = { label: 'DC-3', build: 'builds/candidates/dc3_2026-10.json' };
 const DIAG = Object.assign({}, ALL, { finDiag: 1 });
 // (in the air, level, two frames: the solver's wake follows the thrust axis, so the fin meets it as on the ground at that
 // speed, tail down or up - and no aeroplane stands on its nose on the brakes at full power)
-function finAt(key, V, sw, dr) {
-  const { sim, strip } = simOf(key, [1], DIAG, 150, 0, sw);
+function finAt(key, V, sw, dr, sense, eng) {
+  const { sim, strip, def } = simOf(key, sense || [1], DIAG, 150, 0, sw);
   const hx = Math.cos(strip.hdg), hz = Math.sin(strip.hdg);
   for (let i = 0; i < sim.n; i++) { sim.v[i*3] = V * hx; sim.v[i*3+1] = 0; sim.v[i*3+2] = V * hz; }
   sim.ctl.thr = 1; sim.ctl.dr = dr || 0;
+  if (eng) sim.ctl.eng = eng.map(e => Object.assign({}, e));   // (one engine at idle: { on: false })
   sim.step(1 / 60); sim.step(1 / 60);
-  const o = sim.out, P = o.propFx;
-  return { yaw: o.finYaw, roll: o.finRoll, Qs: o.finQs, dmin: Number.isFinite(o.finDmin) ? o.finDmin : -1,   // (-1: no strip inside)
-    Rw: o.wakeRW ? o.wakeRW[0] : (P.wakeR ? P.wakeR[0] : 0) };
+  const o = sim.out, P = o.propFx, nk = P.Q.length;
+  let tq = 0, pf = 0; for (let k = 0; k < nk; k++) { tq += P.tq[k*3]; pf += P.pf[k*3+1]; }
+  // each disc's hub and the fin strips' middles off its axis (the TWIN case's distances), the CG's side offset of disc 0
+  const [xA, , zR] = sim.axes(), cg = sim.cgPos(), EN = def.refs.engine, EO = def.refs.engineOf || EN.map(() => 0);
+  const hubs = [];
+  for (let k = 0; k < nk; k++) { let c = 0; const h = [0, 0, 0];
+    EN.forEach((e, j) => { if ((EO[j] | 0) === k) { h[0] += sim.p[e*3]; h[1] += sim.p[e*3+1]; h[2] += sim.p[e*3+2]; c++; } });
+    if (c) hubs.push(h.map(x => x / c)); }
+  const offAxis = (q, h) => { const d = [q[0] - h[0], q[1] - h[1], q[2] - h[2]], a = d[0]*xA[0] + d[1]*xA[1] + d[2]*xA[2];
+    return Math.hypot(d[0] - a*xA[0], d[1] - a*xA[1], d[2] - a*xA[2]); };
+  const finD = [];
+  def.strips.forEach(st => { if (st.kind !== 'fin' || st.fIn == null) return;
+    const q = [0, 1, 2].map(c => 0.25 * (sim.p[st.fIn*3+c] + sim.p[st.fOut*3+c] + sim.p[st.rIn*3+c] + sim.p[st.rOut*3+c]));
+    finD.push(hubs.map(h => offAxis(q, h))); });
+  const arm0 = hubs.length ? (hubs[0][0] - cg[0]) * zR[0] + (hubs[0][1] - cg[1]) * zR[1] + (hubs[0][2] - cg[2]) * zR[2] : 0;
+  return { yaw: o.finYaw, roll: o.finRoll, side: o.finSide, Qs: o.finQs, dmin: Number.isFinite(o.finDmin) ? o.finDmin : -1,   // (-1: no strip inside)
+    Rw: o.wakeRW ? o.wakeRW[0] : (P.wakeR ? P.wakeR[0] : 0), RwAll: o.wakeRW ? Array.from(o.wakeRW) : Array.from(P.wakeR || []),
+    tq, pf, thrust: o.thrust, finD, arm0, wash: wash0(def) };
 }
+// a fin strip's axial wash share as the generator gave it (tailWash x finWash: 0 behind wing engines)
+const wash0 = def => { const s = def.strips.find(st => st.kind === 'fin'); return s ? s.wash : 0; };
 // the fin strips' shares alone (the def's fin strips, in order), at walking pace in the air as above
 function sharesOf(key) {
   const def = defOf(key, [1]), r = [];
@@ -197,8 +225,93 @@ function swirlNewMeasure() {
     N.planes[key] = { name, rows, shares: sharesOf(key), swingLv: handsOff(key, [1], ALL, false), swingNw: handsOff(key, [1], ALL, true) };
   }
   N.dc3Lv = handsOff('dc3', [1, 1], ALL, false); N.dc3Nw = handsOff('dc3', [1, 1], ALL, true);
+  N.cases = casesMeasure();
   N.leakB = handsOff('cub', [1], ALL, false);
   return N;
+}
+// WS-899 THE USER'S CASES (21:3x, via A0: "check the prop wash with contra rotating propellers, making sure the effect
+// cancels, and try with a bi engine wing mounted, like the Twin Otter, where the fin should mostly stay out of the wash").
+// Each read live and switched, at 5 m/s, half lift-off and lift-off; the EXPECTED value written before any run:
+//   1 CONTRA   the push-pull's two discs, opposite senses on one centreline: their swirls cancel at the fin (push ~0,
+//              within a quarter of the single's), the torques cancel (< 1 N.m), the axial wash stays (the rudder
+//              keeps >= 0.8 of the single's power, switched). The same pair same-handed is the control (push > the single's)
+//   2 TWIN     the Twin Otter and the DC-3, wing engines both turning +1: the generator gives their fin NO wash at
+//              all (tailWash 0) - push from the slipstream 0, switched = live to the bit; the fin strips' distance off
+//              each disc's axis against its wake radius printed. What still pulls: the torque roll (2 Q) and the
+//              P-factor's yaw, printed
+//   3 HANDED   the Twin Otter +1 / -1: torque roll, P-factor yaw and the fin's push all ~0 by symmetry
+//   4 ONE OUT  the Twin Otter, engine 2 at idle, engine 1 at full: the yaw is thrust x arm (~2.9 m), the fin's push
+//              from the slipstream ~0 and switched = live to the bit
+//   5 THREE    the nose + a wing pair (WS-403's type): the nose's wake on the fin as a single's - the push falls
+//              switched as the single's does; the fin's side force printed (its root's strength is not read here)
+const CASE_V = [5, 14, 25];
+function caseRow(key, sense, eng) {
+  const rows = [];
+  for (const V of CASE_V) {
+    const r = { V };
+    for (const sw of [false, true]) {
+      const a = finAt(key, V, sw, 0, sense, eng), b = finAt(key, V, sw, 0.2, sense, eng);
+      r[sw ? 'nw' : 'lv'] = Object.assign({}, a, { rudder: (b.yaw - a.yaw) / 0.2 });
+    }
+    rows.push(r);
+  }
+  return rows;
+}
+function casesMeasure() {
+  const K = {};
+  K.single = caseRow('single', [1]);
+  K.contra = caseRow('pushpull', [1, -1]);
+  K.pairSame = caseRow('pushpull', [1, 1]);
+  K.otter = caseRow('otter', [1, 1]);
+  K.dc3 = caseRow('dc3', [1, 1]);
+  K.handed = caseRow('otter', [1, -1]);
+  K.oneOut = caseRow('otter', [1, 1], [{ on: true, thr: 1 }, { on: false, thr: 0 }]);
+  K.tri = caseRow('tri', [1, 1, 1]);
+  // P-factor's size on the twin: at 30 m/s, nose up as GATE ENGTORQUE's own P-factor sign test flies it
+  const pf = airRun('otter', [1, 1], DIAG, { V: 30, de: 0.12, settle: 40, frames: 1 });
+  K.otterPf = { alpha: pf.alpha, pf: (() => { const P = pf.sim.out.propFx; let s = 0; for (let k = 0; k < P.Q.length; k++) s += P.pf[k*3+1]; return s; })() };
+  return K;
+}
+L.BUILDS.otter = { label: 'Twin Otter', build: 'builds/player/twin_otter_v2_2026-12-24.json' };
+const near = (a, b) => a === b;
+function judgeCases(K, chk) {
+  const S = K.single;
+  for (let i = 0; i < CASE_V.length; i++) {
+    const s = S[i].nw, c = K.contra[i].nw, ps = K.pairSame[i].nw, V = CASE_V[i];
+    chk(Math.abs(c.yaw) <= 0.25 * Math.abs(s.yaw) && Math.abs(c.tq) < 1, `CASE 1 CONTRA ${V} m/s (switched): the opposite pair's fin push within a quarter of the single's, torques cancelled (< 1 N.m)`,
+      `push ${f(c.yaw, 0)} vs single ${f(s.yaw, 0)} N.m (same-hand pair ${f(ps.yaw, 0)}), torque sum ${f(c.tq, 2)} N.m`);
+    chk(c.rudder >= 0.8 * s.rudder, `CASE 1 CONTRA ${V} m/s (switched): the axial wash stays - rudder power >= 0.8 x the single's`, `${f(c.rudder, 0)} vs ${f(s.rudder, 0)} N.m per pedal`);
+  }
+  for (const [k, name] of [['otter', 'Twin Otter'], ['dc3', 'DC-3']]) {
+    const R = K[k];
+    chk(R.every(r => near(r.lv.yaw, r.nw.yaw) && r.nw.wash === 0), `CASE 2 TWIN ${name}: the fin flies in no wash (tailWash 0) - its reading switched = live to the bit at every speed`,
+      R.map(r => `${r.V}: ${f(r.lv.yaw, 1)} / ${f(r.nw.yaw, 1)}`).join(', ') + ` N.m (fin wash ${f(R[0].nw.wash, 2)})`);
+  }
+  const H = K.handed;
+  chk(H.every(r => Math.abs(r.nw.tq) < 1 && Math.abs(r.nw.yaw) < 20), 'CASE 3 HANDED Twin Otter +1/-1: the torques cancel (< 1 N.m) and the fin\'s push is ~0 (< 20 N.m)',
+    H.map(r => `${r.V}: tq ${f(r.nw.tq, 2)} push ${f(r.nw.yaw, 1)}`).join(', '));
+  const O = K.oneOut;
+  chk(O.every(r => near(r.lv.yaw, r.nw.yaw)), 'CASE 4 ONE OUT Twin Otter: the fin\'s reading switched = live to the bit (no slipstream on the fin)',
+    O.map(r => `${r.V}: ${f(r.lv.yaw, 1)} / ${f(r.nw.yaw, 1)} N.m, thrust ${f(r.nw.thrust, 0)} N x arm ${f(Math.abs(r.nw.arm0), 2)} m = ${f(r.nw.thrust * Math.abs(r.nw.arm0), 0)} N.m`).join('; '));
+  for (let i = 0; i < CASE_V.length; i++) {
+    const t = K.tri[i];
+    chk(t.lv.yaw > 0 && t.nw.yaw > 0 && t.nw.yaw <= t.lv.yaw, `CASE 5 THREE ${CASE_V[i]} m/s: the nose's wake on the fin - the push stays left and does not grow switched`,
+      `${f(t.nw.yaw, 0)} vs ${f(t.lv.yaw, 0)} N.m; fin side force ${f(t.nw.side, 0)} vs ${f(t.lv.side, 0)} N`);
+  }
+}
+function infoCases(K) {
+  console.log('INFO CASES (plane | case | V m/s | fin yaw live | fin yaw new | expected), N.m, + = nose left; rudder N.m per pedal live -> new');
+  const line = (plane, kase, rows, exp) => { for (const r of rows) console.log(`INFO   ${plane.padEnd(11)}| ${kase.padEnd(16)}| ${String(r.V).padStart(3)} | ${f(r.lv.yaw, 0).padStart(7)} | ${f(r.nw.yaw, 0).padStart(7)} | ${exp}   (rudder ${f(r.lv.rudder, 0)} -> ${f(r.nw.rudder, 0)}, torque sum ${f(r.nw.tq, 1)}, side ${f(r.lv.side, 0)} -> ${f(r.nw.side, 0)} N)`); };
+  line('stock single', 'single', K.single, 'the reference');
+  line('push-pull', 'contra (+1/-1)', K.contra, '~0, torques 0, rudder kept');
+  line('push-pull', 'same hand', K.pairSame, '> the single (two swirls add)');
+  line('Twin Otter', 'twin same hand', K.otter, '0 (no wash on the fin), new = live');
+  line('DC-3', 'twin same hand', K.dc3, '0 (no wash on the fin), new = live');
+  line('Twin Otter', 'handed +1/-1', K.handed, '0 by symmetry');
+  line('Twin Otter', 'one out (2 idle)', K.oneOut, 'fin ~0, yaw = thrust x arm');
+  line('three', 'nose + wing pair', K.tri, 'as the single: falls switched');
+  const d = K.otter[1].nw;
+  console.log(`INFO   Twin Otter at 14 m/s: fin strips off each disc's axis ${d.finD.map(r => r.map(x => f(x, 2)).join('/')).join(', ')} m against wake radii ${d.RwAll.map(x => f(x, 2)).join(' / ')} m; torque roll ${f(d.tq, 0)} N.m (both discs); P-factor yaw at alpha ${f(K.otterPf.alpha, 1)} deg, 30 m/s: ${f(K.otterPf.pf, 1)} N.m`);
 }
 // the referee: the roll the fin takes back out of the wake is no more than the swirl's torque times the share of the
 // wake's angular momentum the band it stands in carries (solid body: 1 - (dmin / Rw)^4 of it lies beyond dmin)
@@ -254,13 +367,13 @@ function judge(R) {
   chk(R.twinSameBank < -0.01 && Math.abs(R.twinCtrBank) < 0.2 * Math.abs(R.twinSameBank), 'TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it', `${f(R.twinSameBank)} / ${f(R.twinCtrBank)} deg`);
   chk(Math.abs(R.twinCtrSwing - R.twinOffSwing) < 0.2 * Math.abs(R.twinSameSwing - R.twinOffSwing) && Math.abs(R.twinSameSwing - R.twinOffSwing) > 0.05,
     'TWIN: the counter-rotating swing under a fifth of the same-hand swing', `same ${f(R.twinSameSwing - R.twinOffSwing, 2)} counter ${f(R.twinCtrSwing - R.twinOffSwing, 2)} deg`);
-  if (R.sn) judgeSwirlNew(R.sn, chk);
+  if (R.sn) { judgeSwirlNew(R.sn, chk); judgeCases(R.sn.cases, chk); }
   return out;
 }
 
 const R = measure();
 R.sn = swirlNewMeasure();
-infoSwirlNew(R.sn);
+infoSwirlNew(R.sn); infoCases(R.sn.cases);
 const rows = judge(R);
 let fails = 0;
 for (const r of rows) { if (!r.ok) fails++; console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.label} - ${r.val}`); }

@@ -3648,7 +3648,7 @@ function makeSim(def, world) {
   // fin strip's part inside the wake (out.finDmin, m; Infinity: none inside)
   const FIN_DIAG = SWIRL_NEW || PFX.finDiag === 1;
   const SW_QS = FIN_DIAG ? new Float64Array(SENSE.length) : null;
-  if (FIN_DIAG) { out.finYaw = 0; out.finRoll = 0; out.finQs = 0; out.finDmin = Infinity; }
+  if (FIN_DIAG) { out.finYaw = 0; out.finRoll = 0; out.finSide = 0; out.finQs = 0; out.finDmin = Infinity; }
   const _fcg = [0, 0, 0];
   // ENGINE-CONFIGS-2 (G3490): A LAYOUT'S STRIPS NAME THEIR DISC (62_gen_aero genStripsLayout, `washE`: an engine, -2
   // the push-pull's centreline in series, -1 none). Their wash is that disc's own (its own thrust through momentum
@@ -4104,7 +4104,7 @@ function makeSim(def, world) {
     const SWL = DMG.stripsSplit ? SW : null;   // G1898.4: a split strip's weights only once one exists (the lookup cost ~0.5 %)
     // (FIN_DIAG: the fin's reading starts again each pass, about the CG of this pass's nodes)
     if (FIN_DIAG && !probe) {
-      out.finYaw = 0; out.finRoll = 0; out.finQs = SW_QS[0] || 0; out.finDmin = Infinity;
+      out.finYaw = 0; out.finRoll = 0; out.finSide = 0; out.finQs = SW_QS[0] || 0; out.finDmin = Infinity;
       let ms = 0; _fcg[0] = _fcg[1] = _fcg[2] = 0;
       for (let i = 0; i < n; i++) { _fcg[0] += p[i*3] * m[i]; _fcg[1] += p[i*3+1] * m[i]; _fcg[2] += p[i*3+2] * m[i]; ms += m[i]; }
       if (ms > 0) { _fcg[0] /= ms; _fcg[1] /= ms; _fcg[2] /= ms; }
@@ -4311,6 +4311,7 @@ function makeSim(def, world) {
         out.finYaw += (ay*Fz - az*Fy) * yUp[0] + (az*Fx - ax*Fz) * yUp[1] + (ax*Fy - ay*Fx) * yUp[2];
         const hx = spx - (SW_HUB[0] || 0), hy = spy - (SW_HUB[1] || 0), hz = spz - (SW_HUB[2] || 0);   // (a glider: no disc)
         out.finRoll += (hy*Fz - hz*Fy) * xAft[0] + (hz*Fx - hx*Fz) * xAft[1] + (hx*Fy - hy*Fx) * xAft[2];
+        out.finSide += Fx * zRt[0] + Fy * zRt[1] + Fz * zRt[2];   // (the fin's side force, N, along zRt: what its root carries)
       }
       out.aeroFy += Fy;
       if (st.kind === 'wing') { out.wingFy += Fy; out.dbgAl += al; out.dbgN++;

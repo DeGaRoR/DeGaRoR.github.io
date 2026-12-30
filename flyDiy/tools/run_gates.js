@@ -1777,8 +1777,8 @@ const GATES = [
   { id: 'RPM', file: '_rpm_check.js', tier: 'core' },
   // G2080 ENGINE-TORQUE: the propeller's reaction torque, gyroscopic couple, P-factor and swirl - each effect's sign
   // off a physical response on the user's Cub (both hands mirrored), the couples force-free, the twin's hands; WS-899
-  // SWIRL-NEW's rows (?swirl=new: the wake's edge, the fin's share, the roll referee on the Cub, C172, Spitfire, DC-3)
-  { id: 'ENGTORQUE', file: '_engtorque_check.js', tier: 'core', wall: 240 },
+  // SWIRL-NEW's rows (?swirl=new: the wake's edge, the fin's share, the roll referee on the Cub, C172, Spitfire, DC-3) and the user's five CASES (contra, wing twins, handed, one out, the three); wall 300: the cases add ~100 short sims
+  { id: 'ENGTORQUE', file: '_engtorque_check.js', tier: 'core', wall: 300 },
   // G2470 JODEL-PITCH: the air has no preferred heading - the same open-loop 3 s on eight headings, the five validated
   // builds, flown the same to round-off (the Munk couple's arm was measured in the world's x-y plane); --selftest
   { id: 'HEADING', file: '_heading_check.js', tier: 'core', wall: 60 },
