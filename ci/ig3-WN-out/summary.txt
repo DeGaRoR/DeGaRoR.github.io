@@ -13,3 +13,7 @@ COMMITHYGIENE PASS     2.9 s
    line 5 exit 0 07:49:49
 GATE IMPHOLD: PASS
 IMPHOLD   PASS     0.1 s
+== line 6 start 07:49:51: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREES
+   line 6 exit 0 07:50:00
+GATE TREES: PASS
+TREES     PASS     9.2 s
