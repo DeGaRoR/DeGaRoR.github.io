@@ -294,16 +294,21 @@
     if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.flipY = false;                       // glTF uv origin is top-left
-    const img = new Image();
+    // THREE TRIES (a map that fails once on a first visit left its species without a far sheet for the whole session:
+    // the bake refuses a tree whose map never decoded). A map that is really missing still answers false, about 2 s later.
     PENDING.push(new Promise(res => {
-      img.onload = () => {
-        t.image = img;
-        if (cut255 === null || !coverageMips(THREE, t, img, cut255)) t.needsUpdate = true;
-        res(true);
+      const load = n => {
+        const img = new Image();
+        img.onload = () => {
+          t.image = img;
+          if (cut255 === null || !coverageMips(THREE, t, img, cut255)) t.needsUpdate = true;
+          res(true);
+        };
+        img.onerror = () => { if (n < 3) setTimeout(() => load(n + 1), 400 * n * n); else res(false); };   // a missing map is not a hung boot
+        img.src = url;
       };
-      img.onerror = () => res(false);      // a missing map is not a hung boot
+      load(1);
     }));
-    img.src = url;
     TEX.set(url, t);
     return t;
   }
