@@ -22,3 +22,5 @@ GREENGRASS PASS
    (45 s)
 LAWN PASS
    (50 s)
+TREES PASS
+   (15 s)
