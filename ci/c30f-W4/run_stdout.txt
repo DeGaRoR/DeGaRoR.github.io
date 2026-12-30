@@ -1,0 +1,218 @@
+c30f-W4 HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 start 2026-12-30T13:29:40Z
+== line 1 start 13:29:40: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 13:29:43
+== line 2 start 13:29:43: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 13:29:43
+== line 3 start 13:29:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+   line 3 exit 0 13:33:47
+GATE ROCKMAP: PASS
+ROCKMAP   PASS   244.0 s
+== line 4 start 13:33:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IDLELAYOUT
+   line 4 exit 0 13:35:10
+GATE IDLELAYOUT: PASS
+IDLELAYOUT PASS    83.4 s
+== line 5 start 13:35:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+   line 5 exit 0 14:00:37
+GATE SIMWORKER-EDGES: PASS
+SIMWORKER-EDGES PASS  1526.8 s
+== line 6 start 14:00:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS109
+   line 6 exit 0 14:23:45
+GATE WS109: PASS
+WS109     PASS  1387.4 s
+== line 7 start 14:23:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ALTIPORT
+   line 7 exit 1 14:40:04
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 383))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":250,"sink":0.27,"V":32.7,"offCentre":12.4,"pastAim":17,"k":1,"three":false,"onStrip":true,"tdIn":27,"stopLeft":56}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 383))
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+GATE ALTIPORT: FAIL (4)
+ALTIPORT  FAIL   979.0 s
+== line 8 start 14:40:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RADIALDIV
+   line 8 exit 0 14:50:39
+GATE RADIALDIV: PASS
+RADIALDIV PASS   635.2 s
+== line 9 start 14:50:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+   line 9 exit 0 14:59:44
+GATE POSEHIDDEN: PASS
+POSEHIDDEN PASS   545.3 s
+== line 10 start 14:59:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ULTRALIGHT
+   line 10 exit 0 15:07:33
+GATE ULTRALIGHT: PASS
+ULTRALIGHT PASS   468.8 s
+== line 11 start 15:07:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
+   line 11 exit 0 15:13:42
+GATE FLEX: PASS
+FLEX      PASS   368.9 s
+== line 12 start 15:13:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
+   line 12 exit 0 15:16:03
+GATE DMGHULL: PASS
+DMGHULL   PASS   141.3 s
+== line 13 start 15:16:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
+   line 13 exit 0 15:17:32
+GATE DMGWRECK: PASS
+DMGWRECK  PASS    88.5 s
+== line 14 start 15:17:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
+   line 14 exit 0 15:18:46
+GATE DMGFLOATTO: PASS
+DMGFLOATTO PASS    74.6 s
+== line 15 start 15:18:46: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-FLOAT,WATERTANK,TREEHIT,SHEDSHADOW,COOKRETRY,DESIGNCHECK,SPECFIX,HYDROTRIM,LIVERYSET,DASH,SIMWORKER,METKIT
+   line 15 exit 1 15:37:25
+GATE WATERTANK: PASS
+GATE TREEHIT: PASS
+GATE LIVERYSET: PASS
+GATE SHEDSHADOW: PASS
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE SPECFIX: PASS
+GATE SIMWORKER: PASS
+GATE SIMWORKER-FLOAT: PASS
+GATE COOKRETRY
+GATE COOKRETRY: PASS
+GATE METKIT: PASS
+GATE HYDROTRIM: PASS
+GATE DASH: PASS
+WATERTANK PASS    32.6 s
+TREEHIT   PASS   279.4 s
+LIVERYSET PASS    59.5 s
+SHEDSHADOW PASS   173.2 s
+DESIGNCHECK FAIL   125.8 s
+SPECFIX   PASS   129.3 s
+SIMWORKER PASS    53.0 s
+SIMWORKER-FLOAT PASS   442.4 s
+COOKRETRY PASS   153.1 s
+METKIT    PASS    39.2 s
+HYDROTRIM PASS    79.2 s
+DASH      PASS    65.6 s
+== line 16 start 15:37:25: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERRAMP,FETCHQUIET,WEIGHT,CERTGATES,CITYCOOK,HONEST,GRASSSIDES,ZONES,MISSIONS,WINGSTRUCT,BLDLIGHT,LIVERYSTICKERS
+   line 16 exit 0 15:39:23
+GATE HONEST: PASS
+GATE WEIGHT: PASS
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GATE FETCHQUIET: PASS
+GATE LIVERYSTICKERS: PASS
+GATE ZONES: PASS
+GATE BLDLIGHT: PASS
+GATE WATERRAMP: PASS
+GATE CITYCOOK
+GATE CITYCOOK: PASS
+GATE WINGSTRUCT: PASS
+GATE MISSIONS: PASS
+GATE CERTGATES: PASS
+HONEST    PASS    16.3 s
+WEIGHT    PASS    27.2 s
+GRASSSIDES PASS    10.9 s
+FETCHQUIET PASS    36.1 s
+LIVERYSTICKERS PASS     6.7 s
+ZONES     PASS     9.2 s
+BLDLIGHT  PASS     5.7 s
+WATERRAMP PASS    54.7 s
+CITYCOOK  PASS    18.7 s
+WINGSTRUCT PASS    17.9 s
+MISSIONS  PASS     8.0 s
+CERTGATES PASS    21.9 s
+== line 17 start 15:39:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE,REALREFS,ANIMALS,ATMOS,QUADWIN,FADES,PANEL,PLAYER,PACECADENCE,GROUNDBOX,ENGID,STEADY20
+   line 17 exit 0 15:41:09
+GATE PACECADENCE: PASS
+GATE STEADY20
+GATE STEADY20: PASS
+GATE ATMOS: PASS
+GATE ANIMALS: PASS
+GATE REALREFS: PASS
+GATE FADES
+GATE FADES: PASS
+GATE QUADWIN: PASS
+GATE ENGID: PASS
+GATE GROUNDBOX: PASS
+GATE PLAYER: PASS
+GATE PROCURE: PASS
+GATE PANEL: PASS
+PACECADENCE PASS     0.3 s
+STEADY20  PASS     0.1 s
+ATMOS     PASS     1.2 s
+ANIMALS   PASS     1.9 s
+REALREFS  PASS     2.0 s
+FADES     PASS     0.8 s
+QUADWIN   PASS     1.1 s
+ENGID     PASS     0.1 s
+GROUNDBOX PASS     0.2 s
+PLAYER    PASS     0.4 s
+PROCURE   PASS   105.7 s
+PANEL     PASS     1.1 s
+== line 18 start 15:41:09: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WORKSHOP,BENCHREPORT
+   line 18 exit 0 15:41:09
+GATE WORKSHOP: PASS
+GATE BENCHREPORT: PASS
+WORKSHOP  PASS     0.1 s
+BENCHREPORT PASS     0.1 s
+== line 19 start 15:41:09: for n in 129 58 18 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 19 exit 0 16:03:28
+## DERIVED list:129
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:58
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:18
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:26
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30f-W4, 16:03:28)
+ROCKMAP PASS       1 PASS;
+IDLELAYOUT PASS       1 PASS;
+SIMWORKER-EDGES PASS       1 PASS;
+WS109 PASS       1 PASS;
+ALTIPORT FAIL       1 FAIL (4);
+RADIALDIV PASS       1 PASS;
+POSEHIDDEN PASS       1 PASS;
+ULTRALIGHT PASS       1 PASS;
+FLEX PASS       1 PASS;
+DMGHULL PASS       1 PASS;
+DMGWRECK PASS       1 PASS;
+DMGFLOATTO PASS       1 PASS;
+SIMWORKER-FLOAT PASS       1 PASS;
+WATERTANK PASS       1 PASS;
+TREEHIT PASS       1 PASS;
+SHEDSHADOW PASS       1 PASS;
+COOKRETRY PASS       1 PASS;
+DESIGNCHECK FAIL       1 FAIL;
+SPECFIX PASS       1 PASS;
+HYDROTRIM PASS       1 PASS;
+LIVERYSET PASS       1 PASS;
+DASH PASS       1 PASS;
+SIMWORKER PASS       1 PASS;
+METKIT PASS       1 PASS;
+WATERRAMP PASS       1 PASS;
+FETCHQUIET PASS       1 PASS;
+WEIGHT PASS       1 PASS;
+CERTGATES PASS       1 PASS;
+CITYCOOK PASS       1 PASS;
+HONEST PASS       1 PASS;
+GRASSSIDES PASS       1 PASS;
+ZONES PASS       1 PASS;
+MISSIONS PASS       1 PASS;
+WINGSTRUCT PASS       1 PASS;
+BLDLIGHT PASS       1 PASS;
+LIVERYSTICKERS PASS       1 PASS;
+PROCURE PASS       1 PASS;
+REALREFS PASS       1 PASS;
+ANIMALS PASS       1 PASS;
+ATMOS PASS       1 PASS;
+QUADWIN PASS       1 PASS;
+FADES PASS       1 PASS;
+PANEL PASS       1 PASS;
+PLAYER PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+GROUNDBOX PASS       1 PASS;
+ENGID PASS       1 PASS;
+STEADY20 PASS       1 PASS;
+WORKSHOP PASS       1 PASS;
+BENCHREPORT PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:129 PASS
+list:58 PASS
+list:18 PASS
+list:26 PASS
+REDS C30F W 4 DONE 16:03:28: PASS 48 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

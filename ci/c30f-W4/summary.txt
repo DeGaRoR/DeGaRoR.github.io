@@ -1,2 +1,58 @@
-RUNNING c30f-W4 on WORKER-4, 15:41Z; run.sh's summary so far is ci/c30f-W4/out-c30f-4/summary.txt; its last line:
-== line 19 start 15:41:09: for n in 129 58 18 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+run.sh exit 0; its per-gate rows word for word (whole summary: ci/c30f-W4/out-c30f-4/summary.txt):
+== per gate (c30f-W4, 16:03:28)
+ROCKMAP PASS       1 PASS;
+IDLELAYOUT PASS       1 PASS;
+SIMWORKER-EDGES PASS       1 PASS;
+WS109 PASS       1 PASS;
+ALTIPORT FAIL       1 FAIL (4);
+RADIALDIV PASS       1 PASS;
+POSEHIDDEN PASS       1 PASS;
+ULTRALIGHT PASS       1 PASS;
+FLEX PASS       1 PASS;
+DMGHULL PASS       1 PASS;
+DMGWRECK PASS       1 PASS;
+DMGFLOATTO PASS       1 PASS;
+SIMWORKER-FLOAT PASS       1 PASS;
+WATERTANK PASS       1 PASS;
+TREEHIT PASS       1 PASS;
+SHEDSHADOW PASS       1 PASS;
+COOKRETRY PASS       1 PASS;
+DESIGNCHECK FAIL       1 FAIL;
+SPECFIX PASS       1 PASS;
+HYDROTRIM PASS       1 PASS;
+LIVERYSET PASS       1 PASS;
+DASH PASS       1 PASS;
+SIMWORKER PASS       1 PASS;
+METKIT PASS       1 PASS;
+WATERRAMP PASS       1 PASS;
+FETCHQUIET PASS       1 PASS;
+WEIGHT PASS       1 PASS;
+CERTGATES PASS       1 PASS;
+CITYCOOK PASS       1 PASS;
+HONEST PASS       1 PASS;
+GRASSSIDES PASS       1 PASS;
+ZONES PASS       1 PASS;
+MISSIONS PASS       1 PASS;
+WINGSTRUCT PASS       1 PASS;
+BLDLIGHT PASS       1 PASS;
+LIVERYSTICKERS PASS       1 PASS;
+PROCURE PASS       1 PASS;
+REALREFS PASS       1 PASS;
+ANIMALS PASS       1 PASS;
+ATMOS PASS       1 PASS;
+QUADWIN PASS       1 PASS;
+FADES PASS       1 PASS;
+PANEL PASS       1 PASS;
+PLAYER PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+GROUNDBOX PASS       1 PASS;
+ENGID PASS       1 PASS;
+STEADY20 PASS       1 PASS;
+WORKSHOP PASS       1 PASS;
+BENCHREPORT PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:129 PASS
+list:58 PASS
+list:18 PASS
+list:26 PASS
+REDS C30F W 4 DONE 16:03:28: PASS 48 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
