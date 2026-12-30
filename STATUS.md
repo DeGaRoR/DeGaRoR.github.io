@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T08:45:05Z
+2026-12-30T08:45:45Z
 RUNNING: idle
-QUEUE PLACES: 1 c30tv-W4 RUNNING since 06:16Z (A0 REDS, the count, 9fa6d83302, 51 gates + 7 DERIVED, ~3.9 h, alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-mw4-d DONE 17:44Z (A0 REDS, tonight's test tree, deadline 18:05Z): DONE ALL PASS (COMMITHYGIENE, build, CABIN, SWAY, STAGES, PREMISES, PARKED, TURNPAD) (557e550bfb)
 deform-perfrest-b2 DONE 19:03Z (A0 REDS, Deform; rerun from its start after mw4-d): DONE ALL PASS (COMMITHYGIENE, build, SIMWORKER-EDGES 1777 s, -PAGE, -PLACE, -FLOAT) (59b2cecb5a)
 deform-quietcut DONE 19:19Z (A0 REDS, Deform): DONE; builds 0/0, quietcut rc 0, 12 rows (ea597ee863)
 drawcensus-1 DONE 19:27Z (A0 REDS, top priority): CHECK 0; live exit 0 DRAWCENSUS_OK; tree1 and tree1-nomirror exit 1 (3959b95e17 not on origin)
@@ -56,3 +55,4 @@ stepcost-7 STOPPED 04:20Z (A0 REDS): door PILOTSTEP PASS (740 s); SHOW A 20000 P
 cr4-WN DONE 05:06Z (A0 REDS, TV3): COMMITHYGIENE PASS, COVERBLOCKS PASS (699 s): PASS 2 / FAIL 0 / NO VERDICT 0 (8181e6d874)
 sm5-WN DONE 05:27Z (A0 REDS, TV3 step 5): COMMITHYGIENE, COVERBLOCKS, COVER, LAWN, COVERBOOT all PASS: PASS 5 / FAIL 0 / NO VERDICT 0 (58ab242012)
 smr-WN DONE 06:01Z (A0 REDS, TV3 final tip): STRIPINC, PAVEXACT, COMPSTEPS, PAVEMENT all PASS, jobs=1: PASS 4 / FAIL 0 / NO VERDICT 0; no OOM, no kill line in dmesg (2f6bf7355a)
+c30tv-W4 DONE 08:44Z (A0 REDS, the count, 9fa6d83302): PASS 49 / FAIL 2 (UNIFY 1 row, DMGTYRE 3 rows) / NO VERDICT 0; DERIVED 7/7 PASS; note: WORKER-10 runs the same job onto the same branch since 08:19Z (root folder out-c30tv-4/); merged, no clash (2a53161cd6)
