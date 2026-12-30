@@ -869,9 +869,9 @@ function makeSimHost(CORE, init, keptWorld) {
       if (H.hand) writeHand(H.hand);
       // WS-291 (RUDDER ASSIST): the foot the hand has not got, added to its rudder (39d_rudder_assist.js) - never under the AP
       // box, never at OFF (the hand's packet then carries 'off' or nothing: today's step to the bit)
-      if (H.hand && (H.hand.ra === 'light' || H.hand.ra === 'full') && !(ap.box && ap.box.on) && CORE.makeRudderAssist) {
+      if (H.hand && (H.hand.ra === 'dir' || H.hand.ra === 'pos') && !(ap.box && ap.box.on) && CORE.makeRudderAssist) {
         if (!H.ra) H.ra = CORE.makeRudderAssist(sim, def, world);
-        H.ra.step(dt, sim.ctl, H.hand.ped, H.hand.ra);
+        H.ra.step(dt, sim.ctl, H.hand.ped, H.hand.ra, H.hand.rs);
       }
       if (ap.box && ap.box.on) ap.update(dt); else ap.t += dt;
       manualEnding(dt);

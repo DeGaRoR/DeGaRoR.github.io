@@ -11410,9 +11410,9 @@
       // WS-291 (RUDDER ASSIST): the foot the hand has not got (39d_rudder_assist.js), as the worker's step adds it (sim_host.js
       // H.step) - never under the AP box, never at OFF; its memory is the flight's and the hand's (a new sim, pilot or hand: fresh)
       const raL = typeof INP.rudderAssist === 'function' ? INP.rudderAssist() : 'off';
-      if ((raL === 'light' || raL === 'full') && !(ap.box && ap.box.on) && typeof makeRudderAssist === 'function') {
+      if ((raL === 'dir' || raL === 'pos') && !(ap.box && ap.box.on) && typeof makeRudderAssist === 'function') {
         if (!raInline || raInline.sim !== sim || raInline.ap !== ap) raInline = { sim, ap, ra: makeRudderAssist(sim, def, world) };
-        raInline.ra.step(dt, sim.ctl, INP.pedal(), raL);
+        raInline.ra.step(dt, sim.ctl, INP.pedal(), raL, INP.rudderStrength() / 100);
       }
       // G202.1: the AP box flies the axes it holds over your hand; the rest
       // of the pilot stays out of it
@@ -11693,9 +11693,9 @@
     if (on) { INP.seed(sim.ctl, { air: sim.wheelsOnGround() === 0, takeover: by === 'takeover' }); stillT = 0; if (INP.syncSwitchesLater) INP.syncSwitchesLater(); }   // HOTAS-3: the switches where they stand
     // WS-291 (RUDDER ASSIST): THE AUTOMATIC LIGHT IS SAID ONCE (A0 30 Dec: the user's OK of 26 Dec, "said once, changeable") - the
     // first hand-flown flight with the level on Auto and no rudder pedals found; the Controls sheet changes it
-    if (on && typeof INP.rudderAssist === 'function' && (INP.opt('rudderAssist') || 'auto') === 'auto' && INP.rudderAssist() === 'light' && prefGet('flydiy.raSaid', '0') !== '1') {
+    if (on && typeof INP.rudderAssist === 'function' && (INP.opt('rudderAssist') || 'auto') === 'auto' && INP.rudderAssist() === 'dir' && prefGet('flydiy.raSaid', '0') !== '1') {
       prefSet('flydiy.raSaid', '1');
-      apWhyPush({ kind: 'assist', head: 'Rudder assist: Light, no pedals found', line: 'Change it in Controls' });
+      apWhyPush({ kind: 'assist', head: 'Rudder assist: direction, ' + INP.rudderStrength() + ' %. No pedals found.', line: 'Change it in Controls.' });
     }
     else {
       sim.ctl.brakeD = 0; sim.ctl.wr = null;
@@ -20885,12 +20885,12 @@
     // WS-291: THE RUDDER ASSIST'S CHIP beside the trim - by hand with the assist on: RUD A and its level, dim while the
     // player's own foot works (the pedal moving or past half: the assist stands back, 39d_rudder_assist.js)
     if (E.ra) {
-      const raL = !ap && INP && typeof INP.rudderAssist === 'function' ? INP.rudderAssist() : 'off', raOn = raL === 'light' || raL === 'full';
+      const raL = !ap && INP && typeof INP.rudderAssist === 'function' ? INP.rudderAssist() : 'off', raOn = raL === 'dir' || raL === 'pos';
       if (E.ra.hidden === raOn) E.ra.hidden = !raOn;
       if (raOn) {
         const pd = INP.pedal(), busy = Math.abs(pd) >= 0.5 || Math.abs(pd - (CS.raPd ?? pd)) > 0.05;
         CS.raPd = pd;
-        txt('ra', E.ra, 'RUD A ' + (raL === 'full' ? 'FULL' : 'LIGHT'));
+        txt('ra', E.ra, 'RUD A ' + (raL === 'pos' ? 'DIR+POS ' : 'DIR ') + INP.rudderStrength() + '%');
         const op = busy ? '0.45' : '1';
         if (K.raOp !== op) { K.raOp = op; E.ra.style.opacity = op; }
       }

@@ -182,19 +182,28 @@
     w.appendChild(el('span', null, 'brake steer: the brake key with the rudder held brakes the inside main more (full pedal: that main alone)'));
     return w;
   }
-  // WS-291 (RUDDER ASSIST): Off / Light / Full, and Auto (the default: Light without rudder pedals, Off with them)
+  // WS-291 (RUDDER ASSIST, the user 30 Dec): the mode - Auto (the default: Direction without rudder pedals, Off with them),
+  // Off, Direction (the runway's direction), Direction and position (back to the middle too) - and the strength, 10 to 100 %
+  // in steps of 10 (what the assist adds; 100 % the autopilot's own feet), greyed while the assist is off
   function raRow() {
     if (typeof inp.rudderAssist !== 'function') return null;
-    const w = el('div', 'opt'), set = inp.opt('rudderAssist'), now = inp.rudderAssist();
+    const w = el('div', 'opt'), set = inp.opt('rudderAssist') || 'auto', now = inp.rudderAssist(), pc = inp.rudderStrength();
     w.appendChild(el('span', null, 'rudder assist: '));
-    for (const [v, lab] of [['auto', 'Auto'], ['off', 'Off'], ['light', 'Light'], ['full', 'Full']]) {
-      const b = el('button', 'chip' + ((set || 'auto') === v ? ' on' : ''), lab); b.type = 'button';
-      if ((set || 'auto') === v && b.style) b.style.fontWeight = '700';
+    for (const [v, lab] of [['auto', 'Auto'], ['off', 'Off'], ['dir', 'Direction'], ['pos', 'Direction and position']]) {
+      const b = el('button', 'chip' + (set === v ? ' on' : ''), lab); b.type = 'button';
+      if (set === v && b.style) b.style.fontWeight = '700';
       b.onclick = () => { inp.setOpt('rudderAssist', v); renderRows(); };
       w.appendChild(b);
     }
-    w.appendChild(el('span', null, '  ' + ((set || 'auto') === 'auto' ? '(now ' + now + (inp.pedalsFound() ? ': pedals found' : ': no rudder pedals found') + ') ' : '') +
-      'a foot on the rudder for stick-and-throttle flying: it keeps the take-off run and the landing roll straight; your own pedal always wins'));
+    const sl = el('input', null); sl.type = 'range'; sl.min = '10'; sl.max = '100'; sl.step = '10'; sl.value = String(pc);
+    sl.disabled = now === 'off';
+    const lv = el('span', null, ' strength ' + pc + ' %');
+    sl.oninput = () => { lv.textContent = ' strength ' + sl.value + ' %'; };
+    sl.onchange = () => { inp.setOpt('rudderStrength', +sl.value); sl.blur(); };
+    w.appendChild(sl); w.appendChild(lv);
+    const word = now === 'off' ? 'off' : now === 'pos' ? 'direction and position' : 'direction';
+    w.appendChild(el('span', null, '  ' + (set === 'auto' ? '(now ' + word + (inp.pedalsFound() ? ': pedals found' : ': no rudder pedals found') + ') ' : '') +
+      'a foot on the rudder for stick-and-throttle flying: it holds the runway\'s direction on the take-off run and the landing roll (and, with position, brings you back to the middle); your own pedal always wins'));
     return w;
   }
   // SEA-OFF (SEAPLANES-LAND 8 Nov): an action marked `lab` (the gear handle) is listed only while the lab switch is on

@@ -289,10 +289,12 @@
   // 0.13-0.27 s) - the hand wrote the stick straight onto the surface at full authority, no curve. NO surface rate limit
   // (a lag is what a pilot-induced oscillation feeds on). A pad axis with its own binding expo (the HOTAS preset) is
   // curved there and not again here
-  // WS-291 (RUDDER ASSIST): rudderAssist 'auto' | 'off' | 'light' | 'full' - 'auto' (the user's OK of 26 Dec): LIGHT when no
-  // rudder pedals are bound to the yaw, OFF with them (rudderAssist() below resolves it; the Controls sheet changes it)
-  const OPTS = { brakeSteer: false, rudderAssist: 'auto' };
-  const RA_LEVELS = ['off', 'light', 'full'];
+  // WS-291 (RUDDER ASSIST, the user 30 Dec: "direction only, or direction and position, and then the percentage of assist"):
+  // rudderAssist 'auto' | 'off' | 'dir' (Direction: the runway's direction) | 'pos' (Direction and position: back to the
+  // middle too) and rudderStrength 10..100 % in steps of 10 - 'auto' (the user's OK of 26 Dec): Direction when no rudder
+  // pedals are bound to the yaw, Off with them; the strength 50 % until changed (rudderAssist() / rudderStrength() below)
+  const OPTS = { brakeSteer: false, rudderAssist: 'auto', rudderStrength: 50 };
+  const RA_LEVELS = ['off', 'dir', 'pos'];
   // a device that is a set of rudder pedals, by its name (Thrustmaster TFRP / TPR, Logitech / Saitek, MFG Crosswind, CH, VKB...)
   const RA_PEDALS = /pedal|rudder|\bTPR\b|\bTFRP\b|crosswind|\bMFG\b/i;
   // HOTAS-3 (the user 2 Dec: "stick feel is useless, all controls go through a curve" - "every control comes with a
@@ -1179,7 +1181,8 @@
       // WS-291: the pedal alone in ctl units (dr > 0 nose left; no trim), and the assist's level ('auto' resolved)
       pedal: () => clamp(fin(S.yaw.out, 0) * BY_ID.yaw.scale, -1, 1),
       pedalsFound,
-      rudderAssist: () => { const v = profile.opts && profile.opts.rudderAssist; return RA_LEVELS.includes(v) ? v : (pedalsFound() ? 'off' : 'light'); },
+      rudderAssist: () => { const v = profile.opts && profile.opts.rudderAssist; return RA_LEVELS.includes(v) ? v : (pedalsFound() ? 'off' : 'dir'); },
+      rudderStrength: () => { const v = profile.opts ? +profile.opts.rudderStrength : 50; return Math.max(10, Math.min(100, Math.round((Number.isFinite(v) ? v : 50) / 10) * 10)); },
       // HOTAS-2: an action's value (a held button's ramp, an axis' out) - no allocation, read every frame by the head;
       // liveAx: an axis's value while a device owns it (it moved, or it holds it), else null (the dimmers' axes)
       val: id => (S[id] ? fin(S[id].out, 0) : 0),

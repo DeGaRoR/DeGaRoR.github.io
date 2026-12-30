@@ -13,8 +13,8 @@
 //   THE RUNWAY'S DIRECTION (the user, 30 Dec 20:1x: "It should hold the direction of the runway"): standing on a strip
 //   (38b flightWhere: 'runway') with the nose within RA_RWY_DEG of either of its directions, the line is the strip's
 //   direction nearer the nose - a crooked line-up straightened on the roll, the target turned from the nose onto the
-//   strip at RA_STRAIGHT (no jerk at throttle-up); the same after a landing. FULL also brings the wheels slowly back to
-//   the middle (the aim RA_LOOK ahead on the centreline, the autopilot's own track-hold shape); LIGHT holds the direction
+//   strip at RA_STRAIGHT (no jerk at throttle-up); the same after a landing. 'pos' also brings the wheels slowly back to
+//   the middle (the aim RA_LOOK ahead on the centreline, the autopilot's own track-hold shape); 'dir' holds the direction
 //   only. (Every strip on record is straight - a record with a bend has no field for it yet - so its one direction.)
 //   NO STRIP UNDER IT (the water, a field, a road): the heading at throttle-up, the track at the touch.
 // A taxi under RA_THR_ROLL only DAMPS (the yaw rate to zero, the player steers the turns). The air: nothing yet (piece 2) -
@@ -27,12 +27,13 @@
 // more than RA_RWY_DEG off the strip (aimed off it on purpose) it lets go: the run is only damped. Off a strip: the heading
 // the player left the nose on.
 //
-// LEVELS: 'off' (not called), 'light' (the share at RA_K.light: the loop's gains halved, its integral still trims to zero
-// error; no toe brake, no return to the middle), 'full' (the whole share; the toe brake past the rudder's stop,
-// groundSteer's own rule, under power; the wheels back to the middle). Signs as 39b: dr > 0 nose left; brakeD > 0 yaws as
-// dr > 0 does.
+// THE MODE AND THE STRENGTH (the user, 30 Dec 20:1x: "direction only, or direction and position, and then the percentage
+// of assist"): mode 'off' (not called) | 'dir' (Direction: the runway's direction) | 'pos' (Direction and position: back to
+// the middle as well, and the toe brake past the rudder's stop - groundSteer's own rule, under power); strength 0.1..1
+// scales what the assist adds (1 = the autopilot's own feet; less: the loop's gains scaled, its integral still trims to
+// zero error). Signs as 39b: dr > 0 nose left; brakeD > 0 yaws as dr > 0 does.
 // ============================================================
-const RA_K = { light: 0.5, full: 1.0 };
+const RA_MODES = ['dir', 'pos'];   // 'off' is no call at all
 const RA_THR_ROLL = 0.3;     // the throttle past which a ground run is a take-off run (the autopilot's own steer integral: 39b c.thr > 0.3)
 const RA_VTAXI = 3.0;        // m/s: a landing roll is over (a walk: the player taxis)
 const RA_FADE_OUT = 0.3;     // s: the share to 0 while the pedal moves
@@ -94,10 +95,10 @@ function makeRudderAssist(sim, def, world) {
   };
 
   // one step, after the hand wrote ctl (dr = pedal + trim, brake, brakeD, thr, da): `ped` the pedal alone (ctl units, the
-  // trim not in it), `level` 'off' | 'light' | 'full'. Returns the share added to ctl.dr
-  R.step = (dt, ctl, ped, level) => {
-    const k = RA_K[level];
-    if (!k) { R.share = 0; R.brakeD = 0; return 0; }
+  // trim not in it), `mode` 'off' | 'dir' | 'pos', `strength` 0.1..1 (absent: 1). Returns the share added to ctl.dr
+  R.step = (dt, ctl, ped, mode, strength) => {
+    if (!RA_MODES.includes(mode)) { R.share = 0; R.brakeD = 0; return 0; }
+    const k = Math.max(0.1, Math.min(1, Number.isFinite(strength) ? strength : 1)), pos = mode === 'pos';
     t += dt;
     const [xA, yU, zR] = sim.axes();
     const vcg = sim.cgVel(), cg = sim.cgPos(), o = sim.out || {}, onG = sim.wheelsOnGround();
@@ -142,7 +143,7 @@ function makeRudderAssist(sim, def, world) {
       R.hT = wrap(R.hT + clamp(wrap(R.hGoal - R.hT), -RA_STRAIGHT * dt, RA_STRAIGHT * dt));
     }
     let tgtH = line ? R.hT : 0;
-    if (line && R.rw && level === 'full') {
+    if (line && R.rw && pos) {
       const rx = cg[0] - R.rw.x, rz = cg[2] - R.rw.z, lat = -rx * R.rw.dz + rz * R.rw.dx;   // + left of the strip's middle
       tgtH = wrap(tgtH + clamp(Math.atan2(-lat, RA_LOOK), -RA_LOOK_MAX, RA_LOOK_MAX));
     }
@@ -167,7 +168,7 @@ function makeRudderAssist(sim, def, world) {
     const tau = busy ? RA_FADE_OUT : (onG === 0 ? RA_FADE_AIR : RA_FADE_IN);
     R.fade += clamp(fT - R.fade, -dt / tau, dt / tau);
     R.share = k * R.fade * R.law;
-    R.brakeD = level === 'full' ? R.fade * R.lawBD : 0;
+    R.brakeD = pos ? k * R.fade * R.lawBD : 0;
     ctl.dr = clamp((ctl.dr || 0) + R.share, -1, 1);
     if (R.brakeD) ctl.brakeD = clamp((ctl.brakeD || 0) + R.brakeD, -1, 1);
     return R.share;
