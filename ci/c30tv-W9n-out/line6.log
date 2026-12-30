@@ -1,0 +1,34 @@
+=== ARMLOAD ===
+ok   C172R (a) {sink:4.5,fwd:21.84246987012844,gap:0.02}: impact y241 b0, after 30 s y241 b0; every member new dc831a75a69b8bed / old dc831a75a69b8bed, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.77 / old 10.63, one run each; the mutant differs)
+  ok   C172R (b) {sink:7,fwd:18,gap:0.02}: impact y5214 b6, after 30 s y5214 b6; every member new c0e57d12aba90f66 / old c0e57d12aba90f66, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 3.56 / old 8.73, one run each; the mutant differs)
+  ok   C172R (c) {sink:7,fwd:0,gap:0.02}: impact y4782 b6, after 30 s y4782 b6; every member new 89e1805464aeb00b / old 89e1805464aeb00b, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 3.53 / old 8.49, one run each; the mutant differs)
+  ok   Cub (a) {sink:4.25,fwd:14.375656672173617,gap:0.02}: impact y48 b0, after 30 s y48 b0; every member new 8f77485e7bc19b45 / old 8f77485e7bc19b45, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 2.09 / old 4.44, one run each; the mutant differs)
+  ok   Cub (b) {sink:7,fwd:18,gap:0.02}: impact y1748 b17, after 30 s y1748 b17; every member new 0f6ed16f1d834268 / old 0f6ed16f1d834268, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 1.56 / old 3.73, one run each; the mutant differs)
+  ok   Cub (c) {sink:0,fwd:0,gap:1.5}: impact y1453 b16, after 30 s y1453 b16; every member new a2393944fbf94514 / old a2393944fbf94514, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 1.56 / old 3.84, one run each; the mutant differs)
+  ok   DC-3 (a) {sink:4.25,fwd:30.68511958589777,gap:0.02}: impact y0 b0, after 30 s y0 b0; every member new 266579224256c39e / old 266579224256c39e, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 0 of 1800; ms a step new 3.94 / old 3.89, one run each; the mutant the same)
+  ok   DC-3 (b) {sink:7,fwd:18,gap:0.02}: impact y9011 b33, after 30 s y9011 b33; every member new a1183c098106749f / old a1183c098106749f, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 3.64 / old 9.09, one run each; the mutant differs)
+  ok   DC-3 (c) {sink:7,fwd:0,gap:0.02}: impact y11363 b6, after 30 s y11363 b6; every member new d7d045610b5a7011 / old d7d045610b5a7011, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.30 / old 10.05, one run each; the mutant differs)
+  ok   the rule bites: at most a tenth of the old rule's armed frames after the impact in 2 of the 2 cases that yielded and broke nothing
+  ok   never more armed frames than the old rule: 0 of 9 cases arm more
+  ok   the cases that broke: fewer armed frames than the old rule in 6 of 6 (at least half)
+  ok   the load pass holds it: with the arm fraction at 2 the members leave the old rule's in 8 of 9 cases
+  ok   armFrame: a yield or a dent arms every frame only under params.armOld
+  ok   the scrape arms while the node slides or closes on the ground
+  (ms a step after the impact, new / old: C172R a 4.77/10.63, C172R b 3.56/8.73, C172R c 3.53/8.49, Cub a 2.09/4.44, Cub b 1.56/3.73, Cub c 1.56/3.84, DC-3 a 3.94/3.89, DC-3 b 3.64/9.09, DC-3 c 4.30/10.05)
+(359.8 s)
+GATE ARMLOAD: PASS
+
+──────── summary ────────
+ARMLOAD   PASS   360.0 s
+total            360.0 s
+
+BATTERY: PASS

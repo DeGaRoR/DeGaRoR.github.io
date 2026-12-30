@@ -16,3 +16,7 @@ NOSELEG   PASS  1261.7 s
    line 5 exit 0 01:56:27
 GATE SIMWORKER-PAGE: PASS
 SIMWORKER-PAGE PASS   889.8 s
+== line 6 start 01:56:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARMLOAD
+   line 6 exit 0 02:02:29
+GATE ARMLOAD: PASS
+ARMLOAD   PASS   360.0 s
