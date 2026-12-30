@@ -18,3 +18,7 @@ TESTFIELD PASS   104.9 s
 GATE SHEETWORKER: PASS
 SHEETWORKER PASS    20.9 s
 == line 6 start 13:47:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCUFF
+   line 6 exit 0 13:48:35
+GATE DMGSCUFF: PASS
+DMGSCUFF  PASS    52.6 s
+== line 7 start 13:48:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WINCH
