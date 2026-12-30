@@ -23,7 +23,7 @@ const SRC = (process.argv.find(a => a.startsWith('--src=')) || '').slice(6) || p
 if (process.argv.includes('--selftest')) {
   const app = fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8');
   const B = [
-    ['the cabin not last (no prefix to draw)', s => s.replace('if (inside(o)) G.cab.push(o); else G.list.push(o);', 'G.list.push(o);')],
+    ['the cabin not last (no prefix to draw)', s => s.replace('if (inside(o)) (wr ? G.cabWr : G.cab).push(o); else (wr ? G.wr : G.list).push(o);', '(wr ? G.wr : G.list).push(o);')],   // (the B4 x B3 line since the drawcut merge, 28 Dec)
     ['only the live objects themselves, not what is under them', s => s.replace('for (let q = o; q && q !== grp; q = q.parent) if (live.has(q)) return true; return false;', 'return live.has(o);')],
     ['the dial ignored', s => s.replace('const live = (!shadowCabinFoldOff() && mdl.cabinFar && mdl.cabinFar.live)', 'const live = (mdl.cabinFar && mdl.cabinFar.live)')],
     ['the prefix one member short', s => s.replace('if (b < G.nOut) ioOut = io; else vCab += n;', 'if (b < G.nOut - 1) ioOut = io; else vCab += n;')],
