@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-30T11:00:14Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-30T13:26:24Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 11:00Z tsl5ta PASS (road 74.6->34.9); tsl5tb FAIL (road 79.3->40.1, 0.45 ms over half); both alone, back to back; FREE
-- queue: (empty)
+- running job: c30f-W7 HERE (alone, ~4 h)
+- last progress: 13:26Z c30f-W7 STARTED (the Brutus-5 full count; none of its 58 gates is in box_c30f.txt)
+- queue: c30f-W7 (THE BRUTUS-5 FULL COUNT on cand-4 572b586bf7; 17e8389824; 58 gates + DERIVED 6; ~4 h; ALONE): RUNNING HERE since 13:26Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
