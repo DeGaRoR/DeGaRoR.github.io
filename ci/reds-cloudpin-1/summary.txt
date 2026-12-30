@@ -1,0 +1,2 @@
+reds-cloudpin-1 start 2026-12-30T22:18:21Z; nproc 4, node v22.24.0
+A: worktree /workspace/wt-cloudpin-A HEAD e7faf15733003d270e918d59c9cc1a7e53a397a7 (parent da78e1c307345784934b4c22e4148cd2ed1f371d)
