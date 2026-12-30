@@ -9,3 +9,7 @@ GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the
 GATE CABINFIRST: PASS
 CABINFIRST PASS  1343.1 s
 == line 4 start 00:04:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+   line 4 exit (not read: W8 held run.sh at this line's end for A0's mirw-W8, then ended it; the rows below are the log's own) 00:38:31
+GATE BOOTLIFT: PASS
+BOOTLIFT  PASS  2043.2 s
+== W8: PAUSED after line 4 at 00:38:31 for A0's mirw-W8 (World water, MIRROR WARM); resumes with START=5 in this tree
