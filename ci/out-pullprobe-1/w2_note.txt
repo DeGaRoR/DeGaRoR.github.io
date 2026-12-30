@@ -1,0 +1,1 @@
+-- WORKER-2: HEAD 36d3243aa6bf94d0dc169c39e52ecfb5e64dc290 checked; 19c27d9b65 an ancestor (checked); its ci/pullprobe-1/run.sh run as committed from the repo root of a fresh worktree, in a fresh env -i shell (node only)
