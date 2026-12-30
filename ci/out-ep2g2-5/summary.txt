@@ -45,3 +45,23 @@ PACE PASS       1 PASS;
 PACECADENCE PASS       1 PASS;
 REDS EP2G2 W 5 DONE 02:43:27: PASS 5 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
 WORKER-5: no gate killed or without a GATE line: no lone rerun
+
+== WORKER-5 02:44:08: EVENPRES's FAIL rows start at column 0, so run.sh's grep misses them. Word for word from the line logs (line 4 = the selftest, line 5 = the check straight, line 6 = the gate through run_gates):
+line4.log:FAIL 7. the trace: work 31 ms - 206 of 221 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+line4.log:FAIL 7. the trace: work 38 ms - 872 of 883 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+line4.log:GATE EVENPRES: FAIL (2)
+line4.log:## selftest exit 1
+line5.log:FAIL 2. work 20-38 ms: at most 1 refresh later than off, 9 of 1086 pictures of 30 ms or more later
+line5.log:FAIL 2. work 10-30 ms: at most 2 refresh later than off, 0 of 0 pictures of 30 ms or more later (none of 30 ms or more at this load: the first clause alone)
+line5.log:FAIL 2. work 20-34 ms: at most 1 refresh later than off, 45 of 614 pictures of 30 ms or more later
+line5.log:FAIL 7. the trace: work 31 ms - 206 of 221 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+line5.log:FAIL 7. the trace: work 38 ms - 872 of 883 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+line5.log:GATE EVENPRES: FAIL (5)
+line5.log:## verdict exit 1
+line6.log:FAIL 2. work 20-38 ms: at most 1 refresh later than off, 9 of 1086 pictures of 30 ms or more later
+line6.log:FAIL 2. work 10-30 ms: at most 2 refresh later than off, 0 of 0 pictures of 30 ms or more later (none of 30 ms or more at this load: the first clause alone)
+line6.log:FAIL 2. work 20-34 ms: at most 1 refresh later than off, 45 of 614 pictures of 30 ms or more later
+line6.log:FAIL 7. the trace: work 31 ms - 206 of 221 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+line6.log:FAIL 7. the trace: work 38 ms - 872 of 883 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+line6.log:GATE EVENPRES: FAIL (5)
+  COUNT by each gate's own GATE line: PASS 5 / FAIL 1 (EVENPRES) / NO VERDICT 0. HEAD ad743522cbd69ac3d5d287e4c0ffbd34d43a0a23; 11 lines as committed.
