@@ -22,3 +22,7 @@ NOSELEG   PASS  1784.6 s
 GATE SIMWORKER-PAGE: PASS
 SIMWORKER-PAGE PASS  1309.1 s
 == line 7 start 14:24:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+   line 7 exit 0 14:45:40
+GATE SIMWORKER-PLACE: PASS
+SIMWORKER-PLACE PASS  1261.4 s
+== line 8 start 14:45:40: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT
