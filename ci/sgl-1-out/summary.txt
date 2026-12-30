@@ -1,1 +1,7 @@
-RUNNING since 2026-12-30T07:21:55Z (WORKER-5)
+RUNNING sgl-1
+JOB sgl-1
+HEAD 699d9dc4755463b53e2248fd3a18dc1269595769
+node v22.23.5 nproc 4 start 2026-12-30T07:22:29Z
+== verdicts
+COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
