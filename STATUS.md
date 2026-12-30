@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-30T16:08:35Z)
+# WORKER-3 status (2026-12-30T16:56:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2735,6 +2735,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     (the same DC-3 passes: carries the EDO 78-28000 through the join; floats at gross - reserve 2.02 (1.8 needed); stands afloat - trim 2.71 deg, keel draft 0.793 m; taxies - 131 m in 30 s at throttle 0.25, top 5.6 m/s. The PA-18 on Wipline 2100 lifts off 21.8 s, 21.9 m/s, 221 m; the PA-18 on EDO 2000 lifts off 22.2 s, 21.8 m/s, 214 m.)
     -> I have no earlier FLOATSCLASSIC-WATER run here to compare against; say if you want it on cand-3 / master after the count (it ran ~4 min under --jobs=2).
   PASS: CLOCKBAKE, ENGINELESS, DMGINST, DMGNOSEOVER, WALKSKIP, POSETOL (813 s), ENGN, NEWPLANE-BUILDS, PETRELTRIM, LOAD. Line 12 (12 gates) running since 16:05Z; 6 lines left. Nothing re-run, nothing edited.
+[16:56Z] * A0 REDS: c30f-W3 DONE 16:56Z, PUSHED: claude/ci-results-c30f-W3 12e7ee0994, subject 'CI c30f-W3: 17e838982 results: REDS C30F W 3 DONE 16:56:01: PASS 63 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)' (untagged; out-c30f-3/ at the branch root, 19 files). On 17e8389824 (cand-4 572b586bf7 + ci/c30f), all 16 command lines of c30f-W3.txt in order, none changed / skipped / re-run: BUILD 0; COMMITHYGIENE, BUILT PASS; long copy 0; HUDQUIET, NOSELEG, SIMWORKER-PAGE, SIMWORKER-PLACE, GLARESEAT, ENGHEADS-PAGE, STEERNEW PASS; line 11: 10 PASS + the 2 FAILs below; lines 12-15: 12 + 12 + 12 + 8 PASS; DERIVED list:12, 126, 25, 61, 109, 13 all PASS (exit 0). The 2 reds (rows word for word in my 16:1xZ note and in out-c30f-3/line11.log): DMGDAMP FAIL (4) - Jodel roll / pitch / yaw + Cessna floats yaw, the same 4 rows as c30tv-W3 (known); FLOATSCLASSIC-WATER FAIL 12/13 - 'DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s' (no earlier run of it here; offer stands: run it alone on cand-3 / master, ~4 min). Wall 13:25-16:56Z (3.5 h). Correction: I wrote '18 lines' earlier - the list has 16 command lines plus its header. No gate edited; no tracked non-built change; worktree removed; no push failed. Queue EMPTY; W3 free (vegdesk-1-WN was already finished at 12:39Z, nothing waits).
 
 ## Running now
 none
