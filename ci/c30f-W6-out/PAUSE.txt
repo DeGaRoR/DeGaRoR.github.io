@@ -1,0 +1,3 @@
+NO PAUSE. A0 (30 Dec ~15:10Z) asked to slot treelight-3 BETWEEN two c30f lines (pause run.sh after the running line, resume with
+START=N+1). The line running then was line 12 (DERIVED), the list's LAST line, so there was no line after it to pause before:
+run.sh ran to its end untouched, and treelight-3 starts after it (claude/ci-results-treelight-3-WN). No START= resume was needed.
