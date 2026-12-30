@@ -1,0 +1,12 @@
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+SELFTEST: the model's proof alone - row 7 (the model held to Perf's trace) on today's code, and its negative
+PASS 7. the trace: work 18 ms - 1768 of 1768 pictures shown after 2 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 22 ms - 1768 of 1768 pictures shown after 2 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 26 ms - 1768 of 1768 pictures shown after 2 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 32.5 ms - 219 of 219 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 34 ms - 95 of 95 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 38 ms - 872 of 872 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 42 ms - 883 of 883 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 5. NEGATIVE for row 7 (the screen's tail set to 0: nothing between the script's end and the screen): row 7 goes red
+GATE EVENPRES: PASS
+## selftest exit 0
