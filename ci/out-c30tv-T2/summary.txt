@@ -21,3 +21,4 @@ AUDIOENG PASS       1 PASS;
 ROLLANIM PASS       1 32 archetypes, the club shed; the eye planned in the works and field sheds too;      1 PASS;
 HYDRO PASS       1 PASS;
 REDS C30TV W T2 DONE 06:28:36: PASS 3 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun

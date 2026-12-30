@@ -1,5 +1,5 @@
 JOB c30tv-T2 (* A0 REDS: c30tv-WT2, AUDIOENG ROLLANIM HYDRO timed, one at a time; after wp4-WT (A0), list ci/c30tv/c30tv-WT2.txt run EXACTLY as committed); out claude/ci-results-c30tv-WT2, ci/out-c30tv-T2/ (the folder out-c30tv-T2 as the job names it: summary.txt + line*.log; nothing built is pushed)
-start 2026-12-30T06:24:28Z; RUNNING
+start 2026-12-30T06:24:28Z; end 2026-12-30T06:28:56Z
 the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/c30tv-9x fetched by name; fresh detached worktree at cc9d827a8f4fbaae02c0501e266ce52813b0795c, HEAD cc9d827a8f4fbaae02c0501e266ce52813b0795c; from its root: bash ci/c30tv/run.sh T2 $PWD/out-c30tv-T2 (its line 1 builds the sources; never committed; the list unedited, no line skipped)
 afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
