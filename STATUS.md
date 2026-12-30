@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-30T03:47:40Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-30T03:59:04Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: c30tv-W7 HERE (resumed at START=8)
-- last progress: 03:47Z stepcost-6b PUSHED: PILOTSTEP FAIL 5/5/3 (fill 20000/60000/0); c30tv-W7 resumed at START=8
-- queue: c30tv-W7 (9fa6d83302): RESUMED HERE at START=8 since 03:47Z (line 8 = DERIVED list:56, list:53; then the per-gate table)
+- running job: nothing
+- last progress: 03:59Z c30tv-W7 DONE: PASS 20 / FAIL 1 (MISSIONFEAS) / NO VERDICT 1 (CONTACT threw 'o is not defined' in _patch_law nearRunway); DERIVED 2/2; FREE
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -232,6 +232,7 @@
 - aas-W7 (59fd7e1588): DROPPED unstarted, replaced by aas2-W7 (REDS' correction)
 - stepcost-6 (* A0 REDS, Pilot WS-858; 5c174566e9; 02:35-02:55Z 30 Dec): STOPPED for 6b (replaced by its owner) during SHOW 20000; checks + build exit 0; out 59132635e
 - stepcost-6b (* A0 REDS, Pilot WS-858; 3cf6c6f177; 02:57-03:47Z 30 Dec): DONE all SHOWs exit 1, PILOTSTEP FAIL 5/5/3; out a4f6c0e31
+- c30tv-W7 (* A0 REDS, A0 30 Dec TV2b catch-up; 9fa6d83302; 01:59-02:34Z + line 8 rerun 03:47-03:58Z): DONE PASS 20 / FAIL 1 MISSIONFEAS / NO VERDICT 1 CONTACT (threw: o is not defined); DERIVED 2/2; out 3ddce80f4
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
