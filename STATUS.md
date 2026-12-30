@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-30T20:08:59Z)
+# WORKER-3 status (2026-12-30T20:24:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2850,6 +2850,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     ok   sheet 35  pine_lampi.glb|bark04_0 / rungs (layer 34, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.077 [limit 0.02]
     ok   sheet 36  pine_lampi.glb|bark04_0 / snag (layer 35, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.016 [limit 0.02]
   Notes: (1) the separation is wide on the rungs sheets (0.106-0.275 wrong vs <= 0.0038 right) but a few broken sheets sit near the limit: cedar snag 0.0204, fir snag 0.0263, pine_evolveduk rungs 0.0264, pine_lampi rungs 0.0311; and 18 broken-at-1.5 sheets read <= 0.0135 (mostly snags and dead trees, small subjects that still fit their shifted cell). So the measure is a per-run verdict (any sheet over 0.02), not a per-sheet one. (2) two false starts of mine, dropped and rerun, nothing read: Chrome as root needed --no-sandbox; my settle called FLIGHT_PROBE.scene(), absent here (now the TREESHEETS way, from craft()'s top). (3) border.js is in the scratch folder and on the results branch only, never in the repo's tree. No gate edited; worktrees removed. Queue EMPTY; W3 free.
+[20:24Z] * A0 REDS: precise-ab STARTED 20:23Z ALONE (ws894-border was already DONE 20:08Z, pushed 0c976a11cf). Runs in order, a fresh detached tree each, NO build, HEAD checked: 1 = cd3d1f5c6d (claude/ci-input-b5-final2, = cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5), 2 = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (live), 3 = cd3d1f5c6d, 4 = 4d5ce1961a; each: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=PRECISE (its plane_shot.js takes playwright's Chromium 158, --no-sandbox on linux). Out claude/ci-results-precise-ab after each run: the GATE line, every FAIL row, wall time, every 'WS-554 E' row word for word. Run 1 under way.
 
 ## Running now
 none
