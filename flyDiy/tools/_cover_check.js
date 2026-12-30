@@ -297,7 +297,7 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
     // (VEG-FAR: full's reach 90 -> 100, the user's pick of 20 Dec, live)
     const DN = M.ctx.COVER_RING.DENSITY, bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = M.ctx.COVER_RING.KINDS(r, { wide: md }).field, D = DN[r].field;
       return F.wideK !== md || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
-    ok(md === 0.35 && bad.length === 0 && DN.full.field.reach === 100 && DN.lean.field.reach === 50, '8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched',
+    ok(md === 0.35 && bad.length === 0 && DN.full.field.reach === 310 && DN.lean.field.reach === 50, '8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched',
        'menu default ' + md + '; reach full ' + DN.full.field.reach + ' lean ' + DN.lean.field.reach + '; rungs changed otherwise: ' + (bad.join(', ') || 'none'));
     // the height: the shader's own line, read out of trees.js and run - of the tufts kept at the share w, the mean size is the one at w = 1, at any w
     // (the distance's share _fk 0.8: the field's at 21 m, where the thinning begins - near 15, reach 90; 0.4 at 35 m, 0.1 at 55 m)
@@ -1140,9 +1140,9 @@ function exclRing() {
   } catch (e) { ok(false, '21e-j the plants\' look runs', (e && e.stack || String(e)).slice(0, 400)); } }
 // 22 VEG-FAR (the user 20 Dec 2026, live on Gamer): how far the grass, the bigger rocks and the 3D trees stand - Gamer and Ultra's rung, and no other
 try { const M = fieldRing(), K = M.ctx.COVER_RING.KINDS, at = r => K(r, { sparse: 0.1, wide: 0.35, rockNew: true }), F = at('full'), L = at('lean'), O = at('off'), pick = (o, ks) => ks.map(k => o[k]).join(' ');
-  const fk = ['reach', 'taper', 'wideK', 'aglFull', 'aglOff', 'aglPre'], rk = ['reach', 'near', 'cell', 'maxCells', 'aglFull', 'aglOff', 'aglPre'];
-  ok(pick(F.field, fk) === '100 0 0.5 27 100 160' && pick(F.rocks, rk) === '800 200 64 3000 536 1064 1144', '22a the full rung: grass to 100 m unthinned, half the tufts far off, the bigger rocks to 800 m', pick(F.field, fk) + '; ' + pick(F.rocks, rk));
-  ok(pick(L.field, fk) === '50 1 1 15 50 110' && pick(L.rocks, rk) === '300 100 32 1000 200 450 520' && pick(O.rocks, rk) === pick(L.rocks, rk), '22b the lean rung as it was, and a change of rung puts it back', pick(L.field, fk) + '; ' + pick(L.rocks, rk));
+  const fk = ['reach', 'taper', 'wideK', 'aglFull', 'aglOff', 'aglPre', 'near', 'tufts', 'hK', 'block', 'wideD', 'sigmaK', 'minH', 'maxCells'], rk = ['reach', 'near', 'cell', 'maxCells', 'aglFull', 'aglOff', 'aglPre'];
+  ok(pick(F.field, fk) === '310 1.1 1 27 100 160 5 20 2.2 6 15,110 0 0.8 4000' && pick(F.rocks, rk) === '800 200 64 3000 536 1064 1144', '22a the full rung: the user\'s GRASS-PANEL row (30 Dec 14:54: "Look at that, easier on the graphics card, looks denser IMHO and much farther") - 20 tufts a m2 x2.2 tall, even, from 5 to 310 m, taper 1.1, no far thinning, 96 m blocks, cut grass floored at 0.8 m; the bigger rocks to 800 m', pick(F.field, fk) + '; ' + pick(F.rocks, rk));
+  ok(pick(L.field, fk) === '50 1 1 15 50 110 8 29 1 2 20,45 1 0.3 1400' && pick(L.rocks, rk) === '300 100 32 1000 200 450 520' && pick(O.rocks, rk) === pick(L.rocks, rk), '22b the lean rung as it was, and a change of rung puts it back', pick(L.field, fk) + '; ' + pick(L.rocks, rk));
   const g = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), b = n => (new RegExp('\\n    ' + n + ': +Object\\.assign\\([^\\n]*?cover: \'(\\w+)\'[^\\n]*?bands: \'(\\w+)\'').exec(g) || []).slice(1).join(' ');
   ok(['retro', 'current', 'gamer', 'ultra'].map(b).join(', ') === 'off mid, lean mid, full mid80, full far' && /mid: \[50, 120, 120\], mid80: \[50, 80, 120\]/.test(g) && /mid80: \[2e6, 3e6, 2e6\]/.test(g), '22c Gamer\'s trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs', ['retro', 'current', 'gamer', 'ultra'].map(n => n + ' ' + b(n)).join(', '));
 } catch (e) { ok(false, '22 the distances run', (e && e.stack || String(e)).slice(0, 300)); }
