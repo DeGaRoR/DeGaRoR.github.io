@@ -17,3 +17,7 @@ SIMWORKER-PAGE PASS  1190.4 s
 GATE FLIGHTREC: PASS
 FLIGHTREC PASS     1.4 s
 == line 6 start 05:23:24: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ASSETS
+   line 6 exit 0 05:23:49
+GATE ASSETS: PASS
+ASSETS    PASS    24.7 s
+== line 7 start 05:23:49: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=CARDS
