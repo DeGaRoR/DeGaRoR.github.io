@@ -1,2 +1,2 @@
-RUNNING c30tv-W4 on WORKER-4, 07:59Z; run.sh's summary so far is ci/c30tv-W4/out-c30tv-4/summary.txt; its last line:
-== line 12 start 07:59:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYED,MUDDEPOSIT,TUTORWALK,CTXRESTORE,SUBSTEP,SIMWORKER-START,CITYCOOK,WEARPRICE,ROCKS,DRAFTING,PARTS,WINGSTRUCT
+RUNNING c30tv-W4 on WORKER-4, 08:02Z; run.sh's summary so far is ci/c30tv-W4/out-c30tv-4/summary.txt; its last line:
+== line 15 start 08:02:09: for n in 103 12 106 129 6 47 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED

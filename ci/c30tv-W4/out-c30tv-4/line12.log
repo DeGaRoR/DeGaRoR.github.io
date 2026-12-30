@@ -1,0 +1,244 @@
+[run_gates] 2/12 jobs done · running TUTORWALK 18 s, WINGSTRUCT 1 s
+[run_gates] 5/12 jobs done · running MUDDEPOSIT 23 s, CITYCOOK 14 s
+[run_gates] 8/12 jobs done · running WEARPRICE 30 s, SUBSTEP 11 s
+=== SUBSTEP ===
+pietenpol                          79 -> 75 substeps, 1 dampers cut (zeta >= 3.59), network 2.76
+  tigermoth                          the flight box: 200 -> 120 substeps, 166 wing springs softened (x0.36 at most), network 2.50
+  stearman                           132 -> 92 substeps, 4 dampers cut (zeta >= 3.88), network 2.40
+  camel                              the flight box: 200 -> 120 substeps, 178 wing springs softened (x0.34 at most), network 2.54
+  sesqui                             the flight box: 148 -> 120 substeps, 2 wing springs softened (x0.66 at most), network 1.92
+  jodel                              200 -> 183 substeps, 2 dampers cut (zeta >= 4.63), network 2.42
+  jodel                              the flight box: 183 -> 120 substeps, 88 wing springs softened (x0.43 at most), network 2.84
+  c172                               the flight box: 200 -> 121 substeps, 66 wing springs softened (x0.26 at most), network 2.69
+  caravan                            174 -> 162 substeps, 2 dampers cut (zeta >= 3.62), network 2.84
+  rv                                 the flight box: 200 -> 142 substeps, 46 wing springs softened (x0.39 at most), network 2.85
+  floatplane                         the flight box: 142 -> 120 substeps, 0 wing springs softened (xInfinity at most), network 1.33
+  motorglider                        the flight box: 200 -> 120 substeps, 98 wing springs softened (x0.25 at most), network 2.29
+  radial                             200 -> 200 substeps, 4 dampers cut (zeta >= 4.31), network 2.33
+  radial                             the flight box: 200 -> 145 substeps, 34 wing springs softened (x0.48 at most), network 2.86
+  etrainer                           the flight box: 200 -> 142 substeps, 88 wing springs softened (x0.25 at most), network 2.30
+  ttail                              the flight box: 200 -> 132 substeps, 51 wing springs softened (x0.39 at most), network 2.85
+  vtail                              the flight box: 200 -> 131 substeps, 52 wing springs softened (x0.39 at most), network 2.85
+  archaeopteryx                      the flight box: 128 -> 120 substeps, 4 wing springs softened (x0.88 at most), network 1.51
+  ls4                                199 -> 158 substeps, 4 dampers cut (zeta >= 3.03), network 2.38
+  ls4                                the flight box: 158 -> 124 substeps, 19 wing springs softened (x0.62 at most), network 2.85
+  da62                               the flight box: 200 -> 141 substeps, 78 wing springs softened (x0.25 at most), network 2.70
+  skymaster                          200 -> 141 substeps, 2 dampers cut (zeta >= 3.14), network 2.84
+  p38                                the flight box: 200 -> 145 substeps, 22 wing springs softened (x0.43 at most), network 2.85
+  trimotor                           the flight box: 200 -> 157 substeps, 38 wing springs softened (x0.47 at most), network 2.84
+  fourEngine                         the flight box: 200 -> 162 substeps, 24 wing springs softened (x0.47 at most), network 2.86
+  beaver                             200 -> 131 substeps, 4 dampers cut (zeta >= 2.67), network 2.84
+  test_copies/build_v10_birdman_2026-09-18.json 121 -> 78 substeps, 2 dampers cut (zeta >= 3.42), network 2.46
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== SIMWORKER-START ===
+10 checks, 0 failed
+GATE SIMWORKER-START: PASS
+=== CTXRESTORE ===
+PASS the page is on the phone profile (the studio room)
+PASS the garage scene stands in the studio with its baked reflections (scene.environment; bakes 1)
+PASS the renderer's canvas is reachable
+PASS the restore re-baked the studio (STUDIO.restores 0 -> 1)
+PASS the scene's environment is a NEW texture after the restore (the old render target's pixels went with the context)
+PASS the wing span slider exists
+PASS the negative control: right after a move the autosave does NOT hold it yet (wgSpan 10.7, moved to 16.55) - the 400 ms wait is real
+PASS after the pause the autosave holds it (wgSpan 16.55)
+PASS a move followed AT ONCE by pagehide is in the autosave (wgSpan 29.95, moved to 29.95)
+GATE CTXRESTORE: PASS
+=== DRAFTING ===
+GATE DRAFTING
+  ok   every editor file is loaded or left out on purpose
+  ok   the editor files load in build.js order
+  ok   the core files exist and load in build.js order
+  ok   the table's files load (1480 ms)
+  ok   the PC-6 builds with no layer error (834 ms)
+  ok   every part is drawn
+  ok   the PC-6 on Wiplines draws its floats (80264 triangles)
+  ok   the PC-6: 133 / 175 key measurements and line checks inside tolerance (floor 120)
+  ok   the PC-6's skin has no fold (0.02 m)
+  ok   the PC-6's inside never shows
+  ok   the PC-6 span: +0.007
+  ok   the PC-6 wing.le: -0.005
+  ok   the PC-6 tailpost: -0.000
+  ok   the PC-6 cowl.back: +0.007
+  ok   the PC-6 body.front: +0.001
+  ok   the PC-6 wheel.a: -0.004
+  ok   the PC-6 track: +0.000
+  ok   the PC-6 stab.span: +0.013
+  ok   the PC-6 prop.dia: +0.000
+  ok   the PC-6 fin.top: -0.028
+  ok   the PC-6 stab.top: +0.002
+  ok   the PC-6 line.fin.le.fin LE.slope: +0.927
+  ok   the PC-6 line.dorsal.dorsal.slope: +0.130
+  ok   the PC-6's A-pillar stands at 45 deg in side view (43.2)
+  ok   the PC-6 cowl's top falls to the nose as drawn (slope within 2 deg: -1.14)
+  ok   the view mapping round-trips every turn and mirror (worst 0.0e+0)
+  ok   two sheet scales round-trip every turn, the vertical one along the page (-97.0 px)
+  ok   a free tilt round-trips (every pivot, mirror, two scales; worst 2.7e-15), runs at 4.80 deg, and keeps its mark
+  ok   the PC-6 on a sheet turned 4.8 deg: 133 / 175 (level 133)
+  ok   the key measurements carry the nose wheel and the tail wheel rows
+  ok   a sheet turns by a fractional angle (3 deg: 41.9 px at 10 m, round trip 1.8e-15)
+GATE DRAFTING: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 52 parts, 1788 rows, 88 sections over 18 shapes
+  body by zone: tail 752, boom 552, pax 480, cabin 856, nose 544, aftCabin 32, aftDeck 24, front 128
+  joint by zone: pax 30050, cabin 55046, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 240, boom 120, pax 168, cabin 292, nose 136, taper 8, aftCabin 16, aftDeck 8, front 36
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+GATE PARTS: PASS
+=== ROCKS ===
+ok   the tree pack has its rocks (rocks, coast_land_rocks_02, coast_land_rocks_03, coast_land_rocks_04, coast_rocks_05, sand_rocks_small_01, coast_rocks_03)  (19 subjects)
+1 THE RECORD
+  ok   a record of placed rocks has no issue  ()
+  ok   a rock without sink or lean composes as before (sink 0, no tilt key)  ({"x":10,"z":5,"key":"coast_rocks_05|coast_rocks_05","size":1.2,"yaw":0.5,"sink":0,"h":12,"id":"o1","placed":true,"y":2.1})
+  ok   its sink reaches the composed record  (0.25)
+  ok   its lean reaches the composed record  ([0.2,-0.1])
+  ok   a tree record is untouched
+  ok   issues() refuses a wild lean and a negative sink  (tree o2: sink is 0 to 3 (x its size) / tree o3: tilt is [rx, rz] in radians, each within 0.6)
+  ok   the save round-trips every rock byte for byte (envelope -> unwrap)
+2 THE SCATTER
+  ok   PG.rockScatter exists
+  ok   twelve records, the same twice (seeded by the rock's id)
+  ok   every one within 10 m, the base's rock, 0.6-1.3 x its size  (farthest 9.61 m)
+  ok   a mixed scatter draws its pool's rocks  (7 kinds)
+  ok   the scattered record has no issue  ()
+3 THE DRAW
+  ok   PG.treeCellsOf exists (render_premises treeCells' grouping)
+  ok   25 boulders + a slab in one 64 m cell: ONE list a kind (one InstancedMesh a rung part each)  (1 cell(s), 2 kind(s))
+  ok   the leaning ones carry their lean into the instance list
+  ok   the page's cells ARE that grouping, the lean turned after the yaw
+4 THE HIT
+  ok   TREE_HITS.lyingTilt exists
+  ok   unleant: lying's chain to the bit
+  ok   leaning 0.3 rad: the same chain, its top lifted 0.89 m
+  ok   the chain holds the rock's middle, not the air over it nor the ground beside it  (footprint 6.01 m, top 1.78 m)
+  ok   without the rock the aeroplane taxies past its spot  (CG reaches x -60.0)
+  ok   with the rock it is stopped by it (or breaks on it): the solver meets a placed rock  (CG reaches x -43.1, 5 members broken, 25448 yielded)
+5 THE EDITOR
+  ok   the OBJECTS section has a rock tool, its keys (treeList('rock')) and its palette select
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+[run_gates] 11/12 jobs done · running SCENERYED 16 s
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 59 ms; 25000 cover / surface / tree samples 70 ms (the walk 8203 ms); the drag's edit 33 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 44 ms, traffic changed 26 ms, a point dragged 51 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.3 ms (editor) vs 20 ms (editor + the composition a rebuild runs); road keys 25 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, zp_w2, zc_w2, zp_xw_rough, zc_xw_rough, zp_HOME, zc_HOME, zp_w3, zc_w3, zp_SEA, zp_mk_sea, zp_mn_strip, zc_mn_strip, zp_nv_strip, zc_nv_strip, zp_tw_ski, zc_tw_ski, zp_w5, zc_w5, zp_w6, zc_w6, zp_w7, zc_w7, zp_w4, zc_w4, zp_w8, zc_w8, zp_w1, zc_w1, zp_cb_sea, zp_mt_strip, zp_w9, zc_w9, zp_w10, zp_w11, zc_w11, zp_w12, zc_w12, zp_w13, zp_w14, zc_w14, zp_w15, zc_w15, zp_w16, zc_w16, zp_w17, zp_w18, zp_w19, zp_w20, zp_w21, zc_w21, zp_w22, zp_w23, zc_w23, zp_w24, zc_w24, zh_HOME, zh_HOME_2, zh_w1, zc_mk_hall, zc_mk_cafe_als, zc_mk_store_acc, zc_mk_mp_west, zc_mk_coffee, zc_mk_mw_cannery, zc_mk_harbormaster, zc_tw_s_valley, zc_s7, zc_mk_minimart, zc_mk_gas, zc_mk_social, zc_s_vor_ann, zc_s11, zc_s29, zc_s30, zc_hy_s_upper, zc_hy_s_bayside, zc_s44, zc_s47, zc_s50, zc_s49, zc_ws131_ramp, zc_s77, zc_z_village, zc_s42, t_turn_nw, t_turn_se, m_turn_nw, m_turn_se, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 2258 ms, the old limit 2500 ms (3.95 s before G3081 on the flight world)
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 102 ms, with the town 2258 ms; load 113, select 8, roadDrag 84, areaDrag 84, siteDrag 76, objectDrag 0, traffic 206, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (3.5 s)
+  318 checks
+GATE SCENERYED: PASS
+=== CITYCOOK ===
+GATE CITYCOOK
+1. the manifest
+  ok   src/core/city_packs.json names jolene/metlakatla, v 2 (tools/city_cook.js --island jolene)
+  ok   the grid (512 m, world) and the LOD distances are the format's (far 1000 m, the dial)
+  ok   13 cell files and the lot kit named, all on disk
+  ok   every MEANS map is a shipped file (31 maps)
+2. determinism
+     cooked twice: 13.6 s (with the compose) + 0.2 s
+  ok   two cooks, the same 13 cells and lot kit byte for byte (hash 8241b668fa5e08bc / 8241b668fa5e08bc)
+3. the pack is fresh
+  ok   the hash as committed (8241b668fa5e08bc / 8241b668fa5e08bc)
+  ok   every cell as committed, byte for byte (13 cells, 0 differ)
+  ok   the lot kit as committed, byte for byte (27 pieces, 107452 B)
+  ok   the manifest entry as committed (inputs fixture 89e66138, record 45128d24, places a20e1553, kitPack 2e8c3968, kitTable cb87d05b, cook da552056, means 6623a4a6, lotKit 078a44c2)
+4. coverage
+  ok   the town record has its plots (381 in the mk_ zones, less the town-OFF record)
+  ok   every plot of the record in exactly one cell (381 plots; 0 missing or twice, 0 not the record's)
+  ok   each plot in the cell of its anchor (0 elsewhere)
+  ok   every plot a row of the kit TABLE (381 of 381; 0 assigned by the cook - re-sow: node tools/town_kit.js --table)
+  ok   every town item (61, the uniques) and object (42, props) in exactly one cell
+  ok   nothing of the town-OFF record in the pack (568 default things; 0 leaked)
+5. the draw
+  ok   per cell: walls + roofs in order, ONE draw (13 far draws over 13 cells), the owners' ranges tiling each bucket; the shell within 14 tris a kit row / 10 a box; indices in range; at most 1770 far tris a cell
+6. the ids
+  ok   439 kit rows through townkit.js decodeInstances (WORLD, pack 2e8c3968b3e6): archetypes < 33, houses / outbuildings on their kind, finishes of the roof kind, the plots naming their rows; 3760 props, keys and owners in range; 36032 lot rows on the 27 pieces of the lot kit
+  ok   every cell's far vertices decode inside its box
+7. the lots
+  ok   13426 bays, each between two posts (0 not)
+  ok   414 owners' fences cover their plans' fenced edges, clipped to the land (41153 of 41146 m; 0 short, 0 over)
+  ok   every fence row on its plan's own edge, 5 cm (0 off)
+  ok   every lot row's corners on the composed ground, 2 cm (worst 0.88 cm, 0 off)
+  ok   no ground piece past 8 m (0), none a lawn: half a plot or more (0) - the terrain is the lot
+     36032 lot rows: post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031
+8. TOWN_OFF intact
+  ok   PREMISES_GEN.TOWN_OFF is the default variant's (drop ["mk_"], keep ["mk_sea","mk_mp_air","mk_mf_air"])
+  ok   the default places re-hash to their manifest hash from their own 78 files (944a1ce2af9c0d2a)
+  ok   none of the kept seaplane base (mk_sea, mk_mp_air, mk_mf_air) is in the pack
+  ok   the cooks left premises_packs.json, townkit_pack.json and city_packs.json byte-identical
+  ok   the cook writes neither premises_packs.json nor townkit_pack.json (its writes: media/city, city_packs.json)
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 128 ms, 20 s run 228 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 143 ms, 20 s run 184 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== WINGSTRUCT ===
+cub plane 0R cub 8532t
+  cub plane 0L cub 8532t
+  jodel plane 0R dbox 5798t
+  jodel plane 0L dbox 5798t
+  metal plane 0R alloy 10488t
+  metal plane 0L alloy 10488t
+  floats plane 0R alloy 11064t
+  floats plane 0L alloy 11064t
+  twinFloats plane 0R cub 10146t
+  twinFloats plane 0L cub 10146t
+  petrel plane 0R carbon 1224t
+  petrel plane 0L carbon 1224t
+  petrel plane 1R carbon 1176t
+  petrel plane 1L carbon 1176t
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== TUTORWALK ===
+ok   0 the run ended well  (8 beats)
+  ok   1 the eight beats, in order  (T0,T1,T2,T3,T4,T5,T6,T7)
+  ok   1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | open,checkpoint)
+  ok   1 the end is the checkpoint: 17 July, 12 000, the one seed  ({"day":{"date":"2026-07-17","utc":57600},"wallet":12000,"seed":"jolene"})
+  ok   1 ...the same state as "New career, no tutorial"
+  ok   1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([["Rufus"],["field.02"],1])
+  ok   2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+  ok   2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},{"safe":"warn","comm":"warn","commFail":[]}])
+  ok   2 the upgraded Cub is signed before the job: both certificates  ({"safe":true,"comm":true,"why":""})
+  ok   3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:ok | T7_floats:ok)
+  ok   3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+  ok   4 the tutorial is played with the story pack in use and adopted at the career's birth (the page since the switch-over)  ([{"id":"story","n":91,"held":0},["HOME: starts without metal, wood","w1: starts without metal, wood"]])
+  ok   4 after the tutorial: the board is the pack's, nothing drawn, projects open  ({"n":34,"drawn":0,"projectsOpen":7})
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+
+──────── summary ────────
+SUBSTEP   PASS    21.4 s
+SIMWORKER-START PASS    10.7 s
+CTXRESTORE PASS    28.6 s
+DRAFTING  PASS     9.2 s
+PARTS     PASS     7.3 s
+ROCKS     PASS    12.5 s
+SCENERYED PASS    39.9 s
+CITYCOOK  PASS    14.6 s
+MUDDEPOSIT PASS    32.5 s
+WINGSTRUCT PASS     6.3 s
+TUTORWALK PASS    24.8 s
+WEARPRICE PASS    44.2 s
+total            252.0 s
+wall             144.3 s  (jobs 2)
+
+BATTERY: PASS
