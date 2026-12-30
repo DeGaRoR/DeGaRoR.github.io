@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-30T19:00:34Z)
+# WORKER-3 status (2026-12-30T20:08:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2768,6 +2768,88 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
   Reading (mine, data only): every one of the 18 page hashes differs from node's; 'the census' names 2 STRAY builtin sites, 43_pilot.js:4155 hAt sin / cos; THE CORE'S Math in the page still differs from node in tan, atan, atan2, asin, acos, exp, log, cbrt, tanh (sin, cos, pow, sqrt, hypot 0). The broken counts mostly agree (cub/trunk0/on 104 vs 103 is the one count that differs); the joules differ (cub/noseover/on 10813.0 J in the page vs 6222.5 J in node). No gate edited; worktree removed. Queue EMPTY; W3 free (c30f was finished, nothing to resume).
 [19:00Z] * A0 REDS: ws894-border STARTED 18:58Z ALONE (one Chrome at a time). Read 2890fd4314 (PERF-REVIEW-2026-12-30): SUGGESTED-FIXES.md's border measure taken as written (alpha >= 100 on each cell's 1-texel border, share per sheet, limit 0.02), prof_stage.js's read of WORLD.treeAtlases() / a.read(px). My scratch script border.js (NOT in the repo; committed only as ci/ws894-border/border.js on the results branch): page_rig.start as TREESHEETS starts it (needGpu false, soft, q gfx=potato, boot 900, 960x540) + metrics.deviceScaleFactor = --dsf + args ['--no-sandbox'] (Chrome runs as root here; the first try at 18:56Z died 'Chrome never opened its debugging port' for that reason, dropped, nothing read), CHROME = playwright's Chromium 158; fly; settle as TREESHEETS (every sheet judged, the far count steady 5x); one row a sheet; NO VERDICT if the renderer's pixel ratio is not min(dsf, 1.75). Order: final-1 a94c29caef (built, not rebuilt) dsf 1.5 -> STOP if it passes; final-1 dsf 1; final-2 da78e1c307 (fresh tree, build) dsf 1.5, dsf 1. Push after each run to claude/ci-results-ws894-border.
+[20:08Z] * A0 REDS: ws894-border DONE 20:08Z, PUSHED: claude/ci-results-ws894-border 0c976a11cf (ci/ws894-border/: border.js, cmds.txt, run.log, run_<tree>_dsf<n>.txt with every printed row, summary.txt, build_final2.txt). THE MEASURE SEES THE FAULT, the limit untouched (0.02):
+  final1: BORDER dsf 1.5: FAIL (18 of 36 sheets over 0.02; the largest border share 0.2746) [944 s]
+  final1: BORDER dsf 1: PASS (0 of 36 sheets over 0.02; the largest border share 0.0038) [750 s]
+  final-2 BUILD exit 0
+  final2: BORDER dsf 1.5: PASS (0 of 36 sheets over 0.02; the largest border share 0.0038) [884 s]
+  final2: BORDER dsf 1: PASS (0 of 36 sheets over 0.02; the largest border share 0.0038) [837 s]
+  Every run: renderer pixel ratio = the dsf asked (1.5 / 1), 36 sheets read (N 512), page exceptions none; soft (SwiftShader), gfx=potato, 960x540, the served island (not the review's world=none, which baked 42).
+  final-1 a94c29caef @ dsf 1.5, per sheet, word for word:
+    FAIL sheet  1  cedar_tree.glb|Cedar_LOD0 / rungs (layer 0, N 512): border 0.2290 (3752 of 16384 border texels covered), coverage 0.202 [limit 0.02]
+    FAIL sheet  2  cedar_tree.glb|Cedar_LOD0 / snag (layer 1, N 512): border 0.0204 (335 of 16384 border texels covered), coverage 0.043 [limit 0.02]
+    FAIL sheet  3  fir_tree_georgeous.glb|Fir01_LOD0 / rungs (layer 2, N 512): border 0.1924 (3152 of 16384 border texels covered), coverage 0.178 [limit 0.02]
+    FAIL sheet  4  fir_tree_georgeous.glb|Fir01_LOD0 / snag (layer 3, N 512): border 0.0263 (431 of 16384 border texels covered), coverage 0.043 [limit 0.02]
+    FAIL sheet  5  larch_tree.glb|Larch_LOD0 / rungs (layer 4, N 512): border 0.1425 (2335 of 16384 border texels covered), coverage 0.140 [limit 0.02]
+    ok   sheet  6  larch_tree.glb|Larch_LOD0 / snag (layer 5, N 512): border 0.0122 (200 of 16384 border texels covered), coverage 0.033 [limit 0.02]
+    FAIL sheet  7  realistic_fir_trees_pack_lods_gameready.glb|Christmas tree / rungs (layer 6, N 512): border 0.1732 (2838 of 16384 border texels covered), coverage 0.166 [limit 0.02]
+    ok   sheet  8  realistic_fir_trees_pack_lods_gameready.glb|Christmas tree / snag (layer 7, N 512): border 0.0123 (201 of 16384 border texels covered), coverage 0.033 [limit 0.02]
+    FAIL sheet  9  realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 / rungs (layer 8, N 512): border 0.1482 (2428 of 16384 border texels covered), coverage 0.150 [limit 0.02]
+    ok   sheet 10  realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 / snag (layer 9, N 512): border 0.0114 (187 of 16384 border texels covered), coverage 0.024 [limit 0.02]
+    FAIL sheet 11  spruce_tree.glb|Spruce_LOD0 / rungs (layer 10, N 512): border 0.1062 (1740 of 16384 border texels covered), coverage 0.129 [limit 0.02]
+    ok   sheet 12  spruce_tree.glb|Spruce_LOD0 / snag (layer 11, N 512): border 0.0104 (170 of 16384 border texels covered), coverage 0.025 [limit 0.02]
+    ok   sheet 13  pine_georgeous.glb|Pine01_LOD0 / rungs (layer 12, N 512): border 0.0115 (188 of 16384 border texels covered), coverage 0.025 [limit 0.02]
+    ok   sheet 14  pine_georgeous.glb|Pine01_LOD0 / snag (layer 13, N 512): border 0.0083 (136 of 16384 border texels covered), coverage 0.019 [limit 0.02]
+    FAIL sheet 15  pine_evolveduk.glb|Tree_0 / rungs (layer 14, N 512): border 0.0264 (432 of 16384 border texels covered), coverage 0.046 [limit 0.02]
+    ok   sheet 16  pine_evolveduk.glb|Tree_0 / snag (layer 15, N 512): border 0.0105 (172 of 16384 border texels covered), coverage 0.019 [limit 0.02]
+    FAIL sheet 17  birch|Birch1_20 / rungs (layer 16, N 512): border 0.1719 (2817 of 16384 border texels covered), coverage 0.152 [limit 0.02]
+    ok   sheet 18  birch|Birch1_20 / snag (layer 17, N 512): border 0.0035 (57 of 16384 border texels covered), coverage 0.010 [limit 0.02]
+    FAIL sheet 19  birch|Birch2_21 / rungs (layer 18, N 512): border 0.1608 (2634 of 16384 border texels covered), coverage 0.152 [limit 0.02]
+    ok   sheet 20  birch|Birch2_21 / snag (layer 19, N 512): border 0.0041 (67 of 16384 border texels covered), coverage 0.015 [limit 0.02]
+    FAIL sheet 21  birch|Birch3_26 / rungs (layer 20, N 512): border 0.1700 (2786 of 16384 border texels covered), coverage 0.145 [limit 0.02]
+    ok   sheet 22  birch|Birch3_26 / snag (layer 21, N 512): border 0.0067 (109 of 16384 border texels covered), coverage 0.015 [limit 0.02]
+    FAIL sheet 23  oak|Oak_25 / rungs (layer 22, N 512): border 0.2746 (4499 of 16384 border texels covered), coverage 0.220 [limit 0.02]
+    FAIL sheet 24  oak|Oak_25 / snag (layer 23, N 512): border 0.0529 (866 of 16384 border texels covered), coverage 0.062 [limit 0.02]
+    FAIL sheet 25  ash|AshTree_1 / rungs (layer 24, N 512): border 0.2584 (4233 of 16384 border texels covered), coverage 0.197 [limit 0.02]
+    ok   sheet 26  ash|AshTree_1 / snag (layer 25, N 512): border 0.0058 (95 of 16384 border texels covered), coverage 0.028 [limit 0.02]
+    ok   sheet 27  dead_conifer|Coniferous Dead Tree_13 / rungs (layer 26, N 512): border 0.0115 (188 of 16384 border texels covered), coverage 0.021 [limit 0.02]
+    ok   sheet 28  dead_conifer|Coniferous Dead Tree_13 / snag (layer 27, N 512): border 0.0115 (188 of 16384 border texels covered), coverage 0.021 [limit 0.02]
+    ok   sheet 29  dead_conifer|Coniferous Dead Tree 2_14 / rungs (layer 28, N 512): border 0.0135 (222 of 16384 border texels covered), coverage 0.030 [limit 0.02]
+    ok   sheet 30  dead_conifer|Coniferous Dead Tree 2_14 / snag (layer 29, N 512): border 0.0135 (222 of 16384 border texels covered), coverage 0.030 [limit 0.02]
+    FAIL sheet 31  dead_deciduous|DeciduousDead1_29 / rungs (layer 30, N 512): border 0.0667 (1093 of 16384 border texels covered), coverage 0.061 [limit 0.02]
+    FAIL sheet 32  dead_deciduous|DeciduousDead1_29 / snag (layer 31, N 512): border 0.0667 (1093 of 16384 border texels covered), coverage 0.061 [limit 0.02]
+    ok   sheet 33  dead_deciduous|DeciduousDead2_28 / rungs (layer 32, N 512): border 0.0034 (56 of 16384 border texels covered), coverage 0.005 [limit 0.02]
+    ok   sheet 34  dead_deciduous|DeciduousDead2_28 / snag (layer 33, N 512): border 0.0034 (56 of 16384 border texels covered), coverage 0.005 [limit 0.02]
+    FAIL sheet 35  pine_lampi.glb|bark04_0 / rungs (layer 34, N 512): border 0.0311 (509 of 16384 border texels covered), coverage 0.058 [limit 0.02]
+    ok   sheet 36  pine_lampi.glb|bark04_0 / snag (layer 35, N 512): border 0.0031 (51 of 16384 border texels covered), coverage 0.005 [limit 0.02]
+  final-1 @ dsf 1, final-2 da78e1c307 @ dsf 1.5 and final-2 @ dsf 1: the 36 rows are BYTE-IDENTICAL across the three (diff: no difference), so the fixed tree at 150 % bakes the very sheets of 100 %. Word for word:
+    ok   sheet  1  cedar_tree.glb|Cedar_LOD0 / rungs (layer 0, N 512): border 0.0038 (62 of 16384 border texels covered), coverage 0.229 [limit 0.02]
+    ok   sheet  2  cedar_tree.glb|Cedar_LOD0 / snag (layer 1, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.056 [limit 0.02]
+    ok   sheet  3  fir_tree_georgeous.glb|Fir01_LOD0 / rungs (layer 2, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.190 [limit 0.02]
+    ok   sheet  4  fir_tree_georgeous.glb|Fir01_LOD0 / snag (layer 3, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.049 [limit 0.02]
+    ok   sheet  5  larch_tree.glb|Larch_LOD0 / rungs (layer 4, N 512): border 0.0017 (28 of 16384 border texels covered), coverage 0.154 [limit 0.02]
+    ok   sheet  6  larch_tree.glb|Larch_LOD0 / snag (layer 5, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.039 [limit 0.02]
+    ok   sheet  7  realistic_fir_trees_pack_lods_gameready.glb|Christmas tree / rungs (layer 6, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.184 [limit 0.02]
+    ok   sheet  8  realistic_fir_trees_pack_lods_gameready.glb|Christmas tree / snag (layer 7, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.042 [limit 0.02]
+    ok   sheet  9  realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 / rungs (layer 8, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.157 [limit 0.02]
+    ok   sheet 10  realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 / snag (layer 9, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.025 [limit 0.02]
+    ok   sheet 11  spruce_tree.glb|Spruce_LOD0 / rungs (layer 10, N 512): border 0.0027 (45 of 16384 border texels covered), coverage 0.143 [limit 0.02]
+    ok   sheet 12  spruce_tree.glb|Spruce_LOD0 / snag (layer 11, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.031 [limit 0.02]
+    ok   sheet 13  pine_georgeous.glb|Pine01_LOD0 / rungs (layer 12, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.030 [limit 0.02]
+    ok   sheet 14  pine_georgeous.glb|Pine01_LOD0 / snag (layer 13, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.022 [limit 0.02]
+    ok   sheet 15  pine_evolveduk.glb|Tree_0 / rungs (layer 14, N 512): border 0.0017 (28 of 16384 border texels covered), coverage 0.050 [limit 0.02]
+    ok   sheet 16  pine_evolveduk.glb|Tree_0 / snag (layer 15, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.037 [limit 0.02]
+    ok   sheet 17  birch|Birch1_20 / rungs (layer 16, N 512): border 0.0031 (51 of 16384 border texels covered), coverage 0.172 [limit 0.02]
+    ok   sheet 18  birch|Birch1_20 / snag (layer 17, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.014 [limit 0.02]
+    ok   sheet 19  birch|Birch2_21 / rungs (layer 18, N 512): border 0.0028 (46 of 16384 border texels covered), coverage 0.170 [limit 0.02]
+    ok   sheet 20  birch|Birch2_21 / snag (layer 19, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.016 [limit 0.02]
+    ok   sheet 21  birch|Birch3_26 / rungs (layer 20, N 512): border 0.0022 (36 of 16384 border texels covered), coverage 0.164 [limit 0.02]
+    ok   sheet 22  birch|Birch3_26 / snag (layer 21, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.021 [limit 0.02]
+    ok   sheet 23  oak|Oak_25 / rungs (layer 22, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.228 [limit 0.02]
+    ok   sheet 24  oak|Oak_25 / snag (layer 23, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.069 [limit 0.02]
+    ok   sheet 25  ash|AshTree_1 / rungs (layer 24, N 512): border 0.0029 (48 of 16384 border texels covered), coverage 0.207 [limit 0.02]
+    ok   sheet 26  ash|AshTree_1 / snag (layer 25, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.029 [limit 0.02]
+    ok   sheet 27  dead_conifer|Coniferous Dead Tree_13 / rungs (layer 26, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.024 [limit 0.02]
+    ok   sheet 28  dead_conifer|Coniferous Dead Tree_13 / snag (layer 27, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.024 [limit 0.02]
+    ok   sheet 29  dead_conifer|Coniferous Dead Tree 2_14 / rungs (layer 28, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.031 [limit 0.02]
+    ok   sheet 30  dead_conifer|Coniferous Dead Tree 2_14 / snag (layer 29, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.031 [limit 0.02]
+    ok   sheet 31  dead_deciduous|DeciduousDead1_29 / rungs (layer 30, N 512): border 0.0037 (60 of 16384 border texels covered), coverage 0.069 [limit 0.02]
+    ok   sheet 32  dead_deciduous|DeciduousDead1_29 / snag (layer 31, N 512): border 0.0037 (60 of 16384 border texels covered), coverage 0.069 [limit 0.02]
+    ok   sheet 33  dead_deciduous|DeciduousDead2_28 / rungs (layer 32, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.014 [limit 0.02]
+    ok   sheet 34  dead_deciduous|DeciduousDead2_28 / snag (layer 33, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.014 [limit 0.02]
+    ok   sheet 35  pine_lampi.glb|bark04_0 / rungs (layer 34, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.077 [limit 0.02]
+    ok   sheet 36  pine_lampi.glb|bark04_0 / snag (layer 35, N 512): border 0.0000 (0 of 16384 border texels covered), coverage 0.016 [limit 0.02]
+  Notes: (1) the separation is wide on the rungs sheets (0.106-0.275 wrong vs <= 0.0038 right) but a few broken sheets sit near the limit: cedar snag 0.0204, fir snag 0.0263, pine_evolveduk rungs 0.0264, pine_lampi rungs 0.0311; and 18 broken-at-1.5 sheets read <= 0.0135 (mostly snags and dead trees, small subjects that still fit their shifted cell). So the measure is a per-run verdict (any sheet over 0.02), not a per-sheet one. (2) two false starts of mine, dropped and rerun, nothing read: Chrome as root needed --no-sandbox; my settle called FLIGHT_PROBE.scene(), absent here (now the TREESHEETS way, from craft()'s top). (3) border.js is in the scratch folder and on the results branch only, never in the repo's tree. No gate edited; worktrees removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
