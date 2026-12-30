@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-30T16:18:26Z
-RUNNING: idle
+2026-12-30T16:35:37Z
+RUNNING: final-V160-WT (A0 REDS, final-V160: COVERBLOCKS, A0 picks ~16:42Z) since 16:35Z
 QUEUE PLACES: 1 FREE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
