@@ -1,0 +1,133 @@
+POSE-ROLL: per picture, by segment (park0 / park30 / park60 = engines off, from the settle / 30 s / 60 s after the cut; stand = idle; slow = roll under 1 m/s; moving = roll over it). KB, mm, mrad, ms (node CPU)
+plane@site seg | pics | flag KB med/mean | upload KB med/mean (calls med) | pose asked/kept/link | tol mm med | STEP body mm med/p95/max | flex med/p95/max | slip med/p95/max | ang mrad med/max | ref mm med/max | DRIFT body/flex/slip max | picture ms med | deform ms med/mean (calls/pic) | thr/brake seen med
+n12-w7 park0 | 120 | 17277.3/11838.3 | 11892.1/8182.5 (94) | 120/26/0 | 3.00 | 3.816/12.048/14.942 | 2.772/8.607/9.930 | 1.969/6.350/7.536 | 0.000/1.770 | 0.966/4.168 | 75.46/51.30/28.68 | 82.6 | 5.31/3.79 (42.5) | 0.00/0.00
+n12-w7 park30 | 120 | 14.8/306.5 | 14.8/215.9 (17) | 120/118/0 | 3.00 | 0.082/0.109/0.115 | 0.053/0.079/0.083 | 0.059/0.080/0.083 | 0.000/0.170 | 0.015/0.022 | 1.59/1.13/1.20 | 72.8 | 0.00/0.09 (1.0) | 0.00/0.00
+n12-w7 park60 | 120 | 14.7/162.5 | 14.7/116.9 (17) | 120/119/0 | 3.00 | 0.012/0.018/0.019 | 0.005/0.007/0.008 | 0.011/0.017/0.018 | 0.006/0.052 | 0.003/0.004 | 0.38/0.13/0.35 | 66.9 | 0.00/0.05 (0.5) | 0.00/0.00
+n12-w7 stand | 40 | 14.7/485.5 | 14.7/349.7 (17) | 40/38/0 | 3.00 | 0.107/0.187/0.190 | 0.049/0.060/0.060 | 0.092/0.159/0.163 | 0.031/0.043 | 0.016/0.030 | 3.35/1.06/2.86 | 72.4 | 0.00/0.16 (1.8) | 0.00/0.00
+n12-w7 slow | 52 | 17349.9/9819.5 | 11904.3/6862.4 (99) | 52/7/0 | 3.00 | 4.634/7.733/8.982 | 3.052/5.186/6.122 | 2.803/4.542/5.142 | 0.414/1.802 | 0.875/2.013 | 82.03/61.99/40.18 | 78.8 | 5.22/3.16 (36.8) | 1.00/0.00
+n12-w7 moving | 248 | 1417.4/4872.4 | 1361.6/3485.5 (56) | 248/96/0 | 3.00 | 2.621/90.735/161.864 | 2.401/74.324/138.679 | 0.797/24.094/48.920 | 0.196/4.688 | 0.417/42.880 | 1347.45/1150.05/228.00 | 82.4 | 0.41/1.52 (19.4) | 1.00/0.00
+n12-w7 apTaxi | 0
+n12-w7 apRoll | 0
+n12-w7 apAir | 0
+n12-w7 notes: 3840698 drawn verts, 140 nodes, 6 reference nodes, R 15.1 m, why {"eye":647,"net":38,"dmg":15}, deform hooked true, engines 2 ["before park: run/both,run/both thr 0.00 brake 0.00","end of park: stop/off,stop/off thr 0.00 brake 0.00","stand: run/both,run/both thr 0.00 brake 0.00","end of roll: run/both,run/both v 9.5 m/s thr 1.00 brake 0.00"], at w7 ("w7")
+
+== TRACK n12-w7 (by hand): 300 pictures. First damage: t 38.77 s, v 10.86 m/s (vy -0.01), along 26.05 m, across 0.06 m, heading 0.4 deg, wheels 3, breaks/yields/dents 0/156/156. End: t 39.02 s, v 9.45 m/s (vy -0.15), along 28.55 m, across 0.14 m, heading -6.5 deg, wheels 3, breaks/yields/dents 0/5013/2755
+   every 30th: t34.03 v0.04 a0 x0 h0 w3 d0/0/0 | t34.53 v1.2 a0.31 x0 h0 w3 d0/0/0 | t35.03 v2.36 a1.2 x0 h0 w3 d0/0/0 | t35.53 v3.52 a2.67 x0 h0 w3 d0/0/0 | t36.03 v4.67 a4.72 x0 h0 w3 d0/0/0 | t36.53 v5.82 a7.34 x0 h0.1 w3 d0/0/0 | t37.03 v6.96 a10.54 x0 h0.2 w3 d0/0/0 | t37.53 v8.11 a14.3 x0.01 h0.2 w3 d0/0/0 | t38.03 v9.26 a18.64 x0.03 h0.3 w3 d0/0/0 | t38.53 v10.41 a23.56 x0.05 h0.3 w3 d0/0/0 | t39.02 v9.45 a28.55 x0.14 h-6.5 w3 d0/5013/2755
+   damage: {"breaks":0,"yields":5013,"dents":2755,"gPeak":1.5891774794433422,"setMax":0.0018621980775889544,"primary":0,"firstPrimary":null,"firstBreak":null,"firstYield":{"beam":327,"cls":"wing","t":38.757638888862246},"brokeUp":null,"groups":[],"broken":[]}
+   strip: {"id":"w7","name":"New Community Runway","kind":"strip","x":-3553.58,"z":-23721.21,"hdg":2.9321531433504737,"len":1020,"wid":5,"surface":20,"look":"dirtwx","elev":42.603990225199894,"tdz":[-3800.562269185286,-23668.712298068516],"spawn":[-3088.959889651442,-23819.968053138437],"spawnElev":42.6,"flyIn":false,"premises":true,"band":37.5,"pav":null,"landHdg":null,"altiport":false,"treeBox":true,"take
+
+-- n12-w7 park0 (120 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+   model.rigs.posAttr | 33.08 | 10754.3 KB | 1359552 | 0
+   model.surfParts.posAttr | 11.75 | 810.3 KB | 88272 | 0
+   model.stretchRigs.posAttr | 7.05 | 175.3 KB | 19092 | 0
+   model.linkRigs.posAttr | 6.27 | 42.3 KB | 4608 | 0
+   model.lamps (geometry.position) | 1.57 | 14.2 KB | 1548 | 0
+   (unnamed 16x70) | 3.00 | 6.8 KB | 210 | 0
+   (unnamed 16x34) | 4.00 | 5.5 KB | 136 | 0
+   (unnamed 16x1218) | 0.05 | 3.8 KB | 3654 | 3
+   (unnamed 16x16) | 8.70 | 3.4 KB | 656 | 0
+   (unnamed 16x773) | 0.05 | 2.4 KB | 2319 | 3
+   (unnamed 16x4531) | 0.01 | 2.4 KB | 4531 | 0
+   (unnamed 16x719) | 0.05 | 2.2 KB | 2157 | 3
+-- n12-w7 park30 (120 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+   model.rigs.posAttr | 0.82 | 265.5 KB | 1359552 | 0
+   model.surfParts.posAttr | 0.25 | 17.2 KB | 88272 | 0
+   (unnamed 16x70) | 3.00 | 6.8 KB | 210 | 0
+   (unnamed 16x34) | 4.00 | 5.5 KB | 136 | 0
+   model.stretchRigs.posAttr | 0.15 | 3.7 KB | 19092 | 0
+   (unnamed 16x16) | 8.13 | 2.8 KB | 656 | 0
+   (unnamed 16x594) | 0.03 | 1.2 KB | 594 | 0
+   model.linkRigs.posAttr | 0.13 | 0.9 KB | 4608 | 0
+   (unnamed 16x346) | 0.03 | 0.7 KB | 346 | 0
+   (unnamed 16x320) | 0.03 | 0.7 KB | 320 | 0
+   (unnamed 16x8) | 1.00 | 0.5 KB | 8 | 0
+   model.lamps (geometry.position) | 0.03 | 0.3 KB | 1548 | 0
+-- n12-w7 park60 (120 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+   model.rigs.posAttr | 0.41 | 132.8 KB | 1359552 | 0
+   model.surfParts.posAttr | 0.13 | 8.6 KB | 88272 | 0
+   (unnamed 16x70) | 3.00 | 6.8 KB | 210 | 0
+   (unnamed 16x34) | 4.00 | 5.5 KB | 136 | 0
+   (unnamed 16x16) | 8.13 | 2.8 KB | 656 | 0
+   model.stretchRigs.posAttr | 0.07 | 1.9 KB | 19092 | 0
+   (unnamed 16x594) | 0.03 | 1.2 KB | 594 | 0
+   (unnamed 16x346) | 0.03 | 0.7 KB | 346 | 0
+   (unnamed 16x320) | 0.03 | 0.7 KB | 320 | 0
+   (unnamed 16x8) | 1.00 | 0.5 KB | 8 | 0
+   model.linkRigs.posAttr | 0.07 | 0.5 KB | 4608 | 0
+   (unnamed 16x118) | 0.03 | 0.2 KB | 118 | 0
+-- n12-w7 stand (40 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+   model.rigs.posAttr | 1.23 | 398.3 KB | 1359552 | 0
+   model.surfParts.posAttr | 0.75 | 51.7 KB | 88272 | 0
+   model.stretchRigs.posAttr | 0.45 | 11.2 KB | 19092 | 0
+   (unnamed 16x70) | 3.00 | 6.8 KB | 210 | 0
+   (unnamed 16x34) | 4.00 | 5.5 KB | 136 | 0
+   (unnamed 16x16) | 8.70 | 3.4 KB | 656 | 0
+   model.linkRigs.posAttr | 0.40 | 2.7 KB | 4608 | 0
+   (unnamed 16x594) | 0.05 | 1.9 KB | 594 | 0
+   (unnamed 16x346) | 0.05 | 1.1 KB | 346 | 0
+   (unnamed 16x320) | 0.05 | 1.0 KB | 320 | 0
+   model.lamps (geometry.position) | 0.10 | 0.9 KB | 1548 | 0
+   (unnamed 16x8) | 1.00 | 0.5 KB | 8 | 0
+-- n12-w7 slow (52 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+   model.rigs.posAttr | 26.38 | 8578.9 KB | 1359552 | 0
+   model.surfParts.posAttr | 12.98 | 895.2 KB | 88272 | 0
+   model.stretchRigs.posAttr | 7.79 | 193.6 KB | 19092 | 0
+   model.linkRigs.posAttr | 6.92 | 46.7 KB | 4608 | 0
+   (unnamed 4x1162) | 2.00 | 35.6 KB | 2324 | 0
+   (unnamed 3x1162) | 2.00 | 26.7 KB | 2324 | 0
+   model.lamps (geometry.position) | 1.73 | 15.7 KB | 1548 | 0
+   (unnamed 2x1162) | 1.00 | 9.1 KB | 1162 | 0
+   (unnamed 16x70) | 3.00 | 6.8 KB | 210 | 0
+   (unnamed 16x34) | 4.00 | 5.5 KB | 136 | 0
+   (unnamed 16x16) | 7.65 | 2.3 KB | 656 | 0
+   (unnamed 16x594) | 0.02 | 0.7 KB | 594 | 0
+-- n12-w7 moving (248 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+   model.rigs.posAttr | 12.05 | 3918.8 KB | 1359552 | 0
+   model.surfParts.posAttr | 9.19 | 634.0 KB | 88272 | 0
+   model.stretchRigs.posAttr | 5.52 | 137.1 KB | 19092 | 0
+   (unnamed 4x1162) | 2.00 | 36.3 KB | 2324 | 0
+   model.linkRigs.posAttr | 4.90 | 33.1 KB | 4608 | 0
+   (unnamed 3x1162) | 2.00 | 27.2 KB | 2324 | 0
+   model.lamps (geometry.position) | 1.23 | 11.1 KB | 1548 | 0
+   Mesh.aDmg in craft | 0.20 | 10.5 KB | 556698 | 0
+   Mesh.aDmgD in craft | 0.20 | 10.5 KB | 556698 | 0
+   (unnamed 1x11200488) | 0.01 | 10.1 KB | 11200488 | 1
+   (unnamed 2x1162) | 1.00 | 9.1 KB | 1162 | 0
+   (unnamed 16x70) | 3.00 | 6.8 KB | 280 | 0
+== DRAWS n12-w7 DC-3-alike: 204 craft draws in the colour renders, 128 in the shadow passes, 979 for the rest of the scene, 148 renders
+   by top part: Group 81, Mesh 69, gearSwingR 8, gearSwingL 8, crewFrame 7, gearMech_edMechLowR 3, gearMech_edMechR_cyl 3, gearMech_edMechL_cyl 3, gearMech_edMechLowL 3, gearMech_edMechR_sc1 2, gearMech_edMechR_sc2 2, gearMech_edMechR_brace2 2, gearMech_edMechL_sc1 2, gearMech_edMechL_sc2 2, gearMech_edMechL_brace2 2, gearMech_edMechR_rod 2, gearMech_edMechL_rod 2, gearMech_edMechR_brace1 1, gearMech_edMechL_brace1 1, cabinFar 1
+   render:camera | top part | object | type | progOwner (Perf's class) | material | group or whole | draws | indices | userData keys
+   r136:PerspectiveCamera | Group | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 75 | 775932 | craft
+   r136:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 26 | 458670 | craft
+   r136:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / lights | MeshStandardMaterial | whole | 19 | 76998 | craft
+   r136:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / skin | MeshPhysicalMaterial | whole | 12 | 406092 | craft
+   r136:PerspectiveCamera | gearSwingR | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 8 | 30780 | craft
+   r136:PerspectiveCamera | gearSwingL | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 8 | 30780 | craft
+   r136:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / model | MeshStandardMaterial | whole | 4 | 51168 | craft,foldCast
+   r136:PerspectiveCamera | Group | propDisc | Mesh | aircraft / propeller | MeshStandardMaterial transparent | whole | 4 | 13824 | propDisc,craft
+   r136:PerspectiveCamera | gearMech_edMechLowR | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 3 | 4524 | craft,foldCast
+   r136:PerspectiveCamera | gearMech_edMechR_cyl | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 3 | 768 | craft,foldCast
+   r136:PerspectiveCamera | gearMech_edMechL_cyl | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 3 | 768 | craft,foldCast
+   r136:PerspectiveCamera | gearMech_edMechLowL | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 3 | 4524 | craft,foldCast
+   r136:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / glass | ShaderMaterial transparent | whole | 3 | 9756 | aeroCompanion,edHi,craft
+   r136:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / glass | aeroskin:scuff transparent | whole | 3 | 9756 | craft
+   r136:PerspectiveCamera | gearMech_edMechR_sc1 | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 2 | 720 | craft,foldCast
+   r136:PerspectiveCamera | gearMech_edMechR_sc2 | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 2 | 720 | craft,foldCast
+   r136:PerspectiveCamera | gearMech_edMechR_brace2 | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 2 | 960 | craft
+   r136:PerspectiveCamera | gearMech_edMechL_sc1 | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 2 | 720 | craft,foldCast
+   r136:PerspectiveCamera | gearMech_edMechL_sc2 | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 2 | 720 | craft,foldCast
+   r136:PerspectiveCamera | gearMech_edMechL_brace2 | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 2 | 960 | craft
+   r136:PerspectiveCamera | gearMech_edMechR_rod | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 2 | 288 | craft,foldCast
+   r136:PerspectiveCamera | gearMech_edMechL_rod | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 2 | 288 | craft,foldCast
+   r136:PerspectiveCamera | Group | (no name) | Mesh | aircraft / lights | MeshStandardMaterial | whole | 2 | 1548 | craft
+   r136:PerspectiveCamera | Mesh | (no name) | Mesh | aircraft / model | MeshStandardMaterial transparent | whole | 2 | 5760 | craft
+   r136:PerspectiveCamera | crewFrame | char:ch20:Ch20 | SkinnedMesh | aircraft / characters | char:ch20:Ch20_body | whole | 1 | 149601 | smallSkinRoot,craft
+   r136:PerspectiveCamera | crewFrame | char:ch22:Ch22_Body | SkinnedMesh | aircraft / characters | char:ch22:Ch22_body | whole | 1 | 57516 | smallSkinRoot,craft
+   r136:PerspectiveCamera | crewFrame | char:ch22:Ch22_Pants | SkinnedMesh | aircraft / characters | char:ch22:Ch22_body | whole | 1 | 23946 | smallSkinRoot,craft
+   r136:PerspectiveCamera | crewFrame | char:ch22:Ch22_Shirt | SkinnedMesh | aircraft / characters | char:ch22:Ch22_body | whole | 1 | 26070 | smallSkinRoot,craft
+   r136:PerspectiveCamera | crewFrame | char:ch22:Ch22_Sneakers | SkinnedMesh | aircraft / characters | char:ch22:Ch22_body | whole | 1 | 24024 | smallSkinRoot,craft
+   r136:PerspectiveCamera | crewFrame | char:ch22:Ch22_Hair | SkinnedMesh | aircraft / characters | char:ch22:Ch22_hair | whole | 1 | 31215 | smallSkinRoot,craft
+   r136:PerspectiveCamera | crewFrame | char:ch22:Ch22_Eyelashes | SkinnedMesh | aircraft / characters | char:ch22:Ch22_hair | whole | 1 | 2112 | smallSkinRoot,craft
+   r136:PerspectiveCamera | gearMech_edMechR_brace1 | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 1 | 672 | craft,foldCast
+   r136:PerspectiveCamera | gearMech_edMechL_brace1 | (no name) | Mesh | aircraft / skin | aeroskin:scuff | whole | 1 | 672 | craft,foldCast
+   r136:PerspectiveCamera | cabinFar | cabinFar | Mesh | aircraft / instrument panel | cabinFar | whole | 1 | 239850 | cabinFar
