@@ -1,2 +1,4 @@
 2026-12-30T14:27:01.775Z line 8 started: pid 6581 (+ tree: 6581 6596 6598 6599 6600 6601 6602 6608 6597 6603 6604 6605 6606 6607 6609 6590 6591 6592 6593 6594 6595 ) - node tools/run_gates_long.js --no-build --jobs=2 --verbose -|/opt/node22/bin/node _skis_ardent.js --gate|/opt/node22/bin/node _phonetrip_check.js|
 2026-12-30T14:27:01.786Z line 8 stopped (HELD)
+line8.log: 0 bytes, GATE lines 0
+watcher: the list blob at the end 04b623680292f03523eeb499f0cc1530c6321c64 (commit's 04b623680292f03523eeb499f0cc1530c6321c64)

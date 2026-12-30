@@ -1,1 +1,1 @@
-RUNNING 15:13Z: line 12 exit 0 15:13:15 (line 8 HELD, see HELD.txt)
+DONE 15:13Z 30 Dec, run.sh exit 0: REDS C30F W 6 DONE 15:13:16: PASS 37 / FAIL 0 / NO VERDICT 12 (run_gates gates; DERIVED rows above) (line 8 HELD: its 12 gates' NO VERDICT rows are the hold)
