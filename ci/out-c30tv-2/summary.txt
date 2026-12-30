@@ -12,3 +12,4 @@ WAKELOCK  PASS   427.9 s
 GATE DESTTO: PASS
 DESTTO    PASS  3044.8 s
 == line 5 start 00:42:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT
+== line 5 start 01:13:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT

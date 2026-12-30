@@ -1,0 +1,1 @@
+-- WORKER-2: pass 1 stopped at line 5's start 00:43:05 for A0's piececeil-1 insert (line 4 was the last one finished); line 5 reruns whole on resume
