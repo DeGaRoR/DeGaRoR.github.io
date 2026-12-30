@@ -3,3 +3,4 @@ final1: BORDER dsf 1.5: FAIL (18 of 36 sheets over 0.02; the largest border shar
 final1: BORDER dsf 1: PASS (0 of 36 sheets over 0.02; the largest border share 0.0038) [750 s]
 final-2 BUILD exit 0
 final2: BORDER dsf 1.5: PASS (0 of 36 sheets over 0.02; the largest border share 0.0038) [884 s]
+final2: BORDER dsf 1: PASS (0 of 36 sheets over 0.02; the largest border share 0.0038) [837 s]
