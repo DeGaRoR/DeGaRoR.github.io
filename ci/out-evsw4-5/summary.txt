@@ -108,3 +108,4 @@ PLANEFICHE PASS       1 PASS;
 REDS EVSW W 5 DONE 01:37:02: PASS 20 / FAIL 0 / NO VERDICT 1 (run_gates gates; DERIVED rows above)
 == WORKER-5: lone reruns (A0's default: a gate killed or with no GATE line, once more ALONE --jobs=1): INTROSCENE
    rerun INTROSCENE exit 1 01:37:10: NO VERDICT (no GATE line)
+REDS EVSW W 5 DONE (WORKER-5, after the lone reruns above; run.sh's counts above are the first runs)
