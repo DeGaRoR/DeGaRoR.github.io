@@ -1,0 +1,9 @@
+=== HEADING ===
+HEADING: 0 failure(s), 51 s
+GATE HEADING: PASS
+
+──────── summary ────────
+HEADING   PASS    51.2 s
+total             51.2 s
+
+BATTERY: PASS

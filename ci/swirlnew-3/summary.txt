@@ -62,3 +62,5 @@ swirlnew-3 (WORKER-5) - ref claude/ready/swirlnew-3 = 5fa9843a852ec8a3c9c267fc6f
       GATE ENGTORQUE: FAIL (4)
 21:10:03 step 6 ENGCONFIG start
 21:13:23    step 6 ENGCONFIG exit 0, wall 200 s: GATE ENGCONFIG: PASS   ENGCONFIG PASS 199.7 s
+21:13:27 step 6 HEADING start
+21:14:18    step 6 HEADING exit 0, wall 51 s: GATE HEADING: PASS   HEADING PASS 51.2 s
