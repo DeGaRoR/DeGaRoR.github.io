@@ -1,0 +1,1 @@
+ATTEMPT 1 (16:04Z) gave NO VERDICT for both gates by WORKER-4's own error: its wrapper called /usr/bin/time, which this machine lacks (exit 127, 'No such file or directory'); no gate ran. Attempt 2 measures with /workspace/rsswall.py instead (copied here).
