@@ -10103,6 +10103,16 @@
   // uniforms, all at that moment (the first step runs where gdBuild ran: inside FLOWN_BAKE.withKept); then it walks the
   // triangles, yielding every 64 - so a grid made over many pictures is the grid of its first step's moment, to the byte.
   // gdGather (above) drains it in one call: gdBuild, gdRoll and the tools as before.
+  // ws859-4 (REDS' door run of ws859-3: the same moment's one-shot grid had 9-14 cells MORE - the later slices read the meshes'
+  // LIVE arrays, outside withKept: the bake's folds share them, animated parts move): the first step COPIES each mesh's index,
+  // position and rest arrays (gdSnap: a plain copy; an interleaved one de-interleaved), and the walk reads only the copies.
+  function gdSnap(a) {
+    if (!a) return null;
+    if (!a.isInterleavedBufferAttribute) return new THREE.BufferAttribute(a.array.slice(), a.itemSize, a.normalized);
+    const s = a.itemSize, o = new Float32Array(a.count * s);
+    for (let i = 0; i < a.count; i++) { o[i * s] = a.getX(i); if (s > 1) o[i * s + 1] = a.getY(i); if (s > 2) o[i * s + 2] = a.getZ(i); if (s > 3) o[i * s + 3] = a.getW(i); }
+    return new THREE.BufferAttribute(o, s);
+  }
   function* gdGatherSteps(U) {
     const inv = U.uCraftInv.value, v = new THREE.Vector3(), L = [];
     const WW = U.uWxW.value.map(w => w.clone()), WD = U.uWxWd.value.map(w => w.clone()), nW = Math.round(U.uWxN.value.y);
@@ -10115,13 +10125,13 @@
       const m = Array.isArray(o.material) ? o.material[0] : o.material, ud = m && m.userData;
       if (!m || (ud && (ud.flownBaked || ud.aeroFinish === 'glass')) || (m.transparent && m.opacity < 0.3)) return;   // (the bake's folds share the live meshes' arrays)
       const g = o.geometry, n = g.index ? g.index.count : g.attributes.position.count;
-      L.push({ g, n, M4: new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld) }); nT += Math.floor(n / 3);
+      L.push({ n, name: (o.name || (o.parent && o.parent.name) || o.type).slice(0, 48), ix: gdSnap(g.index), P: gdSnap(g.attributes.position), R: gdSnap(g.attributes.aRest), M4: new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld) }); nT += Math.floor(n / 3);
     });
     const T = new Float32Array(nT * 9), part = new Uint8Array(nT);   // (the arrays at their size: no copy at the end)
     yield 0;
     let t = 0;
     for (const e of L) {
-      const g = e.g, M4 = e.M4, P = g.attributes.position, R = g.attributes.aRest, ix = g.index, n = e.n;
+      const M4 = e.M4, P = e.P, R = e.R, ix = e.ix, n = e.n; e.t0 = t;
       const at = (i, out) => { const k = ix ? ix.getX(i) : i;
         if (R && R.getW(k) > 2.5) { out[0] = R.getX(k); out[1] = R.getY(k); out[2] = R.getZ(k); return; }   // WS-063: already craft
         if (R && R.getW(k) > 1.5) v.set(R.getX(k), R.getY(k), R.getZ(k)); else v.set(P.getX(k), P.getY(k), P.getZ(k));
@@ -10138,7 +10148,8 @@
       }
     }
     let zLow = Infinity; for (let j = 0; j < nW; j++) zLow = Math.min(zLow, WW[j].z);
-    return { tris: t === nT ? T : T.slice(0, t * 9), part: t === nT ? part : part.slice(0, t), zLow: isFinite(zLow) ? zLow : null };
+    for (let q = 0; q < L.length; q++) L[q].t1 = q + 1 < L.length ? L[q + 1].t0 : t;   // (each mesh's triangles: GATE GDSLICE names a differing cell's mesh)
+    return { meshes: L.map(e => ({ name: e.name, t0: e.t0, t1: e.t1 })), tris: t === nT ? T : T.slice(0, t * 9), part: t === nT ? part : part.slice(0, t), zLow: isFinite(zLow) ? zLow : null };
   }
   function gdBuild() {
     const U = gdU(), h = gdCell();
@@ -10196,6 +10207,15 @@
       const R = J.ref.tris.length ? GROUND_DEPOSIT.make(J.ref.tris, J.ref.part, { h: G.h, zLow: J.ref.zLow }) : null;
       let d = R ? 0 : -1; if (R) { const n = Math.min(R.occ.length, G.occ.length); for (let i = 0; i < n; i++) if (R.occ[i] !== G.occ[i]) d++; }
       GDX.slice.check = { same: !!(R && R.nx === G.nx && R.ny === G.ny && R.nz === G.nz && R.o.join() === G.o.join() && d === 0), diff: d, occ: [G.occupied, R ? R.occupied : -1], o: [G.o.map(x => Math.round(x * 1000) / 1000), R ? R.o.map(x => Math.round(x * 1000) / 1000) : null] };
+      if (R && d > 0 && J.ref.meshes && R.nx === G.nx && R.ny === G.ny && R.nz === G.nz) {   // (A0: WHICH MESH holds the differing cells - its triangles' corners and middles in them, by name)
+        const D = new Set(); for (let i = 0; i < R.occ.length; i++) if (R.occ[i] !== G.occ[i]) D.add(i);
+        const T = J.ref.tris, ih = 1 / R.h, cell = (x, y, z) => { const i = Math.floor((x - R.o[0]) * ih), j = Math.floor((y - R.o[1]) * ih), k = Math.floor((z - R.o[2]) * ih); return (i < 0 || j < 0 || k < 0 || i >= R.nx || j >= R.ny || k >= R.nz) ? -1 : (k * R.ny + j) * R.nx + i; };
+        const by = {};
+        for (const m of J.ref.meshes) for (let t = m.t0; t < m.t1; t++) { const b = t * 9;
+          const hit = [cell(T[b], T[b + 1], T[b + 2]), cell(T[b + 3], T[b + 4], T[b + 5]), cell(T[b + 6], T[b + 7], T[b + 8]), cell((T[b] + T[b + 3] + T[b + 6]) / 3, (T[b + 1] + T[b + 4] + T[b + 7]) / 3, (T[b + 2] + T[b + 5] + T[b + 8]) / 3)].filter(c => D.has(c)).length;
+          if (hit) by[m.name] = (by[m.name] || 0) + hit; }
+        GDX.slice.check.meshes = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      }
     }
     if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gdslice', GDX.slice.maxMs, GDX.slice);
   }

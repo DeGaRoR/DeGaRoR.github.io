@@ -11,7 +11,7 @@
 //   N  node, every run: GROUND_DEPOSIT.makeSteps against make() on a real-size aeroplane of triangles - the same grid to
 //      the byte, and makeSteps truly yields (a slice is a few triangles); app.js's wiring by its text (gdFrame begins the
 //      job at the park and steps it every picture, the first slice inside FLOWN_BAKE.withKept, the room 0.5-4 ms from PACE,
-//      ?gdslice=0 the one-slice build, the one-shot gdBuild kept for the tools); FIVE BREAKS of the sources run in EVERY run
+//      ?gdslice=0 the one-slice build, the one-shot gdBuild kept for the tools); SIX BREAKS of the sources run in EVERY run
 //      and each must be caught (a break that no longer applies to the source is a FAIL - REDS 30 Dec)
 //   P  the page (tools/_page_node.js: dev.html's own scripts, the virtual clock), three children, one page each:
 //      home   a garage boot, Go: the roll-out lands, the plane stands - the grid made in >= 10 slices, none past 4.5 ms of
@@ -77,6 +77,8 @@ function nodePart(appSrc, gdSrc) {
     'N7 the build is the gather then the voxels, each a generator (the meshes taken in the first step, then 64 triangles a step)');
   has(/gat = FBk \? FBk\(\(\) => gdGather\(U\)\) : gdGather\(U\);/.test(appSrc) && /function gdGather\(U\) \{ const g = gdGatherSteps\(U\); let r; while \(!\(r = g\.next\(\)\)\.done\); return r\.value; \}/.test(appSrc) ? /./ : /$^/,
     'N8 the one-shot gdBuild kept (FLYDIY_GD.build, gdRoll, the tools) - the same gather, drained in one call');
+  has(/L\.push\(\{ n, ix: gdSnap\(g\.index\), P: gdSnap\(g\.attributes\.position\), R: gdSnap\(g\.attributes\.aRest\), M4: /.test(appSrc) && /const M4 = e\.M4, P = e\.P, R = e\.R, ix = e\.ix, n = e\.n;/.test(appSrc) ? /./ : /$^/,
+    "N9 the first step COPIES every mesh's index, position and rest arrays, and the walk reads only the copies (ws859-3's door run: the live arrays, read in later slices, gave 9-14 cells fewer)");
   return { out, fails: out.filter(l => l.startsWith('FAIL')).length };
 }
 function breaks(appSrc, gdSrc) {
@@ -86,6 +88,7 @@ function breaks(appSrc, gdSrc) {
     ['the first slice outside withKept', a => a.replace('r = FBk ? FBk(() => J.g.next()) : J.g.next();', 'r = J.g.next();'), g => g],
     ['the room up to 40 ms', a => a.replace('const GD_ROOM = { min: 0.5, max: 4, share: 0.9 };', 'const GD_ROOM = { min: 0.5, max: 40, share: 0.9 };'), g => g],
     ['the voxels never yield', a => a, g => g.replace('      if ((t & 15) === 15) yield t;\n', '')],
+    ['the walk reads a live array', a => a.replace('P: gdSnap(g.attributes.position)', 'P: g.attributes.position'), g => g],
   ];
   const out = []; let bad = 0;
   for (const [n, fa, fg] of B) {
@@ -132,7 +135,7 @@ function verdict(r) {
   else {
     yes(r.slice && r.slice.slices >= 10 && r.slice.maxMs <= 4.5, r.k + ': made in slices, none past 4.5 ms of the page\'s clock (' + sl + ')');
     const C = r.slice && r.slice.check;
-    yes(sameNow(r), r.k + ': the sliced grid = the one-shot grid of the SAME moment (?gdcheck=1), to the byte' + (C ? ' (' + C.diff + ' cells differ; occupied ' + C.occ.join(' / ') + '; origin ' + JSON.stringify(C.o) + ')' : ' (no check record)'));
+    yes(sameNow(r), r.k + ': the sliced grid = the one-shot grid of the SAME moment (?gdcheck=1), to the byte' + (C ? ' (' + C.diff + ' cells differ; occupied ' + C.occ.join(' / ') + '; origin ' + JSON.stringify(C.o) + (C.meshes ? '; in the meshes ' + JSON.stringify(C.meshes) : '') + ')' : ' (no check record)'));
   }
   if (r.grid) lines.push('  INFO ' + r.k + ': a one-shot FLYDIY_GD.build() made after the job (another moment: the propeller, the gear) - ' + (r.same ? 'the same bytes' : (r.diffCells != null ? r.diffCells + ' cells differ' : 'no grid')) + '; occupied ' + r.occ + (r.occ2 != null ? ' / ' + r.occ2 : '') + ', origin ' + JSON.stringify(r.o) + (r.o2 ? ' / ' + JSON.stringify(r.o2) : ''));
   if (r.k === 'w14') yes(!!r.spawned, 'w14: FLYDIY_ROUTE.spawn(\'w14\') pressed in the shed');
