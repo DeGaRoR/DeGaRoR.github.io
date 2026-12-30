@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T03:08:21Z (UTC)
+- updated: 2026-12-30T03:08:44Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-30T03:08:21Z c30tv-W6 ended; holding
+- running: c30tv-W6x (alone)
+- last progress: 2026-12-30T03:08:44Z c30tv-W6x starts
 
 ## Queue (in order)
 RUNNING: c30tv-W6 (9fa6d8330, TV2b count; line 12 HELD) -> c30tv-W6x (b4aa51106, the held line less WINCH, 11 node gates) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
