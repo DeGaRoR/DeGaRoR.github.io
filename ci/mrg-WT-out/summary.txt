@@ -22,3 +22,7 @@ GATE PROGRAMS
 GATE PROGRAMS: PASS
 PROGRAMS  PASS     3.6 s
 == line 8 start 08:10:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
+   line 8 exit 0 08:11:35
+GATE PREMISES: PASS
+PREMISES  PASS    68.5 s
+== line 9 start 08:11:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATER
