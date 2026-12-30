@@ -1,1 +1,4 @@
 treelight-4t-WN HEAD 3fd02b3cac5d382a5ab3a159239218d1256fe070 start 2026-12-30T15:59:42Z
+== line 1 start 15:59:44: node --check tools/_cover_check.js && echo "CHECK ok tools/_cover_check.js"
+   line 1 exit 0 15:59:54 wall 10 s, peak RSS one process 23 MB, all processes 23 MB (ps every 10 s)
+CHECK ok tools/_cover_check.js
