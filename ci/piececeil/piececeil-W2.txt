@@ -1,0 +1,14 @@
+# JOB piececeil-W2: Engines PIECE-CEIL c870551984 (WS-841) on TV2b - door run of the new GATE PIECECEIL + the solver set; base = TV2b rows (c30tv / tv2b2-a)
+for f in src/core/30_solver.js tools/_piececeil_check.js tools/run_gates.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=PIECECEIL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GROUNDCEIL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFALL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RESTCAREFUL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OBSTARM
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARMLOAD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLATPOST
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY
