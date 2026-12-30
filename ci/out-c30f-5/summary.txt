@@ -69,3 +69,4 @@ GARAGEIDS PASS  1900.1 s
    extra line TAKEOFF exit 0 16:09:38
 GATE TAKEOFF: PASS
    TAKEOFF   PASS   317.0 s
+== line 17 start 16:09:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DESTTO
