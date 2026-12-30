@@ -27,3 +27,7 @@ GATE FLOATCG: PASS
 FLOATCG   PASS  1269.1 s
 == line 8 start 14:47:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
 == line 8 start 14:47:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+   line 8 exit 0 15:05:27
+GATE CABINFAR: PASS
+CABINFAR  PASS  1057.3 s
+== line 9 start 15:05:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
