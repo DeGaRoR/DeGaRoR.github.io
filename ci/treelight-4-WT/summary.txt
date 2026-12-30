@@ -1,1 +1,4 @@
 RUNNING treelight-4-WT on WORKER-4 since 16:03Z, alone
+CHECK trees.js, render_world.js | exit 0
+BUILD | exit 0 (log build.log; never committed)
+3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)
