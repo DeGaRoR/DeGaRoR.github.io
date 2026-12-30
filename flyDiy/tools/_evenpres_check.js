@@ -45,6 +45,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const SELF = process.env.EVENPRES_SELFTEST === '1';
+const TRACE = process.env.EVENPRES_TRACE === '1';   // (Perf / A0 30 Dec: row 2's failing pictures printed frame by frame, off beside on; no verdict changes)
 const appSrc = fs.readFileSync(process.env.EVENPRES_APP || path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8');
 const aaSrc = fs.readFileSync(process.env.EVENPRES_AA || path.join(__dirname, '..', 'src', 'viewer', 'aa_resolve.js'), 'utf8');
 // THE SCREEN'S TAIL (Perf's trace, 1775 real pictures, A0 30 Dec): a picture leaves for the screen 3.8 / 5.0 / 6.8 ms (10 / 50 / 90 %)
@@ -143,6 +144,7 @@ function run(code, st) {
     if (code.site) L.site('P' + picN, CAM, st); else { aa.render('P' + picN, CAM); SKY_GLARE.render(renderer); }
     gpuReady = clk.t + (st.gpu ? st.gpu(picN) : 0);
     if (code.holdLine) L.holdTick(ts);
+    { const D = draws[draws.length - 1]; D.end = clk.t; D.kept = !!aa[NAMES.kept](); D.hold = !!(window.FLYDIY_PRES && window.FLYDIY_PRES.hold); }   // (the trace only)
     if (st.feed) L.PACE.end(st.work(picN), 0, (pc && pc.steps) || 1, ts, 0);
     if (st.at20) { fr20++; if (L.PACE.state().steady.cap === 20) at20++; } };
   const siteFn = (!code.site ? '' : '\n  function site(scene, camera, st) {\n    const inGarage = !!st.garage, introAt = 0, inShed = false, userPaused = !!st.paused, photoOn = !!st.photo, photoGrab = !!st.shot;\n' +
@@ -193,7 +195,7 @@ function run(code, st) {
       if (e === 'render:scene:rt') { if (fsFirst) hd = true; sc = true; fsd = false; } if (e === 'render:fs:canvas') { if (!sc) fsFirst = true; fsd = true; } } }
   const late5 = draws.filter(d => d.start >= END - 5000).length;   // the loop still drawing in the last 5 s
   return { onScr, rec, hS: hist(onScr), two: onScr.filter(x => x === 2).length / Math.max(1, onScr.length), twoRec: rec.filter(x => x === 2).length / Math.max(1, rec.length),
-    lat, screen: byK, shownIds: new Set(byK.map(s => s.id)), draws, calls, log, keptTasks, withWork, at20, fr20, pinned, tails, atEvent, held, lost, late5, msgN,
+    screenRaw: screen, lat, screen: byK, shownIds: new Set(byK.map(s => s.id)), draws, calls, log, keptTasks, withWork, at20, fr20, pinned, tails, atEvent, held, lost, late5, msgN,
     pres: Object.assign({}, window.FLYDIY_PRES || {}), n: draws.length };
 }
 
@@ -229,6 +231,15 @@ function rows(code, tag, textSrc) {
     let worst = -9, overLate = 0, overN = 0;
     for (const [n, lb] of b.lat) { const la = a.lat.get(n); if (la == null || la === Infinity || n <= 30 || n >= b.n - 2) continue; worst = Math.max(worst, lb - la); if (w(n) >= 30) { overN++; if (lb > la) overLate++; } }
     say(2, worst <= 1 && overLate === 0, '2. work ' + nm + ': at most ' + (worst === Infinity ? 'LOST (a picture off shows, on never)' : worst + ' refresh') + ' later than off, ' + overLate + ' of ' + overN + ' pictures of 30 ms or more later' + (overN ? '' : ' (none of 30 ms or more at this load: the first clause alone)'));
+    if (TRACE && tag && !(worst <= 1 && overLate === 0)) {   // EVENPRES_TRACE=1: up to 3 failing pictures, each with the two before and one after
+      const f1 = v => v == null ? '-' : (+v).toFixed(1);
+      const pic = (r, m) => { const d = r.draws[m - 1]; if (!d) return '#' + m + ' -'; const s = r.screenRaw.find(e => e.id === m);
+        return '#' + m + ' work ' + f1(w(m)) + ' ts ' + f1(d.ts - 100) + ' start ' + f1(d.start - 100) + ' end ' + f1(d.end - 100) + (d.kept ? ' KEPT' : '') + (d.hold ? ' hold' : '') +
+          ' presented ' + (s ? f1(s.t - 100) + ' -> refresh ' + s.k + ' (' + f1(s.k * 1000 / 60) + ' ms)' : 'never') + ' lat ' + r.lat.get(m); };
+      const bad = [...b.lat].filter(([n, lb]) => { const la = a.lat.get(n); return la != null && la !== Infinity && n > 30 && n < b.n - 2 && (lb - la > 1 || (w(n) >= 30 && lb > la)); }).slice(0, 3);
+      for (const [n] of bad) { console.log('    TRACE ' + nm + ', picture ' + n + ' (off lat ' + a.lat.get(n) + ', on lat ' + b.lat.get(n) + ') - times in ms from the start:');
+        for (let m = n - 2; m <= n + 1; m++) console.log('      off ' + pic(a, m) + '\n      on  ' + pic(b, m)); }
+    }
   }
   // 3. off = today's calls, today's order, today's screen
   for (const [nm, x] of [['10-30 ms', { work: work10_30 }], ['20-38 ms', { work: w2038 }], ['the shader guard holding a frame in 17', { work: work10_30, held: n => n % 17 === 0 }], ['the 60 cap', { work: () => 8, fps: 60 }]]) {
