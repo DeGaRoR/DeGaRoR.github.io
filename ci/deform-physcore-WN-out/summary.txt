@@ -7,3 +7,5 @@ the 3-hour copy made
    SIZECORE exit 1 11:25:51: FAIL FAIL (11)
 == DMGMEMBERS start 11:25:54
    DMGMEMBERS exit 0 11:27:31: PASS
+== DMGINTEGRITY start 11:27:33
+   DMGINTEGRITY exit 0 11:28:49: PASS
