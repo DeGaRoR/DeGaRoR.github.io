@@ -31,3 +31,7 @@ GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
 GATE GLARESEAT: PASS
 GLARESEAT PASS  1076.8 s
 == line 9 start 15:03:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
+   line 9 exit 0 15:14:03
+GATE ENGHEADS-PAGE: PASS
+ENGHEADS-PAGE PASS   625.9 s
+== line 10 start 15:14:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STEERNEW
