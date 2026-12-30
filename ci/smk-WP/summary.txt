@@ -1,0 +1,1 @@
+RUNNING smk-WP (started 04:58:17): claude/ci/smk-1 39231b46d, bash ci/smk/run.sh P "/workspace/wt-job-smk-WP/out-smk-P" as written from the repo root, list ci/smk/smk-WP.txt as committed, alone; out-smk-P/ pushed in place after every list line
