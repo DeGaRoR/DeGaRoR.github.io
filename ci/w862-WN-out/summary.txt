@@ -26,3 +26,7 @@ GROUNDCEIL PASS   830.8 s
 GATE MICRO: PASS
 MICRO     PASS   120.8 s
 == line 9 start 06:57:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDLADDER
+   line 9 exit 0 06:58:02
+GATE MUDLADDER: PASS
+MUDLADDER PASS    27.8 s
+== line 10 start 06:58:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMCOOK
