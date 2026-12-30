@@ -52,3 +52,7 @@ OPENORDER PASS   634.8 s  [4 shards]
 GATE POSEHIDDEN: PASS
 POSEHIDDEN PASS   462.5 s
 == line 12 start 06:59:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ULTRALIGHT
+   line 12 exit 0 07:06:36
+GATE ULTRALIGHT: PASS
+ULTRALIGHT PASS   450.5 s
+== line 13 start 07:06:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
