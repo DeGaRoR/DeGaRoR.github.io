@@ -28,3 +28,7 @@ PAVEMENT | exit 0 | GATE PAVEMENT: PASS | peak RSS 1691 MiB summed tree / 908 Mi
   PAVEMENT timing row: PASS CONTROL: the ask WITHOUT the gather (one frame, the old test) breaks the same law - 99.7 ms in 1 slice > 2 + 17.889 ms (the one-frame build: 103.8 ms)
   PAVEMENT timing row: PASS the slicer stops at the first road past the budget: roads a slice 3 3 3 1, each once in order
 PAVEMENT  PASS    53.9 s
+FRAMECOST | exit 0 | GATE FRAMECOST: PASS | peak RSS 10659 MiB summed tree / 5392 MiB largest process | wall 259.0 s | 19:40:04-19:44:23Z
+  FRAMECOST timing row:        crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  FRAMECOST timing row:        crew (reported, AS6): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
+FRAMECOST PASS   258.6 s
