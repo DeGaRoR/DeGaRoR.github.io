@@ -5,3 +5,4 @@ W8 TIMING NOTE: PAVEMENT has an absolute wall-clock row (verdict(ms < 2000) on 1
 W8 run.sh ended at 2026-12-30T05:44:39Z (rc not caught: supervisor replaced to add the reruns; the summary's own lines stand)
 W8 ALONE RERUN STRIPINC start 05:44:42
 W8 ALONE RERUN PAVEXACT start 05:51:18
+W8 ALONE RERUN COMPSTEPS start 05:58:57
