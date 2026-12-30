@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T00:55:52Z (UTC)
+- updated: 2026-12-30T01:20:54Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: c30tv-W9n.
+- state: ALIVE. BUSY: c30tv-W9n (resumed at line 4).
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,14 +64,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30tv-W9n (from * A0 REDS: W9's c30tv list less the 6 timing gates) b68e406b75, fresh worktree, tree not edited -> ci/c30tv-W9n-out/ on claude/ci-results-c30tv-W9n, a push after every line. RUNNING since 00:24Z; BUILD 0. HELD lines (W9's read, REDS' 'hold that line only'): 12 (AUDIOENG judges 'ms < 1.0 per 128-frame block'), 13 (ROLLANIM 'us < 200 a hooked frame'), 14 (HYDRO 'bake budget bakeMs < 1500', Date.now): their 35 gates do not run (NO VERDICT); details in HELD.txt. Lines 3-11, 15 and DERIVED 6 run. CUT (REDS 01:0xZ): it stops after line 3 (STANDYIELD, running) ends; then keyh-W9, then the resume at line 4.
+- c30tv-W9n (from * A0 REDS: W9's c30tv list less the 6 timing gates) b68e406b75, its own worktree, tree not edited -> ci/c30tv-W9n-out/ on claude/ci-results-c30tv-W9n, a push after every line. Started 00:24Z; BUILD 0; line 3 STANDYIELD PASS (2248 s); CUT after line 3 at 01:01:44Z for keyh-W9 (REDS); RESUMED at line 4 (NOSELEG) 01:20:31Z. HELD lines (W9's read; REDS' 'hold that line only'): 12 (AUDIOENG 'ms < 1.0 per 128-frame block'), 13 (ROLLANIM 'us < 200 a hooked frame'), 14 (HYDRO 'bake budget bakeMs < 1500', Date.now); their 35 gates do not run (NO VERDICT); details in HELD.txt.
 
 ## Queue (in order)
-- keyh-W9 (from * A0 REDS, Game WS-855 for TV3, node) 3aac382f04, fresh tree, bash ci/keyh/run.sh 9 -> claude/ci-results-keyh-W9; starts when c30tv-W9n's line 3 ends. No line held: by W9's read none judges a wall-clock time or opens a browser (KEYHOLD counts holds and waits; WORLDRENDER sets its own virtual performance.now; BOOT a fake clock).
-- c30tv-W9n RESUME at line 4 (START=4), right after keyh-W9.
 - savecyc-1 shard 4 of 6: on hold until REDS says so.
 
 ## Finished
+- keyh-W9: REDS KEYH W 9 DONE 01:20:18Z on 3aac382f04, as committed, in its own fresh tree -> claude/ci-results-keyh-W9 (0437492fc): PASS 14 / FAIL 0 / NO VERDICT 0 - CHECK ok 4 files, BUILD 0, COMMITHYGIENE, KEYHOLD (the door run), PROGRAMS, HULLWARM, BOOT, WORLDRENDER, SHADOWSKY, GFX, GARAGEFIRST, INTROSCENE, CABINFIRST (936 s), WORKSHOP, SHEDSHADOW, GARAGEVIEW each PASS by its own GATE line. No line held.
 - c30tv-W9 and stepcost-1: DROPPED from W9 by REDS (00:2xZ: c30tv-W9 replaced by c30tv-W9n, its 6 timing gates go to W5 as c30tv-WT; stepcost-1/-2 are timing, stepcost-3 goes to W10). Neither was started.
 - t29b-6 PUSH FIX (30 Dec): its results had NOT reached claude/ci-results-t29b-count (REDS was right). 4ce3223985 (another run, 22:09Z 28 Dec) dropped W9's queued note, so each later W9 push stopped on a merge conflict, and the runner hid the failure. Now merged with W9's files kept and pushed: 362ab641b, ci/t29b-6-out/ (18 files), 'REDS T29B 6 DONE 03:57:13: PASS 53 / FAIL 2 / NO VERDICT 0'. The merge only adds files under ci/t29b-6-out/.
 - ws772-11b: DONE 17:17Z on b4ff690cde, as committed -> ci/ws772-11 on claude/ci-results-ws772-11 (007fb7652). build 0, survey2 0, 'ALL DONE'; SURVEY2 21 cards, every card IDLE and CTL yields 0 / breaks 0 (the thin-member counts are in survey2.txt).
