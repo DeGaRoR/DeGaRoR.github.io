@@ -8,3 +8,8 @@ c30tv-W7 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 start 2026-12-30T01:59:11
 GATE HUDQUIET: PASS
 HUDQUIET  PASS   344.1 s
 == line 4 start 02:04:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+   line 4 exit 0 02:14:18
+GATE STRIPWORKER
+GATE STRIPWORKER: PASS
+STRIPWORKER PASS   560.5 s
+== line 5 start 02:14:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCOMPOSITE
