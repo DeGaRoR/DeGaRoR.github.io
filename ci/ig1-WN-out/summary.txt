@@ -23,3 +23,7 @@ TREES     PASS     9.6 s
    line 9 exit 0 07:48:30
 GATE TREEWALK: PASS
 TREEWALK  PASS   328.1 s
+== line 10 start 07:48:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FARSLOTS
+   line 10 exit 0 07:48:39
+GATE FARSLOTS: PASS
+FARSLOTS  PASS     6.8 s
