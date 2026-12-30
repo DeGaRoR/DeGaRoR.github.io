@@ -7,3 +7,4 @@ w862p-WT HEAD f8920b1a5bd9f5c5b27800450cf4ee6014e29fe0 start 2026-12-30T07:05:14
    line 3 exit 0 07:05:32
 == per gate (w862p-WT, 07:05:32)
 REDS W862P W T DONE 07:05:32: PASS 0 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
