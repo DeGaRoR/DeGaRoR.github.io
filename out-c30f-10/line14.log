@@ -1,0 +1,12 @@
+=== HYDRO ===
+bank slope max 1.371 (bound 2.0)
+wet fraction 53.8%
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 345 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+
+──────── summary ────────
+HYDRO     PASS     3.4 s
+total              3.4 s
+
+BATTERY: PASS
