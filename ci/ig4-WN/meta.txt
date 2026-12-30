@@ -1,0 +1,7 @@
+id: ig4-WN (from * A0 REDS)
+ref: 45cd708cdf3fdf27d8b552df22129193eb6487a6 (claude/ci/ig4-WN), fresh detached worktree, HEAD 45cd708cdf3fdf27d8b552df22129193eb6487a6
+start UTC: 2026-12-30T09:58:57Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/ig4/run.sh "$PWD/out-ig4-N" 
+out: ci/ig4-WN-out/ = out-ig4-N/ copied after every step; ci/ig4-WN/summary.txt = its summary.txt
