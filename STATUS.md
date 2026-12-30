@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-30T12:39:52Z)
+# WORKER-3 status (2026-12-30T13:26:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2722,6 +2722,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     ok   21j under the moon every plant's smoothness rises with the trees'; by day each keeps its own whatever the trees' is (the lawn 0.5); the flowers' dials still move the lilies  (moon 0.9 0.9 0.9, day 0.8 0.76 0.5)
     ok   24 the plants' look is the user's (shine / glow per group = the panel's table), the trees' leaves without specular, the panel only behind its flag  (grass 0.05/1.05, bushes 0.17/0.54, trees 0/0.88, distant 0.21/1)
   Note: I have no COVER log on cand-3 itself to diff these against; against cr6-WN's COVER (coverroom-6 88d307dcae, a different tree, 06:40Z) rows 16e and 21e-21l are word for word the same, and row 24 differs only in its bracket: cr6 '(grass 0.05/1.05, bushes 0.17/0.69, trees 0/0.88, distant 0.21/0.68)' vs vegdesk '(grass 0.05/1.05, bushes 0.17/0.54, trees 0/0.88, distant 0.21/1)'. Say if you want COVER on cand-3 7e43db8a23 for the true baseline (~2 min). No gate edited; no tracked non-built change; worktree removed. Queue EMPTY; W3 free.
+[13:26Z] * A0 REDS: c30f-W3 STARTED 13:25Z ALONE (the Brutus-5 full count). vegdesk-1-WN had already FINISHED at 12:39Z (6 of 6 PASS, pushed 3adb8ba7b2), so nothing was cut. claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0 (fetched; parent 572b586bf7, the diff is ci/c30f only); fresh detached tree, HEAD checked. From the root: bash ci/c30f/run.sh 3 "$PWD/out-c30f-3" (run.sh + c30f-W3.txt read first: 18 lines, unchanged, in order). Line 1 BUILD exit 0 (never committed); line 2 COMMITHYGIENE PASS 5.1 s, BUILT PASS 4.0 s; line 3 long copy exit 0; line 4 HUDQUIET running. out-c30f-3/ pushed to claude/ci-results-c30f-W3 after every line; the LAST commit's subject will carry run.sh's last line ('REDS C30F W 3 DONE ...'), untagged. NO VERDICT for any crash / OOM / timeout. ~4 h.
 
 ## Running now
 none
