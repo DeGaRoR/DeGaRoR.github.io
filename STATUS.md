@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T22:16:47Z (UTC)
+- updated: 2026-12-30T22:51:07Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-cloudpin-1 (CLOUD pin proof + mutant)
-- last progress: 2026-12-30T22:16:46Z reds-cloudpin-1 starts
+- running: none: HOLDING
+- last progress: 2026-12-30T22:51:07Z reds-cloudpin-1 ended; holding
 
 ## Queue (in order)
 RUNNING: reds-cloudpin-1 (A: CLOUD on e7faf1573; B: the mutant on final-1 a94c29cae) -> then HOLDING. HELD for a decision: ws846u-1n.
