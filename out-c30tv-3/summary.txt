@@ -31,3 +31,7 @@ EDITFASTEQ PASS  1429.4 s  [4 shards]
 GATE FLOATCG: PASS
 FLOATCG   PASS   929.7 s
 == line 8 start 02:32:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+   line 8 exit 0 02:45:49
+GATE CABINFAR: PASS
+CABINFAR  PASS   819.9 s
+== line 9 start 02:45:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLIDE
