@@ -47,3 +47,44 @@ DMGLOOK   PASS    30.6 s
 == line 12 start 02:47:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERTANK,LINKFLEX,TURNPAD,PLAN,WINCH,FLOATSCLASSIC-WATER,ENGN,DESIGNCHECK,PHONEFX,COWL,DASH,FINALCLEAR
    line 12 exit 137 02:47:37
 == line 13 start 02:47:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MATLIB,TANKBAYS,WATERRAMP,GREENGRASS,ENGMESH,ECON,CREWSYM,HONEST,KNIFE,STRIPSURF,CLOCK,ENGHEADS
+   line 13 exit 0 02:49:53
+GATE CLOCK: PASS
+GATE STRIPSURF: PASS
+GATE HONEST: PASS
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GATE MATLIB
+GATE MATLIB: PASS
+GATE KNIFE: PASS
+GATE ENGMESH: PASS
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+GATE ENGHEADS: PASS
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+GATE CREWSYM: PASS
+GATE WATERRAMP: PASS
+GATE ECON: PASS
+GATE TANKBAYS: PASS
+CLOCK     PASS     9.2 s
+STRIPSURF PASS    10.5 s
+HONEST    PASS    14.9 s
+GREENGRASS PASS    30.5 s
+MATLIB    PASS    38.4 s
+KNIFE     PASS    10.0 s
+ENGMESH   PASS    25.4 s
+ENGHEADS  PASS     9.4 s
+CREWSYM   PASS    19.7 s
+WATERRAMP PASS    40.5 s
+ECON      PASS    22.5 s
+TANKBAYS  PASS    34.0 s
+== line 14 start 02:49:53: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WIPLINE,STABILATOR,TIPROW,SETTLE,IDLEPROP,STARTCHOOSER,CGBAND,DRIVETRAFFIC,HANGAR,PANEL,TUTORLOCK,CHARS

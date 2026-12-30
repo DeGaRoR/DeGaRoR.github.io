@@ -1,0 +1,507 @@
+[run_gates] 2/12 jobs done · running TANKBAYS 30 s, WATERRAMP 1 s
+[run_gates] 3/12 jobs done · running WATERRAMP 31 s, MATLIB 26 s
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== STRIPSURF ===
+(10.3 s)
+GATE STRIPSURF: PASS
+[run_gates] 7/12 jobs done · running HONEST 11 s, GREENGRASS 7 s
+=== HONEST ===
+-- S1: the undercarriage has drag --
+  ok     gear: the stock build is the reference — its drag delta is ~zero (0.0000 m²)
+  ok     gear: spats BUY drag back (0.380 < 0.475 m² axial)
+  ok     gear: doubling the tyres COSTS drag (0.676 m²)
+  ok     gear: dropping the lift struts shows up (0.442 m²)
+  ok     gear: a nosewheel spat buys drag on a trike (0.475 < 0.488 m²)
+  ok     gear: a tailwheel spat buys drag now the castor draws one (0.470 < 0.475 m²)
+  ok     gear: a leg fairing alone buys drag (0.429 < 0.475 m²)
+  ok     gear: the tail droplet shades the spat's own Cd (0.432 < 0.436 m²)
+  ok     gear: spats weigh (465.0 vs 459.9 kg) and carbon is lighter (463.0)
+-- S2: the ground has a surface --
+  ok     surface: the same aeroplane accelerates further on pavement (69 m vs 64 m grass in 8 s)
+  ok     surface: all eight ground classes, the five soft ones and the two wet rungs carry a row (15), the weather codes their dry rung's (true)
+  ok     surface: scree rolls hard, water harder, and brakes do NOTHING in water
+  ok     surface: the same run over scree falls short of the grass datum (42 m vs 64 m)
+  ok     surface: and a lakebed run barely moves at all (2 m) — ditching decelerates like it means it
+  ok     surface: HOME rolls like its declared grass, not like the forest (64 m vs stub 64 m)
+-- S4: the fin is real --
+  ok     fin: its own lift slope, off its own AR (3.03 < the stab's 3.34)
+  ok     fin: a taller fin has the steeper slope (3.80)
+  ok     fin: the stock weathervane number is in the fleet's band (0.114)
+  ok     fin: halving the fin area weakens the weathervane (0.066 < 0.114)
+-- S9: the truss pays (G185) --
+  ok     brace: a wired biplane pays its truss (0.194 m² > 0.10)
+  ok     brace: no wires, less drag (0.098 < 0.194 - 0.05)
+  ok     brace: an I-strut is cleaner than an N (0.075 < 0.098)
+  ok     brace: the sesquiplane's short plane flies its own lower slope (4.18 < 4.25)
+  ok     brace: a monoplane pays nothing here (0)
+-- S7/S8: the plaque agrees with itself --
+  ok     plaque: TORun IS roll + air, no padding factor (148 + 68 = 216)
+  ok     plaque: a weak climber pays a LONGER air segment (178 m vs 68 m)
+  ok     plaque: the displayed stall IS the measured one
+  ok     plaque: Vs, VsFlap and VsRatio are one instrument (0.856 vs 0.862)
+GATE HONEST: PASS
+=== GREENGRASS ===
+GATE GREENGRASS
+  ok   1a greenOf exported, the dial on by default (green 1, greenDens 0.8)
+  ok   1b lush and grass read green  (lush 1, grass 0.876)
+  ok   1c dry, dirt, mud, grass-rock, forest floor, rocks, leaves, beach, snow: not green  (beach 0, rocksA 0, rocksB 0, mud 0, leaves 0, cliff 0, rocksG 0, rockyA 0, rockyB 0, grassRock 0, forestAir 0, snowAir 0, pebble 0, dry 0, dirt 0, snowNear 0)
+  ok   2a a bare type on green ground grows tufts  (186501)
+  ok   2b ...and none with green 0 (today's field)  (0)
+  ok   3 a bare type on brown (dry) ground: none  (0)
+  ok   4 a sparse row on green ground: more tufts with the dial  (81596 -> 186501)
+  ok   5a a runway (kill 1): bare, green round it  (179591 tufts, 0 on the runway)
+  ok   5b mud (SURFACE 12): bare whatever the colour  (182650 tufts)
+  ok   5b snow (SURFACE 9): bare whatever the colour  (182650 tufts)
+  ok   5c the sea code (0) on green-drawn ground: none  (158970 tufts)
+  ok   6 a bare type grows the meadow row (h 0.3); 60753 instances, mean scale 0.0032
+  ok   7a feather 0 (today): the grass stops at the class edge  (past the edge 0)
+  ok   7b feather 1: it runs into the next node and no further, the meadow itself unchanged  (524 tufts over 30.5-34 m, 0 past 36 m, meadow 30813 -> 30813)
+  ok   7c ...never onto a runway (kill 1) on the edge
+  ok   8 fieldAt: meadow wild, bare brown nothing, runway killed  ([["wild",12],["no row, not green",0],["kill",0]])
+  ok   9a texGrass 0 (today): a bare type on brown ground grows none, whatever is drawn  (0)
+  ok   9b texGrass 1: grass on rocks+grass, none on dirt, a half blend about half  (8844 / 0 / 4433)
+  ok   10a the weeds band: denser and taller (x weedsD 1.3, weedsH 1.8)  (515 -> 616 tufts (x1.20), mean scale x1.66)
+  ok   10b away from the edge nothing moves  (18767 / 18767)
+  ok   10c no edgeD, or ?forestedge=0: today's field exactly  (76078 / 76078 / 76078)
+  ok   10d fieldAt reports the band (weed 1 at 4.5 m out, 0 at 20 m)  ([[1,15.6,0.54],[0,12,0.3]])
+  ok   11 a TALL cut stands at tallH (0.4 m), a lawn at the shortest grass (minH 0.3 m, the user: "no grass should be smaller than 30 cm")  (lawn h 0.3, tall h 0.4)
+  ok   11b minH 0: the lawn back at cutH (0.08 m)  (h 0.08)
+  ok   12a groundMeanAt is found in render_world.js  (493 characters)
+  ok   12b the two colours tell apart on the tufts  (76078 tufts, green / red 1.82 / 76078 tufts, green / red 0.83)
+  ok   12c on the plain ground the tufts wear the island's imagery  (76078 tufts, green / red 1.85)
+  ok   12d on a textured step, the sets' mean as before  (76078 tufts, green / red 0.83)
+  ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (76078 tufts, green / red 0.83)
+  ok   12f cover full on plain: the sets' number of tufts, in the imagery's colour  (15220 tufts, green / red 1.85; by the sets 15220 tufts, green / red 0.83)
+  ok   12g cover lean on plain: the imagery is green, more tufts  (60753 tufts, green / red 1.85)
+  ok   12h off plain the two rungs read the same ground  (15220 tufts, green / red 0.83; green sets 60753 / 60753)
+GATE GREENGRASS: PASS
+=== MATLIB ===
+GATE MATLIB
+  ok   1 every prop / pier / totem / animal part drawn both ways  (1129 of 1129 parts, 455 props, 16 animal meshes)
+  ok   1 every part drawn with the same uniforms, textures and program key  (1129 parts, 42+ uniforms a draw)
+  ok   1 a merged geometry is its parts, vertex for vertex  (38 merged draws)
+  ok   1 fewer materials and draws  (materials 1127 -> 300, draws 1218 -> 1142; records asked 1127, made 301)
+  ok   SELF-TEST a record's colour nudged 1/256 turns check 1 red  (car_covered#0 - diffuse: 1,1,1 vs 1.00390625,1,1)
+  ok   2 every tree part (subject x series x rung) drawn both ways  (317 of 317)
+  ok   2 every tree part drawn with the same uniforms (tint, cutoff, leaf), map and program key  (317 parts)
+  ok   2 fewer tree materials  (317 -> 92)
+  ok   3 the strip stones lift out of render_world.js
+  ok   3 every stone of the instanced path is in a batch: its geometry, matrix, material values and caster flag  (1820 stones)
+  ok   3 the stones' draws hold the same uniforms (bar the batching's own)  (24 distinct states instanced, 24 batched)
+  ok   3 fewer materials, meshes and draws  (materials 19 -> 1, meshes 677 -> 57, draws 514 -> 71)
+  ok   3 the stones wear one material, a cell at most two batches (the casters apart)  (1 material(s), the most in a cell 2 (a batch a picture: 7))
+  ok   3 ?rockmaps=1 stands the same stones a batch a picture  (7 materials)
+  ok   3 ?rockmaps=4 stands them in two groups of pictures  (2 materials)
+  ok   SELF-TEST 3 one part pointed at its neighbour's picture turns the stones' check red
+  ok   3 WS-577: the size classes stand the same stones (geometry, matrix to a millimetre, material, caster) as the old cells  (1820 stones, 49 class cells against 9; the largest matrix difference 1.0e-5)
+  ok   3 WS-577: each size class goes at its own distance (a 7-15 cm stone by ~180 m)  (the farthest cut of a cell holding a 7-15 cm stone 157 m (the old cells 738 m); by class: 0: 26 cells to 157 m, 1: 15 cells to 318 m, 2: 8 cells to 722 m)
+  ok   SELF-TEST 3 WS-577: the old cells fail the 7-15 cm reach  (738 m)
+  ok   3 WS-577 PER STONE: every stone has its far copy in its own batch - the same stones (part, matrix, material, caster), under a third of the triangles  (57 batches, 1820 stones, triangles 1345877 -> 166190)
+  ok   3 WS-577 PER STONE: a stone at the eye keeps its part, each other wears the copy of its own distance; a standing eye at the threshold draws under half the near triangles  (57 of 57 batches; the threshold eye 166190 of 1345877)
+  ok   3 WS-577 ?stonelod=cell: the far level holds the same stones in the parts' far copies, under a third of the triangles  (1820 stones, triangles 1345877 -> 166190 (12 %); near distances between reach and cut)
+  ok   3 WS-577: ?stonelod=0 stands no far level, the same stones  (0 far stones)
+  ok   3 the shader reads one picture behind a branch, its gradients taken before  (7 reads)
+  ok   3 the cliffs ask the stones' record (one material per map)
+  ok   4 two edge-faded patches of different softness: ONE program  (1 link(s))
+  ok   4 ...each drawn with its own uFadeK  (0.34 / 0.6)
+  ok   4 the garage's macro keys its injection, not its metres and amount  ('site-macro')
+  ok   5 the library: same
+  ok   5 the library: scoped
+  ok   5 the library: byValue
+  ok   5 the library: byTex
+  ok   5 the library: variant
+  ok   5 the library: release
+  ok   5 the library: row
+  ok   5 the library: table
+  ok   6 every part drawn with its record and with the array shapes  (1129 parts, 989 by an array shape)
+  ok   6 every part's draw reads the same matrices, lights and environment both ways  (1129 parts)
+  ok   6 an array draw's geometry is its parts, vertex for vertex, each vertex carrying its part's row  (989 parts)
+  ok   6 every row is its record: colour, roughness, metalness, normal scale, ao; each map a layer of the draw's own page holding the map's twin, or its constant  (989 rows checked (42 flat maps, 992 none))
+  ok   6 every page's every layer and level went to the GPU as its transcode, byte for byte  (25 pages, 494 layers)
+  ok   6 fewer draws and materials, no more programs  (draws 1142 -> 741, materials 300 -> 88, programs linked 35 -> 8; 249 rows, 38 shapes, 25 pages)
+  6 (info) the records with the one map set (?matarr=0 alone): draws 1142, materials 300, programs linked 6 (the array shapes: 741, 88, 8) - a lead: the array shapes do not take the one map set yet
+  ok   6 the shape's edit finds every chunk it replaces in r186's standard shaders  ()
+  ok   SELF-TEST a row's roughness nudged 1/256 turns check 6 red
+  ok   SELF-TEST a row's colour layer moved to its neighbour turns check 6 red
+  materials by uuid -> the families' records: props 1127 -> 300, trees 317 -> 92, strip stones 19 -> 1
+  wall 38.3 s
+GATE MATLIB: PASS
+=== KNIFE ===
+ok     IDENTITY 22 aeroplanes with drawn windows sheet as recorded
+  ok     WATERTIGHT page aeroplane, two drawn windows: 4 loops, pane edges 259 = loop points 259, over-shared 0
+  ok     SHAPES the rectangle with four equal radii is the old outline verbatim (36 points)
+  ok     SHAPES 72 corner sets are convex outlines
+  ok     SHAPES top width 0 is a triangle (3 points)
+  ok     SHAPES four oversize radii clamp to the corner they sit on (17 points)
+  ok     SHAPES radius R1 ("fwd top") rounds the forward top corner on both flanks (starboard: R1 rounds the fwd top, port: R1 rounds the fwd top)
+  ok     SHAPES a five-corner window is a convex pentagon, cut watertight (5 corners, 2 loops, refused false)
+  ok     SHAPES a fifth corner in line with its edge is refused (quad: three corners in a line (no window there))
+  ok     SHAPES trapezoid cut watertight: 4 loops, pane edges 261 = loop points 261, over-shared 0
+  ok     SHAPES parallelogram cut watertight: 4 loops, pane edges 257 = loop points 257, over-shared 0
+  ok     SHAPES triangle cut watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0
+  ok     SHAPES four radii cut watertight: 4 loops, pane edges 250 = loop points 250, over-shared 0
+  ok     ROWS three rows, none refused (1,2,3)
+  ok     ROWS a window on the pax bay, the taper and the boom: 6 loops, watertight (6, over 0)
+  ok     ROWS a sixth row cuts its window too: rows 1,2,3,6, 8 loops, watertight true
+  ok     ROWS a row with only its count set takes the row's own values (1.6 0.4x0.32)
+  ok     REFUSAL a row-2 window over a row-1 window is refused, the earlier one kept (overlaps row 1 window 1)
+  ok     REFUSAL the refused window is not cut: 4 loops, watertight (4, over 0)
+  ok     REFUSAL (informative) neighbour test ran
+  ok     GLAZING 2 m2 of glass weighs 9.03 kg more than acrylic (table 7.80, the gross-sized structure on top)
+  ok     GLAZING polycarbonate weighs what acrylic does
+  ok     GLAZING a measured area replaces the cabin-box estimate (459.92 -> 464.66 kg)
+  ok     BUBBLE rounded blister watertight: 4 loops, pane edges 259 = loop points 259, over-shared 0, dome triangles 572/572/858/847, reveal walls 0
+  ok     BUBBLE rounded stands 0.068 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE rounded a row at 0 is the flat window
+  ok     BUBBLE oval blister watertight: 4 loops, pane edges 571 = loop points 571, over-shared 0, dome triangles 1298/1298/1892/1793, reveal walls 0
+  ok     BUBBLE oval stands 0.063 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE oval a row at 0 is the flat window
+  ok     BUBBLE triangle blister watertight: 4 loops, pane edges 141 = loop points 141, over-shared 0, dome triangles 286/286/484/495, reveal walls 0
+  ok     BUBBLE triangle stands 0.064 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE triangle a row at 0 is the flat window
+GATE KNIFE: PASS
+[run_gates] 10/12 jobs done · running ENGMESH 16 s, ECON 7 s
+=== ENGMESH ===
+ENGINE MESH — health, density, connections
+case                     verts   quads    tris  parts  lines  med/E  p95/E
+------------------------------------------------------------------------
+A-65 (anchor)            56769   53415  102855    147     23   0.46   1.60
+O-200-A                  54639   51391   98835    147     23   0.45   1.59
+IO-360 (injected)        53406   49972   95978    152     27   0.48   1.75
+Jabiru 2200A             62355   58837  113577    147     23   0.51   1.53
+VW 2180                  59074   55665  107609    139     23   0.53   1.56
+flat twin                39883   38457   73739    113     15   0.46   1.24
+flat six                 74501   69123  133459    181     31   0.50   1.85
+flat eight (IO-720-ish)   91069   83559  161436    226     47   0.50   2.09
+collector exhaust        57233   53895  103775    149     23   0.50   1.59
+bare (all dress off)     34324   30271   58984     60      0   0.61   2.32
+coarse q0.6              20146   19143   35256    147     23   0.16   0.99
+fine q1.8                51656   48507   93139    147     23   0.41   1.56
+liquid + geared          46091   45789   86975    167     27   0.50   1.04
+liquid, rad below        45416   45065   85657    164     27   0.50   1.04
+912 twin cones           59339   58947  113252    168     26   0.51   1.05
+flat six twin cones      57826   56842  108432    202     34   0.55   1.04
+ECU + injected           53806   50408   96754    154     27   0.48   1.81
+two-stroke               35426   34533   66269    101     13   0.44   1.09
+rotax 277-ish            40479   40540   78151     96     10   0.41   1.02
+rotax 582-ish            46531   46777   89998    121     16   0.42   1.03
+inline inverted (aim down)   46531   46777   89998    121     16   0.42   1.03
+inline on its side (aim left)   46451   45808   88535    106     13   0.44   1.06
+inline on its side (aim right)   40461   40522   78115     96     10   0.41   1.02
+mikron (4-stroke inline, inverted)   55333   52125  100526    142     22   0.44   1.50
+gipsy (4-stroke inline, upright)   49951   46854   89917    147     23   0.45   1.63
+R-1830-ish              132892  119143  230416    313     60   0.57   2.54
+radial 7 single-row      79484   72809  140754    185     32   0.50   2.25
+V8 60 upright            88004   80948  156409    217     39   0.56   1.91
+HM 508-ish (V8 60 inverted)   87760   80704  155921    217     39   0.56   1.91
+As 10-ish (V8 90 inverted)   82780   75790  146203    215     39   0.53   1.91
+V12 60 inverted         123070  112324  217557    285     55   0.57   1.98
+RC 2212 (electric)       25936   26470   51197     37      9   0.41   1.00
+liquid outrunner         27538   28214   54229     46     11   0.41   1.00
+geared pancake           10145   10614   19696     46      9   0.44   1.03
+FES outrunner             6827    7189   12971     37      9   0.41   1.12
+EMRAX pancake             9779   10222   18968     45      9   0.44   1.02
+E-811 housed liquid      11852   12457   22962     54     11   0.44   1.07
+E-811 in its nacelle (fwShape)    7840    8377   14950     54     11   0.44   1.09
+PT6A-114A (turboprop)    14325   14176   27078     41      4   0.50   1.04
+PT6A-34 (turboprop)      13804   13650   26036     41      4   0.50   1.04
+bare turboprop            8687    8268   16150      9      0   0.88   1.04
+LOD close                14699   14254   26020    147     23   0.19   0.98
+LOD mid                  10010    9793   17910    126     23   0.16   0.98
+LOD far                   5442    5608    9938    104     13   0.14   0.93
+
+GATE ENGMESH: PASS
+=== ENGHEADS ===
+PASS the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  PASS lycoming IO-360: 2 a sourced plate is drawn (style 1)
+  PASS lycoming IO-360: 2 the plate is its shape's box across x along
+  PASS lycoming IO-360: 2 the plate stands its shape's depth
+  PASS lycoming IO-360: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 912 (flat): 2 a sourced plate is drawn (style 4)
+  PASS rotax 912 (flat): 2 the plate is its shape's box across x along
+  PASS rotax 912 (flat): 2 the plate stands its shape's depth
+  PASS rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming O-320: 2 a sourced plate is drawn (style 1)
+  PASS lycoming O-320: 2 the plate is its shape's box across x along
+  PASS lycoming O-320: 2 the plate stands its shape's depth
+  PASS lycoming O-320: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming O-540: 2 a sourced plate is drawn (style 1)
+  PASS lycoming O-540: 2 the plate is its shape's box across x along
+  PASS lycoming O-540: 2 the plate stands its shape's depth
+  PASS lycoming O-540: A every plate is on its cylinder's axis (1 mm)
+  PASS continental IO-550: 2 a sourced plate is drawn (style 3)
+  PASS continental IO-550: 2 the plate is its shape's box across x along
+  PASS continental IO-550: 2 the plate stands its shape's depth
+  PASS continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming IO-720: 2 a sourced plate is drawn (style 2)
+  PASS lycoming IO-720: 2 the plate is its shape's box across x along
+  PASS lycoming IO-720: 2 the plate stands its shape's depth
+  PASS lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 915 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 915 iS: 2 the plate is its shape's box across x along
+  PASS rotax 915 iS: 2 the plate stands its shape's depth
+  PASS rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 916 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 916 iS: 2 the plate is its shape's box across x along
+  PASS rotax 916 iS: 2 the plate stands its shape's depth
+  PASS rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 912 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 912 iS: 2 the plate is its shape's box across x along
+  PASS rotax 912 iS: 2 the plate stands its shape's depth
+  PASS rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming IO-360: 2 the editor's plate width row moves the plate
+  PASS lycoming O-320: the preset is there
+  PASS lycoming O-320: 1 the dressed width is the maker's
+  PASS lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming IO-360: the preset is there
+  PASS lycoming IO-360: 1 the dressed width is the maker's
+  PASS lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming O-540: the preset is there
+  PASS lycoming O-540: 1 the dressed width is the maker's
+  PASS lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS continental IO-550: the preset is there
+  PASS continental IO-550: 1 the dressed width is the maker's
+  PASS continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming IO-720: the preset is there
+  PASS lycoming IO-720: 1 the dressed width is the maker's
+  PASS lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS 5 absent: the heads and their fins wear their own colours, as before
+  PASS 5 absent: the head fins' own colour is the fins' (as they were drawn)
+  PASS 6 the cylinders set, the heads absent: the heads follow the cylinders
+  PASS 7 the heads set: the heads and their fins wear it
+  PASS 7 the heads set: the barrels and the covers keep the cylinders'
+  PASS selftest: the heads' row under the crankcase is caught by 6
+  (selftest: the mesh checks on the generic cover, FAILs expected)
+  PASS selftest generic cover: the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS selftest generic cover: the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming O-320: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming O-540: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest generic cover: lycoming O-320: the preset is there
+  PASS selftest generic cover: lycoming O-320: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming IO-360: the preset is there
+  PASS selftest generic cover: lycoming IO-360: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming O-540: the preset is there
+  PASS selftest generic cover: lycoming O-540: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: continental IO-550: the preset is there
+  PASS selftest generic cover: continental IO-550: 1 the dressed width is the maker's
+  PASS selftest generic cover: continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming IO-720: the preset is there
+  PASS selftest generic cover: lycoming IO-720: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest: the generic cover is caught by 2
+  (selftest: the parallel-valve plate off its axis, FAILs expected)
+  PASS selftest off axis: the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS selftest off axis: the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  PASS selftest off axis: lycoming IO-360: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming IO-360: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming IO-360: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  PASS selftest off axis: rotax 912 (flat): 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 912 (flat): 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 912 (flat): 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming O-320: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming O-320: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming O-320: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  PASS selftest off axis: lycoming O-540: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming O-540: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming O-540: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  PASS selftest off axis: continental IO-550: 2 a sourced plate is drawn (style 3)
+  PASS selftest off axis: continental IO-550: 2 the plate is its shape's box across x along
+  PASS selftest off axis: continental IO-550: 2 the plate stands its shape's depth
+  PASS selftest off axis: continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming IO-720: 2 a sourced plate is drawn (style 2)
+  PASS selftest off axis: lycoming IO-720: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming IO-720: 2 the plate stands its shape's depth
+  PASS selftest off axis: lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 915 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 915 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 915 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 916 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 916 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 916 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 912 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 912 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 912 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming O-320: the preset is there
+  PASS selftest off axis: lycoming O-320: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming IO-360: the preset is there
+  PASS selftest off axis: lycoming IO-360: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming O-540: the preset is there
+  PASS selftest off axis: lycoming O-540: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: continental IO-550: the preset is there
+  PASS selftest off axis: continental IO-550: 1 the dressed width is the maker's
+  PASS selftest off axis: continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming IO-720: the preset is there
+  PASS selftest off axis: lycoming IO-720: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest: a plate off its cylinder's axis is caught by A
+GATE ENGHEADS: PASS
+=== CREWSYM ===
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+  ok    metal Cessna as built: the knees mirror (within 1.6 cm) - knee 0.6 cm, feet 1.1 cm; L [0.1125,0.1476,0.3575] R [-0.1171,0.1481,0.3541]
+  ok    metal Cessna as built: the hips mirror (5 mm) - 2.5 mm
+  ok    metal Cessna turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1323,0.0582,0.3942] R [-0.1323,0.0575,0.3917]
+  ok    metal Cessna turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    metal Cessna: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.3 mm
+  ok    Cub as built: the knees mirror (within 1.5 cm) - knee 0.5 cm, feet 1.0 cm; L [0.1137,0.1532,0.3677] R [-0.1183,0.1514,0.3653]
+  ok    Cub as built: the hips mirror (5 mm) - 2.5 mm
+  ok    Cub turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1332,0.0759,0.4014] R [-0.1332,0.0759,0.3986]
+  ok    Cub turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    Cub: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.2 mm
+  ok    Chinook as built: the knees mirror (within 1.5 cm) - knee 0.7 cm, feet 1.0 cm; L [0.2015,0.1145,0.3686] R [-0.2066,0.1133,0.3647]
+  ok    Chinook as built: the hips mirror (5 mm) - 2.5 mm
+  ok    Chinook turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1818,0.0301,0.4028] R [-0.1814,0.0289,0.4005]
+  ok    Chinook turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    Chinook: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.1 mm
+  ok    solveGripJob turns its pole offsets by the fig's own quaternion (no world-axis pole offsets)
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+=== WATERRAMP ===
+1 THE ROW
+  ok   the catalogue has marine/seaplane ramp  (marine/trestle pier, marine/trestle pier, long, marine/landing float, marine/seaplane float, marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/wharf deck, marine/wharf deck, small, marine/net pens, marine/net pens, large, marine/seaplane ramp)
+  ok   its ground is a slip (the world cut to its deck)
+  ok   its knobs reach the editor (width, platform, height, slope, toe, material)
+  ok   it takes no lot dressing (no fence round a ramp)
+  ok   the defaults: a 15 x 12 m platform 1.2 m over the water, 1 in 9 to 1.0 m under it  (slope 19.80 m)
+  ok   concrete: it builds, no NaN, a lamp list  (152 triangles in steel + slab)
+  ok   concrete: only the slab and the steel bollards draw  (steel, slab)
+  ok   concrete: two draws, a few hundred triangles at most  (2 draws, 152 tris)
+  ok   timber: it builds, no NaN, a lamp list  (384 triangles in steel + slab + planks)
+  ok   timber: only the slab, the planks and the steel bollards draw  (steel, slab, planks)
+  ok   the ramp's concrete (the house kit's scanned set) is as bright as the island's aprons, within 15 %  (luma: aprons 104, ramp 103, its flat stand-in 106 (the old flat 159))
+  ok   the deck's materials are the world's ground (hitGround) - and the pontoons' are not
+  ok   both obstacle rasters (shapeOf, packedShape) skip the world's ground
+  ok   the island (jolene) loads
+  ok   the island's record ships one seaplane ramp (site ws131_ramp)  (-2739.2, -2748.5)
+2 THE SURFACE
+  ok   the ramp is placed and its ground is cut  ()
+  ok   no issue (the toe is in the water)  ()
+  ok   the ramp reads the sea (level 0)  (0.000)
+  ok   the cut: the platform 1.2 m over the water, the toe 1.0 m under  (1.200 / -1.000)
+  ok   the ground under the deck IS the drawn deck (207 points on three lines; drawn 2 cm over it)  (worst 2.0 cm at u 16.9 v 5.5)
+  ok   the platform is level and the slope 1 in 9  (flat 0.0000000 m, slope 1 in 9.00)
+  ok   the deck is PAVED to the wheels  (207 of 207)
+  ok   the water stands over the toe and past it, the platform is dry  (water 0.00 at the toe, -Infinity on the platform)
+  ok   the solver's ceiling over the ramp is never under its ground (300 rectangles)  (least margin 0.0000 m)
+  ok   2c the island's ramp has room: nothing of the record within 40 m of its deck (the town on), a road within 60 m, no issue  (nearest 1281 m, road 58 m)
+2b THE DRAWN GROUND AND THE FIRST WORLD
+  ok   (a) the drawn ground (2 m and 0.5 m lattices, both phases) never stands over the deck: the cut is flat 3.0 m past it  (7280 points, 0 over; the highest -2.0 cm vs the deck at lattice 0.5 / 0 / 16.6 / 6.2)
+  ok   (b) composed with NO generator (the boot's first world, the lazy kit not in), the ground is the same cut  (largest difference 0.0000 mm)
+  ok   (b) ...and the item itself waits for its kit (nothing drawn without it)
+  ok   (b) the core's slipway profile and the kit's are twins (the preset and two wild ones)
+  ok   (d) with the island's own record round it (the stills' spot, town plots beside it), no plot stands on the deck or its apron  (2 plots within 80 m, 0 on it)
+  ok   (c) nothing grows on the deck: the cover is killed on every point of it (both of the query's laws)  (455 points, 0 where it may grow)
+3 INTO THE WATER
+  ok   the card is an amphibian: floats with four wheels (mains on the steps, one in each bow)
+  ok   the amphibian rolls from the platform down the slope and floats off past the toe  (afloat 12.0 m past the toe at 19.0 s)
+  ok   upright all the way, nothing broken  (roll 1.2 deg, pitch -7.3..2.1 deg, 2.87 m/s at most on the ramp)
+4 OUT OF THE WATER
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.3 deg)
+GATE WATERRAMP: PASS
+=== ECON ===
+154 checks
+GATE ECON: PASS
+=== TANKBAYS ===
+1. THE CORE: four mounted bays, billed where they are
+  ok   1a the mounted bays are appended after the old ones, whose order is untouched  (nose cabin underFloor aftCabin wingRoot wingPanel wing2Root wing2Panel wing2LE strut podAft boom aeroAft aeroNose)
+  ok   1a each is a body bay to the frame, with its mount, its rule and its name
+  ok   1b every bay, the new ones too, has a volume (the outside ones: their rule's room)  (podAft 60 L, boom 40 L, aeroAft 499 L, aeroNose 366 L)
+  ok   1b behind the pod: outside the skin (its room is the rule's), from the pod's aft end  (1.40..2.00 m)
+  ok   1c a tank behind the pod weighs where it sits: 0.3 m aft moves the CG by its kilos (fuel and shell) x 0.3 / M  (CG moved 14.1 mm, 17.5 kg x 0.3 / 372 kg = 14.1 mm; 14.4 kg of fuel on the nodes)
+  ok   1c the burn drains it in place: its fuel on the nodes at its station, and an empty tank moves the CG away from it  (4 fuel nodes, their centre -0.495 m from the CG; empty: CG 20.0 mm)
+2. THE EDITOR: behind the pod, on the rod, in the fairing - placed, judged, drawn, said
+  ok   2a behind the pod is offered on a pod and rod whose aft face is free, the face measured  (face at 2.175 m)
+  ok   2a the 20 L jug finds its place and fits  (clear)
+  ok   2a ...on the centreline, upright (taller than it is deep)  (W 0.319 H 0.375 L 0.206 m)
+  ok   2a ...against the pod's aft face (the cradle reaches it), behind it  (gap 13 mm, station 2.294 m)
+  ok   2a the station written into the vessel IS the drawn one (the ledger bills what is drawn)
+  ok   2a ...and committed to the spec the aeroplane flies  (2.294 / 0.5)
+  ok   2a its cradle is drawn (the tray and the two pads to the face), none of it red
+  ok   3a the clean jug: no scanned map (no grunge), translucent  (maps [], opacity 0.72)
+  ok   3a its owner is declared (GATE PROGRAMS: feature / system / variant)  (aircraft / fuel tanks and batteries / clean plastic jug)
+  ok   3a ...and the fuel inside's own program variant (a plain transparent standard material): no new shader
+  ok   3b the flown aeroplane's door (CAGE_ENERGY.material off the payload's record) rebuilds the same clean jug
+  ok   3b the moulded plastic is kept as it was (its scanned set where the page has it, opaque)  (maps [])
+  ok   2a the flown aeroplane carries the 20 L where the spec put it  (14.40 kg of fuel)
+  ok   2b pushed into the pod it is red, with what it meets  (84 mm into a crew member; not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2b slid away from the face it is red: the cradle has nothing to bolt to  (not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2c on the rod: offered as a tank slung under the tube  (2.28..3.83 m)
+  ok   2c ...a cylinder under the rod, its top a clamp's band below it  (22 mm under the rod)
+  ok   2c ...on two clamps round the tube and their hangers
+  ok   2d with the aero aft drawn, behind the pod is not offered, in words  (the aero aft fairing covers the pod’s aft face: put the tank inside the aft fairing)
+  ok   2d ...the aft fairing is  ({"key":"aeroAft","mode":"inside","x0":2.222927451604767,"x1":2.825580109426366,"roomL":113.29274660254512,"face":null})
+  ok   2d a 15 L tank inside the fairing finds its place under the rod  (at 2.39 m, lv 0.25)
+  ok   2e with the pusher on the aft face, behind the pod is not offered, in words  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it)
+  ok   2e a tank left there keeps its bay: drawn nowhere, red with the reason  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it - the tank is kept and weighed at its station but not drawn: move it to another bay)
+  ok   2e ...and the spec keeps it (weighed at its station, the builder's fuel never dropped silently)
+  ok   2e a rod tank behind a pusher: placed where it clears, or red with its reason  (clear at 3.12 m)
+  ok   2d with the taper panels closing the frame behind the pod, its face is not offered, in words  (the taper’s panels close the frame behind the pod: there is no open face to strap a tank to (the taper panels off opens it))
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+
+──────── summary ────────
+CLOCK     PASS     9.2 s
+STRIPSURF PASS    10.5 s
+HONEST    PASS    14.9 s
+GREENGRASS PASS    30.5 s
+MATLIB    PASS    38.4 s
+KNIFE     PASS    10.0 s
+ENGMESH   PASS    25.4 s
+ENGHEADS  PASS     9.4 s
+CREWSYM   PASS    19.7 s
+WATERRAMP PASS    40.5 s
+ECON      PASS    22.5 s
+TANKBAYS  PASS    34.0 s
+total            265.0 s
+wall             135.9 s  (jobs 2)
+
+BATTERY: PASS
