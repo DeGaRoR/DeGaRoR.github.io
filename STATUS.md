@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-30T02:56:52Z (UTC)
+- updated: 2026-12-30T03:47:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: stepcost-6b HERE; c30tv-W7 resumes at START=8 after
-- last progress: 02:56Z stepcost-6 STOPPED for 6b and pushed; stepcost-6b STARTED
-- queue: stepcost-6b (Pilot WS-858, replaces stepcost-6; 3cf6c6f177): RUNNING HERE since 02:56Z
-c30tv-W7 (9fa6d83302): PAUSED after line 7; resumes at START=8 after stepcost-6b
+- running job: c30tv-W7 HERE (resumed at START=8)
+- last progress: 03:47Z stepcost-6b PUSHED: PILOTSTEP FAIL 5/5/3 (fill 20000/60000/0); c30tv-W7 resumed at START=8
+- queue: c30tv-W7 (9fa6d83302): RESUMED HERE at START=8 since 03:47Z (line 8 = DERIVED list:56, list:53; then the per-gate table)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -232,6 +231,7 @@ c30tv-W7 (9fa6d83302): PAUSED after line 7; resumes at START=8 after stepcost-6b
 - aas2-W7 (* A0 REDS, World-rocks WS-850; 9667cbda16; 01:43-01:58Z 30 Dec): DONE PASS 9 / FAIL 0 / NO VERDICT 0; out 9f16b38ec
 - aas-W7 (59fd7e1588): DROPPED unstarted, replaced by aas2-W7 (REDS' correction)
 - stepcost-6 (* A0 REDS, Pilot WS-858; 5c174566e9; 02:35-02:55Z 30 Dec): STOPPED for 6b (replaced by its owner) during SHOW 20000; checks + build exit 0; out 59132635e
+- stepcost-6b (* A0 REDS, Pilot WS-858; 3cf6c6f177; 02:57-03:47Z 30 Dec): DONE all SHOWs exit 1, PILOTSTEP FAIL 5/5/3; out a4f6c0e31
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
