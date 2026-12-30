@@ -1,0 +1,2 @@
+20:23:58 run 1 (A): fresh detached worktree /workspace/wt-precise-1 HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5
+20:26:20 run 1 (A): GATE PRECISE: PASS (142 s, exit 0); git status (tracked): 
