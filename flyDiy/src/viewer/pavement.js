@@ -892,7 +892,14 @@ const PAVEMENT = (() => {
   // v across on n (the right-hand side), dEdge = w/2 - |v| (exact on the straights; a mitred corner
   // is what polyRoad's own normal gives). `toWorld` maps the premises frame to the world when the
   // road is authored in one; the tangent turns with it.
-  function roadGeometry(THREE, o) {
+  // WS-857 (SMOOTH-BRUTUS-5 row 6, the far town): THE RIBBON IN STEPS. A town road built in flight was one step of 30-90 ms
+  // (its stations' heights read the cooked raster tiles decoded on demand, its border over the drawn ground). roadGeometrySteps
+  // is the same work in the same order as a generator: it yields between stations, and before and after the border, when
+  // `due()` says so (render_premises: the town's slice is spent); with no `due` it never yields. roadGeometry drains it - the
+  // same arrays, the same geometry (GATE TOWNSLICE: the town's late part built in the most steps a slice can ask for and in
+  // today's, the bytes compared).
+  function roadGeometry(THREE, o) { const g = roadGeometrySteps(THREE, o, null); for (;;) { const r = g.next(); if (r.done) return r.value; } }
+  function* roadGeometrySteps(THREE, o, due) {
     const road = o.road, w = o.w !== undefined ? o.w : road.w, cls = CLASSES.indexOf(o.cls || 'gravel'), seed = o.seed || 0;
     const shW = o.shoulderW !== undefined ? o.shoulderW : 3, lift = o.lift !== undefined ? o.lift : 0.06, step = o.step || 3, resV = o.resV || 1.5;
     const band = o.band !== undefined ? o.band : CLASS_DEF[CLASSES[cls]].band, fadeW = o.fadeW !== undefined ? o.fadeW : Math.min(R.fadeW, shW * 0.6);
@@ -909,11 +916,13 @@ const PAVEMENT = (() => {
       S = refineAxis(S, V, H, (s, v) => Math.abs(v) <= halfW);
       if (REFINE.roadV) V = refineAxis(V, S, Hv, (v, s) => Math.abs(v) <= halfW);   // (a taxiway's grade meeting a runway's crosses it: 4 m rows on a 24 m road)
       if (o.reuseRefine !== undefined ? o.reuseRefine : REFINE.reuseHeight) refinedHeight = H;
+      if (due && due()) yield 'roads: its ribbon';
     }
     const nV = V.length, nU = S.length, n = nU * nV;
     const pos = new Float32Array(n * 3), pav = new Float32Array(n * 4), pk = new Float32Array(n * 4), pt = new Float32Array(n * 3), uv = new Float32Array(n * 2);
     let k = 0;
     for (let i = 0; i < nU; i++) {
+      if (due && i && due()) yield 'roads: its ribbon';
       const A = road.at(S[i]);
       // the tangent in the world: through the frame's rotation (toWorld of two points)
       const p0 = tw(A.p[0], A.p[1]), p1 = tw(A.p[0] + A.tg[0], A.p[1] + A.tg[1]);
@@ -928,7 +937,11 @@ const PAVEMENT = (() => {
         uv[k * 2] = S[i]; uv[k * 2 + 1] = v;
       }
     }
-    if (o.side !== false && o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null) sideOver(pos, pav, V, nU, halfW, o);   // WS-336: the border over the drawn ground
+    if (o.side !== false && o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null) {
+      if (due && due()) yield 'roads: its border';
+      sideOver(pos, pav, V, nU, halfW, o);   // WS-336: the border over the drawn ground
+      if (due && due()) yield 'roads: its ribbon';
+    }
     const idx = new (n > 65535 ? Uint32Array : Uint16Array)((nU - 1) * (nV - 1) * 6);
     let q = 0;
     for (let i = 0; i < nU - 1; i++) for (let j = 0; j < nV - 1; j++) {
@@ -4075,7 +4088,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex, pavTile }, UNDER, underStrip, underMerged, EYE, eyeAdd, eyeTick, eyeAudit, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodPrep, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
+    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex, pavTile }, UNDER, underStrip, underMerged, EYE, eyeAdd, eyeTick, eyeAudit, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodPrep, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, roadGeometrySteps, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
