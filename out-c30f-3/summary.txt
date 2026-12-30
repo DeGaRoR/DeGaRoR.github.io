@@ -18,3 +18,7 @@ HUDQUIET  PASS   424.2 s
 GATE NOSELEG: PASS
 NOSELEG   PASS  1784.6 s
 == line 6 start 14:02:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+   line 6 exit 0 14:24:39
+GATE SIMWORKER-PAGE: PASS
+SIMWORKER-PAGE PASS  1309.1 s
+== line 7 start 14:24:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
