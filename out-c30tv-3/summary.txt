@@ -60,3 +60,7 @@ DMGHULL   PASS   155.2 s
 GATE WATERDAMP: PASS
 WATERDAMP PASS   117.0 s
 == line 15 start 03:20:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTACT
+   line 15 exit 0 03:21:53
+GATE PILOTACT: PASS
+PILOTACT  PASS    84.1 s
+== line 16 start 03:21:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEBACK
