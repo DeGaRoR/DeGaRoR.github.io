@@ -3,3 +3,4 @@
 02:16:39 RESUME START=7 in /workspace/wt-c30tv-W3 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 (git status, tracked, built aside: )
 03:56:03 run.sh (START=7) exit 0; git status at the end (tracked, built aside): 
 03:56:09 worktree removed
+03:56:23 FINAL: job done; out-c30tv-3/summary.txt is the full result (REDS C30TV W 3 DONE 03:55:50)
