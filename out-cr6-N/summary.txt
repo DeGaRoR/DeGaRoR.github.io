@@ -19,3 +19,7 @@ COVERBLOCKS PASS   926.1 s
 GATE ROCKMAP: PASS
 ROCKMAP   PASS   337.6 s
 == line 7 start 06:39:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKS
+   line 7 exit 0 06:39:53
+GATE ROCKS: PASS
+ROCKS     PASS    16.0 s
+== line 8 start 06:39:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
