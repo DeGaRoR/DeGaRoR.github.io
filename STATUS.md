@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T16:40:18Z (UTC)
+- updated: 2026-12-30T16:47:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-30T16:40:18Z final-V160-WN DONE: PASS 4 / FAIL 0; holding
+- running: final-V160-WN readers (41 gates)
+- last progress: 2026-12-30T16:47:17Z final-V160 readers start: 41 node gates each alone; 6 left for a timing/Chrome worker (readers.txt)
 
 ## Queue (in order)
-HOLDING (since 16:25Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: final-V160-WN readers (19c27d9b65, 41 node gates each alone) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -303,3 +303,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - ws859-WN lines 7 (DEPOSITCOST) and 9 (MUDCOAT): HELD (timing rows; list unedited, HELD.txt); WP (the page list) is not this worker's: browser
 - c30f-W6 line 8 (PARKED..TAKEOFF..PILLAR, 12 gates): HELD - TAKEOFF's row 'measured inside a minute of CPU time' (cpu < 60, process.cpuUsage) is a timing verdict; list unedited, HELD.txt on the branch
 - treelight-3-WN COVERGROW, COVERBLOCKS: HELD (rows 169 / 281 judge planting under real-ms budgets on a 'slow: 2' machine: speed-dependent); not run, HELD.txt
+- final-V160 readers: ASSETS NOCONES (browser), LOOKS SCENERYED PAVEMENT PREMISES (timing) not run - listed for a timing/Chrome worker in readers.txt
