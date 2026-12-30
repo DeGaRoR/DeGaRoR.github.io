@@ -25,3 +25,7 @@ UNIFY     FAIL   966.7 s
 GATE SKISEL: PASS
 SKISEL    PASS   625.4 s
 == line 8 start 07:27:08: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
+   line 8 exit 0 07:33:15
+GATE FLEX: PASS
+FLEX      PASS   366.8 s
+== line 9 start 07:33:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
