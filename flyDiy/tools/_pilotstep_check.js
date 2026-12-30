@@ -94,6 +94,10 @@ function fly(name, card, fromId, toId, capS, events) {
   const ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, b); ap.departFrom(a, b, site);
   fillReset();
   const steps = [], ev = (events || []).map(e => Object.assign({ done: false }, e));
+  // THE FLIGHT TO THE BIT (A0: "the SAME plan to the bit ... the flight must not change"): every step's CG and the legs' planned
+  // heights hashed (FNV-1a over the doubles' bits) - two builds that fly the same print the same track
+  const HB = new Float64Array(4), HU = new Uint32Array(HB.buffer); let hash = 2166136261 >>> 0;
+  const mix = v => { HB[0] = v; for (let k = 0; k < 2; k++) { hash = Math.imul(hash ^ HU[k], 16777619) >>> 0; } };
   let ph0 = ap.phase, firstAir = null;
   for (let s = 0; s < capS * 60; s++) {
     const t = s / 60;
@@ -105,6 +109,8 @@ function fly(name, card, fromId, toId, capS, events) {
     const c = sim.cgPos();
     steps.push({ t: +t.toFixed(2), ph: ph0, to: ap.phase, ms, q: probes() - p0, plan: N.plan - pl0, planMs: N.planMs - pm0, x: Math.round(c[0]), z: Math.round(c[2]), agl: Math.round(c[1] - W.terrainH(c[0], c[2])) });
     ph0 = ap.phase;
+    mix(c[0]); mix(c[1]); mix(c[2]);
+    if (ap.legs) for (const L of ap.legs) { if (L.hPlan != null) mix(L.hPlan); if (L.hPlanA != null) mix(L.hPlanA); if (L.hCruiseLeg != null) mix(L.hCruiseLeg); }
     sim.step(1 / 60);
     if (firstAir == null && sim.wheelsOnGround() === 0 && ap.phase === 'CLIMB') firstAir = t;
     if (ap.phase === 'STOPPED') break;
@@ -112,7 +118,7 @@ function fly(name, card, fromId, toId, capS, events) {
   }
   const ms = steps.map(q => q.ms).sort((x, y) => x - y), med = ms[ms.length >> 1] || 0;
   const TH = W.treeHits;
-  return { name, steps, med, sets: TH ? TH.sets : 0, trunks: TH ? TH.count : 0, end: ap.phase, outcome: ap.report.outcome, events: ev.map(e => (e.label || '') + ': ' + (e.done ? (e.said || 'done') : 'not reached')) };
+  return { name, track: hash.toString(16), steps, med, sets: TH ? TH.sets : 0, trunks: TH ? TH.count : 0, end: ap.phase, outcome: ap.report.outcome, events: ev.map(e => (e.label || '') + ': ' + (e.done ? (e.said || 'done') : 'not reached')) };
 }
 
 const FLIGHTS = [
@@ -129,7 +135,7 @@ for (const F of FLIGHTS) {
   if (r.err) { fails.push(r.name + ': ' + r.err); console.log('  FAIL ' + r.name + ': ' + r.err); continue; }
   const worst = r.steps.reduce((m, q) => q.ms > m.ms ? q : m, { ms: -1 }), most = r.steps.reduce((m, q) => q.q > m.q ? q : m, { q: -1 });
   const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions' + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
-  console.log('  ' + r.name + ': ' + r.steps.length + ' steps, median ' + r.med.toFixed(3) + ' ms, drawn trees at the end ' + r.sets + ' sets / ' + r.trunks + ' trunks (--fill=' + FILL + ' a km2), end ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.events.length ? ' | ' + r.events.join(' / ') : ''));
+  console.log('  ' + r.name + ': ' + r.steps.length + ' steps, track ' + r.track + ', median ' + r.med.toFixed(3) + ' ms, drawn trees at the end ' + r.sets + ' sets / ' + r.trunks + ' trunks (--fill=' + FILL + ' a km2), end ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.events.length ? ' | ' + r.events.join(' / ') : ''));
   console.log('    slowest: ' + line(worst));
   console.log('    most questions: ' + line(most));
   if (SHOW) {
