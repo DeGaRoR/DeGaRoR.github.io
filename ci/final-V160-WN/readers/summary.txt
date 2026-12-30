@@ -30,3 +30,4 @@ ROADLOD  GATE ROADLOD: PASS  | exit 0, wall 1 s
 ROCKDARK  GATE ROCKDARK: PASS  | exit 0, wall 3 s
 RWYKIT  GATE RWYKIT: PASS  | exit 0, wall 13 s
 RWYLIGHTS  GATE RWYLIGHTS: PASS  | exit 0, wall 7 s
+SHADOWSKY  GATE SHADOWSKY: PASS  | exit 0, wall 0 s
