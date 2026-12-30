@@ -20,3 +20,8 @@ GATE COVER
 GATE COVER: PASS
 COVER     PASS    50.1 s
 == line 7 start 05:23:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAWN
+   line 7 exit 0 05:23:45
+GATE LAWN
+GATE LAWN: PASS
+LAWN      PASS    30.7 s
+== line 8 start 05:23:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
