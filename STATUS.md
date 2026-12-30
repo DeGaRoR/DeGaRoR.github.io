@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T15:42:32Z (UTC)
+- updated: 2026-12-30T16:15:50Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: c30f-W6 extra: line 8 minus TAKEOFF
-- last progress: 2026-12-30T15:42:32Z c30f extra line 8 minus TAKEOFF starts (11 gates)
+- running: none: HOLDING
+- last progress: 2026-12-30T16:15:50Z c30f extra line ended; holding
 
 ## Queue (in order)
 HOLDING (since 15:27Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
