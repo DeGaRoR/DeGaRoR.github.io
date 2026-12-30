@@ -10,3 +10,10 @@ sgp-WT HEAD d4aebf1cec1ff92e24dd1a4ad6a5ef2312a86b37 start 2026-12-30T08:05:25Z
 GATE PAVEMENT: PASS
 PAVEMENT  PASS    69.3 s
 == line 5 start 08:06:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEMENT
+   line 5 exit 0 08:07:48
+GATE PAVEMENT: PASS
+PAVEMENT  PASS    70.3 s
+== per gate (sgp-WT, 08:07:48)
+PAVEMENT PASS       2 PASS;
+PAVEMENT PASS       2 PASS;
+REDS SGP W T DONE 08:07:48: PASS 2 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
