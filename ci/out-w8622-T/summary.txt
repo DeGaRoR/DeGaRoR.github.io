@@ -57,3 +57,7 @@ GATE STAGES
 GATE STAGES: PASS
 STAGES    PASS   186.2 s
 == line 16 start 08:14:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TESTFIELD
+   line 16 exit 0 08:17:11
+GATE TESTFIELD: PASS
+TESTFIELD PASS   163.9 s
+== line 17 start 08:17:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
