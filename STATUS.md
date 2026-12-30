@@ -1,5 +1,5 @@
-2026-12-30T10:13:12Z
-RUNNING: tsl-4 since 10:13Z 30 Dec (3940d8ec50; COMMITHYGIENE, build, TOWNSLICE PREMISES PROGRAMS, extra.sh with three controls; alone; HARD STOP 10:50Z; claude/ci-results-tsl-4) | then: IDLE (kept free) | DONE: w8662p-WT 098a3a048 (ALL PASS: HOUSEWORKER 905.5 s, FRAMECOST 336.3 s), w8662-WT b2cb2ff87 (ALL PASS 3), w866-WT dadbdf800 (PASS 4 / FAIL 2), c30tv-WW 7da5e90db, c30tv-WTR eb37582e2, sgp-WT 0dfff2c0f, tsl-3 36cea326d, w8622p-WT 81cd9666c, sgl-1 acbf8e04c, tsl-2 eada01821, tsl-1 0d37cbe49, w862p-WT 77bbcd17c, c30tv-WT2, wp4-WT 2c036bd40, ws8593-WA 279c2bab4, c30tv-W5 d8e6c8fd8, ws8592-WB 5b4e2d3c9, cr2-W5 130a5f972, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+2026-12-30T10:21:45Z
+RUNNING: tsl-4 since 10:13Z 30 Dec (3940d8ec50; alone; HARD STOP 10:50Z; claude/ci-results-tsl-4): COMMITHYGIENE PASS, build 0, TOWNSLICE FAIL (443 s; NOT a load failure - both children built the town (924 / 34419 steps); rows: FAIL the longest road step was not halved: 140.2 -> 70.4 ms|); PREMISES, PROGRAMS, then extra.sh with three controls running | then: IDLE (kept free) | DONE: w8662p-WT 098a3a048 (ALL PASS), w8662-WT b2cb2ff87 (ALL PASS 3), w866-WT dadbdf800 (PASS 4 / FAIL 2), c30tv-WW, c30tv-WTR, sgp-WT, tsl-3 36cea326d, w8622p-WT, sgl-1, tsl-2, tsl-1, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
 QUEUE PLACES: 1 tsl-4 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
