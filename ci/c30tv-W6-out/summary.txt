@@ -17,3 +17,8 @@ GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev
 GATE DMGCRASHUI: PASS
 DMGCRASHUI PASS  1118.4 s
 == line 6 start 02:04:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
+   line 6 exit 1 02:16:57
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
+TAILWHEEL FAIL   772.9 s
+== line 7 start 02:16:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCAR
