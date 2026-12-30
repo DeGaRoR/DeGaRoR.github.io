@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T07:10:32Z (UTC)
+- updated: 2026-12-30T07:11:55Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-30T07:10:32Z w862-WN ended; holding
+- last progress: 2026-12-30T07:11:55Z w862-WN DONE: PASS 8 / FAIL 0 / NV 0 (no line held); holding
 
 ## Queue (in order)
-RUNNING: w862-WN (a9ef1f22d, Engines WS-862, needed by 10:30Z; no line held) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT).
+HOLDING (since 07:11Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -191,6 +191,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - c30tv-W6 (* A0 REDS, TV2b catch-up count): DONE 03:08Z 30 Dec on 9fa6d8330, the list as committed and unedited: PASS 38 / FAIL 2 (TAILWHEEL 1: 'I down & out ... lands' - A0 reads it BASE; DMGSCAR 2 of 111: the two wheel drops) / NO VERDICT 12 = line 12 HELD (WINCH's timing row; stopped 7 ms after start, line12.log empty, no verdict; FINALCLEAR, TURNPAD checks had started and were killed); DERIVED 5/5 PASS -> claude/ci-results-c30tv-W6 (HELD.txt, watcher.txt)
 - c30tv-W6x (* A0 REDS, W6's held line less WINCH): DONE 03:23Z 30 Dec on b4aa51106, as committed, unedited: PASS 9 / FAIL 2 / NO VERDICT 0 - DESIGNCHECK FAIL (the boom 4.2 mm vs 1.8, WS-786), FLOATSCLASSIC-WATER FAIL (DC-3 on EDO 78-28000: no lift-off in 75 s, as c28-3 / t29b-3); WATERTANK LINKFLEX TURNPAD PLAN ENGN PHONEFX COWL DASH FINALCLEAR PASS -> claude/ci-results-c30tv-W6x
 - ws859-WN (* A0 REDS, TV3 smoothness, Game WS-859): DONE 03:39Z 30 Dec on 5b056e0bf, the list as committed and unedited: PASS 7 / FAIL 0 / NO VERDICT 2 = lines 7 DEPOSITCOST and 9 MUDCOAT HELD (timing rows; each stopped 9 ms after start, logs empty); GDPRE door + plain PASS, COMMITHYGIENE, MUDDEPOSIT, BOOT, WORLDRENDER, GFX, INTROSCENE PASS -> claude/ci-results-ws859-WN (HELD.txt, watcher.txt)
+- w862-WN (* A0 REDS, Engines WS-862, by 10:30Z): DONE 07:10Z 30 Dec on a9ef1f22d, as committed, no line held: PASS 8 / FAIL 0 / NO VERDICT 0 (COMMITHYGIENE SUNHZ GE GROUNDCEIL MICRO MUDLADDER PREMCOOK PREMRASTER) -> claude/ci-results-w862-WN
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
