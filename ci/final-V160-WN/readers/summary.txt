@@ -37,3 +37,4 @@ SPLAT  GATE SPLAT: PASS  | exit 0, wall 4 s
 STAND  GATE STAND: PASS  | exit 0, wall 0 s
 SWAY  GATE SWAY: PASS  | exit 0, wall 0 s
 TREEROOM  GATE TREEROOM: PASS  | exit 0, wall 1 s
+UILAYER  GATE UILAYER: PASS  | exit 0, wall 1 s
