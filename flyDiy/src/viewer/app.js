@@ -10118,7 +10118,7 @@
     const WW = U.uWxW.value.map(w => w.clone()), WD = U.uWxWd.value.map(w => w.clone()), nW = Math.round(U.uWxN.value.y);
     const A = [0, 0, 0], B = [0, 0, 0], C = [0, 0, 0];
     model.grp.updateMatrixWorld(true);
-    let nT = 0;
+    let nT = 0; const tS = performance.now();
     model.grp.traverse(o => {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
       if (/^edVessel_|^edFuel_|^edCrew|^edWellGhost/.test(o.name || '')) return;
@@ -10128,6 +10128,8 @@
       L.push({ n, name: (o.name || (o.parent && o.parent.name) || o.type).slice(0, 48), ix: gdSnap(g.index), P: gdSnap(g.attributes.position), R: gdSnap(g.attributes.aRest), M4: new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld) }); nT += Math.floor(n / 3);
     });
     const T = new Float32Array(nT * 9), part = new Uint8Array(nT);   // (the arrays at their size: no copy at the end)
+    { let b = 0; for (const e of L) b += (e.ix ? e.ix.array.byteLength : 0) + (e.P ? e.P.array.byteLength : 0) + (e.R ? e.R.array.byteLength : 0);   // (A0: the copy's cost - the folded arrays run to millions of elements)
+      GDX.snap = { ms: Math.round((performance.now() - tS) * 100) / 100, mb: Math.round(b / 104857.6) / 10, meshes: L.length, tris: nT }; }
     yield 0;
     let t = 0;
     for (const e of L) {
@@ -10202,7 +10204,7 @@
     if (!r.done) return;
     GDX.job = null;
     const G = r.value;
-    GDX.slice = { slices: J.n, maxMs: Math.round(J.max * 100) / 100, sumMs: Math.round(J.sum), wallMs: Math.round(performance.now() - J.t0), grid: G ? [G.nx, G.ny, G.nz] : null };
+    GDX.slice = { slices: J.n, maxMs: Math.round(J.max * 100) / 100, sumMs: Math.round(J.sum), wallMs: Math.round(performance.now() - J.t0), grid: G ? [G.nx, G.ny, G.nz] : null, snap: GDX.snap || null };
     if (J.ref && G) {   // (?gdcheck=1: the same moment's one-shot grid, cell for cell)
       const R = J.ref.tris.length ? GROUND_DEPOSIT.make(J.ref.tris, J.ref.part, { h: G.h, zLow: J.ref.zLow }) : null;
       let d = R ? 0 : -1; if (R) { const n = Math.min(R.occ.length, G.occ.length); for (let i = 0; i < n; i++) if (R.occ[i] !== G.occ[i]) d++; }

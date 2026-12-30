@@ -129,7 +129,7 @@ async function child(k) {
 }
 function verdict(r) {
   const lines = [], bad = [], yes = (ok, s) => { lines.push('  ' + (ok ? 'PASS ' : 'FAIL ') + s); if (!ok) bad.push(s); };
-  const sl = r.slice ? r.slice.slices + ' slices, the largest ' + r.slice.maxMs + ' ms, ' + r.slice.sumMs + ' ms in all over ' + r.slice.wallMs + ' ms' : 'no slice record';
+  const sl = r.slice ? r.slice.slices + ' slices, the largest ' + r.slice.maxMs + ' ms, ' + r.slice.sumMs + ' ms in all over ' + r.slice.wallMs + ' ms' + (r.slice.snap ? '; the first step (copies) ' + r.slice.snap.ms + ' ms, ' + r.slice.snap.mb + ' MB, ' + r.slice.snap.meshes + ' meshes, ' + r.slice.snap.tris + ' triangles' : '') : 'no slice record';
   yes(r.boot && r.rolled && r.built, r.k + ': the garage boot, the roll-out landed, the grid built (' + (r.grid ? r.grid.join('x') : 'none') + ')');
   if (r.k === 'neg') yes(!okSlices(r) && r.slice && r.slice.slices === 1, 'neg: ?gdslice=0 builds in ONE slice and the slice rule calls it red (' + sl + ') - the rule is not blind');
   else {
