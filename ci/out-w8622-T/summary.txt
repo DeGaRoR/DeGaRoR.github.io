@@ -18,3 +18,7 @@ SUNHZ     PASS    12.3 s
 GATE GE: PASS
 GE        PASS   541.0 s
 == line 7 start 07:26:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GROUNDCEIL
+   line 7 exit 0 07:48:39
+GATE GROUNDCEIL: PASS
+GROUNDCEIL PASS  1325.4 s
+== line 8 start 07:48:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MICRO
