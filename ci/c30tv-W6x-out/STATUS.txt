@@ -1,1 +1,1 @@
-RUNNING 03:09Z: line 2 exit 0 03:09:03
+RUNNING 03:23Z: line 3 exit 1 03:23:32
