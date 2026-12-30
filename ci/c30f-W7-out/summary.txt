@@ -89,3 +89,7 @@ COVERBLOCKS PASS   994.5 s
 GATE DMGCLUSTERS: FAIL
 DMGCLUSTERS FAIL   561.1 s
 == line 22 start 15:52:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCOMPOSITE
+   line 22 exit 0 15:54:39
+GATE DMGCOMPOSITE: PASS
+DMGCOMPOSITE PASS   115.1 s
+== line 23 start 15:54:39: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLATPOST,SOAR,GE,WS087,WILGAGEAR,PHYSPAGES,KEYHOLD,SOFTGROUND,FLYPOSE,CABINFOLD,SCENERYED,HULL
