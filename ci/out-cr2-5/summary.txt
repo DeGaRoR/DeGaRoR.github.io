@@ -54,3 +54,4 @@ ROCKS PASS       1 PASS;
 COVERBOOT PASS       1 PASS;
 TREEWALK PASS       1 PASS;
 REDS CR2 W 5 DONE 05:00:32: PASS 9 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
