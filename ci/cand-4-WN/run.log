@@ -3,3 +3,6 @@
 11:55:31 claude/ready/treefade-1 landed = 572b586bf7517288ebe2042ba252a287198671d3
 11:55:34 ancestry ok: 7e43db8a23 is an ancestor of 572b586bf7517288ebe2042ba252a287198671d3 (1 commits on top)
 11:55:54 fresh detached worktree /workspace/wt-cand-4-WN HEAD 572b586bf7517288ebe2042ba252a287198671d3
+11:55:58 node --check src/viewer/render_world.js exit 0
+11:56:02 BUILD exit 0
+11:56:02 3 h copy: 1 substitution line(s)

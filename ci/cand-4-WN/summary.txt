@@ -1,2 +1,5 @@
 cand-4-WN HEAD 572b586bf7517288ebe2042ba252a287198671d3 (claude/ready/treefade-1, on cand-3 7e43db8a23)
 run here: COMMITHYGIENE FADES TREES IMPHOLD TREEWALK SMALLFAR PATCHFAR COVERBLOCKS 
+CHECK render_world.js exit 0
+BUILD exit 0
+3 h copy: 1 line(s) at 10800_000
