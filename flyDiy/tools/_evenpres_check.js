@@ -6,7 +6,8 @@
 //
 // A MODELLED BROWSER (GATE PACETRAP's, 29 Dec, carried to the canvas): a 60 Hz screen; a refresh that passed while the page worked is
 // handed out the moment it stops, with its own (old) time; a refresh under 2.5 ms after a canvas draw left the page is skipped.
-// THE SCREEN: a task that drew to the canvas is shown at the first refresh 0.5 ms or more after the task ends and after the GPU has
+// THE SCREEN: a task that drew to the canvas is shown at the first refresh its picture reaches - the task's end plus THE SCREEN'S TAIL
+// (below: Perf's trace, 3.8 / 5.0 / 6.8 ms, less a 1.5 ms deadline), and 0.5 ms after the GPU has
 // done the picture (an optional GPU tail); two in one refresh: the later one; the screen holds a picture until the next. The gate
 // counts what the SCREEN shows (each picture's time on it, in refreshes) - never the recorder's frame times alone.
 //
@@ -41,6 +42,15 @@ const SELF = process.env.EVENPRES_SELFTEST === '1';
 const appSrc = fs.readFileSync(process.env.EVENPRES_APP || path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8');
 const aaSrc = fs.readFileSync(process.env.EVENPRES_AA || path.join(__dirname, '..', 'src', 'viewer', 'aa_resolve.js'), 'utf8');
 // Perf's names (the WS-847 branch): the kept pass's functions in aa_resolve.js, the switch's word in the URL
+// THE SCREEN'S TAIL (Perf's trace, 1775 real pictures, A0 30 Dec): a picture leaves for the screen 3.8 / 5.0 / 6.8 ms (10 / 50 / 90 %)
+// after its script ends; work under ~29.5 ms is shown after 2 refreshes, 30-46 ms after 3, never after 1. The model draws each canvas
+// task's tail from that spread (piecewise between the three, 3.0 and 8.5 at the ends: an extrapolation) and shows it at the first
+// refresh it reaches less a deadline DL after the refresh (1.5 ms: the boundaries at 29.5 and 46 ms with the median tail). FOR GOOD:
+// a model with nothing between the script's end and the screen passed a cure that does nothing in reality (evenpres=1) - row 7
+// holds the model to the trace and fails if the tail is set to 0.
+const TAIL = { at: [[0, 3.0], [0.1, 3.8], [0.5, 5.0], [0.9, 6.8], [1, 8.5]], DL: 1.5 };
+const tailMs = (m, scale) => { const u = (m * 0.6180339887498949 + 0.5) % 1, a = TAIL.at; let i = 1; while (i < a.length - 1 && u > a[i][0]) i++;
+  return scale * (a[i - 1][1] + (a[i][1] - a[i - 1][1]) * (u - a[i - 1][0]) / (a[i][0] - a[i - 1][0])); };
 const NAMES = { present: 'presentKept', drop: 'dropKept', kept: 'kept', word: 'evenpres=1' };
 let fails = 0; const verdict = (ok, l) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + l); return ok; };
 const pct = x => (100 * x).toFixed(1) + ' %';
@@ -110,7 +120,8 @@ function refSources(fault) {   // fault: one name or several joined by '+'
 // ---- the modelled browser + the page -------------------------------------------------------------------------------------------
 // st: { on, work(n), gpu(n), hz, fps, rig, garage, paused, photo, shot, held(n), skip(k), seconds, events: [{ at, ev, whenKept }] }
 function run(code, st) {
-  const hz = st.hz || 60, iv = 1000 / hz, V = k => 100 + k * iv, PIPE = 2.5, PRES = 0.5;
+  const hz = st.hz || 60, iv = 1000 / hz, V = k => 100 + k * iv, PIPE = 2.5, PRES = 0.5, TSC = st.tailScale == null ? 1 : st.tailScale;   // (PRES: the GPU's own hand-over, after its tail)
+  let tailN = 0, tails = [];
   const clk = { t: 100 }, q = { raf: null, timers: [] }, calls = [], draws = [], screen = [], atEvent = [];
   let served = 0, lastEnd = -1e9, canvasId = null, canvasDrawn = false, gpuReady = 0, picN = 0;
   const fpsPref = st.fps == null ? 30 : st.fps;
@@ -165,7 +176,8 @@ function run(code, st) {
     paceTxt + '\n  const perfNow = () => performance.now(), POSE_LERP = { back() {} };\n' + code.head + '\n    drawn(ts, pc);\n  }' + siteFn + '\n  return { loop, PACE' + (code.site ? ', site' : '') + ' };')(
     window, performance, document, requestAnimationFrame, setTimeout, clearTimeout, drawn, aa, renderer, SKY_GLARE);
   const task = (f, arg) => { canvasDrawn = false; log.push('|task'); f(arg);
-    if (canvasDrawn) { lastEnd = clk.t; screen.push({ k: Math.ceil((Math.max(clk.t, gpuReady) + PRES - 100) / iv - 1e-9), id: canvasId, t: clk.t }); } };
+    if (canvasDrawn) { lastEnd = clk.t; const tl = tailMs(++tailN, TSC); tails.push(tl);
+      screen.push({ k: Math.ceil((Math.max(clk.t + tl - TAIL.DL, gpuReady + PRES) - 100) / iv - 1e-9), id: canvasId, t: clk.t }); } };
   task(L.loop, clk.t);
   const END = 100 + (st.seconds || 60) * 1000; let hidden = false;
   const evs = (st.events || []).slice();
@@ -200,7 +212,7 @@ function run(code, st) {
     for (const e of log.concat('|task')) { if (e === '|task') { if (sc && !fsd) keptTasks++; if (hd) headDrawn++; sc = fsd = fsFirst = hd = false; continue; }
       if (e === 'render:scene:rt') { if (fsFirst) hd = true; sc = true; fsd = false; } if (e === 'render:fs:canvas') { if (!sc) fsFirst = true; fsd = true; } } }
   return { onScr, rec, hS: hist(onScr), two: onScr.filter(x => x === 2).length / Math.max(1, onScr.length), twoRec: rec.filter(x => x === 2).length / Math.max(1, rec.length),
-    lat, screen: byK, shownIds: new Set(byK.map(s => s.id)), draws, calls, log, keptTasks, headDrawn, cap20, at20, fr20, pinned, atEvent, held, lost, n: draws.length };
+    lat, screen: byK, shownIds: new Set(byK.map(s => s.id)), draws, calls, log, keptTasks, headDrawn, cap20, at20, fr20, pinned, tails, atEvent, held, lost, n: draws.length };
 }
 
 // ---- the rows ------------------------------------------------------------------------------------------------------------------
@@ -273,6 +285,22 @@ function rows(code, tag, textSrc) {
   return R;
 }
 
+// 7. THE MODEL HELD TO THE TRACE (Perf's 1775 real pictures, A0 30 Dec): today's code, the switch off, a steady load - work of
+//    18 / 22 / 26 ms every picture shown after 2 refreshes, 31 / 32.5 ms after 3, and 38 / 42 ms (each after a 10 ms one, so its
+//    script starts on its refresh) after 3; none after 1; counted on pictures whose script started on its refresh; the tail's median
+//    4.5-5.5 ms
+//    scale 0 (nothing between the script's end and the screen) must turn it red - its own negative, below
+function calib(scale, tag) {
+  let ok = true;
+  for (const [w, want, alt] of [[18, 2], [22, 2], [26, 2], [31, 3], [32.5, 3], [38, 3, 1], [42, 3, 1]]) {
+    const r = run(TODAY, { on: false, work: alt ? n => (n % 2 ? 10 : w) : () => w, tailScale: scale });
+    const ls = r.draws.filter(d => d.n > 30 && d.n < r.n - 2 && d.start - d.ts < 1 && (!alt || d.n % 2 === 0)).map(d => r.lat.get(d.n)), hit = ls.filter(x => x === want).length, one = ls.filter(x => x <= 1).length;
+    const med = r.tails.slice().sort((a, b) => a - b)[r.tails.length >> 1] || 0, k = hit === ls.length && ls.length > 50 && one === 0 && med >= 4.5 && med <= 5.5;
+    ok = ok && k; if (tag) verdict(k, '7. the trace: work ' + w + ' ms - ' + hit + ' of ' + ls.length + ' pictures shown after ' + want + ' refreshes, ' + one + ' after 1, the tail\'s median ' + med.toFixed(1) + ' ms');
+  }
+  return ok;
+}
+
 // ---- the run -------------------------------------------------------------------------------------------------------------------
 if (!verdict(!!TODAY && !!liftApp(appSrc) && !!liftAA(aaSrc), 'today\'s PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js\'s are there')) { console.log('GATE EVENPRES: FAIL'); process.exit(1); }
 let code, textSrc = null;
@@ -293,6 +321,7 @@ if (SELF) {
 }
 if (!verdict(!!code, 'the code under test is lifted')) { console.log('GATE EVENPRES: FAIL'); process.exit(1); }
 rows(code, true, textSrc);
+calib(1, true);   // 7. the model held to Perf's trace (the screen's tail)
 // 5. THE NEGATIVES: each planted fault must turn its row red (on the reference's faults; a fault of the switch's own text where it can be planted)
 const neg = [
   [1, 'never kept: the pass always at once (today\'s code with the switch on)', Object.assign({ ref: true, may: 'REF' }, TODAY)],
@@ -324,5 +353,6 @@ if (textSrc) {   // the text rows' own negative: the drop taken out of setSize /
   const R = rows(code, false, { app: textSrc.app, aa: aaCut });
   verdict(R[4] === false, '5. NEGATIVE for row 4 (setSize / setTier / buildRT / disposeRT without the drop): row 4 goes ' + (R[4] === false ? 'red' : 'GREEN - it cannot catch this'));
 }
+{ const r7 = calib(0, false); verdict(!r7, '5. NEGATIVE for row 7 (the screen\'s tail set to 0: nothing between the script\'s end and the screen): row 7 goes ' + (!r7 ? 'red' : 'GREEN - it cannot catch this')); }
 console.log('GATE EVENPRES: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
