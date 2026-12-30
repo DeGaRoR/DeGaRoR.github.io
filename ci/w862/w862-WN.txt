@@ -1,0 +1,12 @@
+# JOB w862-WN (Engines WS-862 ws862-1 71c7f9c4a5 on TV3 tip: the whole-world box answers the ceiling again): SUNHZ + the groundMaxRect callers (W6, node only: hold and name any wall-clock line)
+node --check src/core/20_world.js && echo "CHECK ok"
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SUNHZ
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GROUNDCEIL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MICRO
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDLADDER
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMCOOK
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMRASTER
