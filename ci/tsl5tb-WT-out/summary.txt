@@ -1,3 +1,9 @@
+DONE tsl5tb-WT (TOWNSLICE on ws857-1 8eccd7fcda; ref claude/ci/tsl5tb-1 ed6319e488; its own fresh tree, made before tsl5ta ran; WORKER-7, ALONE on the box, right after tsl5ta; 10:53:55-10:59:39Z 30 Dec; run.sh exit 0; 0 OOM kills; build never committed): BUILD exit 0; GATE TOWNSLICE: FAIL, one row: 'the longest road step was not halved: 79.3 -> 40.1 ms' (half 39.65; 0.45 ms over).
+  4. the longest step (node ms): road 79.3 -> 40.1, patch 74.5 -> 17.4, aprons 39.7 -> 34.2, the rest 70.2 -> 16.5; overall 79.3 -> 40.1
+  REPORT today: 924 steps, 5889 ms in all;REPORT sliced: 34419 steps, 6477 ms in all;
+  For the A0 split, same worker, back to back, minutes apart: tsl5ta (ws866-3) road 74.6 -> 34.9 PASS; tsl5tb (ws857-1) road 79.3 -> 40.1 FAIL by 0.45 ms; tsl4b (ws857-2, 10:29-10:40Z) road 112.1 -> 61.4 and 91.3 -> 55.3, FAIL twice.
+
+== run.sh's own summary (word for word):
 tsl5tb-WT HEAD ed6319e48883a5bafffa969d6f6fd4edebe620d9 start 2026-12-30T10:53:53Z
 == line 1 start 10:53:53: echo "CHECK ok"
    line 1 exit 0 10:53:53
