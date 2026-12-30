@@ -48,3 +48,7 @@ SIMWORKER-PAGE PASS  1250.5 s
 GATE CLOUD: PASS
 CLOUD     PASS  1099.1 s
 == line 14 start 01:26:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BENCH
+   line 14 exit 0 01:27:14
+GATE BENCH: PASS
+BENCH     PASS    42.8 s
+== line 15 start 01:27:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
