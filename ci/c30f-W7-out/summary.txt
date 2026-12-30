@@ -120,3 +120,31 @@ HULL      PASS    49.8 s
 PHYSPAGES PASS   115.9 s
 SOAR      PASS   476.0 s
 == line 24 start 16:17:14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAMES,GREENGRASS,MIXLEAD,ECON,FLOATSCLASSIC,FREIGHT,MIRROWN,PARTS,LEAVES,LIGHT,MASS,FARSLOTS
+   line 24 exit 0 16:20:29
+GATE MIXLEAD: PASS
+GATE FARSLOTS: PASS
+GATE LEAVES: PASS
+GATE MASS: PASS
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GATE LIGHT: PASS
+GATE PARTS: PASS
+GATE MIRROWN: PASS
+GATE FLOATSCLASSIC: PASS
+GATE NAMES - 19 real names held out of 322 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+GATE NAMES: PASS
+GATE ECON: PASS
+GATE FREIGHT: PASS
+MIXLEAD   PASS    28.0 s
+FARSLOTS  PASS     7.6 s
+LEAVES    PASS    12.2 s
+MASS      PASS     7.0 s
+GREENGRASS PASS    47.4 s
+LIGHT     PASS    12.0 s
+PARTS     PASS    11.3 s
+MIRROWN   PASS    15.0 s
+FLOATSCLASSIC PASS    27.5 s
+NAMES     PASS    61.2 s
+ECON      PASS    39.0 s
+FREIGHT   PASS    93.9 s
+== line 25 start 16:20:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STRUT,FMIST,UILAYER,CGBAND,WINGSPLIT,SURF,CABIN,CHARS,ENERGYBASE,TREEPACKJS,FLOWNBAKE,FOG

@@ -1,0 +1,311 @@
+=== FOG ===
+GATE FOG
+  ok   both the GLSL closed form and its CPU mirror are present
+  ok   the mirror keeps the both-below branch
+  ok   the mirror keeps the both-above branch
+  ok   the mirror keeps the top-plane crossing
+  ok   the mirror counts the in-cloud slab too - the case where the contract pays most
+  ok   transmittance never RISES with distance
+  ok   transmittance never RISES with density
+  ok   no mist is no extinction, at any distance
+  ok   at rh 0.98 the level ground is gone inside 3 km (2.11 km)
+  ok   a summit stands far longer than the ground does (26.9 km vs 2.11) - so a cut sized off the GROUND would shear the skyline
+  ok   from above the lid the mist limits nothing, and the contract must not cut
+  ok   the contract is apply/release, not a standing state
+  ok   app.js applies it for the MAIN camera
+  ok   app.js releases it in the same frame
+  ok   it brackets the water's mirror capture from OUTSIDE (the water session's ruling): apply, then the capture, then the main render, then release
+  ok   the state is readable (WF.vis.applied) so another pass can assert it
+  ok   the per-mesh test asks ATMO, not an authored number
+  ok   the test aims at the highest GROUND a mesh holds, never at its bounding sphere (which is a point in the sky)
+  ok   the contract never reads the authored visibility
+  ok   GRAPHICS carries the draw-distance row
+  ok   every preset names it
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== FMIST ===
+1. off is identical
+  ok   the mist GLSL off carries no pocket code
+  ok   the mist GLSL off declares the 7 lanes it always did
+  ok   the lanes array off is 28 floats (28)
+  ok   atmo.js: every pocket switch is a ternary whose off arm is what was there (4 sites)
+  ok   clouds.js: every pocket switch is a ternary whose off arm is what was there (13 sites)
+2. on
+  ok   ?fmist=ac turns both techniques on
+  ok   the density and the veil live inside MIST_GLSL, 13 lanes
+  ok   the lanes array on is 52 floats
+  ok   an unknown ?fmist value is off
+3. the map (Jolene)
+  ok   two bakes are bit-identical
+  ok   the map in steps is the one-task map bit for bit, map and contours (4593 yields: every row of every pass)
+  ok   every texel finite, the weights in [0, 1]
+  ok   the open sea holds no pool (mean 0.000 - the sea fog is the F2 layer's)
+  ok   the hollows hold the pool, the ridges do not (floor 0.390, ridge 0.000)
+  info the 512^2 bake took 1181 ms in node (pool mean 0.054, wisp mean 0.047)
+4. the law
+  ok   dry air (rh 0.5): no pocket of any kind
+  ok   the pool burns off with the lagged sun (1.00 > 0.70 > 0.40 > 0.00)
+  ok   a wind that takes the F2 layer takes the pool
+  ok   the wisps fade with the hours since rain (1.000 > 0.687 > 0.368 > 0.050 > 0.000)
+  ok   the first sun on a wet forest still steams (the burn takes the wisps by half)
+  ok   the cloud on the slopes needs a low base and a covered sky
+  ok   an overcast night keeps the ground warm: little radiation fog under it
+  ok   a dry, breezy day long after rain: no pool, no wisps
+5. the GRAPHICS row
+  ok   the row exists: a free reload row, ON by default (the user 10 Nov; the veil is compiled in at the start)
+  ok   no preset names it: the desktop presets stay frozen (GATE GFX), the player turns it on (0 preset keys)
+  ok   it sits in the sky group
+  ok   the stored choice on a cloud preset compiles the cloud-pass march alone (the user 21 Nov; the cards stay behind ?fmist=)
+  ok   nothing stored, no flag: ON - the cloud-pass march (the user 10 Nov: on by default; 21 Nov: the cloud pass)
+  ok   a cloudless preset (laptop): ON - the veil alone (no cloud pass to ride)
+  ok   the clouds stored off: the veil alone
+  ok   the six presets and their clouds rows read (laptop off, potato half, retro half, current half, gamer half, ultra full)
+  ok   a first visit on laptop (clouds off) takes method c (?gfx= c, the welcome c)
+  ok   a first visit on potato (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on retro (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on current (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on gamer (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on ultra (clouds full) takes method a (?gfx= a, the welcome a)
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+=== CHARS ===
+PASS 0 the table reads (tools/chars_table.py through python)
+PASS 0 src/chars/crowd_pack.json is baked (python tools/char_prep.py)
+PASS 1 the cast in table order: ch22, elizabeth, james, martha, leonard, david, adam, jody, kate, pete
+PASS 1 ch22: reuses the crew's manifest ch22_char.js
+PASS 1 elizabeth: its manifest media/chars/elizabeth.b98259f7.json is on disk
+PASS 1 james: its manifest media/chars/james.be11fc43.json is on disk
+PASS 1 martha: its manifest media/chars/martha.82baf12d.json is on disk
+PASS 1 leonard: its manifest media/chars/leonard.5ae347bb.json is on disk
+PASS 1 david: its manifest media/chars/david.3628450d.json is on disk
+PASS 1 adam: its manifest media/chars/adam.67a9f56a.json is on disk
+PASS 1 jody: its manifest media/chars/jody.626857c5.json is on disk
+PASS 1 kate: its manifest media/chars/kate.ec3f11ad.json is on disk
+PASS 1 pete: its manifest media/chars/pete.5c18bb9e.json is on disk
+PASS 1 the clips: briefcase, happy, idle, lookabout, pacing, phone, sad, swat, texting, walk
+PASS 1 role walk: walk
+PASS 1 role idle: idle
+PASS 1 role queue: lookabout, texting, phone, briefcase, happy, sad, swat
+PASS 1 role sit: sitidle
+PASS 1 role pace: pacing
+PASS 2 ch22: the geometry's as-is bytes hash to its name (ch22.b61d157a.gz.bin)
+PASS 2 ch22: decodeChar reads every mesh inside its slice
+PASS 2 ch22: 65 joints, 34164 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 ch22: its KTX2 budget row (chars_ktx2.js)
+PASS 2 elizabeth: the manifest's bytes hash to its name (elizabeth.b98259f7.json)
+PASS 2 elizabeth: the geometry's as-is bytes hash to its name (elizabeth.0165a6f9.gz.bin)
+PASS 2 elizabeth: decodeChar reads every mesh inside its slice
+PASS 2 elizabeth: 65 joints, 35999 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 elizabeth: 48229 triangles as its manifest says (48229)
+PASS 2 elizabeth: its KTX2 budget row (crowd_pack.json)
+PASS 2 james: the manifest's bytes hash to its name (james.be11fc43.json)
+PASS 2 james: the geometry's as-is bytes hash to its name (james.f257e26f.gz.bin)
+PASS 2 james: decodeChar reads every mesh inside its slice
+PASS 2 james: 65 joints, 30257 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 james: 53878 triangles as its manifest says (53878)
+PASS 2 james: its KTX2 budget row (crowd_pack.json)
+PASS 2 martha: the manifest's bytes hash to its name (martha.82baf12d.json)
+PASS 2 martha: the geometry's as-is bytes hash to its name (martha.dc30bb8a.gz.bin)
+PASS 2 martha: decodeChar reads every mesh inside its slice
+PASS 2 martha: 65 joints, 30469 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 martha: 49678 triangles as its manifest says (49678)
+PASS 2 martha: its KTX2 budget row (crowd_pack.json)
+PASS 2 leonard: the manifest's bytes hash to its name (leonard.5ae347bb.json)
+PASS 2 leonard: the geometry's as-is bytes hash to its name (leonard.3c1bf16b.gz.bin)
+PASS 2 leonard: decodeChar reads every mesh inside its slice
+PASS 2 leonard: 65 joints, 33097 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 leonard: 50266 triangles as its manifest says (50266)
+PASS 2 leonard: its KTX2 budget row (crowd_pack.json)
+PASS 2 david: the manifest's bytes hash to its name (david.3628450d.json)
+PASS 2 david: the geometry's as-is bytes hash to its name (david.3c5c100a.gz.bin)
+PASS 2 david: decodeChar reads every mesh inside its slice
+PASS 2 david: 65 joints, 36725 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 david: 47869 triangles as its manifest says (47869)
+PASS 2 david: its KTX2 budget row (crowd_pack.json)
+PASS 2 adam: the manifest's bytes hash to its name (adam.67a9f56a.json)
+PASS 2 adam: the geometry's as-is bytes hash to its name (adam.ba4e229b.gz.bin)
+PASS 2 adam: decodeChar reads every mesh inside its slice
+PASS 2 adam: 65 joints, 35787 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 adam: 56258 triangles as its manifest says (56258)
+PASS 2 adam: its KTX2 budget row (crowd_pack.json)
+PASS 2 jody: the manifest's bytes hash to its name (jody.626857c5.json)
+PASS 2 jody: the geometry's as-is bytes hash to its name (jody.7ba57380.gz.bin)
+PASS 2 jody: decodeChar reads every mesh inside its slice
+PASS 2 jody: 65 joints, 30397 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 jody: 52126 triangles as its manifest says (52126)
+PASS 2 jody: its KTX2 budget row (crowd_pack.json)
+PASS 2 kate: the manifest's bytes hash to its name (kate.ec3f11ad.json)
+PASS 2 kate: the geometry's as-is bytes hash to its name (kate.24d9bb72.gz.bin)
+PASS 2 kate: decodeChar reads every mesh inside its slice
+PASS 2 kate: 65 joints, 36391 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 kate: 59192 triangles as its manifest says (59192)
+PASS 2 kate: its KTX2 budget row (crowd_pack.json)
+PASS 2 pete: the manifest's bytes hash to its name (pete.5c18bb9e.json)
+PASS 2 pete: the geometry's as-is bytes hash to its name (pete.df301a4c.gz.bin)
+PASS 2 pete: decodeChar reads every mesh inside its slice
+PASS 2 pete: 65 joints, 32933 vertices - 0 joint indices outside, 0 weights not summing to 1, inverse binds finite
+PASS 2 pete: 53738 triangles as its manifest says (53738)
+PASS 2 pete: its KTX2 budget row (crowd_pack.json)
+PASS 3 clip walk: its bytes hash to its name (anim_walk.806e68c2.gz.bin)
+PASS 3 clip walk: 33 frames x 65 joints @ 30 fps (1.07 s), 0 quaternions off unit
+PASS 3 clip walk: drives the body (15 joints)
+PASS 3 clip walk: root travel 1.6656 m/s, 33 bob samples
+PASS 3 clip walk: a walk's travel is a walking pace (1.6656 m/s; 0 = in place, the default speed)
+PASS 3 clip idle: its bytes hash to its name (anim_idle.a2589f51.gz.bin)
+PASS 3 clip idle: 133 frames x 65 joints @ 15 fps (8.80 s), 0 quaternions off unit
+PASS 3 clip idle: drives the body (15 joints)
+PASS 3 clip idle: root travel 0 m/s, 133 bob samples
+PASS 3 clip lookabout: its bytes hash to its name (anim_lookabout.99151fa0.gz.bin)
+PASS 3 clip lookabout: 97 frames x 65 joints @ 15 fps (6.40 s), 0 quaternions off unit
+PASS 3 clip lookabout: drives the body (15 joints)
+PASS 3 clip lookabout: root travel 0 m/s, 97 bob samples
+PASS 3 clip texting: its bytes hash to its name (anim_texting.19af0612.gz.bin)
+PASS 3 clip texting: 355 frames x 65 joints @ 15 fps (23.60 s), 0 quaternions off unit
+PASS 3 clip texting: drives the body (15 joints)
+PASS 3 clip texting: root travel 0 m/s, 355 bob samples
+PASS 3 clip phone: its bytes hash to its name (anim_phone.e831593b.gz.bin)
+PASS 3 clip phone: 448 frames x 65 joints @ 12 fps (37.25 s), 0 quaternions off unit
+PASS 3 clip phone: drives the body (15 joints)
+PASS 3 clip phone: root travel 0 m/s, 448 bob samples
+PASS 3 clip briefcase: its bytes hash to its name (anim_briefcase.879101a9.gz.bin)
+PASS 3 clip briefcase: 210 frames x 65 joints @ 15 fps (13.93 s), 0 quaternions off unit
+PASS 3 clip briefcase: drives the body (15 joints)
+PASS 3 clip briefcase: root travel 0.0001 m/s, 210 bob samples
+PASS 3 clip happy: its bytes hash to its name (anim_happy.1f3ba78d.gz.bin)
+PASS 3 clip happy: 46 frames x 65 joints @ 15 fps (3.00 s), 0 quaternions off unit
+PASS 3 clip happy: drives the body (15 joints)
+PASS 3 clip happy: root travel 0 m/s, 46 bob samples
+PASS 3 clip sad: its bytes hash to its name (anim_sad.d18f007c.gz.bin)
+PASS 3 clip sad: 43 frames x 65 joints @ 15 fps (2.80 s), 0 quaternions off unit
+PASS 3 clip sad: drives the body (15 joints)
+PASS 3 clip sad: root travel 0 m/s, 43 bob samples
+PASS 3 clip swat: its bytes hash to its name (anim_swat.54f6cba1.gz.bin)
+PASS 3 clip swat: 101 frames x 65 joints @ 15 fps (6.67 s), 0 quaternions off unit
+PASS 3 clip swat: drives the body (15 joints)
+PASS 3 clip swat: root travel 0.4502 m/s, 101 bob samples
+PASS 3 clip pacing: its bytes hash to its name (anim_pacing.fc845f9c.gz.bin)
+PASS 3 clip pacing: 142 frames x 65 joints @ 15 fps (9.40 s), 0 quaternions off unit
+PASS 3 clip pacing: drives the body (15 joints)
+PASS 3 clip pacing: root travel 0.0824 m/s, 142 bob samples
+PASS 3 clip pacing: a pace's drift 142 samples, reach 1.28 m (<= 1.5), the loop closes to 0.00 m (<= 0.3)
+PASS 4 straight 30 m: all 4 board (31.1 s)
+PASS 4 straight 30 m: in seat order (1,2,3,4)
+PASS 4 straight 30 m: nobody closer than 0.9 m to the one ahead (closest 0.900 m), 0 passings
+PASS 4 straight 30 m: the fade starts at the door's foot (0.000 m) facing the door (0.0e+0 rad)
+PASS 4 straight 30 m: walker + seat = 1 through every fade (worst 0.0e+0)
+PASS 4 straight 30 m: it ends at the SEAT's pose - the walker gone, the seat's figure whole, the seat's own pose record
+PASS 4 bent: out of a door, round a wing: all 4 board (32.9 s)
+PASS 4 bent: out of a door, round a wing: in seat order (1,2,3,4)
+PASS 4 bent: out of a door, round a wing: nobody closer than 0.9 m to the one ahead (closest 0.900 m), 0 passings
+PASS 4 bent: out of a door, round a wing: the fade starts at the door's foot (0.000 m) facing the door (0.0e+0 rad)
+PASS 4 bent: out of a door, round a wing: walker + seat = 1 through every fade (worst 0.0e+0)
+PASS 4 bent: out of a door, round a wing: it ends at the SEAT's pose - the walker gone, the seat's figure whole, the seat's own pose record
+PASS 4 route from aft (the hangar behind): 5 points, ends at the door with the queue's line square to it, closest to the fuselage 4.67 m, faces the door
+PASS 4 route from forward (the propeller side): 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from abeam, far out: 4 points, ends at the door with the queue's line square to it, closest to the fuselage 6.40 m, faces the door
+PASS 4 route from aft, the far side: 5 points, ends at the door with the queue's line square to it, closest to the fuselage 3.53 m, faces the door
+PASS 4 route from abeam, the far side: 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from forward, the far side: 6 points, ends at the door with the queue's line square to it, closest to the fuselage 2.00 m, faces the door
+PASS 4 route from forward, the door side: 5 points, ends at the door with the queue's line square to it, closest to the fuselage 6.40 m, faces the door
+PASS 4 a path shorter than the queue: everyone boards, none closer than the spacing (closest 0.900 m)
+PASS 4 the line (four standing): drawn at the start in boarding order, 0.9 m apart at least, facing the door within 0.17 rad, neighbours on different idles
+PASS 4 the line (four standing): nobody walks before the 2.5 s hold; all board in order (1,2,3,4, 31.9 s), closest 0.900 m, 0 passings
+PASS 4 the line (a pacer at the back): drawn at the start in boarding order, 0.9 m apart at least, facing the door within 0.17 rad, neighbours on different idles
+PASS 4 the line (a pacer at the back): nobody walks before the 2.5 s hold; all board in order (1,2,3,4, 33.4 s), closest 0.900 m, 0 passings
+PASS 4 the line is seeded: the same job draws the same line, another job another
+PASS 5 w 0: the seated figure hidden, its own material kept
+PASS 5 w 0.4: the twin draws it, uFade 0.4, the cutout kept
+PASS 5 the twin: its own program key, the original's uniforms by reference (not a JSON copy)
+PASS 5 the twin's hook runs the original's first, then the dissolve
+PASS 5 w 1: the seated figure is its OWN material again (the crew layer's occupant untouched)
+PASS 5 a walker's twin: outdoors (uInside 0), the seated material still indoors
+PASS 6 ch22: 4.59 MiB on the wire (<= 6.1)
+PASS 6 ch22: 54961 triangles (<= 60000)
+PASS 6 elizabeth: 3.24 MiB on the wire (<= 6.1)
+PASS 6 elizabeth: 48229 triangles (<= 60000)
+PASS 6 james: 4.44 MiB on the wire (<= 6.1)
+PASS 6 james: 53878 triangles (<= 60000)
+PASS 6 martha: 3.84 MiB on the wire (<= 6.1)
+PASS 6 martha: 49678 triangles (<= 60000)
+PASS 6 leonard: 3.52 MiB on the wire (<= 6.1)
+PASS 6 leonard: 50266 triangles (<= 60000)
+PASS 6 david: 2.68 MiB on the wire (<= 6.1)
+PASS 6 david: 47869 triangles (<= 60000)
+PASS 6 adam: 6.01 MiB on the wire (<= 6.1)
+PASS 6 adam: 56258 triangles (<= 60000)
+PASS 6 jody: 4.19 MiB on the wire (<= 6.1)
+PASS 6 jody: 52126 triangles (<= 60000)
+PASS 6 kate: 4.38 MiB on the wire (<= 6.1)
+PASS 6 kate: 59192 triangles (<= 60000)
+PASS 6 pete: 4.47 MiB on the wire (<= 6.1)
+PASS 6 pete: 53738 triangles (<= 60000)
+PASS 6 the cast: 41.36 MiB on the wire (<= 42)
+PASS 6 clip walk: 27 KiB (<= 400)
+PASS 6 clip idle: 108 KiB (<= 400)
+PASS 6 clip lookabout: 90 KiB (<= 400)
+PASS 6 clip texting: 327 KiB (<= 400)
+PASS 6 clip phone: 334 KiB (<= 400)
+PASS 6 clip briefcase: 152 KiB (<= 400)
+PASS 6 clip happy: 42 KiB (<= 400)
+PASS 6 clip sad: 24 KiB (<= 400)
+PASS 6 clip swat: 86 KiB (<= 400)
+PASS 6 clip pacing: 95 KiB (<= 400)
+PASS 7 crowd.js is a MANIFEST.lazy file (build.js)
+PASS 7 index.html inlines no crowd code and names no cast manifest
+PASS 7 no cast member has a boot manifest (src/chars/<key>_char.js)
+PASS 8 _cage_char.js declares BODY_K
+PASS 8 ch42 stands 1.78 m (1.6-1.9)
+PASS 8 ch02 stands 1.74 m (1.6-1.9)
+PASS 8 remy stands 1.75 m (1.6-1.9)
+PASS 8 ch22 stands 1.73 m (1.6-1.9)
+PASS 8 ch01 stands 1.73 m (1.6-1.9)
+PASS 8 ch20 stands 1.77 m (1.6-1.9)
+GATE CHARS: PASS
+=== CABIN ===
+103 checks
+GATE CABIN: PASS
+=== TREEPACKJS ===
+GATE TREEPACKJS - the page's tree pack is the json's
+  ok   src/viewer/trees_pack.js is what tools/tree_pack_js.py writes from src/core/trees_pack.json (fix: python tools/tree_pack_js.py)  (trees_pack.js matches trees_pack.json)
+GATE TREEPACKJS: PASS
+=== UILAYER ===
+UILAYER: 39 ok, 0 failed
+GATE UILAYER: PASS
+=== SURF ===
+GATE SURF: PASS
+=== WINGSPLIT ===
+13 wings frozen, 8 groups each, 30914 skin vertices
+GATE WINGSPLIT: PASS
+=== CGBAND ===
+BANDS
+  ok     genMarginBand and its edges are exported (0 / 5 % / 40 %)
+  ok     margin -0.176 -> red (want red)
+  ok     margin -0.0001 -> red (want red)
+  ok     margin 0 -> orange (want orange)
+  ok     margin 0.049 -> orange (want orange)
+  ok     margin 0.05 -> green (want green)
+  ok     margin 0.076 -> green (want green)
+  ok     margin 0.4 -> green (want green)
+  ok     margin 0.4001 -> orange (want orange)
+  ok     margin 0.6 -> orange (want orange)
+  ok     margin -0.1: "!" and its reasons and fix (unstable in pitch)
+  ok     margin 0.02: "!" and its reasons and fix (barely stable)
+  ok     margin 0.5: "!" and its reasons and fix (very nose-heavy)
+  ok     a green margin carries no "!" and no fix (stable)
+  ok     no margin, no band
+  ok     the red reason says how far the CG is behind (the centre of gravity is 18 % of the wing chord BEHIND the neutral poi...)
+BUILDS
+  ok     the corrected Cub: margin 17.0 % -> green
+  (birdman (1).json not in this tree: its row skipped)
+PAGE
+  ok     the indicator reads its band from genMarginBand
+  ok     both posts wear the band colour
+  ok     both labels wear the band colour
+  ok     the old red-below-5 % test is gone
+  ok     G3452: the CG readout opens on a warning sign on red and orange (the band's mark)
+  ok     the tooltip opens on a hover and on a tap
+  ok     the tooltip is styled per band (editor.css)
+24 checks, 0 failed
+GATE CGBAND: PASS
