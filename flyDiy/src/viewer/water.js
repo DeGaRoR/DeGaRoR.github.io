@@ -1325,6 +1325,11 @@ const WATER = (() => {
     // cutCover follows the menu row (gfx_settings mirPlants, WATER.set) unless the URL names ?mircut= (cutQ: a rig's word wins).
     // The far LODs and the big shapes stay: terrain patches and rings, far terrain, tree rungs and impostors, buildings, roads, rocks. culled[4]: the cut's count
     cut: true, cutCover: true, cutQ: false, cutPx: 6, cutCraftPx: 2,
+    // ROCKS OUT OF A LAKE'S CAPTURE, HIGH (A0 30 Dec, the take-off read: at home's lift-off the lake comes into view, +330 draws, +10 M triangles, the
+    // processor the limit): the rocks (render_world 'rocks:<id>' - their instanced / batched sets have big bounds, so the size test above never drops
+    // them - and rock_ring.js's near ring) left out of a LAKE's capture once the eye is over rockAgl m above its water. OFF BY DEFAULT: on only if the
+    // pictures are the same (A0). ?mirrocks=1 = on; rockN counts the meshes left out
+    rockCut: false, rockAgl: 30, rockNow: false, rockN: 0,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
     starsK: 10, starPx: 0.75, craftHull: true,   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
@@ -1356,6 +1361,7 @@ const WATER = (() => {
     MIR.impTrees = /[?&]mirimp=1(?:&|$)/.test(S);   // IMPOSTOR TREES (tree 2, off by default)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     MIR.plainG = /[?&]mirplain=1(?:&|$)/.test(S);
+    MIR.rockCut = /[?&]mirrocks=1(?:&|$)/.test(S);   // ROCKS OUT OF A LAKE'S CAPTURE, HIGH (mirrorCull)
     MIR.reach = !/[?&]mirreach=0(?:&|$)/.test(S);   // WS-731   // THE MIRROR'S PLAIN GROUND (mirrorCull's visit, mirrorUncull)
     MIR.keep = !/[?&]mirkeep=0(?:&|$)/.test(S); MIR.keepCheck = /[?&]mirkeep=check(?:&|$)/.test(S);   // THE KEPT LIST (cut (a), mirrorCull)
     // PLANE EVERY FRAME (A0 26 Dec; the user: "the reflection in the water keeps feeling choppy at times", and the rule: the mirror every frame at full
@@ -1860,7 +1866,9 @@ const WATER = (() => {
     // itself (?matonce=0, the shed) still has its aeroplane walked here. ?mirwalk=1 = before
     const mwa = scene.matrixWorldAutoUpdate, once = MIR.matOnce && MIR.cull;
     if (once) { if (mwa || MIR.craftWalk) for (const c of scene.children) if (/^craft/.test(c.name || '')) c.updateMatrixWorld(true); scene.matrixWorldAutoUpdate = false; }
+    MIR.rockNow = MIR.rockCut && lake && eyeAgl > MIR.rockAgl;   // (ROCKS OUT OF A LAKE'S CAPTURE, HIGH: a lake's plane, the eye over rockAgl)
     if (MIR.cull) mirrorCull(scene, camera, mc, waterY, G, h, RB);
+    if (MIR.census) mirrorCensus(scene, eyeAgl, lake);   // (MEASURING BUILD meas-5: the capture's draws and triangles by kind - A0 30 Dec, the lift-off census)
     const rest = halves ? mirrorHalf(scene, partsN) : null; MIR.rt.texture.generateMipmaps = !rest;
     MIR.capturing = true;
     // MIRROR FLAT LIST (WS-575): the draw walks the cull's list in place of the scene's tree (its own children back in the finally)
@@ -1938,6 +1946,7 @@ const WATER = (() => {
   // mirrorPremFlat(scene, list): the airfield's flat groups (render_premises marks them userData.mirFlatOut) hidden, each pushed on the capture's own list
   function mirrorPremFlat(scene, list) { const ch = scene.children; for (let i = 0; i < ch.length; i++) { const r = ch[i]; if (r.name !== 'premises') continue;
     for (const o of r.children) if (o.userData.mirFlatOut && o.visible) { o.visible = false; list.push(o); MIR.premN++; } } }
+  const MIR_ROCK = /^rocks:/;   // (ROCKS OUT OF A LAKE'S CAPTURE, HIGH)
   // lakesRect(camera, quads, T): the screen's rectangle (NDC) of the lakes within reach of the plane T, null when none is in view
   // (all: an array that takes each lake's own rectangle - PER LAKE, below)
   function lakesRect(camera, quads, T, all, G) {
@@ -1963,6 +1972,15 @@ const WATER = (() => {
     const mx = 0.12 / Math.max(1, camera.aspect) + 0.02, wide = R => [(R[0] - mx) / G, (R[1] - 0.12) / G, (R[2] + mx) / G, (R[3] + 0.12) / G];   // the capture's NDC is the frame's / G
     return { R: wide(R), all: all && all.length && all.length <= 8 ? all.map(wide) : null };
   }
+  // mirrorCensus (MEASURING BUILD meas-5, never for a ready): what this capture will draw, by kind (a mesh's name up to ':' '#' or a space; nameless: its
+  // parent's), meshes and triangles (an instanced set: x its count) - the flat list when there is one, the scene's visible tree otherwise; culled = mask 0
+  function mirrorCensus(scene, eyeAgl, lake) {
+    const K = {}; let n = 0, t = 0; const kind = o => { const nm = o.name || (o.parent && o.parent.name) || '?'; const i = nm.search(/[:#\s]/); return i > 0 ? nm.slice(0, i) : nm; };
+    const add = o => { if (!o.isMesh || !o.visible || !o.layers.mask) return; const g = o.geometry; if (!g) return; const tc = (g.index ? g.index.count : (g.attributes.position ? g.attributes.position.count : 0)) / 3 * (o.isInstancedMesh ? o.count : 1);
+      const k = kind(o), e = K[k] || (K[k] = [0, 0]); e[0]++; e[1] += tc; n++; t += tc; };
+    if (MIR_FL.length) for (const r of MIR_FL) r.traverseVisible(add); else scene.traverseVisible(add);
+    const top = Object.entries(K).sort((a, b) => b[1][1] - a[1][1]).slice(0, 14).map(([k, v]) => [k, v[0], Math.round(v[1])]);
+    MIR.censusLast = { agl: +eyeAgl.toFixed(1), lake, n, tris: Math.round(t), top, flat: !!MIR.premFlat, rocks: !!MIR.rockNow, culled: MIR.culled.slice() }; }
   function mirrorCull(scene, camera, mc, waterY, G, h, RB) {
     const t0 = performance.now(), N = MIR.culled; N[0] = N[1] = N[2] = N[3] = N[4] = 0; CULLED.length = 0; mirrorFlatKinds();
     if (!RB) RB = mirrorRect(camera, waterY, G); const R = RB.R; let L = null;
@@ -1989,6 +2007,7 @@ const WATER = (() => {
       if (K.flat) return out(o, 1);
       if (MIR.cut && K.cut) return out(o, 4);   // (MIRROR CUT)
       if (MIR.impTrees && o.userData.tree3d) { MIR.impN++; return out(o, 4); }   // (IMPOSTOR TREES: a 3D tree's mesh out of the capture; its far picture stands in)
+      if (MIR.rockNow && (MIR_ROCK.test(o.name) || (o.parent && o.parent.name === 'rock-ring'))) { MIR.rockN++; return out(o, 4); }   // (ROCKS OUT OF A LAKE'S CAPTURE, HIGH: tested only while on)
       const own = own0 === undefined ? CRAFT && CRAFT.has(o) : own0; if (own && MIR.craftHull && PROTO.hull) return out(o, 4);   // (PLANE EVERY FRAME + SOFT STRENGTH: the hull's capture is the aeroplane's only reflection - never a second, stronger copy in the mirror)
       if (!o.frustumCulled && !own) return;
       const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere); if (!s) return;
