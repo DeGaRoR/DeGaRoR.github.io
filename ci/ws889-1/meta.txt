@@ -1,2 +1,4 @@
 job ws889-1 (* A0 REDS): claude/ready/ws889-1 = 02e409d744ba2a63e4ddd4096aaffb3a76e68fed (cover_ring; never node-checked); node --check src/viewer/cover_ring.js first (stop on failure), build, the 3 h copy, then COVER, COVERBLOCKS, COVERGROW each alone, --jobs=1, NODE_OPTIONS=--max-old-space-size=13000; WORKER-4, nproc 4, 16087 MiB, nothing else running; start 2026-12-30T23:43:51Z
 peak RSS from rsswall.py: the summed RSS of run_gates_long.js's whole process tree polled every 0.5 s, and the largest single process (getrusage of the waited children); wall = rsswall.py's own clock
+claude/ready/ws889-1 = 02e409d744ba2a63e4ddd4096aaffb3a76e68fed (ls-remote: 02e409d744ba2a63e4ddd4096aaffb3a76e68fed)
+HEAD 02e409d744ba2a63e4ddd4096aaffb3a76e68fed (fresh detached worktree)
