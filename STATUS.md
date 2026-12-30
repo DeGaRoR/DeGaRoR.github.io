@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T15:26:53Z (UTC)
+- updated: 2026-12-30T15:42:32Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-30T15:26:53Z c30f-W6 DONE PASS 37/FAIL 0/NV 12 (= line 8 held); treelight-3-WN DONE PASS 6/FAIL 1 (COVER 8o)/HELD 2 (COVERGROW, COVERBLOCKS); holding
+- running: c30f-W6 extra: line 8 minus TAKEOFF
+- last progress: 2026-12-30T15:42:32Z c30f extra line 8 minus TAKEOFF starts (11 gates)
 
 ## Queue (in order)
 HOLDING (since 15:27Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
