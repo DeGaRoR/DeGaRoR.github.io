@@ -1,1 +1,19 @@
-RUNNING mrg-WT on WORKER-7 since 08:10:11
+mrg-WT HEAD 01b36729ec86e19cd501c5a9e047c1b806344937 start 2026-12-30T08:10:13Z
+== line 1 start 08:10:13: echo "CHECK ok"
+   line 1 exit 0 08:10:13
+== line 2 start 08:10:13: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 08:10:17
+== line 3 start 08:10:17: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 08:10:17
+== line 4 start 08:10:17: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 4 exit 0 08:10:22
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     5.5 s
+== line 5 start 08:10:22: node tools/_gdslice_check.js --no-page; echo "## gdslice --no-page exit $?"
+   line 5 exit 0 08:10:23
+GATE GDSLICE: PASS
+== line 6 start 08:10:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=KEYHOLD
+   line 6 exit 0 08:10:23
+GATE KEYHOLD: PASS
+KEYHOLD   PASS     0.1 s
+== line 7 start 08:10:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS

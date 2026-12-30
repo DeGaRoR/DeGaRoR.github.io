@@ -1,0 +1,18 @@
+PASS N1 makeSteps drained = make(): the same grid to the byte (141x110x49, 16568 airframe cells, 17633 triangles)
+PASS N2 makeSteps yields every 16 triangles (1102 yields for 17633 triangles)
+PASS N3 gdFrame begins the job at its own moment (parked 0.5 s, or 1.5 s on mud) - not the one-picture gdBuild
+PASS N4 gdFrame steps the job every picture, and never begins a second one while it runs
+PASS N5 the first slice runs inside FLOWN_BAKE.withKept (the parked meshes and their craft matrices taken there, as gdBuild); a slice ends at its room
+PASS N6 the room: PACE's workAvg against the picture's length, 0.5-4 ms (the least before an average); ?gdslice=0 the one-slice build
+PASS N7 the build is the gather then the voxels, each a generator (the meshes taken in the first step, then 64 triangles a step)
+PASS N8 the one-shot gdBuild kept (FLYDIY_GD.build, gdRoll, the tools) - the same gather, drained in one call
+PASS N9 the first step COPIES every mesh's index, position and rest arrays, and the walk reads only the copies (ws859-3's door run: the live arrays, read in later slices, gave 9-14 cells fewer)
+PASS break: the park builds in one picture again caught by 1 check(s)
+PASS break: the job never stepped caught by 1 check(s)
+PASS break: the first slice outside withKept caught by 1 check(s)
+PASS break: the room up to 40 ms caught by 1 check(s)
+PASS break: the voxels never yield caught by 1 check(s)
+PASS break: the walk reads a live array caught by 1 check(s)
+(--no-page: the three starts not run)
+GATE GDSLICE: PASS
+## gdslice --no-page exit 0

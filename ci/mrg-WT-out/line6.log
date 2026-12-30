@@ -1,0 +1,32 @@
+=== KEYHOLD ===
+ok   K1 renderBufferDirect calls setProgram (dg) before anything else
+  ok   K1 setProgram asks getUniforms() (at 2197) before useProgram (at 2232) and before any uniform or draw
+  ok   K2 warm: drawn, 0 waits
+  ok   K2 the key changed: three made a new program for the material
+  ok   K2 picture 1: no wait on the unlinked program (waits 0)
+  ok   K2 picture 1: nothing drawn with it (draws 0)
+  ok   K2 counted: keyHeld 1, keyPrograms 1, a guardkey event (scene)
+  ok   K2 picture 2: held again, still no wait (keyHeld 2)
+  ok   K2 linked: drawn with the new program, no wait
+  ok   K2 three's own getUniforms put back, keyReady 1, a guardkeyready event
+  ok   K3 warm: 0 waits
+  ok   K3 the new depth variant held in the shadow pass, no wait (keyShadow 1, waits 0)
+  ok   K3 linked: it casts, no wait
+  ok   K4 a ground-family key hold holds the frame (waitGround 1), no wait
+  ok   K7 the own plane (under the craft) held: it holds the frame (waitGround 1), no wait
+  ok   K7 a tree held alone, its size on the screen, its distance from the eye and its place logged (px 7, d 9 m, c [3,0,0])
+  ok   K7 how long each was held logged (guardkeyready: ms + pictures, 2 programs)
+  ok   K5 under the loading screen (onKey false): three waits as before (waits 1)
+  ok   K5 another scene (a full-screen pass): not held, waits as before (waits 1)
+  ok   ?guardkey=0 (key false): three waits, nothing held (waits 1)
+  ok   K6 app.js: key (?guardkey=0 the way back)
+  ok   K6 app.js: frameHold - the craft (plane, crew) and the runway / apron pavement hold the frame
+  ok   K6 app.js: onKey - out of the shed, the loading screen gone
+  (three holds a key change and a shadow variant at its one wait, never waits once the world is up; the ground holds the frame; the rest waits as before)
+GATE KEYHOLD: PASS
+
+──────── summary ────────
+KEYHOLD   PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
