@@ -1,0 +1,4 @@
+line 8 minus TAKEOFF (timed, moved to W5) - an extra line asked by A0, run after the count, not a line of c30f-W6.txt
+worktree /workspace/wt-c30f-W6 at 17e83898244be244ee27c31dee75b2468a9d37f0 (HEAD 17e83898244be244ee27c31dee75b2468a9d37f0): the count's worktree was removed at its end, so it was made again at the same SHA and built again with line 1's command, and run_gates_long.js written again with line 2's
+start 2026-12-30T15:43:00Z
+command (from flyDiy/): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,SKISARDENT,RODROW,LINKFLEX,PHONETRIP,BENCHTORN,STICKERFIT,SNOWFLY,COOL,WXMENU,PILLAR
