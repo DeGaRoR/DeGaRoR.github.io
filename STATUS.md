@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-30T16:05:05Z
-RUNNING: treelight-4-WT (A0 REDS, Brutus-5 timing slot) since 16:05Z
+2026-12-30T16:06:04Z
+RUNNING: final-V-WT (A0 REDS, final-V timing slot: COVERBLOCKS) since 16:06Z
 QUEUE PLACES: 1 treelight-4-WT RUNNING since 16:04Z (A0 REDS, Brutus-5 timing slot, 61660b763d: COVERBLOCKS, COVERGROW alone, ~60 min) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-deform-quietcut DONE 19:19Z (A0 REDS, Deform): DONE; builds 0/0, quietcut rc 0, 12 rows (ea597ee863)
 drawcensus-1 DONE 19:27Z (A0 REDS, top priority): CHECK 0; live exit 0 DRAWCENSUS_OK; tree1 and tree1-nomirror exit 1 (3959b95e17 not on origin)
 deform-restcareful DONE 19:34Z (A0 REDS, Deform): DONE; RESTCAREFUL PASS, COMMITHYGIENE PASS, eqv dive 3 of 3 IDENTICAL (685219ed9c)
 liftoff-10 DROPPED 19:50Z (A0 REDS: superseded by liftoff-13p; stopped in its plateau check) (23a2e4fbd1)
@@ -56,3 +55,4 @@ sm5-WN DONE 05:27Z (A0 REDS, TV3 step 5): COMMITHYGIENE, COVERBLOCKS, COVER, LAW
 smr-WN DONE 06:01Z (A0 REDS, TV3 final tip): STRIPINC, PAVEXACT, COMPSTEPS, PAVEMENT all PASS, jobs=1: PASS 4 / FAIL 0 / NO VERDICT 0; no OOM, no kill line in dmesg (2f6bf7355a)
 c30tv-W4 DONE 08:44Z (A0 REDS, the count, 9fa6d83302): PASS 49 / FAIL 2 (UNIFY 1 row, DMGTYRE 3 rows) / NO VERDICT 0; DERIVED 7/7 PASS; note: WORKER-10 runs the same job onto the same branch since 08:19Z (root folder out-c30tv-4/); merged, no clash (2a53161cd6)
 c30f-W4 DONE 16:03Z (A0 REDS, Brutus-5 full count, 17e8389824): PASS 48 / FAIL 2 (ALTIPORT 4 rows, DESIGNCHECK 1 row) / NO VERDICT 0; DERIVED 4/4 PASS (ae97ccec0c)
+treelight-4-WT STOPPED 16:05Z (A0 REDS's change: the grass row changes): attempt 1 no verdict (WORKER-4's /usr/bin/time error), attempt 2 stopped 20 s in: COVERBLOCKS, COVERGROW NO VERDICT (ca5ba4dd92)
