@@ -1,0 +1,1 @@
+W8 Chrome watcher (every 20 s, real browser processes only: chrome, chromium, headless_shell, google-chrome, /opt/pw-browsers; its first version matched its own poll commands and was replaced at 23:52:29)
