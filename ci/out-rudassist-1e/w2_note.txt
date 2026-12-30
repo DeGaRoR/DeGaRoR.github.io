@@ -1,0 +1,14 @@
+-- WORKER-2: HEAD dfa0fa8394ee6b1516c9dfba9ea034a60d275140 checked; 19c27d9b65 an ancestor (checked); the GATE RUDDERASSIST entry in tools/run_gates.js, word for word:
+1787:  { id: 'RUDDERASSIST', file: '_rudderassist_check.js', tier: 'core', wall: 600 },   // WS-291: the rudder assist, hands-off take-offs by hand
+1788-  // G2470 JODEL-PITCH: the air has no preferred heading - the same open-loop 3 s on eight headings, the five validated
+1789-  // builds, flown the same to round-off (the Munk couple's arm was measured in the world's x-y plane); --selftest
+1790-  { id: 'HEADING', file: '_heading_check.js', tier: 'core', wall: 60 },
+1791-  // ...and session 2: the fit as a list — catalogues, tiers, the resolver,
+1792-  // the ledger billing exactly its rows, the aerials reading the radios
+1793-  { id: 'PANEL', file: '_panel_check.js', tier: 'core' },
+1794-  // G3340 DASH-REDESIGN: the arch dash - a saved build keeps its box byte for byte, a new build gets the arch; open
+1795-  // under the plate, one vertical forward edge, no further through the skin than the box, the real tanks clear of it
+1796-  // (the box's count > 0: not vacuous), the joined card's mass and CG the same with either dash. ~35 s.
+1797-  { id: 'DASH', file: '_dash_check.js', tier: 'core' },
+1798-  // ...and session 4: the bus — a battery that drains, an alternator that
+1799-  // cuts in, a starter that asks, loads that sum
