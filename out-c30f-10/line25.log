@@ -160,3 +160,77 @@ pa18: 13 groups, 20777 verts, 33530 tris · span 10.713 m · length 6.925 m · h
   pa28: 42 groups, 81561 verts, 89152 tris · span 10.546 m · length 7.154 m · height 2.726 m (measured, not checked) · minY -1.3983
   13 presets, 12 with geometry, 7 spec doors held shut
 GATE REF: PASS
+=== SITE ===
+262 checks
+GATE SITE: PASS
+=== TARR ===
+86/86 checks
+GATE TARR: PASS
+=== TUTORLOCK ===
+ok   0 the checkpoint's fixed values: the one job, the wallet, day 3 08:00 AKDT, the world seed
+  ok   1 the checkpoint applies to a story career
+  ok   1 the story is open, every beat done
+  ok   1 the one job done (Tools from the hill)  ([{"id":"field.02","at":0,"pay":1800}])
+  ok   1 its provider's reputation and arc, no other
+  ok   1 the wallet, the day and the seed fixed  (12000 {"date":"2026-07-17","utc":57600})
+  ok   1 the starter alone in the fleet (the client's Cub went back)
+  ok   1 no pilots, no routes
+  ok   1 the wallet's difference is one ledger line
+  ok   2 two tutorials played differently give the same checkpoint (but what is the player's own)
+  ok   2 a checkpoint of a checkpoint is itself
+  ok   3 Skip at New career = the checkpoint a flown tutorial reaches
+  ok   4 the differences: one step per changed setting, the name skipped  ([{"path":"gear.suspension","from":"bungee","to":"oleo"},{"path":"wings.0.span","from":10.7,"to":11.2}])
+  ok   4 each step checked on the live spec: none done on the start, all on the target
+  ok   4 a file against itself: no step
+  ok   5 the lock's pieces in 79_story.js
+  ok   6 the welcome offers "New career, no tutorial" (the skip flag set)
+  ok   6 a skipped career is born on the checkpoint (storySkip), without the opening
+  ok   6 the menu offers "Skip the tutorial" in the garage while on the rails: two presses, then the checkpoint
+  ok   7 the builds' rows and files are TUTORIAL-CUBS' (5 upgrade rows, 4 float rows)  (5+4)
+  ok   7 T3: every row open on its start file, done on its target  (false,false,false,false,false / true,true,true,true,true)
+  ok   7 T3: the client's parts = the target's keys above Wood and fabric  (eng:rotax915_carbon,kit:stol,surf:fabricAlu)
+  ok   7 T7: every row open on its start file, done on its target  (false,false,false,false / true,true,true,true)
+  ok   7 T7: the client's parts = the target's keys above Wood and fabric  (eng:rotax915_carbon,kit:stol,surf:fabricAlu)
+  ok   7 the client's Cub arrives as file 1 exactly (only the slot name, which the diff skips)
+  ok   7 the tutor: one waiting step per row (T3 5, T7 4); T3's goal is the build, certified
+  ok   7 at T3 the parts are handed in; the list open on file 1, ticked on file 2
+  ok   8 the page: a row step waits on the live plane, lights its part and row, and the machine shop takes the client's parts
+  selftest a wallet off by one: red (ok)
+GATE TUTORLOCK: PASS
+=== GENPAIRS ===
+ok  stock              nodes   95 beams  399
+ok  tricycle           nodes   95 beams  399
+ok  pusher             nodes   91 beams  387
+ok  wingTop            nodes   91 beams  387
+ok  twinBoom           nodes  122 beams  524
+ok  vtail              nodes   58 beams  223
+ok  biplane            nodes  169 beams  768
+ok  floats             nodes  122 beams  490
+ok  pusher+tricycle    nodes   91 beams  387
+ok  wingTop+tricycle   nodes   91 beams  387
+ok  twinBoom+tricycle  nodes  121 beams  520
+ok  vtail+tricycle     nodes   58 beams  223
+ok  twinBoom+floats    nodes  148 beams  611
+ok  biplane+tricycle   nodes  169 beams  768
+ok  pusher+twinBoom    nodes  118 beams  512
+ok  vtail+floats       nodes   85 beams  314
+ok  biplane+pusher     nodes  165 beams  762
+GATE GENPAIRS: PASS
+
+──────── summary ────────
+PLOTQUERY PASS     2.7 s
+BOOMBOX   PASS     0.6 s
+STABILATOR PASS     6.0 s
+PWA       PASS     0.4 s
+TIPROW    PASS     4.2 s
+HEATNET   PASS     1.2 s
+IDLEPROP  PASS     2.4 s
+REF       PASS     0.6 s
+SITE      PASS    12.7 s
+TARR      PASS     0.9 s
+TUTORLOCK PASS     0.5 s
+GENPAIRS  PASS     1.1 s
+total             33.3 s
+wall              22.5 s  (jobs 2)
+
+BATTERY: PASS
