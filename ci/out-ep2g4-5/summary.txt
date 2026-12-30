@@ -34,3 +34,4 @@ STEADY20 PASS       1 PASS;
 PACE PASS       1 PASS;
 PACECADENCE PASS       1 PASS;
 REDS EP2G4 W 5 DONE 03:14:27: PASS 3 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
