@@ -1,5 +1,5 @@
 JOB ep2g2-5 (* A0 REDS: ep2g-2, the last SHORT smoothness cut-in (A0), list ci/ep2g2/ep2g2-W5.txt run EXACTLY as committed: 11 non-comment lines in the commit, as A0 said, all run); out claude/ci-results-ep2g2-W5, ci/out-ep2g2-5/ (the folder out-ep2g2-5 as the job names it: summary.txt + line*.log; nothing built is pushed)
-start 2026-12-30T02:42:41Z; RUNNING
+start 2026-12-30T02:42:41Z; end 2026-12-30T02:43:42Z
 the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/ep2g-2 fetched by name; fresh detached worktree at ad743522cbd69ac3d5d287e4c0ffbd34d43a0a23, HEAD ad743522cbd69ac3d5d287e4c0ffbd34d43a0a23; from its root: bash ci/ep2g2/run.sh 5 $PWD/out-ep2g2-5 (its line 1 builds the sources; never committed; the list unedited, no line skipped)
 afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine (c30tv-W5 held between its lines 11 and 12; no process of it running)
