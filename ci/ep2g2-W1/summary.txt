@@ -1,0 +1,1 @@
+RUNNING ep2g2-W1 (started 02:38:25): claude/ci/ep2g-2 ad743522c, bash ci/ep2g2/run.sh 1 "/workspace/wt-job-ep2g2-W1/out-ep2g2-1" as written from the repo root, list ci/ep2g2/ep2g2-W1.txt as committed, alone; out-ep2g2-1/ pushed in place after every list line
