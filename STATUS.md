@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-30T01:35:03Z
+2026-12-30T01:35:05Z
 RUNNING: stepcost-3 (A0 REDS) since 01:35Z
-QUEUE PLACES: 1 FREE for smoothness jobs (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 stepcost-3 RUNNING since 01:35:02Z (A0 REDS, smoothness, moved off W10, f2a7fc6d8d, Pilot timing probe + PILOTSTEP, ~1 h, ALONE: it times things) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
