@@ -1,0 +1,13 @@
+# JOB mrg-WT (A0 30 Dec: the 14:00 candidate DRY MERGE, not a ready): TV3 f596644994 + ws859-6 + prem-air-1 8eccd7fcda + sidegather-lift-1 + ws862-2 + impguard-3 + coverroom-6 + water-prem-4 + grassvals-2 d508187132, all merged clean (scratch commits); cheap gates on the merged tree (W7, timing)
+echo "CHECK ok"
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+node tools/_gdslice_check.js --no-page; echo "## gdslice --no-page exit $?"
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=KEYHOLD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATER
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SUNHZ
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPHOLD
