@@ -362,6 +362,11 @@
       // GAVE is read once a target, from the bound framebuffer (gl.SAMPLES right after the first setRenderTarget of that target - one
       // query per build, never a frame's). null = not read yet. ?aareal=0: the old trust (the A/B switch)
       real: null, realRt: null, realOn: !/[?&]aareal=0(?:&|$)/.test(typeof location !== 'undefined' ? location.search : ''),
+      // WS-850 AA-REAL-2 (A0 30 Dec: a card may report its samples and still ignore alpha-to-coverage): the COVERAGE TEST, once per
+      // real sample count (the boot's first target - a tier changed later tests its new count once): a full quad of alpha 0.25 with
+      // alpha-to-coverage into a 4x4 multisampled RGBA16F (the target's format) at that count, resolved, read back. A card that does it
+      // gives about a quarter; one that does not, all or nothing. cov: the read's mean (null = the test failed: the hard cut)
+      covBy: {}, cov: null,
       // CLOUDS C1: a pass that draws OVER the scene into this target before the resolve (the cloud
       // march composites there, reading the scene's depth) - it asks for the target even at tier
       // `off` (a 0-sample target, the blit resolve) and for a depth texture on it
@@ -385,6 +390,41 @@
       // the canvas's own four samples), and the target's depth is 32-bit float
       S.rz = !!(caps && caps.reversedDepthBuffer);
     } catch (e) { S.able = false; }
+
+    // WS-850 AA-REAL-2: the coverage test (above S.covBy). Raw GL, every object deleted, three's state cache reset after (resetState)
+    function coverTest(n) {
+      const g = renderer.getContext(), W = 4, made = { rb: [], fb: [], sh: [] }; let pr = null, pb = null, out = null;
+      try {
+        if (!g || !g.renderbufferStorageMultisample || !g.blitFramebuffer) return null;
+        g.getExtension('EXT_color_buffer_float'); g.getExtension('EXT_color_buffer_half_float');
+        pb = g.getParameter(g.PIXEL_PACK_BUFFER_BINDING); g.bindBuffer(g.PIXEL_PACK_BUFFER, null);
+        const fbo = ms => { const rb = g.createRenderbuffer(), fb = g.createFramebuffer(); made.rb.push(rb); made.fb.push(fb); g.bindRenderbuffer(g.RENDERBUFFER, rb);
+          if (ms) g.renderbufferStorageMultisample(g.RENDERBUFFER, n, g.RGBA16F, W, W); else g.renderbufferStorage(g.RENDERBUFFER, g.RGBA16F, W, W);
+          g.bindFramebuffer(g.FRAMEBUFFER, fb); g.framebufferRenderbuffer(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.RENDERBUFFER, rb);
+          return g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE ? fb : null; };
+        const fm = fbo(true), fr = fbo(false); if (!fm || !fr) return null;
+        const sh = (t, src) => { const s = g.createShader(t); made.sh.push(s); g.shaderSource(s, src); g.compileShader(s); return s; };
+        pr = g.createProgram();
+        g.attachShader(pr, sh(g.VERTEX_SHADER, '#version 300 es\nvoid main() { gl_Position = vec4(float((gl_VertexID & 1) << 2) - 1.0, float((gl_VertexID & 2) << 1) - 1.0, 0.0, 1.0); }'));
+        g.attachShader(pr, sh(g.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;\nout vec4 o;\nvoid main() { o = vec4(1.0, 1.0, 1.0, 0.25); }'));
+        g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) return null;
+        g.bindFramebuffer(g.FRAMEBUFFER, fm); g.viewport(0, 0, W, W);
+        for (const c of [g.BLEND, g.DEPTH_TEST, g.STENCIL_TEST, g.SCISSOR_TEST, g.CULL_FACE, g.RASTERIZER_DISCARD, g.SAMPLE_COVERAGE]) g.disable(c);
+        g.colorMask(true, true, true, true); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
+        g.useProgram(pr); g.bindVertexArray(null); g.enable(g.SAMPLE_ALPHA_TO_COVERAGE); g.drawArrays(g.TRIANGLES, 0, 3); g.disable(g.SAMPLE_ALPHA_TO_COVERAGE);
+        g.bindFramebuffer(g.READ_FRAMEBUFFER, fm); g.bindFramebuffer(g.DRAW_FRAMEBUFFER, fr); g.blitFramebuffer(0, 0, W, W, 0, 0, W, W, g.COLOR_BUFFER_BIT, g.NEAREST);
+        g.bindFramebuffer(g.FRAMEBUFFER, fr); const px = new Float32Array(W * W * 4); g.readPixels(0, 0, W, W, g.RGBA, g.FLOAT, px);
+        if (g.getError() !== g.NO_ERROR) return null;
+        let m = 0; for (let i = 0; i < W * W; i++) m += px[i * 4]; out = Math.round(1000 * m / (W * W)) / 1000;
+      } catch (e) { out = null; } finally {
+        try { g.bindFramebuffer(g.FRAMEBUFFER, null); g.bindRenderbuffer(g.RENDERBUFFER, null); g.useProgram(null);
+          for (const f of made.fb) g.deleteFramebuffer(f); for (const r of made.rb) g.deleteRenderbuffer(r); if (pr) g.deleteProgram(pr); for (const s of made.sh) g.deleteShader(s);
+          if (pb) g.bindBuffer(g.PIXEL_PACK_BUFFER, pb); } catch (e) {}
+        if (renderer.resetState) renderer.resetState();
+      }
+      return out;
+    }
+    const covOk = () => S.cov != null && S.cov > 0.1 && S.cov < 0.9;   // ("only a result clearly in between switches the soft edge on")
 
     function disposeRT() {
       if (S.rt) { S.rt.dispose(); S.rt = null; }
@@ -583,7 +623,8 @@
       if (S.pre) { if (camera.updateWorldMatrix) camera.updateWorldMatrix(true, false); S.pre(renderer, camera, S.rt, scene); }
       if (GM) GM('scene pass');
       renderer.setRenderTarget(S.rt);
-      if (S.realRt !== S.rt) { S.realRt = S.rt; try { const g = renderer.getContext(); S.real = g.getParameter(g.SAMPLES) | 0; } catch (e) { S.real = null; } }   // (WS-850 AA-REAL, above S.real)
+      if (S.realRt !== S.rt) { S.realRt = S.rt; try { const g = renderer.getContext(); S.real = g.getParameter(g.SAMPLES) | 0; } catch (e) { S.real = null; }   // (WS-850 AA-REAL, above S.real)
+        if (S.realOn && S.real > 0) { if (!(S.real in S.covBy)) { S.covBy[S.real] = coverTest(S.real); renderer.setRenderTarget(S.rt); } S.cov = S.covBy[S.real]; } else S.cov = null; }
       // the auto scale's GPU reading: the scene pass alone (the clouds' and the post passes' own timers are outside it)
       let aq = null;
       if (autoLive && AUTO.ext && AUTO.q.length < 6 && (typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) {   // (PERF-1 P1: the recorder's arbitration)
@@ -656,6 +697,8 @@
       target: () => S.rt || null,
       // WS-850 AA-REAL: the samples the card really gave this target (null before its first frame, or no target); ?aareal=0 = the asked
       realSamples: () => (!S.rt ? 0 : !S.realOn ? S.rt.samples : S.realRt === S.rt ? S.real : null),
+      // WS-850 AA-REAL-2: the soft edge's leave - 4+ real samples AND the coverage test in between (?aareal=0: the asked, as before)
+      softOk: () => (!S.rt ? false : !S.realOn ? S.rt.samples >= 4 : S.realRt === S.rt && S.real >= 4 && covOk()),
       hold: fn => { S.hold = fn || null; }, held: () => S.held || 0,   // G1340: the draw guard's whole-frame hold
       // G1524: the budget's sample cap (null = none); a change rebuilds the target
       setMsaaCap: n => { n = n == null ? null : Math.max(0, n | 0); if (n === (S.msaaCap == null ? null : S.msaaCap)) return n; S.msaaCap = n; if (S.rt) buildRT(); return S.msaaCap; },
@@ -668,7 +711,7 @@
       able: () => S.able,
       report: () => ({
         tier: S.tier, able: S.able, ss: S.ss, scale: S.scale, floor: S.floor, drawScale: drawScale(), auto: AUTO.on, dither: S.dither,
-        samples: S.rt ? S.rt.samples : 0, real: !S.rt ? 0 : S.realRt === S.rt ? S.real : null, maxSamples: S.maxSamples, depth: S.rz ? 'reversed float' : 'log 24',
+        samples: S.rt ? S.rt.samples : 0, real: !S.rt ? 0 : S.realRt === S.rt ? S.real : null, cover: S.realRt === S.rt ? S.cov : null, maxSamples: S.maxSamples, depth: S.rz ? 'reversed float' : 'log 24',
         buf: S.rt ? (S.rt.width + 'x' + S.rt.height) : (S.w + 'x' + S.h),
       }),
     };
