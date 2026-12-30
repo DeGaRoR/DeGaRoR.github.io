@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T03:19:46Z (UTC)
+- updated: 2026-12-30T03:40:29Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: c30tv-W9n (resumed at line 10).
+- state: ALIVE. BUSY: tv3g-WN. Then STAND BY.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,13 +64,15 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30tv-W9n (from * A0 REDS: W9's c30tv list less the 6 timing gates) b68e406b75, its own worktree, tree not edited -> ci/c30tv-W9n-out/ on claude/ci-results-c30tv-W9n, a push after every line. Started 00:24Z; BUILD 0; line 3 STANDYIELD PASS (2248 s); CUT after line 3 at 01:01:44Z for keyh-W9 (REDS); RESUMED at line 4 (NOSELEG) 01:20:31Z. 02:40Z: NOSELEG, SIMWORKER-PAGE, ARMLOAD PASS; DMGUPLOAD FAIL (shards 0 and 2: 'a fresh roll-out already holds stale buffers' + 'STALE GPU BUFFERS after crash -> the shed -> roll-out', mesh craftShadowFoldOut.position, metal and cub; shard 1 PASS); TAXICLEAR PASS; line 9 DMGWIND running. CUT after line 9 (02:53:09Z) for inst-W9 and w860b-W9 (REDS); RESUMED at line 10 (ENGHEADS-PAGE) 03:09Z; line 15 done 03:17Z; line 16 (DERIVED, the last line) running. HELD lines (W9's read; REDS' 'hold that line only'): 12 (AUDIOENG 'ms < 1.0 per 128-frame block'), 13 (ROLLANIM 'us < 200 a hooked frame'), 14 (HYDRO 'bake budget bakeMs < 1500', Date.now); their 35 gates do not run (NO VERDICT); details in HELD.txt.
+- tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N -> claude/ci-results-tv3g-WN, a push after each line. RUNNING since 03:40Z.
 
 ## Queue (in order)
 - tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
 - savecyc-1 shard 4 of 6: on hold until REDS says so.
 
 ## Finished
+- ws859-WN: moved to W6 by REDS before it started; nothing run.
+- c30tv-W9n: REDS C30TV W 9n DONE 03:39:43Z on b68e406b75 -> claude/ci-results-c30tv-W9n (f50f14364): PASS 14 / FAIL 1 / NO VERDICT 35. PASS: STANDYIELD, NOSELEG, SIMWORKER-PAGE, ARMLOAD, TAXICLEAR, DMGWIND, ENGHEADS-PAGE, DMGINTEGRITY, ENERGYBASE, GARAGEFIRST, FLOWNBAKE, BOOT, REFLOCK, IMPHOLD; DERIVED 6 of 6 PASS (list:123 107 9 1 105 54). FAIL: DMGUPLOAD (shards 0 metal and 2 cub: 'a fresh roll-out already holds stale buffers' and 'STALE GPU BUFFERS after crash -> the shed -> roll-out', mesh craftShadowFoldOut.position; shard 1 PASS). NO VERDICT 35 = the gates of the HELD lines 12, 13, 14 (HELD.txt: AUDIOENG, ROLLANIM, HYDRO judge wall-clock times; the hold is per line) - a list splitting those 3 out lets W9 run the other 32. Cut twice for REDS' cut-ins (after line 3: keyh-W9; after line 9: inst-W9, w860b-W9), resumed each time in its own tree.
 - w860b-W9: REDS W860B W 9 DONE 03:08:48Z on 660e1f1c24, as committed, own fresh tree -> claude/ci-results-w860b-W9 (08d9bb590): PASS 3 / FAIL 0 / NO VERDICT 0 - CHECK ok 3 files, BUILD 0, COMMITHYGIENE PASS, FOLDWRITTEN selftest PASS (10/10 red), CABINFOLD selftest PASS (7/7 red), FOLDWRITTEN PASS, CABINFOLD PASS.
 - inst-W9: REDS INST W 9 DONE 03:07:54Z on 63c7dc9fef, as committed, own fresh tree -> claude/ci-results-inst-W9 (d54f43928): INSTANT PASS (859.9 s, NODE_OPTIONS=--max-old-space-size=4096); free -m: 16087 MB total, 15120 available (line3.log). PASS 1 / FAIL 0 / NO VERDICT 0.
 - keyh-W9: REDS KEYH W 9 DONE 01:20:18Z on 3aac382f04, as committed, in its own fresh tree -> claude/ci-results-keyh-W9 (0437492fc): PASS 14 / FAIL 0 / NO VERDICT 0 - CHECK ok 4 files, BUILD 0, COMMITHYGIENE, KEYHOLD (the door run), PROGRAMS, HULLWARM, BOOT, WORLDRENDER, SHADOWSKY, GFX, GARAGEFIRST, INTROSCENE, CABINFIRST (936 s), WORKSHOP, SHEDSHADOW, GARAGEVIEW each PASS by its own GATE line. No line held.
