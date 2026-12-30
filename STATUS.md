@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-30T00:37:20Z
+# WORKER-1 status, 2026-12-30T00:47:21Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -1166,6 +1166,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:21Z A0 REDS: evsw REPLACED by evsw-2, then by evsw-3 (neither evsw nor evsw-2 ever started; dropped). Queued in the same place: evsw3-W1 = claude/ci/evsw-3 fetched, tip ce20e6513a12453a on d7ad881a21; bash ci/evsw/run.sh 1 (fresh tree)/out-evsw3-1, the 7-line ci/evsw/evsw-W1.txt as committed; pushed in place to claude/ci-results-evsw3-W1. Chain now: tv3def-W1 (running, line 4 RWYTREES since 00:07:24Z) -> evsw3-W1 -> c30tv-W1 resumed at line 6 (SIGCONT, same tree and OUT).
 - 00:27Z A0 REDS: mirw-W1 taken (claude/ci/mirw fetched, tip 8fb0f8668cf0469c on c41a2fee20; bash ci/mirw/run.sh 1 (fresh tree)/out-mirw-1, the 6-line ci/mirw/mirw-W1.txt as committed: node --check x3, build, timer copy, FRAMECOST MATONCE INSTANT; pushed in place to claude/ci-results-mirw-W1). Chain now: tv3def-W1 (line 4 RWYTREES running since 00:07:24Z; its page children are working, run_gates prints at the end) -> evsw3-W1 -> mirw-W1 -> c30tv-W1 resumed at line 6.
 - 00:37Z A0 REDS: queue after tv3def-W1 set as you sent: evsw-3 SUPERSEDED (never started; dropped) by evsw4-W1 (claude/ci/evsw-4 fetched, tip 61afe5175195b213 on 6e06476cf4; ci/evsw/run.sh 1 (fresh tree)/out-evsw4-1 -> claude/ci-results-evsw4-W1) -> mirw-W1 (8fb0f8668c, as queued) -> covr-W1 (claude/ci/covr fetched, tip 191bebc9a06d9790 on 39f64aec47; node --check x2, build, timer copy, FRAMECOST; ci/covr/run.sh 1 (fresh tree)/out-covr-1 -> claude/ci-results-covr-W1) -> c30tv-W1 resumed at line 6. Each a fresh tree, every line as committed. tv3def-W1 still on line 4 RWYTREES (since 00:07:24Z, ~30 min so far).
+- 00:47Z A0 REDS: tv3def-W1 progress (pushed after every line to claude/ci-results-tv3def-W1): line 1 CHECK ok 6 files; line 2 BUILD exit 0; line 3 timer copy exit 0; line 4 RWYTREES | GATE RWYTREES: PASS (00:07:24-00:42:54Z, ~35 min); line 5 TREESHEETS running since 00:42:54Z (~19 min last time); then IMPSHARE NOCONES FRAMECOST.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
