@@ -77,3 +77,77 @@ MISSIONFEAS FAIL   280.4 s
 GPSFACE   PASS   359.3 s
 PANELRULES PASS    63.3 s
 == line 12 start 17:03:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INPUT,ANGLEDLEG,KITHOST,FITMANUAL,WETFX,HEADING,LAKEBED,WORLDRENDER,ENGHEADS,WEATHERPLAN,PLANELISTS,SKINMAT
+   line 12 exit 0 17:06:05
+GATE INPUT: PASS
+GATE WEATHERPLAN: PASS
+GATE WORLDRENDER: PASS
+GATE PLANELISTS - 124 rows: reproduction 15, story 3, original 21, wip 6, next 3, legacy 58, boatlab 8, archive 10
+GATE PLANELISTS: PASS
+GATE LAKEBED
+GATE LAKEBED: PASS
+GATE SKINMAT: PASS
+GATE FITMANUAL: PASS
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+GATE ENGHEADS: PASS
+GATE KITHOST: PASS
+GATE WETFX: PASS
+GATE ANGLEDLEG: PASS
+GATE HEADING: PASS
+INPUT     PASS    58.5 s
+WEATHERPLAN PASS     8.3 s
+WORLDRENDER PASS    11.5 s
+PLANELISTS PASS     9.6 s
+LAKEBED   PASS    12.8 s
+SKINMAT   PASS     3.6 s
+FITMANUAL PASS    21.7 s
+ENGHEADS  PASS    12.1 s
+KITHOST   PASS    30.7 s
+WETFX     PASS    27.3 s
+ANGLEDLEG PASS    40.7 s
+HEADING   PASS    18.0 s
+== line 13 start 17:06:05: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STORY,GROUNDQUERY,BUILD,ASSETBUDGET,GEO,HULLOVER,MISSIONPROPS,PILOTS,CARS,POSTFX,WINGSMITH,LIFE
+   line 13 exit 0 17:06:12
+GATE GROUNDQUERY: PASS
+GATE POSTFX: PASS
+GATE CARS: PASS
+GATE ASSETBUDGET: PASS
+GATE WINGSMITH - the game's player-facing name from one string, the saves and the install untouched
+GATE WINGSMITH: PASS
+GATE GEO: PASS
+GATE BUILD: PASS
+GATE HULLOVER: PASS
+GATE LIFE: PASS
+GATE MISSIONPROPS: PASS
+GATE STORY: PASS
+GATE PILOTS: PASS
+GROUNDQUERY PASS     2.3 s
+POSTFX    PASS     0.2 s
+CARS      PASS     0.3 s
+ASSETBUDGET PASS     1.6 s
+WINGSMITH PASS     0.4 s
+GEO       PASS     1.3 s
+BUILD     PASS     1.8 s
+HULLOVER  PASS     1.0 s
+LIFE      PASS     0.2 s
+MISSIONPROPS PASS     0.6 s
+STORY     PASS     3.8 s
+PILOTS    PASS     0.5 s
+== line 14 start 17:06:12: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAND,BLUEPRINT
+   line 14 exit 0 17:06:12
+GATE STAND
+GATE STAND: PASS
+GATE BLUEPRINT: PASS
+STAND     PASS     0.1 s
+BLUEPRINT PASS     0.1 s
+== line 15 start 17:06:12: for n in 103 131 2 22 85 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
