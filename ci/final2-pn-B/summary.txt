@@ -1,3 +1,7 @@
 final2-pn-B HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 start 2026-12-30T22:17:49Z
 == line 1 start 22:17:51: sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js && grep -q "10800_000" tools/run_gates_long.js && echo "run_gates_long.js made (10800
    line 1 exit 0 22:18:01 wall 10 s, peak RSS one process 0 MB, all processes 0 MB (ps every 10 s)
+== line 2 start 22:18:03: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
+   line 2 exit 0 22:25:34 wall 451 s, peak RSS one process 8263 MB, all processes 8263 MB (ps every 10 s)
+GATE PARKED: PASS
+PARKED    PASS   446.8 s
