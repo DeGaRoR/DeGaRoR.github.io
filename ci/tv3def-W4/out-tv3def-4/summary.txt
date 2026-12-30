@@ -38,3 +38,13 @@ TREEWALK  PASS   287.7 s
 GATE COVERBOOT: PASS
 COVERBOOT PASS   203.8 s
 == line 12 start 00:34:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+   line 12 exit 0 00:41:26
+GATE COVERGROW
+GATE COVERGROW: PASS
+COVERGROW PASS   399.1 s
+== line 13 start 00:41:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOXCRAFT
+   line 13 exit 0 00:41:26
+GATE BOXCRAFT
+GATE BOXCRAFT: PASS
+BOXCRAFT  PASS     0.1 s
+== line 14 start 00:41:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
