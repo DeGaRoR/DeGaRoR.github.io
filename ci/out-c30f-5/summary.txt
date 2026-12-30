@@ -136,3 +136,68 @@ HITBOX    PASS   469.2 s
 STORESPOT PASS   368.0 s
 DMGPOD    PASS    43.9 s
 == line 24 start 18:51:07: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MATLIB,FLIGHTQ,PANELGEAR,SAILPLANE,CITYHOST,HUB,GAMEPREM,SPAWNSEAT,PLANEFICHE,JOIN,SHOULDER,STRUTOPT
+   line 24 exit 1 18:53:50
+GATE SPAWNSEAT: PASS
+GATE HUB: PASS
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+GATE FLIGHTQ: FAIL (1)
+GATE SAILPLANE: PASS
+GATE MATLIB
+GATE MATLIB: PASS
+GATE PANELGEAR: PASS
+GATE JOIN: PASS
+GATE SHOULDER: PASS
+GATE STRUTOPT: PASS
+GATE CITYHOST: PASS
+GATE PLANEFICHE: PASS
+GATE GAMEPREM: PASS
+SPAWNSEAT PASS    13.7 s
+HUB       PASS    36.4 s
+FLIGHTQ   FAIL    54.4 s
+SAILPLANE PASS    39.0 s
+MATLIB    PASS    53.6 s
+PANELGEAR PASS    41.9 s
+JOIN      PASS    11.0 s
+SHOULDER  PASS     7.1 s
+STRUTOPT  PASS     8.2 s
+CITYHOST  PASS    26.7 s
+PLANEFICHE PASS    14.3 s
+GAMEPREM  PASS    17.7 s
+== line 25 start 18:53:50: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIVERY10,SKIN,CARDFUTURE,PICADDR,TECH,SEATS,STARTER,WIRES,STOREDRAW,RAIN,SCENES,BC7
+   line 25 exit 0 18:54:00
+GATE RAIN: PASS
+GATE SKIN: PASS
+GATE SEATS: PASS
+GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen
+GATE PICADDR: PASS
+GATE LIVERY10: PASS
+GATE STARTER: PASS
+GATE CARDFUTURE - format 10 reading a format 11 file and 8 unknown parts
+GATE CARDFUTURE: PASS
+GATE WIRES: PASS
+GATE BC7: PASS
+GATE STOREDRAW: PASS
+GATE TECH: PASS
+GATE SCENES: PASS
+RAIN      PASS     0.3 s
+SKIN      PASS     3.3 s
+SEATS     PASS     1.2 s
+PICADDR   PASS     2.2 s
+LIVERY10  PASS     5.7 s
+STARTER   PASS     1.2 s
+CARDFUTURE PASS     2.5 s
+WIRES     PASS     1.0 s
+BC7       PASS     0.2 s
+STOREDRAW PASS     0.4 s
+TECH      PASS     1.7 s
+SCENES    PASS     0.3 s
+== line 26 start 18:54:00: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,CUTFOLD,BAY
+   line 26 exit 0 18:54:01
+GATE SCENERYLIGHTS: PASS
+GATE CUTFOLD
+GATE CUTFOLD: PASS
+GATE BAY: PASS
+SCENERYLIGHTS PASS     0.0 s
+CUTFOLD   PASS     0.1 s
+BAY       PASS     0.1 s
+== line 27 start 18:54:01: for n in 56 125 11 104 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED

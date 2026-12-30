@@ -1,0 +1,306 @@
+=== RAIN ===
+ok    1a rain 0, missing, negative or NaN: 0 everywhere, every type  (worst 0)
+  ok    1b the map takes no rain: its bytes are a function of (seed, cover, type) alone
+  ok    2a cuh (fair-weather cumulus) never rains  (max A 0)
+  ok    2a ac (altocumulus) never rains  (max A 0)
+  ok    2b st rains under its whole sheet: A = 0.6 x coverage  (err 3.6e-8, 60 % of the map wet)
+  ok    2b sc rains under its whole sheet: A = 0.8 x coverage  (err 4.8e-8, 60 % of the map wet)
+  ok    2b as rains under its whole sheet: A = 1 x coverage  (err 0.0e+0, 60 % of the map wet)
+  ok    2c cu rains only in the dense, tall columns: none at coverage x height <= 0.45, full at >= 0.85  (414 full texels)
+  ok    2c cb rains only in the dense, tall columns: none at coverage x height <= 0.3, full at >= 0.7  (627 full texels)
+  ok    2d a cumulonimbus rains over more of the map than a cumulus at the same cover  (22 % vs 11 %)
+  ok    3a the A channel stays in [0, 1] for every type, cover 0 / 0.3 / 1  (0 outside)
+  ok    3b no cloud, no rain (cover 0)
+  ok    4 the mean rate is d.rain x the mean potential (rain 0.25 / 0.5 / 1)  (0.0421 / 0.0841 / 0.1683 of 0.1683)
+  ok    5a below the base the rain is read up-wind by wind x (base - h) / vFall  (at 400 m: 0.5005 = the base column 0.5005, 1052 m of slant)
+  ok    5b at the base, or with no wind: no shift
+  ok    5c above the deck none; inside it the potential
+  ok    5d the deck's drift moves the rain with the cloud
+  ok    6a CLOUDS.rainAt: a dry day returns 0 before any map is read
+  ok    6b it reads the drawn decks (the fitted maps, their drifts); the cloud pass off: the day's rain, uniform
+  ok    6c CLOUDS.rain is the eye's local rain, updated each frame; CLOUDS.rainAt is public
+  ok    7a the boxes' offsets stay in [0, L) at any clock and eye; the field falls vFall a second  (0 out, 6.500 m/s)
+  ok    7b the drops: full 18 000 / 3 boxes, lean 4 000 / 2, half rain half, a dry eye or the off tier none  (18000 / 4000 / 9000 / 0 / 0)
+  ok    7c the density: the local rain; in the cockpit at speed down to cockpitK (the windscreen carries the rest), parked whole
+  ok    7d the program: no texture, no sampler; made by MATLIB (GLSL3, the drops from gl_InstanceID)
+  ok    7e each streak: cut in the cabin box and under a roof, clamped in the world and on screen, at least minPx wide
+  ok    7g the streaks take the log-depth chunks (after the final gl_Position) and declare their GLSL3 output
+  ok    7h the streak quads are drawn DOUBLE-SIDED: their winding follows the streak on screen (a falling drop winds clockwise - FrontSide culled every one, 17 Nov)
+  ok    7f the program is made on a day that rains (since 21 Nov: ahead of the shower, linked off the frame - 12), never on a dry day or under ?rain=0; synced each frame out of the shed
+  ok    8a the rain block carries every numeric LOOK key (13)  (missing:  extra: )
+  ok    8b it is saved in THE LOOK, applied on import / reset, listed in the changes, and mounted in air & map
+  ok    9a uRain.x 0 (a dry day, ?rain=0, the tier off) or the dome / the sky fit (gPix 0): no segment - the early return and the decks as before
+  ok    9b the shafts read only the decks' weather map (no new sampler, no noise)
+  ok    9c the extinction is the game's own law (07d: R = 12 rain^1.5 mm/h, 0.25 R^0.63 per km)
+  ok    9d the shafts slant: read up-wind by the fall from each base, the wind at the base / vFall (the CPU rainAt's law)
+  ok    9e the uniform: the day's rain, 0 under ?rain=0 or the tier off; 4 steps on the lean tier
+  ok    9f the shafts' four dials are in the world editor's rain block and THE LOOK
+  ok    10a the drops are cells in the glass program, gated by the wetness (0 = dry: skipped), no texture, no sampler
+  ok    10b the flow: the airflow (craft +y, aft) blended with gravity by airspeed, projected on the pane
+  ok    10c the glass shades them; the page sets the wetness (rises in rain, dries after), the airspeed and gravity each frame; ?rain=0 keeps the glass dry
+  ok    11a how overcast a deck is: 0 below cover 0.70, full from 0.90 (RAIN 15, the user's look 23 Nov), x the dial (S.overcast, 1); the deck's cover rides uDriftA.z
+  ok    11b an overcast's base stays solid (the erosion fades) and it is lit by the light diffused down through the deck above (RAIN 13: 1 / (1 + 0.75 tau (1 - g)), g 0.85)
+  ok    11c the dial is in the world editor's rain block and THE LOOK
+  ok    11d the overcast's light is neutral and its law reads right: a 300 m stratus passes 0.787, a 4 km storm 0.217 of the light on its top
+  ok    11g under a full deck the air is lit by the deck: the haze before the cloud and the rain veil take its diffused neutral light, not the clear sky's blue (RAIN 13b)
+  ok    11e on a full deck the haze is taken at the deck's entry, not kilometres inside it (the opaque storm deck read blue, 18:05 shoot); a fair sky keeps the mean distance
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== SKIN ===
+gen rest deltas at reset(0): max 0.0002 mm over 4 stations
+gen strut anchors at reset(0): 6 nodes, max 0.0000 mm
+negative control (rest pitched 1 deg): max 4.43 mm
+gen parked 10 s: in-plane max 2.08 mm, droop max 3.56 mm
+cantilever rest deltas at reset(0): max 0.0002 mm
+still airframe: 16 buckets -> 13 meshes (merged 5 into 2), skipped {"moves":2,"lamp":2,"crew":2,"clear":2,"posed":1}
+
+GATE SKIN: PASS
+=== SEATS ===
+1 one order
+2 honest mass
+3 every preset builds, at every level
+  sling 19012/7 4256/3 908/2
+  carbon 23264/6 5212/2 956/2
+  airliner 28136/6 6544/4 1320/4
+  touring 31308/9 6512/4 1250/3
+  sculpted 31952/7 6732/3 1028/3
+  executive 28120/6 5808/3 936/2
+  ultralight 12816/6 2640/3 766/3
+  aerobatic 21218/6 5164/4 728/4
+  vintageCrew 29952/7 6812/3 1028/2
+  work 41796/7 7820/4 1228/3
+  cane 44330/6 11684/3 1272/2
+  reclined 21672/7 5744/3 988/3
+  folding 8544/6 2692/3 640/3
+  parachute 22680/8 5480/4 792/3
+  utility 21684/7 4704/4 1012/3
+5 the cabin seat
+6 the mass reaches the build
+GATE SEATS: PASS
+=== PICADDR ===
+GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen
+  ok  ADDR: mapped -> ?h= (an asset base too), unmapped -> ?v=<build>, unbuilt -> plain, data:/blob:/query untouched
+  ok  STALE: the grown index and the re-baked picture miss the old cache (the network answers on visit 1); the unchanged picture keeps its address
+  ok  BUILDERS: 200 files read: every picture / index / list address through PLANE_THUMB.addr
+  ok  BUILD: 690 files hashed (thumbs 92, heroes 86, fiches 421, scenery 1, garage_view 38, handbook 52), 8 hex each, matching the bytes; in the BOOT slot's line
+  ok  WORKER: the garage idle -> registration.update(); the worker tells its build; one 'worker' log line (page / before / after)
+  selftest: "addr that leaves every path plain (the old address)" -> red (ADDR, STALE)
+  selftest: "the scenery index read raw" -> red (BUILDERS)
+  selftest: "no idle update of the worker" -> red (WORKER)
+  selftest: "the thumbs index fetched raw again" -> red (BUILDERS)
+  selftest: "a fiche picture built raw" -> red (BUILDERS)
+  selftest: "build.js without the map in the pages" -> red (BUILD)
+GATE PICADDR: PASS
+=== LIVERY10 ===
+livery 10: 28 checks and 13 mutants, 0 failed
+GATE LIVERY10: PASS
+=== STARTER ===
+3 starters, 4 architectures, 3 doors
+GATE STARTER: PASS
+=== CARDFUTURE ===
+GATE CARDFUTURE - format 10 reading a format 11 file and 8 unknown parts
+  ok     a file of format 11 opens with a banner naming both formats; Save asks; no = nothing written; yes = written, asked once
+  ok     an unknown engine / material / shape / covering / gear / wing, fin, tailplane material: each opens, named with its stand-in (the game’s real one), and Save asks
+  ok     NO FALSE ALARM: 100 current-format files of the corpus raise no banner; the Cub through the door: no banner, Save asks nothing
+  ok     the banner leaves with its plane (a clean import clears it), and a part named as markup lands as letters (textContent)
+  selftest the door without the card contract: red (ok) - e.g. format 11: the banner does not say "newer" with both formats (no banner); format 11: Save did not ask
+GATE CARDFUTURE: PASS
+=== WIRES ===
+the stock build: stab skin steel, tail brace wires 6.02 m, billed 0.0241 m2
+  ok     1. the stock (fabric) stab pays its four wires, the old sum: length x wireD x 1.0
+  ok     1. ...and genTailBraced says so
+  ok     2. a alloy stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a alloy stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a carbon stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a carbon stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a glass stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a glass stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     3. the row "none" on a fabric stab takes them off, and nothing else
+a biplane: flying / landing wires 25.12 m; truss 0.1459 m2 round, 0.0806 streamline
+  ok     4. the biplane has its wires (25.1 m)
+  ok     4. streamline wires take (cdRound - cdStream) x length x wireD off the truss, the struts untouched
+  ok     4. a round cable is the Cd 1.0 it always was
+  ok     4. ...the structure the same
+  ok     4. the resolved spec states it only when set
+  ok     5. clampSpec deletes anything but the stated values (absent = the default)
+  ok     5. the stock spec carries no tail.brace
+  ok     5. genStolCageOff drops the two rows at 0
+  ok     5. ...and keeps them when set
+  ok     6. the bench certificate (benchFingerprint): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the certificate rule (certStrip -> certMajorOf): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement (procureFp): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement, first scheme (procureFpP1): wireSection null and tail.brace null hash as the absent keys (0a63223e)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== BC7 ===
+ok   2 1024 flat blocks: at most 1 level(s) off
+  ok   3 smooth ramps: 0.64 levels off on average, 3 at most
+  ok   4 painted boards: 48.2 dB, no alpha lost
+  ok   1 the blocks read back, 3072 of mode 6
+  ok   5 8 mips to 1 x 1, each the average of the one above (0 off)
+  ok   7 packed three times over (2, 4 and 3 maps in another order): the whole stack each time, 4 layers compressed for 4 maps
+  ok   8 the timer fires mid-pack: the stack whole, byte for byte, 3 layers kept after; the old call on the emptied map: Cannot read properties of undefined (reading 'map'); packOff snapshots before the worker and joins with it: true
+  ok   6 the worker's own source packs 5 mips of 3 layers, in their order, the normals raw
+GATE BC7: PASS
+=== STOREDRAW ===
+ok   an inside aeroplane is wanted (its resident is baked), as many as the building holds (1)  [["b-in0","a-floor"]]
+  ok   the floor's aeroplane is wanted (a prop once another is loaded)
+  ok   an apron aeroplane is wanted, as before
+  ok   a long-term aeroplane is never wanted (nor one away at another field)
+  ok   without the residents in the context, the inside one is refused (the defect: its resident never filled)
+  ok   app.js hands the residents to FLEET_STAND (fleetCtx inside: fleetInside)
+GATE STOREDRAW: PASS
+=== TECH ===
+ok   every option of every covered table has a segment (162 options, 24 groups)
+  ok   every row of the table names an option that exists
+  ok   every segment is 1, 2 or 3
+  ok   three segments, by the user's names (§R), each with options
+  ok   the reason's words  [Machine shop: Sheets and bolts]
+  ok   the gear types are clampSpec's (each kept, an unknown rewritten into the list)
+  ok   the canopy styles are clampSpec's
+  ok   a powertrain family opens with its first engine; an unknown key is never greyed
+  ok   intCons: the join's fuselage materials, in its order  [["carbon","tubeFabric","wood","alloy","aluTube","glass","softShell"]]
+  ok   the surfaces' rows (fin / stab): "as the aeroplane", then the join's CONS4  [["carbon","steel","fabric","alloy","aluFabric","glass","fabricAlu"]]
+  ok   wgCons: the surfaces' stops and the foot-launch D-tube (the wing only)
+  ok   glazeMat and fairCons: the join's lists
+  ok   canopy: the fourth tile is the bubble (the join's rule)
+  ok   engMount: the wing nacelles (the fourth) are the twin
+  ok   intCons: the row's 7 options, one key each
+  ok   wgCons: the row's 9 options, one key each
+  ok   w2Cons: the row's 9 options, one key each
+  ok   finCons: the row's 8 options, one key each
+  ok   stCons: the row's 8 options, one key each
+  ok   glazeMat: the row's 4 options, one key each
+  ok   canopy: the row's 4 options, one key each
+  ok   fairCons: the row's 3 options, one key each
+  ok   engMount: the row's 9 options, one key each
+  ok   engPower: the row's 3 options, one key each
+  ok   engPreset: every catalogue engine reads its registry row's segment, the custom engine none (77 options)
+  ok   cw_material: every blade material through CAGE_JOIN_PROP_MATS, in step with the cowl page's list  [["prop:wood","prop:wood","prop:alu","prop:carbon","prop:carbon","prop:carbon","prop:maple","prop:walnut"]]
+  ok   the validated Cub reads segment 1  [1 by mat:tubeFabric, eng:a65_sensenich74, prop:wood, pitch:standard, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:bungee, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Jodel reads segment 1  [1 by mat:wood, eng:a65_sensenich74, prop:wood, pitch:cruise, fit:basic, elec.battery:lead, elec.alternator:gen20, elec.starter:yes, elec.vac:venturi, av.com:compact, av.xpdr:none, av.nav:none, av.gps:none, gear:taildragger, susp:oleo, glaze:acrylic, canopy:screen, fuel:avgas100LL]
+  ok   the validated Cessna 172 reads segment 2  [2 by mat:alloy, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor, gear:tricycle]
+  ok   the validated Cessna STOL reads segment 3  [3 by av.gps:flatPair, kit:stol]
+  ok   the validated Cessna floats reads segment 2  [2 by mat:alloy, eng:o540_hartzell, elec.alternator:alt60, elec.vac:pump, av.xpdr:modeS, av.nav:vor]
+  ok   the validated twin floatplane reads segment 2  [2 by cfg:twin]
+  ok   TECH_DESIGNS = every build file re-derived (techKeysOfSpec; --emit prints it)
+  ok   the story's starter (builds/rufus_2026-10-18_certified.json) reads segment 1  [[]]
+  ok   the client's Cub as it arrives (T2) reads segment 1
+  ok   T2's checklist finishes inside segment 1 (a Jabiru, flaps, the basic panel: a battery for lights)
+  ok   the stage is the MAX of the options used: carbon 3, a twin 2, a GPS 3, a tricycle 2, a bubble 2, the STOL kit 3, an empty spec 1
+  ok   computed, never stored: reading a spec's stage leaves it byte for byte
+  ok   a career without a machine shop (the dev career, every career before this): no `tech`, nothing masked
+  ok   a new story career opens its machine shop at segment 1 ({ seg: 1, entries: [] })  [{"seg":1,"entries":[]}]
+  ok   the save round trip keeps it (careerNormalise)
+  ok   careerNormalise: the segment clamped to 1-3, the entries to the table's keys, once each
+  ok   careerTechAllows at segment 1: steel tube yes, aluminium no, a turbine no, an unknown key yes
+  ok   an entry (§4.2, a finer key) opens that option alone
+  ok   careerTechUnlock: on a clone, never down, refused without a machine shop
+  ok   an occasion may stand one segment above (§4.4), no more
+  ok   the sandbox: no machine shop, every option allowed
+  ok   the catalogue of the sandbox and of a career without one: every model, as before
+  ok   the used market of the sandbox and of a career without one: unfiltered, as before
+  ok   app.js: the machine shop reaches the editor only behind CAREER_DEV (techMaskSync; the story card and the editor's open)
+  ok   the story's hand-over: storyMaskNote calls TECH_MASK.tutorial, the editor exposes it
+  ok   design_flow.js: the tiles, the seed pill and the relight signature read the mask
+  ok   no machine shop (the sandbox): the editor touches nothing
+  ok   segment 1: EXACTLY the above-segment options greyed, row by row (12 rows, 83 options greyed)
+  ok   the reason IN the option ("aluminium · Machine shop: Sheets and bolts"), the open ones' words untouched  [aluminium · Machine shop: Sheets and bolts]
+  ok   the reason written UNDER each greyed row (nothing hover-only), no line under a row with nothing greyed  [Machine shop: Sheets and bolts / Composite and electronics]
+  ok   a row the mask does not read is untouched
+  ok   the rows themselves stay open (the player's own options are not above)
+  ok   idempotent: a second pass writes the same (the reason not doubled)
+  ok   segment 3: nothing greyed, every option's own words back
+  ok   the story's lock wins while it holds (T0): the mask yields, the tutorial mode kept
+  ok   the lock lifted: the mask applies again
+  ok   a part already above the segment (an occasion's aluminium): the row held, the reason under it  [Machine shop: Sheets and bolts: yours to fly as it is, not to modify]
+  ok   back to steel tube: the row free again
+  ok   an entry opens its option alone (aluminium yes, aluminium tube no)
+  ok   the design tiles at segment 1: construction (composite, aluminium, aluminium tube, glassfibre), electric and turbine, the twin (and the push-pull, the three, the four), the tricycle (and the monowheel), the boat hull (HULL-B1: segment 2), the bubble, the trailing-link oleo (WILGA-GEAR) - and nothing else
+  ok   a tile's reason is the segment it needs  [Machine shop: Sheets and bolts]
+  ok   segment 3: no tile greyed
+  ok   no machine shop: no tile greyed, no signature, every row as it was
+  ok   the makers at segment 1: the Cub and the Jodel (the metal Cessna and the twin floatplane wait for segment 2)  [["scout","pinson"] / ["scout","pinson","meridian","tern"]]
+  ok   a model's keys are exact against its spec (procureSpec over the build file), every option value (57 combinations)
+  ok   an option above the segment: the Cub's IFR panel waits for segment 2
+  ok   a maker refuses a model above the segment, with the reason  [Machine shop: Sheets and bolts: not in your machine shop yet]
+  ok   a model inside the segment is not refused by the machine shop  [ok]
+  ok   a career seed whose raw used market lists an above-segment aeroplane (to filter)
+  ok   the used market at segment 1: the listings at or below it, the others filtered (2 of 3)
+  ok   at segment 3: the whole market
+  ok   an above-segment listing cannot be bought (not on the career's market)  [used:0:0 is not for sale (sold, or the market has moved on)]
+  ok   the story's three occasions still listed at T7, segment 1 (occ:fabric4, occ:jodel, occ:cub)
+  ok   the fabric 4-seater (the metal Cessna until authored) is an occasion one segment above: listed by its flag
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== SCENES ===
+1. the float is the fixture's
+  ok   app.js declares SCENE_DOCK (site, L, W, freeboard, fingers, berth, clear, cargo, luggage)
+  ok   the site: mk_mf_air at (-3351, -9114, -2.3213) = the scene's (-3351, -9114, -2.3213)
+  ok   the drawn turn: placeSite stands a site item at at.yaw + PI + item.yaw (read off its source); the scene's frame + PI, the colliders' fixture + PI
+  ok   the item is a seaplane float (marine/seaplane float)
+  ok   its float: L 26 W 3.2 freeboard 0.42 = the scene's 26 / 3.2 / 0.42
+  ok   its fingers: [{"x":-5,"z0":1.6,"z1":14.6,"w":1.6},{"x":11,"z0":-14.6,"z1":-1.6,"w":1.6}] = the scene's
+2. the mooring
+  ok   SCENE_DOCK has a berth with unit, square u and n ({"o":[-4.2,1.6],"u":[0,1],"n":[1,0]})
+  ok   the berth runs along a deck edge, deck inboard, water out, s 0 .. 13
+  ok   the station 9 m has 4 m of the edge each way at least (0 .. 13)
+  ok   the hull stands 0.76 m off the edge (0.2 .. 0.8: touching the fenders, not out at sea)
+  ok   the float's and the trestle's colliders load (_pier_fixture.js on src/core/29_obstacles.js)
+  ok   the hull's side at the station (d 0.76) is clear of the float's collider (it starts at d 0.07)
+  ok   the aeroplane's room at the berth (s 3 .. 15, d -7 .. 10, y 1.5 .. 3.5) is clear of the float and the trestle
+3. the cargo
+  ok   every cargo piece stands on the main float's deck, 0.3 m in (all 9)
+  ok   the passengers' path has head room: no pile of the float nor the trestle in it to 1.8 m over the deck
+  ok   the passengers' path (via [[2.5,0.6],[-5.4,0.6]], the berth's lane d -1.2, the edge) is on the deck and clear of the cargo
+  ok   every cargo and luggage key is in a prop pack the page carries (11 keys)
+4. the placement: a pose for the mooring (the turn kept for the rigs)
+  ok   simHostPlace turns about the CG in placeAtAerodrome's sense (the CG kept to 1e-9; node 0 at 0.3354, -0.4874)
+  ok   the velocities turn with it
+  ok   with no turn it moves as before (the CG to (5, ., 5))
+  ok   the worker's link passes `turn` on
+  ok   simHostPlace { pose } resets the sim and places it by the core's placeAtAerodrome (hdg, spawn x z, elev y): {"hdg":0.4,"spawn":[7,-3],"elev":0.25}
+  ok   the worker hands its CORE to the placement
+  ok   the worker's link passes `pose` on
+  ok   the dock scene moors by pose twice (to measure the reach, then alongside) and never turns a live aeroplane
+  ok   the worker's placed reply carries the nodes as placed when asked (withP)
+  ok   the link asks for them and hands them to the caller with the CG
+  ok   the reach and the CG are read from the placement's reply, never from the page's mirror a few frames on
+  ok   the put-back before the walk is made by the owning sim on its own CG, not on a test of the mirror
+5. the page
+  ok   the roll-out starts the scene, the crowd only without one
+  ok   the frame ticks the scene, the walkers on its clock (&freeze)
+  ok   the garage clears the scene's cargo (in the head of enterGarage, every entry)
+  ok   only ?scene=dock | apron wakes it (no scene: no path taken)
+33 checks, 0 failed
+GATE SCENES: PASS
+
+──────── summary ────────
+RAIN      PASS     0.3 s
+SKIN      PASS     3.3 s
+SEATS     PASS     1.2 s
+PICADDR   PASS     2.2 s
+LIVERY10  PASS     5.7 s
+STARTER   PASS     1.2 s
+CARDFUTURE PASS     2.5 s
+WIRES     PASS     1.0 s
+BC7       PASS     0.2 s
+STOREDRAW PASS     0.4 s
+TECH      PASS     1.7 s
+SCENES    PASS     0.3 s
+total             20.0 s
+wall              10.0 s  (jobs 2)
+
+BATTERY: PASS
