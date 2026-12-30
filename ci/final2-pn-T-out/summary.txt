@@ -1,1 +1,4 @@
-RUNNING final2-pn-T on WORKER-7 since 22:17:51
+final2-pn-T HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 node v22.24.0 nproc 4 start 2026-12-30T22:17:53Z; NO build (the built files are committed: version.json {"build":"2d2107ee4ebb","date":"2026-12-30T18:52:28.413Z"})
+tracked files changed before: 0
+LONG COPY | exit 0  (the uncommitted 3 h-timer copy tools/run_gates_long.js)
+== DERIVED start 22:17:53: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DERIVED
