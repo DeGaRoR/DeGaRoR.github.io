@@ -8,3 +8,4 @@ DMGSCAR  GATE DMGSCAR: FAIL (2 of 111)  | exit 1, wall 673 s
       FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 FARSLOTS  GATE FARSLOTS: PASS  | exit 0, wall 7 s
 FLIGHTREC  GATE FLIGHTREC: PASS  | exit 0, wall 1 s
+GAMEPREM  GATE GAMEPREM: PASS  | exit 0, wall 14 s
