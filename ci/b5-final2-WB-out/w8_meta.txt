@@ -1,0 +1,3 @@
+job b5-final2-WB (from * A0 REDS: the Brutus-5 release candidate's built commit; WORKER-8, node only, alone, NO build)
+W8 start 2026-12-30T19:38:59Z; ref claude/ci-input-b5-final2 cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (read only); HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5; nproc 4; node v22.24.0
+out ci/b5-final2-WB-out/ on claude/ci-results-b5-final2-WB, pushed after each gate

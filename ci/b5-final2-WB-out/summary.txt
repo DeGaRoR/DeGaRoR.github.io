@@ -1,0 +1,23 @@
+b5-final2-WB HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 start 2026-12-30T19:38:59Z
+$ git rev-parse cd3d1f5c6d^@
+da78e1c307345784934b4c22e4148cd2ed1f371d
+$ git diff --stat da78e1c307 cd3d1f5c6d
+ flyDiy/dev.html                                    |   98 +-
+ .../{handbook.d79f29c5.js => handbook.8a526809.js} |   16 +-
+ flyDiy/index.html                                  | 2950 +++++++++++++++++---
+ flyDiy/lab/index.html                              | 2950 +++++++++++++++++---
+ flyDiy/lab/sw.js                                   |    8 +-
+ flyDiy/sw.js                                       |    8 +-
+ flyDiy/tools/flight_core.js                        |  377 ++-
+ flyDiy/version.json                                |    2 +-
+ 8 files changed, 5661 insertions(+), 748 deletions(-)
+$ git diff --name-status da78e1c307 cd3d1f5c6d
+M	flyDiy/dev.html
+R098	flyDiy/handbook.d79f29c5.js	flyDiy/handbook.8a526809.js
+M	flyDiy/index.html
+M	flyDiy/lab/index.html
+M	flyDiy/lab/sw.js
+M	flyDiy/sw.js
+M	flyDiy/tools/flight_core.js
+M	flyDiy/version.json
+W8 built-only check: every path above is a build output - the 7 of build.js's GENERATED set (tools/flight_core.js index.html dev.html sw.js version.json lab/index.html lab/sw.js) and handbook.<h8>.js (writeHandbook; the rename d79f29c5 -> 8a526809 is its content hash); no source path
