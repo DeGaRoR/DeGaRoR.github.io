@@ -66,3 +66,5 @@ swirlnew-3 (WORKER-5) - ref claude/ready/swirlnew-3 = 5fa9843a852ec8a3c9c267fc6f
 21:14:18    step 6 HEADING exit 0, wall 51 s: GATE HEADING: PASS   HEADING PASS 51.2 s
 21:14:22 step 6 RPM start
 21:14:36    step 6 RPM exit 0, wall 14 s: GATE RPM: PASS   RPM PASS 14.2 s
+21:14:40 step 6 UISMOKE start
+21:17:08    step 6 UISMOKE exit 0, wall 148 s: GATE UISMOKE: PASS   UISMOKE PASS 148.1 s
