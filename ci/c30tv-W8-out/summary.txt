@@ -47,3 +47,7 @@ COVERBLOCKS PASS   832.4 s
 GATE DMGNOSE: PASS
 DMGNOSE   PASS   372.1 s
 == line 11 start 06:13:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSKIN
+   line 11 exit 0 06:14:39
+GATE DMGSKIN: PASS
+DMGSKIN   PASS    81.7 s
+== line 12 start 06:14:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFABRIC
