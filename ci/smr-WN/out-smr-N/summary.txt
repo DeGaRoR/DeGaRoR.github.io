@@ -9,3 +9,8 @@ GATE STRIPINC - build 32a67668fef0; 27 premises strips, 27 pavement meshes, 100 
 GATE STRIPINC: PASS
 STRIPINC  PASS   344.8 s
 == line 4 start 05:46:47: free -m | head -2; NODE_OPTIONS=--max-old-space-size=6144 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+   line 4 exit 0 05:53:02
+GATE PAVEXACT - build 32a67668fef0; old: polygon bound false, height reuse false | new: true, true
+GATE PAVEXACT: PASS
+PAVEXACT  PASS   375.4 s
+== line 5 start 05:53:02: free -m | head -2; NODE_OPTIONS=--max-old-space-size=6144 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMPSTEPS
