@@ -11,3 +11,9 @@ pushed (build): 5b15648544
 TREESHEETS exit 0
 GATE TREESHEETS: PASS
 TREESHEETS PASS  1573.8 s
+pushed (after TREESHEETS): 1a9652d1d1
+=== CMD exit=0 2026-12-30T11:23:50Z
+=== CMD 2026-12-30T11:23:50Z: ( cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS > ../ci/cand-2-WP/PROGRAMS.log 2>&1; echo "PROGRAMS exit $?" | tee -a ../ci/cand-2-WP/PROGRAMS.log; grep -E "^GATE PROGRAMS:|^PROGRAMS +(PASS|FAIL)" ../ci/cand-2-WP/PROGRAMS.log ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD cand-2-WP "after PROGRAMS"
+PROGRAMS exit 0
+GATE PROGRAMS: PASS
+PROGRAMS  PASS     4.6 s
