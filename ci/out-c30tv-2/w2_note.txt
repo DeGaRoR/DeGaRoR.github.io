@@ -8,3 +8,8 @@
    TERRAINMATCH: NO VERDICT (THROW, no GATE line; run_gates' table says FAIL 13.8 s): "ReferenceError: o is not defined at nearRunway
    (eval in tools/ground_drawn.js:77)" called from terrain_match.js:35 - the eval'd nearRunway source uses o.game / o.editing out of scope.
 -- WORKER-2: HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 (checked = 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50); run from the repo root in fresh env -i shells; passes: 5; end 2026-12-30T07:14:13Z; OOM kills: 0
+-- WORKER-2 final reading (c30tv-W2, DONE 07:14): PASS 45 / FAIL 3 / NO VERDICT 1 over run_gates gates; DERIVED list:111 124 58 22 104 26 all PASS.
+   No gate printed SKIP (no SKIP in any line log). The one NO VERDICT: TERRAINMATCH (THROW, ReferenceError o is not defined in nearRunway - see above).
+   FAILs: LINEUP (1) "jolene HOME cub: calm air leaves by the V's right arm for 31 (G772)"; TRAILER: a PERF row, "the floatplane's frame 8.798 ms on
+   the runway, 15.858 ms on its trailer" (a timing on this cloud CPU); SUNHZ row 2 "the ground's ceiling over the world stands over the strip (Infinity m)".
+   Passes: from 1, 5, 6, 7, 9 (paused/cut for A0's inserts at the starts of lines 5, 6, 7, 9 and mid-line 9 at 04:51; each such line rerun whole). One built tree throughout.
