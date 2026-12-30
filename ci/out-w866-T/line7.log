@@ -1,0 +1,11 @@
+=== TARR ===
+85/86 checks
+  FAIL 6g the host: build() packs through packOff - the worker (its source the two functions' text) when the page has Worker + OffscreenCanvas + createImageBitmap; a map at most the layer's size as its file, one the layer shrinks (or a canvas, or a failed fetch) drawn on the page a task each; the page on ?tarrw=0, without them or on any failure; ?tarrcheck=1; one getImageData in the file
+GATE TARR: FAIL
+(exit code 1)
+
+──────── summary ────────
+TARR      FAIL     1.1 s
+total              1.1 s
+
+BATTERY: FAIL — never deliver red.

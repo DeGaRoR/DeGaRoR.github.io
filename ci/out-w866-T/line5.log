@@ -1,0 +1,14 @@
+=== TARRPACE ===
+GATE TARRPACE: FAIL (threw)
+[stderr]
+TypeError: Cannot read properties of undefined (reading 'flush')
+    at run (/tmp/claude-0/s/667929134728/scratchpad/w_w866/flyDiy/tools/_tarrpace_check.js:48:163)
+    at async checks (/tmp/claude-0/s/667929134728/scratchpad/w_w866/flyDiy/tools/_tarrpace_check.js:69:15)
+    at async /tmp/claude-0/s/667929134728/scratchpad/w_w866/flyDiy/tools/_tarrpace_check.js:80:17
+(exit code 1)
+
+──────── summary ────────
+TARRPACE  FAIL     0.0 s
+total              0.0 s
+
+BATTERY: FAIL — never deliver red.
