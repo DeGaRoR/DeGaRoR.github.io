@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T14:42:55Z (UTC)
+- updated: 2026-12-30T15:00:51Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: c30f-W9 line 3 (TOUR), then treelight-2-WN between lines 3 and 4. savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE. BUSY: treelight-2-WN (COVERBLOCKS), c30f-W9 paused after line 3. savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,8 +64,11 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30f-W9 (the Brutus-5 full count, from * A0 REDS): ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0, started 13:25:46Z, held: none. Line 3 (TOUR) running since 13:25:49Z (77 min at 14:43Z, alive at 100% CPU; run_gates prints at its end; its own limit here is 3 h by run_gates_long). It PAUSES after line 3 (A0: the treelight job between two lines), then resumes START=4 -> claude/ci-results-c30f-W9.
-- treelight-2-WN (from * A0 REDS), slotted after c30f line 3, alone: claude/ready/treelight-2 = b945ee431b4f8f614bf4fb17e12e720e71f73731 (cand-4 572b586bf7 and treelight-1 b64133603c ancestors: checked). CHECK, BUILD, then COMMITHYGIENE TREES IMPHOLD FADES COVER COVERBLOCKS COVERGROW GREENGRASS LAWN (COVERBLOCKS, COVERGROW with a 13000 MB heap; wall time and peak RSS by ps every 10 s) -> claude/ci-results-treelight-2-WN. treelight-1: not run (moved to -2 before any gate) -> claude/ci-results-treelight-1-WN NOTE.txt.
+- treelight-2-WN (from * A0 REDS), alone, between c30f-W9 lines 3 and 4: claude/ready/treelight-2 = b945ee431b4f8f614bf4fb17e12e720e71f73731 -> claude/ci-results-treelight-2-WN.
+    CHECK ok, BUILD 0; COMMITHYGIENE TREES IMPHOLD FADES PASS; COVER FAIL (1): '  FAIL 8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: full)'.
+    COVERBLOCKS: the first try under run_gates.js stopped by W9 at 14:59:40Z (A0's correction: the 1800 s cap); RUNNING since 15:00:06Z with the 3-hour copy + 13000 MB heap (wall + peak RSS beside the verdict). Then COVERGROW (same), GREENGRASS, LAWN.
+    Then W9's own baseline: COVER alone on cand-4 572b586bf7 (is 8o already there?), then c30f resumes.
+- c30f-W9: PAUSED 14:48:31Z after line 3 (TOUR PASS 4959 s); line 4 (GDSLICE) killed as it started, re-run on resume with START=4.
 
 ## Queue (in order)
 - tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
