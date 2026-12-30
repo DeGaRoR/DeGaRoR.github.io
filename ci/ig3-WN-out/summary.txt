@@ -9,3 +9,7 @@ ig3-WN HEAD 607b293293fe956377a0ee3391b82d7aa3bb994b start 2026-12-30T07:49:33Z
    line 4 exit 0 07:49:47
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     2.9 s
+== line 5 start 07:49:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPHOLD
+   line 5 exit 0 07:49:49
+GATE IMPHOLD: PASS
+IMPHOLD   PASS     0.1 s
