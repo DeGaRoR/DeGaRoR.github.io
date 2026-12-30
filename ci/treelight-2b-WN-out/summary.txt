@@ -1,3 +1,5 @@
 treelight-2b-WN HEAD 417cef12bee746a5c57c8bcd0b7ebe1753ed6077 start 2026-12-30T15:18:16Z
 ANCESTOR ok: treelight-2 b945ee431b4f8f614bf4fb17e12e720e71f73731 is an ancestor of 417cef12bee746a5c57c8bcd0b7ebe1753ed6077
 DIFF:  2 files changed, 2 insertions(+), 2 deletions(-)
+CHECK trees.js + render_world.js exit 0
+BUILD exit 0
