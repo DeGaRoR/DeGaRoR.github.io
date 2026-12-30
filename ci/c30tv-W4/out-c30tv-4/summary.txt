@@ -13,3 +13,7 @@ GATE RWYTREES - the trees by the runways (core + full)
 GATE RWYTREES: PASS
 RWYTREES  PASS  1679.1 s
 == line 5 start 06:48:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PBLUR
+   line 5 exit 0 07:00:36
+GATE PBLUR: PASS
+PBLUR     PASS   755.6 s
+== line 6 start 07:00:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UNIFY

@@ -1,2 +1,2 @@
-RUNNING c30tv-W4 on WORKER-4, 06:48Z; run.sh's summary so far is ci/c30tv-W4/out-c30tv-4/summary.txt; its last line:
-== line 5 start 06:48:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PBLUR
+RUNNING c30tv-W4 on WORKER-4, 07:01Z; run.sh's summary so far is ci/c30tv-W4/out-c30tv-4/summary.txt; its last line:
+== line 6 start 07:00:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UNIFY
