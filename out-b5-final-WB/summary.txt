@@ -1,1 +1,6 @@
 b5-final-WB on a94c29caeffcdd430ccfb348b88eff11185ca67a, start 2026-12-30T16:57:42Z, no build
+BUILT | exit 0 | 3 s | GATE BUILT: PASS;
+== BUILT: every FAIL row, word for word
+BUILT     PASS     2.6 s
+BATTERY: PASS
+  tree after: ?? out-b5-final-WB/

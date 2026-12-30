@@ -1,0 +1,11 @@
+=== BUILT ===
+fresh build 34dc7efab75e (575 named inputs) in /tmp/flydiy-built-uWTEjj
+  the working tree's outputs = the fresh build (10 files)
+  HEAD a94c29caef's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     2.6 s
+total              2.6 s
+
+BATTERY: PASS
