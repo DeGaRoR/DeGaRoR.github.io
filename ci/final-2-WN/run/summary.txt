@@ -15,3 +15,4 @@ FMIST  GATE FMIST: PASS  | exit 0, wall 4 s
 GAMEPREM  GATE GAMEPREM: PASS  | exit 0, wall 16 s
 GARAGEVIEW  GATE GARAGEVIEW: PASS  | exit 0, wall 7 s
 GFX  GATE GFX: PASS  | exit 0, wall 1 s
+GREENGRASS  GATE GREENGRASS: PASS  | exit 0, wall 35 s
