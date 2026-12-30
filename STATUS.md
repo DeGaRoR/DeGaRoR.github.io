@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-30T08:31:40Z (UTC)
+- state: RUNNING
+- updated: 2026-12-30T11:01:41Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 08:31Z: mrg2-WN DONE @ 28a2cd38e (TERRAINMATCH FAIL 11, CONTACT FAIL 7); queue empty
-- queue: (empty: every job asked of W8 is done)
+- running job: - deform-physcore-WN RUNNING since 11:00Z (SIZING first); hard stop 13:45Z (any gate still running then is killed and read NO VERDICT). Note: this container restarted at ~10:54Z with nothing running
+- last progress: 11:01Z: deform-physcore-WN STARTED 11:00Z
+- queue: 1. deform-physcore-WN (from * A0 REDS: a physics job for Deform, A0's OK; ALONE, hard stop 13:45Z) [RUNNING since 11:00Z]: 46c25b648, fresh tree, BUILD 0, the 3-hour copy; then each alone, read-only (never --write): SIZING SIZECORE DMGMEMBERS DMGINTEGRITY FINKEEL STOL SPECFIX FLOWNBAKE CERTGATES REALBAND (not AUDIOENG); every log whole (REALBAND's in full for Deform); out ci/deform-physcore-WN-out/ on claude/ci-results-deform-physcore-WN, pushed after each gate, the last commit's subject 'DONE PASS n / FAIL m'. A Brutus-5 list from A0 would go first
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
