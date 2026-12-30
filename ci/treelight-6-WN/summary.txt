@@ -9,3 +9,28 @@ BUILD exit 0
    line 3 exit 0 16:02:27 wall 10 s, peak RSS one process 0 MB, all processes 0 MB (ps every 10 s)
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     3.1 s
+== line 4 start 16:02:29: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVER
+   line 4 exit 0 16:03:39 wall 70 s, peak RSS one process 1142 MB, all processes 1142 MB (ps every 10 s)
+GATE COVER
+GATE COVER: PASS
+COVER     PASS    64.0 s
+   rows naming /mean|card|trunk|bright/ (any result; FAIL rows above):
+  ok   8n FIELD-WIDE: the tufts kept stand as tall as they would with none thinned (the shader's own fade line, shares 0.35 / 0.2 / 0.1)  (mean height against today 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; kept against the share 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00)
+  ok   8o GRASS-TRIO: the wide card shows its clumps at one scale across and up, the size of today's cards (0.17 .. 0.22 a pixel), in at most their 44 triangles  (across against up off by 0.0 %, 0.205 .. 0.205 a pixel, 36 triangles, 144 of 144 facing their normals)
+  ok   8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: none)
+  ok   8a the reed is cut into 2 tufts of 3 of its own cards, each card unbent, the tuft moved whole to its foot  (2 of 2 tufts)
+  ok   10d the cover ring's reshape: a shaped species' cards re-built from its row (cut, tilt), the same instances, every other species as it was  (196608 -> 196608 cards, cut 0.3 -> 0.12, top 0.820 -> 0.933, tufts 117888 / 117888, shapes [alp])
+  ok   16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop; its foot (the picture bottom, the root) at or under the ground  (48 shapes, 320 cards, 0 cropped, the highest foot 0.000 m)
+  ok   16b WS-118 every shaped species' picture keeps its top, left and right edge clear at its own cut - the whole plant on the card, no straight cut  (6 pictures (alp_greyred_round 512x458, alp_greyred_tall 492x512, alp_vaccinium 256x176, alp_elliottia_tall 243x258, alp_elliottia_low 266x158, alp_cassiope 256x127))
+  ok   16d WS-127 volume normals: vol 1 (THE DEFAULT, the user 1 Dec) leans every shaped bush's normals out of its dome (side with side), vol 0 is the card's own - and back to the default exactly  (default vol 1; vol 1: corr at least 0.96; vol 0: |corr| at most 0.35, up at least 0.71; back to 1 the same true)
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock 0.9 as bright as undarkened  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  ok   18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks' ring and the rock map follow the rocks' row
+  ok   21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003  (1 1.05 2.5043 1 1.4 0.003)
+  ok   21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (80569 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.950..1.050)
+  ok   21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072  (0.8 1 0.1464 1.3746; 0.8450 1.1830 0.0072)
+  ok   21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture's own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158  (0.76 2.21 0.11 0.3577 1.08; bark light 0.4927)
+  ok   21l the trees' brightness x0.70, living and dead, leaves and bark; the stones, logs, cliffs and bushes keep theirs  (trees 0.3449 0.3449 0.3449 0.3449, the others 0.4927 0.4927 0.4927 0.4927)
+  ok   21i the water lilies: contrast 1.60 round their own mean, brightness x0.28, colour x0.55, hue -0.04, on uniforms of their own - the flowers' stay as they were  (uLight 0.28, uSat 0.55, uFlat 1.6, uFlatMean 0.2, uHue -0.04)
+  ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
+  ok   22a the full rung: the user's GRASS-PANEL row (30 Dec 14:54: "Look at that, easier on the graphics card, looks denser IMHO and much farther") - 20 tufts a m2 x2.2 tall, even, from 5 to 310 m, taper 1.1, no far thinning, 96 m blocks, cut grass floored at 0.8 m; the bigger rocks to 800 m  (310 1.1 1 27 100 160 5 20 2.2 6 15,110 0 0.8 4000; 800 200 64 3000 536 1064 1144)
