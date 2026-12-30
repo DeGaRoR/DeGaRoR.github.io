@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T23:42:13Z (UTC)
+- updated: 2026-12-30T00:23:31Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING (c30tv-W6, ws846u-1n HELD: timing gates)
-- last progress: 2026-12-29T23:42:13Z c30tv-W6 HELD, not started: its list holds WINCH (row PERF judges hrtime frame ms); this worker refuses timing gates and may not drop one; the question is with the user
+- running: c30tv-W6 (TV2b count, line 12 HELD)
+- last progress: 2026-12-30T00:23:31Z c30tv-W6 starts: every line as committed, the list unedited; line 12 HELD (it holds WINCH): see HELD.txt on claude/ci-results-c30tv-W6
 
 ## Queue (in order)
-HOLDING. HELD for a decision: c30tv-W6 (TV2b count, 9fa6d8330; WINCH has a timing row), ws846u-1n (PREMISES, PAVEMENT timing rows). See DECLINED.
+RUNNING: c30tv-W6 (9fa6d8330, TV2b count, ~3.9 h; the list as committed, line 12 HELD - it holds WINCH) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
