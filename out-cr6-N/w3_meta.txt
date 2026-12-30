@@ -1,2 +1,3 @@
 06:18:22 fresh detached worktree /workspace/wt-cr6-WN HEAD 88d307dcae41f153277fd92b21fb4c595900f174; from the root: bash ci/cr6/run.sh N "$PWD/out-cr6-N" (run.sh + list read first; the list as committed; nothing committed under flyDiy/; built files never pushed)
 07:00:30 run.sh exit 0; git status at the end (tracked, built aside): 
+07:00:38 worktree removed
