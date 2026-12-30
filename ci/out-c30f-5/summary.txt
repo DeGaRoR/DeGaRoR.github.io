@@ -70,3 +70,7 @@ GARAGEIDS PASS  1900.1 s
 GATE TAKEOFF: PASS
    TAKEOFF   PASS   317.0 s
 == line 17 start 16:09:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DESTTO
+   line 17 exit 0 16:50:42
+GATE DESTTO: PASS
+DESTTO    PASS  2455.9 s
+== WORKER-5 16:50:42: the list is HELD here, after line 17, for final-V-WG (A0: a Brutus-5 slot - COVERGROW alone, its own fresh tree at ae4a7c9b3d). run.sh was frozen while line 17 ran, so it never started line 18; the 'line 17 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 17's process status). It resumes in this same tree with START=18 bash ci/c30f/run.sh 5 (same tree, same OUT).

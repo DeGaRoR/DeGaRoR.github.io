@@ -1,0 +1,17 @@
+=== DESTTO ===
+ltd:cub: ok (322 s)
+  ltd:metal: ok (970 s)
+  ltd:floats: ok (282 s)
+  air:cub: ok (70 s)
+  ltd:jodel: ok (341 s)
+  ltd:twinFloats: ok (225 s)
+  air:metal: ok (163 s)
+  store:cub: ok (76 s)
+DESTTO: 0 failure(s), 2456 s
+GATE DESTTO: PASS
+
+──────── summary ────────
+DESTTO    PASS  2455.9 s
+total           2455.9 s
+
+BATTERY: PASS
