@@ -5,3 +5,5 @@ CHECK trees.js + render_world.js exit 0
 BUILD exit 0
 COMMITHYGIENE exit 0: GATE COMMITHYGIENE: PASS
 READERS: IMPHOLD 
+== IMPHOLD start 16:08:48
+   IMPHOLD exit 0 16:08:48: PASS; 
