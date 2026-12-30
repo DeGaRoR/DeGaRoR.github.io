@@ -1,0 +1,1 @@
+-- WORKER-2: HEAD 3457d63f4e4e9ec34b94ca7ca1294261b990a176 checked; 5fa9843a85 an ancestor (checked); its ci/spittrace-1/run.sh run as committed from the repo root of a fresh worktree, in a fresh env -i shell (node only)
