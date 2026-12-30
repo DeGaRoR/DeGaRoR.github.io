@@ -1,1 +1,7 @@
-RUNNING since 2026-12-30T06:31:34Z (WORKER-5)
+RUNNING tsl-1
+JOB tsl-1
+HEAD 98e665b96f5d5316ace67e4ff5503c12bfee9632
+node v22.23.5 nproc 4 start 2026-12-30T06:32:09Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word

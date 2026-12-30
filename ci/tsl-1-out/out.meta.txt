@@ -1,4 +1,4 @@
 JOB tsl-1 (* A0 REDS: tsl-1 (WS-857), ahead of c30tv-WTR, needed by 09:15Z; 7 gates one at a time + extra.sh (the live control); nothing beside it); out claude/ci-results-tsl-1, ci/tsl-1-out/ (out.meta.txt is WORKER-5's)
 start 2026-12-30T06:31:34Z; RUNNING
-fresh detached worktree at 98e665b96f5d5316ace67e4ff5503c12bfee9632, HEAD ; from its root: bash ci/tsl-1/run.sh $PWD/ci/tsl-1-out; nothing committed by WORKER-5
-nproc 4; 15 GB, no swap; node v22.23.5; 0.11 0.68 1.08 load at start; alone (nothing beside it, as A0 asked: node pages up to 6 GB; TOWNSLICE times two children)
+fresh detached worktree at 98e665b96f5d5316ace67e4ff5503c12bfee9632, HEAD 98e665b96f5d5316ace67e4ff5503c12bfee9632; from its root: bash ci/tsl-1/run.sh $PWD/ci/tsl-1-out; nothing committed by WORKER-5
+nproc 4; 15 GB, no swap; node v22.23.5; 0.54 0.72 1.07 load at start; alone (nothing beside it, as A0 asked: node pages up to 6 GB; TOWNSLICE times two children)
