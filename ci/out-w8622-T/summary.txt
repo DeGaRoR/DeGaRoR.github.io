@@ -48,3 +48,7 @@ ASSETBUDGET PASS     1.4 s
 GATE LAZY: FAIL (1)
 LAZY      FAIL     2.7 s
 == line 14 start 08:09:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
+   line 14 exit 0 08:11:21
+GATE PREMISES: PASS
+PREMISES  PASS    93.8 s
+== line 15 start 08:11:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STAGES
