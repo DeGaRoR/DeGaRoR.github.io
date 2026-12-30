@@ -1,0 +1,61 @@
+=== EVENPRES ===
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+PASS the switch's code is in aa_resolve.js / app.js (presentKept, dropKept, the word evenpres=1)
+PASS the switch's pieces lifted: the render site, the glare line, lastPass(), the api lines
+PASS the code under test is lifted
+PASS 1. the fault is there with the switch off: on the screen 336 / 1097 / 337 / 0 (1 / 2 / 3 / 4+ refreshes)
+PASS 1. switched on, work 10-30 ms: 100.0 % of the pictures shown exactly 2 refreshes (0 / 1769 / 0 / 0), 0 lost
+PASS 1. the recorder does not outrun the screen: recorder 100.0 % to 100.0 % twos, screen 62.0 % to 100.0 %
+PASS 1. the same 10-30 ms with 30 % of it the GPU's, after the script: 100.0 % shown exactly 2 refreshes (0 / 1769 / 0 / 0), 0 lost
+PASS 1. a busy compositor missing a refresh in 7, work 10-15 ms: 0 pictures lost, 0 shown 4 refreshes or more (71 / 1082 / 434 / 0)
+PASS 2. work 10-30 ms: at most 1 refresh later than off, 0 of 1386 pictures with work over a refresh later
+PASS 2. work light 5 ms: at most 1 refresh later than off, 0 of 0 pictures with work over a refresh later (none over a refresh at this load: the first clause alone)
+PASS 2. work 20-34 ms: at most 0 refresh later than off, 0 of 1767 pictures with work over a refresh later
+PASS 2. work 40 ms: at most 0 refresh later than off, 0 of 1464 pictures with work over a refresh later
+PASS 2. work 31-33 ms: at most 0 refresh later than off, 0 of 1767 pictures with work over a refresh later
+PASS 3. off, 10-30 ms: the renderer's 16060 calls, the browser's 3453 and the screen's 1801 pictures as today
+PASS 3. off, 40 ms: the renderer's 11976 calls, the browser's 1497 and the screen's 1497 pictures as today
+PASS 3. off, the shader guard holding a frame in 17: the renderer's 15754 calls, the browser's 3462 and the screen's 1696 pictures as today
+PASS 3. off, the 60 cap: the renderer's 28808 calls, the browser's 3601 and the screen's 3601 pictures as today
+PASS 4. the 60 cap: 0 passes kept back
+PASS 4. no cap: 0 passes kept back
+PASS 4. a rig's clock: 0 passes kept back
+PASS 4. the garage: 0 passes kept back
+PASS 4. pause: 0 passes kept back
+PASS 4. photo mode: 0 passes kept back
+PASS 4. a screenshot: 0 passes kept back
+PASS 4. holdRender (the shader guard's held frame): 0 of 360 held pictures reached the screen
+PASS 4. a hidden tab with a pass pending (picture 601): never shown stale after the return
+PASS 4. setSize() drops (or presents) a pending pass (through buildRT)
+PASS 4. setTier() drops (or presents) a pending pass (through buildRT, disposeRT)
+PASS 4. a lost context drops (or presents) a pending pass (within the webglcontextlost handler)
+PASS 6. 0-29 ms, a ramp: 0 pictures presented at the head of a drawn callback, 1710 of 1710 up to 28 ms (started on time) shown exactly 2 refreshes, 0 of 0 of 30 ms or more later than off, 0 lost
+PASS 6. 10-30 ms: 0 pictures presented at the head of a drawn callback, 1260 of 1260 up to 28 ms (started on time) shown exactly 2 refreshes, 0 of 0 of 30 ms or more later than off, 0 lost
+PASS 6. runs of heavy pictures (12 in 40 at 38-45 ms): 0 pictures presented at the head of a drawn callback, 1090 of 1090 up to 28 ms (started on time) shown exactly 2 refreshes, 0 of 493 of 30 ms or more later than off, 0 lost
+PASS 6. jumping 10 / 45 ms: 0 pictures presented at the head of a drawn callback, 0 of 0 up to 28 ms (started on time) shown exactly 2 refreshes, 0 of 883 of 30 ms or more later than off, 0 lost
+PASS 6. jumping 10-45 ms: 0 pictures presented at the head of a drawn callback, 442 of 442 up to 28 ms (started on time) shown exactly 2 refreshes, 0 of 884 of 30 ms or more later than off, 0 lost
+PASS 6. 20-fps mode (the pacer at 20, 38-42 ms, the work told): 0 pictures presented at the head of a drawn callback, 0 of 1168 of 30 ms or more later than off, 0 lost (the pacer at 20 for all 1201 pictures)
+PASS 5. NEGATIVE for row 1 (never kept: the pass always at once (today's code with the switch on)): row 1 goes red
+PASS 5. NEGATIVE for row 1 (a drawn frame does not present what is still pending): row 1 goes red
+PASS 5. NEGATIVE for row 2 (the kept pass waits for the next drawn frame (not presented in the refused refresh)): row 2 goes red
+PASS 5. NEGATIVE for row 2 (work over a refresh kept too, and the kept pass waits for the next drawn frame): row 2 goes red
+PASS 5. NEGATIVE for row 3 (kept with the switch off): row 3 goes red
+PASS 5. NEGATIVE for row 4 (the states not consulted (garage, pause, photo, screenshot, rig, hidden)): row 4 goes red
+PASS 5. NEGATIVE for row 4 (a held frame kept and presented): row 4 goes red
+PASS 5. NEGATIVE for row 4 (a pending pass presented after a return, however old): row 4 goes red
+PASS 5. NEGATIVE for row 6 (work over a refresh kept too (the safety net does the work: presented at the head of the next drawn callback)): row 6 goes red
+PASS 5. NEGATIVE for row 1 (the switch's own keep never asked (its text, faulted)): row 1 goes red
+PASS 5. NEGATIVE for row 6 (the switch's deadline taken out (its text, faulted: keep = true)): row 6 goes red
+PASS 5. NEGATIVE for row 4 (setSize / setTier / buildRT / disposeRT without the drop): row 4 goes red
+GATE EVENPRES: PASS
+=== COMMITHYGIENE ===
+note: 151 commit(s) since origin/master (merge-base 4d5ce1961)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+EVENPRES  PASS     3.2 s
+COMMITHYGIENE PASS     3.3 s
+total              6.5 s
+
+BATTERY: PASS
