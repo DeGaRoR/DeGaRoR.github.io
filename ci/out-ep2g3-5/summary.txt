@@ -18,3 +18,4 @@ EVENPRES  FAIL     2.7 s
 == per gate (ep2g3-W5, 03:00:26)
 EVENPRES FAIL       2 FAIL (3);      1 PASS;
 REDS EP2G3 W 5 DONE 03:00:26: PASS 0 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
