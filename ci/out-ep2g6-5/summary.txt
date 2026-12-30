@@ -44,3 +44,4 @@ PACECADENCE PASS       1 PASS;
 AA PASS       1 PASS;
 INTROSCENE PASS       1 PASS;
 REDS EP2G6 W 5 DONE 03:38:04: PASS 6 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
