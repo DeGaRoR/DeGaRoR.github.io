@@ -7,3 +7,5 @@ pushed (3-hour copy, CLOUDSOFT starting): 468b885d48
 === CMD 2026-12-30T17:53:05Z: ( cd flyDiy && bash /tmp/claude-0/s/347597138356/scratchpad/cs_run.sh ../ci/b5-final-CS ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD b5-final-CS "after CLOUDSOFT"
 CLOUDSOFT exit 0, wall 1235 s
 peak tree RSS 10515952 kB; peak single process 7149756 kB (chrome)
+pushed (after CLOUDSOFT): 5cf16e9829
+=== CMD exit=0 2026-12-30T18:13:44Z
