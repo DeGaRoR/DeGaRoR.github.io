@@ -15,3 +15,4 @@ resumed UTC: 2026-12-30T16:04:13Z (START=5)
 
 PAUSE 3 (A0 REDS, 30 Dec): line 5 (EDITFASTEQ) stopped mid-run by W9 at 16:14:24 (A0 needed final-V / final-A by ~16:35Z); no verdict from that try; START=5 re-runs it.
 resumed UTC: 2026-12-30T16:21:43Z (START=5)
+end UTC: 2026-12-30T19:27:57Z
