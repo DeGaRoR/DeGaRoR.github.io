@@ -36,3 +36,27 @@ GREENGRASS PASS    35.8 s
 LAWN      PASS    42.1 s
 == WORKER-5 04:03:43: the list is HELD here, after line 6, for ep2g-8 (A0: FIRST at the next line boundary, needed by 04:25Z). run.sh was frozen while line 6 ran, so it never started line 7; the 'line 6 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 6's process status). It resumes in this same tree with START=7 bash ci/covr/run.sh 3 <same OUT>.
 == line 7 start 04:05:02: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FADES,ROCKS,COVERBOOT,TREEWALK
+   line 7 exit 0 04:15:32
+GATE FADES
+GATE FADES: PASS
+GATE ROCKS: PASS
+GATE COVERBOOT: PASS
+GATE TREEWALK: PASS
+FADES     PASS     0.8 s
+ROCKS     PASS    15.4 s
+COVERBOOT PASS   250.2 s
+TREEWALK  PASS   364.1 s
+== per gate (covr-W3, 04:15:32)
+COMMITHYGIENE PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+COVER PASS       1 PASS;
+COVERGROW PASS       1 PASS;
+COVERIDLE PASS       1 PASS;
+LAWN PASS       1 PASS;
+GRASSSIDES PASS       1 PASS;
+GREENGRASS PASS       1 PASS;
+FADES PASS       1 PASS;
+ROCKS PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+TREEWALK PASS       1 PASS;
+REDS COVR W 3 DONE 04:15:32: PASS 12 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
