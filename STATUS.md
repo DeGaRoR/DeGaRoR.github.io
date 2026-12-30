@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T03:43:53Z (UTC)
+- updated: 2026-12-30T03:43:59Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: c30tv-W9x. HELD (needs a REDS choice, timing gate): fr-1. savecyc-1 shard 4 of 6 on hold.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30tv-W9x (from * A0 REDS: the 32 node gates of c30tv-W9n's held lines, AUDIOENG ROLLANIM HYDRO split out to a timing worker) cc9d827a8f, fresh tree, as committed -> claude/ci-results-c30tv-W9x, a push after each line. RUNNING since 04:0xZ. No line held (W9 read every clock use in the 32: printed only).
+- c30tv-W9x (from * A0 REDS: the 32 node gates of c30tv-W9n's held lines, AUDIOENG ROLLANIM HYDRO split out to a timing worker) cc9d827a8f, fresh tree, as committed -> claude/ci-results-c30tv-W9x, a push after each line. RUNNING since 03:43Z. No line held (W9 read every clock use in the 32: printed only).
 
 ## Queue (in order)
 - fr-1 (from * A0 REDS, 35406fac42): HELD (needs a REDS choice), NOT STARTED. GATE FLIGHTREC check 6 judges a wall-clock time ('the recorder's own time ... asserted < 20 us in node', performance.now over 100 000 frames) and every step of the job runs it on both trees, so it is held whole. Choices in ci/fr-1/HELD.txt on claude/ci-results-fr-1.
