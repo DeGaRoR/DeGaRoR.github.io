@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 09:18Z
+# WORKER-2 status, 2026-12-30 09:24Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1364,6 +1364,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 08:35 w8622-WT LAZY rerun (browser path kept): FAIL (1), a real row - 'the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it'; 86 ok. Pushed as ci/out-w8622-T-lazy on claude/ci-results-w8622-WT. W2 IDLE
 - 08:42 A0: w2pg-WB (358a54afa, TREESHEETS IMPSHARE on TV3 tip, the browser check) STARTED alone. Chrome here: /usr/bin/google-chrome -> sh wrapper (adds --no-sandbox as root) -> /opt/pw-browsers/chromium-1243/chrome-linux64/chrome = Google Chrome for Testing 158.0.8127.88, FULL Chrome (not headless-shell), launched by page_rig with --headless=new; GPU = SwiftShader (no GPU)
 - 09:18 w2pg-WB: TREESHEETS still running at 35 min (page booted; the GPU process = SwiftShader at ~350% CPU, renderer 6.6 GB) - past where ig3b's run gave up at 5 min. No output yet (run_gates holds it till the gate ends)
+- 09:24 w2pg-WB: TREESHEETS PASS (2444 s) on TV3 tip f596644994: the page booted in 68 s and the loading cover went through 'patch ground: its fields' in <32 s (ig3b's impguard-3 tree sat on that step >150 s, twice), flew; P1-P4 ok, page exceptions none. IMPSHARE running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
