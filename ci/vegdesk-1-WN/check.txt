@@ -1,0 +1,3 @@
+node --check src/viewer/trees.js exit 0
+node --check src/viewer/cover_ring.js exit 0
+node --check src/viewer/plant_desk.js exit 0
