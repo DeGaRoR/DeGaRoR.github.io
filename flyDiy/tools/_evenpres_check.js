@@ -18,7 +18,8 @@
 //   1. constant 3: work 20-38 ms, switched on - the hold on, every picture shown after exactly 3 refreshes (98 % or more, none
 //      sooner), none lost; off = the 2 / 3 mix (or the gate proves nothing); the recorder never outruns the screen; a busy compositor
 //      missing a refresh in 7 loses nothing; LIGHT scenes (all under 28 ms): no hold, the screen exactly as off.
-//   2. never more than one refresh later than off, picture by picture; work of 30 ms or more never later (also with a GPU tail).
+//   2. never more than one refresh later than off, picture by picture; a picture off already shows after 3 never later (also with a GPU tail) - work of 30 ms
+//      or more on the real screen; in the model, 29.5-31.8 ms is the tail-made edge (row 7), so the clause reads off's own screen.
 //   3. off = the same calls in the same order as TODAY: the renderer's calls, the browser's in the loop's head, and the screen -
 //      against TV2b's own PACE, loop head and render() (tools/fixtures/evenpres_today.txt, pinned at d8d0841379).
 //   4. nothing kept where it must not be: the 60 cap, no cap, a rig's clock, the garage, pause, photo mode, a screenshot (and with
@@ -224,19 +225,19 @@ function rows(code, tag, textSrc) {
   say(1, ons.lost === 0 && cnt(lS, x => x >= 5) === 0, '1. a busy compositor missing a refresh in 7, work 20-38 ms: ' + ons.lost + ' pictures lost, ' + cnt(lS, x => x >= 5) + ' shown after 5 refreshes or more');
   const lo = run(code, { on: false, work: light }), ln = run(code, { on: true, work: light });
   say(1, same(lo.screen, ln.screen) && !(ln.pres.modes > 0), '1. a light scene (10-26 ms): ' + (ln.pres.modes || 0) + ' hold changes, the screen ' + (same(lo.screen, ln.screen) ? 'exactly as off' : 'NOT as off'));
-  // 2. never more than one refresh later than off; work of 30 ms or more never later
+  // 2. never more than one refresh later than off; a picture off shows after 3 (work of 30 ms or more on the real screen) never later
   for (const [nm, w, x] of [['20-38 ms', w2038, {}], ['light 10-26 ms', light, {}], ['10-30 ms', work10_30, {}], ['20-34 ms', forest, {}], ['40 ms', () => 40, {}],
     ['31-33 ms', n => 31 + 2 * Math.abs(Math.sin(n * 1.3)), {}], ['20-38 ms with 30 % of it the GPU\'s', n => 0.7 * w2038(n), { gpu: n => 0.3 * w2038(n) }]]) {
     const a = run(code, Object.assign({ on: false, work: w }, x)), b = run(code, Object.assign({ on: true, work: w }, x));
     let worst = -9, overLate = 0, overN = 0;
-    for (const [n, lb] of b.lat) { const la = a.lat.get(n); if (la == null || la === Infinity || n <= 30 || n >= b.n - 2) continue; worst = Math.max(worst, lb - la); if (w(n) >= 30) { overN++; if (lb > la) overLate++; } }
-    say(2, worst <= 1 && overLate === 0, '2. work ' + nm + ': at most ' + (worst === Infinity ? 'LOST (a picture off shows, on never)' : worst + ' refresh') + ' later than off, ' + overLate + ' of ' + overN + ' pictures of 30 ms or more later' + (overN ? '' : ' (none of 30 ms or more at this load: the first clause alone)'));
+    for (const [n, lb] of b.lat) { const la = a.lat.get(n); if (la == null || la === Infinity || n <= 30 || n >= b.n - 2) continue; worst = Math.max(worst, lb - la); if (la >= 3) { overN++; if (lb > la) overLate++; } }
+    say(2, worst <= 1 && overLate === 0, '2. work ' + nm + ': at most ' + (worst === Infinity ? 'LOST (a picture off shows, on never)' : worst + ' refresh') + ' later than off, ' + overLate + ' of ' + overN + ' pictures off shows after 3 (30 ms or more on the real screen) later' + (overN ? '' : ' (none shown after 3 off at this load: the first clause alone)'));
     if (TRACE && tag && !(worst <= 1 && overLate === 0)) {   // EVENPRES_TRACE=1: up to 3 failing pictures, each with the two before and one after
       const f1 = v => v == null ? '-' : (+v).toFixed(1);
       const pic = (r, m) => { const d = r.draws[m - 1]; if (!d) return '#' + m + ' -'; const s = r.screenRaw.find(e => e.id === m);
         return '#' + m + ' work ' + f1(w(m)) + ' ts ' + f1(d.ts - 100) + ' start ' + f1(d.start - 100) + ' end ' + f1(d.end - 100) + (d.kept ? ' KEPT' : '') + (d.hold ? ' hold' : '') +
           ' presented ' + (s ? f1(s.t - 100) + ' -> refresh ' + s.k + ' (' + f1(s.k * 1000 / 60) + ' ms)' : 'never') + ' lat ' + r.lat.get(m); };
-      const bad = [...b.lat].filter(([n, lb]) => { const la = a.lat.get(n); return la != null && la !== Infinity && n > 30 && n < b.n - 2 && (lb - la > 1 || (w(n) >= 30 && lb > la)); }).slice(0, 3);
+      const bad = [...b.lat].filter(([n, lb]) => { const la = a.lat.get(n); return la != null && la !== Infinity && n > 30 && n < b.n - 2 && (lb - la > 1 || (la >= 3 && lb > la)); }).slice(0, 3);
       for (const [n] of bad) { console.log('    TRACE ' + nm + ', picture ' + n + ' (off lat ' + a.lat.get(n) + ', on lat ' + b.lat.get(n) + ') - times in ms from the start:');
         for (let m = n - 2; m <= n + 1; m++) console.log('      off ' + pic(a, m) + '\n      on  ' + pic(b, m)); }
     }
