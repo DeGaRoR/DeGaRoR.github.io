@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 22:17Z
+# WORKER-2 status, 2026-12-30 22:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -43,6 +43,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **washpair-2**, started 21:05Z: washpair-2 HEAD 332e28dc13130feaec1f617ad2946bbda6cb90de node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; tools/flight_core.js (5505.0 KB), index.html (22578.4 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB) 
 - **wheelloop-3**, started 21:17Z: wheelloop-3 HEAD 88f2175bb8c6c94d006295e4c78c1a9091de5240 node v22.23.5 nproc 4; CHECK src/core/30_solver.js | exit 0; CHECK ../ci/wheelloop-3/probe.js | exit 0; BUILD | exit 0; PROBE | exit 0; DONE probe; DONE wheelloop-3
 - **yawgrow-1**, started 22:15Z: yawgrow-1 HEAD 2790f2dd4c6c009843cec93a09c756d1642cb330 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; ##### SUMMARY; DONE probe; DONE yawgrow-1
+- **spittrace-1**, started 22:17Z: spittrace-1 HEAD 3457d63f4e4e9ec34b94ca7ca1294261b990a176 node v22.23.5 nproc 4; CHECK src/core/30_solver.js | exit 0; CHECK ../ci/spittrace-1/probe.js | exit 0; BUILD | exit 0; PROBE | exit 0; ##### (A) SPITFIRE hands-off from the brakes, 6 s; ##### (B) CUB, the tail held down to 0.7 Vs; DONE spitt
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1443,6 +1444,14 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:14 A0: Pilot yawgrow-1 (2790f2dd4 on 436de595a; 8c23bbe1d5 an ancestor: checked) STARTED
 - 22:17 DONE Pilot yawgrow-1 (2790f2dd4): CHECK 0, build 0, PROBE exit 0 ('DONE probe'), wall 81 s; probe.txt + summary (20 SUMMARY rows) pushed on claude/ci-results-pilot-yawgrow-1. Only one case GROWS: 'Cub | 15 m/s | stick back | TAIL UP (tail wheel 0 % of weight) || measured: error 2 -> 4 deg in 5.32 s, -> 8 in 7.13 s (doubling 1.82 s)'; every other case HALVED (stable)
 - 22:17 A0: Pilot spittrace-1 (3457d63f4 on 4c6b3bbd9; 5fa9843a85 an ancestor: checked) STARTED
+- 22:19 DONE Pilot spittrace-1 (3457d63f4): CHECK 2/2, build 0, PROBE exit 0 ('DONE probe'), wall 86 s; probe.txt + summary pushed on claude/ci-results-pilot-spittrace-1. The END rows, word for word:
+    END Spitfire live: swing 130.4 deg left in 6 s (5 s: see the 5.00 row), worst yaw rate 155.2 deg/s
+    END Spitfire -1 (new, finCap 0): swing 145.8 deg left in 6 s (5 s: see the 5.00 row), worst yaw rate 143.7 deg/s
+    END Spitfire -3 (new): swing 123.3 deg left in 6 s (5 s: see the 5.00 row), worst yaw rate 87.9 deg/s
+    END Cub live: GROUND LOOP, stick forward at 6.7 s, swing 129.0 deg
+    END Cub -1 (new, finCap 0): GROUND LOOP, stick forward at 6.8 s, swing 123.2 deg
+    END Cub -3 (new): 12 s, stick forward at 6.8 s, swing 114.7 deg
+  W2 IDLE
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
