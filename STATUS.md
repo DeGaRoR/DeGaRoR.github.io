@@ -1,14 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T03:33:14Z (UTC)
+- updated: 2026-12-30T04:11:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - stepcost-5: PROF 20000 running (PROF 0 pushed @ 9024bff20); then stepcost-8 alone; then c30tv from line 7
-- last progress: 03:33Z: stepcost-5 PROF 0 done; stepcost-8 queued straight after it (A0), alone
-- queue: 1. stepcost-5 (from * A0 REDS: Pilot, BRUTUS-5 row 6b, WS-858) [RUNNING since 02:51Z]: c71e33d63, fresh tree; CHECK 0, BUILD 0, PROF 0 done (exit 1, GATE PILOTSTEP: FAIL (6) = SKIPPED-TIMING here: wall-clock STEP_MS; the shares are in the summary) @ 9024bff20; PROF 20000 running
-2. stepcost-8 (from * A0 REDS: the page's own load, A vs B): claude/pilot-stepcost-8-job 20537564f, fresh tree, bash ci/stepcost-8/run.sh exactly as committed, ALONE (~30 min); out claude/ci-results-stepcost-8. Not refused: its TRACKS compare and counts are exact; the A/B slowest-step ms are reported side by side as box-dependent; its GATE PILOTSTEP lines read SKIPPED-TIMING
-3. c30tv-W8 (from * A0 REDS): lines 1-6 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS); PAUSED after line 6 since 02:51Z; resumes with START=7 in its own tree after stepcost-8
+- running job: - stepcost-8 RUNNING alone (BUILD A done, SHOW A next, then B); then c30tv from line 7
+- last progress: 04:11Z: stepcost-5 DONE @ 43cffbf81 (PROF 20000 CUT at its own 2400 s timeout); stepcost-8 running alone
+- queue: 1. stepcost-8 [RUNNING since 04:0xZ, alone] (from * A0 REDS: the page's own load, A vs B): claude/pilot-stepcost-8-job 20537564f, fresh tree, bash ci/stepcost-8/run.sh exactly as committed, ALONE (~30 min); out claude/ci-results-stepcost-8. Not refused: its TRACKS compare and counts are exact; the A/B slowest-step ms are reported side by side as box-dependent; its GATE PILOTSTEP lines read SKIPPED-TIMING
+2. c30tv-W8 (from * A0 REDS): lines 1-6 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS); PAUSED after line 6 since 02:51Z; resumes with START=7 in its own tree after stepcost-8
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -182,6 +181,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - ws546-1 DESTTO retry ALONE (A0's default for a timeout) DONE 22:37Z @ 2368e0009 (ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2), on 677d8477c, the per-job limit lifted in a scratch runner copy (no gate file changed): GATE DESTTO FAIL, 2576 s (so the first run's 1800 s cut explains its NO VERDICT); one red row: 'store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF'; every ltd/air row ok. The base's DESTTO (e1957d192, also cut) is retried alone the same way, next
 - ws546-1 base DESTTO retry ALONE DONE 23:18Z @ 816507d79 (ci/ws546-1/base_destto_retry.log on claude/ci-results-ws546-1-r2), on the base e1957d192, uncut: GATE DESTTO FAIL, 2333 s - the SAME one row as the candidate ('store:cub outside: took off (30 m up), no crash - t 300 s, ...ROLL>LIFTOFF'); so DESTTO's red is not new with ws546-1 (known on its base)
 - mirw-W8 DONE 02:11Z @ a9d7a207d (ci/mirw-W8-out/ on claude/ci-results-mirw-W8), on claude/ci/mirw 8fb0f8668, its own fresh tree, the list exactly as committed: CHECK ok 3 files, BUILD 0; PASS 12 / FAIL 1 / NO VERDICT 0 - MIRROWN FAIL (2): 'mirror warm: the ask -> one capture drawn (true) and never shown (weight 0), warmed 1, captures counted 0 ...' and 'no ask: nothing of it (warmed 0; every capture drawn is counted: 2 of 2)'; COMMITHYGIENE WATER LAKEBED SHMOVE BOOT GARAGEFIRST COVERBOOT CABINFIRST SKIP-AMPHIB INTROSCENE SIMWORKER-PAGE BOOTLIFT PASS
+- stepcost-5 DONE 04:0xZ @ 43cffbf81 (ci/stepcost-5-out/ on claude/ci-results-stepcost-5), on c71e33d63, fresh tree, exactly as committed: CHECK 0, BUILD 0; PROF 0 exit 1 (3 flights, each profiled; GATE PILOTSTEP: FAIL (6) = SKIPPED-TIMING here); PROF 20000 exit 124 = CUT by the job's own timeout 2400 (no GATE line: NO VERDICT; 2 of 3 flights printed, both profiled - Cub HOME>w7 251573 trunks, slowest CLIMB>ENROUTE 35.44 ms, own time obstAbove 6.05 / treesNear 3.83 / terrainH 2.45 ms ...). NOTE for A0: in every profiled step the biggest 'own time' entry is 'post node:inspector:118' (140-185 ms of a 170-190 ms sample), i.e. the inspector's own cost swamps the step: the shares of the game's functions are the few ms after it
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
