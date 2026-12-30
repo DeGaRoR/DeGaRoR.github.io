@@ -49,3 +49,6 @@ TREES  GATE TREES: PASS  | exit 0, wall 10 s
 TREEROOM  GATE TREEROOM: PASS  | exit 0, wall 0 s
 UILAYER  GATE UILAYER: PASS  | exit 0, wall 1 s
 WATER  GATE WATER: PASS  | exit 0, wall 7 s
+DMGSCAR  GATE DMGSCAR: FAIL (2 of 111)  | exit 1, wall 587 s
+      FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+      FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
