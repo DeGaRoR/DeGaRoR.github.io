@@ -24,3 +24,14 @@ GATE LAWN: PASS
 COVER     PASS    58.6 s
 LAWN      PASS    38.5 s
 == line 7 start 04:49:39: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GRASSSIDES,GREENGRASS,FADES
+   line 7 exit 0 04:50:14
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GATE FADES
+GATE FADES: PASS
+GRASSSIDES PASS    12.5 s
+GREENGRASS PASS    35.1 s
+FADES     PASS     0.8 s
+== line 8 start 04:50:14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROCKS,COVERBOOT,TREEWALK
