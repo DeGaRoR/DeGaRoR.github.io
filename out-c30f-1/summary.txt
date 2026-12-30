@@ -8,3 +8,7 @@ c30f-W1 HEAD 3b32370d9e1a4af8b8ab768afeedd2d872565716 start 2026-12-30T13:25:21Z
 GATE TABBACK: PASS
 TABBACK   PASS   120.7 s
 == line 4 start 13:27:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGEPIN
+   line 4 exit 0 13:28:39
+GATE PAGEPIN: PASS
+PAGEPIN   PASS    73.1 s
+== line 5 start 13:28:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
