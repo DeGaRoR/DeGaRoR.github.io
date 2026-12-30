@@ -1,1 +1,1 @@
-RUNNING 00:25Z 30 Dec: line 1 (fresh worktree at 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50; line 12 HELD, see HELD.txt)
+RUNNING 00:25Z: line 2 exit 0 00:25:14 (line 12 HELD, see HELD.txt)
