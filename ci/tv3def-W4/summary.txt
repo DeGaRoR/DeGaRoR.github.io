@@ -1,2 +1,2 @@
-RUNNING tv3def-W4 on WORKER-4, 00:48Z; run.sh's summary so far is ci/tv3def-W4/out-tv3def-4/summary.txt; its last line:
-== line 17 start 00:47:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+RUNNING tv3def-W4 on WORKER-4, 01:04Z; run.sh's summary so far is ci/tv3def-W4/out-tv3def-4/summary.txt; its last line:
+== line 18 start 01:04:39: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SHADOWSKY,GFX,WORLDRAIL,LAWN

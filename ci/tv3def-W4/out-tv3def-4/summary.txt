@@ -60,3 +60,7 @@ ROCKMAP   PASS   270.9 s
 GATE BOOT: PASS
 BOOT      PASS     0.0 s
 == line 17 start 00:47:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+   line 17 exit 0 01:04:39
+GATE SIMWORKER-PAGE: PASS
+SIMWORKER-PAGE PASS  1010.2 s
+== line 18 start 01:04:39: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SHADOWSKY,GFX,WORLDRAIL,LAWN
