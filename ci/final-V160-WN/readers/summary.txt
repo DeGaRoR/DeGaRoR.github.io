@@ -29,3 +29,4 @@ PATCHFAR  GATE PATCHFAR: PASS  | exit 0, wall 0 s
 ROADLOD  GATE ROADLOD: PASS  | exit 0, wall 1 s
 ROCKDARK  GATE ROCKDARK: PASS  | exit 0, wall 3 s
 RWYKIT  GATE RWYKIT: PASS  | exit 0, wall 13 s
+RWYLIGHTS  GATE RWYLIGHTS: PASS  | exit 0, wall 7 s
