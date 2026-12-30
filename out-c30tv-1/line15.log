@@ -222,3 +222,19 @@ PASS the world editor has the LIFE section: its tab, the palette drawer's dispat
 PASS the world pack loads it before the renderer
 PASS the world ticks the premises while the life is on
 GATE LIFE: PASS
+[run_gates] 5/6 jobs done · running CONTRACTS 29 s
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+
+──────── summary ────────
+SCENEDETAIL PASS     0.5 s
+ATMOS     PASS     1.5 s
+REF       PASS     0.7 s
+GROUNDBOX PASS     0.3 s
+LIFE      PASS     0.2 s
+CONTRACTS PASS    28.8 s
+total             32.0 s
+wall              30.2 s  (jobs 2)
+
+BATTERY: PASS
