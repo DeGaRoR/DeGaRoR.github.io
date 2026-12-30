@@ -18,3 +18,5 @@ the 3-hour copy made
   FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61
 == SPECFIX start 11:34:18
    SPECFIX exit 0 11:36:27: PASS
+== FLOWNBAKE start 11:36:29
+   FLOWNBAKE exit 0 11:36:30: PASS

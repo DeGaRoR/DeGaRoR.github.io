@@ -1,0 +1,9 @@
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+
+──────── summary ────────
+FLOWNBAKE PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
