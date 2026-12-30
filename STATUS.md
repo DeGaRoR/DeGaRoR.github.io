@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T04:20:07Z
+2026-12-30T04:20:24Z
 RUNNING: idle
-QUEUE PLACES: 1 stepcost-7 RUNNING since 03:37Z (A0 REDS): SHOW A 60000, then STOPPED (B2 60000 skipped: known gate bug) and pushed / 2 then FREE: TV3's smoke may come ~05:20Z / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE: TV3's smoke may come ~05:20Z (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-stolprobe-1 DONE 14:33Z (A0 REDS, Pilot's STOL probe): build 0, both probes exit 0 (C172 rejected-takeoff at 9 s; STOL Cub liftoff 8 s) (3e89cf7fed)
 deform-perfrest-a DONE 14:47Z (A0 REDS, Deform): DONE; build 0, 4 gates PASS, probe PASS with 1 PERFS line (4f9ff4a0bd)
 deform-perfrest-b DONE 16:04Z (A0 REDS, Deform): DONE ALL PASS (COMMITHYGIENE, build, SIMWORKER-EDGES 1745 s, -PAGE, -PLACE, -FLOAT) (75afbffb8f)
 deform-perfrest-a2 DONE 16:18Z (A0 REDS, Deform): DONE; build 0, 4 gates PASS, probe PASS, 1 PERFS line (ageMs now 13-18) (21b2ac5c7e)
@@ -56,3 +55,4 @@ mirw2-W4 DONE 00:43Z (A0 REDS, cut into tv3def-W4): PASS 2 / FAIL 0 / NO VERDICT
 tv3def-W4 DONE 01:05Z (A0 REDS, TV3 defaults): PASS 18 / FAIL 0 / NO VERDICT 0, all 18 command lines exit 0 (a7f459043c)
 stepcost-3 STOPPED 02:12Z (A0 REDS: withdrawn by its owner): leg A build 0; SHOW A 20000 and A 60000 PILOTSTEP FAIL; leg B, tracks, run_gates not run (74dc9eb170)
 stepcost-4 DONE 03:37Z (A0 REDS): probe flies at 0 trees; PILOTSTEP FAIL (4/7/7/7/7) at A0, A20000, B20000, A60000, B60000; TRACKS 20000 SAME, 60000 SAME; w14 circuit never airborne with trees; run_gates line skipped (c245488c14)
+stepcost-7 STOPPED 04:20Z (A0 REDS): door PILOTSTEP PASS (740 s); SHOW A 20000 PASS, A 60000 PASS; B 20000 FAIL (error, gate bug); B 60000 + TRACKS 60000 skipped (af13e3deac)
