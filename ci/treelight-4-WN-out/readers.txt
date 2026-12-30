@@ -1,0 +1,3 @@
+# readers of treelight-4: grep -ln -E "U_TROOT|uIRoot|treeRoot" tools/_*_check.js (A0), then the run_gates ids of those files; + IMPHOLD (A0: it measures what the card shader draws)
+## grep: 
+READERS: IMPHOLD 
