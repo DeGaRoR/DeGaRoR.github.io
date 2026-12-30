@@ -1,0 +1,110 @@
+  Cub HOME > w7, then w6: 54000 steps, track 5781276e, median 0.093 ms, drawn trees at the end 121 sets / 771013 trunks (--fill=60000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+    first air t 116.0 s, air steps 47042
+    said t 116 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+    said t 176 new-destination: the destination is now Old Community Runway - re-planning the arrival from here
+    slowest: t 174.93 CLIMB>ENROUTE 30.93 ms, 20067 world questions, 4571 trunks walked [terrainH 6823, waterH 3727, canopyH 3325, canopyAt 6192, near 0], VPROFILE.plan x1 17.4 ms (11212 of the questions) at (1175, 1504) 201 m up
+    most questions: t 174.93 CLIMB>ENROUTE 30.93 ms, 20067 world questions, 4571 trunks walked [terrainH 6823, waterH 3727, canopyH 3325, canopyAt 6192, near 0], VPROFILE.plan x1 17.4 ms (11212 of the questions) at (1175, 1504) 201 m up
+      slow t 174.93 CLIMB>ENROUTE 30.93 ms, 20067 world questions, 4571 trunks walked [terrainH 6823, waterH 3727, canopyH 3325, canopyAt 6192, near 0], VPROFILE.plan x1 17.4 ms (11212 of the questions) at (1175, 1504) 201 m up
+      slow t 0 DEPART>TAXI 23.85 ms, 7101 world questions, 22075 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+      slow t 175.97 ENROUTE 19.60 ms, 19473 world questions, 4698 trunks walked [terrainH 6640, waterH 3604, canopyH 3308, canopyAt 5921, near 0], VPROFILE.plan x1 10.0 ms (10701 of the questions) at (1194, 1520) 205 m up
+      slow t 0.12 TAXI 2.17 ms, 9 world questions, 0 trunks walked [terrainH 6, waterH 3, canopyH 0, canopyAt 0, near 0] at (-152, 618) 1 m up
+      slow t 174.95 ENROUTE 1.48 ms, 203 world questions, 0 trunks walked at (1175, 1504) 201 m up
+      slow t 115.98 CLIMB 1.41 ms, 501 world questions, 2216 trunks walked [terrainH 252, waterH 126, canopyH 123, canopyAt 0, near 0] at (100, 569) 15 m up
+      slow t 261.95 ENROUTE 1.36 ms, 189 world questions, 0 trunks walked at (803, -590) 410 m up
+      slow t 107.03 LIFTOFF 1.17 ms, 19 world questions, 0 trunks walked at (-37, 450) 1 m up
+      slow t 195.97 ENROUTE 1.10 ms, 203 world questions, 0 trunks walked at (1397, 1264) 247 m up
+      slow t 208.33 ENROUTE 1.07 ms, 189 world questions, 0 trunks walked at (1229, 959) 272 m up
+      slow t 189.38 ENROUTE 1.06 ms, 189 world questions, 0 trunks walked at (1455, 1430) 234 m up
+      slow t 194.78 ENROUTE 1.06 ms, 189 world questions, 0 trunks walked at (1420, 1289) 246 m up
+      slow t 190.7 ENROUTE 1.06 ms, 189 world questions, 0 trunks walked at (1458, 1394) 238 m up
+      slow t 201.23 ENROUTE 1.00 ms, 189 world questions, 0 trunks walked at (1294, 1156) 256 m up
+      slow t 193.47 ENROUTE 1.00 ms, 189 world questions, 0 trunks walked at (1439, 1320) 242 m up
+      phase t 0 DEPART>TAXI 23.85 ms, 7101 world questions, 22075 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+      phase t 94.27 TAXI>STOP 0.05 ms, 9 world questions, 0 trunks walked at (-112, 385) 1 m up
+      phase t 94.68 STOP>HOLD 0.05 ms, 9 world questions, 0 trunks walked at (-112, 386) 1 m up
+      phase t 96.7 HOLD>ROLL 0.20 ms, 13 world questions, 0 trunks walked at (-112, 386) 1 m up
+      phase t 107.02 ROLL>LIFTOFF 0.14 ms, 12 world questions, 0 trunks walked at (-37, 450) 1 m up
+      phase t 115.97 LIFTOFF>CLIMB 0.13 ms, 9 world questions, 0 trunks walked at (100, 569) 15 m up
+      phase t 174.93 CLIMB>ENROUTE 30.93 ms, 20067 world questions, 4571 trunks walked [terrainH 6823, waterH 3727, canopyH 3325, canopyAt 6192, near 0], VPROFILE.plan x1 17.4 ms (11212 of the questions) at (1175, 1504) 201 m up
+    most trunks walked: t 0 DEPART>TAXI 23.85 ms, 7101 world questions, 22075 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  ok   Cub HOME > w7, then w6: A. no pilot step over 40 ms (30.9 ms, machine median 0.093 ms)
+  ok   Cub HOME > w7, then w6: B1. no pilot step asks the world over 25000 questions (20067)
+  ok   Cub HOME > w7, then w6: B2. no pilot step walks over 30000 drawn trunks (22075)
+  ok   Cub HOME > w7, then w6: C. the flight reaches the air (first CLIMB off the ground: t 116.0 s)
+  Cub w14 circuit from the line-up: 14610 steps, track 9a2fbb1a, median 0.080 ms, drawn trees at the end 106 sets / 322867 trunks (--fill=60000 a km2), end STOPPED (completed)
+    first air t 21.9 s, air steps 13298
+    said t 21.9 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+    said t 80.4 aim-displaced: the approach to Forest Air Club needs 47.9 deg over the obstacle 25 m out (28 m); flying 6.0 deg to an aim 382 m in
+    slowest: t 80.35 CLIMB>CROSSWIND 9.71 ms, 8682 world questions, 8280 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-6460, -13014) 219 m up
+    most questions: t 80.35 CLIMB>CROSSWIND 9.71 ms, 8682 world questions, 8280 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-6460, -13014) 219 m up
+      slow t 80.35 CLIMB>CROSSWIND 9.71 ms, 8682 world questions, 8280 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-6460, -13014) 219 m up
+      slow t 21.88 CLIMB 1.06 ms, 501 world questions, 757 trunks walked [terrainH 252, waterH 126, canopyH 123, canopyAt 0, near 0] at (-5096, -13368) 15 m up
+      slow t 56.73 CLIMB 0.73 ms, 39 world questions, 0 trunks walked at (-5894, -13161) 119 m up
+      slow t 160.4 FINAL 0.68 ms, 23 world questions, 0 trunks walked at (-6503, -13005) 162 m up
+      slow t 40.62 CLIMB 0.67 ms, 39 world questions, 0 trunks walked at (-5512, -13260) 67 m up
+      slow t 136.78 BASE 0.64 ms, 25 world questions, 0 trunks walked at (-6852, -13106) 194 m up
+      slow t 36.23 CLIMB 0.63 ms, 39 world questions, 0 trunks walked at (-5414, -13286) 51 m up
+      slow t 0 DEPART>HOLD 0.61 ms, 9 world questions, 0 trunks walked at (-4815, -13441) 1 m up
+      slow t 159.7 FINAL 0.61 ms, 23 world questions, 0 trunks walked at (-6515, -13001) 164 m up
+      slow t 161.22 FINAL 0.61 ms, 23 world questions, 0 trunks walked at (-6488, -13009) 160 m up
+      slow t 130.37 BASE 0.59 ms, 25 world questions, 0 trunks walked at (-6909, -13230) 197 m up
+      slow t 68.43 CLIMB 0.59 ms, 39 world questions, 0 trunks walked at (-6175, -13088) 153 m up
+      slow t 140.77 FINAL 0.59 ms, 23 world questions, 0 trunks walked at (-6830, -13024) 189 m up
+      slow t 159.82 FINAL 0.57 ms, 23 world questions, 0 trunks walked at (-6513, -13002) 163 m up
+      slow t 157.72 FINAL 0.57 ms, 23 world questions, 0 trunks walked at (-6550, -12990) 168 m up
+      phase t 0 DEPART>HOLD 0.61 ms, 9 world questions, 0 trunks walked at (-4815, -13441) 1 m up
+      phase t 2.02 HOLD>ROLL 0.25 ms, 13 world questions, 0 trunks walked at (-4815, -13441) 1 m up
+      phase t 12.07 ROLL>LIFTOFF 0.16 ms, 12 world questions, 0 trunks walked at (-4903, -13418) 1 m up
+      phase t 21.87 LIFTOFF>CLIMB 0.13 ms, 9 world questions, 0 trunks walked at (-5095, -13368) 15 m up
+      phase t 80.35 CLIMB>CROSSWIND 9.71 ms, 8682 world questions, 8280 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-6460, -13014) 219 m up
+      phase t 102.6 CROSSWIND>DOWNWIND 0.13 ms, 69 world questions, 0 trunks walked at (-6755, -13351) 254 m up
+      phase t 107.4 DOWNWIND>BASE 0.07 ms, 25 world questions, 0 trunks walked at (-6790, -13450) 249 m up
+      phase t 139.95 BASE>FINAL 0.13 ms, 25 world questions, 0 trunks walked at (-6835, -13041) 190 m up
+      phase t 221.48 FINAL>FLARE 0.56 ms, 103 world questions, 0 trunks walked at (-5405, -13288) 8 m up
+      phase t 226.87 FLARE>ROLLOUT 0.25 ms, 11 world questions, 0 trunks walked at (-5317, -13311) 1 m up
+      phase t 243.48 ROLLOUT>STOPPED 0.35 ms, 12 world questions, 0 trunks walked at (-5219, -13336) 1 m up
+    most trunks walked: t 80.35 CLIMB>CROSSWIND 9.71 ms, 8682 world questions, 8280 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-6460, -13014) 219 m up
+  ok   Cub w14 circuit from the line-up: A. no pilot step over 40 ms (9.7 ms, machine median 0.080 ms)
+  ok   Cub w14 circuit from the line-up: B1. no pilot step asks the world over 25000 questions (8682)
+  ok   Cub w14 circuit from the line-up: B2. no pilot step walks over 30000 drawn trunks (8280)
+  ok   Cub w14 circuit from the line-up: C. the flight reaches the air (first CLIMB off the ground: t 21.9 s)
+  Cub HOME circuit: 29978 steps, track 281bdddb, median 0.075 ms, drawn trees at the end 127 sets / 602458 trunks (--fill=60000 a km2), end STOPPED (completed)
+    first air t 116.0 s, air steps 23020
+    said t 116 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+    slowest: t 0 DEPART>TAXI 7.15 ms, 7101 world questions, 22075 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+    most questions: t 0 DEPART>TAXI 7.15 ms, 7101 world questions, 22075 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+      slow t 0 DEPART>TAXI 7.15 ms, 7101 world questions, 22075 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+      slow t 174.93 CLIMB>CROSSWIND 2.15 ms, 1771 world questions, 96 trunks walked [terrainH 777, waterH 710, canopyH 284, canopyAt 0, near 0] at (1175, 1504) 201 m up
+      slow t 217.37 DOWNWIND 1.43 ms, 25 world questions, 0 trunks walked at (1400, 962) 314 m up
+      slow t 115.98 CLIMB 0.93 ms, 501 world questions, 2216 trunks walked [terrainH 252, waterH 126, canopyH 123, canopyAt 0, near 0] at (100, 569) 15 m up
+      slow t 497.93 ROLLOUT 0.86 ms, 12 world questions, 0 trunks walked at (-689, -117) 1 m up
+      slow t 205.92 DOWNWIND 0.83 ms, 25 world questions, 0 trunks walked at (1591, 1141) 294 m up
+      slow t 196.67 CROSSWIND 0.81 ms, 69 world questions, 0 trunks walked at (1579, 1339) 267 m up
+      slow t 460.1 FINAL 0.81 ms, 23 world questions, 0 trunks walked at (-1049, -429) 35 m up
+      slow t 120.22 CLIMB 0.81 ms, 39 world questions, 0 trunks walked at (169, 629) 27 m up
+      slow t 54.38 TAXI 0.79 ms, 9 world questions, 0 trunks walked at (-141, 363) 1 m up
+      slow t 350.45 DOWNWIND 0.78 ms, 25 world questions, 0 trunks walked at (-1068, -1184) 220 m up
+      slow t 364.38 DOWNWIND 0.77 ms, 25 world questions, 0 trunks walked at (-1325, -1407) 197 m up
+      slow t 134.98 CLIMB 0.76 ms, 39 world questions, 0 trunks walked at (430, 856) 68 m up
+      slow t 126.52 CLIMB 0.74 ms, 39 world questions, 0 trunks walked at (276, 723) 38 m up
+      slow t 118.57 CLIMB 0.74 ms, 9 world questions, 0 trunks walked at (143, 606) 22 m up
+      phase t 0 DEPART>TAXI 7.15 ms, 7101 world questions, 22075 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+      phase t 94.27 TAXI>STOP 0.08 ms, 9 world questions, 0 trunks walked at (-112, 385) 1 m up
+      phase t 94.68 STOP>HOLD 0.06 ms, 9 world questions, 0 trunks walked at (-112, 386) 1 m up
+      phase t 96.7 HOLD>ROLL 0.20 ms, 13 world questions, 0 trunks walked at (-112, 386) 1 m up
+      phase t 107.02 ROLL>LIFTOFF 0.12 ms, 12 world questions, 0 trunks walked at (-37, 450) 1 m up
+      phase t 115.97 LIFTOFF>CLIMB 0.08 ms, 9 world questions, 0 trunks walked at (100, 569) 15 m up
+      phase t 174.93 CLIMB>CROSSWIND 2.15 ms, 1771 world questions, 96 trunks walked [terrainH 777, waterH 710, canopyH 284, canopyAt 0, near 0] at (1175, 1504) 201 m up
+      phase t 197.1 CROSSWIND>DOWNWIND 0.10 ms, 69 world questions, 0 trunks walked at (1584, 1331) 268 m up
+      phase t 370.33 DOWNWIND>BASE 0.08 ms, 25 world questions, 0 trunks walked at (-1436, -1503) 187 m up
+      phase t 394.25 BASE>FINAL 0.07 ms, 25 world questions, 0 trunks walked at (-1837, -1281) 158 m up
+      phase t 474.82 FINAL>FLARE 0.29 ms, 129 world questions, 0 trunks walked at (-842, -249) 8 m up
+      phase t 480.62 FLARE>ROLLOUT 0.16 ms, 11 world questions, 0 trunks walked at (-769, -185) 1 m up
+      phase t 499.62 ROLLOUT>STOPPED 0.23 ms, 12 world questions, 0 trunks walked at (-688, -116) 1 m up
+    most trunks walked: t 0 DEPART>TAXI 7.15 ms, 7101 world questions, 22075 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  ok   Cub HOME circuit: A. no pilot step over 40 ms (7.1 ms, machine median 0.075 ms)
+  ok   Cub HOME circuit: B1. no pilot step asks the world over 25000 questions (7101)
+  ok   Cub HOME circuit: B2. no pilot step walks over 30000 drawn trunks (22075)
+  ok   Cub HOME circuit: C. the flight reaches the air (first CLIMB off the ground: t 116.0 s)
+(729 s)
+GATE PILOTSTEP: PASS
