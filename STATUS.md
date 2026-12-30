@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T22:16:50Z (UTC)
+- updated: 2026-12-30T23:03:51Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: final2-pn-B. savecyc-1 shard 4 of 6 on hold.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- final2-pn-B (from * A0 REDS, HALF B, due 07:00Z): claude/ci-input-b5-final2 = cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5, fresh worktree, NO build, the 3-hour copy, NODE_OPTIONS 13000 MB, each alone: 26 gates (wall time + peak RSS beside each) -> claude/ci-results-final2-pn-B, a push after every gate. HELD (HELD.txt): ROLLANIM (timed: hrtime 'us < 200', line 655), FLOATDUP (starts headless Chrome, line 57).
+- final2-pn-B (from * A0 REDS, HALF B, due 07:00Z): claude/ci-input-b5-final2 = cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5, fresh worktree, NO build, the 3-hour copy, NODE_OPTIONS 13000 MB, each alone: 26 gates (wall time + peak RSS beside each) -> claude/ci-results-final2-pn-B, a push after every gate. Started 22:17:49Z; 23:04Z: PARKED PAVEXACT PBLUR PHONEFX PHONETRIP POSEHIDDEN PASS (6 of 26). HELD (HELD.txt): ROLLANIM (timed: hrtime 'us < 200', line 655), FLOATDUP (starts headless Chrome, line 57).
 
 ## Queue (in order)
 - (empty)
