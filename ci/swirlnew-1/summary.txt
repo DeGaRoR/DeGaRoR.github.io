@@ -21,3 +21,5 @@ swirlnew-1 (WORKER-5) - ref claude/ready/swirlnew-1 = d66dfa1eb92e730fd71926013a
       INFO   Spitfire hands-off 5 s from the brakes: 55.9 -> 53.7 deg left; fin shares 1.00 1.00
       INFO   DC-3 hands-off: -0.16 -> -0.16 deg (wing engines: the fin flies in no wash)
       GATE ENGTORQUE: PASS
+20:28:51 step 5 selftest exit 0, wall 140 s: caught 13 of 13 selftest rows
+      GATE ENGTORQUE: PASS
