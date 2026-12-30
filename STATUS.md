@@ -1,13 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T02:37:02Z (UTC)
+- updated: 2026-12-30T02:53:44Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c30tv-W8 line 6 (CLOUD) running since 02:32Z; then stepcost-5 cuts in (A0), then c30tv from line 7
-- last progress: 02:37Z: stepcost-5 accepted (runs after c30tv line 6; PILOTSTEP's GATE line = SKIPPED-TIMING, the shares are reported)
-- queue: 1. c30tv-W8 (from * A0 REDS) [line 6 CLOUD running]: lines 1-5 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL); its runner is held, so it PAUSES after line 6 for stepcost-5, then resumes with START=7 in its own tree (same OUT)
-2. stepcost-5 (from * A0 REDS: Pilot, BRUTUS-5 row 6b, WS-858): claude/pilot-stepcost-5-job c71e33d63, fresh tree, bash ci/stepcost-5/run.sh exactly as committed (~40 min); out claude/ci-results-stepcost-5 (ci/stepcost-5-out/), pushed after each step. NOT REFUSED: the profile shares are run; GATE PILOTSTEP's own verdict compares wall-clock ms with STEP_MS, so W8 reads its GATE lines as SKIPPED-TIMING
+- running job: - stepcost-5 RUNNING since 02:51Z (CHECK, BUILD 0 done; PROF 0 and PROF 20000 next); c30tv-W8 paused after line 6, resumes at line 7 after it
+- last progress: 02:53Z: c30tv PAUSED after line 6 (CLOUD PASS); stepcost-5 STARTED 02:51Z
+- queue: 1. c30tv-W8 (from * A0 REDS): lines 1-6 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS); PAUSED after line 6 at 02:51Z; resumes with START=7 after stepcost-5
+2. stepcost-5 [RUNNING since 02:51Z] (from * A0 REDS: Pilot, BRUTUS-5 row 6b, WS-858): claude/pilot-stepcost-5-job c71e33d63, fresh tree, bash ci/stepcost-5/run.sh exactly as committed (~40 min); out claude/ci-results-stepcost-5 (ci/stepcost-5-out/), pushed after each step. NOT REFUSED: the profile shares are run; GATE PILOTSTEP's own verdict compares wall-clock ms with STEP_MS, so W8 reads its GATE lines as SKIPPED-TIMING
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
