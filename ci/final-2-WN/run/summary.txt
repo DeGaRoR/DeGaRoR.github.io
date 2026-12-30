@@ -2,3 +2,4 @@ final-2-WN readers HEAD da78e1c307345784934b4c22e4148cd2ed1f371d start 2026-12-3
 CHECK exit 0
 BUILD exit 0
 COMMITHYGIENE  GATE COMMITHYGIENE: PASS  | exit 0, wall 4 s
+ATMO  GATE ATMO: PASS  | exit 0, wall 2 s
