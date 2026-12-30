@@ -85,7 +85,7 @@ function diff(f1, f2) {
   log('B paused, frames drawn in 1 s: ' + await E("(async()=>{ const R=FLIGHT_PROBE.renderer(), f0=R.info.render.frame; await new Promise(z=>setTimeout(z,1000)); return R.info.render.frame - f0; })()"));
   const shots = [];
   for (const [k, c] of [['a0', 0], ['b0', 0], ['c2', 2], ['d0', 0], ['e2', 2]]) {
-    await E(`(SHEYES(${c}), window.SHADOW_RATE.every = 1, 1)`);
+    await E(`(SHEYES(${c}), window.SHADOW_RATE.every = 1, window.SHADOW_RATE.move && window.SHADOW_RATE.move(false), 1)`);   // (TV3 30 Dec: SHMOVE on by default - these stills want the map every frame, as before)
     await sleep(1200);
     const f = path.join(OUT, 'far_' + k + '.png');
     await get('/shot?f=' + encodeURIComponent(f));
