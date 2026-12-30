@@ -1,1 +1,1 @@
-RUNNING w8663-WT (started 10:27:00): claude/ci/w8663-1 1d1955671, bash ci/w8663/run.sh T "/workspace/wt-job-w8663-WT/out-w8663-T" as written from the repo root, list ci/w8663/w8663-WT.txt as committed, alone; out-w8663-T/ pushed in place after every list line
+=== CMD exit=0 2026-12-30T10:34:49Z
