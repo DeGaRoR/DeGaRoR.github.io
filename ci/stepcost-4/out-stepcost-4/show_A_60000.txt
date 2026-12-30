@@ -1,0 +1,82 @@
+  Cub HOME > w7, then w6: 54000 steps, track 780dbb4f, median 0.103 ms, drawn trees at the end 124 sets / 817227 trunks (--fill=60000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+    first air t 116.0 s, air steps 47042
+    said t 116 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+    said t 176 new-destination: the destination is now Old Community Runway - re-planning the arrival from here
+    slowest: t 174.93 CLIMB>ENROUTE 35.51 ms, 20067 world questions, VPROFILE.plan x1 19.9 ms at (1174, 1504) 201 m up
+    most questions: t 174.93 CLIMB>ENROUTE 35.51 ms, 20067 world questions, VPROFILE.plan x1 19.9 ms at (1174, 1504) 201 m up
+      slow t 174.93 CLIMB>ENROUTE 35.51 ms, 20067 world questions, VPROFILE.plan x1 19.9 ms at (1174, 1504) 201 m up
+      slow t 0 DEPART>TAXI 33.33 ms, 7101 world questions at (-152, 618) 1 m up
+      slow t 175.97 ENROUTE 22.47 ms, 19474 world questions, VPROFILE.plan x1 11.4 ms at (1194, 1520) 205 m up
+      slow t 0.12 TAXI 2.14 ms, 9 world questions at (-152, 618) 1 m up
+      slow t 328.12 ENROUTE 1.85 ms, 69 world questions at (285, -2472) 605 m up
+      slow t 115.98 CLIMB 1.72 ms, 501 world questions at (100, 569) 15 m up
+      slow t 174.95 ENROUTE 1.66 ms, 203 world questions at (1175, 1504) 201 m up
+      slow t 328.95 ENROUTE 1.54 ms, 69 world questions at (278, -2495) 608 m up
+      slow t 175.78 ENROUTE 1.19 ms, 203 world questions at (1190, 1517) 204 m up
+      slow t 308.63 ENROUTE 1.15 ms, 189 world questions at (436, -1921) 541 m up
+      slow t 107.03 LIFTOFF 1.15 ms, 19 world questions at (-37, 450) 1 m up
+      slow t 261.8 ENROUTE 1.10 ms, 189 world questions at (804, -586) 410 m up
+      slow t 181.12 ENROUTE 1.10 ms, 203 world questions at (1309, 1560) 222 m up
+      slow t 328.05 ENROUTE 1.09 ms, 69 world questions at (285, -2470) 604 m up
+      slow t 178.62 ENROUTE 1.04 ms, 203 world questions at (1250, 1552) 212 m up
+      phase t 0 DEPART>TAXI 33.33 ms, 7101 world questions at (-152, 618) 1 m up
+      phase t 94.27 TAXI>STOP 0.08 ms, 9 world questions at (-112, 385) 1 m up
+      phase t 94.68 STOP>HOLD 0.09 ms, 9 world questions at (-112, 386) 1 m up
+      phase t 96.7 HOLD>ROLL 0.21 ms, 13 world questions at (-112, 386) 1 m up
+      phase t 107.02 ROLL>LIFTOFF 0.19 ms, 12 world questions at (-37, 450) 1 m up
+      phase t 115.97 LIFTOFF>CLIMB 0.14 ms, 9 world questions at (100, 569) 15 m up
+      phase t 174.93 CLIMB>ENROUTE 35.51 ms, 20067 world questions, VPROFILE.plan x1 19.9 ms at (1174, 1504) 201 m up
+  FAIL Cub HOME > w7, then w6: A. no pilot step over 5 ms (35.5 ms, machine median 0.103 ms)
+  FAIL Cub HOME > w7, then w6: B. no pilot step asks the world over 2000 questions (20067)
+  ok   Cub HOME > w7, then w6: C. the flight reaches the air (first CLIMB off the ground: t 116.0 s)
+  Cub w14 circuit: 5 steps, track d89dcdc0, median 0.151 ms, drawn trees at the end 101 sets / 617015 trunks (--fill=60000 a km2), end TAXI
+    first air NEVER, air steps 0
+    slowest: t 0 DEPART>TAXI 8.98 ms, 7101 world questions at (-4804, -13487) 1 m up
+    most questions: t 0 DEPART>TAXI 8.98 ms, 7101 world questions at (-4804, -13487) 1 m up
+      slow t 0 DEPART>TAXI 8.98 ms, 7101 world questions at (-4804, -13487) 1 m up
+      slow t 0.02 TAXI 0.35 ms, 9 world questions at (-4804, -13487) 1 m up
+      slow t 0.05 TAXI 0.15 ms, 9 world questions at (-4804, -13487) 1 m up
+      slow t 0.03 TAXI 0.13 ms, 9 world questions at (-4804, -13487) 1 m up
+      slow t 0.07 TAXI 0.12 ms, 9 world questions at (-4804, -13487) 1 m up
+      phase t 0 DEPART>TAXI 8.98 ms, 7101 world questions at (-4804, -13487) 1 m up
+  FAIL Cub w14 circuit: A. no pilot step over 5 ms (9.0 ms, machine median 0.151 ms)
+  FAIL Cub w14 circuit: B. no pilot step asks the world over 2000 questions (7101)
+  FAIL Cub w14 circuit: C. the flight reaches the air (first CLIMB off the ground: never, end TAXI)
+  Cub HOME circuit: 29977 steps, track 7c1493bc, median 0.076 ms, drawn trees at the end 127 sets / 858757 trunks (--fill=60000 a km2), end STOPPED (completed)
+    first air t 116.0 s, air steps 23019
+    said t 116 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+    slowest: t 0 DEPART>TAXI 13.06 ms, 7101 world questions at (-152, 618) 1 m up
+    most questions: t 0 DEPART>TAXI 13.06 ms, 7101 world questions at (-152, 618) 1 m up
+      slow t 0 DEPART>TAXI 13.06 ms, 7101 world questions at (-152, 618) 1 m up
+      slow t 174.93 CLIMB>CROSSWIND 4.07 ms, 1771 world questions at (1174, 1504) 201 m up
+      slow t 115.98 CLIMB 1.07 ms, 501 world questions at (100, 569) 15 m up
+      slow t 278.57 DOWNWIND 1.03 ms, 25 world questions at (254, -34) 310 m up
+      slow t 161.67 CLIMB 0.96 ms, 39 world questions at (926, 1288) 154 m up
+      slow t 264.3 DOWNWIND 0.95 ms, 25 world questions at (521, 197) 309 m up
+      slow t 132.08 CLIMB 0.90 ms, 39 world questions at (378, 812) 58 m up
+      slow t 167.28 CLIMB 0.84 ms, 39 world questions at (1031, 1379) 172 m up
+      slow t 173.12 CLIMB 0.84 ms, 39 world questions at (1140, 1474) 195 m up
+      slow t 140.53 CLIMB 0.79 ms, 39 world questions at (531, 944) 83 m up
+      slow t 269.75 DOWNWIND 0.78 ms, 25 world questions at (419, 109) 308 m up
+      slow t 153.53 CLIMB 0.75 ms, 39 world questions at (774, 1156) 128 m up
+      slow t 142.47 CLIMB 0.74 ms, 39 world questions at (567, 976) 89 m up
+      slow t 268.32 DOWNWIND 0.74 ms, 25 world questions at (446, 132) 309 m up
+      slow t 424.58 FINAL 0.74 ms, 23 world questions at (-1546, -861) 102 m up
+      phase t 0 DEPART>TAXI 13.06 ms, 7101 world questions at (-152, 618) 1 m up
+      phase t 94.27 TAXI>STOP 0.07 ms, 9 world questions at (-112, 385) 1 m up
+      phase t 94.68 STOP>HOLD 0.05 ms, 9 world questions at (-112, 386) 1 m up
+      phase t 96.7 HOLD>ROLL 0.23 ms, 13 world questions at (-112, 386) 1 m up
+      phase t 107.02 ROLL>LIFTOFF 0.10 ms, 12 world questions at (-37, 450) 1 m up
+      phase t 115.97 LIFTOFF>CLIMB 0.11 ms, 9 world questions at (100, 569) 15 m up
+      phase t 174.93 CLIMB>CROSSWIND 4.07 ms, 1771 world questions at (1174, 1504) 201 m up
+      phase t 197.1 CROSSWIND>DOWNWIND 0.11 ms, 69 world questions at (1584, 1331) 268 m up
+      phase t 370.32 DOWNWIND>BASE 0.08 ms, 25 world questions at (-1435, -1503) 187 m up
+      phase t 394.25 BASE>FINAL 0.14 ms, 25 world questions at (-1838, -1281) 158 m up
+      phase t 474.8 FINAL>FLARE 0.51 ms, 129 world questions at (-842, -249) 8 m up
+      phase t 480.6 FLARE>ROLLOUT 0.28 ms, 11 world questions at (-769, -186) 1 m up
+      phase t 499.6 ROLLOUT>STOPPED 0.48 ms, 12 world questions at (-689, -116) 1 m up
+  FAIL Cub HOME circuit: A. no pilot step over 5 ms (13.1 ms, machine median 0.076 ms)
+  FAIL Cub HOME circuit: B. no pilot step asks the world over 2000 questions (7101)
+  ok   Cub HOME circuit: C. the flight reaches the air (first CLIMB off the ground: t 116.0 s)
+(575 s)
+GATE PILOTSTEP: FAIL (7)
