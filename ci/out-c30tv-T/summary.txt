@@ -39,3 +39,4 @@ HYDRODYN PASS       1 PASS;
 DRIVE-TRIP PASS       1 PASS;
 SOILWET PASS       1 PASS;
 REDS C30TV W T DONE 01:57:44: PASS 5 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
