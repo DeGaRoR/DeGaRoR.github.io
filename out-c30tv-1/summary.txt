@@ -93,3 +93,40 @@ GROUNDBOX PASS     0.3 s
 LIFE      PASS     0.2 s
 CONTRACTS PASS    28.8 s
 == line 16 start 04:30:41: for n in 109; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 16 exit 0 04:35:20
+## DERIVED list:109
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30tv-W1, 04:35:20)
+TABBACK PASS       1 PASS;
+PAGEPIN PASS       1 PASS;
+TREESHEETS PASS       1 PASS;
+SOFTGPU PASS       1 PASS;
+PAGERIG PASS       1 PASS;
+SPLAT PASS       1 PASS;
+GLLOSS PASS       1 PASS;
+RADIALDIV PASS       1 PASS;
+DMGOCCUPANT PASS       1 PASS;
+DMGFLOATTO PASS       1 PASS;
+DMGMEMBERS PASS       1 PASS;
+GAUGECULL PASS       2 PASS;
+WALKSKIP PASS       2 PASS;
+ACCEPT PASS       1 PASS;
+WS087 PASS       1 PASS;
+SPECFIX PASS       1 PASS;
+GEARFALL PASS       2 PASS;
+ENGTORQUE PASS       1 PASS;
+KITHOST PASS       1 PASS;
+DRAG PASS       2 PASS;
+QSCUT PASS       1 PASS;
+SHMOVE PASS       1 PASS;
+WATER PASS       1 PASS;
+CONTRACTS PASS       1 PASS;
+ATMOS PASS       1 PASS;
+REF PASS       1 PASS;
+SCENEDETAIL PASS       1 PASS;
+GROUNDBOX PASS       1 PASS;
+LIFE PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:109 PASS
+REDS C30TV W 1 DONE 04:35:21: PASS 29 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
