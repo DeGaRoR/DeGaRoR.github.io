@@ -3,3 +3,7 @@
 -- WORKER-2: a pass stopped at line 7's start 01:57:46 for A0's keyh-W1 + mirw-W1 insert (line 6 was the last one finished); line 7 reruns whole on resume
 -- WORKER-2: a pass stopped at line 9's start 02:54:34 for A0's w860-W2 insert (line 8 was the last one finished); line 9 reruns whole on resume
 -- WORKER-2: line 9 cut mid-run 04:51:05 for A0's tv3s4-WN insert (NO VERDICT, cut); line 8 was the last one finished; line 9 reruns whole on resume
+-- WORKER-2 reading, line 9 (the --jobs=2 bundle, 05:47-06:19, rerun whole after the 04:51 cut): 11 GATE lines - LINEUP FAIL (1), TRAILER FAIL,
+   PASS: ONEWAYLAND LIGHTWING TREEHIT BOATLAB LIVERYSET VILLAGE AFB0220 PHYSPAGES HYDROTRIM.
+   TERRAINMATCH: NO VERDICT (THROW, no GATE line; run_gates' table says FAIL 13.8 s): "ReferenceError: o is not defined at nearRunway
+   (eval in tools/ground_drawn.js:77)" called from terrain_match.js:35 - the eval'd nearRunway source uses o.game / o.editing out of scope.

@@ -1,0 +1,322 @@
+[run_gates] 0/12 jobs done · running HUB 30 s, CARDFUZZ 30 s
+[run_gates] 1/12 jobs done · running CARDFUZZ 60 s, PANELRULES 22 s
+[run_gates] 2/12 jobs done · running PANELRULES 52 s, BIPLANE 11 s
+[run_gates] 2/12 jobs done · running PANELRULES 82 s, BIPLANE 41 s
+[run_gates] 2/12 jobs done · running PANELRULES 112 s, BIPLANE 71 s
+[run_gates] 4/12 jobs done · running MOUNT 24 s, WEIGHT 20 s
+[run_gates] 4/12 jobs done · running MOUNT 54 s, WEIGHT 50 s
+[run_gates] 7/12 jobs done · running PILOTCANFLY 22 s, LAWN 14 s
+[run_gates] 7/12 jobs done · running PILOTCANFLY 52 s, LAWN 44 s
+=== PILOTCANFLY ===
+THE SAME JUDGE (the expert vs makePilot departFrom, 4 builds x 18 strips)
+  72 pairs
+THE GEAR
+THE ROW (CONTRACT_FIELDS vs the aerodrome record)
+  396 answers
+THE TECHNIQUE (every PILOT_PROFILES person + the roster as signed on)
+THE WIND
+THE BOUNDARY
+THE WORDS + PURE
+THE TABLE (what each would refuse, strips under 700 m; - = flies it)
+  pilot / build                   w3  mn_strip  nv_strip    tw_ski        w5        w6        w4        w8        w1  mt_strip       w11       w12       w13       w16       w17       w18       w23       w24
+  expert / cub                     -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  expert / jodel                   -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  expert / c172                    -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  expert / c172w                   -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  student / cub                    -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -         -
+  student / jodel                  -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -technique 273
+  student / c172                   -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -technique 378
+  student / c172w                  -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -technique 347
+  roster:brian / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:brian / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:brian / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:brian / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  roster:bryce / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:bryce / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:bryce / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:bryce / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  roster:remy / cub                -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -         -
+  roster:remy / jodel              -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -technique 273
+  roster:remy / c172               -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -technique 378
+  roster:remy / c172w              -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -technique 347
+  roster:megan / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
+  roster:megan / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -         -
+  roster:megan / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -         -
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (43.8 s)
+GATE PILOTCANFLY: PASS
+=== HUB ===
+A. THE SPEC
+  ok   A the row writes fuselage.rodHub on a rod (true); none without it
+  ok   A gone on a loft, on twin booms, and when off
+B. THE FRAME
+  ok   B the rod's cluster holds the root bay's 16 spar and cap nodes, its root ring tied to each, nothing degenerate
+  ok   B the socket weighs 1.32 kg (~1.2: the ties weightless)
+  ok   B without the row the rod's cluster is its own (22 nodes)
+C. THE LOAD PATH
+  ok   C the tail post held off the wing alone drops 10 mm with the socket (124 mm through the pod)
+D. THE DRAWING
+  ok   D the rod carried through the wing (rodHubSocket) under its hump with the row, none without
+GATE HUB: PASS
+=== WEIGHT ===
+| card | empty ours / real | band | seats / fuel L | design gross | gauge fus/wing/tail/gear | gear % W0 | structure % empty |
+| cub        | 356 / 345 (3 %) | +-15 % | 2 / 45 | 558 | 1.00/1.01/1.01/1.01 | 4.9 | 52 |
+  ok     cub: empty 356 kg within 15 % of 345 (J-3C-65: 308-345 published; 345 with the 65 hp)
+  ok     cub: the gear is 2-9 % of the design gross
+  ok     cub: the structure is 40-72 % of the empty weight
+  ok     cub: every gauge inside GEN_GAUGE's clamp
+  ok     cub: the design gross carries a load over the empty weight
+| pietenpol  | 343 / 280 (22 %) | +-25 % | 2 / 60 | 566 | 0.96/1.01/1.01/0.90 | 4.2 | 50 |
+  ok     pietenpol: empty 343 kg within 25 % of 280 (Air Camper (A-65): 250-300 by builder)
+  ok     pietenpol: the gear is 2-9 % of the design gross
+  ok     pietenpol: the structure is 40-72 % of the empty weight
+  ok     pietenpol: every gauge inside GEN_GAUGE's clamp
+  ok     pietenpol: the design gross carries a load over the empty weight
+| jodel      | 337 / 360 (-6 %) | +-15 % | 2 / 22 | 523 | 0.94/0.98/0.98/0.85 | 4.8 | 53 |
+  ok     jodel: empty 337 kg within 15 % of 360 (D.119: 360)
+  ok     jodel: the gear is 2-9 % of the design gross
+  ok     jodel: the structure is 40-72 % of the empty weight
+  ok     jodel: every gauge inside GEN_GAUGE's clamp
+  ok     jodel: the design gross carries a load over the empty weight
+| c172       | 644 / 736 (-12 %) | +-15 % | 4 / 212 | 1157 | 1.01/1.02/1.02/1.03 | 3.7 | 53 |
+  ok     c172: empty 644 kg within 15 % of 736 (172R: 736 (1620 lb) standard empty)
+  ok     c172: the gear is 2-9 % of the design gross
+  ok     c172: the structure is 40-72 % of the empty weight
+  ok     c172: every gauge inside GEN_GAUGE's clamp
+  ok     c172: the design gross carries a load over the empty weight
+| rv         | 456 / 500 (-9 %) | +-15 % | 2 / 159 | 750 | 0.89/0.83/0.85/0.74 | 4.5 | 48 |
+  ok     rv: empty 456 kg within 15 % of 500 (RV-7 (IO-360, fixed pitch): 490-510)
+  ok     rv: the gear is 2-9 % of the design gross
+  ok     rv: the structure is 40-72 % of the empty weight
+  ok     rv: every gauge inside GEN_GAUGE's clamp
+  ok     rv: the design gross carries a load over the empty weight
+| savannah   | 347 / 300 (16 %) | +-35 % | 2 / 68 | 566 | 0.82/0.72/0.76/0.60 | 4.3 | 59 |
+  ok     savannah: empty 347 kg within 35 % of 300 (Savannah S (912): 295-305)
+  ok     savannah: the gear is 2-9 % of the design gross
+  ok     savannah: the structure is 40-72 % of the empty weight
+  ok     savannah: every gauge inside GEN_GAUGE's clamp
+  ok     savannah: the design gross carries a load over the empty weight
+| tigermoth  | 555 / 506 (10 %) | +-20 % | 2 / 87 | 797 | 1.06/1.20/1.16/1.17 | 4.1 | 55 |
+  ok     tigermoth: empty 555 kg within 20 % of 506 (DH.82A: 506)
+  ok     tigermoth: the gear is 2-9 % of the design gross
+  ok     tigermoth: the structure is 40-72 % of the empty weight
+  ok     tigermoth: every gauge inside GEN_GAUGE's clamp
+  ok     tigermoth: the design gross carries a load over the empty weight
+| stearman   | 881 / 878 (0 %) | +-15 % | 2 / 174 | 1206 | 1.27/1.47/1.38/1.80 | 4.4 | 58 |
+  ok     stearman: empty 881 kg within 15 % of 878 (PT-17 (W-670): 878)
+  ok     stearman: the gear is 2-9 % of the design gross
+  ok     stearman: the structure is 40-72 % of the empty weight
+  ok     stearman: every gauge inside GEN_GAUGE's clamp
+  ok     stearman: the design gross carries a load over the empty weight
+| beaver     | 1123 / 1361 (-18 %) | +-30 % | 8 / 360 | 2062 | 1.20/1.35/1.29/1.59 | 2.1 | 48 |
+  ok     beaver: empty 1123 kg within 30 % of 1361 (DHC-2 (R-985): 1361; wheels, no floats)
+  ok     beaver: the gear is 2-9 % of the design gross
+  ok     beaver: the structure is 40-72 % of the empty weight
+  ok     beaver: every gauge inside GEN_GAUGE's clamp
+  ok     beaver: the design gross carries a load over the empty weight
+| caravan    | 1184 / 2145 (-45 %) | +-50 % | 10 / 1257 | 2824 | 1.32/1.58/1.47/2.01 | 2.2 | 55 |
+  ok     caravan: empty 1184 kg within 50 % of 2145 (208 (PT6A-114A): 2145 typical equipped)
+  ok     caravan: the gear is 2-9 % of the design gross
+  ok     caravan: the structure is 40-72 % of the empty weight
+  ok     caravan: every gauge inside GEN_GAUGE's clamp
+  ok     caravan: the design gross carries a load over the empty weight
+| mw5        | 206 / 160 (28 %) | +-45 % | 1 / 20 | 300 | 0.83/0.74/0.78/0.63 | 6.8 | 62 |
+  ok     mw5: empty 206 kg within 45 % of 160 (MW5 Sorcerer (503): 160)
+  ok     mw5: the gear is 2-9 % of the design gross
+  ok     mw5: the structure is 40-72 % of the empty weight
+         JOIN mw5: prop: through the wing (42 of 288 points), through the body (14 points), through the rod boom (149 mm of blade past it)
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
+=== BIPLANE ===
+=== BIPLANE ===
+PARASOL: 89 nodes, 375 beams, cabane 12 members (8 drawn), root 0.500 m above the roof, zRoot 0.560
+  ok   cabane members join a root spar node to the body
+  ok   eight cabane struts drawn (N: post + diagonal per root)  (8)
+  ok   the root stands cabaneH above the roof
+  ok   the roots splay cabaneSplay outboard of the cabin side
+  ok   a parasol keeps its lift struts
+  ok   parasol framework is rigid  (261/261)
+ROOT LOAD at 1 g: cabane 328 N of 1214 N vertical at the root spar nodes (27 %)
+  ok   the drawn cabane carries the wing (>= 25 % of the root load)  (27 %)
+WIRE: rigged strain 5.00e-4 · shortened: wire 9.117e+0 vs beam 9.576e+0 vs none 9.117e+0 · lengthened: -9.633e+0 vs -9.633e+0
+  ok   a rigged wire stands in tension at rest  (5.00e-4)
+  ok   pre-strain shortens the rest length
+  ok   a slack wire pushes nothing (the ordinary member would)
+  ok   a taut wire pulls exactly as an ordinary member
+  ok   parasol static margin 5-40 %  (33.4 %)
+  ok   the parasol flies the circuit to a stop  (STOPPED at 350 s)
+BIPLANE: 155 nodes, 706 beams, planes 2, interplane 6 drawn, wires 8, stations 3.00/3.00, gap 1.60 m
+  ok   two planes built
+  ok   N interplane struts: six drawn members  (6)
+  ok   eight wires  (8)
+  ok   equal planes share the interplane station
+  ok   the lower plane sits its stagger aft
+  ok   both planes are the wired truss; the parasol is the upper
+  ok   no fuselage lift strut on a biplane
+  ok   the biplane framework is rigid  (459/459)
+  ok   every wire stands taut at 1 g  (8/8)
+  ok   the sesquiplane's lower station clamps inboard (the strut leans)  (3.62 vs 3.13)
+  ok   I-strut cantilever: four drawn posts, no wires, boxed planes  (4 / 0)
+  ok   the I-strut cantilever is rigid  (459/459)
+  ok   the truss pays its drag, the cleaner one less  (0.194 / 0.075)
+AUDIT: the pair rule, the second plane’s nudge, its surfaces at their own chord
+  ok   the two planes stand in two bands (genPlanePair over 16 pairs)  (8 coerced, 8 kept, 0 same-band)
+  ok   a parasol asked for over a high wing builds LOW under it (the extra-wing case)  (low · gap 1.20 m)
+  ok   the second plane’s place.dy moves ITS root (plane 0 untouched)  (-0.100 -> 0.200)
+AUDIT: plane 1 aileron chord 0.30 -> strip ail 1.150 (plane 0 1, ailTau 0.350)
+  ok   the second plane’s aileron chord reaches its strips (the chord law’s ratio; plane 0 at 1)  (1.150 vs 1.150)
+  ok   flaps on the lower plane only: a flap record, its strips flapped, plane 0’s not  (dCl0 0.95 · 1.00 / 0)
+  ok   a narrower lower flap flies a smaller fraction of plane 0’s record (the chord law)  (0.789 vs 0.789)
+KERNEL: horseshoe vs a 400 000-element Biot-Savart integral, Munk at 1e-9, the ground image
+  ok   kernel = Biot-Savart integral at [2,-0.3,0.4]
+  ok   kernel = Biot-Savart integral at [0,-1,0]
+  ok   kernel = Biot-Savart integral at [-1,0.5,0.2]
+  ok   Munk: the mutual sum is stagger-invariant to 1e-9  (-0.557390234 / -0.557390234)
+  ok   NEGATIVE: control points off the bound line break it
+  ok   the ground image is the mirrored horseshoe with reversed circulation
+SIGMA: G/b 0.114 model 0.535 Prandtl 0.628 · G/b 0.178 model 0.455 Prandtl 0.517 · G/b 0.246 model 0.390 Prandtl 0.427 · G/b 0.354 model 0.303 Prandtl 0.325
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.114  (0.535 vs 0.628)
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.178  (0.455 vs 0.517)
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.246  (0.390 vs 0.427)
+  ok   sigma within 0.75-1.05 of Prandtl at G/b 0.354  (0.303 vs 0.325)
+  ok   sigma falls with the gap (0.11 -> 0.18)
+  ok   sigma falls with the gap (0.18 -> 0.25)
+  ok   sigma falls with the gap (0.25 -> 0.35)
+STAGGER: upper share 0.480 / 0.521 / 0.559 at -0.4 / 0 / +0.4 m; drag 709.6 / 711.3 / 712.2 N
+  ok   Diehl: the forward plane carries more as the stagger grows
+  ok   Munk: the total drag at fixed alpha moves under 4 % with stagger
+  ok   Diehl: +2 deg decalage on the upper plane raises its share by > 0.03  (0.085)
+  ok   tail downwash slope in the window on the stock monoplane  (0.328)
+  ok   tail downwash slope in the window on the cantilever monoplane  (0.334)
+  ok   tail downwash slope in the window on the mid wing monoplane  (0.366)
+DOWNWASH d(eps)/d(alpha): stock 0.328 · cantilever 0.334 · mid wing 0.366 · biplane 0.542 (applied on the biplane, a readout on the others; constant 0.40)
+  ok   the biplane's tail sees more downwash than a monoplane's
+LOADING: stock tail slope elliptic 0.328 · uniform control 0.236 (G185 read 0.223 with uniform sources; classical far-field 2a/(pi AR) 0.41)
+  ok   the uniform control reproduces the G185 reading  (0.236)
+  ok   elliptic sources lift the tail slope 1.3x over uniform  (1.39)
+WEIGHTS: centre 1.234 · tip 0.262 of the strip circulation; sum(W dz) -75.893575 vs sum(Gam dz) -75.893575
+  ok   the weights conserve each plane circulation-length
+  ok   the weights are root-heavy and tip-light  (1.23 / 0.26)
+  ok   the probe's circulation converges (residual < 2 %)  (9.46e-3)
+  ok   every build flies the vortex model (the monoplane's constant retired, P5)
+PERF: buildGen stock 37 ms, biplane 84 ms
+  ok   a biplane builds in under 3x the stock (floored at 20 ms)  (2.25x)
+GATE BIPLANE: PASS
+=== LAWN ===
+GATE LAWN
+  ok   0 the default: the lawn ON, D (10 cm, 300 / m2 to 20 m: the user 17 Nov "d is best looking"), the tall band 40 cm  ({"on":true,"dens":300,"cutH":0.1,"reach":20,"tallH":0.4})
+  ok   1a the lawn plants grass_plates alone  ({"grass_plates":747464})
+  info the lawn's cells: 194 built, mean 3.2 ms, the slowest 15.9 ms (dens 300, cell 4 m, node)
+  ok   1b none on the wild meadow, none on the runway's kill past its 1 m ramp  (wild 0, kill 0)
+  ok   1c the pavement's edge: the last metre before the kill thins (bilinear, never the nearest node)  (10765 vs 33600 in the next metre)
+  ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
+  ok   2b the band's soft edge is thinner (cut 0.25-0.75)  (146.4 / m2)
+  ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
+  ok   4a with the lawn on, no reed tuft on the fully cut ground  (0)
+  ok   4b the wild meadow's tufts are the same point for point, lawn on or off  (78212 vs 78212)
+  ok   5 the lawn off: no tuft and no card on the cut ground by default; with mownK 0.1 the field's tufts are there, the wild meadow the same  (0 tufts, 0 cards; mownK 0.1: 4101 tufts)
+  ok   7 lawnAt: dens on the mown strip, 0 on the wild and the kill  ({"mown":300,"wild":0,"kill":0})
+  ok   3b the tall band beside a soft strip stays the field's tufts (tallCards 0: 40 cm cards read as dark blocks, 17 Nov)  (0 cards in the band, 37342 tufts)
+  ok   3b2 tallCards 1: cards at tallH (0.4 m) and no tuft there  (0.418)
+  ok   3c a grass strip's surface stands at stripH (0.06 m) with stripDens 1  (0.061)
+  ok   3d WS-119 a grass strip's running surface grows nothing by default (stripDens 0, lawn and field; the lawn on or off) - with stripDens 1 its cards as before  (0 plants on the surface by default, 604801 cards with stripDens 1)
+  ok   6 the tiers nest: every card a far tier keeps, the whole stream keeps  (623011 of 747464)
+  ok   9 no card in drawn water across the mown strip (the dry metres either side keep theirs)  (wet 0, dry 54000)
+  ok   8 off (the GRAPHICS row): no card  (0)
+  ok   10a auto: dense on ultra, off on every other preset (the user 8-9 Dec: an advanced option; ultra takes it)
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 9.42 ms (the near grass 2.15, the lawn 7.27))
+  ok   11b a second event of the crash adds its marks; nothing already standing is planted again  (160 more tufts cut)
+  ok   11c grass planted after the crash leaves the torn ground bare
+  ok   11d the reset gives back the same grass  (169538 and 747464)
+  ok   11e the page cuts the plants, the near grass and the lawn at a crash, and gives all three back on reset
+GATE LAWN: PASS
+=== CARDFUZZ ===
+GATE CARDFUZZ - 161 hostile files from the validated Cub
+  ok     THE CORE DOOR (cardRead): never throws, a refusal says why, an opened card builds with a finite mass and plain prototypes, Object.prototype clean [14 refused, 147 opened (16 with values reset)]
+  ok     THE GARAGE’S DOOR: no throw out of the import, a refused file leaves the autosave and the slots byte for byte, an opened one stands with a finite mass [14 refused, 147 opened]
+  ok     no opened file makes the record writer refuse the autosave (a non-finite value let past the door: the stand would hold a plane no reload brings back)
+  ok     A GENERATOR THAT THROWS on the file: the trial build refuses it with one message; the stand, the autosave and the slots untouched
+  info   63.4 s
+  info   the old door: 32 autosaves refused by the record writer (a non-finite value let in)
+  selftest the door without the card contract: red (ok) - 6 failures, e.g. rows cabin.canopy.wsCurve controls.flap.span fuselage.postGap fuselage.windRun engines.0.place.dy prop.spinner.dia = "abc": opened, the stand’s mass is NaN; rows cargo.kg controls.aileron.span fuselage.tailW fuselage.crownSide prop.blades wings.0.chord = [1,2]: opened, the stand’s plane throws (Cannot read properties of undefined (reading '0'))
+  selftest a throwing generator on the old door (no trial build): red (ok) - the stand now holds the file’s plane (the next autosave writes a plane that throws)
+GATE CARDFUZZ: PASS
+=== ZONES ===
+the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w6 (Old Community Runway) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w6 (Old Community Runway) has no stand: no park a plane taxis from)
+  selftest red   a spot of no known kind (1 zone a15: a spot is for car | plane, not "boat")
+  selftest red   a spot with a field it has no use for (1 zone a15: a spot has no field `car` (x, z, yaw, kind))
+  selftest red   a STANDLESS strip given a stand back (2 runway w7 is STANDLESS (the user's row of ten tyres (o147-o160), 4.4 m off the centr...))
+the editor round trip: placed a70 (moved, r 14 m, 2 spots), moved zc_w2 with its spot, deleted zc_xw_rough; shipped as 3 ops (del areas zc_xw_rough, set areas a70, set areas zc_w2)
+the built game: 88 zones (record 88; the composed record's own areas 0, the overlay's 258)
+
+GATE ZONES: PASS
+[run_gates] 9/12 jobs done · running ENERGY 29 s, WORLD 9 s
+[run_gates] 11/12 jobs done · running PLANEFICHE 10 s
+=== PLANEFICHE ===
+selftest: 65 of 65 caught
+GATE PLANEFICHE: PASS
+=== ENERGY ===
+4 bodies swept, 88 sections measured, 87777 litres of interior
+GATE ENERGY: PASS
+=== PANELRULES ===
+cub_2026-09-20_corrected: v1 12d/12s/0g lost []  v2 12d/12s/0g lost []
+  jodel_2026-09-20_corrected: v1 12d/12s/0g lost []  v2 12d/12s/0g lost [] two-seat
+  cessna172r_2026-11-08: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat
+  cessna_stol_2026-12-07: v1 10d/13s/2g lost []  v2 10d/13s/2g lost [] two-seat
+  cessna172r+navigator: v1 18d/13s/1g lost []  v2 18d/13s/1g lost [] two-seat
+  dc3_2026-10: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat wide
+  cessna172r+engine selector: v1 18d/14s/0g lost []  v2 18d/14s/0g lost [] two-seat
+  ran in 119.9 s
+GATE PANELRULES: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 2095 ms (2.10 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+=== MOUNT ===
+MOUNT — the engine stays on its bearer. Parked 10 s; sag = engine node vs
+the centroid of its anchors, live minus rest; root = the wing root station
+against the firewall ring (the G179 origin). Bounds: sag < 15 mm, quiet by 3 s, root < 15 mm, substeps <= 80.
+
+  stock nose             2 eng  sag    1.1 mm  ring peak    0.9 mm, quiet after 0.00 s  root   0.0 mm  substeps 76
+  stock pusher           2 eng  sag    0.2 mm  ring peak    0.6 mm, quiet after 0.00 s  root   0.0 mm  substeps 73
+  stock over the wing    2 eng  sag    0.9 mm  ring peak    0.3 mm, quiet after 0.00 s  root   0.1 mm  substeps 73
+  stock wing pair        2 eng  sag    1.3 mm  ring peak    1.5 mm, quiet after 0.00 s  root   0.1 mm  substeps 79
+  twin fixture (join)    2 eng  sag    6.4 mm  ring peak   20.2 mm, quiet after 1.50 s  root   0.1 mm  substeps 79
+  twin fixture (join)    power nose-over 1.45 x, cap 0.52  roll: tail agl max 0.24 m, throttle max 0.59, airborne (DOWNWIND at 90 s)
+  stock nose             power nose-over 0.00 x, cap 1.00  roll: tail agl max 0.23 m, throttle max 1.00, airborne (CLIMB at 60 s)
+
+GATE MOUNT: PASS
+
+──────── summary ────────
+PILOTCANFLY PASS    52.6 s
+HUB       PASS    38.1 s
+WEIGHT    PASS    52.3 s
+BIPLANE   PASS    76.6 s
+LAWN      PASS    64.8 s
+CARDFUZZ  PASS    79.4 s
+ZONES     PASS    13.4 s
+PLANEFICHE PASS    21.9 s
+ENERGY    PASS    50.8 s
+PANELRULES PASS   122.4 s
+WORLD     PASS    28.9 s
+MOUNT     PASS    62.6 s
+total            663.8 s
+wall             341.7 s  (jobs 2)
+
+BATTERY: PASS
