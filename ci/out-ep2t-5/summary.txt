@@ -1,1 +1,8 @@
-RUNNING since 2026-12-30T03:14:55Z (WORKER-5)
+ep2t-W5 HEAD a94592c90334d06e7501b2fa55eb1d1dc9f8bb46 start 2026-12-30T03:15:28Z
+== line 1 start 03:15:28: node --check tools/_evenpres_check.js; e=$?; echo "## check exit $e"; exit $e
+   line 1 exit 0 03:15:28
+== line 2 start 03:15:28: EVENPRES_TRACE=1 node tools/_evenpres_check.js; echo "## trace exit $?"
+   line 2 exit 0 03:15:31
+GATE EVENPRES: FAIL (3)
+== per gate (ep2t-W5, 03:15:31)
+REDS EP2T W 5 DONE 03:15:31: PASS 0 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

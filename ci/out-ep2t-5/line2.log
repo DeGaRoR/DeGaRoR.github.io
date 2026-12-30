@@ -1,0 +1,141 @@
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+PASS the switch's code is in aa_resolve.js / app.js (presentKept, dropKept, EVEN2, the word evenpres=2)
+PASS the switch's pieces lifted: the render site, the glare line, the hold mode's call, lastPass(), the api lines
+PASS 1. the fault is there with the switch off, work 20-38 ms: shown after 2 / 3 / other refreshes 355 / 1271 / 46
+PASS 1. switched on, work 20-38 ms: the hold ON, 1707 of 1707 pictures shown after exactly 3 refreshes, 0 sooner, 0 lost (time on the screen 0 / 1769 / 0 / 0, 1035 split)
+PASS 1. the recorder does not outrun the screen: recorder 88.4 % to 100.0 % twos, screen 56.7 % to 100.0 %
+PASS 1. a busy compositor missing a refresh in 7, work 20-38 ms: 0 pictures lost, 0 shown after 5 refreshes or more
+PASS 1. a light scene (10-26 ms): 0 hold changes, the screen exactly as off
+FAIL 2. work 20-38 ms: at most 1 refresh later than off, 9 of 1086 pictures of 30 ms or more later
+    TRACE 20-38 ms, picture 171 (off lat 2, on lat 3) - times in ms from the start:
+      off #169 work 32.7 ts 5700.0 start 5706.5 end 5739.2 presented 5739.2 -> refresh 345 (5750.0 ms) lat 3
+      on  #169 work 32.7 ts 5600.0 start 5606.6 end 5639.2 hold presented 5639.2 -> refresh 339 (5650.0 ms) lat 3
+      off #170 work 21.4 ts 5733.3 start 5739.3 end 5760.7 presented 5760.7 -> refresh 346 (5766.7 ms) lat 2
+      on  #170 work 21.4 ts 5633.3 start 5639.3 end 5660.8 KEPT hold presented 5667.0 -> refresh 341 (5683.3 ms) lat 3
+      off #171 work 30.5 ts 5766.7 start 5767.0 end 5797.4 presented 5797.4 -> refresh 348 (5800.0 ms) lat 2
+      on  #171 work 30.5 ts 5666.7 start 5667.0 end 5697.4 KEPT hold presented 5700.3 -> refresh 343 (5716.7 ms) lat 3
+      off #172 work 37.4 ts 5800.0 start 5800.3 end 5837.7 presented 5837.7 -> refresh 351 (5850.0 ms) lat 3
+      on  #172 work 37.4 ts 5700.0 start 5700.3 end 5737.8 hold presented 5737.8 -> refresh 345 (5750.0 ms) lat 3
+    TRACE 20-38 ms, picture 373 (off lat 2, on lat 3) - times in ms from the start:
+      off #371 work 32.3 ts 12566.7 start 12573.4 end 12605.7 presented 12605.7 -> refresh 757 (12616.7 ms) lat 3
+      on  #371 work 32.3 ts 12333.3 start 12340.1 end 12372.4 hold presented 12372.4 -> refresh 743 (12383.3 ms) lat 3
+      off #372 work 20.9 ts 12600.0 start 12605.8 end 12626.8 presented 12626.8 -> refresh 758 (12633.3 ms) lat 2
+      on  #372 work 20.9 ts 12366.7 start 12372.5 end 12393.5 KEPT hold presented 12400.3 -> refresh 745 (12416.7 ms) lat 3
+      off #373 work 30.9 ts 12633.3 start 12633.6 end 12664.5 presented 12664.5 -> refresh 760 (12666.7 ms) lat 2
+      on  #373 work 30.9 ts 12400.0 start 12400.3 end 12431.2 KEPT hold presented 12433.6 -> refresh 747 (12450.0 ms) lat 3
+      off #374 work 37.6 ts 12683.3 start 12683.6 end 12721.2 presented 12721.2 -> refresh 764 (12733.3 ms) lat 3
+      on  #374 work 37.6 ts 12433.3 start 12433.7 end 12471.2 hold presented 12471.2 -> refresh 749 (12483.3 ms) lat 3
+    TRACE 20-38 ms, picture 530 (off lat 2, on lat 3) - times in ms from the start:
+      off #528 work 33.0 ts 17900.0 start 17906.3 end 17939.3 presented 17939.3 -> refresh 1077 (17950.0 ms) lat 3
+      on  #528 work 33.0 ts 17566.7 start 17573.0 end 17606.0 hold presented 17606.0 -> refresh 1057 (17616.7 ms) lat 3
+      off #529 work 21.9 ts 17933.3 start 17939.4 end 17961.3 presented 17961.3 -> refresh 1078 (17966.7 ms) lat 2
+      on  #529 work 21.9 ts 17600.0 start 17606.1 end 17628.0 KEPT hold presented 17633.6 -> refresh 1059 (17650.0 ms) lat 3
+      off #530 work 30.0 ts 17966.7 start 17967.0 end 17997.0 presented 17997.0 -> refresh 1080 (18000.0 ms) lat 2
+      on  #530 work 30.0 ts 17633.3 start 17633.7 end 17663.7 KEPT hold presented 17667.0 -> refresh 1061 (17683.3 ms) lat 3
+      off #531 work 37.3 ts 18000.0 start 18000.3 end 18037.6 presented 18037.6 -> refresh 1083 (18050.0 ms) lat 3
+      on  #531 work 37.3 ts 17666.7 start 17667.0 end 17704.3 hold presented 17704.3 -> refresh 1063 (17716.7 ms) lat 3
+PASS 2. work light 10-26 ms: at most 0 refresh later than off, 0 of 0 pictures of 30 ms or more later (none of 30 ms or more at this load: the first clause alone)
+FAIL 2. work 10-30 ms: at most 2 refresh later than off, 0 of 0 pictures of 30 ms or more later (none of 30 ms or more at this load: the first clause alone)
+    TRACE 10-30 ms, picture 31 (off lat 1, on lat 3) - times in ms from the start:
+      off #29 work 29.7 ts 933.3 start 933.6 end 963.3 presented 963.3 -> refresh 58 (966.7 ms) lat 2
+      on  #29 work 29.7 ts 933.3 start 933.7 end 963.3 KEPT hold presented 967.0 -> refresh 59 (983.3 ms) lat 3
+      off #30 work 22.7 ts 966.7 start 967.0 end 989.7 presented 989.7 -> refresh 60 (1000.0 ms) lat 2
+      on  #30 work 22.7 ts 966.7 start 967.0 end 989.7 KEPT hold presented 1000.3 -> refresh 61 (1016.7 ms) lat 3
+      off #31 work 10.2 ts 1000.0 start 1000.3 end 1010.5 presented 1010.5 -> refresh 61 (1016.7 ms) lat 1
+      on  #31 work 10.2 ts 1000.0 start 1000.3 end 1010.5 KEPT hold presented 1033.6 -> refresh 63 (1050.0 ms) lat 3
+      off #32 work 23.0 ts 1033.3 start 1033.6 end 1056.7 presented 1056.7 -> refresh 64 (1066.7 ms) lat 2
+      on  #32 work 23.0 ts 1033.3 start 1033.7 end 1056.7 KEPT hold presented 1067.0 -> refresh 65 (1083.3 ms) lat 3
+    TRACE 10-30 ms, picture 40 (off lat 1, on lat 3) - times in ms from the start:
+      off #38 work 29.6 ts 1233.3 start 1233.6 end 1263.2 presented 1263.2 -> refresh 77 (1283.3 ms) lat 3
+      on  #38 work 29.6 ts 1233.3 start 1233.7 end 1263.3 KEPT hold presented 1267.0 -> refresh 77 (1283.3 ms) lat 3
+      off #39 work 22.5 ts 1266.7 start 1267.0 end 1289.5 presented 1289.5 -> refresh 78 (1300.0 ms) lat 2
+      on  #39 work 22.5 ts 1266.7 start 1267.0 end 1289.5 KEPT hold presented 1300.3 -> refresh 79 (1316.7 ms) lat 3
+      off #40 work 10.5 ts 1300.0 start 1300.3 end 1310.8 presented 1310.8 -> refresh 79 (1316.7 ms) lat 1
+      on  #40 work 10.5 ts 1300.0 start 1300.3 end 1310.8 KEPT hold presented 1333.6 -> refresh 81 (1350.0 ms) lat 3
+      off #41 work 23.3 ts 1333.3 start 1333.6 end 1356.9 presented 1356.9 -> refresh 82 (1366.7 ms) lat 2
+      on  #41 work 23.3 ts 1333.3 start 1333.7 end 1356.9 KEPT hold presented 1367.0 -> refresh 83 (1383.3 ms) lat 3
+    TRACE 10-30 ms, picture 49 (off lat 1, on lat 3) - times in ms from the start:
+      off #47 work 29.5 ts 1533.3 start 1533.6 end 1563.2 presented 1563.2 -> refresh 95 (1583.3 ms) lat 3
+      on  #47 work 29.5 ts 1533.3 start 1533.7 end 1563.2 KEPT hold presented 1567.0 -> refresh 95 (1583.3 ms) lat 3
+      off #48 work 22.2 ts 1566.7 start 1567.0 end 1589.2 presented 1589.2 -> refresh 96 (1600.0 ms) lat 2
+      on  #48 work 22.2 ts 1566.7 start 1567.0 end 1589.2 KEPT hold presented 1600.3 -> refresh 97 (1616.7 ms) lat 3
+      off #49 work 10.8 ts 1600.0 start 1600.3 end 1611.1 presented 1611.1 -> refresh 97 (1616.7 ms) lat 1
+      on  #49 work 10.8 ts 1600.0 start 1600.3 end 1611.2 KEPT hold presented 1633.6 -> refresh 99 (1650.0 ms) lat 3
+      off #50 work 23.5 ts 1633.3 start 1633.6 end 1657.2 presented 1657.2 -> refresh 100 (1666.7 ms) lat 2
+      on  #50 work 23.5 ts 1633.3 start 1633.7 end 1657.2 KEPT hold presented 1667.0 -> refresh 101 (1683.3 ms) lat 3
+FAIL 2. work 20-34 ms: at most 1 refresh later than off, 45 of 614 pictures of 30 ms or more later
+    TRACE 20-34 ms, picture 43 (off lat 2, on lat 3) - times in ms from the start:
+      off #41 work 24.5 ts 1333.3 start 1338.9 end 1363.5 presented 1363.5 -> refresh 83 (1383.3 ms) lat 3
+      on  #41 work 24.5 ts 1333.3 start 1333.7 end 1358.2 KEPT hold presented 1367.0 -> refresh 83 (1383.3 ms) lat 3
+      off #42 work 29.9 ts 1366.7 start 1367.0 end 1396.9 presented 1396.9 -> refresh 85 (1416.7 ms) lat 3
+      on  #42 work 29.9 ts 1366.7 start 1367.0 end 1396.9 KEPT hold presented 1400.3 -> refresh 85 (1416.7 ms) lat 3
+      off #43 work 30.6 ts 1400.0 start 1400.3 end 1430.9 presented 1430.9 -> refresh 86 (1433.3 ms) lat 2
+      on  #43 work 30.6 ts 1400.0 start 1400.3 end 1431.0 KEPT hold presented 1433.6 -> refresh 87 (1450.0 ms) lat 3
+      off #44 work 29.4 ts 1450.0 start 1450.3 end 1479.7 presented 1479.7 -> refresh 90 (1500.0 ms) lat 3
+      on  #44 work 29.4 ts 1433.3 start 1433.7 end 1463.0 KEPT hold presented 1467.0 -> refresh 89 (1483.3 ms) lat 3
+    TRACE 20-34 ms, picture 51 (off lat 2, on lat 3) - times in ms from the start:
+      off #49 work 22.8 ts 1600.0 start 1615.7 end 1638.5 presented 1638.5 -> refresh 99 (1650.0 ms) lat 3
+      on  #49 work 22.8 ts 1600.0 start 1600.3 end 1623.1 KEPT hold presented 1633.6 -> refresh 99 (1650.0 ms) lat 3
+      off #50 work 24.7 ts 1633.3 start 1638.6 end 1663.3 presented 1663.3 -> refresh 100 (1666.7 ms) lat 2
+      on  #50 work 24.7 ts 1633.3 start 1633.7 end 1658.4 KEPT hold presented 1667.0 -> refresh 101 (1683.3 ms) lat 3
+      off #51 work 30.0 ts 1666.7 start 1667.0 end 1697.0 presented 1697.0 -> refresh 102 (1700.0 ms) lat 2
+      on  #51 work 30.0 ts 1666.7 start 1667.0 end 1697.0 KEPT hold presented 1700.3 -> refresh 103 (1716.7 ms) lat 3
+      off #52 work 33.6 ts 1700.0 start 1700.3 end 1733.9 presented 1733.9 -> refresh 105 (1750.0 ms) lat 3
+      on  #52 work 33.6 ts 1700.0 start 1700.3 end 1733.9 KEPT hold presented 1734.0 -> refresh 105 (1750.0 ms) lat 3
+    TRACE 20-34 ms, picture 61 (off lat 2, on lat 3) - times in ms from the start:
+      off #59 work 24.9 ts 1933.3 start 1933.6 end 1958.5 presented 1958.5 -> refresh 118 (1966.7 ms) lat 2
+      on  #59 work 24.9 ts 1933.3 start 1933.7 end 1958.5 KEPT hold presented 1967.0 -> refresh 119 (1983.3 ms) lat 3
+      off #60 work 33.1 ts 1966.7 start 1967.0 end 2000.0 presented 2000.0 -> refresh 121 (2016.7 ms) lat 3
+      on  #60 work 33.1 ts 1966.7 start 1967.0 end 2000.1 KEPT hold presented 2000.2 -> refresh 121 (2016.7 ms) lat 3
+      off #61 work 30.5 ts 2000.0 start 2000.1 end 2030.7 presented 2030.7 -> refresh 122 (2033.3 ms) lat 2
+      on  #61 work 30.5 ts 2000.0 start 2000.2 end 2030.7 KEPT hold presented 2033.6 -> refresh 123 (2050.0 ms) lat 3
+      off #62 work 26.0 ts 2033.3 start 2033.6 end 2059.7 presented 2059.7 -> refresh 124 (2066.7 ms) lat 2
+      on  #62 work 26.0 ts 2033.3 start 2033.7 end 2059.7 KEPT hold presented 2067.0 -> refresh 125 (2083.3 ms) lat 3
+PASS 2. work 40 ms: at most 0 refresh later than off, 0 of 1464 pictures of 30 ms or more later
+PASS 2. work 31-33 ms: at most 0 refresh later than off, 0 of 1767 pictures of 30 ms or more later
+PASS 2. work 20-38 ms with 30 % of it the GPU's: at most 0 refresh later than off, 0 of 0 pictures of 30 ms or more later (none of 30 ms or more at this load: the first clause alone)
+PASS 3. off, 10-30 ms: the renderer's 16060 calls, the browser's 3453 and the screen's 1801 pictures as today
+PASS 3. off, 20-38 ms: the renderer's 14650 calls, the browser's 2295 and the screen's 1765 pictures as today
+PASS 3. off, the shader guard holding a frame in 17: the renderer's 15754 calls, the browser's 3462 and the screen's 1696 pictures as today
+PASS 3. off, the 60 cap: the renderer's 28808 calls, the browser's 3601 and the screen's 3601 pictures as today
+PASS 4. with none of the states below, work 20-38 ms: 1035 passes kept back (the rows below prove something)
+PASS 4. the 60 cap: 0 passes kept back
+PASS 4. no cap: 0 passes kept back
+PASS 4. a rig's clock: 0 passes kept back
+PASS 4. the garage: 0 passes kept back
+PASS 4. pause: 0 passes kept back
+PASS 4. photo mode: 0 passes kept back
+PASS 4. a screenshot: 0 passes kept back
+PASS 4. holdRender (the shader guard's held frame): 0 of 360 held pictures reached the screen
+PASS 4. a hidden tab with a picture held (picture 601): never shown stale after the return
+PASS 4. setSize() drops (or presents) a pending pass (through buildRT)
+PASS 4. setTier() drops (or presents) a pending pass (through buildRT, disposeRT)
+PASS 4. a lost context drops (or presents) a pending pass (within the webglcontextlost handler)
+PASS 6. a ramp in (10 to 38 ms over 30 s): 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 177 split
+PASS 6. a ramp out (38 to 10 ms over 30 s): 2 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 491 split
+PASS 6. work jumping 10 / 45 ms: 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 898 split
+PASS 6. work jumping 10-45 ms: 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 1124 split
+PASS 6. a light scene with a 31 ms picture in 20: 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 1778 split
+PASS 6. work 20-38 ms: 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 1035 split
+PASS 6. the pacer's 20-fps mode (38-42 ms, the work told): 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 1197 split (the pacer at 20 for all 1200 pictures)
+PASS 8. a hidden tab while the rest is queued (1 s away): 150 pictures drawn in the last 5 s, the watchdog 0
+PASS 8. a message lost in 50: 148 pictures drawn in the last 5 s, the watchdog 20
+PASS 8. a lost context with a picture held: 150 pictures drawn in the last 5 s, the watchdog 0
+PASS 7. the trace: work 18 ms - 1768 of 1768 pictures shown after 2 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 22 ms - 1768 of 1768 pictures shown after 2 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 26 ms - 1768 of 1768 pictures shown after 2 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 32.5 ms - 219 of 219 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 34 ms - 95 of 95 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 38 ms - 872 of 872 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 42 ms - 883 of 883 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 5. NEGATIVE for row 1 (the keep never asked): row 1 goes red
+PASS 5. NEGATIVE for row 3 (kept with the switch off): row 3 goes red
+PASS 5. NEGATIVE for row 4 (the states not consulted (garage, pause, photo, screenshot, hold, hidden)): row 4 goes red
+PASS 5. NEGATIVE for row 4 (a held picture shown after a return, however old): row 4 goes red
+PASS 5. NEGATIVE for row 6 (the frame's work left in the drawn callback (no split: the held picture leaves only with that work)): row 6 goes red
+PASS 5. NEGATIVE for row 6 (the hold switching eagerly (off after 3 light pictures)): row 6 goes red
+PASS 5. NEGATIVE for row 8 (the next animation frame asked only by the rest): row 8 goes red
+PASS 5. NEGATIVE for row 4 (setSize / setTier / buildRT / disposeRT without the drop): row 4 goes red
+PASS 5. NEGATIVE for row 7 (the screen's tail set to 0: nothing between the script's end and the screen): row 7 goes red
+GATE EVENPRES: FAIL (3)
+## trace exit 1
