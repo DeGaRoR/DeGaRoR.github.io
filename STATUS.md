@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T22:51:07Z (UTC)
+- updated: 2026-12-30T22:57:19Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-30T22:51:07Z reds-cloudpin-1 ended; holding
+- last progress: 2026-12-30T22:57:19Z reds-cloudpin-1 DONE: A CLOUD PASS 260/260; B mutant FAIL 1/260 (the row only); holding
 
 ## Queue (in order)
-RUNNING: reds-cloudpin-1 (A: CLOUD on e7faf1573; B: the mutant on final-1 a94c29cae) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 22:58Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -199,6 +199,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - final-V160-WN (* A0 REDS, Brutus-5): DONE 16:39Z 30 Dec on 19c27d9b65 (final-V ae4a7c9b3d an ancestor; both --check ok): PASS 4 / FAIL 0 (COMMITHYGIENE COVER GREENGRASS LAWN) -> claude/ci-results-final-V160-WN (diff_stat.txt, diff_cover_check.txt)
 - final-V160-WN readers (* A0 REDS): DONE 17:46Z 30 Dec on 19c27d9b65: 41 node readers each alone: PASS 37 / FAIL 4 (DMGSCAR 2 rows known; MEDIA: handbook chunk untracked; TERRAINMATCH 11 rows; CONTACT = master's 7) / NV 0; 6 for a timing/Chrome worker (ASSETS NOCONES LOOKS SCENERYED PAVEMENT PREMISES); 72 page-in-node loaders listed, not run -> readers.txt on claude/ci-results-final-V160-WN
 - final-2-WN readers (* A0 REDS, claude/ready/brutus5-final-2 = da78e1c307, due 07:30Z): DONE 19:50Z 30 Dec: 51 node readers each alone: PASS 46 / FAIL 5 (CLOUD NEW: row 125 source-text pin on atmo.js setScissor, changed by final-2; MEDIA DMGSCAR TERRAINMATCH CONTACT = V160's rows) / NV 0; Chrome 4, timing 6, page-in-node 2 + the _page_node route listed for W1/W3/W4 -> claude/ci-results-final-2-WN
+- reds-cloudpin-1 (* A0 REDS): DONE 22:51Z 30 Dec: A on e7faf1573 (check ok, build ok): COMMITHYGIENE PASS 4 s, CLOUD PASS 260 of 260 1021 s, the row ok; B mutant (e7faf1573's _cloud_check.js on final-1 a94c29cae, unbuilt by us): CLOUD FAIL 1 of 260 907 s, only that row -> claude/ci-results-reds-cloudpin-1
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
