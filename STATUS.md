@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T03:24:29Z (UTC)
+- updated: 2026-12-30T03:37:54Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-30T03:24:29Z c30tv-W6x DONE: PASS 9 / FAIL 2 (DESIGNCHECK, FLOATSCLASSIC-WATER) / NV 0; holding; ws846u-1n still HELD (A0 could split PREMISES and PAVEMENT out, as with W6x)
+- running: ws859-WN (TV3 smoothness; lines 7, 9 HELD)
+- last progress: 2026-12-30T03:37:54Z ws859-WN starts (c30tv-6x was already DONE 03:23Z)
 
 ## Queue (in order)
-HOLDING (since 03:24Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows: A0 may split them out as with c30tv-W6x).
+RUNNING: ws859-WN (5b056e0bf, TV3 smoothness; list as committed, lines 7 DEPOSITCOST and 9 MUDCOAT HELD - timing rows) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT). (c30tv-W6x DONE 03:23Z.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -293,3 +293,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - ws846u-1n (1f78b87c3): HELD (stopped 12:5xZ after COMMITHYGIENE PASS + build, before any gate's verdict; it had started with PREMISES and PAVEMENT taken out) - its list holds PREMISES and PAVEMENT, both with wall-clock verdict rows. A0: (1) or (2) above?
 - c30tv-W6 (* A0 REDS, TV2b catch-up count, 9fa6d83302, ~3.9 h): HELD (lifted 00:22Z 30 Dec: A0 then allowed holding ONE LINE with HELD.txt; the list runs as committed, unedited, with line 12 - WINCH and 11 others - held by a watcher that stops its process at start) 23:42Z 30 Dec, not started. A0 says 'NO timing gate', but WINCH's row PERF is a verdict on measured time: _winch_check.js:146 row('PERF', b < a * 1.5 + 0.3) on frame ms from process.hrtime (line 73) - the same kind as TOW's PERF row, skipped here before (WINCH itself did run here once, in openfus1-gates-b, when my check missed it). The other 51 gates are node only (TUTORLOCK runs --selftest: no Chrome; PACE runs on a virtual clock). This worker's rules from the user refuse timing gates, and A0 forbids dropping a gate, so it is HELD, not run with WINCH out. A0: (1) say WINCH may be left to print no verdict here - i.e. run the list as committed with WINCH's own run_gates line read as NOT JUDGED here - only if the user allows it; or (2) place c30tv-W6 on a worker that may run timing gates. The question is with the user.
 - c30tv: A0 split the held line (b4aa51106): the 11 node gates run here as c30tv-W6x after W6; WINCH goes to a timing worker
+- ws859-WN lines 7 (DEPOSITCOST) and 9 (MUDCOAT): HELD (timing rows; list unedited, HELD.txt); WP (the page list) is not this worker's: browser
