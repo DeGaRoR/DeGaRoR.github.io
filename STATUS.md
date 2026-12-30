@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 20:19Z
+# WORKER-2 status, 2026-12-30 20:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -37,8 +37,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **rudassist-1**, started 19:01Z: rudassist-1 HEAD c67420d4c94f81891250e33aed4a81f6c8247e32 node v22.23.5 nproc 4; CHECK src/core/39d_rudder_assist.js | exit 0; CHECK tools/_rudderassist_check.js | exit 0; CHECK src/viewer/input.js | exit 0; CHECK src/viewer/input_panel.js | exit 0; CHECK src/viewer/sim_host.js | exit 0; CHECK src/v
 - **rudassist-1e**, started 19:40Z: rudassist-1e HEAD dfa0fa8394ee6b1516c9dfba9ea034a60d275140 node v22.23.5 nproc 4; CHECK src/core/39d_rudder_assist.js | exit 0; CHECK tools/_rudderassist_check.js | exit 0; CHECK src/viewer/input.js | exit 0; CHECK src/viewer/input_panel.js | exit 0; CHECK src/viewer/sim_host.js | exit 0; CHECK src/
 - **pullprobe-1**, started 20:06Z: pullprobe-1 HEAD 36d3243aa6bf94d0dc169c39e52ecfb5e64dc290 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; tools/flight_core.js (5495.7 KB), index.html (22564.6 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB)
-- **rudassist-1e-long**, started 20:11Z: rudassist-1e-long HEAD dfa0fa8394ee6b1516c9dfba9ea034a60d275140 start 2026-12-30T20:11:54Z; BUILD | exit 0
-- **tyreprobe-1**, started 20:19Z
+- **rudassist-1e-long**, started 20:20Z: rudassist-1e-long HEAD dfa0fa8394ee6b1516c9dfba9ea034a60d275140 start 2026-12-30T20:20:42Z; BUILD | exit 0
+- **tyreprobe-1**, started 20:19Z: tyreprobe-1 HEAD ab88a86b5f0ed49bf13bb793c5cfef24637ca3ee node v22.23.5 nproc 4; CHECK src/core/30_solver.js | exit 0; CHECK ../ci/tyreprobe-1/probe.js | exit 0; BUILD | exit 0; tools/flight_core.js (5483.5 KB), index.html (22545.6 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1411,6 +1411,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     END Cub h all four off, FLAT world: t 17.0 s, reached 25 m/s, heading -0.0 deg, worst yaw rate 0.0 deg/s
   = with swirl ON every case loops (a, c, d, e, g); swirl off (b) or all off (f, h) runs straight to 25 m/s. Extra rudassist-1e-long (3600 s) STARTED 20:11
 - 20:19 my extra rudassist-1e-long STOPPED 7 min in, so A0's tyreprobe-1 goes first; it reruns whole after (its interim push says NO VERDICT: that is this stop, not a result)
+- 20:20 DONE Pilot tyreprobe-1 (ab88a86b5): CHECK 2/2, build 0, PROBE exit 0 ('DONE probe'), wall 41 s; probe.txt (4 C172 rolls at 2/5/10/20 m/s, couple 68.2 N x 6.74 m, per-wheel Fn/slip/Fside/C tan a/ratio/cap every 0.25 s; 1 rows with a CAP) + summary pushed on claude/ci-results-pilot-tyreprobe-1. Extra rudassist-1e-long (3600 s) restarted 20:20
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
