@@ -10,3 +10,17 @@ aas-W7 HEAD 9667cbda1687193c0c39bc0012d73fb9fa92ad4e start 2026-12-30T01:43:20Z
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     3.8 s
 == line 5 start 01:43:27: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,CLOUD,GFX,INTROSCENE,PROGRAMS
+   line 5 exit 0 01:58:31
+GATE INTROSCENE: PASS
+GATE AA: PASS
+GATE CLOUD: PASS
+GATE GFX
+GATE GFX: PASS
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+INTROSCENE PASS     0.0 s
+AA        PASS     0.0 s
+CLOUD     PASS   903.5 s
+GFX       PASS     0.6 s
+PROGRAMS  PASS     3.6 s
+== line 6 start 01:58:31: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SHADOWSKY,TREES,IMPHOLD
