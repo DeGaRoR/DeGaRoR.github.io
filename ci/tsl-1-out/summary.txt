@@ -1,7 +1,8 @@
-RUNNING tsl-1
+DONE (reds) tsl-1
 JOB tsl-1
 HEAD 98e665b96f5d5316ace67e4ff5503c12bfee9632
 node v22.23.5 nproc 4 start 2026-12-30T06:32:09Z
+end 2026-12-30T07:04:23Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -12,6 +13,15 @@ ROADLOD | exit 0 | 2 s | GATE ROADLOD: PASS;
 TERRAINMATCH | exit 1 | 9 s | NO VERDICT
 COMPSTEPS | exit 0 | 437 s | GATE COMPSTEPS: PASS;
 PATCHWORKER | exit 0 | 450 s | GATE PATCHWORKER: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
 TOWNSLICE |   FAIL today: page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
 TOWNSLICE |   FAIL sliced: page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+== extra.log (tail 80)
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1&townslice=0) - THE CONTROL: the sliced side with ?townslice=0 (TOWNSLICE_CONTROL); children 222 s / 220 s
+1. today: the town owed at the garage, built in 924 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. sliced: the town owed at the garage, built in 924 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+  FAIL today: page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  FAIL sliced: page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+GATE TOWNSLICE: FAIL
+CONTROL LIVE NO (exit 1)
