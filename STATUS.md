@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-30T19:38:37Z
+2026-12-30T19:38:40Z
 RUNNING: b5-final2-WT (A0 REDS, b5-final2 timed gates, due 07:00Z) since 19:38Z
 QUEUE PLACES: 1 b5-final2-WT RUNNING since 19:38Z (A0 REDS, the Brutus-5 RC's built commit cd3d1f5c6d, NO build: FLIGHTREC PAVEMENT FRAMECOST alone, due 07:00Z) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
