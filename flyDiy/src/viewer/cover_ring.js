@@ -546,6 +546,7 @@ var COVER_RING = (() => {
           stripH: 0.07, stripDens: 0,   // WS-119 (the user 30 Nov: "the very short grass on the central part of the grass runway does not look good, you may remove it"): 0 = none on a grass strip's running surface (1 = before); the lawn's stripDens likewise
           green: 1, greenDens: 0.8, greenLo: 1.05, greenSpan: 0.3, plainGreen: 1,   // GRASS ON GREEN (15 Nov): green 0 = today's (the A/B)
           feather: 0,
+          forestIn: [15, 40],   // WS-889 (the user 30 Dec: no grass where it is hidden, the forests): thinned 15 -> 40 m inside a forest's edge, none past 40 m; [0, 0] = everywhere (before)
           cutFloor: 0,
           weeds: 1, weedsH: 1.8, weedsD: 1.3,   // (16 Nov, FOREST-EDGE with MOUNTAIN-VEG) the wild grass taller + denser in the weeds band outside a forest's edge (ctx.edgeD; inert without it)
           texGrass: 0 }   // (16 Nov) the density floor by the texture drawn: texGrass x SET_GRASS over the near sets' weights (0 = today)   // (16 Nov; the user: "maybe you have a cut grass setting that does not work") a MOWN node's density floor, whatever the type it is cut from (0 = today: the type's, 0.2 by a forest strip)   // (16 Nov) the density blended across class boundaries, 0..1 - off until the user's frame says (the A/B)
@@ -1434,6 +1435,18 @@ var COVER_RING = (() => {
         const w = !(d < 0) || !(d > -wo - 1) ? 0 : d >= -so ? -d / so : d >= -wo ? 1 : d + wo + 1; if (w > 0) { W[j * G.N + i] = Math.min(1, w) * S.weeds; any = 1; } }
       return any ? W : null;
     }
+    // WS-889 NO GRASS IN THE FOREST (the user 30 Dec: "If grass is hidden, we don't even have to draw it, and that's definitely the case in
+    // forests"): the field's tufts thin out across forestIn [a, b] metres INSIDE a forest's edge (ctx.edgeD, + inside) and none stand past b;
+    // a cell wholly past b is never planted (the want loop). The open side, the edge's weeds and every clearing, road or strip cut through a
+    // wood (open ground by the edge field) keep theirs. Null when the field has no edgeD, BIOMES.edgeOn is false or forestIn is off ([0, 0])
+    const forestIn = () => { const f = S.forestIn; return FIELD && ctx.edgeD && BIO && BIO.edgeOn !== false && f && +f[1] > +f[0] ? f : null; };
+    function forestGrid(G, x0, z0) {
+      const f = forestIn(); if (!f) return null;
+      const a = +f[0], b = +f[1], K = new Float32Array(G.N * G.N); let any = 0;
+      for (let j = 0; j < G.N; j++) for (let i = 0; i < G.N; i++) { const d = +ctx.edgeD(x0 + i * SG, z0 + j * SG);
+        const k = !(d > a) ? 1 : d >= b ? 0 : 1 - smooth(a, b, d); K[j * G.N + i] = k; if (k < 1) any = 1; }
+      return any ? K : null;
+    }
     function fieldAt(x, z) {
       if (!FIELD || !BIO) return null;
       const c = speciesOf()[0]; if (!c) return null;
@@ -1444,12 +1457,13 @@ var COVER_RING = (() => {
       const ok = !!G.ok[k], kill = G.kill[k], cut = G.cut[k], surf = G.surf[k], kind = G.kind[k], boost = G.boost[k];
       const cutF = cut > 0 ? 1 + ((surf ? S.stripDens : S.cutDens) - 1) * cut : 1;
       const live = ok && kill < 1 && kind !== 1 && kind !== 3;
+      const fI = forestIn(), fD = fI ? +ctx.edgeD(x, z) : 0, fK = !fI || !(fD > +fI[0]) ? 1 : fD >= +fI[1] ? 0 : 1 - smooth(+fI[0], +fI[1], fD);   // WS-889: the forest's keep, as buildField's
       const wd = E.W && !surf ? E.W[k] * (1 - cut) : 0, wD = 1 + (S.weedsD - 1) * wd;
       const tl = G.tall ? G.tall[k] : 0, T = T0 || FIELD_MEADOW, hw = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hc = surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl);
       return { mix: G.mix[k], code: G.code[k], ok, kill: +kill.toFixed(3), cut: +cut.toFixed(3), tall: +tl.toFixed(3), surf: !!surf, cls: !!G.cls[k], kind,
         green: G.green ? +G.green[k].toFixed(3) : 0, col: [G.col[k * 3], G.col[k * 3 + 1], G.col[k * 3 + 2]],
-        dType: dT, dGreen: +dG.toFixed(3), dTex: +dX.toFixed(3), weed: +wd.toFixed(3), perM2: live ? +(S.on ? S.tufts * d * cutF * wD * (1 - kill) * (1 + boost) * (ctx.lawnOn && ctx.lawnOn() ? 1 - cut * (1 - (G.tall ? G.tall[k] : 0) * (1 - (ctx.lawnTall ? +ctx.lawnTall() || 0 : 0))) : 1) * (S.sparse < 1 ? S.sparse * (1 - cut * (1 - tl) * (1 - Math.min(1, S.mownK / S.sparse))) : 1) : 0).toFixed(2) : 0,
-        h: +(hw + (hc - hw) * cut).toFixed(3), why: !S.on ? 'field off' : !ok ? 'land test' : kill >= 1 ? 'kill' : kind === 1 ? 'lawn' : kind === 3 ? 'none' : !(d > 0) ? 'no row, not green' : cut > 0.5 ? 'mown' : 'wild' };
+        dType: dT, dGreen: +dG.toFixed(3), dTex: +dX.toFixed(3), weed: +wd.toFixed(3), perM2: live ? +(S.on ? S.tufts * d * cutF * wD * (1 - kill) * (1 + boost) * (ctx.lawnOn && ctx.lawnOn() ? 1 - cut * (1 - (G.tall ? G.tall[k] : 0) * (1 - (ctx.lawnTall ? +ctx.lawnTall() || 0 : 0))) : 1) * (S.sparse < 1 ? S.sparse * (1 - cut * (1 - tl) * (1 - Math.min(1, S.mownK / S.sparse))) : 1) * fK : 0).toFixed(2) : 0, forest: +fK.toFixed(3),
+        h: +(surf ? hw + (hc - hw) * cut : Math.max(S.minH, hw + (hc - hw) * cut)).toFixed(3), why: !S.on ? 'field off' : !ok ? 'land test' : kill >= 1 ? 'kill' : kind === 1 ? 'lawn' : kind === 3 ? 'none' : !(d > 0) ? 'no row, not green' : fK <= 0 ? 'forest' : cut > 0.5 ? 'mown' : 'wild' };
     }
     function buildField(cx, cz, dTier, born) {
       const t0 = performance.now();
@@ -1483,6 +1497,10 @@ var COVER_RING = (() => {
       const WG = weedsGrid(G, x0, z0), wMax = WG ? Math.max(1, S.weedsD) : 1;
       const weedB = WG ? (x, z) => { const fx = Math.min(G.N - 1.001, Math.max(0, (x - x0) / SG)), fz = Math.min(G.N - 1.001, Math.max(0, (z - z0) / SG)), i = Math.floor(fx), j = Math.floor(fz), tx = fx - i, tz = fz - j, k = j * G.N + i;
         return WG[k] * (1 - tx) * (1 - tz) + WG[k + 1] * tx * (1 - tz) + WG[k + G.N] * (1 - tx) * tz + WG[k + G.N + 1] * tx * tz; } : null;
+      // WS-889: the forest's keep (forestGrid), bilinear over the same nodes; null where no node of the cell is inside the band
+      const FG = forestGrid(G, x0, z0);
+      const forB = FG ? (x, z) => { const fx = Math.min(G.N - 1.001, Math.max(0, (x - x0) / SG)), fz = Math.min(G.N - 1.001, Math.max(0, (z - z0) / SG)), i = Math.floor(fx), j = Math.floor(fz), tx = fx - i, tz = fz - j, k = j * G.N + i;
+        return FG[k] * (1 - tx) * (1 - tz) + FG[k + 1] * tx * (1 - tz) + FG[k + G.N] * (1 - tx) * tz + FG[k + G.N + 1] * tx * tz; } : null;
       // GRASS-TRIO (the user, 15 Dec): the field plants `sparse` of its tufts, each a WIDE one (wideTufts: three clumps to a card, none stretched) - one
       // law from the eye to the reach: no hand-over, no step. THE MOWN GROUND IS ALREADY THINNED (mownK, the user's own pick of the day) and is not
       // thinned twice: it keeps today's count of today's tufts, the one kind passing into the other over the cut's own soft edge
@@ -1523,12 +1541,15 @@ var COVER_RING = (() => {
         // (15 Dec, from the S3 stills: the mown ground reads as mown grass, not a bristle of dark tufts; Gamer's HOME taxi 4.29 M -> 0.45 M,
         // -0.18 ms GPU at 5K); 1 = before, ?mownk= the rig
         else if (mownS < 1 && cut > 0) keep *= 1 - cut * (1 - tl) * (1 - mownS);   // (sparse 1: mownK itself)
+        if (forB) keep *= forB(x, z);   // WS-889: none in the forest (the draws above are made whatever, so every other tuft stays the same)
         if (rA >= keep) continue;
         // THE LENGTH (GRASS-STUDY §4.4): the type's median x a lognormal x the clump field (wild); cut: its own length, uniform
         let nz = Math.sqrt(-2 * Math.log(Math.max(1e-9, rH1))) * Math.cos(6.2831853 * rH2); nz = Math.max(-2.5, Math.min(2.5, nz));
         const clump = 1 + T.clumpAmp * (vnoise(x, z, T.clumpM, 977) - 0.5) * 2;
         const hw = T.h * S.hK * (1 + (S.weedsH - 1) * wd) * Math.exp(T.sigma * S.sigmaK * nz) * clump, hc = (surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl)) * Math.exp((surf ? S.cutSigma : S.cutSigma + (S.tallSigma - S.cutSigma) * tl) * nz);
-        const h = hw + (hc - hw) * cut;
+        // WS-889 + NEVER SHORT GRASS (the user 30 Dec: the minimum is minH): the floor holds for the WILD tufts too (it held for the cut
+        // alone - the wild ones are T.h x a lognormal, most types' median under 0.8); a strip's running surface keeps its own (stripH)
+        const h = surf ? hw + (hc - hw) * cut : Math.max(S.minH, hw + (hc - hw) * cut);
         // THE TIER: what this tuft's own size can show from dTier (the size fade: a short one fades nearer) - its scale over the
         // reference exactly as FADE_VS reads it (h / its variant's top, over hRef / the variants' mean top). Every test is the
         // candidate's own fixed numbers, so the tuft kept from dTier is kept from any nearer one: the tiers nest
@@ -2381,10 +2402,12 @@ var COVER_RING = (() => {
       let lx = EYE.vx * S.lead, lz = EYE.vz * S.lead; { const l = Math.hypot(lx, lz), m = 0.6 * S.reach; if (l > m) { lx *= m / l; lz *= m / l; } }
       STAT.lead = Math.round(Math.hypot(lx, lz));
       queue.length = 0;
+      const fIn = forestIn(), fDeep = fIn ? +fIn[1] + C * 0.7072 : 0;   // WS-889: a cell whose every point is past forestIn[1] inside a forest plants nothing
       for (let dz = -nr; dz <= nr; dz++) for (let dx = -nr; dx <= nr; dx++) {
         const cx = cx0 + dx, cz = cz0 + dz;
         const mx = (cx + 0.5) * C - ex, mz = (cz + 0.5) * C - ez, d2 = mx * mx + mz * mz;
         if (d2 > R2) continue;
+        if (fIn && !cells.has(cellKey(cx, cz)) && +ctx.edgeD(mx + ex, mz + ez) > fDeep) continue;
         if (!cells.has(cellKey(cx, cz))) { const ax = mx - lx, az = mz - lz; queue.push([Math.min(d2, ax * ax + az * az), cx, cz]); }
       }
       queue.sort((a, b) => a[0] - b[0]);
@@ -2583,7 +2606,7 @@ var COVER_RING = (() => {
         if (FIELD && S.block !== was.block) { const nb = Math.max(1, S.block | 0); S.block = was.block; api.replant(); B = S.block = nb; }   // the old blocks emptied under the old grain, then the new one
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
-                    : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'mownK', 'sparse', 'clumps', 'wideK', 'wideD', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'plainGreen', 'feather', 'cutFloor', 'texGrass', 'minAlb']
+                    : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'mownK', 'sparse', 'clumps', 'wideK', 'wideD', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'forestIn', 'green', 'greenDens', 'greenLo', 'greenSpan', 'plainGreen', 'feather', 'cutFloor', 'texGrass', 'minAlb']
                             : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'rockTone', 'debrisNew', 'everyNode'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant();
         if (batches.size && CAST_KEYS.some(k => S[k] !== was[k])) dropBatches();   // COVER-BLACK (the three are PLANT keys: replanted just above, every id let go)
