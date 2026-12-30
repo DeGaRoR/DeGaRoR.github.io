@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T16:22:04Z (UTC)
+- updated: 2026-12-30T17:55:17Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: c30f-W9 (from line 5). savecyc-1 shard 4 of 6 on hold.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30f-W9 (the Brutus-5 full count, from * A0 REDS): ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0. Lines 1-4 done (BUILD 0, TOUR PASS, GDSLICE PASS). Paused 3 times for A0's slotted jobs; line 5 (EDITFASTEQ) re-run from its start; RESUMED 16:21:43Z with START=5 -> claude/ci-results-c30f-W9, a push after every line.
+- c30f-W9 (the Brutus-5 full count, from * A0 REDS): ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0. Lines 1-6 done (BUILD 0, TOUR PASS, GDSLICE PASS, EDITFASTEQ PASS x4 shards, DMGUPLOAD PASS x3 shards; 17:55Z). Paused 3 times for A0's slotted jobs; line 5 (EDITFASTEQ) re-run from its start; RESUMED 16:21:43Z with START=5 -> claude/ci-results-c30f-W9, a push after every line.
 
 ## Queue (in order)
 - (empty)
