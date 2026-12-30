@@ -1,1 +1,1 @@
-RUNNING 06:35Z 30 Dec: line 1
+RUNNING 06:35Z: line 5 exit 0 06:35:25
