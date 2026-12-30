@@ -6,3 +6,9 @@ LONG COPY | exit 0  (the uncommitted 3 h-timer copy tools/run_gates_long.js)
 GATE MEDIA: PASS
 MEDIA     PASS     1.9 s
 == PATCHWORKER start 19:03:06: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER
+   PATCHWORKER exit 0 19:11:33; peak RSS of all node processes 7570 MB, of the biggest one 7484 MB (7663972 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/b5f/wt/flyDiy/tools/_patchworker_check.js --c); OOM kills during 0
+GATE PATCHWORKER - build 34dc7efab75e; the worker child: {"on":true,"seq":2,"asked":4523,"used":4523,"here":0,"batches":142,"workerMs":16490.76485300003,"waitMs":48.989999999955444,"why":"asked","matmap":"worker","matMs":2004} | the house worker {"kept":0}
+GATE PATCHWORKER: PASS
+PATCHWORKER PASS   505.1 s
+tracked files changed after: 0
+DONE b5-final-W7 2026-12-30T19:11:33Z
