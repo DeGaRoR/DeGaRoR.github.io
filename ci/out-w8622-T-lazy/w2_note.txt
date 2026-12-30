@@ -1,1 +1,2 @@
 -- WORKER-2: LAZY rerun, fresh tree at f56832f60d4488d0751fee7767c4dd5259a6aa1f, run from flyDiy/ under env -i with PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers kept; build fresh, never committed
+-- WORKER-2 reading: with Chromium found, LAZY ran its page rows: 86 ok, 1 FAIL - "default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it" (lazy.log:65). This is LAZY's real verdict for w8622-WT on this worker: FAIL (1).
