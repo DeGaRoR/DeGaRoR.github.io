@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-30T13:26:40Z)
+# WORKER-3 status (2026-12-30T16:08:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2723,6 +2723,18 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     ok   24 the plants' look is the user's (shine / glow per group = the panel's table), the trees' leaves without specular, the panel only behind its flag  (grass 0.05/1.05, bushes 0.17/0.54, trees 0/0.88, distant 0.21/1)
   Note: I have no COVER log on cand-3 itself to diff these against; against cr6-WN's COVER (coverroom-6 88d307dcae, a different tree, 06:40Z) rows 16e and 21e-21l are word for word the same, and row 24 differs only in its bracket: cr6 '(grass 0.05/1.05, bushes 0.17/0.69, trees 0/0.88, distant 0.21/0.68)' vs vegdesk '(grass 0.05/1.05, bushes 0.17/0.54, trees 0/0.88, distant 0.21/1)'. Say if you want COVER on cand-3 7e43db8a23 for the true baseline (~2 min). No gate edited; no tracked non-built change; worktree removed. Queue EMPTY; W3 free.
 [13:26Z] * A0 REDS: c30f-W3 STARTED 13:25Z ALONE (the Brutus-5 full count). vegdesk-1-WN had already FINISHED at 12:39Z (6 of 6 PASS, pushed 3adb8ba7b2), so nothing was cut. claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0 (fetched; parent 572b586bf7, the diff is ci/c30f only); fresh detached tree, HEAD checked. From the root: bash ci/c30f/run.sh 3 "$PWD/out-c30f-3" (run.sh + c30f-W3.txt read first: 18 lines, unchanged, in order). Line 1 BUILD exit 0 (never committed); line 2 COMMITHYGIENE PASS 5.1 s, BUILT PASS 4.0 s; line 3 long copy exit 0; line 4 HUDQUIET running. out-c30f-3/ pushed to claude/ci-results-c30f-W3 after every line; the LAST commit's subject will carry run.sh's last line ('REDS C30F W 3 DONE ...'), untagged. NO VERDICT for any crash / OOM / timeout. ~4 h.
+[16:08Z] * A0 REDS: c30f-W3 PROGRESS (on 17e8389824 = cand-4 572b586bf7 + ci/c30f): lines 1-10 green - BUILD 0; COMMITHYGIENE, BUILT, HUDQUIET, NOSELEG, SIMWORKER-PAGE, SIMWORKER-PLACE, GLARESEAT, ENGHEADS-PAGE, STEERNEW (x4) all PASS. Line 11 (12 gates, --jobs=2) exit 1, 16:05Z: 10 PASS, 2 FAIL, 0 NO VERDICT. The FAIL rows word for word:
+  DMGDAMP: FAIL (4), 81.3 s
+    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+    -> the same 4 rows as c30tv-W3 on TV2b (known on master, per your earlier read).
+  FLOATSCLASSIC-WATER: FAIL, 240.0 s, 12/13 checks
+    FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+    (the same DC-3 passes: carries the EDO 78-28000 through the join; floats at gross - reserve 2.02 (1.8 needed); stands afloat - trim 2.71 deg, keel draft 0.793 m; taxies - 131 m in 30 s at throttle 0.25, top 5.6 m/s. The PA-18 on Wipline 2100 lifts off 21.8 s, 21.9 m/s, 221 m; the PA-18 on EDO 2000 lifts off 22.2 s, 21.8 m/s, 214 m.)
+    -> I have no earlier FLOATSCLASSIC-WATER run here to compare against; say if you want it on cand-3 / master after the count (it ran ~4 min under --jobs=2).
+  PASS: CLOCKBAKE, ENGINELESS, DMGINST, DMGNOSEOVER, WALKSKIP, POSETOL (813 s), ENGN, NEWPLANE-BUILDS, PETRELTRIM, LOAD. Line 12 (12 gates) running since 16:05Z; 6 lines left. Nothing re-run, nothing edited.
 
 ## Running now
 none
