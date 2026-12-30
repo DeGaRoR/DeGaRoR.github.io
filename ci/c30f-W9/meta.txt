@@ -1,7 +1,10 @@
 id: c30f-W9 (from * A0 REDS)
-ref: 17e83898244be244ee27c31dee75b2468a9d37f0 (claude/ci/c30f-W9), fresh detached worktree, HEAD 17e83898244be244ee27c31dee75b2468a9d37f0
+ref: 17e83898244be244ee27c31dee75b2468a9d37f0 (claude/ci/c30f-1; the job commit on cand-4 572b586bf7517288ebe2042ba252a287198671d3), fresh detached worktree, HEAD 17e83898244be244ee27c31dee75b2468a9d37f0
 start UTC: 2026-12-30T13:25:44Z
 nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
-command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/c30f/wrap.sh "$PWD/out-c30f-9" 
+command (repo root): bash ci/c30f/run.sh 9 "$PWD/out-c30f-9"   (through W9's one-line wrapper 'exec bash ci/c30f/run.sh 9 "$1"'; every line of ci/c30f/c30f-W9.txt as it is, in order)
 out: ci/c30f-W9-out/ = out-c30f-9/ copied after every step; ci/c30f-W9/summary.txt = its summary.txt
+held: none (W9 read all 50 gates: none on ci/timed_gates.txt, none starts a browser; GDSLICE's new Date.now lines print only)
+
+PAUSE (A0 REDS, 30 Dec): line 3 (TOUR) ended line 3 exit 0 14:48:29; run.sh 14694 killed by its pid at 14:48:31 as line 4 started; the treelight-2 gates run alone; then START=4 bash ci/c30f/run.sh 9 "$PWD/out-c30f-9" in the same worktree.
