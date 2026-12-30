@@ -12,3 +12,11 @@ GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, a
 GATE TREESHEETS: FAIL
 TREESHEETS FAIL   314.8 s
 == line 5 start 08:26:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+   line 5 exit 1 08:32:20
+  FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+GATE IMPSHARE: FAIL
+IMPSHARE  FAIL   377.0 s
+== per gate (ig3b-WB, 08:32:20)
+TREESHEETS FAIL       1 FAIL;
+IMPSHARE FAIL       1 FAIL;
+REDS IG3B W B DONE 08:32:20: PASS 0 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
