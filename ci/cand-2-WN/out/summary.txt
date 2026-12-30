@@ -13,3 +13,7 @@ IMPHOLD   PASS     0.1 s
    line 4 exit 0 10:56:45
 GATE GDSLICE: PASS
 ## gdslice --no-page exit 0
+== line 5 start 10:56:47: node tools/run_gates.js --no-build --jobs=1 --verbose --only=WATER
+   line 5 exit 0 10:56:54
+GATE WATER: PASS
+WATER     PASS     7.8 s
