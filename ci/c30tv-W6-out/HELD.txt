@@ -8,3 +8,8 @@ HOW: the list is NOT edited (its blob cf50dc44edd21a3a1e22f01363307de9ed8e1696 =
   run_gates process (and anything under it) the moment it appears, before any gate on it starts. So line 12 ends with a non-zero
   exit and no GATE line, and its 12 gates show as NO VERDICT in run.sh's per-gate rows: that NO VERDICT is this HOLD, not a fault.
   The watcher's own log is watcher.txt.
+
+WHAT HAPPENED (02:47:37Z 30 Dec): the watcher found line 12's run_gates process and stopped its tree 7 ms later. By then run_gates had
+  already started two of the line's checks (_finalclear_check.js, _turnpad_check.js --selftest - not WINCH); they were killed in the
+  same 7 ms. line12.log is empty (0 bytes: no row, no GATE line), and line 12 exit 137. So no gate on line 12 gave a verdict, and
+  WINCH never started. A0 has split the line (b4aa51106): its 11 node gates run here as c30tv-W6x after this list.

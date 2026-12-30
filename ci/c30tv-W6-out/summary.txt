@@ -133,3 +133,79 @@ PICFRESH  PASS     0.1 s
 PICHEAL   PASS     0.1 s
 BLUEPRINT PASS     0.0 s
 == line 16 start 02:50:08: for n in 125 11 113 85 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 16 exit 0 03:08:08
+## DERIVED list:125
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:11
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:113
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:85
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:13
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30tv-W6, 03:08:08)
+TOUR PASS       1 PASS;
+CESSNAVREF PASS       1 PASS;
+DMGCRASHUI PASS       1 PASS;
+TAILWHEEL FAIL       1 FAIL (1);
+DMGSCAR FAIL       1 FAIL (2 of 111);
+APSMOOTH PASS       1 PASS;
+PILOTMATRIX PASS       1 PASS;
+TREEWALK PASS       1 PASS;
+DMGLOOK PASS       1 PASS;
+WATERTANK NO VERDICT (no GATE line)
+LINKFLEX NO VERDICT (no GATE line)
+TURNPAD NO VERDICT (no GATE line)
+PLAN NO VERDICT (no GATE line)
+WINCH NO VERDICT (no GATE line)
+FLOATSCLASSIC-WATER NO VERDICT (no GATE line)
+ENGN NO VERDICT (no GATE line)
+DESIGNCHECK NO VERDICT (no GATE line)
+PHONEFX NO VERDICT (no GATE line)
+COWL NO VERDICT (no GATE line)
+DASH NO VERDICT (no GATE line)
+FINALCLEAR NO VERDICT (no GATE line)
+MATLIB PASS       1 PASS;
+TANKBAYS PASS       1 PASS;
+WATERRAMP PASS       1 PASS;
+GREENGRASS PASS       1 PASS;
+ENGMESH PASS       1 PASS;
+ECON PASS       1 PASS;
+CREWSYM PASS       1 PASS;
+HONEST PASS       1 PASS;
+KNIFE PASS       1 PASS;
+STRIPSURF PASS       1 PASS;
+CLOCK PASS       1 PASS;
+ENGHEADS PASS       1 PASS;
+WIPLINE PASS       1 PASS;
+STABILATOR PASS       1 PASS;
+TIPROW PASS       1 PASS;
+SETTLE PASS       1 PASS;
+IDLEPROP PASS       1 PASS;
+STARTCHOOSER PASS       1 PASS;
+CGBAND PASS       1 PASS;
+DRIVETRAFFIC PASS       1 PASS;
+HANGAR PASS       1 PASS;
+PANEL PASS       1 PASS;
+TUTORLOCK PASS       1 PASS;
+CHARS PASS       1 PASS;
+RAIN PASS       1 PASS;
+PACE PASS       1 PASS;
+PICFRESH PASS       1 PASS;      1 sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab;
+NIGHTEXPOSURE PASS       1 PASS;
+SMALLSKIN PASS       1 PASS;
+PICHEAL PASS       1 PASS;      1 every way a plane picture goes missing, closed or said (one 'thumb' log line);
+BLUEPRINT PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:125 PASS
+list:11 PASS
+list:113 PASS
+list:85 PASS
+list:13 PASS
+REDS C30TV W 6 DONE 03:08:09: PASS 38 / FAIL 2 / NO VERDICT 12 (run_gates gates; DERIVED rows above)
