@@ -50,11 +50,11 @@ const CUT = 'W10 deform-table 23 Dec (b94549179b): tol 1.02, 5 rounds, cap 8';
 // Beaver C-IYUK and the race Jojo, cut here by the final recipe (--trim=4, A0 25 Dec)
 const CARDS = ['builds/cub_2026-09-20_corrected.json', 'builds/jodel_2026-09-20_corrected.json', 'builds/cessna172r_2026-11-08.json',
   'builds/candidates/dc3_2026-10.json', 'builds/candidates/stearman_2026-10.json',
-  'builds/candidates/tigermoth_2026-10.json', 'builds/archaeopteryx_2026-11-10.json',
+  'builds/candidates/tigermoth_2026-10.json',
   'builds/player/chinook_modified_2026-12-04.json', 'builds/player/chinook_stol_2026-12-04.json',
   'builds/player/christen_eagle_2026-12-04.json', 'builds/player/lazair_2026-12-04.json',
   'builds/player/minimax_2026-12-04.json', 'builds/player/pa28_cherokee_2026-12-04.json',
-  'builds/player/risen_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json', 'builds/candidates/ls4_2026-11.json',
+  'builds/player/risen_2026-12-04.json', 'builds/player/spitfire_wip_2026-12-04.json',
   'builds/candidates/camel_2026-10.json',
   'builds/player/twin_otter_v2_2026-12-24.json', 'builds/player/beaver_c-iyuk_2026-12-10.json', 'builds/player/race_jojo_2026-12-24.json',
   'builds/candidates/pc6_drafting_2026-11-11.json'];   // (the Camel back 25 Dec, its OWN commit: the TRIMMED map, --trim=4, A0's yes)
@@ -62,6 +62,10 @@ const UNSIZED = {
   // (empty since 25 Dec: STRENGTHENING NEVER MAKES A PLANE UNSTABLE, 66_gen_cert genSizeBalance - a card whose map would take
   //  its worst loading corner below zero is cut and carries HELD, which the index ships too; the PC-6 was the first, held out
   //  by hand the same morning; a hand list held only the untouched card, the rule holds every edit of it)
+  // PHYSICS UPDATE (A0 30 Dec, the USER's rule: rows that move a plane away from its maker's figures stay out): two cards
+  // fly as drawn until the whole fleet is cut once on the final solver (the real control travel + the fin's wash first)
+  'builds/candidates/ls4_2026-11.json': "TV2b's card: gliders-2's rows out of the physics update (WS-870, Game's re-fit)",
+  'builds/archaeopteryx_2026-11-10.json': "the Ruppert drive's rows out (its climb and roll past the maker's 2.5 m/s / 50 m; WS-870)",
 };   // (the LS4 joined CARDS 25 Dec: USER 23 Dec's condition met - Game's redesigned tail fittings (gliders-size2) in its card, it cuts clean: +3.44 kg, 5 short <= 4 %)
 const base = f => path.basename(f, '.json');
 const classOf = b => b.seam === 'fitting' ? 'fittings' : b.cls === 'tail' ? 'tail'
