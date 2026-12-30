@@ -1,0 +1,96 @@
+=== ENGTORQUE ===
+INFO SWIRL-NEW (push = the fin's yaw moment, pedal centred, N.m, + = nose left; rudder = N.m per unit pedal; pedal = what holds it): live -> new
+INFO   Cub    5 m/s  push 960 -> 622  rudder 1977 -> 1821  pedal -0.486 -> -0.342  fin roll -138.9 -> -75.0 (Qs 198.1)
+INFO   Cub    9 m/s  push 858 -> 538  rudder 2364 -> 2298  pedal -0.363 -> -0.234  fin roll -128.5 -> -67.8 (Qs 198.1)
+INFO   Cub 17.5 m/s  push 594 -> 432  rudder 3728 -> 3369  pedal -0.159 -> -0.128  fin roll -88.6 -> -57.5 (Qs 198.1)
+INFO   Cub hands-off 5 s from the brakes: 320.6 -> 264.7 deg left; fin shares 1.00 0.44
+INFO   C172    5 m/s  push 2392 -> 1705  rudder 7080 -> 4419  pedal -0.338 -> -0.386  fin roll -258.5 -> -174.1 (Qs 453.8)
+INFO   C172   14 m/s  push 2014 -> 1644  rudder 5750 -> 4109  pedal -0.350 -> -0.400  fin roll -228.7 -> -186.8 (Qs 453.8)
+INFO   C172   28 m/s  push 1351 -> 1280  rudder 11402 -> 9726  pedal -0.118 -> -0.132  fin roll -150.3 -> -146.7 (Qs 453.8)
+INFO   C172 hands-off 5 s from the brakes: 65.3 -> 47.0 deg left; fin shares 1.00 0.62 0.00
+INFO   Spitfire    5 m/s  push 18095 -> 18062  rudder 23122 -> 23152  pedal -0.783 -> -0.780  fin roll -2256.5 -> -2253.3 (Qs 8559.9)
+INFO   Spitfire   20 m/s  push 11709 -> 11712  rudder 23274 -> 23283  pedal -0.503 -> -0.503  fin roll -1461.6 -> -1462.2 (Qs 8559.9)
+INFO   Spitfire   38 m/s  push 8340 -> 8357  rudder 34497 -> 34466  pedal -0.242 -> -0.242  fin roll -1046.8 -> -1048.8 (Qs 8559.9)
+INFO   Spitfire hands-off 5 s from the brakes: 55.9 -> 53.7 deg left; fin shares 1.00 1.00
+INFO   DC-3 hands-off: -0.16 -> -0.16 deg (wing engines: the fin flies in no wash)
+INFO CASES (plane | case | V m/s | fin yaw live | fin yaw new | expected), N.m, + = nose left; rudder N.m per pedal live -> new
+INFO   stock single| single          |   5 |     563 |     709 | the reference   (rudder 3087 -> 1690, torque sum 198.1, side 122 -> 153 N)
+INFO   stock single| single          |  14 |     629 |     558 | the reference   (rudder 3839 -> 2805, torque sum 198.1, side 135 -> 120 N)
+INFO   stock single| single          |  25 |     660 |     455 | the reference   (rudder 5300 -> 4587, torque sum 198.1, side 141 -> 98 N)
+INFO   push-pull  | contra (+1/-1)  |   5 |    -390 |    -185 | ~0, torques 0, rudder kept   (rudder 5961 -> 4284, torque sum 0.0, side -82 -> -39 N)
+INFO   push-pull  | contra (+1/-1)  |  14 |    -348 |     200 | ~0, torques 0, rudder kept   (rudder 6457 -> 5193, torque sum 0.0, side -74 -> 43 N)
+INFO   push-pull  | contra (+1/-1)  |  25 |     -85 |     142 | ~0, torques 0, rudder kept   (rudder 7747 -> 6823, torque sum 0.0, side -18 -> 31 N)
+INFO   push-pull  | same hand       |   5 |    1918 |    1784 | > the single (two swirls add)   (rudder 5125 -> 2790, torque sum 396.1, side 417 -> 389 N)
+INFO   push-pull  | same hand       |  14 |    1980 |    1649 | > the single (two swirls add)   (rudder 6671 -> 3789, torque sum 396.1, side 428 -> 357 N)
+INFO   push-pull  | same hand       |  25 |    1659 |    1228 | > the single (two swirls add)   (rudder 7813 -> 6896, torque sum 396.1, side 358 -> 265 N)
+INFO   Twin Otter | twin same hand  |   5 |       1 |       1 | 0 (no wash on the fin), new = live   (rudder 1533 -> 1533, torque sum 3560.2, side 0 -> 0 N)
+INFO   Twin Otter | twin same hand  |  14 |       2 |       2 | 0 (no wash on the fin), new = live   (rudder 11510 -> 11510, torque sum 3560.2, side 0 -> 0 N)
+INFO   Twin Otter | twin same hand  |  25 |       3 |       3 | 0 (no wash on the fin), new = live   (rudder 35625 -> 35625, torque sum 3560.2, side 0 -> 0 N)
+INFO   DC-3       | twin same hand  |   5 |      -9 |      -9 | 0 (no wash on the fin), new = live   (rudder 2310 -> 2310, torque sum 11268.9, side -1 -> -1 N)
+INFO   DC-3       | twin same hand  |  14 |     -20 |     -20 | 0 (no wash on the fin), new = live   (rudder 17283 -> 17283, torque sum 11268.9, side -2 -> -2 N)
+INFO   DC-3       | twin same hand  |  25 |     -25 |     -25 | 0 (no wash on the fin), new = live   (rudder 52856 -> 52856, torque sum 11268.9, side -3 -> -3 N)
+INFO   Twin Otter | handed +1/-1    |   5 |       3 |       3 | 0 by symmetry   (rudder 1534 -> 1534, torque sum 0.0, side 0 -> 0 N)
+INFO   Twin Otter | handed +1/-1    |  14 |       9 |       9 | 0 by symmetry   (rudder 11513 -> 11513, torque sum 0.0, side 1 -> 1 N)
+INFO   Twin Otter | handed +1/-1    |  25 |      16 |      16 | 0 by symmetry   (rudder 35631 -> 35631, torque sum 0.0, side 2 -> 2 N)
+INFO   Twin Otter | one out (2 idle)|   5 |     -12 |     -12 | fin ~0, yaw = thrust x arm   (rudder 1506 -> 1506, torque sum 1945.0, side -2 -> -2 N)
+INFO   Twin Otter | one out (2 idle)|  14 |     -32 |     -32 | fin ~0, yaw = thrust x arm   (rudder 11432 -> 11432, torque sum 1945.0, side -4 -> -4 N)
+INFO   Twin Otter | one out (2 idle)|  25 |     -55 |     -55 | fin ~0, yaw = thrust x arm   (rudder 35485 -> 35485, torque sum 1945.0, side -8 -> -8 N)
+INFO   three      | nose + wing pair|   5 |     564 |     706 | as the single: falls switched   (rudder 3104 -> 1675, torque sum 594.2, side 123 -> 154 N)
+INFO   three      | nose + wing pair|  14 |     640 |     561 | as the single: falls switched   (rudder 3914 -> 2819, torque sum 594.2, side 139 -> 122 N)
+INFO   three      | nose + wing pair|  25 |     680 |     462 | as the single: falls switched   (rudder 5452 -> 4686, torque sum 594.2, side 147 -> 100 N)
+INFO   Twin Otter at 14 m/s: fin strips off each disc's axis 2.76/2.76, 2.90/2.90, 3.38/3.38 m against wake radii 0.94 / 0.94 m; torque roll 3560 N.m (both discs); P-factor yaw at alpha 2.4 deg, 30 m/s: 123.8 N.m
+PASS INERT: propFx off publishes nothing and the hands-off roll runs straight - published 0.000 swing -0.000 deg
+PASS SHAFT: the static rpm within 3 % of the J-3 tied down (2150) - 2116 rpm
+PASS SHAFT: the static torque is P/omega_rated at the prop shaft - 201.3 vs 201.3 N.m
+PASS SHAFT: H = I . Omega, I from the blades (0.2-2 kg.m2) - I 0.683 H 151.4 vs 151.4
+PASS SIGN torque: the Lycoming hand - (bank on the gear, + = right wing down) - -0.4390
+PASS SIGN torque: the other hand mirrors it (25 %) - 0.4390 vs 0.4390
+PASS SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - 323.2410
+PASS SIGN swirl: the other hand mirrors it (25 %) - -323.2410 vs -323.2410
+PASS SIGN gyro: the Lycoming hand + (yaw after a nose-down pitch rate, + = left) - 0.0237
+PASS SIGN gyro: the other hand mirrors it (25 %) - -0.0237 vs -0.0237
+PASS SIGN pfactor: the Lycoming hand + (yaw at alpha 5.9 deg, + = left) - 0.0743
+PASS SIGN pfactor: the other hand mirrors it (25 %) - -0.0743 vs -0.0743
+PASS SIGN pfactor: flown at a positive angle of attack (> 3 deg) - 5.9
+PASS COUPLES: every pass, the forces on a node set sum to nothing and make exactly the moment (1e-9 per N.m) - net 8.82e-13 /m, miss 8.37e-16
+PASS TWIN: same-hand torques add (> 300 N.m), counter-rotating cancel (< 1 N.m) - 369.5 / 0.000 N.m
+PASS TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it - -0.826 / 0.000 deg
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+PASS SWIRL-NEW LIVE: a live sim made after the switched ones flies the Cub hands-off bit for bit (no leak) - 320.620582 / 320.620582 deg
+PASS SWIRL-NEW DC-3: wing engines blow on no fin - switched = live to the bit - -0.164092 / -0.164092 deg
+PASS SWIRL-NEW Cub: every fin strip's share inside the wake within [0, 1] (5 m/s, full power) - 1.00 0.44
+PASS SWIRL-NEW Cub 5 m/s: the roll the fin takes from the wake <= Qs x the band's share of its spin (+1 N.m) - -75.0 vs 198.1 N.m (Qs 198.1, dmin 0.03 of Rw 0.74 m; live -138.9)
+PASS SWIRL-NEW Cub 9 m/s: the roll the fin takes from the wake <= Qs x the band's share of its spin (+1 N.m) - -67.8 vs 198.1 N.m (Qs 198.1, dmin 0.03 of Rw 0.78 m; live -128.5)
+PASS SWIRL-NEW Cub 17.5 m/s: the roll the fin takes from the wake <= Qs x the band's share of its spin (+1 N.m) - -57.5 vs 198.1 N.m (Qs 198.1, dmin 0.04 of Rw 0.84 m; live -88.6)
+PASS SWIRL-NEW C172: every fin strip's share inside the wake within [0, 1] (5 m/s, full power) - 1.00 0.62 0.00
+PASS SWIRL-NEW C172 5 m/s: the roll the fin takes from the wake <= Qs x the band's share of its spin (+1 N.m) - -174.1 vs 453.8 N.m (Qs 453.8, dmin 0.00 of Rw 0.72 m; live -258.5)
+PASS SWIRL-NEW C172 14 m/s: the roll the fin takes from the wake <= Qs x the band's share of its spin (+1 N.m) - -186.8 vs 453.8 N.m (Qs 453.8, dmin 0.00 of Rw 0.79 m; live -228.7)
+PASS SWIRL-NEW C172 28 m/s: the roll the fin takes from the wake <= Qs x the band's share of its spin (+1 N.m) - -146.7 vs 453.8 N.m (Qs 453.8, dmin 0.00 of Rw 0.86 m; live -150.3)
+PASS SWIRL-NEW Spitfire: every fin strip's share inside the wake within [0, 1] (5 m/s, full power) - 1.00 1.00
+PASS SWIRL-NEW Spitfire 5 m/s: the roll the fin takes from the wake <= Qs x the band's share of its spin (+1 N.m) - -2253.3 vs 8559.9 N.m (Qs 8559.9, dmin 0.04 of Rw 1.15 m; live -2256.5)
+PASS SWIRL-NEW Spitfire 20 m/s: the roll the fin takes from the wake <= Qs x the band's share of its spin (+1 N.m) - -1462.2 vs 8559.9 N.m (Qs 8559.9, dmin 0.04 of Rw 1.27 m; live -1461.6)
+PASS SWIRL-NEW Spitfire 38 m/s: the roll the fin takes from the wake <= Qs x the band's share of its spin (+1 N.m) - -1048.8 vs 8559.9 N.m (Qs 8559.9, dmin 0.04 of Rw 1.38 m; live -1046.8)
+PASS SWIRL-NEW C172: at 5 m/s, full power, the fin's push stays LEFT and is less than live's (the study: about half) - 1705 vs 2392 N.m
+PASS SWIRL-NEW Cub: at 5 m/s, full power, the fin's push within 0.5-1.5 x live's (the study: within 20 %) - 622 vs 960 N.m
+FAIL CASE 1 CONTRA 5 m/s (switched): the opposite pair's fin push within a quarter of the single's, torques cancelled (< 1 N.m) - push -185 vs single 709 N.m (same-hand pair 1784), torque sum 0.00 N.m
+PASS CASE 1 CONTRA 5 m/s (switched): the axial wash stays - rudder power >= 0.8 x the single's - 4284 vs 1690 N.m per pedal
+FAIL CASE 1 CONTRA 14 m/s (switched): the opposite pair's fin push within a quarter of the single's, torques cancelled (< 1 N.m) - push 200 vs single 558 N.m (same-hand pair 1649), torque sum 0.00 N.m
+PASS CASE 1 CONTRA 14 m/s (switched): the axial wash stays - rudder power >= 0.8 x the single's - 5193 vs 2805 N.m per pedal
+FAIL CASE 1 CONTRA 25 m/s (switched): the opposite pair's fin push within a quarter of the single's, torques cancelled (< 1 N.m) - push 142 vs single 455 N.m (same-hand pair 1228), torque sum 0.00 N.m
+PASS CASE 1 CONTRA 25 m/s (switched): the axial wash stays - rudder power >= 0.8 x the single's - 6823 vs 4587 N.m per pedal
+PASS CASE 2 TWIN Twin Otter: the fin flies in no wash (tailWash 0) - its reading switched = live to the bit at every speed - 5: 0.7 / 0.7, 14: 2.1 / 2.1, 25: 3.4 / 3.4 N.m (fin wash 0.00)
+PASS CASE 2 TWIN DC-3: the fin flies in no wash (tailWash 0) - its reading switched = live to the bit at every speed - 5: -9.1 / -9.1, 14: -19.9 / -19.9, 25: -25.4 / -25.4 N.m (fin wash 0.00)
+PASS CASE 3 HANDED Twin Otter +1/-1: the torques cancel (< 1 N.m) and the fin's push is ~0 (< 20 N.m) - 5: tq 0.00 push 3.4, 14: tq 0.00 push 9.5, 25: tq 0.00 push 16.4
+PASS CASE 4 ONE OUT Twin Otter: the fin's reading switched = live to the bit (no slipstream on the fin) - 5: -11.5 / -11.5 N.m, thrust 8348 N x arm 2.76 m = 23017 N.m; 14: -32.1 / -32.1 N.m, thrust 8325 N x arm 2.76 m = 22953 N.m; 25: -55.3 / -55.3 N.m, thrust 7989 N x arm 2.76 m = 22024 N.m
+FAIL CASE 5 THREE 5 m/s: the nose's wake on the fin - the push stays left and does not grow switched - 706 vs 564 N.m; fin side force 154 vs 123 N
+PASS CASE 5 THREE 14 m/s: the nose's wake on the fin - the push stays left and does not grow switched - 561 vs 640 N.m; fin side force 122 vs 139 N
+PASS CASE 5 THREE 25 m/s: the nose's wake on the fin - the push stays left and does not grow switched - 462 vs 680 N.m; fin side force 100 vs 147 N
+42/46 checks
+GATE ENGTORQUE: FAIL (4)
+(exit code 1)
+
+──────── summary ────────
+ENGTORQUE FAIL   300.9 s
+total            300.9 s
+
+BATTERY: FAIL — never deliver red.
