@@ -58,3 +58,27 @@ CABINFIRST PASS   936.6 s
 GATE WORKSHOP: PASS
 WORKSHOP  PASS     0.1 s
 == line 16 start 01:17:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SHEDSHADOW
+   line 16 exit 0 01:20:13
+GATE SHEDSHADOW: PASS
+SHEDSHADOW PASS   133.3 s
+== line 17 start 01:20:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEVIEW
+   line 17 exit 0 01:20:17
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GARAGEVIEW PASS     4.9 s
+== per gate (keyh-W9, 01:20:17)
+COMMITHYGIENE PASS       1 PASS;
+KEYHOLD PASS       1 PASS;
+PROGRAMS PASS       1 PASS;
+HULLWARM PASS       1 PASS;
+BOOT PASS       1 PASS;
+WORLDRENDER PASS       1 PASS;
+SHADOWSKY PASS       1 PASS;
+GFX PASS       1 PASS;
+GARAGEFIRST PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+CABINFIRST PASS       1 PASS;
+WORKSHOP PASS       1 PASS;
+SHEDSHADOW PASS       1 PASS;
+GARAGEVIEW PASS       1 2 packs (jolene_cabin, jolene_home);      1 PASS;
+REDS KEYH W 9 DONE 01:20:18: PASS 14 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

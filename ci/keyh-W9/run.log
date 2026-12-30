@@ -1,0 +1,85 @@
+keyh-W9 HEAD 3aac382f044a5971d70774cd1ab73599e9aff849 start 2026-12-30T01:02:06Z
+== line 1 start 01:02:06: for f in src/viewer/app.js src/viewer/shader_warm.js tools/_keyhold_check.js tools/run_gates.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 4 files"
+   line 1 exit 0 01:02:06
+== line 2 start 01:02:06: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 01:02:08
+== line 3 start 01:02:08: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 01:02:08
+== line 4 start 01:02:08: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 4 exit 0 01:02:10
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     2.5 s
+== line 5 start 01:02:10: node tools/run_gates.js --no-build --jobs=1 --verbose --only=KEYHOLD
+   line 5 exit 0 01:02:10
+GATE KEYHOLD: PASS
+KEYHOLD   PASS     0.1 s
+== line 6 start 01:02:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS
+   line 6 exit 0 01:02:13
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+PROGRAMS  PASS     3.0 s
+== line 7 start 01:02:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HULLWARM
+   line 7 exit 0 01:02:13
+GATE HULLWARM: PASS
+HULLWARM  PASS     0.0 s
+== line 8 start 01:02:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   line 8 exit 0 01:02:14
+GATE BOOT: PASS
+BOOT      PASS     0.0 s
+== line 9 start 01:02:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORLDRENDER
+   line 9 exit 0 01:02:21
+GATE WORLDRENDER: PASS
+WORLDRENDER PASS     7.9 s
+== line 10 start 01:02:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SHADOWSKY
+   line 10 exit 0 01:02:22
+GATE SHADOWSKY
+GATE SHADOWSKY: PASS
+SHADOWSKY PASS     0.1 s
+== line 11 start 01:02:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX
+   line 11 exit 0 01:02:22
+GATE GFX
+GATE GFX: PASS
+GFX       PASS     0.5 s
+== line 12 start 01:02:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEFIRST
+   line 12 exit 0 01:02:22
+GATE GARAGEFIRST: PASS
+GARAGEFIRST PASS     0.2 s
+== line 13 start 01:02:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INTROSCENE
+   line 13 exit 0 01:02:22
+GATE INTROSCENE: PASS
+INTROSCENE PASS     0.0 s
+== line 14 start 01:02:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFIRST
+   line 14 exit 0 01:17:59
+GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the world
+GATE CABINFIRST: PASS
+CABINFIRST PASS   936.6 s
+== line 15 start 01:17:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORKSHOP
+   line 15 exit 0 01:17:59
+GATE WORKSHOP: PASS
+WORKSHOP  PASS     0.1 s
+== line 16 start 01:17:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SHEDSHADOW
+   line 16 exit 0 01:20:13
+GATE SHEDSHADOW: PASS
+SHEDSHADOW PASS   133.3 s
+== line 17 start 01:20:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEVIEW
+   line 17 exit 0 01:20:17
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GARAGEVIEW PASS     4.9 s
+== per gate (keyh-W9, 01:20:17)
+COMMITHYGIENE PASS       1 PASS;
+KEYHOLD PASS       1 PASS;
+PROGRAMS PASS       1 PASS;
+HULLWARM PASS       1 PASS;
+BOOT PASS       1 PASS;
+WORLDRENDER PASS       1 PASS;
+SHADOWSKY PASS       1 PASS;
+GFX PASS       1 PASS;
+GARAGEFIRST PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+CABINFIRST PASS       1 PASS;
+WORKSHOP PASS       1 PASS;
+SHEDSHADOW PASS       1 PASS;
+GARAGEVIEW PASS       1 2 packs (jolene_cabin, jolene_home);      1 PASS;
+REDS KEYH W 9 DONE 01:20:18: PASS 14 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh exit 0
