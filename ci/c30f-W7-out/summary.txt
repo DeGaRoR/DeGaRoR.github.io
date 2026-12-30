@@ -77,3 +77,8 @@ GATE TAXICLEAR: PASS
 GATE TAXICLEAR: PASS
 TAXICLEAR PASS   684.6 s  [4 shards]
 == line 20 start 15:26:48: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 20 exit 0 15:43:22
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   994.5 s
+== line 21 start 15:43:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
