@@ -228,7 +228,9 @@ function rows(code, tag, textSrc) {
   say(1, ons.lost === 0 && cnt(lS, x => x >= 5) === 0, '1. a busy compositor missing a refresh in 7, work 20-38 ms: ' + ons.lost + ' pictures lost, ' + cnt(lS, x => x >= 5) + ' shown after 5 refreshes or more');
   const lo = run(code, { on: false, work: light }), ln = run(code, { on: true, work: light });
   say(1, same(lo.screen, ln.screen) && !(ln.pres.modes > 0), '1. a light scene (10-26 ms): ' + (ln.pres.modes || 0) + ' hold changes, the screen ' + (same(lo.screen, ln.screen) ? 'exactly as off' : 'NOT as off'));
-  // 2. (A0's ruling 30 Dec: =2's design is a constant 3 while the hold is on) picture by picture, against the same picture off:
+  // 2. A0, 30 Dec 04:19 / 04:3x, the wording: "a picture that off already shows after 3 is never later"; "while the hold is on, at most 2
+  //    refreshes later, and never after a 4th because of the hold; hold off: nothing later at all" (=2's design is a constant 3 while the hold is on).
+  //    Picture by picture, against the same picture off:
   //    a picture off already shows after 3 (work of 30 ms or more on the real screen) is never later; while the hold is on, at most
   //    2 refreshes later and never after a 4th because of the hold (after 3 at most); the hold off: not one refresh later
   const limOf = (la, hold) => la >= 3 ? la : (hold ? Math.min(la + 2, 3) : la);
@@ -351,6 +353,7 @@ const neg = [
   [4, 'a held picture shown after a return, however old', plant('head', [['aa.keptAge() > EVEN_STALE_MS', 'false'], ['document.hidden && aa && aa.dropKept && aa.dropKept()', 'false']])],
   [6, 'the frame\'s work left in the drawn callback (no split: the held picture leaves only with that work)', plant('head', [['else if (evenHead2(ts, pc, timed)) return;', 'else if (pc) evenPresent(true);']])],
   [6, 'the hold switching eagerly (off after 3 light pictures)', plant('head', [['EVEN2_OFF_RUN = 300', 'EVEN2_OFF_RUN = 3']])],
+  [2, 'a heavy picture held a callback longer (one kept right before its late callback waits for the next: an off-after-3 picture later, clause 2)', plant('head', [['    evenPresent(false);   // the drawn refresh', '    if (aa.keptAge() < 2) return false;\n    evenPresent(false);   // the drawn refresh']])],
   [2, 'a held picture let out at a 4th refresh (it waits past its first drawn callback)', plant('head', [['    evenPresent(false);   // the drawn refresh', '    if (aa.keptAge() < 40) return false;\n    evenPresent(false);   // the drawn refresh']])],
   [9, 'the rest posted late (the frame\'s work one refresh behind its drawn callback)', plant('head', [['EV2.ch.port2.postMessage(0);', 'setTimeout(evenRest2, 17);']])],
   [8, 'the next animation frame asked only by the rest', plant('head', [['if (!timed && !cont) requestAnimationFrame(loop);', 'if (!timed && (cont || !EV2.hold)) requestAnimationFrame(loop);']])],
