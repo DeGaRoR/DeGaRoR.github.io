@@ -39,3 +39,4 @@ SIMWORKER-EDGES PASS  1717.8 s
 GATE WS109: PASS
 WS109     PASS  1506.6 s
 == WORKER-5 02:23:12: the list is HELD here, after line 10, for ep2-1 (A0: a short smoothness cut-in, WS-847). run.sh was frozen while line 10 ran, so it never started line 11; the 'line 10 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 10's process status). It resumes in this same tree with START=11 bash ci/c30tv/run.sh 5 <same OUT>.
+== line 11 start 02:24:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ALTIPORT
