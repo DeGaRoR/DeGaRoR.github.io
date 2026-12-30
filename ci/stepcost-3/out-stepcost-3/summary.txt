@@ -1,0 +1,5 @@
+stepcost-3 HEAD f2a7fc6d8d9a916a513e08355bc05fa61366ebcd node v22.23.5 nproc 4
+CHECK tools/_pilotstep_check.js | exit 0
+CHECK src/core/29_obstacles.js | exit 0
+CHECK src/core/44_vprofile.js | exit 0
+BUILD A | exit 0

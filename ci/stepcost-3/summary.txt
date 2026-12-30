@@ -1,1 +1,6 @@
-RUNNING stepcost-3 (* A0 REDS) on WORKER-4 since 01:35Z; its out lands in ci/stepcost-3/out-stepcost-3/ as it grows
+RUNNING stepcost-3 on WORKER-4, 01:35Z; run.sh's summary so far (ci/stepcost-3/out-stepcost-3/summary.txt):
+stepcost-3 HEAD f2a7fc6d8d9a916a513e08355bc05fa61366ebcd node v22.23.5 nproc 4
+CHECK tools/_pilotstep_check.js | exit 0
+CHECK src/core/29_obstacles.js | exit 0
+CHECK src/core/44_vprofile.js | exit 0
+BUILD A | exit 0
