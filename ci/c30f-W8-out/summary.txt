@@ -151,3 +151,77 @@ GATE BLUEPRINT: PASS
 STAND     PASS     0.1 s
 BLUEPRINT PASS     0.1 s
 == line 15 start 17:06:12: for n in 103 131 2 22 85 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 15 exit 0 17:35:45
+## DERIVED list:103
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:131
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:2
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:22
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:85
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:54
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30f-W8, 17:35:45)
+FLOATBITS FAIL       2 FAIL;      2 PASS;
+DMGCRASHUI PASS       1 PASS;
+TAILWHEEL FAIL       1 FAIL (1);
+GLIDE PASS       1 PASS;
+DMGHEAL PASS       1 PASS;
+DMGWALL PASS       1 PASS;
+PILOTACT PASS       1 PASS;
+QSPARITY PASS       1 PASS;
+COVERGROW PASS       1 PASS;
+WETFX-PAGE PASS       1 PASS;
+GPSFACE PASS       1 PASS;
+MISSIONFEAS FAIL       1 FAIL (2);
+STOL PASS       1 PASS;
+BOATLAB PASS       1 PASS;
+POD PASS       1 PASS;
+PHONEFX PASS       1 PASS;
+LABEND PASS       1 PASS;      1 the Lab test field, the take-off way from the stand;
+NACELLE PASS       1 PASS;
+PANELRULES PASS       1 PASS;
+BIPLANE PASS       1 PASS;
+INPUT PASS       1 PASS;
+ANGLEDLEG PASS       1 PASS;
+KITHOST PASS       1 PASS;
+FITMANUAL PASS       1 PASS;
+WETFX PASS       1 PASS;
+HEADING PASS       1 PASS;
+LAKEBED PASS       1 PASS;
+WORLDRENDER PASS       1 PASS;
+ENGHEADS PASS       1 PASS;
+WEATHERPLAN PASS       1 PASS;
+PLANELISTS PASS       1 PASS;
+SKINMAT PASS       1 PASS;
+STORY PASS       1 PASS;
+GROUNDQUERY PASS       1 PASS;
+BUILD PASS       1 PASS;
+ASSETBUDGET PASS       1 PASS;
+GEO PASS       1 PASS;
+HULLOVER PASS       1 PASS;
+MISSIONPROPS PASS       1 PASS;
+PILOTS PASS       1 PASS;
+CARS PASS       1 PASS;
+POSTFX PASS       1 PASS;
+WINGSMITH PASS       1 PASS;
+LIFE PASS       1 PASS;
+STAND PASS       1 PASS;
+BLUEPRINT PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:103 PASS
+list:131 PASS
+list:2 PASS
+list:22 PASS
+list:85 PASS
+list:54 PASS
+REDS C30F W 8 DONE 17:35:46: PASS 43 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
