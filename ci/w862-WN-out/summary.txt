@@ -35,3 +35,16 @@ GATE PREMCOOK
 GATE PREMCOOK: PASS
 PREMCOOK  PASS   461.6 s  [1 row PARKED]
 == line 11 start 07:05:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMRASTER
+   line 11 exit 0 07:10:10
+GATE PREMRASTER: PASS
+PREMRASTER PASS   266.5 s  [1 row PARKED]
+== per gate (w862-WN, 07:10:10)
+COMMITHYGIENE PASS       1 PASS;
+SUNHZ PASS       1 PASS;
+GE PASS       1 PASS;
+GROUNDCEIL PASS       1 PASS;
+MICRO PASS       1 PASS;
+MUDLADDER PASS       1 PASS;
+PREMCOOK PASS       1 PASS;
+PREMRASTER PASS       1 PASS;
+REDS W862 W N DONE 07:10:10: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
