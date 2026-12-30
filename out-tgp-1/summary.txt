@@ -1,1 +1,7 @@
-RUNNING tgp-1 (WORKER-10, 00:24:15Z): HEAD 43b0926ef1516ab2ad6a41097b15edca779924ae
+RUNNING tgp-1
+JOB tgp-1
+HEAD 43b0926ef1516ab2ad6a41097b15edca779924ae
+node v22.24.0 nproc 4 start 2026-12-30T00:24:17Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
