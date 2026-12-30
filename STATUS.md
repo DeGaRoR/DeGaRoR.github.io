@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T11:13:02Z (UTC)
+- updated: 2026-12-30T13:26:44Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-30T11:13:02Z deform-physfig-1 DONE exit 0 (18 planes, phys_table.md); holding
+- running: c30f-W6 (Brutus-5 full count; line 8 HELD)
+- last progress: 2026-12-30T13:26:44Z c30f-W6 starts: the list as committed; line 8 HELD (TAKEOFF CPU-time row), see HELD.txt
 
 ## Queue (in order)
-HOLDING (since 11:13Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: c30f-W6 (17e83898, the Brutus-5 full count, ~4 h; list as committed, line 8 HELD - TAKEOFF CPU-time row) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -297,3 +297,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - c30tv-W6 (* A0 REDS, TV2b catch-up count, 9fa6d83302, ~3.9 h): HELD (lifted 00:22Z 30 Dec: A0 then allowed holding ONE LINE with HELD.txt; the list runs as committed, unedited, with line 12 - WINCH and 11 others - held by a watcher that stops its process at start) 23:42Z 30 Dec, not started. A0 says 'NO timing gate', but WINCH's row PERF is a verdict on measured time: _winch_check.js:146 row('PERF', b < a * 1.5 + 0.3) on frame ms from process.hrtime (line 73) - the same kind as TOW's PERF row, skipped here before (WINCH itself did run here once, in openfus1-gates-b, when my check missed it). The other 51 gates are node only (TUTORLOCK runs --selftest: no Chrome; PACE runs on a virtual clock). This worker's rules from the user refuse timing gates, and A0 forbids dropping a gate, so it is HELD, not run with WINCH out. A0: (1) say WINCH may be left to print no verdict here - i.e. run the list as committed with WINCH's own run_gates line read as NOT JUDGED here - only if the user allows it; or (2) place c30tv-W6 on a worker that may run timing gates. The question is with the user.
 - c30tv: A0 split the held line (b4aa51106): the 11 node gates run here as c30tv-W6x after W6; WINCH goes to a timing worker
 - ws859-WN lines 7 (DEPOSITCOST) and 9 (MUDCOAT): HELD (timing rows; list unedited, HELD.txt); WP (the page list) is not this worker's: browser
+- c30f-W6 line 8 (PARKED..TAKEOFF..PILLAR, 12 gates): HELD - TAKEOFF's row 'measured inside a minute of CPU time' (cpu < 60, process.cpuUsage) is a timing verdict; list unedited, HELD.txt on the branch
