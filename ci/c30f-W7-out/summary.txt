@@ -62,3 +62,7 @@ SEATCULL  PASS  1164.3 s
 GATE BOOTLIFT: PASS
 BOOTLIFT  PASS  1845.8 s
 == line 17 start 14:42:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARMLOAD
+   line 17 exit 0 14:52:44
+GATE ARMLOAD: PASS
+ARMLOAD   PASS   611.3 s
+== line 18 start 14:52:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OBSTARM
