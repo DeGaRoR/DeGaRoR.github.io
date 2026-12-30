@@ -1,0 +1,5 @@
+pilot-rudassist-1d (A0 REDS), WORKER-10, alone
+HEAD e06e8e2ad4f489c064b3acedd5e1a6ced057e994 (want e06e8e2ad4f489c064b3acedd5e1a6ced057e994)
+19c27d9b65 an ancestor: yes
+UTC start 2026-12-30T21:08:21Z; nproc 4; node v22.24.0
+command, from the repo root: bash ci/rudassist-1d/run.sh "$PWD/out-rudassist-1d" (run.sh exactly as committed: node --check of its 10 files, build, the gate whole, then run_gates --jobs=1 --only=RUDDERASSIST)
