@@ -8,3 +8,4 @@ PACKINPUTS | exit 0 | GATE PACKINPUTS: PASS | wall 0.5 s | peak RSS 16 MiB / 40 
   PACKINPUTS PASS     0.1 s
 CONTROL | exit 1 | GATE PACKINPUTS: FAIL | wall 0.5 s | peak RSS 12 MiB / 39 MiB | 22:54:03-22:54:04Z
   CONTROL FAIL row:   FAIL 2b. the second pack draws 0 here (kept)
+  CONTROL: a FAIL row on "2b. the second pack draws 0 here (kept)": yes; "GATE PACKINPUTS: FAIL": yes; AS MEANT
