@@ -89,7 +89,7 @@ const STAND_CARDS = (() => {
         const s = S.treeH * (0.8 + 0.4 * R()) / p.h, yaw = R() * Math.PI * 2;
         const x = (ix - (n - 1) / 2) * sp + (R() - 0.5) * sp * 0.6, z = (iz - (n - 1) / 2) * sp + (R() - 0.5) * sp * 0.6;
         const m = new THREE.Matrix4().makeRotationY(yaw).scale(new THREE.Vector3(s, s, s)).setPosition(x, 0, z);
-        layout.push({ x, z, s, key: p.key });   // G3184: the block's trees, for the card composed from their sheets
+        layout.push({ x, z, s, key: p.key, yaw });   // G3184: the block's trees, for the card composed from their sheets (WS-897: at their own yaw)
         for (const q of b.parts) { let L = byMat.get(q.mat); if (!L) byMat.set(q.mat, L = []); L.push({ geo: q.geo, mat: q.mat, m }); }
       }
       const parts = [];
