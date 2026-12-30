@@ -1,0 +1,73 @@
+=== EVENPRES ===
+PASS today's PACE, loop head and render() (fixtures/evenpres_today.txt) and app.js / aa_resolve.js's are there
+PASS the switch's code is in aa_resolve.js / app.js (presentKept, dropKept, EVEN2, the word evenpres=2)
+PASS the switch's pieces lifted: the render site, the glare line, the hold mode's call, lastPass(), the api lines
+PASS 1. the fault is there with the switch off, work 20-38 ms: shown after 2 / 3 / other refreshes 355 / 1271 / 46
+PASS 1. switched on, work 20-38 ms: the hold ON, 1707 of 1707 pictures shown after exactly 3 refreshes, 0 sooner, 0 lost (time on the screen 0 / 1769 / 0 / 0, 1035 split)
+PASS 1. the recorder does not outrun the screen: recorder 88.4 % to 100.0 % twos, screen 56.7 % to 100.0 %
+PASS 1. a busy compositor missing a refresh in 7, work 20-38 ms: 0 pictures lost, 0 shown after 5 refreshes or more
+PASS 1. a light scene (10-26 ms): 0 hold changes, the screen exactly as off
+PASS 2. work 20-38 ms: 0 of 1369 pictures off shows after 3 later; hold on: 0 of 1735 past their limit (2 later, after 3 at most); hold off: 0 of 0 later than off
+PASS 2. work light 10-26 ms: 0 of 0 pictures off shows after 3 later; hold on: 0 of 0 past their limit (2 later, after 3 at most); hold off: 0 of 1768 later than off
+PASS 2. work 10-30 ms: 0 of 265 pictures off shows after 3 later; hold on: 0 of 1767 past their limit (2 later, after 3 at most); hold off: 0 of 0 later than off
+PASS 2. work 20-34 ms: 0 of 1088 pictures off shows after 3 later; hold on: 0 of 1767 past their limit (2 later, after 3 at most); hold off: 0 of 0 later than off
+PASS 2. work 40 ms: 0 of 1464 pictures off shows after 3 later; hold on: 0 of 1464 past their limit (2 later, after 3 at most); hold off: 0 of 0 later than off
+PASS 2. work 31-33 ms: 0 of 1767 pictures off shows after 3 later; hold on: 0 of 1767 past their limit (2 later, after 3 at most); hold off: 0 of 0 later than off
+PASS 2. work 20-38 ms with 30 % of it the GPU's: 0 of 902 pictures off shows after 3 later; hold on: 0 of 0 past their limit (2 later, after 3 at most); hold off: 0 of 1768 later than off
+PASS 3. off, 10-30 ms: the renderer's 16060 calls, the browser's 3453 and the screen's 1801 pictures as today
+PASS 3. off, 20-38 ms: the renderer's 14650 calls, the browser's 2295 and the screen's 1765 pictures as today
+PASS 3. off, the shader guard holding a frame in 17: the renderer's 15754 calls, the browser's 3462 and the screen's 1696 pictures as today
+PASS 3. off, the 60 cap: the renderer's 28808 calls, the browser's 3601 and the screen's 3601 pictures as today
+PASS 4. with none of the states below, work 20-38 ms: 1035 passes kept back (the rows below prove something)
+PASS 4. the 60 cap: 0 passes kept back
+PASS 4. no cap: 0 passes kept back
+PASS 4. a rig's clock: 0 passes kept back
+PASS 4. the garage: 0 passes kept back
+PASS 4. pause: 0 passes kept back
+PASS 4. photo mode: 0 passes kept back
+PASS 4. a screenshot: 0 passes kept back
+PASS 4. holdRender (the shader guard's held frame): 0 of 360 held pictures reached the screen
+PASS 4. a hidden tab with a picture held (picture 601): never shown stale after the return
+PASS 4. setSize() drops (or presents) a pending pass (through buildRT)
+PASS 4. setTier() drops (or presents) a pending pass (through buildRT, disposeRT)
+PASS 4. a lost context drops (or presents) a pending pass (within the webglcontextlost handler)
+PASS 6. a ramp in (10 to 38 ms over 30 s): 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 177 split
+PASS 6. a ramp out (38 to 10 ms over 30 s): 2 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 491 split
+PASS 6. work jumping 10 / 45 ms: 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 898 split
+PASS 6. work jumping 10-45 ms: 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 1124 split
+PASS 6. a light scene with a 31 ms picture in 20: 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 1778 split
+PASS 6. work 20-38 ms: 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 1035 split
+PASS 6. the pacer's 20-fps mode (38-42 ms, the work told): 1 hold changes, 0 held pictures sent out with work in the same task, 0 lost, 1197 split (the pacer at 20 for all 1200 pictures)
+PASS 8. a hidden tab while the rest is queued (1 s away): 150 pictures drawn in the last 5 s, the watchdog 0
+PASS 8. a message lost in 50: 149 pictures drawn in the last 5 s, the watchdog 20
+PASS 8. a lost context with a picture held: 150 pictures drawn in the last 5 s, the watchdog 0
+PASS 9. work 20-38 ms: 30.00 pictures a second on the screen with the switch on, 29.42 off (2.0 %; no fewer than 1 % below)
+PASS 9. work 24-30 ms: 30.00 pictures a second on the screen with the switch on, 30.00 off (0.0 %; no fewer than 1 % below)
+PASS 9. work a ramp in (10 to 38 ms over 30 s): 27.89 pictures a second on the screen with the switch on, 27.89 off (0.0 %; no fewer than 1 % below)
+PASS 9. work work jumping 10 / 45 ms: 30.00 pictures a second on the screen with the switch on, 26.47 off (13.3 %; no fewer than 1 % below)
+PASS 7. the trace: work 18 ms - 1768 of 1768 pictures shown after 2 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 22 ms - 1768 of 1768 pictures shown after 2 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 26 ms - 1768 of 1768 pictures shown after 2 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 32.5 ms - 219 of 219 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 34 ms - 95 of 95 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 38 ms - 872 of 872 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 7. the trace: work 42 ms - 883 of 883 pictures shown after 3 refreshes, 0 after 1, the tail's median 5.0 ms
+PASS 5. NEGATIVE for row 1 (the keep never asked): row 1 goes red
+PASS 5. NEGATIVE for row 3 (kept with the switch off): row 3 goes red
+PASS 5. NEGATIVE for row 4 (the states not consulted (garage, pause, photo, screenshot, hold, hidden)): row 4 goes red
+PASS 5. NEGATIVE for row 4 (a held picture shown after a return, however old): row 4 goes red
+PASS 5. NEGATIVE for row 6 (the frame's work left in the drawn callback (no split: the held picture leaves only with that work)): row 6 goes red
+PASS 5. NEGATIVE for row 6 (the hold switching eagerly (off after 3 light pictures)): row 6 goes red
+PASS 5. NEGATIVE for row 2 (a heavy picture held a callback longer (one kept right before its late callback waits for the next: an off-after-3 picture later, clause 2)): row 2 goes red
+PASS 5. NEGATIVE for row 2 (a held picture let out at a 4th refresh (it waits past its first drawn callback)): row 2 goes red
+PASS 5. NEGATIVE for row 9 (the rest posted late (the frame's work one refresh behind its drawn callback)): row 9 goes red
+PASS 5. NEGATIVE for row 8 (the next animation frame asked only by the rest): row 8 goes red
+PASS 5. NEGATIVE for row 4 (setSize / setTier / buildRT / disposeRT without the drop): row 4 goes red
+PASS 5. NEGATIVE for row 7 (the screen's tail set to 0: nothing between the script's end and the screen): row 7 goes red
+GATE EVENPRES: PASS
+
+──────── summary ────────
+EVENPRES  PASS     4.2 s
+total              4.2 s
+
+BATTERY: PASS

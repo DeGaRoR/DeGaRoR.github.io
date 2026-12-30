@@ -1,1 +1,54 @@
-RUNNING since 2026-12-30T04:03:52Z (WORKER-5)
+ep2g8-W5 HEAD 53bdcc933416d540d9889d6959bd4fb940667cf8 start 2026-12-30T04:04:27Z
+== line 1 start 04:04:27: for f in src/viewer/app.js tools/_evenpres_check.js tools/_flightrec_check.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
+   line 1 exit 0 04:04:27
+== line 2 start 04:04:27: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 04:04:30
+== line 3 start 04:04:30: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 04:04:30
+== line 4 start 04:04:30: node tools/_flightrec_check.js; echo "## flightrec plain exit $?"
+   line 4 exit 0 04:04:31
+GATE FLIGHTREC: FAIL
+== line 5 start 04:04:31: node tools/run_gates.js --no-build --jobs=1 --verbose --only=FLIGHTREC
+   line 5 exit 1 04:04:33
+GATE FLIGHTREC: FAIL
+FLIGHTREC FAIL     1.3 s
+== line 6 start 04:04:33: EVENPRES_SELFTEST=1 node tools/_evenpres_check.js; echo "## selftest exit $?"
+   line 6 exit 0 04:04:33
+GATE EVENPRES: PASS
+== line 7 start 04:04:33: EVENPRES_TRACE=1 node tools/_evenpres_check.js; echo "## verdict exit $?"
+   line 7 exit 0 04:04:37
+GATE EVENPRES: PASS
+== line 8 start 04:04:37: node tools/run_gates.js --no-build --jobs=1 --verbose --only=EVENPRES
+   line 8 exit 0 04:04:41
+GATE EVENPRES: PASS
+EVENPRES  PASS     4.2 s
+== line 9 start 04:04:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STEADY20
+   line 9 exit 0 04:04:42
+GATE STEADY20
+GATE STEADY20: PASS
+STEADY20  PASS     0.1 s
+== line 10 start 04:04:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PACE
+   line 10 exit 0 04:04:42
+GATE PACE: PASS
+PACE      PASS     0.2 s
+== line 11 start 04:04:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PACECADENCE
+   line 11 exit 0 04:04:42
+GATE PACECADENCE: PASS
+PACECADENCE PASS     0.3 s
+== line 12 start 04:04:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=AA
+   line 12 exit 0 04:04:42
+GATE AA: PASS
+AA        PASS     0.0 s
+== line 13 start 04:04:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INTROSCENE
+   line 13 exit 0 04:04:42
+GATE INTROSCENE: PASS
+INTROSCENE PASS     0.0 s
+== per gate (ep2g8-W5, 04:04:42)
+FLIGHTREC FAIL       2 FAIL;
+EVENPRES PASS       3 PASS;
+STEADY20 PASS       1 PASS;
+PACE PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+AA PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+REDS EP2G8 W 5 DONE 04:04:42: PASS 6 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
