@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-30T18:59:34Z
-RUNNING: evenpres3-WT (A0 REDS, evenpres3 for Perf's pair, needed by 21:00Z) since 18:58Z
+2026-12-30T19:03:40Z
+RUNNING: idle
 QUEUE PLACES: 1 evenpres3-WT RUNNING since 18:59Z (A0 REDS, claude/game-evenpres3 f9da9efe6e for Perf's pair, needed by 21:00Z: COMMITHYGIENE FLIGHTREC AA INTROSCENE UISMOKE alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
