@@ -2,3 +2,5 @@ RUNNING tarr-once-1 on WORKER-4 since 22:17Z, alone
 CHECK src/viewer/house_tarr.js | exit 0
 CHECK tools/_packinputs_check.js | exit 0
 BUILD | exit 0 (log build.log; never committed)
+COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | wall 10.6 s | peak RSS 211 MiB / 167 MiB | 22:19:37-22:19:48Z
+  COMMITHYGIENE PASS    10.2 s
