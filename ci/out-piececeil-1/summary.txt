@@ -14,3 +14,9 @@ COMMITHYGIENE PASS     6.6 s
 GATE PIECECEIL: FAIL
 PIECECEIL FAIL   385.1 s
 == line 6 start 00:49:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GROUNDCEIL
+   line 6 exit 0 01:12:43
+GATE GROUNDCEIL: PASS
+GROUNDCEIL PASS  1368.1 s
+== line 7 start 01:12:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFALL
+   line 7 exit 143 01:12:43
+== line 8 start 01:12:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RESTCAREFUL
