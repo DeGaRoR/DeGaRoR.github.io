@@ -82,3 +82,7 @@ GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 1
 GATE DMGFALL: PASS
 DMGFALL   PASS   117.7 s
 == line 17 start 05:03:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
+   line 17 exit 0 05:04:47
+GATE DMGWRECK: PASS
+DMGWRECK  PASS   101.0 s
+== line 18 start 05:04:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,RODROW,BENCHTORN,CLOCKBAKE,APHONEST,WILGAGEAR,COOL,DMGINST,SKIS,LABEND,FLYPOSE,PETRELTRIM
