@@ -38,3 +38,8 @@ GLLOSS    PASS     0.1 s
 GATE RADIALDIV: PASS
 RADIALDIV PASS   740.1 s
 == line 11 start 03:03:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGOCCUPANT
+   line 11 exit 0 03:10:04
+GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Unharmed","Light injuries","Heavy injuries","Life threatening","Fatal injuries"], the criteria behind it here only
+GATE DMGOCCUPANT: PASS
+DMGOCCUPANT PASS   366.5 s
+== line 12 start 03:10:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
