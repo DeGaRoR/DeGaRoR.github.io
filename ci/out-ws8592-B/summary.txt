@@ -22,3 +22,4 @@ DEPOSITCOST PASS       1 PASS;
 MUDDEPOSIT PASS       1 PASS;
 MUDCOAT PASS       1 PASS;
 REDS WS8592 W B DONE 05:27:34: PASS 3 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun

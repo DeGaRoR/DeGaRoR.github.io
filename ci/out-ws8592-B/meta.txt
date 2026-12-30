@@ -1,5 +1,5 @@
 JOB ws8592-B (* A0 REDS: ws8592-WB, a job NOW (A0, needed by 05:45Z; timed DEPOSITCOST MUDDEPOSIT MUDCOAT), cutting into c30tv-W5 (held after its line 18), list ci/ws8592/ws8592-WB.txt run EXACTLY as committed); out claude/ci-results-ws8592-WB, ci/out-ws8592-B/ (the folder out-ws8592-B as the job names it: summary.txt + line*.log; nothing built is pushed)
-start 2026-12-30T05:25:38Z; RUNNING
+start 2026-12-30T05:25:38Z; end 2026-12-30T05:27:41Z
 the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/ws8592-1 fetched by name; fresh detached worktree at 9bb85765e84e8e968b3c220894587ce0bc1b5d30, HEAD 9bb85765e84e8e968b3c220894587ce0bc1b5d30; from its root: bash ci/ws8592/run.sh B $PWD/out-ws8592-B (its line 1 builds the sources; never committed; the list unedited, no line skipped)
 afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
