@@ -1,0 +1,13 @@
+# cand-4-WN on 572b586bf7517288ebe2042ba252a287198671d3 (claude/ready/treefade-1), from flyDiy/, each alone, in this order:
+node --check src/viewer/render_world.js
+rm -rf tools/.joincache && node tools/build.js
+sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # tools/_commit_hygiene.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FADES   # tools/_fades_check.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREES   # tools/_tree_check.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPHOLD   # tools/_imphold_check.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK   # tools/_treewalk_check.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SMALLFAR   # tools/_smallfar_check.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHFAR   # tools/_patchfar_check.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS   # tools/_coverblocks_check.js
+# PROGRAMS and TREESHEETS are W1's
