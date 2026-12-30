@@ -14,3 +14,22 @@ COMMITHYGIENE PASS     4.3 s
 GATE IMPHOLD: PASS
 IMPHOLD   PASS     0.1 s
 == line 6 start 09:59:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREES
+   line 6 exit 0 09:59:15
+GATE TREES: PASS
+TREES     PASS     8.4 s
+== line 7 start 09:59:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SMALLFAR
+   line 7 exit 0 09:59:15
+GATE SMALLFAR
+GATE SMALLFAR: PASS
+SMALLFAR  PASS     0.1 s
+== line 8 start 09:59:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHFAR
+   line 8 exit 0 09:59:15
+GATE PATCHFAR: PASS
+PATCHFAR  PASS     0.1 s
+== per gate (ig4-WN, 09:59:15)
+COMMITHYGIENE PASS       1 PASS;
+IMPHOLD PASS       1 PASS;
+TREES PASS       1 PASS;
+SMALLFAR PASS       1 PASS;
+PATCHFAR PASS       1 PASS;
+REDS IG4 W N DONE 09:59:15: PASS 5 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
