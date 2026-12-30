@@ -26203,6 +26203,9 @@
         // WS-855: the key holds (a material whose key changed, the shadow pass) once the world is up - the loading screen gone, out of the
         // shed; they hold an object, not the frame, so they need no AA target (?guardkey=0: off)
         key: !(typeof location !== 'undefined' && /[?&]guardkey=0(&|$)/.test(location.search)), onKey: () => !inGarage && !holdRender && !!WF && !(typeof window !== 'undefined' && window.BOOT && window.BOOT.state !== 'gone'),
+        // (A0 30 Dec) what holds the FRAME rather than going missing alone while it links: the own plane and its crew (the craft's tree)
+        // and the runway / apron pavement, beside the ground family (shader_warm.js holdsFrame)
+        frameHold: o => { for (let p = o, i = 0; p && i < 64; p = p.parent, i++) { if (p === craft) return true; if (/^(runway:|pave:|pavement:)/.test(p.name || '')) return true; } return false; },
         pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
   // (the guard holds only behind the AA target: the scene pass draws there and a held frame is not resolved - aa.hold -
   // so the canvas keeps the last whole frame; with no target the scene draws onto the canvas and nothing is held)

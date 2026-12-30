@@ -185,7 +185,7 @@ var PROG_WARM = (() => {
     // GL state was touched, and next picture three finds the same program (the key is unchanged) and asks again; once
     // isReady() answers true the wrapper steps aside (the original getUniforms put back: nothing per draw afterwards).
     // A ground-family material held this way holds the whole frame, as the hold above does (?holdframe=ground: no hole
-    // in the ground). Outside a guarded draw (compile paths, full-screen passes) getUniforms is three's own.
+    // in the ground), and so do the own plane, its crew and the runway (opt.frameHold, below). Outside a guarded draw (compile paths, full-screen passes) getUniforms is three's own.
     // Counted: G.stats.keyHeld (draws), keyPrograms, keyShadow, keyReady; events 'guardkey' (a program first held: its
     // name, material, owner, pass) and 'guardkeyready' (pictures held, ms). ?guardkey=0: off (the way back).
     const KEYON = opt.key !== false, HOLD = { guardKeyHold: true }, keyHeld = new Map();
@@ -193,7 +193,20 @@ var PROG_WARM = (() => {
     Object.assign(G.stats, { keyHeld: 0, keyPrograms: 0, keyShadow: 0, keyReady: 0, keyWhat: [] });
     G.keyWaitNow = 0; G.keyWaitGround = 0;
     const FR = () => (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
-    let curMat = null, curObj = null;
+    let curMat = null, curObj = null, curCam = null;
+    // (A0 30 Dec: a link takes 0.7-1.3 s, 20-40 pictures - a tree or a shadow may be missing that long, the own plane, the crew
+    // and the runway may not) WHAT HOLDS THE FRAME: the ground family, and what opt.frameHold(object, material) answers for
+    // (app.js: the craft's tree - the aeroplane and its crew - and the strips' and aprons' pavement), cached per object;
+    // everything else is held alone, and its 'guardkey' event says how large it stood on the screen (px: its bounding
+    // sphere's radius at the eye, scene pass) and its 'guardkeyready' how long it was missing
+    const fhC = new WeakMap();
+    const holdsFrame = (o, m) => { if (m && (m.groundFamily || m.heavyLink)) return true; if (!opt.frameHold || !o) return false;
+      let v = fhC.get(o); if (v === undefined) { try { v = !!opt.frameHold(o, m); } catch (x) { v = false; } fhC.set(o, v); } return v; };
+    const pxOf = (o, cam) => { try {
+      const g = o && o.geometry; if (!g || !cam || !cam.isPerspectiveCamera) return null; if (!g.boundingSphere) return null;
+      const c = g.boundingSphere.center.clone().applyMatrix4(o.matrixWorld), r = g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis();
+      const d = Math.max(0.01, c.distanceTo(cam.getWorldPosition(c.clone().set(0, 0, 0)))), H = (renderer.domElement && renderer.domElement.height) || 1080;
+      return Math.round(r / (d * Math.tan(cam.fov * Math.PI / 360)) * H / 2); } catch (x) { return null; } };
     const wrapProg = p => {
       if (!KEYON || !p || p.__gk || typeof p.getUniforms !== 'function' || typeof p.isReady !== 'function') return;
       p.__gk = 1; const gu = p.getUniforms;
@@ -205,14 +218,16 @@ var PROG_WARM = (() => {
             p.getUniforms = gu;
             if (e) { keyHeld.delete(p); G.stats.keyReady++; const F = FR(), ms = Math.round(performance.now() - e.t);
               if (e.w) { e.w[3] = e.frames; e.w[4] = ms; }
-              if (F && F.event) F.event('guardkeyready', ms, { prog: p.name, frames: e.frames, shadow: e.shadow }); }
+              if (F && F.event) F.event('guardkeyready', ms, { prog: p.name, frames: e.frames, shadow: e.shadow, frame: !!e.frame }); }
             return gu.apply(this, arguments);
           }
           if (!e) {
             const m = curMat, o = curObj, own = m && m.userData && m.userData.progOwner ? [].concat(m.userData.progOwner)[0] : null;
             e = { t: now, p: 0, f: -1, frames: 0, shadow: inShadow > 0, w: null };
             keyHeld.set(p, e); G.stats.keyPrograms++; if (e.shadow) G.stats.keyShadow++;
-            const d = { prog: p.name, mat: m ? (m.name || m.type) : null, obj: o ? (o.name || o.type) : null, owner: own, pass: e.shadow ? 'shadow' : 'scene' };
+            const d = { prog: p.name, mat: m ? (m.name || m.type) : null, obj: o ? (o.name || o.type) : null, owner: own, pass: e.shadow ? 'shadow' : 'scene',
+              frame: !e.shadow && holdsFrame(o, m), px: e.shadow ? null : pxOf(o, curCam) };
+            e.frame = d.frame;
             if (G.stats.keyWhat.length < 40) G.stats.keyWhat.push(e.w = [d.obj + '/' + d.mat + (own ? ' <' + own + '>' : ''), d.prog, d.pass, 0, 0]);
             const F = FR(); if (F && F.event) F.event('guardkey', null, d);
           }
@@ -233,16 +248,16 @@ var PROG_WARM = (() => {
       if (sm && typeof sm.render === 'function') { const sr = sm.render; sm.render = function () { inShadow++; try { return sr.apply(this, arguments); } finally { inShadow--; } }; }
     }
     const keyGuarded = scene => KEYON && (opt.onKey ? opt.onKey() : opt.on()) && (scene ? opt.scenes().indexOf(scene) >= 0 : inShadow > 0);
-    const drawKeyed = (self, args, scene, material, object) => {
-      const pm = curMat, po = curObj; curMat = material; curObj = object; drawing++;
+    const drawKeyed = (self, args, camera, scene, material, object) => {
+      const pm = curMat, po = curObj, pc = curCam; curMat = material; curObj = object; curCam = camera; drawing++;
       try { return orig.apply(self, args); }
       catch (x) {
         if (x !== HOLD) throw x;
         G.stats.keyHeld++;
-        if (scene) { G.heldNow++; G.keyWaitNow++; const g = !!(material && (material.groundFamily || material.heavyLink)); if (g) { G.heldGround++; G.keyWaitGround++; }
+        if (scene) { G.heldNow++; G.keyWaitNow++; const g = holdsFrame(object, material); if (g) { G.heldGround++; G.keyWaitGround++; }
           if (keyFresh < 12) { keyFresh++; if (newNow.length < 12) newNow.push((object.name || object.type) + '/' + (material.name || material.type) + ' (key)'); } }
         return;
-      } finally { drawing--; curMat = pm; curObj = po; }
+      } finally { drawing--; curMat = pm; curObj = po; curCam = pc; }
     };
     renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
       if (scene && material && opt.on() && opt.scenes().indexOf(scene) >= 0) {
@@ -258,7 +273,7 @@ var PROG_WARM = (() => {
           return;
         }
       }
-      if (material && keyGuarded(scene)) return drawKeyed(this, arguments, scene, material, object);   // WS-855
+      if (material && keyGuarded(scene)) return drawKeyed(this, arguments, camera, scene, material, object);   // WS-855
       return orig.apply(this, arguments);
     };
     // opt.firstUse (?firstuse=1, PERF-LEAD 22 Nov): the held material's linked programs pay three's FIRST USE here

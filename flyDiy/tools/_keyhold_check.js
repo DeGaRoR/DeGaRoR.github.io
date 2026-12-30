@@ -16,7 +16,9 @@
 //   K4  a ground-family material held this way holds the frame (settle -> waitGround > 0: ?holdframe=ground)
 //   K5  what is NOT guarded still waits as three does (the detector is live: no false pass): the loading screen
 //       (onKey false), another scene (a full-screen pass), ?guardkey=0 (opt.key false)
-//   K6  the game wires it: app.js hands the guard key (?guardkey=0) and onKey (out of the shed, the loading screen gone)
+//   K7  the own plane (the craft's tree) and the runway hold the FRAME (opt.frameHold, A0 30 Dec), anything else is held
+//       alone - its size on the screen (px) and how long it was missing (ms, pictures) logged
+//   K6  the game wires it (+ frameHold): app.js hands the guard key (?guardkey=0) and onKey (out of the shed, the loading screen gone)
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const { makeGL, THREE_SRC, ROOT } = require('./_fake_gl.js');
@@ -66,7 +68,7 @@ function rig(opt) {
   const box = new THREE.BoxGeometry(1, 1, 1);
   const mk = (mat, x, cast) => { const m = new THREE.Mesh(box, mat); m.position.x = x; m.castShadow = !!cast; m.receiveShadow = true; scene.add(m); return m; };
   const flags = { on: true, onKey: true };
-  const G = PW.guard(THREE, renderer, { on: () => flags.on, onKey: () => flags.onKey, scenes: () => [scene], key: o.key !== false });
+  const G = PW.guard(THREE, renderer, { on: () => flags.on, onKey: () => flags.onKey, scenes: () => [scene], key: o.key !== false, frameHold: o.frameHold });
   const frame = (sc) => { renderer.render(sc || scene, cam); G.settle(cam); G.flush(cam); };
   const progOf = mat => { const p = renderer.properties.get(mat).currentProgram; return p ? p.program : null; };
   return { THREE, renderer, gl, S, G, ctx, scene, other, cam, sun, mk, frame, flags, events, progOf };
@@ -121,6 +123,24 @@ function rig(opt) {
   G.flush(R.cam);
 }
 
+// ---- K7: the own plane and the runway hold the frame (opt.frameHold); anything else is held alone, its size and time logged
+{
+  let craftG = null;
+  const R = rig({ frameHold: ob => { for (let p = ob; p; p = p.parent) { if (p === craftG) return true; if (/^runway:/.test(p.name || '')) return true; } return false; } }), { THREE, S, G } = R;
+  craftG = new THREE.Group(); R.scene.add(craftG);
+  const pm = new THREE.MeshStandardMaterial(); const plane = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), pm); craftG.add(plane);
+  const tm = new THREE.MeshLambertMaterial(); const tree = R.mk(tm, 3, false); tree.name = 'tree';
+  R.frame(); R.frame();
+  S.slow = true; R.scene.add(new THREE.PointLight(0xffffff, 1));
+  R.renderer.render(R.scene, R.cam); G.settle(R.cam);
+  const ev = R.events.filter(e => e[0] === 'guardkey' && e[2] && e[2].pass === 'scene'), evP = ev.find(e => e[2].mat === 'MeshStandardMaterial'), evT = ev.find(e => e[2].obj === 'tree');
+  ok(S.waits === 0 && G.waitGround > 0 && evP && evP[2].frame === true, 'K7 the own plane (under the craft) held: it holds the frame (waitGround ' + G.waitGround + '), no wait');
+  ok(evT && evT[2].frame === false && typeof evT[2].px === 'number' && evT[2].px > 0, 'K7 a tree held alone, its size on the screen logged (px ' + (evT && evT[2].px) + ')');
+  G.flush(R.cam); S.notReady.clear(); S.slow = false; R.frame();
+  const rd = R.events.filter(e => e[0] === 'guardkeyready');
+  ok(rd.length >= 2 && rd.every(e => typeof e[1] === 'number' && e[2].frames >= 1), 'K7 how long each was held logged (guardkeyready: ms + pictures, ' + rd.length + ' programs)');
+}
+
 // ---- K5: what is not guarded waits, as three does (the detector is live) --------------------------------------------
 {
   const R = rig(), { THREE, S } = R;
@@ -146,6 +166,7 @@ function rig(opt) {
   const app = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
   const i = app.indexOf('PROG_WARM.guard(THREE, renderer, {'), call = i > 0 ? app.slice(i, app.indexOf(') : null;', i)) : '';
   ok(/key: !\(typeof location !== 'undefined' && \/\[\?&\]guardkey=0\(&\|\$\)\/\.test\(location\.search\)\)/.test(call), 'K6 app.js: key (?guardkey=0 the way back)');
+  ok(/frameHold: o => \{ for \(let p = o, i = 0; p && i < 64; p = p\.parent, i\+\+\) \{ if \(p === craft\) return true; if \(\/\^\(runway:\|pave:\|pavement:\)\/\.test/.test(call), 'K6 app.js: frameHold - the craft (plane, crew) and the runway / apron pavement hold the frame');
   ok(/onKey: \(\) => !inGarage && !holdRender && !!WF && !\(typeof window !== 'undefined' && window\.BOOT && window\.BOOT\.state !== 'gone'\)/.test(call), 'K6 app.js: onKey - out of the shed, the loading screen gone');
 }
 
