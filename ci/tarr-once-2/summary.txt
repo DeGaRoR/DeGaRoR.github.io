@@ -1,1 +1,1 @@
-QUEUED tarr-once-2 (* A0 REDS, Airfields) on WORKER-4 at 22:33:14Z: right after pilot-rudassist-1g.
+RUNNING tarr-once-2 on WORKER-4 since 22:53Z, alone
