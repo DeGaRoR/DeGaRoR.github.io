@@ -14,3 +14,7 @@ PAVEXACT  PASS   346.8 s
    line 4 exit 0 22:43:10 wall 701 s, peak RSS one process 4916 MB, all processes 4916 MB (ps every 10 s)
 GATE PBLUR: PASS
 PBLUR     PASS   700.6 s
+== line 5 start 22:43:12: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONEFX
+   line 5 exit 0 22:44:32 wall 80 s, peak RSS one process 2406 MB, all processes 2406 MB (ps every 10 s)
+GATE PHONEFX: PASS
+PHONEFX   PASS    74.7 s
