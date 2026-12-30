@@ -17,3 +17,4 @@ KTX2  GATE KTX2: PASS  | exit 0, wall 80 s
 LAKEBED  GATE LAKEBED: PASS  | exit 0, wall 11 s
 LIFE  GATE LIFE: PASS  | exit 0, wall 0 s
 LIGHT  GATE LIGHT: PASS  | exit 0, wall 8 s
+MATLIB  GATE MATLIB: PASS  | exit 0, wall 46 s
