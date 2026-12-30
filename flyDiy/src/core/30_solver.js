@@ -226,6 +226,11 @@ function makeSim(def, world) {
   // wheel turns by steerMax(def, ground speed) x the pedal (39_ground_path), the angle read once a frame (step); live, every
   // line reads P_.twSteer exactly as before (the ternaries below take that branch, bit for bit)
   const STEER_NEW = typeof steerNewOn === 'function' && steerNewOn();
+  // WS-899 SWIRL-NEW: under ?swirl=new (FLYDIY_SWIRL 'new' at the sim's making: the page's URL, the worker's init, a gate's env)
+  // the slipstream stays inside its wake - its swirl stops at the wake radius, and a fin strip flies the share of its height
+  // inside the wake in the wash and the rest in the free stream (two forces summed). Live, no line below changes (bit for bit)
+  const SWIRL_NEW = typeof FLYDIY_SWIRL === 'string' ? FLYDIY_SWIRL === 'new'
+    : typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_SWIRL === 'new';
   let twEff = P_.twSteer;
   const PP = POWERPLANTS[P_.powerplant];
   // The PROP may be the aeroplane's own rather than the powerplant's: a GARAGE
@@ -3630,6 +3635,63 @@ function makeSim(def, world) {
   // per engine, refreshed by the thrust pass: the hub (mount centroid), the swirl rate, the wake radius, the sense
   const SW_HUB = new Float64Array(SENSE.length * 3), SW_W = new Float64Array(SENSE.length), SW_R = new Float64Array(SENSE.length);
   let swirlOn = false;
+  // WS-899 SWIRL-NEW: each disc's wake radius whenever it thrusts (the swirl switch or not: the wash has an edge too), the
+  // fin strips' share inside it (SH_F, published: GATE ENGTORQUE's rows read it) and the share's mean point (_shP)
+  const SW_RW = SWIRL_NEW ? new Float64Array(SENSE.length) : null;
+  const SH_F = SWIRL_NEW ? new Float64Array(def.strips.length).fill(1) : null;
+  const _shP = [0, 0, 0];
+  if (SWIRL_NEW) { out.finShare = SH_F; out.wakeRW = SW_RW; }
+  // ...and THE FIN'S OWN READING (GATE ENGTORQUE's referee: under the switch, or a gate's PAR.propFx.finDiag = 1 on a live
+  // sim - a sum the forces never read, so the live flight stays itself): each pass, the fin strips' yaw moment about the CG
+  // (out.finYaw, N.m along yUp, + = nose LEFT), their roll moment about disc 0's axis (out.finRoll, along xAft: what the
+  // fin takes back out of the wake's spin), the swirl's torque Qs (out.finQs) and the smallest offset off that axis of a
+  // fin strip's part inside the wake (out.finDmin, m; Infinity: none inside)
+  const FIN_DIAG = SWIRL_NEW || PFX.finDiag === 1;
+  const SW_QS = FIN_DIAG ? new Float64Array(SENSE.length) : null;
+  if (FIN_DIAG) { out.finYaw = 0; out.finRoll = 0; out.finSide = 0; out.finQs = 0; out.finDmin = Infinity; }
+  const _fcg = [0, 0, 0];
+  // SWIRL-NEW (c) THE MOMENTUM BOUND (WS-899 -3, A0 30 Dec: "the fin cannot take more of the wake's spin than the air it
+  // turns carries"). A lifting surface of span b turns the air of a stream tube of diameter b (lifting-line's capture
+  // tube, pi b^2 / 4); a fin's tube sits about its span's middle, and only its overlap with the wake carries spin. In a
+  // solid-body wake the spin flux of an area goes as r^2 dA, so the overlap carries capFrac of the shaft's Qs. A fin (a
+  // chain of trussed fin strips, root to tip) has the swirl's own increment of its strips' forces (the force less the same
+  // strip's force with no swirl, rudder and wash kept) scaled by one factor K so that the roll it takes back about the
+  // disc's axis stays within that share - the force is applied as it was in the loop, and the scale lands after it, on the
+  // same nodes: no lag. Only the swirl's part moves (the push); the wash's, the rudder's and the free stream's stay.
+  // Off: PAR.propFx.finCap 0 (-1's reading). Named cuts: a fin without fin end nodes is not capped; the tube is the fin's
+  // whole span as drawn (a fin leaning in the wake projects shorter - not taken).
+  const CAP_ON = SWIRL_NEW && PFX.finCap !== 0;
+  const FG_OF = CAP_ON ? new Int16Array(def.strips.length).fill(-1) : null;
+  const FIN_G = [];
+  if (CAP_ON) {
+    const S = def.strips, fins = [];
+    S.forEach((st, i) => { if (st.kind === 'fin' && st.fIn != null && st.wash > 0) fins.push(i); });
+    const nextOf = i => fins.find(j => S[j].fIn === S[i].fOut && S[j].rIn === S[i].rOut);
+    for (const i of fins) {
+      if (fins.some(j => S[j].fOut === S[i].fIn && S[j].rOut === S[i].rIn)) continue;   // (not a chain's root)
+      const g = { strips: [], disc: 0 };
+      for (let c = i, guard = 0; c != null && guard < 64; c = nextOf(c), guard++) { if (FG_OF[c] >= 0) break; FG_OF[c] = FIN_G.length; g.strips.push(c); }
+      FIN_G.push(g);
+    }
+  }
+  const CAP_R = new Float64Array(FIN_G.length), CAP_B = new Float64Array(FIN_G.length);
+  const CAP_D = new Float64Array(Math.max(1, def.strips.length) * 6);   // each capped strip's applied swirl increment and its point
+  const CAP_L = [];                                                      // the strips recorded this pass
+  if (CAP_ON) { out.finCapK = 1; out.finCapB = 0; out.finCapTake = 0; out.finCapPhi = 0; }
+  // the share of a solid-body wake's spin (radius R) inside a circle of radius a whose centre is c off the axis:
+  // int r^2 dA over the overlap / (pi R^4 / 2), the overlap's angle at each radius by the cosine rule (48 rings)
+  function capFrac(c, a, R) {
+    if (!(R > 0) || !(a > 0)) return 0;
+    const N = 48, h = R / N; let s = 0;
+    for (let i = 1; i <= N; i++) {
+      const r = i * h; let th;
+      if (r + c <= a) th = 2 * Math.PI;
+      else if (r <= c - a || r >= c + a) th = 0;
+      else th = 2 * Math.acos(Math.max(-1, Math.min(1, (r * r + c * c - a * a) / (2 * r * c))));
+      s += (i === N ? 0.5 : 1) * r * r * r * th;
+    }
+    return Math.min(1, s * h / (0.5 * Math.PI * R * R * R * R));
+  }
   // ENGINE-CONFIGS-2 (G3490): A LAYOUT'S STRIPS NAME THEIR DISC (62_gen_aero genStripsLayout, `washE`: an engine, -2
   // the push-pull's centreline in series, -1 none). Their wash is that disc's own (its own thrust through momentum
   // theory, the mean disc's law), so a dead engine takes the wake off what flies behind IT; the swirl at a tail strip
@@ -3759,6 +3821,12 @@ function makeSim(def, world) {
       // SWIRL: the torque that goes with the model's thrust (thrust is linear in the lever, the idle's torque makes
       // none), its angular momentum carried by the contracted wake as a solid-body rotation
       SW_W[k] = 0; SW_R[k] = 0;
+      if (SW_QS) SW_QS[k] = 0;
+      if (SW_RW) {   // SWIRL-NEW: the wake's radius (the line below's law), whether or not it swirls
+        SW_RW[k] = 0;
+        if (T > 0) { const Ak = PRX && PRX[k] ? PRX[k].A : PROPA, wsh = Math.sqrt(Vf * Vf + 2 * T / (rho * Ak)) - Vf;
+          SW_RW[k] = propRK(k) * Math.sqrt((Vf + 0.5 * wsh) / Math.max(1e-6, Vf + wsh)); }
+      }
       if (FX_SW && T > 0 && Q_R > 0) {
         const lev = Math.max(0, Math.min(1, ctl.thr * LEV(k)));
         const Qs = lev * powerK * Q_R;
@@ -3767,6 +3835,7 @@ function makeSim(def, world) {
         const Vw = Math.max(1, Vf + wsh), Rw = propRK(k) * Math.sqrt((Vf + 0.5 * wsh) / Math.max(1e-6, Vf + wsh));
         if (Qs > 0 && Rw > 0.05) {
           SW_W[k] = sn * 2 * Qs / (rho * Vw * Math.PI * Rw * Rw * Rw * Rw); SW_R[k] = Rw; swirlOn = true;
+          if (SW_QS) SW_QS[k] = sn * Qs;
         }
       }
     }
@@ -3781,7 +3850,7 @@ function makeSim(def, world) {
         let dx = sx - SW_HUB[k*3], dy = sy - SW_HUB[k*3+1], dz = sz - SW_HUB[k*3+2];
         const a = dx*xAft[0] + dy*xAft[1] + dz*xAft[2];
         dx -= a * xAft[0]; dy -= a * xAft[1]; dz -= a * xAft[2];
-        const d = hyp3(dx, dy, dz), Rw = SW_R[k], g = d <= Rw ? 1 : Math.max(0, 1 - (d - Rw) / (0.25 * Rw));
+        const d = hyp3(dx, dy, dz), Rw = SW_R[k], g = d <= Rw ? 1 : SWIRL_NEW ? 0 : Math.max(0, 1 - (d - Rw) / (0.25 * Rw));
         if (!g) continue;
         const w = SW_W[k] * g;
         o[0] += w * (dy*xAft[2] - dz*xAft[1]); o[1] += w * (dz*xAft[0] - dx*xAft[2]); o[2] += w * (dx*xAft[1] - dy*xAft[0]);
@@ -3798,12 +3867,76 @@ function makeSim(def, world) {
       if (d < bd) { bd = d; best = k; bdx = dx; bdy = dy; bdz = dz; }
     }
     if (best < 0) return o;
-    const Rw = SW_R[best], g = bd <= Rw ? 1 : Math.max(0, 1 - (bd - Rw) / (0.25 * Rw));
+    const Rw = SW_R[best], g = bd <= Rw ? 1 : SWIRL_NEW ? 0 : Math.max(0, 1 - (bd - Rw) / (0.25 * Rw));
     if (!g) return o;
     // v = sense . w_s . (forward x d) = w_s . (d x xAft) (the sense is in SW_W)
     const w = SW_W[best] * g;
     o[0] = w * (bdy*xAft[2] - bdz*xAft[1]); o[1] = w * (bdz*xAft[0] - bdx*xAft[2]); o[2] = w * (bdx*xAft[1] - bdy*xAft[0]);
     return o;
+  }
+  // WS-899 SWIRL-NEW: A FIN STRIP'S SHARE INSIDE ITS WAKE. The strip's span line runs from its root's chord middle (fIn, rIn)
+  // to its tip's (fOut, rOut); its offset off the disc's axis is linear along it, so the part inside the wake radius is one
+  // interval of the quadratic |d(s)| <= Rw, s in [0, 1]. Returns that length share f and leaves the interval's middle in
+  // _shP: the swirl there is the mean over the part inside (solid-body: linear in the offset). The disc is the strip's own
+  // (a layout's washE), else the running disc nearest its middle; no wake radius known: 1, the strip as it flew before.
+  // (The share is of the span, not the area: a fin's taper over one strip is small - the honest cut.)
+  function finShare(st, si) {
+    const fi = st.fIn * 3, fo = st.fOut * 3, ri = st.rIn * 3, ro = st.rOut * 3;
+    const bx = 0.5 * (p[fi] + p[ri]), by = 0.5 * (p[fi+1] + p[ri+1]), bz = 0.5 * (p[fi+2] + p[ri+2]);
+    const tx = 0.5 * (p[fo] + p[ro]), ty = 0.5 * (p[fo+1] + p[ro+1]), tz = 0.5 * (p[fo+2] + p[ro+2]);
+    let k = WE && WE[si] >= 0 ? WE[si] : -1;
+    if (k < 0) {
+      let bd = Infinity; const mx = 0.5 * (bx + tx), my = 0.5 * (by + ty), mz = 0.5 * (bz + tz);
+      for (let j = 0; j < SW_RW.length; j++) {
+        if (!(SW_RW[j] > 0)) continue;
+        let dx = mx - SW_HUB[j*3], dy = my - SW_HUB[j*3+1], dz = mz - SW_HUB[j*3+2];
+        const a = dx*xAft[0] + dy*xAft[1] + dz*xAft[2];
+        dx -= a * xAft[0]; dy -= a * xAft[1]; dz -= a * xAft[2];
+        const d = hyp3(dx, dy, dz);
+        if (d < bd) { bd = d; k = j; }
+      }
+    }
+    _shP[0] = 0.5 * (bx + tx); _shP[1] = 0.5 * (by + ty); _shP[2] = 0.5 * (bz + tz);
+    const Rw = k >= 0 ? SW_RW[k] : 0;
+    if (!(Rw > 0)) return 1;
+    // the root's and the tip's offsets off disc k's axis, and the span line between them
+    let dx = bx - SW_HUB[k*3], dy = by - SW_HUB[k*3+1], dz = bz - SW_HUB[k*3+2];
+    let a = dx*xAft[0] + dy*xAft[1] + dz*xAft[2];
+    dx -= a * xAft[0]; dy -= a * xAft[1]; dz -= a * xAft[2];
+    let ex = tx - SW_HUB[k*3], ey = ty - SW_HUB[k*3+1], ez = tz - SW_HUB[k*3+2];
+    a = ex*xAft[0] + ey*xAft[1] + ez*xAft[2];
+    ex -= a * xAft[0] + dx; ey -= a * xAft[1] + dy; ez -= a * xAft[2] + dz;
+    const A = ex*ex + ey*ey + ez*ez, B = 2 * (dx*ex + dy*ey + dz*ez), C = dx*dx + dy*dy + dz*dz - Rw * Rw;
+    let lo = 0, hi = 1;
+    if (A < 1e-12) { if (C > 0) return 0; }
+    else {
+      const D = B * B - 4 * A * C;
+      if (D <= 0) return 0;
+      const q = Math.sqrt(D);
+      lo = Math.max(0, (-B - q) / (2 * A)); hi = Math.min(1, (-B + q) / (2 * A));
+      if (hi <= lo) return 0;
+    }
+    const sm = 0.5 * (lo + hi);
+    _shP[0] = bx + (tx - bx) * sm; _shP[1] = by + (ty - by) * sm; _shP[2] = bz + (tz - bz) * sm;
+    // (the referee's: the inside part's smallest offset off the axis - the line's closest point, kept within the part)
+    const s0 = A < 1e-12 ? lo : Math.min(hi, Math.max(lo, -B / (2 * A))), dm = Math.sqrt(Math.max(0, A * s0 * s0 + B * s0 + C + Rw * Rw));
+    if (dm < out.finDmin) out.finDmin = dm;
+    return hi - lo;
+  }
+  // the free stream's part of a fin strip (SWIRL-NEW): its air with no wash and no swirl, its own angle and q; its force
+  // into _fs (the rudder's deflection as the fin's own, the fin's polar)
+  const _fs = [0, 0, 0];
+  function finFree(rx, ry, rz, area, P, rho) {
+    _fs[0] = _fs[1] = _fs[2] = 0;
+    const u = rx*sc[0]+ry*sc[1]+rz*sc[2], w_ = rx*sn[0]+ry*sn[1]+rz*sn[2], V2 = u*u + w_*w_;
+    if (V2 < 0.01 || !(area > 0)) return _fs;
+    const al = Math.atan2(w_, u) + P_.rudTau * ctl.dr * PAR.rudderSign;
+    const PO = polar(al, P, 1), Cl = PO[0], Cd = PO[1];
+    const q = 0.5 * rho * V2 * area, iv = 1 / Math.sqrt(V2);
+    const dx=(u*sc[0]+w_*sn[0])*iv, dy=(u*sc[1]+w_*sn[1])*iv, dz=(u*sc[2]+w_*sn[2])*iv;
+    const lx=(u*sn[0]-w_*sc[0])*iv, ly=(u*sn[1]-w_*sc[1])*iv, lz=(u*sn[2]-w_*sc[2])*iv;
+    _fs[0] = q*(Cl*lx + Cd*dx); _fs[1] = q*(Cl*ly + Cd*dy); _fs[2] = q*(Cl*lz + Cd*dz);
+    return _fs;
   }
   const _sw = [0, 0, 0];
   function aeroPass(probe) {
@@ -3962,7 +4095,7 @@ function makeSim(def, world) {
           f[e*3+2] -= per * xAft[2];
         }
       }
-      if (FX_ON) propMoments(nE, Ti, Vfwd, rho, sig, wcx, wcy, wcz, PS.power);
+      if (FX_ON || SW_RW) propMoments(nE, Ti, Vfwd, rho, sig, wcx, wcy, wcz, PS.power);   // (SW_RW: SWIRL-NEW's wake edge, every effect off or not)
       if (DRV && DRV.imb) driveImb();               // G1826: a lost blade's imbalance
     }
     out.aeroFy = 0; out.wingFy = 0; out.stabFy = 0; out.dbgAl = 0; out.dbgN = 0;
@@ -4011,6 +4144,35 @@ function makeSim(def, world) {
     const WAX = P_.thrAxis && P_.thrAxis[0] ? WAXV : xAft;
     if (WAX !== xAft) { const A = P_.thrAxis[0][0], B = P_.thrAxis[0][1]; for (let q = 0; q < 3; q++) WAXV[q] = A * xAft[q] + B * yUp[q]; }
     const SWL = DMG.stripsSplit ? SW : null;   // G1898.4: a split strip's weights only once one exists (the lookup cost ~0.5 %)
+    // (FIN_DIAG: the fin's reading starts again each pass, about the CG of this pass's nodes)
+    if (FIN_DIAG && !probe) {
+      out.finYaw = 0; out.finRoll = 0; out.finSide = 0; out.finQs = SW_QS[0] || 0; out.finDmin = Infinity;
+      let ms = 0; _fcg[0] = _fcg[1] = _fcg[2] = 0;
+      for (let i = 0; i < n; i++) { _fcg[0] += p[i*3] * m[i]; _fcg[1] += p[i*3+1] * m[i]; _fcg[2] += p[i*3+2] * m[i]; ms += m[i]; }
+      if (ms > 0) { _fcg[0] /= ms; _fcg[1] /= ms; _fcg[2] /= ms; }
+    }
+    // (c): each fin's bound this pass - its tube (root's chord middle to tip's) against its disc's wake
+    if (CAP_ON && !probe) {
+      CAP_L.length = 0;
+      for (let g = 0; g < FIN_G.length; g++) {
+        const G = FIN_G[g], s0 = def.strips[G.strips[0]], s1 = def.strips[G.strips[G.strips.length - 1]];
+        const bx = 0.5 * (p[s0.fIn*3] + p[s0.rIn*3]), by = 0.5 * (p[s0.fIn*3+1] + p[s0.rIn*3+1]), bz = 0.5 * (p[s0.fIn*3+2] + p[s0.rIn*3+2]);
+        const tx = 0.5 * (p[s1.fOut*3] + p[s1.rOut*3]), ty = 0.5 * (p[s1.fOut*3+1] + p[s1.rOut*3+1]), tz = 0.5 * (p[s1.fOut*3+2] + p[s1.rOut*3+2]);
+        const mx = 0.5 * (bx + tx), my = 0.5 * (by + ty), mz = 0.5 * (bz + tz), span = hyp3(tx - bx, ty - by, tz - bz);
+        let k = WE && WE[G.strips[0]] >= 0 ? WE[G.strips[0]] : -1, bd = Infinity;
+        for (let j = 0; j < SW_RW.length; j++) {
+          if (!(SW_RW[j] > 0) || (k >= 0 && j !== k)) continue;
+          let dx = mx - SW_HUB[j*3], dy = my - SW_HUB[j*3+1], dz = mz - SW_HUB[j*3+2];
+          const a = dx*xAft[0] + dy*xAft[1] + dz*xAft[2];
+          dx -= a * xAft[0]; dy -= a * xAft[1]; dz -= a * xAft[2];
+          const d = hyp3(dx, dy, dz);
+          if (d < bd) { bd = d; G.disc = j; }
+        }
+        const phi = bd < Infinity ? capFrac(bd, 0.5 * span, SW_RW[G.disc]) : 0;
+        CAP_B[g] = Math.abs(SW_QS[G.disc] || 0) * phi; CAP_R[g] = 0;
+        if (g === 0) out.finCapPhi = phi;
+      }
+    }
     for (const st of def.strips) {
       stripIdx++;
       // G1470 / G1820: a strip whose nodes a break has parted is no longer a wing: no lift, no drag (the component test)
@@ -4073,15 +4235,26 @@ function makeSim(def, world) {
       let wx_ = wcx, wy_ = wcy, wz_ = wcz;
       if (world && world.wind) { const wv = world.wind(spx, spy, spz, simT); wx_ = wv[0]; wy_ = wv[1]; wz_ = wv[2]; }
       // relative air velocity = air motion (wash + wind) - node motion
-      const wsh = (WE && !probe ? (WE[stripIdx] >= 0 ? WASH_E[WE[stripIdx]] : WE[stripIdx] === -2 ? WASH_E[WASH_E.length - 1] : wash) : wash) * st.wash;
+      // (SWIRL-NEW: a trussed fin strip's share inside its wake, shF; 0 = all in the free stream, 1 = all in the wake)
+      const shF = SH_F && st.kind === 'fin' && st.fIn != null && st.wash > 0 && !probe ? (SH_F[stripIdx] = finShare(st, stripIdx)) : 1;
+      const wsh = shF > 0 ? (WE && !probe ? (WE[stripIdx] >= 0 ? WASH_E[WE[stripIdx]] : WE[stripIdx] === -2 ? WASH_E[WASH_E.length - 1] : wash) : wash) * st.wash : 0;
       let rx = wsh*WAX[0]+wx_-vx, ry = wsh*WAX[1]+wy_-vy, rz = wsh*WAX[2]+wz_-vz;
-      // G2080: the slipstream's swirl, where the wash reaches
-      if (swirlOn && st.wash > 0 && !probe && st.kind !== 'wing') { swirlAt(spx, spy, spz, _sw); rx += _sw[0] * st.wash; ry += _sw[1] * st.wash; rz += _sw[2] * st.wash; }
+      // the free stream's air at a straddling strip (SWIRL-NEW), before the swirl and the induced velocity join the wake's
+      let fx0 = 0, fy0 = 0, fz0 = 0;
+      if (shF > 0 && shF < 1) { fx0 = wx_ - vx; fy0 = wy_ - vy; fz0 = wz_ - vz; }
+      // G2080: the slipstream's swirl, where the wash reaches (SWIRL-NEW: at the middle of a fin strip's part inside it)
+      let cgI = -1;   // ((c): this strip's fin, when the swirl reached it)
+      if (swirlOn && st.wash > 0 && !probe && st.kind !== 'wing' && shF > 0) {
+        if (shF !== 1 || (SH_F && st.kind === 'fin' && st.fIn != null)) swirlAt(_shP[0], _shP[1], _shP[2], _sw); else swirlAt(spx, spy, spz, _sw);
+        rx += _sw[0] * st.wash; ry += _sw[1] * st.wash; rz += _sw[2] * st.wash;
+        if (FG_OF && FG_OF[stripIdx] >= 0) cgI = FG_OF[stripIdx];
+      }
       // G185.5: ...plus the induced velocity of the other plane and, on a
       // tail flying the vortex model, of the wing. The lift vector is built
       // on the LOCAL wind below, so a downwash tilts it aft and the mutual
       // induced drag falls out of the geometry — no separate term.
-      if (NP) { const si = stripIdx * 3; rx += vi[si]; ry += vi[si+1]; rz += vi[si+2]; }
+      if (NP) { const si = stripIdx * 3; rx += vi[si]; ry += vi[si+1]; rz += vi[si+2];
+        if (shF > 0 && shF < 1) { fx0 += vi[si]; fy0 += vi[si+1]; fz0 += vi[si+2]; } }
       const u = rx*sc[0]+ry*sc[1]+rz*sc[2];
       const w_ = rx*sn[0]+ry*sn[1]+rz*sn[2];
       const V2 = u*u + w_*w_;
@@ -4191,7 +4364,33 @@ function makeSim(def, world) {
       // drag along relative wind (in strip plane), lift perpendicular
       const dx=(u*sc[0]+w_*sn[0])*iv, dy=(u*sc[1]+w_*sn[1])*iv, dz=(u*sc[2]+w_*sn[2])*iv;
       const lx=(u*sn[0]-w_*sc[0])*iv, ly=(u*sn[1]-w_*sc[1])*iv, lz=(u*sn[2]-w_*sc[2])*iv;
-      const Fx = q*(Cl*lx + Cd*dx), Fy = q*(Cl*ly + Cd*dy), Fz = q*(Cl*lz + Cd*dz);
+      let Fx = q*(Cl*lx + Cd*dx), Fy = q*(Cl*ly + Cd*dy), Fz = q*(Cl*lz + Cd*dz);
+      // (c): the swirl's own increment - this strip's force less its force in the same air without the swirl (the fin's
+      // polar, the rudder, the wash and the induced velocity kept: finFree is this branch's formula for a fin), as the part
+      // inside the wake applies it (x shF); its roll about the disc's axis summed for the fin's K after the loop
+      if (cgI >= 0) {
+        const F1 = finFree(rx - _sw[0] * st.wash, ry - _sw[1] * st.wash, rz - _sw[2] * st.wash, st.area, P, rho);
+        const ix = (Fx - F1[0]) * shF, iy = (Fy - F1[1]) * shF, iz = (Fz - F1[2]) * shF, j = FIN_G[cgI].disc * 3;
+        const hx = spx - SW_HUB[j], hy = spy - SW_HUB[j+1], hz = spz - SW_HUB[j+2];
+        CAP_R[cgI] += (hy*iz - hz*iy) * xAft[0] + (hz*ix - hx*iz) * xAft[1] + (hx*iy - hy*ix) * xAft[2];
+        const o6 = CAP_L.length * 6;
+        CAP_D[o6] = ix; CAP_D[o6+1] = iy; CAP_D[o6+2] = iz; CAP_D[o6+3] = spx; CAP_D[o6+4] = spy; CAP_D[o6+5] = spz;
+        CAP_L.push(stripIdx);
+      }
+      // SWIRL-NEW: A STRIP ACROSS THE WAKE'S EDGE sums two forces, not two speeds (q goes as the square, and the angles differ):
+      // the part inside, shF of the area, flown above in the wash and the swirl; the rest in the free stream, its own q and angle
+      if (shF > 0 && shF < 1) {
+        Fx *= shF; Fy *= shF; Fz *= shF;
+        const F0 = finFree(fx0, fy0, fz0, st.area * (1 - shF), P, rho);
+        Fx += F0[0]; Fy += F0[1]; Fz += F0[2];
+      }
+      if (FIN_DIAG && !probe && st.kind === 'fin') {   // the referee's sums (no force reads them)
+        const ax = spx - _fcg[0], ay = spy - _fcg[1], az = spz - _fcg[2];
+        out.finYaw += (ay*Fz - az*Fy) * yUp[0] + (az*Fx - ax*Fz) * yUp[1] + (ax*Fy - ay*Fx) * yUp[2];
+        const hx = spx - (SW_HUB[0] || 0), hy = spy - (SW_HUB[1] || 0), hz = spz - (SW_HUB[2] || 0);   // (a glider: no disc)
+        out.finRoll += (hy*Fz - hz*Fy) * xAft[0] + (hz*Fx - hx*Fz) * xAft[1] + (hx*Fy - hy*Fx) * xAft[2];
+        out.finSide += Fx * zRt[0] + Fy * zRt[1] + Fz * zRt[2];   // (the fin's side force, N, along zRt: what its root carries)
+      }
       out.aeroFy += Fy;
       if (st.kind === 'wing') { out.wingFy += Fy; out.dbgAl += al; out.dbgN++;
         planeFy[st.plane | 0] = (planeFy[st.plane | 0] || 0) + Fy;   // G185: per plane
@@ -4221,6 +4420,32 @@ function makeSim(def, world) {
           f[i*3] += Fc*w*sn[0]; f[i*3+1] += Fc*w*sn[1]; f[i*3+2] += Fc*w*sn[2];
         }
       }
+    }
+    // (c) THE MOMENTUM BOUND, landed: each fin's K = bound / the roll its swirl increments took (1 within it); a capped
+    // strip's increment scaled by K on the same nodes, by the same weights - the loop's force plus (K - 1) x the increment;
+    // the referee's sums and aeroFy with it. With every fin within its bound nothing is added: the loop's numbers stand
+    if (CAP_ON && !probe && CAP_L.length) {
+      let take0 = 0, k0 = 1;
+      for (let li = 0; li < CAP_L.length; li++) {
+        const si = CAP_L[li], g = FG_OF[si], R = Math.abs(CAP_R[g]), K = R > CAP_B[g] ? CAP_B[g] / R : 1;
+        if (g === 0) k0 = K;
+        if (K === 1) continue;
+        const o6 = li * 6, c = K - 1, cx = CAP_D[o6] * c, cy = CAP_D[o6+1] * c, cz = CAP_D[o6+2] * c;
+        if (SWL === null) for (let q = SWO[si], e = SWO[si+1]; q < e; q++) {
+          const i = SWI[q], w = SWW[q]; f[i] += cx*w; f[i+1] += cy*w; f[i+2] += cz*w;
+        } else for (const [i, w] of SWL[si]) { f[i*3] += cx*w; f[i*3+1] += cy*w; f[i*3+2] += cz*w; }
+        out.aeroFy += cy;
+        if (FIN_DIAG) {
+          const sx = CAP_D[o6+3], sy = CAP_D[o6+4], sz = CAP_D[o6+5];
+          const ax = sx - _fcg[0], ay = sy - _fcg[1], az = sz - _fcg[2];
+          out.finYaw += (ay*cz - az*cy) * yUp[0] + (az*cx - ax*cz) * yUp[1] + (ax*cy - ay*cx) * yUp[2];
+          const hx = sx - (SW_HUB[0] || 0), hy = sy - (SW_HUB[1] || 0), hz = sz - (SW_HUB[2] || 0);
+          out.finRoll += (hy*cz - hz*cy) * xAft[0] + (hz*cx - hx*cz) * xAft[1] + (hx*cy - hy*cx) * xAft[2];
+          out.finSide += cx * zRt[0] + cy * zRt[1] + cz * zRt[2];
+        }
+      }
+      if (FIN_G.length) { const R = Math.abs(CAP_R[0]); take0 = Math.min(R, CAP_B[0]); }
+      out.finCapK = k0; out.finCapB = FIN_G.length ? CAP_B[0] : 0; out.finCapTake = take0; out.finCapRaw = FIN_G.length ? Math.abs(CAP_R[0]) : 0;
     }
     // fuselage blobs: anisotropic CdA in body axes; side/vertical area split
     // between cabin and aft fuselage so yaw and pitch damping are physical

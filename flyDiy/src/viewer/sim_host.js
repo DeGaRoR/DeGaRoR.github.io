@@ -570,6 +570,7 @@ function makeSimHost(CORE, init, keptWorld) {
   const kept = init.keepSim || null;
   if (typeof init.damage === 'boolean') globalThis.FLYDIY_DAMAGE = init.damage;
   if (typeof init.steer === 'string') globalThis.FLYDIY_STEER = init.steer;   // STEER-2: the page's ?steer, before makeSim / makePilot read it
+  if (typeof init.swirl === 'string') globalThis.FLYDIY_SWIRL = init.swirl;   // WS-899 SWIRL-NEW: the page's ?swirl, before makeSim reads it
   if (typeof init.phys2 === 'boolean') globalThis.FLYDIY_PHYS2 = init.phys2;   // PHYS2: the page's ?phys2=0 (the A/B), before makeSim reads it
   const snapSame = globalThis.FLYDIY_PHYS2 !== false;                          // PHYS2-SNAP: the paths sent once
   if (typeof init.aeroStep === 'number') globalThis.FLYDIY_AEROSTEP = init.aeroStep;   // AEROSTEP: the page's dev ?aerostep, before makeSim reads it   // G1898: the page's ?damage, before makeSim reads it
