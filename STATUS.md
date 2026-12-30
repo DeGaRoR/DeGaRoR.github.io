@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-30T10:41:21Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-30T10:47:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 10:41Z tsl4b-WT DONE: TOWNSLICE FAIL twice, the same one row (longest road step not halved: 112.1->61.4, 91.3->55.3 ms); FREE
-- queue: (empty)
+- running job: tsl5ta-WT then tsl5tb-WT HERE (alone)
+- last progress: 10:47Z tsl5ta/tsl5tb STARTED (making both trees, then one TOWNSLICE each, nothing beside)
+- queue: tsl5ta-WT (TOWNSLICE on ws866-3, alone; d9f5eec951): RUNNING HERE since 10:47Z (both trees made first, then A, then B)
+tsl5tb-WT (TOWNSLICE on ws857-1, alone; ed6319e488): after tsl5ta, in its own fresh tree
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
