@@ -1,0 +1,26 @@
+diff --git a/flyDiy/src/viewer/render_world.js b/flyDiy/src/viewer/render_world.js
+index de543fa03a..55102cfe9d 100644
+--- a/flyDiy/src/viewer/render_world.js
++++ b/flyDiy/src/viewer/render_world.js
+@@ -833,7 +833,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
+   // and grass ... simulate better the look of forests"): x = how much darker the foot is (0 = none), y = where it ends, as a share of the
+   // tree's height. By the height over the foot, not the picture's: seen from above a crown keeps its colour. TREE_LOD.imp({ root, rootH })
+   // TREELIGHT (30 Dec): the 3D trees take the same foot, on the same pair - this object is TREE_LEAF.treeRoot when trees.js is there (one slider for both)
+-  const uIRoot = (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRoot) ? TREE_LEAF.treeRoot : { value: new THREE.Vector2(0.6, 0.75) };
++  const uIRoot = (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRoot) ? TREE_LEAF.treeRoot : { value: new THREE.Vector2(0.84, 1.0) };   // (the user 30 Dec 15:28: "84 and 100%")
+   // THE FAR TREES' ROUND LIGHT (the user 19 Dec: "the same sort of shading as for the bushes and flowers ... they too look odd when hard
+   // shaded"): how far the baked normal leans to the crown's own (trees.js CROWN_VS: out from the trunk, up at the middle). TREE_LOD.imp({ crown })
+   // A QUARTER on the far trees, HALF on the 3D ones (the user, 19 Dec evening, from the pictures; LEAFK below, trees.js CROWN_FS turns the backs
+diff --git a/flyDiy/src/viewer/trees.js b/flyDiy/src/viewer/trees.js
+index 70edde427e..f0cfa82db5 100644
+--- a/flyDiy/src/viewer/trees.js
++++ b/flyDiy/src/viewer/trees.js
+@@ -651,7 +651,7 @@
+   // rootH }) moves the cards and the 3D trees at once. A material with no top (uTTop 0: every plant but the trees; ?treelight=old: the
+   // trees too) takes 1.0 exactly - today's picture to the bit. One varying, the same programs
+   let TREELIGHT_OLD = false; try { TREELIGHT_OLD = /[?&]treelight=old(?:&|$)/.test(location.search || ''); } catch (e) {}
+-  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2(0.6, 0.75) : { x: 0.6, y: 0.75 } }, U_TTOP_OFF = { value: 0 };
++  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2(0.84, 1.0) : { x: 0.84, y: 1.0 } }   /* (the user 30 Dec 15:28: "84 and 100%") */, U_TTOP_OFF = { value: 0 };
+   const TROOT_VS = 'vTH = uTTop > 0.0 ? position.y / uTTop : 1e4;', TROOT_FS = 'if (uBakeAlb < 0.5) diffuseColor.rgb *= 1.0 - uTRoot.x * (1.0 - smoothstep(0.0, uTRoot.y, vTH));';   // (never in the sheets' bake: the card takes its own uIRoot - A0's catch, treelight-2)
+   // WS-064 THE ROOT'S FLOOR (the user 30 Nov ~11:05: "If it's too dark, then don't darken it anymore ... it could very well be the dead
+   // grass ... or maybe a very dark green grass already. But really there's a point it shouldn't cross, and I think that should be the key.
