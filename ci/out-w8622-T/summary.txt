@@ -52,3 +52,8 @@ LAZY      FAIL     2.7 s
 GATE PREMISES: PASS
 PREMISES  PASS    93.8 s
 == line 15 start 08:11:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STAGES
+   line 15 exit 0 08:14:27
+GATE STAGES
+GATE STAGES: PASS
+STAGES    PASS   186.2 s
+== line 16 start 08:14:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TESTFIELD
