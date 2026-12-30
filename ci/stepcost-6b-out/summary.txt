@@ -1,3 +1,10 @@
+DONE stepcost-6b (Pilot WS-858, replaces stepcost-6; 3cf6c6f177 on 49d581ea24; WORKER-7, one lane, nothing beside it; 02:57-03:47Z 30 Dec; run.sh exit 0; 0 OOM kills; build never committed): checks 0, BUILD 0; all three SHOWs exit 1 with GATE PILOTSTEP: FAIL - fill 20000: FAIL (5), fill 60000: FAIL (5), fill 0: FAIL (3).
+  B1 (over 2000 world questions in one step) fails on every flight at every fill: HOME>w7>w6 18415 / 20067 / 20071; w14 circuit and HOME circuit 7101 (their t 0 DEPART>TAXI step).
+  A (a step over 30 ms) fails on HOME>w7>w6 at fill 20000 (33.2 ms) and 60000 (34.9 ms); at fill 0 that step is 27.97 ms (passes A).
+  C (reaches the air) fails on the w14 circuit at fill 20000 (36000 steps, end TAXI) and 60000 (only 5 steps, end TAXI); at fill 0 it flies (first air t 70.8 s, end STOPPED).
+  stepcost-6 was STOPPED for this (its own branch).
+
+== run.sh's own summary (word for word):
 stepcost-6b HEAD 3cf6c6f177d8ee0a05c075be4a9dc09aab50a863 node v22.24.0 nproc 4
 CHECK tools/_pilotstep_check.js | exit 0
 CHECK src/core/44_vprofile.js | exit 0
