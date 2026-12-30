@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 22:27Z
+# WORKER-2 status, 2026-12-30 22:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -46,6 +46,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **spittrace-1**, started 22:17Z: spittrace-1 HEAD 3457d63f4e4e9ec34b94ca7ca1294261b990a176 node v22.23.5 nproc 4; CHECK src/core/30_solver.js | exit 0; CHECK ../ci/spittrace-1/probe.js | exit 0; BUILD | exit 0; PROBE | exit 0; ##### (A) SPITFIRE hands-off from the brakes, 6 s; ##### (B) CUB, the tail held down to 0.7 Vs; DONE spitt
 - **yawgrow-2**, started 22:21Z: yawgrow-2 HEAD 3cc266cbaaf94e7bfbeb4003ee13cef8da1ee8a3 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; ##### SUMMARY; DONE probe; DONE yawgrow-2
 - **spitnose-1**, started 22:24Z: spitnose-1 HEAD 52b5b125825809d8ce0714ded548d394a7a826c8 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; card: engine Rolls-Royce Merlin 66 1283 kW (1721 hp); prop Tstatic 14588 N; ##### (1) BY HAND (on the brakes, full power 2 s); ##### (2) FLOWN; DONE probe; DONE spitn
+- **spitnose-2**, started 22:28Z: spitnose-2 HEAD 265fab396383796991d9cdf550a210a7e0a2ad49 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; card: engine Rolls-Royce Merlin 66 1283 kW (1721 hp); prop Tstatic 14588 N; ##### (1) BY HAND (on the brakes, full power 2 s); ##### (2) FLOWN; DONE probe; DONE spitn
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1471,6 +1472,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
     END e  take-off power 1,175 hp, 3,357 kg, throttle over 2 s, stick 0: 6 s, the tail's highest rise 0.0 deg, swing 241.6 deg
   W2 IDLE
 - 22:27 A0: Pilot spitnose-2 (265fab396 on d7c7bf641; 19c27d9b65 an ancestor: checked) STARTED
+- 22:29 DONE Pilot spitnose-2 (265fab396): CHECK 0, build 0, PROBE exit 0, wall 49 s; probe.txt + summary pushed on claude/ci-results-pilot-spitnose-2. END rows the same as spitnose-1. New columns: (1) 'PROP STRIKE (ground at 5.00 s)'; (2)a damage 'PROP STRIKE (ground at 4.00 s)' on every row from t 0.1, prop rpm 1317 flat on a/b/c, d/e 463 -> 897 rpm by 1.2 s, b-e damage '-'. Thrust readout still 0 N (noted). W2 IDLE
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
