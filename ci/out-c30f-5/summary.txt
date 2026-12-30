@@ -107,3 +107,32 @@ GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady,
 GATE POSEBACK: PASS
 POSEBACK  PASS    63.0 s
 == line 23 start 18:16:40: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GAUGECULL,HITBOX,DRAGPAUSE,STORESPOT,PLAN,RECDIVERGE,TAILSKIN,SKIS,FLOATKIT,DMGPOD,COVER,LODS
+   line 23 exit 0 18:51:07
+GATE RECDIVERGE: PASS
+GATE PLAN: PASS
+GATE SKIS: PASS
+GATE COVER
+GATE COVER: PASS
+GATE GAUGECULL: PASS
+GATE TAILSKIN: PASS
+GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo
+GATE DRAGPAUSE: PASS
+GATE FLOATKIT: PASS
+GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5
+GATE LODS: PASS
+GATE HITBOX: PASS
+GATE STORESPOT: PASS
+GATE DMGPOD: PASS
+RECDIVERGE PASS   267.4 s
+PLAN      PASS   304.7 s
+SKIS      PASS   151.4 s
+COVER     PASS    64.7 s
+GAUGECULL PASS   692.9 s
+TAILSKIN  PASS   210.1 s
+DRAGPAUSE PASS   399.2 s
+FLOATKIT  PASS    83.8 s
+LODS      PASS    45.3 s
+HITBOX    PASS   469.2 s
+STORESPOT PASS   368.0 s
+DMGPOD    PASS    43.9 s
+== line 24 start 18:51:07: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MATLIB,FLIGHTQ,PANELGEAR,SAILPLANE,CITYHOST,HUB,GAMEPREM,SPAWNSEAT,PLANEFICHE,JOIN,SHOULDER,STRUTOPT
