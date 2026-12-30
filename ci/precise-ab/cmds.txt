@@ -1,0 +1,3 @@
+# precise-ab (W3), each run alone, nothing beside it, a fresh detached worktree each, NO build (both commits are built):
+# run 1: cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (claude/ci-input-b5-final2)  run 2: 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (live)  run 3: cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5  run 4: 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d
+cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=PRECISE
