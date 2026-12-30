@@ -2,3 +2,6 @@ treelight-4t-WN HEAD 3fd02b3cac5d382a5ab3a159239218d1256fe070 start 2026-12-30T1
 == line 1 start 15:59:44: node --check tools/_cover_check.js && echo "CHECK ok tools/_cover_check.js"
    line 1 exit 0 15:59:54 wall 10 s, peak RSS one process 23 MB, all processes 23 MB (ps every 10 s)
 CHECK ok tools/_cover_check.js
+== line 2 start 15:59:56: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # never committed
+   line 2 exit 0 16:00:06 wall 10 s, peak RSS one process 0 MB, all processes 0 MB (ps every 10 s)
+BUILD exit 0
