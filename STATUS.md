@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 11:00Z
+# WORKER-2 status, 2026-12-30 11:07Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -33,6 +33,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **cuts2-c1**, started 07:52Z: DONE ALL PASS cuts2-c1; JOB cuts2-c1; HEAD b952d71efba9021df79bbfa14ee5f1c4984d2a0b; node v22.23.5 nproc 4 start 2026-12-29T07:52:38Z; end 2026-12-29T08:30:43Z; COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVERBLOCKS | exit 0 | 794 s | GATE COVERBLOCKS: PASS;; FRAMECOST
 - **planes-boomprobe-1**, started 09:59Z: DONE planes-boomprobe-1; build 0; probe 0
 - **w8622-lazy**, started 08:32Z
+- **lzbase-B2**, started 11:04Z: lzbase-B2 HEAD 0c5865650acb573424219d23d0b17502cac6c90e start 2026-12-30T11:05:10Z; BUILD exit 0; DEBUG345 count 1; LAZY run_gates exit 1; GATE LAZY: FAIL (1)
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1368,6 +1369,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:42 DONE w2pg-WB (358a54afa): TREESHEETS PASS (2444 s), IMPSHARE PASS (1056 s) - page gates run on W2. Chrome = /usr/bin/google-chrome wrapper -> Chrome for Testing 158.0.8127.88 FULL (not headless shell), --headless=new, SwiftShader. On TV3 tip the 'patch ground' step passed (16-48 s); on ig3b's tree it stayed past 150 s twice: points at ig3b's tree, not proof. Pushed on claude/ci-results-w2pg-WB. W2 IDLE
 - 10:52 A0 'NOW': lzbase-WB (0c5865650, LAZY x2 on TV3 tip) then lzcand-WB (34fd4412b, LAZY x1 on the Brutus-5 candidate), alone, the list lines' own env -i + PLAYWRIGHT_BROWSERS_PATH. STARTED
 - 11:00 A0's new order: lzbase had already run BOTH its LAZY lines (FAIL (1) each, row :345) when it came; lzcand started 10:59 before it, left to finish (3 min); then lzlive (581b17332), the DEBUG345 rerun of TV3 tip (out-lzbase-B2), then lz862 (883e302ac) if before 11:40
+- 11:07 lzbase LAZY x2, lzcand, lzlive: each GATE LAZY: FAIL (1) on row :345 'default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it'. DEBUG345 (out-lzbase-B2): rhit2 = 2 requests of route_draw.551be74d.js, sw:false + sw:true (page + service worker); dem {loaded:true, ran:route_draw.551be74d.js}. lz862 running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
