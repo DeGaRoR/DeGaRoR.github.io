@@ -1,7 +1,8 @@
-RUNNING stepcost-7 on WORKER-4, 03:37Z; run.sh's summary so far (ci/stepcost-7/out-stepcost-7/summary.txt):
+RUNNING stepcost-7 on WORKER-4, 03:49Z: PARTIAL right after the RUNGATES line; run.sh summary so far:
 stepcost-7 HEAD bce30afbf6356fc0ffd1cc6c5d6e2b5135ab22f0 node v22.23.5 nproc 4
 CHECK tools/_pilotstep_check.js | exit 0
 CHECK src/core/29_obstacles.js | exit 0
 CHECK src/core/44_vprofile.js | exit 0
 CHECK tools/run_gates.js | exit 0
 BUILD A | exit 0
+RUNGATES | exit 0 | GATE PILOTSTEP: PASS
