@@ -1,0 +1,11 @@
+swirltry-6 HEAD 9b872459cc356fe7270fe5ecc300acb8ea8ec814 node v22.23.5 nproc 4
+CHECK src/core/30_solver.js | exit 0
+CHECK src/core/39d_rudder_assist.js | exit 0
+CHECK src/viewer/app.js | exit 0
+CHECK src/viewer/input.js | exit 0
+CHECK tools/run_gates.js | exit 0
+CHECK ../ci/swirltry-6/pull.js | exit 0
+CHECK ../ci/swirltry-6/travel.js | exit 0
+CHECK ../ci/swirltry-6/wash1.js | exit 0
+CHECK ../ci/swirltry-6/wash2.js | exit 0
+BUILD | exit 0
