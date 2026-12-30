@@ -1,0 +1,6 @@
+chinookknown-2-WN HEAD 64bde48b7fc17d9ef43ad75c27fd48e8b08f66d4 start 2026-12-30T18:57:44Z
+PARENT ok: 64bde48b7fc17d9ef43ad75c27fd48e8b08f66d4's parent is ef0180cd8e7a6a0231e4ffde46c7b2bb2fd41d9c
+$ git diff --stat ef0180cd8e^ 64bde48b7f
+ flyDiy/tools/_wingflex_check.js              | 4 +++-
+ flyDiy/tools/fixtures/wingflex_baseline.json | 1 +
+ 2 files changed, 4 insertions(+), 1 deletion(-)

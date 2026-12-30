@@ -1,0 +1,27 @@
+diff --git a/flyDiy/tools/_wingflex_check.js b/flyDiy/tools/_wingflex_check.js
+index f4b61d07c0..c9e2753817 100644
+--- a/flyDiy/tools/_wingflex_check.js
++++ b/flyDiy/tools/_wingflex_check.js
+@@ -265,7 +265,9 @@ if (SELFTEST) {
+   check(a && b && a.g1 === b.g1 && a.g2 === b.g2 && a.park === b.park, 'deterministic: the metal Cessna twice, to the bit');
+   // THE RATCHET (GATE CLIP's idiom, WS-122): the first fleet run found wings outside reality's band that are not this
+   // chantier's - the Super Petrel, the motor glider, the Archaeopteryx (parked on its wingtip skid), the twins and the
+-  // trimotors... Each is written down (tools/fixtures/wingflex_baseline.json: card|check -> value) and printed KNOWN
++  // trimotors, the Chinook (WS-783: the user's own longer wing of 22 Nov, 10.6 m with the strut 0.35 out, overhangs it
++  // 3.4 m - 1.12 %, no source for a real Chinook's tip; KNOWN on the user's word "Yes OK for the chinook", 30 Dec)...
++  // Each is written down (tools/fixtures/wingflex_baseline.json: card|check -> value) and printed KNOWN
+   // every run - the debt in plain sight, never moved to fit; a run is red for a finding that is NEW or WORSE (a band or
+   // park figure 5 % past its line, a linearity 0.05 further from 2), and for ANY strut foot not held in three
+   // directions (the lint is never known). --rebase rewrites the file (only on purpose: a fix clears its line, which
+diff --git a/flyDiy/tools/fixtures/wingflex_baseline.json b/flyDiy/tools/fixtures/wingflex_baseline.json
+index f0b38ffc4f..21f5c11c11 100644
+--- a/flyDiy/tools/fixtures/wingflex_baseline.json
++++ b/flyDiy/tools/fixtures/wingflex_baseline.json
+@@ -13,6 +13,7 @@
+  "arch da62|band": 2.1337,
+  "arch twinBush|lin": 1.5424,
+  "arch trimotor|band": 1.3381,
++ "arch chinook|band": 1.1197,
+  "arch fourEngine|settled": 0.0062,
+  "arch fourEngine|band": 1.3561,
+  "arch fourEngine|park": 0.6218,

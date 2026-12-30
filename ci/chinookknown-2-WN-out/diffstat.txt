@@ -1,0 +1,4 @@
+$ git diff --stat ef0180cd8e^ 64bde48b7f
+ flyDiy/tools/_wingflex_check.js              | 4 +++-
+ flyDiy/tools/fixtures/wingflex_baseline.json | 1 +
+ 2 files changed, 4 insertions(+), 1 deletion(-)
