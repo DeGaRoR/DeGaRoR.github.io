@@ -1,0 +1,7 @@
+NOTE on MEDIA (WORKER-6, read by hand): a fresh build of 19c27d9b65 writes handbook.8a526809.js; the tree tracks handbook.d79f29c5.js (on 19c27d9b65, on cand-4 572b586bf7 and on final-V ae4a7c9b3d alike). So the committed handbook chunk is not the one its sources build - the same before the cand-4 -> final diff, which touches no handbook source. MEDIA reads the built index.html against git; this worker never commits a build.
+
+NOTES on the other reds (WORKER-6, read by hand against this worker's earlier runs):
+- CONTACT: the same 7 FAIL rows (text before each row's figures) as master's run contact-master-1 (claude/ci-results-contact-master-1).
+- DMGSCAR: the same 2 rows (the two wheel drops) as c30tv-W6 on TV2b 9fa6d8330.
+- TERRAINMATCH: its first row ('gamer w16 strip ... p95 6.3 mm, worst 9.2 ... -607.5,-17215.7') is word for word the first row of openfus1-gates-b (an
+  older tree, 15 FAIL rows there, 11 here); not run here on cand-4 or final-V, so not compared on them.
