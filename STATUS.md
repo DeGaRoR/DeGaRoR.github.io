@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T15:13:50Z (UTC)
+- updated: 2026-12-30T15:18:23Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-30T15:13:50Z c30f-W6 ended; holding
+- running: treelight-3-WN (Brutus-5, after c30f)
+- last progress: 2026-12-30T15:18:23Z treelight-3-WN starts (COVERGROW, COVERBLOCKS HELD)
 
 ## Queue (in order)
-RUNNING: c30f-W6 (17e83898, the Brutus-5 full count, ~4 h; list as committed, line 8 HELD - TAKEOFF CPU-time row) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT).
+RUNNING: c30f-W6 (Brutus-5 full count, line 12 DERIVED - the last; line 8 HELD) -> treelight-3-WN (5941004a8, 7 gates; COVERGROW, COVERBLOCKS HELD) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -298,3 +298,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - c30tv: A0 split the held line (b4aa51106): the 11 node gates run here as c30tv-W6x after W6; WINCH goes to a timing worker
 - ws859-WN lines 7 (DEPOSITCOST) and 9 (MUDCOAT): HELD (timing rows; list unedited, HELD.txt); WP (the page list) is not this worker's: browser
 - c30f-W6 line 8 (PARKED..TAKEOFF..PILLAR, 12 gates): HELD - TAKEOFF's row 'measured inside a minute of CPU time' (cpu < 60, process.cpuUsage) is a timing verdict; list unedited, HELD.txt on the branch
+- treelight-3-WN COVERGROW, COVERBLOCKS: HELD (rows 169 / 281 judge planting under real-ms budgets on a 'slow: 2' machine: speed-dependent); not run, HELD.txt
