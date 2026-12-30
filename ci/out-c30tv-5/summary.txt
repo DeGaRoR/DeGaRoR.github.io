@@ -267,3 +267,4 @@ list:2 PASS
 list:17 PASS
 list:23 PASS
 REDS C30TV W 5 DONE 06:03:35: PASS 56 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
