@@ -56,3 +56,8 @@ COVERGROW PASS   885.7 s
 GATE GREENGRASS
 GATE GREENGRASS: PASS
 GREENGRASS PASS    35.3 s
+== line 12 start 15:41:37: node tools/run_gates.js --no-build --jobs=1 --verbose --only=LAWN
+   line 12 exit 0 15:42:17 wall 40 s, peak RSS one process 2749 MB, all processes 2749 MB (ps every 10 s)
+GATE LAWN
+GATE LAWN: PASS
+LAWN      PASS    38.5 s
