@@ -1,0 +1,5 @@
+pilot-travelprobe-3 (A0 REDS), WORKER-10, alone
+HEAD c2e572c1135c6e30fcdb7e32fdbb0658c6f5d190 (want c2e572c1135c6e30fcdb7e32fdbb0658c6f5d190)
+19c27d9b65 an ancestor: yes
+UTC start 2026-12-30T22:02:23Z; nproc 4; node v22.24.0
+command, from the repo root: bash ci/travelprobe-3/run.sh "$PWD/out-travelprobe-3" (run.sh exactly as committed: node --check of its 11 files, build, GATE RUDDERASSIST whole (RA_TRACE=1, timeout 2400), GATE FLIGHTREC through run_gates.js --jobs=1 (the committed script uses run_gates.js under timeout 2400, not the 3 h copy: followed as committed), then probe.js)
