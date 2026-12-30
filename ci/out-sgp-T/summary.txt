@@ -17,3 +17,4 @@ PAVEMENT  PASS    70.3 s
 PAVEMENT PASS       2 PASS;
 PAVEMENT PASS       2 PASS;
 REDS SGP W T DONE 08:07:48: PASS 2 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
