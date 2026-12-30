@@ -2,3 +2,4 @@ job b5-final2-WT (* A0 REDS): claude/ci-input-b5-final2 = cd3d1f5c6d2624978f6aef
 peak RSS from rsswall.py: the summed RSS of run_gates_long.js's whole process tree polled every 0.5 s, and the largest single process (getrusage of the waited children); wall = rsswall.py's own clock
 claude/ci-input-b5-final2 = cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (ls-remote: cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5)
 HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (fresh detached worktree)
+kernel kills during the job: 0; end 2026-12-30T19:44:26Z
