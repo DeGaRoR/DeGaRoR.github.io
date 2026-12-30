@@ -45,7 +45,7 @@ async function run(src, mode) {
   await runDue();
   const perStep = [draws.length];
   for (let f = 0; f < K + 3; f++) {
-    if (mode.dropAfter != null && f === mode.dropAfter) { if (mode.drop === 'flag') delete win.FLYDIY_FLIGHT_SEEN; else if (mode.drop === 'flush') win.__tarrPace.flush(); }
+    if (mode.dropAfter != null && f === mode.dropAfter) { if (mode.drop === 'flag') delete win.FLYDIY_FLIGHT_SEEN; else if (mode.drop === 'flush' && win.__tarrPace) win.__tarrPace.flush(); }   // (today's code makes no queue: T5 then fails on its own terms)
     if (mode.lostFrame && f === 1) { frames.length = 0; T += 600; await runDue(); } else await frame();
     perStep.push(draws.length);
   }
@@ -83,4 +83,4 @@ async function checks(src, label, quiet) {
   for (const l of out) console.log(l);
   console.log(fails ? 'GATE TARRPACE: FAIL (' + fails + ')' : 'GATE TARRPACE: PASS');
   process.exitCode = fails ? 1 : 0;
-})().catch(e => { console.error(e); console.log('GATE TARRPACE: FAIL (threw)'); process.exitCode = 1; });
+})().catch(e => { for (const l of out) console.log(l); console.error(e); console.log('GATE TARRPACE: FAIL (threw)'); process.exitCode = 1; });   // (the rows so far are printed: a throw never hides them)
