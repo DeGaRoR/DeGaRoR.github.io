@@ -1,0 +1,1 @@
+RUNNING ig3-WP (started 07:50:36): claude/ci/ig3-1 607b29329, bash ci/ig3/run.sh P "/workspace/wt-job-ig3-WP/out-ig3-P" as written from the repo root, list ci/ig3/ig3-WP.txt as committed, alone; out-ig3-P/ pushed in place after every list line
