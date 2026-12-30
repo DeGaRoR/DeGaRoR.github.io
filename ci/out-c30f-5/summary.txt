@@ -201,3 +201,86 @@ SCENERYLIGHTS PASS     0.0 s
 CUTFOLD   PASS     0.1 s
 BAY       PASS     0.1 s
 == line 27 start 18:54:01: for n in 56 125 11 104 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 27 exit 0 19:26:10
+## DERIVED list:56
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:125
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:11
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:104
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:7
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30f-W5, 19:26:10)
+TOWNSLICE FAIL       1 FAIL;      1 PASS;
+TOWNSLICE FAIL       1 FAIL;      1 PASS;
+AFB0220 PASS       1 PASS;
+AUDIO PASS       1 PASS;
+WATERDAMP PASS       1 PASS;
+HYDRODYN PASS       1 PASS;
+CREWSEATS PASS       1 PASS;
+SNOWMUDFX PASS       1 PASS;
+WORLD PASS       1 PASS;
+PAGERIG PASS       1 PASS;
+SETTLE PASS       1 PASS;
+STANDYIELD PASS       1 PASS;
+RWYTREES PASS       1 PASS;
+GARAGEIDS PASS       1 PASS;
+DESTTO PASS       1 PASS;
+OPENORDER PASS       4 40 rows;      4 PASS;
+DMGSCAR FAIL       1 FAIL (2 of 111);
+APSMOOTH PASS       1 PASS;
+DMGSETTLE PASS       1 PASS;
+POSEBACK PASS       1 PASS;      1 the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline;
+GAUGECULL PASS       1 PASS;
+HITBOX PASS       1 PASS;
+DRAGPAUSE PASS       1 PASS;      1 no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo;
+STORESPOT PASS       1 PASS;
+PLAN PASS       1 PASS;
+RECDIVERGE PASS       1 PASS;
+TAILSKIN PASS       1 PASS;
+SKIS PASS       1 PASS;
+FLOATKIT PASS       1 PASS;
+DMGPOD PASS       1 PASS;
+COVER PASS       1 PASS;
+LODS PASS       1 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5;      1 PASS;
+MATLIB PASS       1 PASS;
+FLIGHTQ FAIL       1 FAIL (1);
+PANELGEAR PASS       1 PASS;
+SAILPLANE PASS       1 PASS;
+CITYHOST PASS       1 PASS;
+HUB PASS       1 PASS;
+GAMEPREM PASS       1 PASS;
+SPAWNSEAT PASS       1 PASS;
+PLANEFICHE PASS       1 PASS;
+JOIN PASS       1 PASS;
+SHOULDER PASS       1 PASS;
+STRUTOPT PASS       1 PASS;
+LIVERY10 PASS       1 PASS;
+SKIN PASS       1 PASS;
+CARDFUTURE PASS       1 PASS;
+PICADDR PASS       1 PASS;      1 the lists' pictures, indexes and plane lists at an address no older cache has seen;
+TECH PASS       1 PASS;
+SEATS PASS       1 PASS;
+STARTER PASS       1 PASS;
+WIRES PASS       1 PASS;
+STOREDRAW PASS       1 PASS;
+RAIN PASS       1 PASS;
+SCENES PASS       1 PASS;
+BC7 PASS       1 PASS;
+SCENERYLIGHTS PASS       1 PASS;
+CUTFOLD PASS       1 PASS;
+BAY PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:56 PASS
+list:125 PASS
+list:11 PASS
+list:104 PASS
+list:7 PASS
+REDS C30F W 5 DONE 19:26:11: PASS 55 / FAIL 4 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
