@@ -97,3 +97,37 @@ GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 1
 GATE DMGFALL: PASS
 DMGFALL   PASS   110.9 s
 == line 23 start 15:39:02: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PREMCOOK,COMPSTEPS,PATCHWORKER,WINGFLEX,MUDFLY,ENGCONFIG,BEAMSIMD,SLOPE,SEAPLANE,HOTHIGH,DESIGNSIM,MOUNTMATCH
+   line 23 exit 1 16:01:00
+GATE BEAMSIMD: PASS
+GATE SLOPE: PASS
+  FAIL the inline child: exit null 
+GATE PATCHWORKER: FAIL
+GATE COMPSTEPS - build 4c3d73eff1a6; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+GATE COMPSTEPS: PASS
+GATE DESIGNSIM: PASS
+GATE MOUNTMATCH: PASS
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+GATE MUDFLY: PASS
+GATE SEAPLANE: PASS
+GATE HH-GEN: PASS
+GATE HOTHIGH: PASS
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar
+GATE WINGFLEX: FAIL (1)
+GATE ENGCONFIG: PASS
+BEAMSIMD  PASS   161.0 s
+SLOPE     PASS   121.4 s
+PATCHWORKER FAIL   187.2 s
+COMPSTEPS PASS   449.6 s
+DESIGNSIM PASS    75.5 s
+MOUNTMATCH PASS   117.4 s
+PREMCOOK  PASS   470.9 s  [1 row PARKED]
+MUDFLY    PASS   254.5 s
+SEAPLANE  PASS   110.4 s
+HOTHIGH   PASS    69.0 s
+WINGFLEX  FAIL   279.4 s
+ENGCONFIG PASS   188.0 s
+== line 24 start 16:01:00: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOXCRAFT,GEARFALL,HINGE,BRAKEDRAW,ENGDRAWN,BENCH,WHEELSIZE,LIVERYFRAME,PRICE,ANIMOTION,DRAFTING,VEHICLE
