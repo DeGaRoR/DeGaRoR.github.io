@@ -1,1 +1,2 @@
 -- WORKER-2: pass from line 1 stopped at 'line 12' (it started after 3800 s of the pass); it reruns whole from its start next pass
+-- WORKER-2: HEAD 209f79e73cc04eb5036b4ac36f4ddb29d609234b (checked = 209f79e73cc04eb5036b4ac36f4ddb29d609234b); run from the repo root in fresh env -i shells; passes: 2; end 2026-12-30T04:41:39Z; OOM kills: 0
