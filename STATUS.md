@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-30T08:26:44Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-30T10:28:05Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 08:26Z mrg-WT DONE (needed by 10:00Z): all PASS; no stepcost work left to resume; FREE
-- queue: (empty)
+- running job: tsl4b-WT HERE (alone; hard stop 10:50Z)
+- last progress: 10:28Z tsl4b-WT STARTED
+- queue: tsl4b-WT (Airfields ws857-2, TOWNSLICE twice, timed, alone; 62a69b6bf8; hard stop 10:50Z): RUNNING HERE since 10:28Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
