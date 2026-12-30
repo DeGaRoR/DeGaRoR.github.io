@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T22:54:26Z
+2026-12-30T22:54:33Z
 RUNNING: idle
-QUEUE PLACES: 1 tarr-once-2 RUNNING since 22:53Z (A0 REDS, Airfields, 63ff6f914a: the tarr-once-1 list) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-rwycone-1 DONE 20:52Z (A0 REDS): build 0; RWYCONE exit 1 - the census crashed: ENOENT flyDiy/builds/dc3_2026-10.json; MATTERS 0 (769906ed4c)
 obstarm-1 DONE 21:59Z (A0 REDS): run.sh 0; all 12 pages exit 0; C vs A and B vs A SAME (20 ticks) at tw_ski, HOME, w20, w8 (ef80e7b52d)
 t29b-2 DONE 02:00Z (A0 REDS release count, 3da136bf97): gates PASS 54 / FAIL 2 (DMGSCAR 2 of 111, LINEUP 1) / NV 0; DERIVED 5 PASS, list:27 FAIL (0e1eae863c, shared branch t29b-count)
 drawcensus-1c DONE 02:01Z (A0 REDS): FETCH FAIL tree1 (claude/scratch/reds-tree1-3959b95e17 not on origin, 3 tries); CHECK 0; both censuses exit 1: NO CENSUS (699985db63)
@@ -56,3 +55,4 @@ evenpres3-WT DONE 19:03Z (A0 REDS, claude/game-evenpres3 f9da9efe6e): checks 0, 
 b5-final2-WT DONE 19:44Z (A0 REDS, Brutus-5 RC built commit cd3d1f5c6d, no build): FLIGHTREC PASS 1.5 s, PAVEMENT PASS 54.3 s, FRAMECOST PASS 259.0 s (peak 10.7 GB tree) (1fd34c5f46)
 tarr-once-1 DONE 22:20Z (A0 REDS, Airfields, b335d814a1): checks 0/0, build 0; COMMITHYGIENE PASS, PACKINPUTS PASS, CONTROL fails on 2b by an assertion (no GATE line), TARRPACE PASS, TARR FAIL (row 6g; 85/86) (ac169ef53b)
 pilot-rudassist-1g DONE 22:53Z (A0 REDS, Pilot, 35f73a0d46): 8 checks 0, build 0, RUDDERASSIST PASS 1441 s, FLIGHTREC PASS 2.1 s (27937f16b9)
+tarr-once-2 DONE 22:54Z (A0 REDS, Airfields, 63ff6f914a): checks 0/0, build 0, COMMITHYGIENE PASS, PACKINPUTS PASS, CONTROL FAIL on 2b as meant, TARRPACE PASS, TARR PASS (2fb7098989)
