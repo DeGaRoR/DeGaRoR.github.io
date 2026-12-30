@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 06:26Z
+# WORKER-2 status, 2026-12-30 07:14Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1354,6 +1354,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:19 c30tv-W2 resumed 05:47 at START=9 in last night's built tree (/workspace/c30, HEAD 9fa6d8330, built at line 1, kept between passes), as A0 asked. Line 9 (the --jobs=2 bundle) done 06:19; line 10 running
 - 06:19 c30tv-W2 line 9: LINEUP FAIL (1), TRAILER FAIL, 9 PASS; TERRAINMATCH NO VERDICT (THROW: ReferenceError o is not defined in nearRunway via ground_drawn.js eval)
 - 06:26 c30tv-W2: line 10 PASS 12/12; line 11 SUNHZ FAIL (row 2: the ground's ceiling over the strip Infinity m), 11 PASS; line 12 PASS 7/7; line 13 (DERIVED list:111 124 58 22 104 26) running
+- 07:14 DONE c30tv-W2 (9fa6d8330): PASS 45 / FAIL 3 (LINEUP, TRAILER perf row, SUNHZ) / NO VERDICT 1 (TERRAINMATCH THROW); DERIVED 6/6 PASS; no gate printed SKIP; pushed on claude/ci-results-c30tv-W2. W2 IDLE, lane free
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
