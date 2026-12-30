@@ -1,0 +1,162 @@
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== BOOMBOX ===
+ok   BB_QUICK
+  ok   BB_HIT
+  ok   BB_PANEL
+  ok   BB_MINE
+  ok   BB_PAN
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== STABILATOR ===
+ok   A        the Cub with tail.ctl absent / null / 'elevator' / junk: the same def to the byte; elevTau 0.5077, no elevTauDn (none)
+ok   B        up 50 -> 30, down 0 -> 4 (the default); none stated -> 14 / 4; off: every key gone
+ok   C        a stabilator at 20.94 deg each way flies elevTau 0.500000 (the 40 % elevator: 0.5); pitch moment per stick -5496.2 against -5515.6 N m (0.35 %)
+ok   D        a 16 / 4 stabilator: nose-up -4210.0 and nose-down -1060.4 N m per unit of stick, 3.970 x (4 wanted)
+ok   E        the tail section 16.092 -> 19.553 kg: +3.461 (the pivot tube, bearings and balance: 3.430 on 2.48 m2)
+ok   F        stAllMove 1: tail.ctl stabilator, 16 up / 3 down; off: {"ctl":null,"stabUp":null,"stabDn":null}
+ok   G        all-moving: elevR quarter 16.0 deg at 27 % of the chord, elevL quarter 16.0 deg at 27 % of the chord; fixed stab skins 0, elevator hinge hardware 0, layer errors 0
+ok   G        stab + elevator (as before): elevR declared 28.0 deg, elevL declared 28.0 deg; fixed stab skins 8
+GATE STABILATOR: PASS
+=== PWA ===
+38 checks ok
+GATE PWA: PASS
+=== TIPROW ===
+GATE TIPROW
+  PASS the core holds certTipKeys (the keys of the same wing)
+  PASS a tip under its root gains no other key (95 files)
+  PASS the four listed cards with a tip wider than the root are found: 1, 26, 18, 21, 92, 14, 16, 75, 76, 77, 84
+  PASS 1 Piper Cub: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 26 Client Cub: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 18 mosquito: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 21 pusherLight: signed at 1.45 held at 1.35 and back; every wider row hashed in full held (155/155); 1.25 lapses; the tip and the span lapse
+  PASS 92 Test copy: Cub with the heads out (GATE COOL): signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 14 Test copy: Cub with the STOL kit: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 16 Test copy: Cub with the drawn rear window: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 75 Test copy: Mosquito repro: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 76 Test copy: Mosquito repro 1: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 77 Test copy: Mosquito repro 2: signed at 1.75 held at 1.65 and back; every wider row hashed in full held (145/145); 1.55 lapses; the tip and the span lapse
+  PASS 84 Test copy: Cub, garage-lag save: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS the career: a maker's Cub signed at 1.75 and saved at 1.7 keeps its certificate, unbilled, re-signed (re-signed: the tip row as the wing flies it (WS-274))
+  PASS the career: the same Cub saved with its tip really cut to 1.60 is modified
+GATE TIPROW: PASS
+=== HEATNET ===
+SERIES (5.2-1: the closed-form orifice answer)
+  ok     inlet, fins, outlet: 0.331662 kg/s against the closed form 0.331662 (in 0.331662, out -0.331662)
+  ok     two inlets in parallel (one a mirrored pair) = one of 0.03 m2 at 566.7 Pa: 0.312742 against 0.312742 kg/s, nothing lost
+OPS (the work of one evaluation)
+  ok     forty seeded networks of 1 to 7 openings: 3 n + 1 passes each, whatever the pressures and the fins (0 otherwise)
+MIRROR (5.2-3: the flight from the other end, nothing else changed)
+  ok     the flight from the propeller's end (a tractor): the face takes the air in, the lowered bottom and the gills let it out (face 0.435, exit -0.326, gills -0.109 kg/s)
+  ok     the flight from the firewall's end (a pusher's turned cowl): the lowered bottom takes the air in, the face lets it out (face -0.311, exit 0.374, gills -0.062 kg/s)
+  ok     the pusher's face sits in the disc's suction: -277 Pa under the free stream's static
+OFF (GEN_RULES.heatNet false)
+  ok     the Cub: no network in the answer, kind measured, the outlet sized for it true
+DETERMINISM (5.2-9), the cards' work
+  ok     12 cases of 4 cards on the network, at most 10 passes over the openings each
+  ok     the C172 twice: the same answer, bit for bit (2952 characters)
+MONOTONE (5.2-4, the Cub)
+  ok     a way out at the firewall end twice as big (ring) passes more air: 0.396 -> 0.399 kg/s
+  ok     gills on top pass more again (0.4 kg/s) and cost drag (cdA 0.022 -> 0.022 m2)
+  ok     a face and no way out: 0 kg/s through the fins, the margin 0, the limit outlet
+  ok     a nacelle cowl (ring and band measured 0) drains by its lowered bottom: exit 0.02 m2 passes 0.32 kg/s, no exit passes 0
+  ok     NEG (a): the exit key under a ring moves nothing (0.396 kg/s) - why the row reads the ring
+  ok     NEG (b): the ring zeroed drops the flow (0.396 -> 0 kg/s) - the row sees the outlet that is read
+  ok     NEG (c): closing the exit alone leaves 0.393 kg/s through the ring - why "no way out" closes the ring and the band
+RING AND BAND (H1b, WS-520 1/1b: the cowl outside its firewall, the gap's band)
+  ok     a cowl inside a firewall twice its size: no ring, no band (aft section 0.47485 m2)
+  ok     a firewall shrunk to a point: the whole aft section is ring, 0.47466 of 0.47485 m2
+  ok     the smaller the firewall, the bigger the ring: 0.00516 < 0.08956 < 0.17042 m2
+  ok     a firewall wider but flatter: only the real gaps above and below count, 0.08159 m2, never negative
+  ok     a 2 cm gap: the band is the aft perimeter x the gap, 0.0521 m2 (2.60503 m x 0.02), the ring untouched
+  ok     capped: the ring and the band never pass the cowl's own aft section (0.475 <= 0.47485)
+  ok     the lowered bottom opens the ring at the keel by 0.018 m2 (today's strip 0.01275)
+  ok     a nacelle closed by its tail cone has no aft edge: no ring, no band
+  ok     with a ring measured the exit strip is inside it, never counted twice (face, ring, band)
+  ok     a unit's own ring is its own size (0.011), the rest scaled by its area factor (face 0.025)
+  ok     a cut-out pair adds to the face, the scoop, the ring and the band (cutout x2, face, scoop, ring, band)
+  ok     a listed scoop replaces the scoop keys, never both
+  ok     a unit's own list is its own size, the fixed keys scaled by its area factor
+  ok     a tractor leaves by its ring and its band (-0.355, -0.089 kg/s)
+  ok     a pusher's turned cowl takes its air in by the ring (0.310 kg/s)
+THE FINS' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, at the hot climb's need)
+  ok     the IO-360 (180 hp, 4 cylinders) asks 4.70 in H2O at rated power, within 10 % of Lycoming's 4.7 in at 1.8 lb/s (IO-360-N1A IOM Fig. C-4, 100 F, 500 F CHT)
+  ok     the R-1830 (1200 hp, 14 cylinders) asks 4.50 in H2O, within 10 % of the 4.5 in NACA ARR 3H16 measured on an R-1830-43 near its rating (the growth flattened above the IO-360's cylinder)
+  ok     the A-65 (12 kW a cylinder) asks 1.54 in H2O, the O-320 3.86; more heat per cylinder, more drop up to the anchor (383 < 961 < 1170 Pa)
+  ok     NEG: without the knee the R-1830 would ask 9.6 in - the NACA row catches it (restored)
+  ok     the Rotax 912 (liquid) is its radiator's figure, 500 Pa, flagged
+  ok     an engine row's own maker figure wins over the law
+  ok     the Cub's network runs on its A-65's own drop, carried to the hot climb's air: 383 Pa rated x 0.916^2 = 321 Pa (law)
+  ok     the IO-360's air need at the hot climb, at rated power: 0.820 kg/s, within 10 % of Lycoming's 1.8 lb/s = 0.8165 kg/s (IOM Fig. C-4, 100 F, 180 bhp, 500 F CHT)
+  ok     NEG: without the anchor (needAir 1) the need would be 1.639 kg/s - the chart row catches it (restored)
+SIDES (H1d: where an opening sits decides which side of the fins it feeds)
+  ok     a tractor + a 0.25 m2 outlet at its firewall end: the flow 0.465 -> 0.526 kg/s, every other opening on the side it was (table 4's C172 search: the pressure mean turned them round)
+  ok     Garage's cut-out pair (ws522-1's headless figures) drains the fins and adds flow: 0.465 -> 0.484
+  ok     a pusher's turned cowl: the ring and the band feed the fins, the face round the spinner drains them (0.374 kg/s)
+  ok     GILLS: a gill plate drains the fins on a tractor AND on a pusher (always the outlet side)
+  ok     GILLS: a gill plate's pressure is the same whichever way it faces, on either mounting (-200 Pa)
+  ok     GILLS: the plate's whole area (0.06 m2) is what the network reads, not the slots (0.006): the flow 0.465 -> 0.523
+  ok     forty seeded networks: an outlet added at or below the drain's pressure never lowers the flow (0 did)
+ADVISORY (heatAdvice on, heatNet off: shown, never deciding)
+  ok     Cub: no certificate moves - cooling rows (cool.climb pass 2.09, cool.taxi pass 4.14), plaque, margins, drag 0.011 and the needle are the advisory-off answer
+  ok     Cub: the advice is the network's own verdict, on the climb row - 1.46 pass (engine)
+  ok     Cub: the cockpit's needle solves no advice (bench only)
+  ok     Cub: NEG: an advice 0.01 off is told apart by value
+  ok     Cub: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     C172: no certificate moves - cooling rows (cool.climb pass 1.95, cool.taxi pass 3.14), plaque, margins, drag 0.018 and the needle are the advisory-off answer
+  ok     C172: the advice is the network's own verdict, on the climb row - 0.87 fail (outlet): the way out is too small (about 0.059 m2 needed): add gills - their whole plate extracts, whichever way they face - or lower the cowl's bottom at the firewall end
+  ok     C172: the cockpit's needle solves no advice (bench only)
+  ok     C172: NEG: an advice 0.01 off is told apart by value
+  ok     C172: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     Jodel: no certificate moves - cooling rows (cool.climb pass 2.86, cool.taxi pass 5.01), plaque, margins, drag 0.01 and the needle are the advisory-off answer
+  ok     Jodel: the advice is the network's own verdict, on the climb row - 1.61 pass (engine)
+  ok     Jodel: the cockpit's needle solves no advice (bench only)
+  ok     Jodel: NEG: an advice 0.01 off is told apart by value
+  ok     Jodel: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     Super Petrel (pusher): no certificate moves - cooling rows (cool.climb pass 1.51, cool.taxi pass 1.73), plaque, margins, drag 0.011 and the needle are the advisory-off answer
+  ok     Super Petrel (pusher): the advice is the network's own verdict, on the climb row - 0 fail (outlet): no way out for the air: add gills - their whole plate extracts, whichever way they face - or open the face round the spinner (a pusher's way out)
+  ok     Super Petrel (pusher): the cockpit's needle solves no advice (bench only)
+  ok     Super Petrel (pusher): NEG: an advice 0.01 off is told apart by value
+  ok     Super Petrel (pusher): NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+REPORT (off -> on; the constants are H1c's, nothing ratcheted)
+  Cub: hot-climb margin 2.085 (inlet) -> 1.455 (engine), taxi 4.144 -> 3.93, cdA 0.011 -> 0.019 m2; face in, scoop in, ring out
+  C172: hot-climb margin 1.952 (inlet) -> 0.866 (outlet), taxi 3.141 -> 2.141, cdA 0.018 -> 0.008 m2; face in, scoop in, ring out
+  Jodel: hot-climb margin 2.862 (engine) -> 1.609 (engine), taxi 5.007 -> 4.192, cdA 0.01 -> 0.019 m2; face in, scoop in, ring out
+  Super Petrel (pusher): hot-climb margin 1.51 (inlet) -> 0 (outlet), taxi 1.731 -> 0, cdA 0.011 -> 0.011 m2; nacInlet -
+GATE HEATNET: PASS
+=== IDLEPROP ===
+ok     1. flown at full throttle the thrust is the law's own (1025.1 N at 30 m/s; no idle term: x (1 - 1))
+  ok     1. standing with the throttle closed the thrust is zero (0.0e+0)
+  ok     2. the throttle closed at 30 m/s: -76.5 N = -0.05 x q A (-76.5)
+  ok     2. half throttle: half the law's less half the idle drag (474.3 N)
+  ok     2. sim.idleDragAt is that drag (76.5 N)
+  (no engine switch on the sim API from here: the dead-engine row read through genPropIdleK)
+  ok     3. a piston's fixed pitch: run 0.05, dead 0.1, stopped 0.04
+  ok     3. an electric motor's, driven or not: 0.03
+  ok     3. a governed propeller: 0.05 turning, 0.02 on a dead engine
+  ok     3. no propeller, no drag
+  ok     3. flown, an electric build with the throttle closed: -46.9 N = -0.03 x q A
+  ok     4. at the cruise throttle (0.690) the thrust is the cruise drag (625 against 625 N)
+  ok     4. the approach's available thrust carries the idle drag (1129 = 1074 + 55 N)
+  ok     4. ...and so does its drag (526 N)
+the stock's best glide: clean 9.65, throttle closed 8.76, engine dead 8.08
+  ok     5. dead < closed < clean, and the dead-engine glide within a quarter of the clean one
+  ok     6. thirty seconds flown with the throttle closed stay finite (the thrust down to -121 N, the wash finite)
+GATE IDLEPROP: PASS
+=== REF ===
+pa18: 13 groups, 20777 verts, 33530 tris · span 10.713 m · length 6.925 m · height 2.699 m (measured, not checked) · minY -1.3516
+  c172: 27 groups, 120079 verts, 185624 tris · span 10.998 m · length 8.229 m · height 2.673 m (measured, not checked) · minY 0.0098
+  d112: 27 groups, 86654 verts, 115458 tris · span 8.211 m · length 6.495 m · height 2.072 m (measured, not checked) · minY -1.0380
+  pio200: 18 groups, 32863 verts, 39080 tris · span 7.509 m · length 6.037 m · height 2.699 m (measured, not checked) · minY -1.1006
+  c195: 34 groups, 168905 verts, 189180 tris · span 10.980 m · length 8.249 m · height 3.302 m (measured, not checked) · minY -1.6553
+  da40: 41 groups, 80130 verts, 96656 tris · span 11.899 m · length 8.087 m · height 2.175 m (measured, not checked) · minY -0.9888
+  g115: 39 groups, 76091 verts, 69024 tris · span 10.010 m · length 7.807 m · height 2.815 m (measured, not checked) · minY -1.3986
+  stemme: 37 groups, 23902 verts, 34177 tris · span 17.927 m · length 8.465 m · height 2.428 m (measured, not checked) · minY -1.1968
+  guepard: 26 groups, 29973 verts, 42784 tris · span 9.790 m · length 5.998 m · height 2.487 m (measured, not checked) · minY 0.0000
+  yak18t: 59 groups, 61151 verts, 79536 tris · span 11.135 m · length 8.389 m · height 3.407 m (measured, not checked) · minY -1.7205
+  eiii: 12 groups, 90403 verts, 98768 tris · span 9.445 m · length 7.172 m · height 2.676 m (measured, not checked) · minY -1.1974
+  pa28: 42 groups, 81561 verts, 89152 tris · span 10.546 m · length 7.154 m · height 2.726 m (measured, not checked) · minY -1.3983
+  13 presets, 12 with geometry, 7 spec doors held shut
+GATE REF: PASS
