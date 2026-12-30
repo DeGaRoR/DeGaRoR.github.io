@@ -61,3 +61,148 @@ GATE TREEPACKJS: PASS
   media/geo: 673 bins, 673 decoded; 673 manifest records, 673 layout-checked
   wire 70.44 MiB (one gzip stream each) -> as-is 107.07 MiB decoded (65.8 %)
 GATE GEO: PASS
+=== GROUNDLIB ===
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+PASS 1 every file the table names is on disk (67 sets)
+PASS 1 every cooked file (58) is one gzip stream of two 512^2 RGBA planes, named by the raw bytes' hash
+PASS 2 splat: every key's two cooked planes are the texels the old code packed in Chrome (23 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-12-22); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 pavement: every key's two cooked planes are the texels the old code packed in Chrome (35 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-12-22); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 lot: every map file is byte for byte the old manifest's (15 maps; bound as plain textures)
+PASS 2 site: every map file is byte for byte the old manifest's (30 maps; bound as plain textures)
+PASS 2 splat: every map file is byte for byte the old manifest's (92 maps; the previews)
+PASS 2 pavement: every map file is byte for byte the old manifest's (140 maps; the bench)
+PASS 3 splat: the same 23 keys, in the same order
+PASS 3 pavement: the same 35 keys, in the same order
+PASS 3 lot: the same 5 keys, in the same order
+PASS 3 site: the same 10 keys, in the same order
+PASS 3 the splat's rows are RECIPE.library's order (a row's index is its layer)
+PASS 3 every set the splat's codes name has a cooked layer (15)
+PASS 3 every set the pavement's classes name has a cooked layer (24)
+PASS 4 every cooked file is what the cook makes from the table's maps now (58 re-cooked in memory)
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  67 sets (58 cooked), aliases: splat 23, pavement 35, lot 5, site 10; 3.1 s
+GATE GROUNDLIB: PASS
+=== WIRES ===
+the stock build: stab skin steel, tail brace wires 6.02 m, billed 0.0241 m2
+  ok     1. the stock (fabric) stab pays its four wires, the old sum: length x wireD x 1.0
+  ok     1. ...and genTailBraced says so
+  ok     2. a alloy stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a alloy stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a carbon stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a carbon stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a glass stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a glass stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     3. the row "none" on a fabric stab takes them off, and nothing else
+a biplane: flying / landing wires 25.12 m; truss 0.1459 m2 round, 0.0806 streamline
+  ok     4. the biplane has its wires (25.1 m)
+  ok     4. streamline wires take (cdRound - cdStream) x length x wireD off the truss, the struts untouched
+  ok     4. a round cable is the Cd 1.0 it always was
+  ok     4. ...the structure the same
+  ok     4. the resolved spec states it only when set
+  ok     5. clampSpec deletes anything but the stated values (absent = the default)
+  ok     5. the stock spec carries no tail.brace
+  ok     5. genStolCageOff drops the two rows at 0
+  ok     5. ...and keeps them when set
+  ok     6. the bench certificate (benchFingerprint): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the certificate rule (certStrip -> certMajorOf): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement (procureFp): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement, first scheme (procureFpP1): wireSection null and tail.brace null hash as the absent keys (0a63223e)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== BC7 ===
+ok   2 1024 flat blocks: at most 1 level(s) off
+  ok   3 smooth ramps: 0.64 levels off on average, 3 at most
+  ok   4 painted boards: 48.2 dB, no alpha lost
+  ok   1 the blocks read back, 3072 of mode 6
+  ok   5 8 mips to 1 x 1, each the average of the one above (0 off)
+  ok   7 packed three times over (2, 4 and 3 maps in another order): the whole stack each time, 4 layers compressed for 4 maps
+  ok   8 the timer fires mid-pack: the stack whole, byte for byte, 3 layers kept after; the old call on the emptied map: Cannot read properties of undefined (reading 'map'); packOff snapshots before the worker and joins with it: true
+  ok   6 the worker's own source packs 5 mips of 3 layers, in their order, the normals raw
+GATE BC7: PASS
+=== PERFBENCH ===
+FAIL 1 the game menu's row "Benchmark"
+  selftest wire: red (ok)
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  selftest disarm: red (ok)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  selftest even: red (ok)
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  selftest stopped: red (ok)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  selftest seg: red (ok)
+  FAIL 6 cold AND warm: a second launch with the cache kept
+  selftest cold: red (ok)
+GATE PERFBENCH: PASS
+=== NODUMMY ===
+ok   the scan read the code tree (2120 files)
+  ok   the one allowed block (cageFromSpec's migrations) was found
+  ok   no reference to the retired figure outside the load migration
+  ok   the racer is ch20 (CAGE_CHAR.RACER)
+  ok   ch20 is a declared character (chars_table.py)
+  ok   CAGE_CHAR publishes RACER
+  ok   the pilot seat wears the racer (or the career's hired pilot), nothing else
+  ok   the crew reads no pilot pick and the old co-pilot pick
+  ok   the solver chain is the Mixamo joints by name (no translation table)
+  ok   no stand-in bone table and no stature scale in the crew layer
+  ok   no character, no body
+  ok   every character at its own height (scale 1)
+  ok   the eye point is read off the character's own head
+  ok   each dressed occupant gets its posed body
+  ok   _cage_page5.js: no stature, pilot-pick or eye-marker row
+  ok   _cage_parts.js: no stature, pilot-pick or eye-marker row
+  ok   the kept row pilOn is in the page and the parts table
+  ok   the kept row cabWho is in the page and the parts table
+  ok   the kept row pilElbows is in the page and the parts table
+  ok   the kept row pilKnees is in the page and the parts table
+  ok   the kept row pilRecline is in the page and the parts table
+  ok   the kept row pilHandGrip is in the page and the parts table
+  ok   the kept row pilFist is in the page and the parts table
+  ok   the kept row pilIdle is in the page and the parts table
+  ok   the kept row pilHandsApart is in the page and the parts table
+  ok   the kept row pilFistL is in the page and the parts table
+  ok   the kept row pilFistR is in the page and the parts table
+  ok   the kept row pilGripL is in the page and the parts table
+  ok   the kept row pilGripR is in the page and the parts table
+  ok   the Crew part claims no livery section
+  ok   the highlight draws a character as a skinned copy on its own skeleton
+  ok   the highlight never outlines the pick body
+  ok   the silhouette rim follows the skinned normal
+  ok   the tank's crew clearance skips the bind pose
+  ok   the renamed rows arrive with their saved values
+  ok   the co-pilot pick is renumbered (5 -> 4)
+  ok   the retired rows ride unread in fpLegacy
+  ok   no old key survives the round trip
+  ok   a re-saved file reloads the same (the alias does not apply twice)
+  ok   a new file carries no fpLegacy
+GATE NODUMMY: PASS
+=== ELEC ===
+GATE ELEC: PASS
+
+──────── summary ────────
+SCENERYLIGHTS PASS     0.0 s
+PHONEBENCH PASS     2.1 s
+LOADS     PASS     0.3 s
+SEATS     PASS     1.0 s
+TREEPACKJS PASS     0.1 s
+GEO       PASS     1.3 s
+GROUNDLIB PASS     3.1 s
+WIRES     PASS     0.9 s
+BC7       PASS     0.1 s
+PERFBENCH PASS     0.8 s
+NODUMMY   PASS     1.0 s
+ELEC      PASS     1.5 s
+total             12.2 s
+wall               6.2 s  (jobs 2)
+
+BATTERY: PASS

@@ -130,3 +130,44 @@ CERTGATES PASS    19.2 s
 FREIGHT   PASS    76.3 s
 DERELICT  PASS     5.4 s
 == line 20 start 03:36:35: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PHONEBENCH,ELEC,SEATS,GEO,PERFBENCH,WIRES,LOADS,NODUMMY,TREEPACKJS,BC7,SCENERYLIGHTS
+   line 20 exit 0 03:36:41
+GATE SCENERYLIGHTS: PASS
+GATE PHONEBENCH: PASS
+GATE LOADS: PASS
+GATE SEATS: PASS
+GATE TREEPACKJS - the page's tree pack is the json's
+GATE TREEPACKJS: PASS
+GATE GEO: PASS
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+GATE GROUNDLIB: PASS
+GATE WIRES: PASS
+GATE BC7: PASS
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  FAIL 6 cold AND warm: a second launch with the cache kept
+GATE PERFBENCH: PASS
+GATE NODUMMY: PASS
+GATE ELEC: PASS
+SCENERYLIGHTS PASS     0.0 s
+PHONEBENCH PASS     2.1 s
+LOADS     PASS     0.3 s
+SEATS     PASS     1.0 s
+TREEPACKJS PASS     0.1 s
+GEO       PASS     1.3 s
+GROUNDLIB PASS     3.1 s
+WIRES     PASS     0.9 s
+BC7       PASS     0.1 s
+PERFBENCH PASS     0.8 s
+NODUMMY   PASS     1.0 s
+ELEC      PASS     1.5 s
+== line 21 start 03:36:41: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SMALLFAR,BAY
+   line 21 exit 0 03:36:41
+GATE SMALLFAR
+GATE SMALLFAR: PASS
+GATE BAY: PASS
+SMALLFAR  PASS     0.1 s
+BAY       PASS     0.0 s
+== line 22 start 03:36:41: for n in 8 10 18 57; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
