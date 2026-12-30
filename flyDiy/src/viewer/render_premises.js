@@ -1459,6 +1459,10 @@ function make(THREE, scene, world, rec0, opts) {
   const nearRunwayOld = pts => !!(pts && pts.length && (O.runways || []).some(r => !(PG.runwayIsWater && PG.runwayIsWater(r)) && pts.some(q => PG.sdPoly(PG.runwayBox(r, 0), q[0], q[1]) < REFINE_NEAR)));
   const nearRunway = pts => {
     if (!SIDEG.on) return nearRunwayOld(pts);
+    // (WS-838 fix: this block is LIFTED by text into new Function('O', 'PG', ...) - tools/ground_drawn.js, tools/_patch_law.js -
+    //  where neither the module's refineBoxes / refineNear nor make()'s `o` exist: there, the test as before - the same booleans.
+    //  In the game both always exist: make() builds `o` with its defaults, and the helpers are this module's)
+    if (typeof refineBoxes !== 'function' || typeof o === 'undefined') return nearRunwayOld(pts);
     if (!(pts && pts.length)) return false;
     let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }
     else B = refineBoxes(O.runways, PG, REFINE_NEAR);
