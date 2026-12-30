@@ -22,3 +22,7 @@ TREEROOM  PASS     0.0 s
 GATE WORLDRENDER: PASS
 WORLDRENDER PASS     8.4 s
 == line 8 start 23:59:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+   line 8 exit 0 00:11:16
+GATE CABINFAR: PASS
+CABINFAR  PASS   664.4 s
+== line 9 start 00:11:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD

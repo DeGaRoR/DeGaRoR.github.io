@@ -1,2 +1,2 @@
-RUNNING tv3def-W4 on WORKER-4, 23:59Z; run.sh's summary so far is ci/tv3def-W4/out-tv3def-4/summary.txt; its last line:
-== line 8 start 23:59:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+RUNNING tv3def-W4 on WORKER-4, 00:11Z; run.sh's summary so far is ci/tv3def-W4/out-tv3def-4/summary.txt; its last line:
+== line 9 start 00:11:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
