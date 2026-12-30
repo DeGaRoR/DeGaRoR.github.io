@@ -215,6 +215,10 @@ const PRESETS = {
     canL: 0.074, rpm: 4600, volts: 44.4, fwW: 0.22, fwH: 0.20 },
   'e-PPG 12 kW': { arch: 'electric', eStyle: 0, canD: 0.208, canL: 0.115,
     rpm: 2600, volts: 88.8, fwW: 0.42, fwH: 0.42 },
+  // GLIDERS (WS-524): the Archaeopteryx E's drive (00_registry ruppert_e105) - the can the e-PPG's (an ESTIMATE: the
+  // motor's size is not published), 3800 rpm, 14s at 58.8 V
+  'Ruppert 10.5 kW': { arch: 'electric', eStyle: 0, canD: 0.208, canL: 0.115,
+    rpm: 3800, volts: 58.8, fwW: 0.42, fwH: 0.42 },
   'FES sustainer': { arch: 'electric', eStyle: 0, canD: 0.20, canL: 0.09,
     rpm: 4500, volts: 116, fwW: 0.32, fwH: 0.32 },
   // SMALL-ENGINES (24 Nov): the E-Lazair's Joby JM1 - an outer-rotor can (~0.18 x 0.07 m: the can the model's 10 kW at 4550 rpm wants, an ESTIMATE), 16S at 63 V
@@ -584,7 +588,9 @@ const PRESETS_ENGROWS = ['rotax 912 ULS', 'continental C85', 'continental C90', 
   'CubCrafters CC363i', 'lycoming AEIO-360', 'lycoming IO-390', 'lycoming IO-540 230 hp', 'lycoming IO-540 260 hp', 'lycoming IO-540 300 hp',
   'lycoming AEIO-540', 'lycoming AEIO-580', 'continental IO-360 six', 'Ivchenko AI-14RA', 'PZL ASz-62IR',
   'Warner Scarab', 'Warner Super Scarab 165', 'P&W PT6A-20', 'P&W PT6A-135A', 'P&W PT6A-140', 'P&W PT6A-25C'];
-const PRESETS_AFTER_CUSTOM = ['Clerget 9B', 'Rolls-Royce Merlin 66', 'rotax 916 iS', 'rotax 912 iS', 'P&W PT6A-27'].concat(PRESETS_SMALL, PRESETS_ENGROWS);
+// GLIDERS (WS-524, 23 Dec): after every older one, the engine rows included - no saved index moves (the Archaeopteryx's drive: 77)
+const PRESETS_GLIDER = ['Ruppert 10.5 kW'];
+const PRESETS_AFTER_CUSTOM = ['Clerget 9B', 'Rolls-Royce Merlin 66', 'rotax 916 iS', 'rotax 912 iS', 'P&W PT6A-27'].concat(PRESETS_SMALL, PRESETS_ENGROWS, PRESETS_GLIDER);
 function presetNames() {
   const all = Object.keys(PRESETS).filter(n => n !== 'bare engine');
   return all.filter(n => !PRESETS_AFTER_CUSTOM.includes(n)).concat([CUSTOM_ENGINE],

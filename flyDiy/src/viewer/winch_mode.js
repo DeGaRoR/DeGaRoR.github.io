@@ -72,8 +72,11 @@
     }
     const sheet = typeof machineSheet === 'function' ? machineSheet(def) : null, Vs = (sheet && sheet.Vs) || 15;
     const vT = Math.max(1.6 * Vs, ((def.params && def.params.ap && def.params.ap.VClimb) || 20) * 1.15);
-    const winch = makeWinch({ anchor: [fl.x, fl.y, fl.z], hold: true });
-    const line = makeWinchLine(sim, winch, { hook, vTarget: vT, groundAt: (x, z) => world_.terrainH(x, z) });
+    // (GLIDERS WS-524: the glider's own line force, when its card gives one - the drum's pull capped at it, the weak link
+    //  towLineWeakK x it: winchLimits, winch.js)
+    const WL = typeof winchLimits === 'function' ? winchLimits(def) : {};
+    const winch = makeWinch({ anchor: [fl.x, fl.y, fl.z], hold: true, Fmax: WL.Fmax });
+    const line = makeWinchLine(sim, winch, { hook, vTarget: vT, weak: WL.weak, groundAt: (x, z) => world_.terrainH(x, z) });
     // the cable: a line of ROPE_N points, the fairlead to the hook; laid on the grass once released, reeled in
     const gm = new THREE_.BufferGeometry(); gm.setAttribute('position', new THREE_.BufferAttribute(new Float32Array((ROPE_N + 1) * 3), 3));
     const rope = new THREE_.Line(gm, window.MATLIB.shared(THREE_, 'line', { color: new THREE_.Color(0x2b2b2b) }, 'winch', 'vehicles / winch / cable line')); rope.frustumCulled = false; scene_.add(rope);

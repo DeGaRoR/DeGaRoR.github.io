@@ -97,6 +97,8 @@ function stripGeo(def, s) {
   const lerp = (a, b, t) => [0, 1, 2].map(k => a[k] + (b[k] - a[k]) * t);
   const a = [0, 0, 0];
   for (const [i, w] of s.w) for (let k = 0; k < 3; k++) a[k] += w * P(i)[k];
+  // FIN-KEEL: the keel tab's strip names no spar nodes (its force point only): its chord line is that point
+  if (s.fIn == null) return { a, f: a.slice(), r: a.slice() };
   const f = lerp(P(s.fIn), P(s.fOut), s.t), r = lerp(P(s.rIn), P(s.rOut), s.t);
   return { a, f, r };
 }

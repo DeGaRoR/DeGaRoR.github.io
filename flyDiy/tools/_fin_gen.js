@@ -1331,6 +1331,10 @@ const ST2FIN = {
 //               post rakes, so the LINE is the primitive; z is its root
 //   cut         the cut mode the sheet was built with (0 uncut, 1 hinge, 2
 //               horn)
+//   keel        FIN-KEEL (21 Dec, the user: "apply the tail fix straight away"): WHERE THE KEEL TAB IS DRAWN - null
+//               without one; else { yc, zc: its area centroid; y0, y1, z0, z1: its extent } (fin space, x FS). The
+//               proper sheet's extent above leaves it out, so the join can say how far under the fin root it hangs
+//               and fly it there (the frame spread its area over the proper fin, above the post)
 // sheet: { V, F }; opts: { FS, zCut, cut, hingeLine }
 function finMeasure(sheet, opts) {
   const FS = (opts && opts.FS) || 1;
@@ -1351,11 +1355,31 @@ function finMeasure(sheet, opts) {
   const proper = f => !DORSAL.has(f.m) && f.m !== KEEL;
   let area = 0, ctl = 0, dorsal = 0, keel = 0;
   let y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  let kY = 0, kZ = 0, kY0 = Infinity, kY1 = -Infinity, kZ0 = Infinity, kZ1 = -Infinity;   // FIN-KEEL
+  const faceCent = f => {                  // a polygon's area centroid (a fan from its first vertex), fin space y, z
+    let A = 0, cy = 0, cz = 0; const p0 = V[f.v[0]];
+    for (let i = 1; i + 1 < f.v.length; i++) {
+      const p1 = V[f.v[i]], p2 = V[f.v[i + 1]];
+      const ux = p1[0] - p0[0], uy = p1[1] - p0[1], uz = p1[2] - p0[2];
+      const vx = p2[0] - p0[0], vy = p2[1] - p0[1], vz = p2[2] - p0[2];
+      const a = 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
+      A += a; cy += a * (p0[1] + p1[1] + p2[1]) / 3; cz += a * (p0[2] + p1[2] + p2[2]) / 3;
+    }
+    return A > 0 ? [cy / A, cz / A] : [p0[1], p0[2]];
+  };
   for (const f of sheet.F) {
     const a = faceArea(f);
     area += a;
     if (DORSAL.has(f.m)) { dorsal += a; continue; }
-    if (f.m === KEEL) { keel += a; if (f.part === 'rudder') ctl += a; continue; }
+    if (f.m === KEEL) {
+      keel += a; if (f.part === 'rudder') ctl += a;
+      const c = faceCent(f); kY += a * c[0]; kZ += a * c[1];   // FIN-KEEL: where it is drawn
+      for (const i of f.v) {
+        const p = V[i];
+        kY0 = Math.min(kY0, p[1]); kY1 = Math.max(kY1, p[1]); kZ0 = Math.min(kZ0, p[2]); kZ1 = Math.max(kZ1, p[2]);
+      }
+      continue;
+    }
     if (f.part === 'rudder') ctl += a;
     for (const i of f.v) {
       const p = V[i];
@@ -1405,6 +1429,8 @@ function finMeasure(sheet, opts) {
           lineM: opts.hingeLine ? opts.hingeLine.map(p => [p[0] * FS, p[1] * FS]) : null }
       : null,
     cut: (opts && opts.cut != null) ? Math.round(opts.cut) : (ctl > 0 ? 1 : 0),
+    keel: keel > 0 ? { yc: kY / keel * FS, zc: kZ / keel * FS,
+                       y0: kY0 * FS, y1: kY1 * FS, z0: kZ0 * FS, z1: kZ1 * FS } : null,
   };
 }
 

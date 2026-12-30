@@ -134,6 +134,9 @@ const GROUP = ['8b · tail — stab & elevator', [
     // the aeroplane does (60_gen_spec genTailBraced, tail.brace). Absent at 0 (by its skin)
     ['stBrace',    'bracing',                           0, 2, 1, ['by its skin', 'brace wires', 'none (cantilever)'],
      { when: P => !+P.boomTwin }],
+    // WS-557 (23 Dec): the stab's tip ties to the fuselage, stiffer (a heavier tube: section, stiffness and mass x the
+    // row) - the cure of a tail that flutters in the prop wash (61_gen_frame TIEK). Absent at 1
+    ['stTieK',     'tip ties to the fuselage (stiffness x)', 1, 10, 0.5, { when: P => !+P.boomTwin, absent: 1 }],
   ], 'open', { when: P => +P.stOn }],
   ['corners', [
     ['stTipZ',  'tip fore / aft (sweep)',     -0.60, 0.60, 0.005],

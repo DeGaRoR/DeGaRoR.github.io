@@ -435,6 +435,9 @@ function procureFpP1(spec, sv, pv) {
   // (found red: GATE BENCH, "the load door still builds the body that was stamped" on the shipped Rufus)
   if (c.bracing && typeof c.bracing === 'object' && c.bracing.wireSection == null) delete c.bracing.wireSection;
   if (c.tail && typeof c.tail === 'object' && c.tail.brace == null) delete c.tail.brace;
+  // FIN-KEEL (21 Dec) the same way: the join writes tail.keel null where no keel tab is drawn - absent, as every card
+  // before it (found 25 Dec, Deform's keel re-cut: without it every keel-less card's key moved)
+  if (c.tail && typeof c.tail === 'object' && c.tail.keel == null) delete c.tail.keel;
   if (c.cage && typeof genStolCageOff === 'function') c.cage = genStolCageOff(c.cage);   // G2827: the rows at "off" are absent
   if (sv == null) sv = typeof GEN_SPEC_V !== 'undefined' ? GEN_SPEC_V : 0;
   if (pv == null) pv = typeof PHYSICS_V !== 'undefined' ? PHYSICS_V : 0;

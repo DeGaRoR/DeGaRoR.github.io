@@ -135,5 +135,20 @@
       5.7
     ],
     "stabFrom": 0.1
+  },
+  "sources": {
+    "towHook": {
+      "value": "nose",
+      "card": "cage.towHook 1",
+      "source": "Ruppert Composite, https://www.ruppert-composite.ch/en/ (Launching, Aerotow): an aviation-certified nose release coupling",
+      "note": "the Flughandbuch (v2.2, 27 Dec 2016) station of the release is not public; the card uses the frame's nose-ring keel node (61_gen_frame HOOK nose). GLIDERS WS-524, the user 22 Dec",
+      "read": "2026-12-22"
+    },
+    "towLineForce": {
+      "value_daN": 80,
+      "source": "Ruppert Composite, https://www.ruppert-composite.ch/en/ (Launching, car tow / winch): the ideal tow line force is 80 daN; standard sailplane winches too strong",
+      "note": "aerotow only behind slower tugs, up to 100 km/h (same page)",
+      "read": "2026-12-22"
+    }
   }
 }

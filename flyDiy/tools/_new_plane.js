@@ -194,7 +194,7 @@ const optsOf = rowKey => {
 // rows are not offered; a family with nothing within a factor 2.5 of the target (4 for the turboprop: the smallest PT6 on
 // the Caravan's 4-seater) is greyed (why: engType). [VAL] 4 let a 190 kW Hirth V onto a microlight, nosed over on its wheels.
 // ---------------------------------------------------------------------------------------------------------------------
-const MODEL_SKIP = new Set(['RC 2212 outrunner', 'RC 6374 outrunner', 'e-PPG 12 kW', 'flat twin', 'flat six',
+const MODEL_SKIP = new Set(['RC 2212 outrunner', 'RC 6374 outrunner', 'e-PPG 12 kW', 'Ruppert 10.5 kW', 'flat twin', 'flat six',
                             'custom engine', 'Rolls-Royce Merlin 66', 'P&W R-1830', 'rotax 277',
                             'Clerget 9B']);   // (the rotary is the Camel's - validation A: a generated 4-seater on it would not accelerate)
 const COUNT_K = { nose: 1, pusher: 1, wingTop: 1, twin: 0.85, pushPull: 0.85, three: 0.45, four: 0.45 };
