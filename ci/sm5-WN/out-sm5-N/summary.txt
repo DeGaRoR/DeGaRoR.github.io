@@ -15,3 +15,8 @@ GATE COVERBLOCKS
 GATE COVERBLOCKS: PASS
 COVERBLOCKS PASS   725.3 s
 == line 6 start 05:22:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
+   line 6 exit 0 05:23:14
+GATE COVER
+GATE COVER: PASS
+COVER     PASS    50.1 s
+== line 7 start 05:23:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAWN
