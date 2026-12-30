@@ -1,2 +1,21 @@
-RUNNING tv3def-W4 on WORKER-4, 01:04Z; run.sh's summary so far is ci/tv3def-W4/out-tv3def-4/summary.txt; its last line:
-== line 18 start 01:04:39: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SHADOWSKY,GFX,WORLDRAIL,LAWN
+run.sh exit 0; its per-gate rows word for word (whole summary: ci/tv3def-W4/out-tv3def-4/summary.txt):
+== per gate (tv3def-W4, 01:05:11)
+COMMITHYGIENE PASS       1 PASS;
+SHMOVE PASS       1 PASS;
+TREEROOM PASS       1 PASS;
+WORLDRENDER PASS       1 PASS;
+CABINFAR PASS       1 PASS;
+CLOUD PASS       1 PASS;
+TREEWALK PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+COVERGROW PASS       1 PASS;
+BOXCRAFT PASS       1 PASS;
+PREMISES PASS       1 PASS;
+ROCKMAP PASS       1 PASS;
+BOOT PASS       1 PASS;
+SIMWORKER-PAGE PASS       1 PASS;
+SHADOWSKY PASS       1 PASS;
+GFX PASS       1 PASS;
+WORLDRAIL PASS       1 PASS;
+LAWN PASS       1 PASS;
+REDS TV3DEF W 4 DONE 01:05:12: PASS 18 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

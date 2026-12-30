@@ -1,3 +1,4 @@
 job tv3def-W4 (* A0 REDS, Garage TV3 defaults ready, smoothness, feeds the user's Wednesday-morning build: list ci/tv3def/tv3def-W4.txt as committed, 19 lines, PREMISES and ROCKMAP timing gates run as committed, ~1.5-2 h); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T23:59:13Z
 claude/ci/tv3def = 7f1b2b9a8d8b902750119d03a40f5f38a656f65d (the list header's ref is 530670ddec, Garage TV3 defaults)
 HEAD 7f1b2b9a8d8b902750119d03a40f5f38a656f65d (fresh detached worktree); cmd from the repo root: bash ci/tv3def/run.sh 4 "$PWD/out-tv3def-4"; summary.txt + line*.log pushed to ci/tv3def-W4/out-tv3def-4/ whenever the summary changes; nothing built is pushed
+run.sh exit 0 start 2026-12-29T23:59:26Z end 2026-12-30T01:05:12Z; kernel kills 0
