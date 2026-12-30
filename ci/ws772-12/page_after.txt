@@ -1,0 +1,2 @@
+P10 {"mode":"W0","build":"builds/boatlab/be103.json","settle":{"cg0":0.816,"cg1":0.5,"dY":-0.316,"vMax":0.059,"pageCg0":0.816,"sea":"SEA"},"at0":{"cg":0.816,"buoyKg":0,"t":0},"end":{"buoyPeakKg":10508.095,"peakFrame":14,"weightKg":1009.997,"ratio":10.404,"yields":0,"breaks":0,"first":null,"cg":0.474}}
+MODE W0 exit 0
