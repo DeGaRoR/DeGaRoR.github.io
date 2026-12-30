@@ -1,0 +1,5 @@
+ADDENDUM by WORKER-10 (not in A0's steps): the run as sent (above, result.txt / ws889.stdout) exited 1 at once - STALE CORE: the ref's committed tools/flight_core.js was built from other sources (19c27d9b65's built files are not on it). So, in the same worktree: rm -rf tools/.joincache && node tools/build.js (NEVER committed), then the same command again. Beside it ran rudassist-1d's gate (a light node job next to another; not timed).
+UTC start 2026-12-30T21:11:47Z
+BUILD exit 0
+node --check exit 0
+UTC end 2026-12-30T21:11:56Z

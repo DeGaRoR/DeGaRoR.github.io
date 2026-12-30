@@ -1,0 +1,69 @@
+{
+ "cell": 16,
+ "band": [
+  15,
+  40
+ ],
+ "sites": {
+  "HOME": {
+   "name": "Jolene AFB 13/31",
+   "roll": 1000,
+   "rows": [
+    {
+     "reach": 310,
+     "cells": 3200,
+     "water": 406,
+     "deep": 1,
+     "band": 92,
+     "open": 3107
+    },
+    {
+     "reach": 220,
+     "cells": 2013,
+     "water": 295,
+     "deep": 1,
+     "band": 56,
+     "open": 1956
+    },
+    {
+     "reach": 160,
+     "cells": 1328,
+     "water": 236,
+     "deep": 1,
+     "band": 52,
+     "open": 1275
+    }
+   ]
+  },
+  "w15": {
+   "name": "Plateau Wild Strip",
+   "roll": 746.1,
+   "rows": [
+    {
+     "reach": 310,
+     "cells": 2937,
+     "water": 33,
+     "deep": 0,
+     "band": 9,
+     "open": 2928
+    },
+    {
+     "reach": 220,
+     "cells": 1833,
+     "water": 33,
+     "deep": 0,
+     "band": 0,
+     "open": 1833
+    },
+    {
+     "reach": 160,
+     "cells": 1207,
+     "water": 30,
+     "deep": 0,
+     "band": 0,
+     "open": 1207
+    }
+   ]
+  }
+ }
+}
