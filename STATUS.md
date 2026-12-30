@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-30T05:07:41Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-30T06:00:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: stepcost-9b HERE (alone)
-- last progress: 05:07Z stepcost-9 PUSHED: A PASS/PASS; B FAIL 3/3 (row B2, not measurable on the old core); tracks SAME. stepcost-9b STARTED 05:07Z
-- queue: stepcost-9b (Pilot WS-858, low priority, timed, alone; 67661632e9): RUNNING HERE since 05:07Z
+- running job: nothing
+- last progress: 06:00Z stepcost-9b DONE: A PASS/PASS; B FAIL 3/3 (row B2, not measurable on the old core); tracks SAME; FREE
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -234,6 +234,7 @@
 - stepcost-6b (* A0 REDS, Pilot WS-858; 3cf6c6f177; 02:57-03:47Z 30 Dec): DONE all SHOWs exit 1, PILOTSTEP FAIL 5/5/3; out a4f6c0e31
 - c30tv-W7 (* A0 REDS, A0 30 Dec TV2b catch-up; 9fa6d83302; 01:59-02:34Z + line 8 rerun 03:47-03:58Z): DONE PASS 20 / FAIL 1 MISSIONFEAS / NO VERDICT 1 CONTACT (threw: o is not defined); DERIVED 2/2; out 3ddce80f4
 - stepcost-9 (* A0 REDS, Pilot WS-858; 3a609436fa; 04:11-05:06Z 30 Dec): DONE A PASS/PASS, B FAIL 3/3 (B2: no VPROFILE.stats in the old core); tracks SAME; out c75eb3760
+- stepcost-9b (* A0 REDS, Pilot WS-858; 67661632e9; 05:07-05:59Z 30 Dec): DONE A PASS/PASS, B FAIL 3/3 (B2 not measurable on the old core); tracks SAME; plan re-timed x9 medians A 8.88/8.27, B 6.07/8.45 ms; out 835787058
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
