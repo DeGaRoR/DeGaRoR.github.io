@@ -1,1 +1,1 @@
-RUNNING evsw4-W1 (started 01:26:48): claude/ci/evsw-4 61afe5175, bash ci/evsw/run.sh 1 "/workspace/wt-job-evsw4-W1/out-evsw4-1" as written from the repo root, list ci/evsw/evsw-W1.txt as committed, alone; out-evsw4-1/ pushed in place after every list line
+=== CMD exit=0 2026-12-30T01:34:24Z
