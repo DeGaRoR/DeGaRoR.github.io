@@ -16,3 +16,11 @@ GATE COVERBLOCKS
 GATE COVERBLOCKS: FAIL (1)
 COVERBLOCKS FAIL   861.8 s
 == line 6 start 04:48:40: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVER,LAWN
+   line 6 exit 0 04:49:39
+GATE COVER
+GATE COVER: PASS
+GATE LAWN
+GATE LAWN: PASS
+COVER     PASS    58.6 s
+LAWN      PASS    38.5 s
+== line 7 start 04:49:39: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GRASSSIDES,GREENGRASS,FADES
