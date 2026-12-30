@@ -3,3 +3,4 @@ W8 start 2026-12-29T23:41:57Z; ref claude/ci/c30tv 9fa6d833023a72f389c3fa04ab2e9
 cmd (repo root, a fresh shell): bash ci/c30tv/run.sh 8 "$PWD/out-c30tv-8"; the list ci/c30tv/c30tv-W8.txt run EXACTLY as committed (no local edit, no line skipped); out copied to ci/c30tv-W8-out/ after every line; nothing under flyDiy/ committed
 W8 screen: no gate of the list is on ci/c30tv/box_c30tv.txt; no gate file names a browser launcher (UILAYER only reads plane_shot.js as text); a watcher logs any Chrome process seen during the run in chrome_watch.txt
 W8 PAUSED after line 4 (BOOTLIFT) at 2026-12-30T00:38:31Z for A0's mirw-W8; resume: START=5 bash ci/c30tv/run.sh 8 <same OUT>
+W8 RESUMED 2026-12-30T02:12:01Z: START=5 bash ci/c30tv/run.sh 8 "$PWD/out-c30tv-8" (same tree, same OUT)
