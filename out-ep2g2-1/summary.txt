@@ -19,3 +19,12 @@ FRAMECOST PASS   310.6 s
 GATE FLIGHTREC: FAIL
 FLIGHTREC FAIL     1.4 s
 == line 7 start 02:45:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ASSETS
+   line 7 exit 0 02:46:08
+GATE ASSETS: PASS
+ASSETS    PASS    25.2 s
+== per gate (ep2g2-W1, 02:46:08)
+UISMOKE PASS       1 PASS;
+FRAMECOST PASS       1 PASS;
+FLIGHTREC FAIL       1 FAIL;
+ASSETS PASS       1 PASS;
+REDS EP2G2 W 1 DONE 02:46:08: PASS 3 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
