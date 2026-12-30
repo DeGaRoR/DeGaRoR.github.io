@@ -20,3 +20,7 @@ DMGSCUFF  PASS    73.9 s
 GATE CLIMATE: PASS
 CLIMATE   PASS    23.9 s
 == line 6 start 01:54:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HYDRODYN
+   line 6 exit 0 01:56:00
+GATE HYDRODYN: PASS
+HYDRODYN  PASS   109.6 s
+== line 7 start 01:56:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DRIVE-TRIP
