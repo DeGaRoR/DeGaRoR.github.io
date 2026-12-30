@@ -50,3 +50,8 @@ GATE TREECRASH: FAIL
 GATE TREECRASH: FAIL
 TREECRASH FAIL   514.0 s  [3 shards]
 == line 9 start 18:25:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGOCCUPANT
+   line 9 exit 0 18:31:10
+GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Unharmed","Light injuries","Heavy injuries","Life threatening","Fatal injuries"], the criteria behind it here only
+GATE DMGOCCUPANT: PASS
+DMGOCCUPANT PASS   338.0 s
+== line 10 start 18:31:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
