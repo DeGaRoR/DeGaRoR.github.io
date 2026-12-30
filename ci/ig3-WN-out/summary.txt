@@ -19,3 +19,7 @@ GATE TREES: PASS
 TREES     PASS     9.2 s
 == line 7 HELD at [CLOUD] WORKER-9 (not run; see HELD.txt): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
 == line 8 HELD at [CLOUD] WORKER-9 (not run; see HELD.txt): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+== line 9 start 07:50:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+   line 9 exit 0 07:55:49
+GATE TREEWALK: PASS
+TREEWALK  PASS   342.8 s
