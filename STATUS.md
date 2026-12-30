@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-30T01:04:37Z (UTC)
+- updated: 2026-12-30T01:44:14Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: poseroll-8 HERE (on its last step); then aas2-W7, then c30tv-W7
-- last progress: 01:04Z aas-2 queued ahead of c30tv; aas (59fd7e1588) dropped unstarted, replaced by aas-2
-- queue: poseroll-8 (Garage pose_roll_probe, NEW + LIVE legs; 110887c7b1; stop by Wed 30 Dec 12:00Z): RUNNING HERE since 23:34Z 29 Dec
-aas2-W7 (World-rocks WS-850, for Wednesday's release; 9667cbda16; replaces aas, which never started): NEXT, by itself after poseroll-8
+- running job: aas2-W7 HERE (since 01:43Z); c30tv-W7 next
+- last progress: 01:44Z poseroll-8 PUSHED (all exit 0; NEW = LIVE but for timings); aas2-W7 STARTED 01:43Z
+- queue: aas2-W7 (World-rocks WS-850, for Wednesday's release; 9667cbda16; replaces aas, which never started): RUNNING HERE since 01:43Z
 c30tv-W7 (A0 30 Dec catch-up count on TV2b; 9fa6d83302; 22 gates + DERIVED 2): after aas2-W7
 
 ## With helpers / alongside
@@ -229,6 +228,7 @@ c30tv-W7 (A0 30 Dec catch-up count on TV2b; 9fa6d83302; 22 gates + DERIVED 2): a
 - poseroll-5 (* A0 REDS, Garage, a measure; c8143f97f0; 16:52-17:20Z 29 Dec): DONE build 0, check 0, PROBE | exit 0, fit check OK, 6 runs; out 99f52c32b
 - poseroll-6 (* A0 REDS, Garage, a measure; 20cf49f9ba; 17:43-18:22Z 29 Dec): DONE check 0, build 0, probe 0, fit check OK; out a51491f34
 - poseroll-7 (* A0 REDS, Garage, a measure; e39cbd2dba; 22:20-23:03Z 29 Dec): DONE check 0, build 0, probe 0, fit check OK; out da518b97a
+- poseroll-8 (* A0 REDS, Garage, a measure; 110887c7b1 + live 4d5ce1961a; 23:34Z-01:42Z 29/30 Dec): DONE all exit 0; NEW = LIVE but for timing columns; out 7e7c16a89
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
