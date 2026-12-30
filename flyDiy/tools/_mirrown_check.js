@@ -212,6 +212,30 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
   M.parts = most; const D = 60 - 28.65, W0 = 1, frames = d => { for (let i = 0; i < 14; i++) step(d); const u = []; for (let i = 0; i < 24; i++) u.push(step(d)); const k = u.map((r, i) => r.swap ? i : -1).filter(i => i >= 0); return k.length > 1 ? k[1] - k[0] : 0; };
   const N = [0.01, 0.1, 0.5, 0.9, 1.2].map(d => [d, frames(d)]);
   verdict(N[0][1] === most && N.every(([d, n], i) => (!i || n <= N[i - 1][1]) && (n < 2 || 2 * n * d <= M.splitK * 70)) && N[4][1] < most, `a capture's frames by the eye's step: ${N.map(([d, n]) => d + ' m: ' + (n || 1)).join(', ')} (${most} at the most)`); }
+// MIRROR WARM (A0 30 Dec; the take-off read: ONE picture of 68-76 ms in the mirror at the pond's first reflection, every home flight): the boot asks
+// (WATER.mirrorWarmNext(), app.js before its two frames under the screen); the next mirrorRender makes one whole capture that is never shown - the
+// stand-in renderer sees it drawn, the water's weight stays 0, MIR has every value it had (no capture counted, no last, the plane as it was) and keeps
+// the target it made; the call after that over the pond is a first capture as before. Without the ask nothing changes; the control (the putting back
+// taken out) must fail; ?mirwarm=0 refuses the ask
+{
+  const run = (Wm, ask) => { const r = rig(Wm, false), M = r.M; const c0 = M.captures, p0 = M.plane, l0 = M.last;
+    if (ask) Wm.mirrorWarmNext();
+    // (frame()'s cap is a boolean - a capture drawn in that call; the row counts with +cap)
+    const f1 = r.frame([0, 30, 0], 0, null, [0, 0, 0, 0]);
+    const o = { cap1: +f1.cap, w1: f1.w, warmed: M.warmed, ms: M.warmMs, caps1: M.captures - c0, last1: M.last, on1: M.on, plane1: M.plane, p0, l0, rt: !!M.rt, rt1: M.rt, next: M.warmNext, err: M.warmErr || null };
+    const f2 = r.frame([0, 30.5, 0], 0, 28.65, [0, 1, 0, 0]);
+    o.cap2 = +f2.cap; o.caps2 = M.captures - c0; o.last2 = !!M.last; o.w2 = f2.w; o.sameRt = M.rt === o.rt1; return o; };
+  const ok = o => o.cap1 === 1 && o.w1 === 0 && o.warmed === 1 && o.caps1 === 0 && o.last1 === o.l0 && o.on1 === false && o.plane1 === o.p0 && o.rt && o.next === false && !o.err
+    && o.cap2 === 1 && o.caps2 === 1 && o.last2 && o.w2 > 0 && o.sameRt;
+  const A = run(load(SRC), true);
+  verdict(ok(A), `mirror warm: the ask -> one capture drawn (${A.cap1}) and never shown (weight ${A.w1}), warmed ${A.warmed}, captures counted ${A.caps1}, last ${A.last1}, on ${A.on1}, plane ${A.plane1} (was ${A.p0}), the target kept ${A.rt}${A.err ? ', ERROR ' + A.err : ''}; then over the pond a first capture (${A.cap2}, counted ${A.caps2}, weight ${(+A.w2).toFixed(3)}) into the SAME target ${A.sameRt}`);
+  const N = run(load(SRC), false);
+  verdict(N.warmed === 0 && N.caps1 === N.cap1 && N.caps2 === N.cap1 + N.cap2, `no ask: nothing of it (warmed ${N.warmed}; every capture drawn is counted: ${N.caps2} of ${N.cap1 + N.cap2})`);
+  const PB = 'for (const k in snap) if (!WARM_KEEP[k]) MIR[k] = snap[k];', C = SRC.indexOf(PB) > 0 ? run(load(SRC.replace(PB, '')), true) : null;
+  verdict(C && !ok(C), `the control: the putting back taken out must fail - ${C ? (ok(C) ? 'IT PASSED' : 'it fails (last ' + !!C.last1 + ', captures ' + C.caps1 + ', weight ' + (+C.w1).toFixed(3) + ')') : 'the line is MISSING from water.js'}`);
+  const Z = run(page('?mirwarm=0'), true);
+  verdict(Z.warmed === 0 && Z.next === false, `?mirwarm=0: the ask is taken and refused (warmed ${Z.warmed})`);
+}
 performance.now = realNow;
 console.log('GATE MIRROWN: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

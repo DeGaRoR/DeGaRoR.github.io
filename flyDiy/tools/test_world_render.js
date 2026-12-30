@@ -499,7 +499,7 @@ for (const m of trees.slice(0, 5))
 //     clock, faked here (the user's 1660 log: the taxi's step went 4.7 / 12 -> 10.8 / 19 ms when every slow frame had them)
 //     (TREE-FLAT, 24 Dec: TREE-PACE is ?treepace=pace now, no longer the default - S5 runs under TREE_FILL.paceMode('pace'))
 //  S6 (TREE-FLAT, Perf Lead 24 Dec) THE DEFAULT STEP IS FLAT AND A STEP KEEPS ITS GRANT:
-//     a the default is 'flat' or 'pace' (the user's call), on ONE line (TREE_PACE_DEFAULT); ?treepace=0 / =flat flat, =pace / =1 TREE-PACE, anything else the default
+//     a the default is 'flat', 'pace' or 'room' (the user's call; 'room' since TV3, 30 Dec: "deliver a smooth brutus 5"), on ONE line (TREE_PACE_DEFAULT); ?treepace=0 / =flat flat, =pace / =1 TREE-PACE, anything else the default
 //     b flat: the allowance is FILL.budgetMs at every frame rate, standing or moving; 'pace': TREE-PACE's formula exactly
 //       (min(max(budgetMs, paceMaxMs), budgetMs x max(1, min(250, frame ms) x 0.06)), standing); TREE_FILL.stat()'s books are there
 //     c on a fake clock that walks, makes meshes and writes trees at a cost, no step runs past its grant by more than the unit it ended
@@ -565,7 +565,7 @@ for (const m of trees.slice(0, 5))
     chk((s4.nearMaxFr || 0) <= MAXFR, `S4 a part the eye could see waited ${s4.nearMaxFr} frames (> ${MAXFR})`);
     // S5: 24, 17 and 13 fps on a faked clock - the step's allowance (ringStat().paceMs) standing, taxiing at 6 m/s, flying at 27 m/s, stopped again
     { const real = performance.now, B = WF.ringStat().budgetMs; let vt = real.call(performance) + 1000, ax = x, DT = 42;
-      performance.now = () => vt; TF.paceMode('pace');
+      performance.now = () => vt; const m0 = TF.paceMode(); TF.paceMode('pace');   // (TV3 30 Dec: the default put back after, whatever it is)
       const run = (sec, v, orbit) => { const a = []; for (let i = 0; i < Math.floor(sec * 1000 / DT); i++) { vt += DT; ax += v * DT / 1000; const w = orbit ? i * 0.1 : 0; frame([ax, y, 0], [ax - 30 * Math.cos(w), y + 8, 30 * Math.sin(w)]); a.push(WF.ringStat().paceMs); } return a; };
       const lo = a => Math.min(...a), hi = a => Math.max(...a), span = a => lo(a) + '-' + hi(a);
       try {
@@ -574,18 +574,18 @@ for (const m of trees.slice(0, 5))
           out.push(`S5 ${(1000 / DT).toFixed(0)} fps, the step's allowance in ms (budget ${B}): standing ${span(still)}, the camera orbiting ${span(orbit)}, taxi 6 m/s ${span(taxi)}, flight 27 m/s ${span(fly)}, the first 0.8 s stopped ${span(stopped)}, after 1.4 s ${span(after)}`);
           chk(lo(still) > 2 * B && lo(orbit) > 2 * B && lo(after) > 2 * B, `S5 a standing aircraft lost the long steps at ${DT} ms a frame (the ring fills slower after a reveal)`);
           chk(hi(taxi) <= B && hi(fly) <= B && hi(stopped) <= B, `S5 a moving aircraft's step may take ${Math.max(hi(taxi), hi(fly), hi(stopped))} ms at ${DT} ms a frame, over the ${B} ms budget`); }
-      } finally { delete performance.now; if (performance.now !== real) performance.now = real; TF.paceMode('flat'); } }
+      } finally { delete performance.now; if (performance.now !== real) performance.now = real; TF.paceMode(m0); } }
     // S6 (TREE-FLAT)
     { const RW = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8');
       // a: the one line, and the URL's word
       const defs = RW.match(/^\s*const TREE_PACE_DEFAULT = '(\w+)';/mg) || [], def = /'(\w+)'/.exec(defs[0] || '');
       const blk = /\{ const q = typeof location !== 'undefined' && \/\[\?&\]treepace=[^\n]*\n[^\n]*TREE_PACE_DEFAULT; \}/.exec(RW);
-      chk(defs.length === 1 && def && (def[1] === 'flat' || def[1] === 'pace'), 'S6a the default is not ONE line TREE_PACE_DEFAULT = \'flat\' or \'pace\' (' + defs.length + ' lines)');
-      chk(TF.paceMode() === 'flat' && TF.stat().mode === 'flat', 'S6a the fill does not start flat (' + TF.paceMode() + ')');
+      chk(defs.length === 1 && def && (def[1] === 'flat' || def[1] === 'pace' || def[1] === 'room'), 'S6a the default is not ONE line TREE_PACE_DEFAULT = \'flat\', \'pace\' or \'room\' (' + defs.length + ' lines)');
+      chk(!!def && TF.paceMode() === def[1] && TF.stat().mode === def[1], 'S6a the fill does not start in the default \'' + (def && def[1]) + '\' (' + TF.paceMode() + ')');
       if (blk) {
         const parse = (search, d) => { const F = {}; new Function('location', 'FILL', 'TREE_PACE_DEFAULT', blk[0])(search === null ? undefined : { search }, F, d); return F.paceMode; };
         const want = [[null, 'flat'], ['', 'flat'], ['?treepace=0', 'flat'], ['?a=1&treepace=0&b=2', 'flat'], ['?treepace=flat', 'flat'], ['?treepace=pace', 'pace'],
-                      ['?x=2&treepace=1', 'pace'], ['?treepace=spare', 'flat'], ['?treepace=00', 'flat'], ['?mytreepace=pace', 'flat']];
+                      ['?x=2&treepace=1', 'pace'], ['?treepace=spare', 'flat'], ['?treepace=00', 'flat'], ['?mytreepace=pace', 'flat'], ['?treepace=room', 'room'], ['?a=1&treepace=room', 'room']];   // (TV3 30 Dec: 'room' the default, read by its word too)
         const bad = want.filter(([q, m]) => parse(q, 'flat') !== m).map(([q]) => q);
         const flip = parse('', 'pace') === 'pace' && parse('?treepace=0', 'pace') === 'flat' && parse('?treepace=spare', 'pace') === 'pace';
         out.push('S6a the default ' + (def && def[1]) + ' (one line); ?treepace= words: ' + want.map(([q, m]) => (q === null ? 'no location' : q || '(none)') + '->' + parse(q, 'flat')).join(', ') + '; the line flipped to pace: ' + flip);

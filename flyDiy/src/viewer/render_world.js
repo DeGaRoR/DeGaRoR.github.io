@@ -7150,7 +7150,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // feedback gave a slow frame MORE fill, which kept it slow: 1060 Retro rolling w15 work 31.8-32.9 ms against 25.4-26.1 flat, low
       // over HOME 26-83 against 22.2-22.4, the 3080's steady-30 67 % against 87 %; the woods finish ~10 % later flat (243 -> 266 s).
       // ?treepace=pace (or =1) brings TREE-PACE back; ?treepace=0 (or =flat) is flat, as the old A/B URLs say. TREE_FILL.paceMode(m) live.
-      const TREE_PACE_DEFAULT = 'flat';   // <- THE ONE LINE, THE USER'S CALL (24 Dec: 'Yes, fixed 4 ms'): 'flat' = the flat 4 ms, 'pace' = TREE-PACE
+      // TV3 (A0 30 Dec, the user: "deliver a smooth brutus 5" - they fly it before the release; without their yes it goes back to 'flat'): 'room' (WS-836, below)
+      // is the default; ?treepace=flat (or =0) is the flat 4 ms of 24 Dec, for comparing
+      const TREE_PACE_DEFAULT = 'room';   // <- THE ONE LINE, THE USER'S CALL (24 Dec: 'Yes, fixed 4 ms' = 'flat'; TV3 30 Dec: 'room'): 'flat' the flat 4 ms, 'pace' TREE-PACE, 'room' TREE-ROOM
       { const q = typeof location !== 'undefined' && /[?&]treepace=([^&]*)/.exec(location.search || ''), v = q ? q[1] : '';
         FILL.paceMode = v === 'pace' || v === '1' ? 'pace' : v === '0' || v === 'flat' ? 'flat' : v === 'room' ? 'room' : TREE_PACE_DEFAULT; }
       FILL.pace = FILL.paceMode === 'pace';
@@ -10194,7 +10196,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // due(): this frame's worldUpdate will redraw the big sun map (asked before it counts; false where no such map is drawn: PLANT-CALM)
   // WS-384 SHADOW-MOVE (Perf Lead 29 Dec, A0's evenness study + the 3080's 5K pairs: the big map every 3rd frame is +4.6 ms on a third of the
   // pictures - ?shrate=9 gave +2 to +4 points on time at home; while taxiing the aeroplane moves 0.35 m between two redraws, under a texel).
-  // ?shmove=1 (default OFF, the user's call after the stills): the big map is redrawn only when it has something new to show - the aeroplane
+  // ON BY DEFAULT since TV3 (A0 30 Dec, the user: "deliver a smooth brutus 5" - they fly it before the release; without their yes it goes back off);
+  // ?shmove=0 is today's every-3rd for comparing (?shmove=1 still reads on). The big map is redrawn only when it has something new to show - the aeroplane
   // (the map's centre) moved SHMOVE.m since the last draw, the sun turned SHMOVE.deg, a registered mover near (SHADOW_RATE.moving: the
   // animals' near rigs) moved, or SHMOVE.maxN frames passed (new trees, anything unregistered) - and never more often than every
   // SHADOW_RATE.every frames (today's cadence is the ceiling). The map's matrix is taken when it is drawn (above), so a still shadow never
@@ -10204,7 +10207,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // SHADOW_RATE.track(obj, tag) (the trams' cabins, the tow car and its trailer): shWatch reads each root's matrixWorld every frame and
   // a root shown within SHMOVE.near of the aeroplane that moved SHMOVE.eps or turned counts as a mover - today's every 3rd while it
   // does. Far ones stay at maxN (1 Hz). The town's road traffic casts no shadow (render_premises G557/G432), nor the ghosts.
-  const SHMOVE = { on: typeof location !== 'undefined' && /[?&]shmove=1(?:&|$)/.test(location.search || ''), m: 6, deg: 0.05, maxN: 30,
+  const SHMOVE = { on: !(typeof location !== 'undefined' && /[?&]shmove=0(?:&|$)/.test(location.search || '')), m: 6, deg: 0.05, maxN: 30,
     near: 300, eps: 0.03, watch: [], since: 0, last: null, lastSun: null, movers: {}, cgNow: null, draws: 0, why: '' };
   // SHMOVE-DECIDE BEGIN
   const shDecide = (S, every, n, cg, sun) => {
@@ -10694,7 +10697,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       night: () => { const o = []; for (const [id, L] of KSTAT.night) for (const q of L) o.push(Object.assign({ strip: id }, q)); return o; }, beacons: () => [...KSTAT.beacon.entries()],
       kitStats: () => Object.assign({ parts: KSTAT.parts.size, near: [...KSTAT.near], meshN: !!KSTAT.meshN, meshF: !!KSTAT.meshF, aidsLevel: KSTAT.U.lvl.value, aidsShown: !!(KSTAT.aidsPts && KSTAT.aidsPts.visible) }, KSTAT.stats),
       socks: () => socks.map(s => ({ key: s.key, strip: s.stripId || null, pole: s.pole.slice(), foot: s.foot.slice(), far: !!s.far, yaw: s.st.yaw, V: s.st.V })),
-      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, overWaterDraw, waterLevelFor, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), townGuard: () => { const G = geoGuardNew(); return Object.assign((d, t) => geoGuard(G, d, t), { state: G }); }, townGuardLive: () => GEOG && Object.assign({}, GEOG), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
+      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, overWaterDraw, waterLevelFor, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => { if (typeof window !== 'undefined' && window.__tarrPace && window.__tarrPace.flush) window.__tarrPace.flush(); return geoStep(0, true); }   /* (WS-866: the town needed now - the paced page draws go at once) */, townGuard: () => { const G = geoGuardNew(); return Object.assign((d, t) => geoGuard(G, d, t), { state: G }); }, townGuardLive: () => GEOG && Object.assign({}, GEOG), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
     // THE ROLL-OUT SCREEN'S HANDLES (LOADING S3): the ring grown under the
     // overlay, and the payload's settle to wait on (a rejected settle = cones)
     prewarm: (cg, o) => fillApi ? fillApi.prewarm(cg, o) : { phase: 'done', done: true, trees: 'fallback' },

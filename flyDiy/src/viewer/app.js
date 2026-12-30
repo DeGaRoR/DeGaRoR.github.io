@@ -3536,12 +3536,14 @@
       fold.computeBoundingSphere = function () { return this.boundingSphere; };
       fold.computeBoundingBox = function () { if (!this.boundingBox && THREE.Box3) { this.boundingBox = new THREE.Box3(); this.boundingSphere.getBoundingBox(this.boundingBox); } return this.boundingBox; };
       fold.raycast = function () {};
+      // WS-860: a yes copies the rig-written casters first (copyPos below): three asks this just before objects.update, which
+      // uploads the fold's geometry, so the copy and its upload are one picture (the outside mesh shares this function)
       fold.intersectsFrustum = function (f) {
         SHADOW_FOLD.lastF = f;
-        if (SHADOW_FOLD.sh.has(f)) return true;
+        if (SHADOW_FOLD.sh.has(f)) { copyPos(); return true; }
         if (SHADOW_FOLD.main.has(f)) return false;
         if (SHADOW_FOLD.pending.indexOf(f) < 0) SHADOW_FOLD.pending.push(f);
-        return true;
+        copyPos(); return true;
       };
       fold.onBeforeShadow = function () { const f = SHADOW_FOLD.lastF; if (f && !SHADOW_FOLD.sh.has(f)) { SHADOW_FOLD.sh.add(f); const i = SHADOW_FOLD.pending.indexOf(f); if (i >= 0) SHADOW_FOLD.pending.splice(i, 1); } };
       fold.onBeforeRender = function () { for (const f of SHADOW_FOLD.pending) if (!SHADOW_FOLD.sh.has(f)) SHADOW_FOLD.main.add(f); SHADOW_FOLD.pending.length = 0; };
@@ -3549,6 +3551,31 @@
       const inv = new THREE.Matrix4(), bm4 = new THREE.Matrix4();
       const inGrp = o => { for (let q = o; q; q = q.parent) if (q === grp) return 1; else if (!q.visible) return 0; return -1; };
       let upLo = Infinity, upHi = -Infinity;   // B4: the copies not yet uploaded (three clears its ranges once it has sent them)
+      // WS-860 (GATE DMGUPLOAD red on TV2b, "craftShadowFoldOut position ... stale" fresh and after crash -> the shed -> roll-out):
+      // (a) THE COPY BEFORE ITS UPLOAD. three's objects.update uploads a mesh's geometry and THEN updates its skeleton, so B4's
+      //     copy in skel.update reached the GPU only at the fold's next draw - the shadow a picture behind its rigs, the buffer
+      //     always stale by the last copy. The copy is made at the frustum's yes (above), before the upload; skel.update's copy
+      //     stays for the moves it alone sees (a caster back on the aeroplane at a heal), paid at the next draw.
+      // (b) A WHOLE UPLOAD STAYS WHOLE. A write marked with needsUpdate and no range (a heal's mirror, brkPosMirror; the first
+      //     upload) asks for the whole array; a range added before it is sent cut it to B4's copies and left the rest stale.
+      //     upVer is the version three last sent (its onUploadCallback); owed and range-less = whole.
+      let upVer = -1;
+      posA.onUploadCallback = function () { upVer = this.version; };
+      const owe = (lo, hi) => {
+        if (posA.version !== upVer && !posA.updateRanges.length) { posA.needsUpdate = true; return; }   // (b): already owed whole
+        if (!posA.updateRanges.length) { upLo = Infinity; upHi = -Infinity; }
+        upLo = Math.min(upLo, lo); upHi = Math.max(upHi, hi);
+        posA.clearUpdateRanges(); posA.addUpdateRange(upLo, upHi - upLo); posA.needsUpdate = true;
+      };
+      const copyPos = () => {   // (a): the written casters' new positions, as skel.update copies them (it keeps the bones and the moves)
+        let lo = Infinity, hi = -Infinity;
+        for (let i = 0; i < mem.length; i++) {
+          const M = mem[i], o = M.o;
+          if (M.dead || M.gone || M.pa.version === M.ver || o.geometry !== M.g || M.g.attributes.position !== M.pa || M.pa.count !== M.n || inGrp(o) !== 1) continue;
+          M.ver = M.pa.version; P.set(M.pa.array.subarray(0, M.n * 3), M.vo * 3); if (M.vo * 3 < lo) lo = M.vo * 3; if ((M.vo + M.n) * 3 > hi) hi = (M.vo + M.n) * 3;
+        }
+        if (hi > lo) owe(lo, hi);
+      };
       skel.update = function () {
         const bm = this.boneMatrices;
         let lo = Infinity, hi = -Infinity;
@@ -3565,11 +3592,7 @@
             if (M.pa.version !== M.ver) { M.ver = M.pa.version; P.set(M.pa.array.subarray(0, M.n * 3), M.vo * 3); if (M.vo * 3 < lo) lo = M.vo * 3; if ((M.vo + M.n) * 3 > hi) hi = (M.vo + M.n) * 3; }
           } else bm.fill(0, i * 16, i * 16 + 16);
         }
-        if (hi > lo) {   // B4: ONE range over this frame's copies and any still waiting (a written block is contiguous): one upload, not one a caster
-          if (!posA.updateRanges.length) { upLo = Infinity; upHi = -Infinity; }
-          upLo = Math.min(upLo, lo); upHi = Math.max(upHi, hi);
-          posA.clearUpdateRanges(); posA.addUpdateRange(upLo, upHi - upLo); posA.needsUpdate = true;
-        }
+        if (hi > lo) owe(lo, hi);   // B4: ONE range over this frame's copies and any still waiting (a written block is contiguous): one upload, not one a caster
         if (this.boneTexture) this.boneTexture.needsUpdate = true;
       };
       fold.bindMode = THREE.DetachedBindMode || 'detached';
@@ -3577,7 +3600,7 @@
       grp.add(fold);
       for (const M of mem) {
         M.o.castShadow = false; M.o.userData.foldCast = true;
-        if (M.g.index) (M.g.userData.ixMirror || (M.g.userData.ixMirror = [])).push({ ix: IX, io: M.io, vo: M.vo, n: M.ni, attr: geo.index, pos: posA, nrm: null, nv: M.n, shadowFold: true });
+        if (M.g.index) (M.g.userData.ixMirror || (M.g.userData.ixMirror = [])).push({ ix: IX, io: M.io, vo: M.vo, n: M.ni, attr: geo.index, pos: posA, nrm: null, nv: M.n, shadowFold: true, owe });   // (owe: WS-860, its write a range of the fold's)
       }
       out.folds.push(fold); out.from += mem.length; out.to++; out.verts += nV;
       if (G.cab.length) {   // B3: the fold's outside prefix, drawn in its place where the cabin is simple (cabinFar())
@@ -6673,7 +6696,8 @@
   // G1859 (DMG-WALL): a still-merged bucket's riding (or its rest, at a heal) copied into the merged copy that draws it
   function brkPosMirror(R, P, N) {
     const M = R.geo && R.geo.userData && R.geo.userData.ixMirror; if (!M) return;
-    for (const m of M) { if (!m.pos || !m.nv) continue; m.pos.array.set(P.subarray(0, m.nv * 3), m.vo * 3); m.pos.needsUpdate = true;
+    // (WS-860: a shadow fold's copy owes its range through the fold - m.owe - so a B4 range waiting does not cut it, nor it B4's)
+    for (const m of M) { if (!m.pos || !m.nv) continue; m.pos.array.set(P.subarray(0, m.nv * 3), m.vo * 3); if (m.owe) m.owe(m.vo * 3, (m.vo + m.nv) * 3); else m.pos.needsUpdate = true;
       if (N && m.nrm) { m.nrm.array.set(N.subarray(0, m.nv * 3), m.vo * 3); m.nrm.needsUpdate = true; } }
   }
   function brkIdx(R) { for (const g of R.geos || [R.geo]) if (g && g.index) { g.index.needsUpdate = true; idxMirror(g); } }
@@ -17482,7 +17506,7 @@
     }
     // PREM-S2: a flight walked away from (the shed door mid-flight) still flew its time - the clock, nothing moves
     if (!inGarage && started && flSlot && !flEnded) playerFlightEnd('abandoned');
-    inGarage = true; started = false; running = true;
+    inGarage = true; started = false; running = true; if (typeof window !== 'undefined') window.FLYDIY_FLIGHT_SEEN = false;   // (WS-866: the shed - house_tarr.js tarrPace all at once)
     { const cs = $('ctlStrip'); if (cs) cs.hidden = true; }   // CONTROLS-STRIP: the shed has no hands on the controls
     try { fsGarage(); } catch (e) {}   // G2400 (FREIGHT-STRAP): the shed weighs the build (its rigs); the load drawn on the stand
     // THE MODE FOLLOWS THE GARAGE, not the editor's boot (G86). It hung off
@@ -19167,7 +19191,7 @@
             return (LAB.gfS.warm ? worldViewWarmDraw(craftInWorldNow).then(n => { LAB.gfS.warmDrawn = n; return shadowWarm(); }).then(() => LAB.gfS.bufWarm ? worldBuffersWarm() : null).then(() => { LAB.gfS.cloudLate = Math.round(performance.now()); cloudsWarm(); LAB.gfS.warmMs = Math.round(performance.now() - t0); })
               .catch(e => { LAB.gfS.warmErr = String(e && e.message); }) : Promise.resolve()).then(() => hviewBoot()); }
           if (inGarage) return Promise.resolve(worldWarmDraw()).then(shadowWarm).then(cloudsWarm).then(() => revealPlant(120, 0, () => inGarage)).then(() => hviewBoot());
-          return shadowWarm().then(() => { cloudsWarm(); holdRender = false; return framesRendered(2); }); }));   // (REVEAL-HITCH: the stand's grass; W6: the shadow pass's first draws, every program's first use; G1998e: the clouds' march; G3630: the view out of the door)
+          return shadowWarm().then(() => { cloudsWarm(); mirrorWarmAsk(); holdRender = false; return framesRendered(2); }); }));   // (REVEAL-HITCH: the stand's grass; W6: the shadow pass's first draws, every program's first use; G1998e: the clouds' march; G3630: the view out of the door)
     } },
   ];
   // PHONE-LIGHT (WS-391): the field has nothing that streams, parks, grows or settles - its whole world is there after 'world'
@@ -19353,6 +19377,7 @@
   function tripPhase(t, part, done) {
     const plan = tripPlan(part);
     if (!plan.length) { for (const s of TRIP_STEPS) if (s.part === part) tripRun(s, t); done(); return; }
+    if (typeof window !== 'undefined') window.FLYDIY_FLIGHT_SEEN = false;   // WS-866: a screen is up - the town's page draws all at once again (house_tarr.js tarrPace)
     const world = part === 'world';
     holdRender = typeof renderer.compileAsync === 'function';   // the harness renders nothing anyway
     rollHold = true;                   // G690: no step, no pilot, no director until the screen lifts
@@ -19463,7 +19488,7 @@
           .then(() => warmDrawSliced(sc, aa && aa.target ? aa.target() : null, 'first light'))
           .then(() => garage ? null : worldViewWarmDraw())
           .catch(e => console.warn('settings warm draw:', e && e.message))
-          .then(() => { cloudsWarm(); holdRender = false; return framesRendered(2); }) },   // G732 (G1998e: the clouds' march, a cloud row may have rebuilt it)
+          .then(() => { cloudsWarm(); if (!garage) mirrorWarmAsk(); holdRender = false; return framesRendered(2); }) },   // G732 (G1998e: the clouds' march, a cloud row may have rebuilt it)
     ];
     BOOT.show('settings', { steps, set: 'settings', shots: garage ? 'garage' : 'rollout', require: [], landingLabel: 'the new settings',
       done: loopDone(() => { holdRender = false; if (held && !inGarage) running = true; if (garage) setTimeout(worldPrelinkGfx, 0); }), idle: 20000, hard: 90000, quietFrames: 1 });   // (REVEAL: the world's link starts in the shed)
@@ -23276,6 +23301,7 @@
     rollShotUi(false);                   // G1370: the verbs come back as the reveal hands over
     labCoverBudget();                    // (?coverbudget=K, the lab's: the cover layers' work a frame, set once - AFTER the hand-back: GATE UILAYER U5)
     if (window.FLIGHT_REC && window.FLIGHT_REC.reveal) window.FLIGHT_REC.reveal('the flight');   // G1996: marked with or without a screen
+    window.FLYDIY_FLIGHT_SEEN = true;   // WS-866: the player sees the flight - the town's page draws one a frame from here (house_tarr.js tarrPace)
     if (window.GFX && window.GFX.hw) window.GFX.hw.reveal();   // G1995: the step-down's measuring starts from the hand-over
     flShedBox = worldShedBox();
     flReveal = 0;
@@ -26199,7 +26225,14 @@
   // G1340 THE DRAW GUARD (shader_warm.js PROG_WARM.guard): in the world, a draw of a material with no program yet is held
   // a frame or a few while its program links on the driver's threads, never compiled and waited for inside the frame
   drawGuard = (typeof PROG_WARM !== 'undefined' && PROG_WARM.guard && typeof renderer.compileAsync === 'function' && !(typeof location !== 'undefined' && /[?&]guard=0(&|$)/.test(location.search)))
-    ? PROG_WARM.guard(THREE, renderer, { on: () => !inGarage && !holdRender && !!WF && !!(aa && aa.target && aa.target()), scenes: () => [scene], pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
+    ? PROG_WARM.guard(THREE, renderer, { on: () => !inGarage && !holdRender && !!WF && !!(aa && aa.target && aa.target()), scenes: () => [scene],
+        // WS-855: the key holds (a material whose key changed, the shadow pass) once the world is up - the loading screen gone, out of the
+        // shed; they hold an object, not the frame, so they need no AA target (?guardkey=0: off)
+        key: !(typeof location !== 'undefined' && /[?&]guardkey=0(&|$)/.test(location.search)), onKey: () => !inGarage && !holdRender && !!WF && !(typeof window !== 'undefined' && window.BOOT && window.BOOT.state !== 'gone'),
+        // (A0 30 Dec) what holds the FRAME rather than going missing alone while it links: the own plane and its crew (the craft's tree)
+        // and the runway / apron pavement, beside the ground family (shader_warm.js holdsFrame)
+        frameHold: o => { for (let p = o, i = 0; p && i < 64; p = p.parent, i++) { if (p === craft) return true; if (/^(runway:|pave:|pavement:)/.test(p.name || '')) return true; } return false; },
+        pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
   // (the guard holds only behind the AA target: the scene pass draws there and a held frame is not resolved - aa.hold -
   // so the canvas keeps the last whole frame; with no target the scene draws onto the canvas and nothing is held)
   { // PERF-LEAD (?holdframe=ground | all | 0; rows 14 and 15): which held draws may hold the WHOLE frame.
@@ -26243,6 +26276,9 @@
     return n ? compileSliced(helper, PLAIN_RT(), scene, true).catch(e => console.warn('depth prelink:', e && e.message)) : null;
   }
   if (typeof window !== 'undefined') window.FLYDIY_DEPTH_PRELINK = depthPrelinkGroup;
+  // MIRROR WARM (A0 30 Dec; water.js): the boot's two frames under the screen make the water mirror's first capture - its target, the clouds' march for
+  // the mirrored eye, the sky's scene, the cull's first walk - never shown, so the pond's first reflection in the taxi (68-76 ms in one picture) has them
+  function mirrorWarmAsk() { try { if (window.WATER && WATER.mirrorWarmNext) WATER.mirrorWarmNext(); } catch (e) {} }
   function compileDepthVariants(sc, sliced, dress) {
     sc = sc || scene;
     const D = dress || (f => f());

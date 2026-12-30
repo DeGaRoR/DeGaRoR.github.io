@@ -133,7 +133,9 @@ async function page(build, mode, out) {
   rec.heldOk = await hold(true); rec.held = [];
   for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; const s0 = CA ? CA.stat.drawn : 0; await P.frames(2); const sw = CA ? CA.stat.drawn - s0 : 0; await P.frames(6); if (CA) { CA.at = CA.partsAt = -1e9; await P.frames(1); } MV = {}; const w0 = CA ? Object.assign({}, CA.stat.whys) : {}; const c = await count(48), why = {}, cut = culled(), movers = MV; MV = {};
     if (CA) for (const k in CA.stat.whys) if (CA.stat.whys[k] !== (w0[k] || 0)) why[k] = CA.stat.whys[k] - (w0[k] || 0);
-    const every = SR && SR.every; if (SR) SR.every = 1; if (CA) CA.at = -1e9; const d0 = CA ? CA.stat.drawn : 0; const one = await count(1); if (SR) SR.every = every;
+    // (TV3, A0 30 Dec - the user: "deliver a smooth brutus 5": SHMOVE is on by default; this count wants the big map redrawn THIS frame, as
+    //  every = 1 always asked, so the switch is held off for the one frame and put back - the count itself unchanged)
+    const every = SR && SR.every, mv0 = !!(SR && SR.move && SR.move().on); if (SR) SR.every = 1; if (mv0) SR.move(false); if (CA) CA.at = -1e9; const d0 = CA ? CA.stat.drawn : 0; const one = await count(1); if (SR) SR.every = every; if (mv0) SR.move(true);
     rec.held.push({ f, main: c.main, culled: cut, shadow: one.shadow, cast: one.cast, why, movers, sw, asked: !!SR && !!CA && CA.stat.drawn === d0 + 1, far: farShown() }); }
   if (W.CABIN_FAR) W.CABIN_FAR.S.mode = 'simple';
   rec.heldOk = (await hold(false)) && rec.heldOk;

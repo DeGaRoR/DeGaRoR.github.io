@@ -54,6 +54,7 @@ const GATES = [
   { id: 'INTROSCENE', file: '_introscene_check.js', tier: 'core' },
   { id: 'INTROSTATE', file: '_introstate_check.js', tier: 'core' },
   { id: 'PACKINPUTS', file: '_packinputs_check.js', tier: 'core' },
+  { id: 'TARRPACE', file: '_tarrpace_check.js', tier: 'core' },   // Game 30 Dec, WS-866: the town pack's page draws one a frame while the flight is seen (live control: today's all-at-once fails)
   { id: 'HULLWARM', file: '_hullwarm_check.js', tier: 'core' },
   { id: 'COOKWAIT', file: '_cookwait_check.js', tier: 'core' },   // CDP deadlines are cancelled after settled cook requests
   { id: 'FLIGHTEVIDENCE', file: '_flightevidence_check.js', tier: 'core' },
@@ -696,6 +697,9 @@ const GATES = [
   // G584: the programs - the real three on a fake GL: the depth warm-up is the shadow pass's own set, two
   // boots key and link the same sources, a bake links each program once, the off-scene passes are listed
   { id: 'PROGRAMS', file: '_program_check.js', tier: 'core' },
+  // WS-855 (A0 30 Dec, the take-off read): no program waited for once the world is up - a key change and the shadow pass's new depth
+  // variant held at three's one wait (the new program's first getUniforms), the real three on a slow fake driver
+  { id: 'KEYHOLD', file: '_keyhold_check.js', tier: 'core', wall: 60 },
   // FORK-LIGHTS lever B (23 Dec): a program whose text reads no light count is keyed without the counts (tools/three_light_key.js
   // in the vendor three): the light-free zoo links once over two light layouts, the lit ones and the traps again, every text ON = OFF
   // (?lightkey=0); its selftest's doctored twins go red. Real three on the fake GL, ~3 s
