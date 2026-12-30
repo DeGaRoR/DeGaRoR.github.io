@@ -19,3 +19,7 @@ TOWNSLICE PASS   547.3 s
 GATE AFB0220: PASS
 AFB0220   PASS   317.7 s
 == line 6 start 13:49:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=AUDIO
+   line 6 exit 0 13:53:47
+GATE AUDIO: PASS
+AUDIO     PASS   229.0 s
+== line 7 start 13:53:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATERDAMP
