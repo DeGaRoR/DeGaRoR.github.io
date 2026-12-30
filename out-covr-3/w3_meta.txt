@@ -1,3 +1,4 @@
 01:41:52 fresh detached worktree /workspace/wt-covr-W3 HEAD 191bebc9a06d97901c0e7ee222086d05cf625388; from the root: bash ci/covr/run.sh 3 "$PWD/out-covr-3" (run.sh + list read first; the list as committed; nothing committed under flyDiy/; built files never pushed)
 02:15:27 run.sh exit 0; git status at the end (tracked, built aside): 
 02:15:34 worktree removed
+03:11:30 FINAL: job done, out/summary.txt is the full result (the earlier '(partial)' commit tags were the wrapper's; the content was complete from the push after DONE)
