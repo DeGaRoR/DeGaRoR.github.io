@@ -46,3 +46,4 @@ GATE ROUNDTRIP
 GATE ROUNDTRIP: PASS
 ROUNDTRIP PASS  1522.9 s
 == line 12 start 04:12:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+== line 12 start 04:13:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
