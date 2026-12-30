@@ -36,3 +36,7 @@ LAWN      PASS    34.5 s
    line 9 exit 0 12:08:03
 GATE TREES: PASS
 TREES     PASS     8.8 s
+== line 10 start 12:08:04: node tools/run_gates.js --no-build --jobs=1 --verbose --only=IMPHOLD
+   line 10 exit 0 12:08:05
+GATE IMPHOLD: PASS
+IMPHOLD   PASS     0.1 s
