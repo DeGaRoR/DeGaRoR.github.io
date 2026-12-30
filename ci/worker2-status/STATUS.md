@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 04:59Z
+# WORKER-2 status, 2026-12-30 05:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1347,6 +1347,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:42 DONE w860-W2 (209f79e73): PASS 8 / FAIL 0 / NV 0 (COMMITHYGIENE FOLDWRITTEN CABINFOLD DMGUPLOAD x3 DMGHEAL ROUNDTRIP CABINFAR FRAMECOST); but the CABINFOLD selftest FAIL (6/7 red) - outside the tally, noted. c30tv-W2 RESUMED at line 9 04:42
 - 04:50 A0 'NOW': tv3s4-WN (44fb9ca07, TV3 step 4: COMMITHYGIENE, CABINFOLD selftest, CABINFOLD, DMGUPLOAD x3). c30tv-W2 line 9 cut mid-run (NO VERDICT, cut; reruns whole). After tv3s4 W2 stays FREE for the TV3 smoke (~05:20Z); c30tv not resumed until A0 says
 - 04:59 tv3s4-WN: CABINFOLD selftest PASS (7/7 red), CABINFOLD PASS; DMGUPLOAD running. smk-WT (39231b46d, AA EVENPRES MATONCE, timed, one at a time) queued right after
+- 05:15 queued sm5-WP (c6bd10e8c, FRAMECOST alone) after smk-WT. tv3s4-WN: DMGUPLOAD still running
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
