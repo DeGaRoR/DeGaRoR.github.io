@@ -11,3 +11,7 @@ GATE PROGRAMS
 GATE PROGRAMS: PASS
 PROGRAMS  PASS     4.0 s
 == line 5 start 07:50:47: node tools/perf/impfill_probe.js ../ci/impfill-3-out --q gfx=potato --cases control,row0cut,rowbig; echo "## impfill-3 exit $?"
+   line 5 exit 0 08:29:19
+== per gate (ig3-WP, 08:29:19)
+PROGRAMS PASS       1 PASS;
+REDS IG3 W P DONE 08:29:19: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
