@@ -1,0 +1,7 @@
+# readers of treelight-2b's changed lines: grep -lw <identifier> tools/_*_check.js, then the gate id(s) whose run_gates row names that file
+# identifiers (the change's own; generic ones THREE Vector2 value typeof undefined const left out): uIRoot TREE_LEAF treeRoot U_TROOT U_TTOP_OFF
+## uIRoot: 
+## TREE_LEAF: tools/_cover_check.js tools/_coverblocks_check.js tools/_covergrow_check.js tools/_dmg_scar_check.js tools/_fades_check.js tools/_greengrass_check.js tools/_lawn_check.js tools/_sway_check.js 
+## treeRoot: 
+## U_TROOT: 
+## U_TTOP_OFF: 
