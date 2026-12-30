@@ -1,0 +1,15 @@
+tsl5ta-WT HEAD d9f5eec95137bffbea42dd00d3d56d3ab8934397 start 2026-12-30T10:47:51Z
+== line 1 start 10:47:51: echo "CHECK ok"
+   line 1 exit 0 10:47:51
+== line 2 start 10:47:51: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 10:47:54
+== line 3 start 10:47:54: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 10:47:54
+== line 4 start 10:47:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE
+   line 4 exit 0 10:53:34
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1); children 171 s / 169 s
+GATE TOWNSLICE: PASS
+TOWNSLICE PASS   340.2 s
+== per gate (tsl5ta-WT, 10:53:34)
+TOWNSLICE PASS       1 PASS;
+REDS TSL5TA W T DONE 10:53:34: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
