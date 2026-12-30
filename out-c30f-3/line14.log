@@ -1,0 +1,119 @@
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== EDITFAST ===
+ok   1a the loop's 0.1 s tick lays the flight screen out only outside the garage
+  ok   1b the roll-out lays the flight screen out as the garage is left
+  ok   1c the panels flLayout places sit in #ui, and the shed hides #ui (body.mode-ws #ui visibility:hidden)
+  ok   2a the floor's rays walk the station's bucket, with the switch back to the full walk and the full-walk check
+  ok   2b the fillet's sections walk the station's bucket (wfDraw passes its index), with the switch and the full-walk check
+GATE EDITFAST: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== EVENWAIT ===
+PASS the PACE block and the loop's head are in app.js
+PASS the fault is there with the switch off: 13.3 % late, 5.2 % short
+PASS switched on, the same work: 0.0 % late, 0.0 % short (1311 timers)
+PASS the mean stays 30 (30.05) and the game keeps the wall's time (0.010 s)
+PASS light work at 60 Hz: no timer, the same frames
+PASS light work at 120 Hz: no timer, the same frames
+PASS light work at 144 Hz: no timer, the same frames
+PASS fps 60: no timer
+PASS fps off: no timer
+PASS work past 33 ms is not made worse (24.7 to 24.7 fps)
+PASS a rig's clock is never touched
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== PHONELAND ===
+PASS the installed app asks for landscape (manifest orientation "landscape")
+PASS the phone held in portrait: the hint is on screen ("↻ Turn your phone sideways: Wingsmith is made for landscape")
+PASS the hint lets every tap through (pointer-events none) but its own x (auto, 32 px)
+PASS the phone turned to landscape: the hint goes
+PASS turned back to portrait: the hint comes back
+PASS its x hides it and keeps it away for the session
+PASS after the x, a turn back to portrait does not bring it back
+PASS a later page of the same session keeps it away
+PASS the phone already in landscape: no hint
+PASS the desktop profile: no hint, no lock, no listener
+PASS ?phland=0: none of it (the old phone page)
+PASS a tap in a plain browser tab never locks (no fullscreen asked for)
+PASS installed (standalone): the first tap locks landscape (ok)
+PASS once locked, later taps do not lock again
+PASS a refused lock is silent, its reason kept (NotSupportedError)
+PASS a throwing lock is caught (boom)
+GATE PHONELAND: PASS
+=== TOTEM ===
+GATE TOTEM: PASS
+=== HISTORY ===
+ok   the core is published (window.EDIT_HISTORY_CORE.makeHistory)
+  ok   THE CAP: 60 edits keep 50 steps  (steps 50)
+  ok   THE CAP: undoing all 50 is the state after edit 10 (the oldest folded into the base)  ({"k0":1,"k9":10,"k10":0,"k59":0})
+  ok   THE CAP: one build per undo  (50 builds for 50 undos)
+  ok   A GROUP: five rows moved by one press are ONE step, named by the press  (1 steps, "Preset Cub (5 rows)")
+  ok   A GROUP: one undo puts all five back  ({"a":1,"b":2,"c":3,"d":4,"e":5,"f":6})
+  ok   A GROUP: ...in ONE build  (1 builds)
+  ok   THE MERGE: the same row three times inside MERGE_MS is one step (0 -> 3)  (1 steps, "row x 0 → 3")
+  ok   THE MERGE: ...and again later is a second step  (2 steps)
+  ok   THE MERGE: another row between them is never merged  (4 steps)
+  ok   REMOVE-MIDDLE: only its row goes back, the later step is kept  ({"k1":1,"k2":0,"k3":3}, 2 steps)
+  ok   REMOVE-MIDDLE: ONE build  (1 builds)
+  ok   REMOVE-MIDDLE: the later step still undoes  ({"k1":1,"k2":0,"k3":0})
+  ok   A CONFLICT: asked (naming the row), refused = nothing moves, no build  (asked "Remove \"row k 1 → 2\"? A later step changed row k again: that row keeps the later value, the rest go back to before this step.", P.k 3)
+  ok   A CONFLICT: accepted = the step goes, the row keeps the later value  (P.k 3, 1 steps)
+  ok   THE JUMP: to the loaded design from 3 steps in ONE build  ({"a":0,"b":0,"c":0}, 1 builds)
+  ok   REDO: forward one step, the rest still to redo  ({"a":1,"b":0,"c":0})
+  ok   A NEW EDIT drops the redo  (2 steps, redo false)
+  ok   VIEW KEYS: the explode is never a step  (0 steps)
+  ok   NO TIMER: the history arms nothing (no interval, no frame callback; one timeout per press only in the page)  (0 timers)
+  ok   THE WIRING: build.js loads edit_history.js right after editor.js
+  ok   THE WIRING: the top bar's undo / redo (QUICK), the long press on undo opens the sheet
+  ok   THE WIRING: the bar repaints when the steps change (EDITOR_QUICK_SYNC)
+  ok   THE WIRING: garage.js - a load starts a fresh history, its commit is the catch-all
+  ok   THE WIRING: Ctrl+Z is never taken from a text field
+  ok   ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs' setView
+  selftest: 12 of 12 caught
+GATE HISTORY: PASS
+=== CAGEFIT ===
+=== STEP 0 vs templatePlaneProcedural_0 ===
+  verts: gen 56 / ref 56  unmatched gen 0, unhit ref 0  maxDev 0.000001 at (0.053,0.091,-4.162)
+  faces: gen 54 / ref 54  matched 54, geomBad 0, matDiff 0  refLeftover 0
+
+=== STEP 1 vs templatePlaneProcedural_1 ===
+  verts: gen 164 / ref 164  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 162 / ref 162  matched 159, geomBad 0, matDiff 3  refLeftover 0
+  mat: 2 x body -> pasengerWindow
+  mat: 1 x body -> ceilingLoop
+
+=== STEP 2 vs templatePlaneProcedural_2 ===
+  verts: gen 320 / ref 320  unmatched gen 0, unhit ref 0  maxDev 0.000036 at (0.543,-0.418,3.380)
+  faces: gen 318 / ref 318  matched 318, geomBad 0, matDiff 0  refLeftover 0
+
+cageSpec(CAGE_PARAMS) identity: maxDev 0.000000 (step 0 v49)
+GATE CAGEFIT: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+EDITFAST  PASS     0.0 s
+INTROSTATE PASS     0.0 s
+PACKINPUTS PASS     0.0 s
+HULLWARM  PASS     0.0 s
+WINDRASTER PASS     0.0 s
+EVENWAIT  PASS     0.1 s
+AA        PASS     0.0 s
+PHONELAND PASS     0.0 s
+TOTEM     PASS     0.1 s
+HISTORY   PASS     0.1 s
+CAGEFIT   PASS     0.1 s
+total              0.4 s
+wall               0.4 s  (jobs 2)
+
+BATTERY: PASS
