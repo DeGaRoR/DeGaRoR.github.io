@@ -24,3 +24,14 @@ IMPSHARE  PASS   468.8 s
 GATE NOCONES: PASS
 NOCONES   PASS   528.2 s
 == line 8 start 01:20:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   line 8 exit 0 01:26:04
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   308.8 s
+== per gate (tv3def-W1, 01:26:04)
+RWYTREES PASS       1 PASS;
+TREESHEETS PASS       1 PASS;
+IMPSHARE PASS       1 PASS;
+NOCONES PASS       1 PASS;
+FRAMECOST PASS       1 PASS;
+REDS TV3DEF W 1 DONE 01:26:05: PASS 5 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
