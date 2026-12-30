@@ -1,0 +1,4 @@
+exit 1
+wall 0.1 s
+peak RSS 102416 kB (getrusage RUSAGE_CHILDREN ru_maxrss)
+stdout lines 17

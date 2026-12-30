@@ -1,0 +1,10 @@
+ws889-count (A0 REDS), WORKER-10, alone
+HEAD 1c0caf21cf1b77eb657666a5144f701019eaf0e4 (want 1c0caf21cf1b77eb657666a5144f701019eaf0e4)
+parent(s): 19c27d9b65a9a5d0f4cd567114f5727712dc1014 
+git diff --stat 19c27d9b65 1c0caf21cf:
+ flyDiy/tools/ws889_count.js | 64 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+UTC start 2026-12-30T21:07:55Z; nproc 4; node v22.24.0
+command, from flyDiy/: node --check tools/ws889_count.js && node tools/ws889_count.js --json out-ws889.json > ws889.stdout 2>&1, under a python wrapper (python3 peakrss.py) for exit, wall time and the child's peak RSS (getrusage); /usr/bin/time is not installed here
+node --check exit 0
+UTC end 2026-12-30T21:07:55Z
