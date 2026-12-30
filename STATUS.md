@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-30T02:01:50Z
-RUNNING: stepcost-3 (A0 REDS) since 01:35Z
+2026-12-30T02:11:34Z
+RUNNING: idle
 QUEUE PLACES: 1 stepcost-3 STOPPING (A0 REDS: withdrawn by its owner): finishing its running step SHOW A 60000 / 2 stepcost-4 (A0 REDS, smoothness, Pilot row 6b, d1774e4222, ~1.5-2 h, ALONE: it times things) right after; stopped at SHOW A 0 if first air says NEVER / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
