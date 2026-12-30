@@ -48,3 +48,7 @@ FLEX      PASS   368.9 s
 GATE DMGHULL: PASS
 DMGHULL   PASS   141.3 s
 == line 13 start 15:16:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
+   line 13 exit 0 15:17:32
+GATE DMGWRECK: PASS
+DMGWRECK  PASS    88.5 s
+== line 14 start 15:17:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO

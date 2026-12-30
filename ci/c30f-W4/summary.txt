@@ -1,2 +1,2 @@
-RUNNING c30f-W4 on WORKER-4, 15:16Z; run.sh's summary so far is ci/c30f-W4/out-c30f-4/summary.txt; its last line:
-== line 13 start 15:16:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
+RUNNING c30f-W4 on WORKER-4, 15:17Z; run.sh's summary so far is ci/c30f-W4/out-c30f-4/summary.txt; its last line:
+== line 14 start 15:17:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
