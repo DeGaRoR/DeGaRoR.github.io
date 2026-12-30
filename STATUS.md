@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-30T16:54:13Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-30T18:58:04Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 16:54Z c30f-W7 DONE: PASS 57 / FAIL 1 (DMGCLUSTERS) / NO VERDICT 0; DERIVED 6/6; FREE
-- queue: (empty)
+- running job: b5-final-W7 HERE (alone)
+- last progress: 18:58Z b5-final-W7 STARTED (MEDIA, then PATCHWORKER with peak RSS + dmesg)
+- queue: b5-final-W7 (the BUILT Brutus-5 final a94c29caef; MEDIA alone then PATCHWORKER alone, no build): RUNNING HERE since 18:58Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
