@@ -10,3 +10,6 @@
 18:58:42 final1 dsf 1.5 start
 19:10:11 final1 BORDER dsf 1.5: NO VERDICT (the run threw: page: TypeError: FLIGHT_PROBE.scene is not a function (exit 2)
 19:10:14 final1 dsf 1 start
+19:10:51 fresh detached worktree /workspace/wt-ws894-f1 HEAD a94c29caeffcdd430ccfb348b88eff11185ca67a
+19:10:51 final1 dsf 1.5 start
+19:26:35 final1 BORDER dsf 1.5: FAIL (18 of 36 sheets over 0.02; the largest border share 0.2746) [944 s] (exit 1)
