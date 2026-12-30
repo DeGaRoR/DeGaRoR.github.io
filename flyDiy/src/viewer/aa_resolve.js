@@ -561,7 +561,7 @@
     // THE ONE CALL app.js MAKES. It stands exactly where `renderer.render` did,
     // and when the tier is `off` it IS `renderer.render` — so the old path is
     // never emulated, only stepped around.
-    // WS-847 EVENPRES: render(scene, camera, keep) with keep true stops after the held-frame test and returns 'kept': the last
+    // WS-847 EVENPRES: render(scene, camera, keep) with keep true (or a deadline not yet past) stops after the held-frame test and returns 'kept': the last
     // pass waits for presentKept() (app.js: the pacer's next callback, the refused refresh or the next frame's head). Without keep
     // (every caller but the loop's, and the loop's when evenpres is off or may not keep) this function is today's, call for call.
     function render(scene, camera, keep) {
@@ -601,7 +601,9 @@
       // program still linking), the resolve and the post hook are skipped - nothing reaches the canvas this frame, so the
       // page keeps showing the last whole frame (never a partial one: a ground missing for a frame is the sky's colour)
       if (S.hold && S.hold()) { S.held = (S.held || 0) + 1; return 'held'; }   // (23 Nov, PERF-TRACE: S has no `held` to start with - `S.held++` made it NaN and held() read 0 for ever)
-      if (keep) {
+      // keep: true, or a deadline (performance.now ms, app.js PACE.keepUntil) - kept only if the scene pass ended before it: past it
+      // the next callback is the drawn one, and the picture goes out now, as today (A0 30 Dec: never a whole picture late)
+      if (keep && (keep === true || performance.now() < keep)) {
         // the camera as this picture saw it: the post hook (the clouds' composite) and the tap read its matrices in the next callback,
         // whatever an input handler does to the live camera between. A parentless copy whose local matrix IS the world one.
         if (!S.kCam || S.kCam.constructor !== camera.constructor) S.kCam = camera.clone(false);

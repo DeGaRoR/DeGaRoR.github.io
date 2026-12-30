@@ -25137,6 +25137,9 @@
       // WS-847 EVENPRES: may the loop keep a picture's last pass for the next callback? Only under a cap of 30 or less (STEADY-20's
       // 20 included) on the pacer's own clock: at 60, or with no cap (off), or on the rig's legacy clock, no picture is ever delayed
       mayKeep: () => { if (P.legacy || P.mode === 'off') return false; const c = (ST.cap && P.mode === 30) ? ST.cap : capOf(); return c > 0 && c <= 30; },
+      // the latest moment (performance.now ms) a picture's work may end and still be kept: the next drawn refresh's deadline (P.due,
+      // set by frame() for the NEXT frame - STEADY-20's 50 ms included) less the margin; a callback before P.due - 2 is refused (frame)
+      keepUntil: m => (P.due > 0 ? P.due - (m > 0 ? m : 4) : 0),
       state: () => ({ mode: P.mode, cap: capOf(), legacy: P.legacy, steps: P.steps, dt: P.dt, stats: Object.assign({}, P.stats), holdUpS: Math.max(0, (P.holdUp - performance.now()) / 1000) | 0,
                       dilation: api.dilation, stepMs: wk() ? wk().stepMs : P.stepMs, otherMs: P.otherMs, droppedS: wk() ? wk().droppedS : P.droppedS, workMs: P.lastWork, rateFps: P.lastRate || 0, trials: P.trials,
                       simw: !!wk(), steady: { on: ST.on, cap: ST.cap || null, trial: !!ST.trial, tries: ST.tries, holdUpS: Math.max(0, (ST.holdUp - performance.now()) / 1000) | 0, stats: Object.assign({}, ST.stats) } }) };
@@ -25417,20 +25420,23 @@
   // WS-847 EVENPRES (perf lead, 30 Dec 2026; ?evenpres=1, off by default): THE LAST PASS GOES OUT IN THE NEXT CALLBACK. Under the cap
   // of 30 a picture's work of about one refresh straddles the refresh edge: one picture reaches the screen after 1 refresh, the next
   // after 3 (the 1/3 pairs, WS-847 plan). Kept back, the last pass (the resolve onto the canvas, the post hook, the tap, the sun's
-  // glare) goes out at the pacer's next callback - the refused refresh in between, or the head of the next frame when the work ran
-  // past it - so a picture's commit lands on a refresh after its work, whatever its length under two refreshes. The cost: a quick
-  // picture is shown up to one refresh later. Never kept (evenMayKeep): no cap or 60, the rig's clock, the garage, a pause or photo
-  // mode or a shot pending, a hold, a hidden page, the first pictures after any of those (a load included); a kept picture older
-  // than EVEN_STALE_MS (the page was away) is dropped, never shown. FLYDIY_PRES counts the pictures as they reach the canvas.
+  // glare) goes out at the pacer's next callback, the REFUSED refresh in between - so a picture's commit lands on a refresh after its
+  // work, whatever its length up to ~29 ms. A picture is kept only while that refused callback is still coming: its work ended before
+  // the next drawn refresh's deadline less EVEN_MARGIN_MS (PACE.keepUntil, tested in aa_resolve.js after the scene pass, A0 30 Dec);
+  // later than that its last pass goes out at once, exactly as today (no delay where the game is already slow). A kept picture still
+  // pending at a DRAWN callback (the task's tail ran past the refresh) goes out first there: the safety net, counted (PRES.late, ~0).
+  // The cost: a quick picture is shown up to one refresh later. Never kept (evenMayKeep): no cap or 60, the rig's clock, the garage,
+  // a pause or photo mode or a shot pending, a hold, a hidden page, the first pictures after any of those (a load included); a kept
+  // picture older than EVEN_STALE_MS (the page was away) is dropped, never shown. FLYDIY_PRES counts the pictures as they reach the canvas.
   const EVENPRES = !!(typeof window !== 'undefined' && window.location && /[?&]evenpres=1(&|$)/.test(window.location.search || ''));
-  const EVEN_STALE_MS = 100, EVEN_LEAD = 3;   // (the first 3 keepable frames of a run present at once)
+  const EVEN_STALE_MS = 100, EVEN_LEAD = 3, EVEN_MARGIN_MS = 4;   // (the first 3 keepable frames of a run present at once)
   const EVK = { run: 0 };
   function evenMayKeep(s) { return !!(s.on && s.pace && s.aa && !s.garage && !s.paused && !s.photo && !s.hold && !s.hidden); }
-  const PRES = (typeof window !== 'undefined') ? (window.FLYDIY_PRES = { on: EVENPRES, n: 0, t: 0, kept: 0, late: 0, dropped: 0 }) : { n: 0 };
-  function presMark(late) { PRES.n++; PRES.t = perfNow(); if (late) PRES.late++; }
-  function evenPresent() {   // the kept picture out now - or dropped when the page was away (a stale picture is never shown)
+  const PRES = (typeof window !== 'undefined') ? (window.FLYDIY_PRES = { on: EVENPRES, n: 0, t: 0, kept: 0, shownKept: 0, late: 0, dropped: 0, now: 0 }) : { n: 0 };
+  function presMark(kind) { PRES.n++; PRES.t = perfNow(); if (kind === 'late') { PRES.late++; PRES.shownKept++; } else if (kind === 'kept') PRES.shownKept++; }
+  function evenPresent(drawn) {   // the kept picture out now (drawn: at a drawn callback, the safety net) - or dropped when the page was away
     if (aa.keptAge() > EVEN_STALE_MS) { aa.dropKept(); PRES.dropped++; return; }
-    if (aa.presentKept()) presMark(true);
+    if (aa.presentKept()) presMark(drawn ? 'late' : 'kept');
   }
   if (EVENPRES && typeof document !== 'undefined' && document.addEventListener)
     document.addEventListener('visibilitychange', () => { if (document.hidden && aa && aa.dropKept && aa.dropKept()) PRES.dropped++; });
@@ -25439,10 +25445,11 @@
   function loop(ts) {
     const timed = evenRun; evenRun = false;
     if (!timed) requestAnimationFrame(loop);   // (a timed frame: the refresh asked for at the refused one is still pending)
-    // WS-847: a kept picture goes out first, before anything of this callback can move the camera, the scene or the target
-    if (EVENPRES && aa && aa.kept && aa.kept()) evenPresent();
     POSE_LERP.back();                  // G1100: a frame that threw between the swap and its restore leaves nothing drawn behind
     const pc = PACE.frame(ts);
+    // WS-847: a kept picture goes out first, before anything of this callback can move the camera, the scene or the target -
+    // at a refused refresh (the plan) or, the safety net, at the head of a drawn one (counted late)
+    if (EVENPRES && aa && aa.kept && aa.kept()) evenPresent(!!pc);
     if (!pc) {                         // the cap: this refresh is not ours
       const left = evenT ? -1 : PACE.waitMs(perfNow());
       if (left >= 0) evenT = setTimeout(() => { evenT = 0; if (!document.hidden) { evenRun = true; loop(perfNow()); } }, Math.max(0, left - 1));
@@ -25913,7 +25920,12 @@
     }
     try {
       if (relHold) framePresented = false;
-      else if (aa) { const r = aa.render(inGarage && !introAt ? garageScene() : scene, camera, evenKept); framePresented = r !== 'held'; evenKept = r === 'kept'; }
+      else if (aa) {
+        // WS-847: keep is a deadline - aa_resolve.js keeps the picture only if its scene pass ended before it, else presents at once
+        const keepBy = evenKept ? PACE.keepUntil(EVEN_MARGIN_MS) : 0;
+        const r = aa.render(inGarage && !introAt ? garageScene() : scene, camera, keepBy);
+        framePresented = r !== 'held'; if (evenKept && r !== 'kept' && r !== 'held') PRES.now++; evenKept = r === 'kept';
+      }
       else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     } finally { seatCullRestore(); }
     if (EVENPRES) { if (evenKept) PRES.kept++; else if (framePresented) presMark(false); }   // (WS-847: a kept picture is counted when it goes out; off: nothing)
