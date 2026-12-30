@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T16:25:00Z (UTC)
+- updated: 2026-12-30T16:39:57Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-30T16:25:00Z c30f extra line 8 minus TAKEOFF DONE: PASS 10 / FAIL 1 (SKISARDENT) / NV 0; treelight-3 COVER 8o row pasted; holding
+- last progress: 2026-12-30T16:39:57Z final-V160-WN ended; holding
 
 ## Queue (in order)
 HOLDING (since 16:25Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
