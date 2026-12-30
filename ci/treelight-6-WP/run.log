@@ -20,3 +20,5 @@ pushed (after PROGRAMS): 125bcb90a4
 === CMD 2026-12-30T16:03:54Z: [ -f ci/treelight-6-WP/CHECK_OK ] && ( cd flyDiy && T0=$(date +%s); node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS > ../ci/treelight-6-WP/TREESHEETS.log 2>&1; e=$?; echo "TREESHEETS exit $e, wall $(($(date +%s)-T0)) s" | tee -a ../ci/treelight-6-WP/TREESHEETS.log; grep -E "^GATE TREESHEETS:|^TREESHEETS +(PASS|FAIL)" ../ci/treelight-6-WP/TREESHEETS.log ); [ -f ci/treelight-6-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD treelight-6-WP "after TREESHEETS"
 Terminated
 TREESHEETS exit 143, wall 238 s
+pushed (after TREESHEETS): a61071dfce
+=== CMD exit=0 2026-12-30T16:07:56Z
