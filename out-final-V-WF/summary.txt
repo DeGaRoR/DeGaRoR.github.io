@@ -4,3 +4,8 @@ CHECK (node --check src/viewer/trees.js src/viewer/render_world.js tools/_cover_
   src/viewer/render_world.js OK
   tools/_cover_check.js OK
 BUILD | exit 0
+the 3 h copy | exit 0
+FRAMECOST | exit 0 | 309 s | GATE FRAMECOST;GATE FRAMECOST: PASS;
+== every FAIL row, word for word
+== the timing rows (ms), word for word
+end 2026-12-30T16:33:18Z
