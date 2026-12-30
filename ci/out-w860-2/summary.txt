@@ -36,3 +36,8 @@ GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.htm
 GATE DMGUPLOAD: PASS
 DMGUPLOAD PASS  1032.9 s  [3 shards]
 == line 10 start 03:35:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
+   line 10 exit 0 03:47:31
+GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+GATE DMGHEAL: PASS
+DMGHEAL   PASS   722.4 s
+== line 11 start 03:47:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
