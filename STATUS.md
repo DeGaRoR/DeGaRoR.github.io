@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: RUNNING
-- updated: 2026-12-30T18:56:03Z (UTC)
+- state: IDLE
+- updated: 2026-12-30T19:10:24Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - chinookknown-2-WN RUNNING. Note: this container restarted at ~18:55Z with nothing running
-- last progress: 18:56Z: chinookknown-2-WN STARTED
-- queue: 1. chinookknown-2-WN (from * A0 REDS, housekeeping) [RUNNING since 18:5xZ]: claude/ready/planes-chinookknown-2 64bde48b7 (read only), fresh tree; its parent is ef0180cd8e (checked); diffstat (git diff --stat ef0180cd8e^ 64bde48b7f); node --check _wingflex_check.js; build; COMMITHYGIENE; WINGFLEX via the 3-hour copy, each alone; out claude/ci-results-chinookknown-2-WN after each step
+- running job: - none (idle, waiting for jobs)
+- last progress: 19:10Z: chinookknown-2-WN DONE (COMMITHYGIENE PASS, WINGFLEX PASS, chinook KNOWN); queue empty
+- queue: (empty: every job asked of W8 is done)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -189,6 +189,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - treelight-2b-WN DONE 16:08Z @ 7817db108 (ci/treelight-2b-WN-out/ on claude/ci-results-treelight-2b-WN), claude/ready/treelight-2b 417cef12b (read only), fresh tree, slotted between c30f-W8's lines 5 and 6: b945ee431b an ancestor (ok); diff.txt = 2 lines (trees.js U_TROOT and render_world.js uIRoot fallback: 0.6/0.75 -> 0.84/1.0); CHECK 0; BUILD 0; COMMITHYGIENE PASS. Readers (grep -lw of the change's own identifiers in tools/_*_check.js: all 8 via TREE_LEAF; uIRoot/treeRoot/U_TROOT/U_TTOP_OFF in none): PASS 5 (COVERGROW: wall 884 s, peak RSS 3532 MB, via the 3-hour copy + --max-old-space-size=13000; FADES GREENGRASS LAWN SWAY) / FAIL 3: COVER (1: '8o GRASS-TRIO: the menu ships it on every rung with tufts, ... (menu default 0.1, 3 clumps; rungs wrong: full)'), COVERBLOCKS (1, wall 1272 s, peak RSS 9169 MB, 3-hour copy: '13 grass: standing, the corridor was planted (and only with it on)  (0 cells planted ahead, 0 held; 1304 live against 1304)'), DMGSCAR (2 of 111: '1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar' and '1 a severe drop onto the wheels at 6 m/s: ...'). None of the 3 rows names tree roots; whether they are base reds is for A0 to match
 - treelight-4-WN DONE 16:08Z @ c1dd8ab7c (ci/treelight-4-WN-out/ on claude/ci-results-treelight-4-WN), claude/ready/treelight-4 61660b763 (read only), fresh tree, after treelight-2b, still between c30f's lines 5 and 6: 5941004a8e an ancestor (ok); diff.txt = 2 lines (U_TROOT and uIRoot's fallback y0 0.15 -> 0); CHECK 0; BUILD 0; COMMITHYGIENE PASS; readers: A0's grep -ln -E 'U_TROOT|uIRoot|treeRoot' tools/_*_check.js finds NO file, so the readers are IMPHOLD alone (A0's) - IMPHOLD PASS (0.1 s, its source rows). DONE readers PASS 1 / FAIL 0
 - c30f-W8 (THE BRUTUS-5 FULL COUNT on cand-4 572b586bf) DONE 17:35Z @ a055e85e7 (last subject 'ci c30f-W8: REDS C30F W 8 DONE 17:35:46: PASS 43 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)'; ci/c30f-W8-out/ on claude/ci-results-c30f-W8), on 17e838982, one built tree, every line exactly as committed (its 4 jobs=2 lines as jobs=2: no OOM kill), no alone rerun needed; DERIVED list:103 131 2 22 85 54 all PASS. The 3 reds: FLOATBITS (2 of 4 shards: 'list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)', 'list:58 edited ... (2 objects differ)', 'list:27 as loaded ... (300 objects differ)'), TAILWHEEL (1: '  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)'), MISSIONFEAS (2: '3d the last flight taxis in after its roll-out (TAXI-HOME)' and '3d ...and stops on the stand (920 m)'). Paused once, after line 5 (15:17:47Z), for treelight-2b-WN + treelight-4-WN; resumed 16:08:56Z with START=6
+- chinookknown-2-WN DONE 19:04Z @ 038200c00 (ci/chinookknown-2-WN-out/ on claude/ci-results-chinookknown-2-WN), claude/ready/planes-chinookknown-2 64bde48b7 (read only), fresh tree: parent ef0180cd8e (ok); diffstat '_wingflex_check.js | 4 +++-, fixtures/wingflex_baseline.json | 1 +, 2 files changed, 4 insertions(+), 1 deletion(-)'; CHECK 0; BUILD 0; COMMITHYGIENE PASS; WINGFLEX PASS (3-hour copy, 6 min), no FAIL row; the chinook row 'KNOWN arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [baseline 1.120]' - so the 1.12 % is now a KNOWN row, not red
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
