@@ -2,3 +2,6 @@ treelight-2-WN HEAD b945ee431b4f8f614bf4fb17e12e720e71f73731 start 2026-12-30T14
 == line 1 start 14:48:49: node --check src/viewer/render_world.js && node --check src/viewer/trees.js && echo "CHECK ok render_world.js trees.js"
    line 1 exit 0 14:48:59 wall 10 s, peak RSS one process 24 MB, all processes 24 MB (ps every 10 s)
 CHECK ok render_world.js trees.js
+== line 2 start 14:49:02: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # never committed
+   line 2 exit 0 14:49:12 wall 10 s, peak RSS one process 0 MB, all processes 0 MB (ps every 10 s)
+BUILD exit 0
