@@ -53,3 +53,23 @@ SHOW B 20000 | exit 1 | GATE PILOTSTEP: FAIL (3)
   B 20000     first air t 146.2 s, air steps 20870
   B 20000     slowest: t 0 DEPART>TAXI 7.67 ms, 7101 world questions, no trunk count [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
   B 20000     most trunks walked: no trunk count (a core without VPROFILE.stats)
+SHOW B page | exit 1 | GATE PILOTSTEP: FAIL (3)
+  B page   Cub HOME > w7, then w6: 54000 steps, track 2cae057e, median 0.116 ms, drawn trees at the end 116 sets / 239734 trunks (--fill=12000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+  B page     first air t 146.2 s, air steps 45227
+  B page     slowest: t 242.78 CLIMB>ENROUTE 30.87 ms, 18418 world questions, no trunk count [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5291, near 0], VPROFILE.plan x1 17.3 ms (9611 of the questions; re-timed x9 median 8.45 ms) at (-1848, -1124) 303 m up
+  B page     most questions: t 242.78 CLIMB>ENROUTE 30.87 ms, 18418 world questions, no trunk count [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5291, near 0], VPROFILE.plan x1 17.3 ms (9611 of the questions; re-timed x9 median 8.45 ms) at (-1848, -1124) 303 m up
+  B page       slow t 242.78 CLIMB>ENROUTE 30.87 ms, 18418 world questions, no trunk count [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5291, near 0], VPROFILE.plan x1 17.3 ms (9611 of the questions; re-timed x9 median 8.45 ms) at (-1848, -1124) 303 m up
+  B page       slow t 242.8 ENROUTE 21.21 ms, 17670 world questions, no trunk count [terrainH 6245, waterH 3394, canopyH 3123, canopyAt 4908, near 0], VPROFILE.plan x1 9.2 ms (8948 of the questions; re-timed x9 median 6.65 ms) at (-1849, -1124) 303 m up
+  B page       phase t 242.78 CLIMB>ENROUTE 30.87 ms, 18418 world questions, no trunk count [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5291, near 0], VPROFILE.plan x1 17.3 ms (9611 of the questions; re-timed x9 median 8.45 ms) at (-1848, -1124) 303 m up
+  B page     most trunks walked: no trunk count (a core without VPROFILE.stats)
+  B page   Cub w14 circuit from the line-up: 26861 steps, track 9b07a99b, median 0.080 ms, drawn trees at the end 108 sets / 163500 trunks (--fill=12000 a km2), end STOPPED (completed)
+  B page     first air t 21.8 s, air steps 25552
+  B page     slowest: t 80.27 CLIMB>CROSSWIND 10.56 ms, 8682 world questions, no trunk count [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-3366, -13818) 107 m up
+  B page     most trunks walked: no trunk count (a core without VPROFILE.stats)
+  B page   Cub HOME circuit: 29644 steps, track dc46f4cc, median 0.053 ms, drawn trees at the end 124 sets / 204361 trunks (--fill=12000 a km2), end STOPPED (completed)
+  B page     first air t 146.2 s, air steps 20871
+  B page     slowest: t 0 DEPART>TAXI 7.88 ms, 7101 world questions, no trunk count [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  B page     most trunks walked: no trunk count (a core without VPROFILE.stats)
+TRACKS 20000 | SAME | steps, track fa2de31c steps, track 59ec5b87 steps, track 8594cda1 
+TRACKS page | SAME | steps, track 2cae057e steps, track 9b07a99b steps, track dc46f4cc 
+DONE stepcost-9b
