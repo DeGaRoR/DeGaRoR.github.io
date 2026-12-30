@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 01:39Z
+# WORKER-2 status, 2026-12-30 01:47Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1335,6 +1335,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:13 STOPPED piececeil-1 (withdrawn): lines 1-6 run - CHECK ok, build 0, COMMITHYGIENE PASS, PIECECEIL FAIL, GROUNDCEIL PASS; stopped at line 7's start (DMGFALL, killed at once); lines 7-14 not run; worktree removed. c30tv-W2 RESUMED at START=5 (GLARESEAT) 01:13
 - 01:22 A0 asked: can W2 run Chrome page gates? YES, pushed on claude/ci-results-w2-chrome (ANSWER.txt, b49b9c6ec): headless Chromium; FRAMECOST gave real verdicts here; software GPU. So covr-W1 (191bebc9a, FRAMECOST alone) runs after c30tv's line 5 (GLARESEAT), then c30tv resumes at line 6
 - 01:39 DONE covr-W1 (191bebc9a) on W2: CHECK ok, build 0, FRAMECOST PASS (the page booted in Chromium for both planes); pushed on claude/ci-results-covr-W1-w2. c30tv-W2 RESUMED at line 6 (GEN) 01:38; lines 1-5 done (build 0, WAKELOCK, DESTTO, GLARESEAT PASS)
+- 01:47 A0 insert: keyh-W1 (3aac382f0, page gates FLIGHTREC ASSETS FRAMECOST CARDS GARAGEBUGS-PAGE) then mirw-W1 (8fb0f8668, FRAMECOST MATONCE INSTANT), after c30tv's line 6 (GEN, running); then c30tv resumes at line 7
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
