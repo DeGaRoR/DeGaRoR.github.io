@@ -24,3 +24,18 @@ CLIMATE   PASS    23.9 s
 GATE HYDRODYN: PASS
 HYDRODYN  PASS   109.6 s
 == line 7 start 01:56:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DRIVE-TRIP
+   line 7 exit 0 01:57:44
+GATE DRIVE-TRIP: PASS
+DRIVE-TRIP PASS   103.9 s
+== line 8 start 01:57:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOILWET
+   line 8 exit 0 01:57:44
+GATE SOILWET: PASS
+SOILWET   PASS     0.5 s
+== per gate (c30tv-WT, 01:57:44)
+TOW FAIL       1 FAIL;      2 PASS;
+DMGSCUFF PASS       1 PASS;
+CLIMATE PASS       1 PASS;
+HYDRODYN PASS       1 PASS;
+DRIVE-TRIP PASS       1 PASS;
+SOILWET PASS       1 PASS;
+REDS C30TV W T DONE 01:57:44: PASS 5 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
