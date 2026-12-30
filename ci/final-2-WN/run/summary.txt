@@ -4,3 +4,4 @@ BUILD exit 0
 COMMITHYGIENE  GATE COMMITHYGIENE: PASS  | exit 0, wall 4 s
 ATMO  GATE ATMO: PASS  | exit 0, wall 2 s
 BOXCRAFT  GATE BOXCRAFT: PASS  | exit 0, wall 0 s
+CITYHOST  GATE CITYHOST: PASS  | exit 0, wall 28 s
