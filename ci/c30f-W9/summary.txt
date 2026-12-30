@@ -57,3 +57,7 @@ GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Un
 GATE DMGOCCUPANT: PASS
 DMGOCCUPANT PASS   338.0 s
 == line 10 start 18:31:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+   line 10 exit 0 18:37:05
+GATE TREEWALK: PASS
+TREEWALK  PASS   355.4 s
+== line 11 start 18:37:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSKIN
