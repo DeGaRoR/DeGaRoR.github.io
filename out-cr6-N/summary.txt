@@ -47,3 +47,7 @@ GATE FADES
 GATE FADES: PASS
 FADES     PASS     0.8 s
 == line 13 start 06:49:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   line 13 exit 0 06:54:06
+GATE COVERBOOT: PASS
+COVERBOOT PASS   248.0 s
+== line 14 start 06:54:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
