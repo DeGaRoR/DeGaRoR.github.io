@@ -59,3 +59,12 @@ GATE ENGUNITS: PASS
 ENGUNITS  PASS   759.8 s
 == WORKER-5 03:13:36: the list is HELD here, after line 13, for ep2g-4 then ep2t-1 (A0: short cut-ins on the TV3 path). run.sh was frozen while line 13 ran, so it never started line 14; the 'line 13 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 13's process status). It resumes in this same tree with START=14 bash ci/c30tv/run.sh 5 <same OUT>.
 == line 14 start 03:16:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH
+   line 14 exit 1 03:35:56
+GATE TREECRASH: PASS
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+GATE TREECRASH: FAIL
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+GATE TREECRASH: FAIL
+TREECRASH FAIL   520.1 s  [3 shards]
+== WORKER-5 03:35:56: the list is HELD here, after line 14, for covr (A0: a TV3 job before c30tv, the 05:00Z cut-off waits on it). run.sh was frozen while line 14 ran, so it never started line 15; the 'line 14 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 14's process status). It resumes in this same tree with START=15 bash ci/c30tv/run.sh 5 <same OUT>.
