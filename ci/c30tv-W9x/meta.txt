@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/c9x/run.sh "$PWD/out-c30tv-9x" 
 out: ci/c30tv-W9x-out/ = out-c30tv-9x/ copied after every step; ci/c30tv-W9x/summary.txt = its summary.txt
+end UTC: 2026-12-30T04:01:05Z
