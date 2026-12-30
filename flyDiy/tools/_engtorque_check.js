@@ -21,9 +21,12 @@
 //             fin strip flies its share inside the wake in the wash and the rest in the free stream, the two forces
 //             summed): a live sim made after the switched ones flies bit for bit (no leak); the DC-3 (wing engines,
 //             no wash on its fin) unchanged to the bit; on the Cub, the C172 and the Spitfire at 5 m/s, half lift-off
-//             and lift-off, every fin share in [0, 1] and THE REFEREE - the roll the fin takes back out of the wake no
-//             more than Qs x the share of the wake's spin in the band it stands in (1 - (dmin/Rw)^4); the C172's push
-//             falls, the Cub's within 0.5-1.5 x. The pairs (push, rudder power, pedal) printed live -> new as INFO
+//             and lift-off, every fin share in [0, 1] and (c) THE MOMENTUM BOUND (-3): the spin the fin takes back (its
+//             roll about the disc's axis with the swirl, less without it) no more than Qs x its capture tube's share (a
+//             circle of the fin's span about its middle, against the wake), that share the gate's own grid count of the
+//             tube; the pairs (push, rudder power, pedal) printed live -> share only -> (c) as INFO beside the outside
+//             evidence (Pilot's Notes, the C172's guides). (-1's band referee and its two hand-figure rows retired at -3,
+//             A0's condition: no band from a hand figure)
 //   CASES WS-899 (the user 21:3x via A0, switched, each live beside it, expected written first - see casesMeasure):
 //             1 contra (the push-pull +1/-1: push within a quarter of the single's, torques cancel, rudder kept),
 //             2 wing twins (Twin Otter, DC-3: no wash on the fin, switched = live to the bit), 3 handed (torques and push
@@ -166,8 +169,8 @@ L.BUILDS.dc3 = { label: 'DC-3', build: 'builds/candidates/dc3_2026-10.json' };
 const DIAG = Object.assign({}, ALL, { finDiag: 1 });
 // (in the air, level, two frames: the solver's wake follows the thrust axis, so the fin meets it as on the ground at that
 // speed, tail down or up - and no aeroplane stands on its nose on the brakes at full power)
-function finAt(key, V, sw, dr, sense, eng) {
-  const { sim, strip, def } = simOf(key, sense || [1], DIAG, 150, 0, sw);
+function finAt(key, V, sw, dr, sense, eng, fxx) {
+  const { sim, strip, def } = simOf(key, sense || [1], fxx ? Object.assign({}, DIAG, fxx) : DIAG, 150, 0, sw);
   const hx = Math.cos(strip.hdg), hz = Math.sin(strip.hdg);
   for (let i = 0; i < sim.n; i++) { sim.v[i*3] = V * hx; sim.v[i*3+1] = 0; sim.v[i*3+2] = V * hz; }
   sim.ctl.thr = 1; sim.ctl.dr = dr || 0;
@@ -190,7 +193,39 @@ function finAt(key, V, sw, dr, sense, eng) {
   const arm0 = hubs.length ? (hubs[0][0] - cg[0]) * zR[0] + (hubs[0][1] - cg[1]) * zR[1] + (hubs[0][2] - cg[2]) * zR[2] : 0;
   return { yaw: o.finYaw, roll: o.finRoll, side: o.finSide, Qs: o.finQs, dmin: Number.isFinite(o.finDmin) ? o.finDmin : -1,   // (-1: no strip inside)
     Rw: o.wakeRW ? o.wakeRW[0] : (P.wakeR ? P.wakeR[0] : 0), RwAll: o.wakeRW ? Array.from(o.wakeRW) : Array.from(P.wakeR || []),
-    tq, pf, thrust: o.thrust, finD, arm0, wash: wash0(def) };
+    tq, pf, thrust: o.thrust, finD, arm0, wash: wash0(def),
+    // (c) the momentum bound as the solver took it, and the gate's own reading of the first fin's tube (tubeOf)
+    capK: o.finCapK, capB: o.finCapB, capTake: o.finCapTake, capRaw: o.finCapRaw, capPhi: o.finCapPhi,
+    tube: hubs.length ? tubeOf(def, sim, hubs[0], xA) : null };
+}
+// THE GATE'S OWN TUBE (not the solver's sum): the first fin's chain (trussed fin strips, root to tip), its span b from the
+// root's chord middle to the tip's, the circle of radius b/2 about the span's middle against the wake's disc of radius Rw,
+// the spin share int r^2 dA / (pi Rw^4 / 2) counted on a 400 x 400 grid over the circle - a different method from the
+// solver's ring sum, so the row checks the integral, not the solver against itself
+function tubeOf(def, sim, hub, xA) {
+  const S = def.strips, fins = [];
+  S.forEach((st, i) => { if (st.kind === 'fin' && st.fIn != null && st.wash > 0) fins.push(i); });
+  const root = fins.find(i => !fins.some(j => S[j].fOut === S[i].fIn && S[j].rOut === S[i].rIn));
+  if (root == null) return null;
+  let tip = root;
+  for (let g = 0; g < 64; g++) { const nx = fins.find(j => S[j].fIn === S[tip].fOut && S[j].rIn === S[tip].rOut); if (nx == null) break; tip = nx; }
+  const P = (a, b) => [0, 1, 2].map(c => 0.5 * (sim.p[a*3+c] + sim.p[b*3+c]));
+  const b0 = P(S[root].fIn, S[root].rIn), t0 = P(S[tip].fOut, S[tip].rOut);
+  const span = Math.hypot(t0[0] - b0[0], t0[1] - b0[1], t0[2] - b0[2]), m = [0, 1, 2].map(c => 0.5 * (b0[c] + t0[c]));
+  const d = [m[0] - hub[0], m[1] - hub[1], m[2] - hub[2]], a = d[0]*xA[0] + d[1]*xA[1] + d[2]*xA[2];
+  const c = Math.hypot(d[0] - a*xA[0], d[1] - a*xA[1], d[2] - a*xA[2]);
+  return { span, c };
+}
+function gridFrac(c, rad, Rw) {
+  if (!(Rw > 0) || !(rad > 0)) return 0;
+  const N = 400, h = 2 * rad / N; let s = 0;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = -rad + (i + 0.5) * h, y = -rad + (j + 0.5) * h;
+    if (x * x + y * y > rad * rad) continue;
+    const r2 = (c + x) * (c + x) + y * y;
+    if (r2 <= Rw * Rw) s += r2;
+  }
+  return s * h * h / (0.5 * Math.PI * Rw * Rw * Rw * Rw);
 }
 // a fin strip's axial wash share as the generator gave it (tailWash x finWash: 0 behind wing engines)
 const wash0 = def => { const s = def.strips.find(st => st.kind === 'fin'); return s ? s.wash : 0; };
@@ -215,14 +250,20 @@ function swirlNewMeasure() {
     const rows = [];
     for (const V of Vs) {
       const row = { V };
-      for (const sw of [false, true]) {
-        const a = finAt(key, V, sw, 0), b = finAt(key, V, sw, 0.2);
+      // lv = live; sh = switched with the bound off (-1's reading: the edge and the share); nw = switched (c) on;
+      // ns = switched, the swirl off (the same wash and share): the fin's roll without any spin to take
+      for (const [k, sw, fxx] of [['lv', false, null], ['sh', true, { finCap: 0 }], ['nw', true, null]]) {
+        const a = finAt(key, V, sw, 0, null, null, fxx), b = finAt(key, V, sw, 0.2, null, null, fxx);
         const rud = (b.yaw - a.yaw) / 0.2;
-        row[sw ? 'nw' : 'lv'] = { push: a.yaw, rudder: rud, pedal: rud ? -a.yaw / rud : NaN, roll: a.roll, Qs: a.Qs, dmin: a.dmin, Rw: a.Rw };
+        row[k] = { push: a.yaw, rudder: rud, pedal: rud ? -a.yaw / rud : NaN, roll: a.roll, Qs: a.Qs, dmin: a.dmin, Rw: a.Rw,
+          capK: a.capK, capB: a.capB, capRaw: a.capRaw, capPhi: a.capPhi, tube: a.tube };
       }
+      const z = finAt(key, V, true, 0, null, null, { swirl: 0 });
+      row.ns = { push: z.yaw, roll: z.roll };
+      row.gridPhi = row.nw.tube ? gridFrac(row.nw.tube.c, 0.5 * row.nw.tube.span, row.nw.Rw) : -1;
       rows.push(row);
     }
-    N.planes[key] = { name, rows, shares: sharesOf(key), swingLv: handsOff(key, [1], ALL, false), swingNw: handsOff(key, [1], ALL, true) };
+    N.planes[key] = { name, rows, shares: sharesOf(key), swingLv: handsOff(key, [1], ALL, false), swingSh: handsOff(key, [1], Object.assign({}, ALL, { finCap: 0 }), true), swingNw: handsOff(key, [1], ALL, true) };
   }
   N.dc3Lv = handsOff('dc3', [1, 1], ALL, false); N.dc3Nw = handsOff('dc3', [1, 1], ALL, true);
   N.cases = casesMeasure();
@@ -313,9 +354,10 @@ function infoCases(K) {
   const d = K.otter[1].nw;
   console.log(`INFO   Twin Otter at 14 m/s: fin strips off each disc's axis ${d.finD.map(r => r.map(x => f(x, 2)).join('/')).join(', ')} m against wake radii ${d.RwAll.map(x => f(x, 2)).join(' / ')} m; torque roll ${f(d.tq, 0)} N.m (both discs); P-factor yaw at alpha ${f(K.otterPf.alpha, 1)} deg, 30 m/s: ${f(K.otterPf.pf, 1)} N.m`);
 }
-// the referee: the roll the fin takes back out of the wake is no more than the swirl's torque times the share of the
-// wake's angular momentum the band it stands in carries (solid body: 1 - (dmin / Rw)^4 of it lies beyond dmin)
-const bandOf = r => (r.dmin >= 0 && r.Rw > 0 ? Math.max(0, 1 - Math.pow(Math.min(1, r.dmin / r.Rw), 4)) : 0);
+// SWIRL-NEW's pass rows (A0 30 Dec, condition 3: the momentum bound, the stall check when it comes, the five cases, off =
+// today - no band from a hand figure). THE MOMENTUM BOUND, read off two sims: the fin's roll about the disc's axis with
+// the swirl, less the same fin's roll with the swirl off (the wash and the share kept), is no more than the bound the
+// solver took (Qs x the capture tube's spin share), and that share is the gate's own grid count of the tube (1.5 %)
 function judgeSwirlNew(N, chk) {
   chk(N.leakA === N.leakB, 'SWIRL-NEW LIVE: a live sim made after the switched ones flies the Cub hands-off bit for bit (no leak)', `${f(N.leakA, 6)} / ${f(N.leakB, 6)} deg`);
   chk(N.dc3Lv === N.dc3Nw, 'SWIRL-NEW DC-3: wing engines blow on no fin - switched = live to the bit', `${f(N.dc3Lv, 6)} / ${f(N.dc3Nw, 6)} deg`);
@@ -323,25 +365,33 @@ function judgeSwirlNew(N, chk) {
     const P = N.planes[key];
     chk(P.shares.length > 0 && P.shares.every(x => x >= 0 && x <= 1), `SWIRL-NEW ${P.name}: every fin strip's share inside the wake within [0, 1] (5 m/s, full power)`, P.shares.map(x => f(x, 2)).join(' '));
     for (const r of P.rows) {
-      const n = r.nw, cap = Math.abs(n.Qs) * bandOf(n);
-      chk(Math.abs(n.Qs) > 0 && Math.abs(n.roll) <= cap + 1, `SWIRL-NEW ${P.name} ${r.V} m/s: the roll the fin takes from the wake <= Qs x the band's share of its spin (+1 N.m)`,
-        `${f(n.roll, 1)} vs ${f(cap, 1)} N.m (Qs ${f(n.Qs, 1)}, dmin ${f(n.dmin, 2)} of Rw ${f(n.Rw, 2)} m; live ${f(r.lv.roll, 1)})`);
+      const n = r.nw, take = Math.abs(n.roll - r.ns.roll);
+      chk(Math.abs(n.Qs) > 0 && n.capB >= 0 && n.capB <= Math.abs(n.Qs) * (1 + 1e-9) && take <= n.capB * 1.02 + 2,   // (two sims: the swirl moves the state a little over the two frames - 2 % + 2 N.m)
+        `SWIRL-NEW (c) ${P.name} ${r.V} m/s: the spin the fin takes back (its roll with the swirl less without) <= Qs x its capture tube's share (2 % + 2 N.m: the two sims' frames)`,
+        `${f(take, 1)} vs ${f(n.capB, 1)} N.m (Qs ${f(n.Qs, 1)}, tube share ${f(n.capPhi, 3)}, K ${f(n.capK, 3)}; uncapped ${f(Math.abs(r.sh.roll - r.ns.roll), 1)}, live ${f(Math.abs(r.lv.roll), 1)})`);
+      chk(r.gridPhi >= 0 && Math.abs(r.gridPhi - n.capPhi) <= 0.015, `SWIRL-NEW (c) ${P.name} ${r.V} m/s: the tube's spin share as the solver summed it = the gate's own grid count (1.5 %)`,
+        `${f(n.capPhi, 4)} vs ${f(r.gridPhi, 4)} (span ${n.tube ? f(n.tube.span, 2) : '-'} m, middle ${n.tube ? f(n.tube.c, 2) : '-'} m off the axis, Rw ${f(n.Rw, 2)} m)`);
     }
   }
-  const c0 = N.planes.metal.rows[0], b0 = N.planes.cub.rows[0];
-  chk(c0.lv.push > 0 && c0.nw.push > 0 && c0.nw.push < c0.lv.push, 'SWIRL-NEW C172: at 5 m/s, full power, the fin\'s push stays LEFT and is less than live\'s (the study: about half)',
-    `${f(c0.nw.push, 0)} vs ${f(c0.lv.push, 0)} N.m`);
-  chk(b0.lv.push > 0 && b0.nw.push > 0.5 * b0.lv.push && b0.nw.push < 1.5 * b0.lv.push, 'SWIRL-NEW Cub: at 5 m/s, full power, the fin\'s push within 0.5-1.5 x live\'s (the study: within 20 %)',
-    `${f(b0.nw.push, 0)} vs ${f(b0.lv.push, 0)} N.m`);
 }
+// OUTSIDE EVIDENCE, printed beside the numbers (no row: none is a measurement of the same quantity). Quoted from:
+//  - the Spitfire IIA/IIB Pilot's Notes (A.P. 1565B), take-off: open the throttle fully; any tendency to swing can be
+//    counteracted by coarse use of the rudder (the checklist: rudder trim fully to starboard). Coarse = most of the travel
+//    against a FULL right trim, at the start of the run
+//  - the C172 (FAA / EKU SEL manoeuvre guide 2020; AOPA Flight Training): full power, right rudder as needed; in the climb
+//    (slow, high power) the ball slides right and rudder is needed - a light, steady foot, nowhere near the stop
+//  - NACA ACR (Phillips & Vensel, Sept 1942), Measurements of the Flying Qualities of a Supermarine Spitfire VA: has the
+//    rudder to trim with power (not read here: the copies would not fetch; the next source to read)
 function infoSwirlNew(N) {
-  console.log('INFO SWIRL-NEW (push = the fin\'s yaw moment, pedal centred, N.m, + = nose left; rudder = N.m per unit pedal; pedal = what holds it): live -> new');
+  console.log('INFO SWIRL-NEW (push = the fin\'s yaw moment, pedal centred, N.m, + = nose left; rudder = N.m per unit pedal; pedal = what holds it): live -> share only (-1) -> (c) bound');
   for (const [key] of SN_PLANES) {
     const P = N.planes[key];
-    for (const r of P.rows) console.log(`INFO   ${P.name} ${String(r.V).padStart(4)} m/s  push ${f(r.lv.push, 0)} -> ${f(r.nw.push, 0)}  rudder ${f(r.lv.rudder, 0)} -> ${f(r.nw.rudder, 0)}  pedal ${f(r.lv.pedal, 3)} -> ${f(r.nw.pedal, 3)}  fin roll ${f(r.lv.roll, 1)} -> ${f(r.nw.roll, 1)} (Qs ${f(r.nw.Qs, 1)})`);
-    console.log(`INFO   ${P.name} hands-off 5 s from the brakes: ${f(P.swingLv, 1)} -> ${f(P.swingNw, 1)} deg left; fin shares ${P.shares.map(x => f(x, 2)).join(' ')}`);
+    for (const r of P.rows) console.log(`INFO   ${P.name} ${String(r.V).padStart(4)} m/s  push ${f(r.lv.push, 0)} -> ${f(r.sh.push, 0)} -> ${f(r.nw.push, 0)}  rudder ${f(r.lv.rudder, 0)} -> ${f(r.sh.rudder, 0)} -> ${f(r.nw.rudder, 0)}  pedal ${f(r.lv.pedal, 3)} -> ${f(r.sh.pedal, 3)} -> ${f(r.nw.pedal, 3)}  spin taken ${f(Math.abs(r.lv.roll), 0)} -> ${f(Math.abs(r.sh.roll - r.ns.roll), 0)} -> ${f(Math.abs(r.nw.roll - r.ns.roll), 0)} of Qs ${f(r.nw.Qs, 0)} (tube share ${f(r.nw.capPhi, 3)}, K ${f(r.nw.capK, 3)})`);
+    console.log(`INFO   ${P.name} hands-off 5 s from the brakes: ${f(P.swingLv, 1)} -> ${f(P.swingSh, 1)} -> ${f(P.swingNw, 1)} deg left; fin shares ${P.shares.map(x => f(x, 2)).join(' ')}`);
   }
   console.log(`INFO   DC-3 hands-off: ${f(N.dc3Lv, 2)} -> ${f(N.dc3Nw, 2)} deg (wing engines: the fin flies in no wash)`);
+  console.log('INFO   OUTSIDE: Spitfire II Pilot\'s Notes - full throttle, swing held by COARSE rudder against a full starboard trim (most of the travel at the start of the run)');
+  console.log('INFO   OUTSIDE: C172 - full power, right rudder as needed; the climb takes a steady light foot, nowhere near the stop (no published figure found)');
 }
 
 function judge(R) {
@@ -390,8 +440,9 @@ if (SELF) {
     ['the torque off its rating', R2 => { R2.Q *= 1.05; }],
     ['SWIRL-NEW leaking into a live sim', R2 => { R2.sn.leakB += 1e-6; }],
     ['SWIRL-NEW moving the DC-3', R2 => { R2.sn.dc3Nw += 0.1; }],
-    ['SWIRL-NEW fin taking more spin than the wake has', R2 => { const n = R2.sn.planes.metal.rows[0].nw; n.roll = 2 * Math.abs(n.Qs) + 10; }],
-    ['SWIRL-NEW C172 push not falling', R2 => { const r = R2.sn.planes.metal.rows[0]; r.nw.push = 1.1 * r.lv.push; }],
+    ['SWIRL-NEW (c) fin taking more spin than its tube carries', R2 => { const r = R2.sn.planes.metal.rows[0]; r.nw.roll = r.ns.roll + 2 * r.nw.capB + 10; }],
+    ['SWIRL-NEW (c) a bound above the shaft torque', R2 => { const n = R2.sn.planes.cub.rows[1].nw; n.capB = 2 * Math.abs(n.Qs); }],
+    ['SWIRL-NEW (c) the tube integral off', R2 => { R2.sn.planes.spitfire.rows[0].gridPhi += 0.05; }],
     ['SWIRL-NEW share out of range', R2 => { R2.sn.planes.cub.shares[0] = 1.2; }],
   ];
   let caught = 0;
