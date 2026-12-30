@@ -19,3 +19,5 @@ READERS: COVER COVERBLOCKS COVERGROW DMGSCAR FADES GREENGRASS LAWN SWAY
   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 == FADES start 16:06:20
    FADES exit 0 16:06:21: PASS; 
+== GREENGRASS start 16:06:24
+   GREENGRASS exit 0 16:07:07: PASS; 
