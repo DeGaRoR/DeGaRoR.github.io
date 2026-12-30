@@ -1,3 +1,0 @@
-RUNNING savecyc-1-5 (WORKER-8) - 2 of 105 cards done at 14:20Z (~11 min a card)
-builds/boatlab/fourBare.json | fus STABLE (0/-) | cowl - | 769 s
-builds/candidates/B-ITES.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1144 s

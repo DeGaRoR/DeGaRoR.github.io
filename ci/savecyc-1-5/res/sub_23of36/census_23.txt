@@ -1,5 +1,0 @@
-shard 23/36: 3 of 105 cards
-builds/candidates/mosquito.json | fus STABLE (0/-) | cowl - | 602 s
-tools/fixtures/test_copies/Twin_busher_floats_2.json | fus STABLE (0/-) | cowl - | 761 s
-tools/fixtures/test_copies/pc6_skis.json | fus SETTLES (1/0) | cowl - | 968 s
-CENSUS-END
