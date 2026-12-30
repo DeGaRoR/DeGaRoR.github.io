@@ -4,4 +4,8 @@ HEAD 54af2d4cab9d51dd0656331a79cc85555ac5676a
 node v22.23.5 nproc 4 start 2026-12-30T07:06:52Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+TOWNSLICE | exit 1 | 437 s | GATE TOWNSLICE: FAIL;
 == FAIL rows, word for word
+TOWNSLICE |   FAIL today: page errors: impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cedar_tree.glb|Cedar_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: fir_tree_georgeous.glb|Fir01_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+TOWNSLICE |   FAIL sliced: page errors: impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cedar_tree.glb|Cedar_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: fir_tree_georgeous.glb|Fir01_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
