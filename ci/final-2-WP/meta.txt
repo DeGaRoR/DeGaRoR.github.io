@@ -9,3 +9,4 @@ mkdir -p ci/final-2-WP/da78e1c307; R=$(git ls-remote origin refs/heads/claude/ci
 [ -f ci/final-2-WP/CHECK_OK ] && ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" | tee ../ci/final-2-WP/long_copy.txt )
 [ -f ci/final-2-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/f2b_list.sh
 HEADCHECK git rev-parse HEAD = cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 = the job's ref cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5
+end 2026-12-30T20:43:27Z
