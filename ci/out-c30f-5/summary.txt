@@ -284,3 +284,4 @@ list:11 PASS
 list:104 PASS
 list:7 PASS
 REDS C30F W 5 DONE 19:26:11: PASS 55 / FAIL 4 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
