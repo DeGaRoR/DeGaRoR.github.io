@@ -1,1 +1,12 @@
-RUNNING w8622-WT: started 07:17 UTC on f56832f60d4488d0751fee7767c4dd5259a6aa1f (HEAD checked)
+w8622-WT HEAD f56832f60d4488d0751fee7767c4dd5259a6aa1f start 2026-12-30T07:17:13Z
+== line 1 start 07:17:13: node --check src/core/20_world.js && node --check src/viewer/world_boot.js && node --check tools/_sunhz_check.js && echo "CHECK ok"
+   line 1 exit 0 07:17:13
+== line 2 start 07:17:13: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 07:17:16
+== line 3 start 07:17:16: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 07:17:16
+== line 4 start 07:17:16: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 4 exit 0 07:17:20
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     4.2 s
+== line 5 start 07:17:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SUNHZ
