@@ -36,3 +36,5 @@ COVER     FAIL    55.3 s
   ok   21l the trees' brightness x0.70, living and dead, leaves and bark; the stones, logs, cliffs and bushes keep theirs  (trees 0.3449 0.3449 0.3449 0.3449, the others 0.4927 0.4927 0.4927 0.4927)
   ok   21i the water lilies: contrast 1.60 round their own mean, brightness x0.28, colour x0.55, hue -0.04, on uniforms of their own - the flowers' stay as they were  (uLight 0.28, uSat 0.55, uFlat 1.6, uFlatMean 0.2, uHue -0.04)
   ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
+== line 8 start 14:51:05: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 8 STOPPED 14:59:40 by [CLOUD] WORKER-9, by pid (A0's correction: COVERBLOCKS / COVERGROW run past run_gates.js's 1800 s cap on this field): no verdict; run again below with the 3-hour copy
