@@ -1,0 +1,280 @@
+=== WEATHERPLAN ===
+1. the pack
+  ok   src/core/07c_weather_days.js is the 42 JSONs of src/weather/days (weather_days_pack: the pack is the JSONs)
+  ok   three blocks of 14 days (early 14, high 14, late 14)
+2. the blocks
+  ok   2026-05-20 is early day 1 (got early 1: cool-northwesterly)
+  ok   2026-07-02 is early day 2 (got early 2: calm-and-bright)
+  ok   2026-07-03 is high day 3 (got high 3: morning-fog)
+  ok   2026-07-15 is high day 1 (got high 1: fair-cumulus)
+  ok   2026-08-15 is high day 4 (got high 4: warm-hazy)
+  ok   2026-08-16 is late day 1 (got late 1: late-summer-high)
+  ok   2026-09-30 is late day 4 (got late 4: southerly-freshening)
+  ok   2026-03-01 is early (got early 5: valley-fog)
+  ok   2026-11-10 is late (got late 3: golden-september)
+  ok   the career's first day (15 Jul 16:00) is the high block's day 1, the game's own fair-weather cumulus
+  ok   the season is 20 May - 30 Sep
+3. the days (the authoring rules)
+  ok   early: 87 % of daylight easy (the bar: 60 %)
+  ok   high: 79 % of daylight easy (the bar: 60 %)
+  ok   late: 72 % of daylight easy (the bar: 60 %)
+  ok   all 42 days keep the rules (unique ids, the fields, clear dawns, forecast storms, honest windows, no type change under cover, easy days easy)
+4. one source (the page and the worker)
+  ok   the same instant is the same day, to the bit (a storm day at 12:00 local)
+  ok   a day ADVANCED to an instant is the day SET at it (the tick and the jump, the page and the worker)
+  ok   the plan moves the weather without a version bump (the LUTs and probes re-bake on version only)
+5. smooth (the season, every 2 min)
+  ok   T: the largest step 0.0755 a minute (bar 0.15) at 2026-09-25 12.5h late/equinox-gale
+  ok   Td: the largest step 0.1400 a minute (bar 0.25) at 2026-07-13 3.5h high/sea-fog
+  ok   qnh: the largest step 0.1500 a minute (bar 0.25) at 2026-08-24 3.5h late/still-and-fair
+  ok   kts: the largest step 0.1500 a minute (bar 0.25) at 2026-07-11 3.4h high/ridge-day
+  ok   cover: the largest step 0.0300 a minute (bar 0.04) at 2026-08-25 3.3h late/grey-drizzle
+  ok   base: the largest step 20.0000 a minute (bar 25) at 2026-06-03 3.5h early/midsummer-blue
+  ok   mist: the largest step 0.1215 a minute (bar 0.2) at 2026-07-27 3.3h high/sea-fog
+  ok   rain: the largest step 0.0087 a minute (bar 0.02) at 2026-05-27 13.9h early/spring-gale
+  ok   kp: the largest step 0.0999 a minute (bar 0.15) at 2026-05-30 3.5h early/crisp-dawn
+  ok   the low deck's cover changes at most 97 times a day (quantum 0.02; the clouds re-fit per change)
+  ok   the turbidity changes at most once a night, at 02:00 (the sky's tables re-bake on it): 1, 0 at another hour
+  ok   96120 steps walked, 20 May - 30 Sep
+6. the world
+  ok   the solver's air is the plan's (15.44 C, ridge-day)
+  ok   the wind follows the plan through the day (9:00 8.5 m/s -> 15:00 10.6)
+  ok   a world ticked there and a world set there blow the same wind (the page and the worker)
+  ok   the sea walks after the plan's wind (seaTau 900, target A 0.153)
+  ok   a plan lifted gives the declared wind back, to the bit
+7. the forecast
+  ok   today: the crafted day, its words and the reading now (High cloud coming, easy)
+  ok   the outlook names the storm two days ahead (Overcast calm / The storm STORM / Showers and sunshine)
+  ok   the TIME menu's lines: today and three days (07-21 The storm (STORM): STORM WARNING, NO VFR 07:00-18:00....)
+  ok   across a block edge the outlook reads the next block (2 Jul -> 3 Jul Morning fog on the sound)
+  ok   the hours ahead, every 3 h (10h 17.8C, 13h 19.6C, 16h 19.9C)
+8. the layup
+  ok   inside the season: untouched
+  ok   past the close: the next opening at civil dawn (2027-05-20 03:39:51 AKDT, sun -6.0 deg)
+  ok   30 Sep 22:00 local (1 Oct UT) is still the season: the LOCAL date decides
+  ok   a wait past the close lands the document on the next opening, forward (dt 308 days)
+  ok   an old save after the season is lifted to the next opening by the normaliser
+  ok   a new career starts inside the season
+9. no plan
+  ok   a day with no plan is the day it always was (no plan meta, no rain, no aurora)
+  ok   a world with no plan flies the standard day (the bench's and the certificate's world)
+10. the sources
+  ok   src/core/07d_weather_plan.js is pure (no Date, random, THREE, DOM)
+  ok   src/core/07c_weather_days.js is pure (no Date, random, THREE, DOM)
+  ok   both are in the core, after the day
+  ok   the career sets the plan, leaving the career lifts it (day_clock.js)
+  ok   the pref keeps the sandbox's DECLARED decks, never the plan's
+  ok   the TIME menu's forecast door is the plan's lines
+  ok   a career wait past the close is the layup jump (and its event, for the story)
+  ok   the career's weather menu tells the day (its decks in words) and offers neither the rows nor another sky; the cloud look sets no deck (the guard TIME-CONTROLS left open)
+58 checks, 7.2 s
+GATE WEATHERPLAN: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== ASSETBUDGET ===
+camp 10 props + levels, infra 15 props + levels
+  8 report scenery: 17 props, worst L0 heating_plant 59999 tris, 6 without levels, 0 / 35 map slots without a KTX2 twin
+  8 report cars: 8 props, worst L0 car_conquer_body 17013 tris, 5 without levels, 0 / 13 map slots without a KTX2 twin
+  8 report pier: 101 props, worst L0 car_buick 94500 tris, 1 without levels, 0 / 317 map slots without a KTX2 twin
+  8 report props: 48 props, worst L0 cart_tool_cab 80112 tris, 8 without levels, 0 / 204 map slots without a KTX2 twin
+  8 report totems: 6 props, worst L0 totem_claws 12000 tris, 0 without levels, 6 / 6 map slots without a KTX2 twin
+  8 report loads: 14 props, worst L0 load_generator 26419 tris, 0 without levels, 43 / 43 map slots without a KTX2 twin
+GATE ASSETBUDGET: PASS
+=== UILAYER ===
+UILAYER: 39 ok, 0 failed
+GATE UILAYER: PASS
+=== REALREFS ===
+selftest red on a take-off roll with no surface: REFS.cub.rows.TO: surface undefined
+  selftest red on a stall with no flaps: REFS.cub.rows.Vs1: flaps undefined (degrees, up or unknown)
+  selftest red on a climb with no weight: REFS.cub.rows.roc: kg undefined (a mass, [lo, hi], gross or unknown)
+  selftest red on a zero tolerance: REFS.cub.rows.roc: tol 0
+  selftest red on a land roll on water: REFS.cub.rows.TO: surface water on a land figure
+  selftest red on a new reference with no trail: REFS.newtype: no trail (variant, sources, each row's from) - a new reference must carry it
+  selftest red on a sourced reference whose rows name no source: REFS.newtype.rows.empty: no from (the source id)
+  selftest red on a source of unknown quality: REFS.newtype.sources.poh: quality forum (one of poh, maker, typeSheet, review, encyclopedia, ruling, thin)
+  selftest red on a plane on a missing reference: PLANES.x: ref nope is no REFS row
+  note: 14 references still without their trail (url, date read, quality per source): cub d112 c172r c172f pa18f petrel chinook dc3 ruckus camel tigermoth stearman skymaster carboncub
+GATE REALREFS: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 115 names over 9 layers
+GATE SKINMAT: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 79 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== RAYINDEX ===
+sphere indexed double      1159 hits
+  knot non-indexed front     685 hits
+  box transformed back       327 hits
+  soup double                882 hits
+  group of two               95 hits
+  instanced                  1283 hits
+  3176 rays both ways, 3188 checks, 9 indexes, 2862 fast asks
+GATE RAYINDEX: PASS
+=== HEATNET ===
+SERIES (5.2-1: the closed-form orifice answer)
+  ok     inlet, fins, outlet: 0.331662 kg/s against the closed form 0.331662 (in 0.331662, out -0.331662)
+  ok     two inlets in parallel (one a mirrored pair) = one of 0.03 m2 at 566.7 Pa: 0.312742 against 0.312742 kg/s, nothing lost
+OPS (the work of one evaluation)
+  ok     forty seeded networks of 1 to 7 openings: 3 n + 1 passes each, whatever the pressures and the fins (0 otherwise)
+MIRROR (5.2-3: the flight from the other end, nothing else changed)
+  ok     the flight from the propeller's end (a tractor): the face takes the air in, the lowered bottom and the gills let it out (face 0.435, exit -0.326, gills -0.109 kg/s)
+  ok     the flight from the firewall's end (a pusher's turned cowl): the lowered bottom takes the air in, the face lets it out (face -0.311, exit 0.374, gills -0.062 kg/s)
+  ok     the pusher's face sits in the disc's suction: -277 Pa under the free stream's static
+OFF (GEN_RULES.heatNet false)
+  ok     the Cub: no network in the answer, kind measured, the outlet sized for it true
+DETERMINISM (5.2-9), the cards' work
+  ok     12 cases of 4 cards on the network, at most 10 passes over the openings each
+  ok     the C172 twice: the same answer, bit for bit (2952 characters)
+MONOTONE (5.2-4, the Cub)
+  ok     a way out at the firewall end twice as big (ring) passes more air: 0.396 -> 0.399 kg/s
+  ok     gills on top pass more again (0.4 kg/s) and cost drag (cdA 0.022 -> 0.022 m2)
+  ok     a face and no way out: 0 kg/s through the fins, the margin 0, the limit outlet
+  ok     a nacelle cowl (ring and band measured 0) drains by its lowered bottom: exit 0.02 m2 passes 0.32 kg/s, no exit passes 0
+  ok     NEG (a): the exit key under a ring moves nothing (0.396 kg/s) - why the row reads the ring
+  ok     NEG (b): the ring zeroed drops the flow (0.396 -> 0 kg/s) - the row sees the outlet that is read
+  ok     NEG (c): closing the exit alone leaves 0.393 kg/s through the ring - why "no way out" closes the ring and the band
+RING AND BAND (H1b, WS-520 1/1b: the cowl outside its firewall, the gap's band)
+  ok     a cowl inside a firewall twice its size: no ring, no band (aft section 0.47485 m2)
+  ok     a firewall shrunk to a point: the whole aft section is ring, 0.47466 of 0.47485 m2
+  ok     the smaller the firewall, the bigger the ring: 0.00516 < 0.08956 < 0.17042 m2
+  ok     a firewall wider but flatter: only the real gaps above and below count, 0.08159 m2, never negative
+  ok     a 2 cm gap: the band is the aft perimeter x the gap, 0.0521 m2 (2.60503 m x 0.02), the ring untouched
+  ok     capped: the ring and the band never pass the cowl's own aft section (0.475 <= 0.47485)
+  ok     the lowered bottom opens the ring at the keel by 0.018 m2 (today's strip 0.01275)
+  ok     a nacelle closed by its tail cone has no aft edge: no ring, no band
+  ok     with a ring measured the exit strip is inside it, never counted twice (face, ring, band)
+  ok     a unit's own ring is its own size (0.011), the rest scaled by its area factor (face 0.025)
+  ok     a cut-out pair adds to the face, the scoop, the ring and the band (cutout x2, face, scoop, ring, band)
+  ok     a listed scoop replaces the scoop keys, never both
+  ok     a unit's own list is its own size, the fixed keys scaled by its area factor
+  ok     a tractor leaves by its ring and its band (-0.355, -0.089 kg/s)
+  ok     a pusher's turned cowl takes its air in by the ring (0.310 kg/s)
+THE FINS' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, at the hot climb's need)
+  ok     the IO-360 (180 hp, 4 cylinders) asks 4.70 in H2O at rated power, within 10 % of Lycoming's 4.7 in at 1.8 lb/s (IO-360-N1A IOM Fig. C-4, 100 F, 500 F CHT)
+  ok     the R-1830 (1200 hp, 14 cylinders) asks 4.50 in H2O, within 10 % of the 4.5 in NACA ARR 3H16 measured on an R-1830-43 near its rating (the growth flattened above the IO-360's cylinder)
+  ok     the A-65 (12 kW a cylinder) asks 1.54 in H2O, the O-320 3.86; more heat per cylinder, more drop up to the anchor (383 < 961 < 1170 Pa)
+  ok     NEG: without the knee the R-1830 would ask 9.6 in - the NACA row catches it (restored)
+  ok     the Rotax 912 (liquid) is its radiator's figure, 500 Pa, flagged
+  ok     an engine row's own maker figure wins over the law
+  ok     the Cub's network runs on its A-65's own drop, carried to the hot climb's air: 383 Pa rated x 0.916^2 = 321 Pa (law)
+  ok     the IO-360's air need at the hot climb, at rated power: 0.820 kg/s, within 10 % of Lycoming's 1.8 lb/s = 0.8165 kg/s (IOM Fig. C-4, 100 F, 180 bhp, 500 F CHT)
+  ok     NEG: without the anchor (needAir 1) the need would be 1.639 kg/s - the chart row catches it (restored)
+SIDES (H1d: where an opening sits decides which side of the fins it feeds)
+  ok     a tractor + a 0.25 m2 outlet at its firewall end: the flow 0.465 -> 0.526 kg/s, every other opening on the side it was (table 4's C172 search: the pressure mean turned them round)
+  ok     Garage's cut-out pair (ws522-1's headless figures) drains the fins and adds flow: 0.465 -> 0.484
+  ok     a pusher's turned cowl: the ring and the band feed the fins, the face round the spinner drains them (0.374 kg/s)
+  ok     GILLS: a gill plate drains the fins on a tractor AND on a pusher (always the outlet side)
+  ok     GILLS: a gill plate's pressure is the same whichever way it faces, on either mounting (-200 Pa)
+  ok     GILLS: the plate's whole area (0.06 m2) is what the network reads, not the slots (0.006): the flow 0.465 -> 0.523
+  ok     forty seeded networks: an outlet added at or below the drain's pressure never lowers the flow (0 did)
+ADVISORY (heatAdvice on, heatNet off: shown, never deciding)
+  ok     Cub: no certificate moves - cooling rows (cool.climb pass 2.09, cool.taxi pass 4.14), plaque, margins, drag 0.011 and the needle are the advisory-off answer
+  ok     Cub: the advice is the network's own verdict, on the climb row - 1.46 pass (engine)
+  ok     Cub: the cockpit's needle solves no advice (bench only)
+  ok     Cub: NEG: an advice 0.01 off is told apart by value
+  ok     Cub: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     C172: no certificate moves - cooling rows (cool.climb pass 1.95, cool.taxi pass 3.14), plaque, margins, drag 0.018 and the needle are the advisory-off answer
+  ok     C172: the advice is the network's own verdict, on the climb row - 0.87 fail (outlet): the way out is too small (about 0.059 m2 needed): add gills - their whole plate extracts, whichever way they face - or lower the cowl's bottom at the firewall end
+  ok     C172: the cockpit's needle solves no advice (bench only)
+  ok     C172: NEG: an advice 0.01 off is told apart by value
+  ok     C172: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     Jodel: no certificate moves - cooling rows (cool.climb pass 2.86, cool.taxi pass 5.01), plaque, margins, drag 0.01 and the needle are the advisory-off answer
+  ok     Jodel: the advice is the network's own verdict, on the climb row - 1.61 pass (engine)
+  ok     Jodel: the cockpit's needle solves no advice (bench only)
+  ok     Jodel: NEG: an advice 0.01 off is told apart by value
+  ok     Jodel: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     Super Petrel (pusher): no certificate moves - cooling rows (cool.climb pass 1.51, cool.taxi pass 1.73), plaque, margins, drag 0.011 and the needle are the advisory-off answer
+  ok     Super Petrel (pusher): the advice is the network's own verdict, on the climb row - 0 fail (outlet): no way out for the air: add gills - their whole plate extracts, whichever way they face - or open the face round the spinner (a pusher's way out)
+  ok     Super Petrel (pusher): the cockpit's needle solves no advice (bench only)
+  ok     Super Petrel (pusher): NEG: an advice 0.01 off is told apart by value
+  ok     Super Petrel (pusher): NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+REPORT (off -> on; the constants are H1c's, nothing ratcheted)
+  Cub: hot-climb margin 2.085 (inlet) -> 1.455 (engine), taxi 4.144 -> 3.93, cdA 0.011 -> 0.019 m2; face in, scoop in, ring out
+  C172: hot-climb margin 1.952 (inlet) -> 0.866 (outlet), taxi 3.141 -> 2.141, cdA 0.018 -> 0.008 m2; face in, scoop in, ring out
+  Jodel: hot-climb margin 2.862 (engine) -> 1.609 (engine), taxi 5.007 -> 4.192, cdA 0.01 -> 0.019 m2; face in, scoop in, ring out
+  Super Petrel (pusher): hot-climb margin 1.51 (inlet) -> 0 (outlet), taxi 1.731 -> 0, cdA 0.011 -> 0.011 m2; nacInlet -
+GATE HEATNET: PASS
+=== SPITFIX ===
+FORE
+  ok     the FIREWALL-REACH floor is -2.5 m (xLE, the big box, placeDx)
+  ok     a leading edge 2.4 m ahead of the firewall flies there (-2.4)
+  ok     one 2.6 m ahead is held at the floor (-2.5)
+  ok     the Spitfire's 1.6 m ahead (the old floor's 1.2 held it) flies there
+  ok     the editor's fore / aft row reaches 3.0 m forward
+SHAFT
+  ok     the stock build is a nose engine (the fixture)
+  ok     absent and 0 resolve to no key
+  ok     shaftDy 0 builds the absent build to the bit
+  ok     the flange pair (thrust nodes, blades) rides the shaft 0.15 m up (0.360,0.360 -> 0.510,0.510)
+  ok     the thrust is applied on those nodes (refs.engine)
+  ok     the engine's own mass stays on the crank (CGE 0.360, 90.4 kg)
+  ok     the CG does not move fore / aft (only the bearers' length: 0.16 kg, -0.3 mm)
+  ok     the disc's ground clearance rises with the hub (0.300 -> 0.450 m)
+  ok     the thrust aid's line stands on the shaft (0.360 -> 0.510)
+  ok     a pusher entry drops it (the single nose mount's row)
+  ok     held to 0.4 m
+  ok     the editor's row (-0.4..0.4 m) and its default 0
+  ok     the row has its home in the parts table
+  ok     the join writes engines[0].shaftDy
+  ok     the cone, the blades, the reduction case and the flange are drawn on it
+WHEELS
+  ok     mains drawn 1.017 m ahead of the firewall fly there (was held at -0.50)
+  ok     past the FIREWALL-REACH they are held at it (-2.5)
+  ok     the frame's axles stand where the wheels are drawn (-1.000,-1.000 / -1.430,-1.430)
+  ok     the wheels 0.43 m forward move the CG -20.3 mm (the axles' 14.8 kg x 0.43 m / 463 kg = -13.8 mm; the legs and braces lengthen with them) - centimetres, not a metre
+BALLAST
+  ok     the water is billed as payload, capacity x fill (180.0 kg)
+  ok     the flown mass carries it (460 -> 675 kg: the water and its tanks)
+  ok     the aids' corners and the shakedown's envelope both answer
+  ok     every corner within 3.0 % of the chord of the envelope's (solo · full fuel 0.953/0.953, solo · reserves 0.998/0.998, full cabin · full fuel 1.000/0.953, full cabin · reserves 1.043/0.998)
+  ok     the drawn loading's corner (solo · full fuel) weighs what flies (675 / 675 kg)
+  ok     the range brackets the flown CG 0.953 (0.953 .. 0.998)
+  30 of 30 checks
+GATE SPITFIX: PASS
+=== FENCES ===
+ok   a residential building in the catalogue  (house/shore cabin)
+1 AS BUILT
+  ok   the site's fence runs are built  (4 runs)
+  ok   the house's lot is fenced  (4 lot fence segments)
+2 FENCES: NONE
+  ok   PG.siteFencesOf exists (the one reader of a site's runs)
+  ok   no fence thing: the site's runs are not built  (none)
+  ok   the house's lot is not fenced (its item record says noFence)  (0 lot fence segments)
+  ok   ...so nothing is drawn there to hit (a fence is an obstacle only by its drawn mesh)
+3 THE ITEM ALONE
+  ok   its lot fence off: the runs stay, that lot alone unfenced  (4 runs, 0 lot segments)
+4 BACK TO AS BUILT
+  ok   the fences return, thing for thing
+5 THE SAVE AND THE EDITOR
+  ok   saved and loaded back: the site's none and the item's lot fence off
+  ok   no issue
+  ok   the site's inspector has the fences row, each item its lot's fence
+GATE FENCES: PASS
+=== TREEROOM ===
+PASS no reading: the flat 4 ms before the pacer's first frame (work 0) or without a picture length
+PASS moving: a light picture (work 20 of 33.3 ms) 4 ms, a heavy one (34) the floor 1 ms, between (29) exactly the room 3.33 ms
+PASS standing: up to paceMaxMs (10) in a light picture, the room (2.33 ms) in a heavy one - never past it
+PASS never more for a slower picture: over work 1-80 ms the grant rose 0 times; moving outside [1, 4] 0 times
+PASS the wiring: fillUpdate asks fillRoomGrant only in 'room' mode with the pacer's workAvg / frameMs, the fill's own average kept; ?treepace=room read; the default as set: 'flat' (the user's call)
+PASS the controls: a grant that ignores the room (always 4: heavy false, mid false) and TREE-PACE's sign (rose 384 times) are both caught
+GATE TREEROOM: PASS
+
+──────── summary ────────
+WEATHERPLAN PASS     7.3 s
+FLAPS     PASS     2.6 s
+ASSETBUDGET PASS     1.2 s
+UILAYER   PASS     1.5 s
+REALREFS  PASS     0.3 s
+SKINMAT   PASS     3.4 s
+LIVERYSTICKERS PASS     5.4 s
+RAYINDEX  PASS     0.8 s
+HEATNET   PASS     1.2 s
+SPITFIX   PASS     9.0 s
+FENCES    PASS     5.8 s
+TREEROOM  PASS     0.0 s
+total             38.5 s
+
+BATTERY: PASS

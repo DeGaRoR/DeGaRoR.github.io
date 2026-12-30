@@ -1,0 +1,152 @@
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== CLOUDGHOST ===
+1. the source
+  ok   RP_GLSL: rpDepth, the plain read when off
+  ok   a ray off the screen last frame (the strip a turn brings in) is SKY: marched whole, hidden by this frame's depth test
+  ok   the second read: the point at that depth, moved by the eye
+  ok   the march reads its depth (tScene, the key) through rpDepth
+  ok   the composite's upsample weighs by the same depth
+  ok   rpW1: last frame's axis distance brought to this frame's eye and axis
+  ok   the second quad draws exactly where the depth test refused the first
+  ok   the third quad (the sky's cloud beside a crown) stands, and is on by default
+  ok   it stands just short of the far plane and is depth-tested: the sky's samples alone
+  ok   the second and the third quad agree on where the sky starts (0.9 of the far plane: a hillside is never taken for it)
+  ok   a rim against the sky with no nearer neighbour gets the sky's mist by its own distance, never bare
+  ok   the history's bounds come from this surface's texels alone (the white line at the old screen's edge)
+  ok   RP_GLSL in the march and the composite
+  ok   the march and the composite share the uniforms
+  ok   draw(): last frame's matrix swapped in, then this frame's kept, before the march
+  ok   a mirror or a capture (not the main eye) reads the plain way
+  ok   a paused pass forgets the last frame
+  ok   only the same target size reprojects
+  ok   ?cldrp=0: as it was
+2. the measure (the box): retired 8 Dec (the stored GPU record; tools/retired/README.md)
+3. WS-405: a near aeroplane in front of a cloud keeps its own depth
+  ok   rpDepth: a surface nearer than uRPNear on its own spot is read plainly (march and composite: one function)
+  ok   the march and the three composites share uRPNear
+  ok   the limit follows the aeroplane by default (S.rpNearAuto, set by the game each frame), read at every draw
+  ok   until the game has said: 80 m, a DC-3 in the chase (viewDist 1.4 x 29 m + its far wingtip); ?cldnear=0 is the A/B, ?cldnear=N a fixed N
+  ok   app.js sets S.rpNearAuto every world frame: the eye to the CG + half the span + a margin
+  ok   the defect, modelled: read by the move alone, 213 of the aeroplane's 725 pixels see the SKY (the cloud behind laid over them)
+  ok   with the limit the game sets (26.0 m): 0 of 725 see the sky - the aeroplane hides the cloud behind it
+  ok   the crown 400 m off still reads where its ray was (WS-149 kept): 1520 of 1520 pixels
+  ok   a DC-3 at 120 m, modelled: the move alone 90 of 1252 pixels see the sky; a fixed 80 m limit 90
+  ok   with the limit the game sets (144.5 m): 0 of 1252
+  ok   the cockpit view (limit 16.0 m): 130 of 1120 pixels saw the sky by the move alone, 0 now
+4. WS-405 part 2: a far ridge across the key's ridge-to-sky switch has no step
+  ok   the sky fallback reads the cloud's mean distance (key.g = gTm, the march's own)
+  ok   the distance share counts only the cloud in front: none nearer than half its mean distance, all from it on
+  ok   19 Dec kept: a texel that saw another surface does not blend in (the white line along the strip)
+  ok   19 Dec kept: the strip a turn brings in takes the nearer neighbour's mist (the GreaterDepth quad)
+  ok   the defect, modelled: the old fallback laid 0.30 more cloud alpha on the ridge above the switch than below
+  ok   now: the step across the switch is 0.000 (the forest mist on both sides: the deck lies beyond the ridge)
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== SWAY ===
+ok    1a the one law (trees.js SWAY_DECL) is the text this gate transcribes: the phase a hash of the foot's 0.25 m cell, the lean 0.012 x gain x metres above the foot x (0.6 + 0.4 sin)
+  ok    1b the mesh asks the law in the WORLD (its foot = the model x instance (or batch) origin, its height the metres above it) and takes the lean back through the placement's columns
+  ok    1c and bends the POSITION only (G484: a cover tuft shades with the ground's normal)
+  ok    1d both mesh hooks (the leaf / bark and the fade) splice the ONE swayVS once and declare the ONE law once (G508)  (2 splices, 2 declarations)
+  ok    1e no sway reads a DRAW'S order (gl_InstanceID, the batch's indirect index, aRand): the cover ring re-sorts a rebuilt block (G2561)
+  ok    1f the impostor card calls the same law with the same foot (the instance's, in the world) and height (metres above it), times its fade; the stand card alone divides by its size
+  ok    1g and no law of the card's own is left (0.010 x card height / size, 0.8 + 0.2 sin: the LOD jump)
+  ok    1h trees.js hands the law to the card (TREE_LEAF.swayGlsl)
+  ok    2a0 the phase (climate_link.js) is integrated and wrapped at ONE period, 2 pi (it wrapped at 1e6, not a multiple)
+  ok    2a across the wrap (and 10 minutes of it) the phase steps exactly its integral, and the canopy at 20 m in a 25 m/s wind never moves more in a frame than the law's own rate  (phase residual 2.4e-7 rad, worst move 59.84 cm a frame, bound 63.00 cm)
+  ok    2a' (the detector: at the old 1e6 wrap the phase jumps - a wrap that is not a multiple of 2 pi, on a float32 phase)  (old residual 0.37 rad in one frame)
+  ok    2b a rebuilt block (its 400 instances re-sorted by aRand, as the ring does) leaves every tree where it was  (worst 0 m)
+  ok    2b' (the detector: the old instance-id phase jumps the re-sorted trees)  (old worst 1.41 m)
+  ok    3 at the LOD edge the mesh and its card move together: canopy 12-18 m, winds to 35 m/s, random yaw / scale / chunk origins, float32 sums  (300 trees, worst 0.000 mm)
+  ok    3' (the detector: the old mesh law (its own frame) against the old card law)  (old worst 8.56 m)
+  ok    4a the tail flaps where it can be read: across the wind, peak to peak over 3 s in a steady wind  (10 kt 50 cm, 25 kt 79 cm (the old law: ~5 cm))
+  ok    4b continuous: no 60 Hz step of the tail past the law's own rate  (worst 10.0 cm a frame, bound 22.1)
+  ok    4c the flap's phase is the mast's place in the world (the same mast at another heading: the same phase; another mast: its own)
+  ok    4d a sock within 400 m of the eye is written every frame (the flap runs at 1-3 Hz; every third frame stuttered it)
+  ok    4e the garage's sock flaps too (written each drawn frame at the wall clock; it was written once at t 0)
+  ok    5a every rock, debris and cliff collection stands still and every plant sways, at the loader's hook (a placed piece) and under the fade  (16 rigid, 32 plants)
+  ok    5b nothing named a rock, stick, log, branch heap, trunk, stump or cliff is filed under a kind that sways
+  ok    5c the cover ring's plain copy of a rock (userData.still) stands still, a flower's card sways
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== CARS ===
+13 props (5 levels), 1 car(s)
+GATE CARS: PASS
+=== CARDDRAG ===
+C census: 235 files, 34 card-like ids - 18 draggable, 16 allow-listed; 21 registered
+G the gesture in a stub DOM: bind, threshold, drag + save, buttons, re-render, re-made, clamps, the header handle, the double-click, resetAll, register, no storage
+GATE CARDDRAG: PASS
+=== BUGPILL ===
+ok   the bug pill: zero cost at load, one mark a click + its note, the meter and the export, hidden without a recorder, wired
+  ok   self-test: 14 of 14 breaks caught
+GATE BUGPILL: PASS
+=== REFBLOCK ===
+ok   table -> desk -> table, the PC-6 as fitted: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 tilted 4.8 deg: every pixel at the same metres (worst 3.1e-15 m)
+  ok   table -> desk -> table, the PC-6 stretched 3 % down the sheet: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 mirrored: every pixel at the same metres (worst 8.3e-17 m)
+  ok   table -> desk -> table, the PC-6 turned a quarter more: every pixel at the same metres (worst 8.9e-16 m)
+  ok   desk -> table: 360 sheet pixels over every turn and mirror map where the desk maps them (worst 4.0e-15 m)
+  ok   a view's paper is its extent, straight in its own metres at any cut angle (worst 0.10 mm)
+  ok   the fixture's three views each have a table projection
+  ok   the side view's origin is its nose, mid-height (0.0e+0,0.0e+0)
+  ok   the side view's tail is the desk's own length aft (6.9840 vs 6.9840 m)
+  ok   the front view's hub stands as high over its ground as the side view's origin (0.6888 vs 0.6888 m)
+  ok   the nudge moves the drawing by its metres (0.037000, -0.052000)
+  ok   a figure typed: a number, a decimal comma, nothing
+  ok   a range, and its middle
+  ok   words are kept as typed
+  ok   a new figure takes the form's unit and says who typed it
+  ok   an emptied box takes the figure away (partial, never a guess)
+  ok   the PC-6's basic operating mass answers for its empty mass
+  ok   an edited figure keeps its own unit and source
+  ok   the plaque: a figure matched is a match
+  ok   the plaque: 5 % long is red on a length (2 % plain, 5 % amber)
+  ok   the plaque: the empty mass read off its alias (the basic operating mass)
+  ok   the plaque: a figure the comparison has no number for is left out
+  ok   the plaque: feet and knots converted, a range matched inside, words never compared
+  ok   the plaque: an unknown unit is left out, never guessed
+  ok   the plaque: no reference, no rows
+  ok   collect in the mount's frame reads the parked aeroplane as the one at rest (worst 9.4e-16 m)
+  ok   the read in 14 slices is the whole read, byte for byte (4461 triangles)
+  ok   the raster in slices of 97 triangles is the whole raster
+  ok   the edges in bands of 13 rows are the whole edges
+  ok   RETIRED: no src/viewer/ref_wizard.js (it is in archive/2026-12-24-retired/ref_wizard/)
+  ok   RETIRED: tools/build.js bundles no ref_wizard.js
+  ok   RETIRED: the plane menu has no "new from ref" button (no #gNewRef in body.html)
+  ok   RETIRED: nothing in src/viewer names REF_WIZARD (none)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+=== PROJECTS ===
+ok   1 a pack with two projects validates  ()
+  ok   1 a step naming no mission, a project naming no project: refused  (project A step safe names no mission nope; project B names no project Z)
+  ok   2 the pack in use: its 3 missions installed  (3)
+  ok   2 at the start: only project A's first step is offered  (pa.m1)
+  ok   3 step 1's missions done: its works start (1 000 charged), the step not done yet, nothing new offered  ([{"k":"works","project":"A","step":"safe","ready":172900,"cost":1000}] wallet 49000)
+  ok   3 a day and a half later: the works still running
+  ok   3 the works done (2 days): the step done, the site at state 1, step 2's mission offered  (pa.m2)
+  ok   3 the last step done: project A done, the site at state 2, the metal shop granted, B opened  ([{"k":"site","id":"HOME.2","state":2,"project":"A"},{"k":"step","project":"A","step":"roof"},{"k":"gives","what":"metal","from":"A"},{"k":"projectDone","project":"A","abilities":["metal"],"projects":["B"],"missions":[],"clients":[]}])
+  ok   3 project B (requires A): its first step offered now  (pb.m1)
+  ok   3 a tick with nothing new changes nothing
+  ok   4 the install marks the steps' missions; careerNeedsOk reads them
+  ok   5 the page ticks the pack projects at a flight end (the career day), their lines on the arrival card
+GATE PROJECTS: PASS
+=== MISSIONPROPS ===
+MISSIONPROPS: 84 checks · air-race pylon 2028/406 · air-race pylon, hit 1656/360 · air-race pylon, blue 2028/406 · balloon column 2610/866 · balloon column, hit 2242/762 · ring 1464/384 · ring, tethered 1648/472 · ring, hit 1464/384 · marker flag 1894/610 · photo target 10/10 · tie-down spot 1178/386 · site, planned 138/90 · site, building 490/254 · weather station (built) 1320/582
+GATE MISSIONPROPS: PASS
+
+──────── summary ────────
+INTROSCENE PASS     0.0 s
+CLOUDGHOST PASS     0.2 s
+SWAY      PASS     0.1 s
+CARS      PASS     0.2 s
+CARDDRAG  PASS     0.2 s
+BUGPILL   PASS     0.1 s
+REFBLOCK  PASS     0.2 s
+PROJECTS  PASS     0.4 s
+MISSIONPROPS PASS     0.5 s
+total              1.9 s
+
+BATTERY: PASS
