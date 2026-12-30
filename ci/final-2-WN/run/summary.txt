@@ -64,3 +64,5 @@ TERRAINMATCH  GATE TERRAINMATCH: FAIL  | exit 1, wall 516 s
       FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3811346 (patch 456000, pavement 3347154, tier 8192))
       FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4362998 (patch 1252096, pavement 3102710, tier 8192))
       FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4643938 (patch 1288592, pavement 3347154, tier 8192))
+CLOUD  GATE CLOUD: FAIL (1 of 260)  | exit 1, wall 1089 s
+      FAIL ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows
