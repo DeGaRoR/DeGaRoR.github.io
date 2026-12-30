@@ -5,3 +5,7 @@ cand-2-WN HEAD 32c9ee64fa32e94939b58116d2e6f5ed0acae132 start 2026-12-30T10:56:2
    line 2 exit 0 10:56:40
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     3.3 s
+== line 3 start 10:56:42: node tools/run_gates.js --no-build --jobs=1 --verbose --only=IMPHOLD
+   line 3 exit 0 10:56:42
+GATE IMPHOLD: PASS
+IMPHOLD   PASS     0.1 s
