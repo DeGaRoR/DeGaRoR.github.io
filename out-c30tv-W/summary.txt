@@ -4,3 +4,9 @@ c30tv-WW HEAD b4aa511062b57e62fd46176730f31ff9c85faf53 start 2026-12-30T08:16:08
 == line 2 start 08:16:10: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 2 exit 0 08:16:10
 == line 3 start 08:16:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WINCH
+   line 3 exit 0 08:18:58
+GATE WINCH: PASS
+WINCH     PASS   167.7 s
+== per gate (c30tv-WW, 08:18:58)
+WINCH PASS       1 PASS;
+REDS C30TV W W DONE 08:18:58: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
