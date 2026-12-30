@@ -27,3 +27,4 @@ FLIGHTREC PASS       2 PASS;
 EVENPRES PASS       3 PASS;
 REDS EP2G9 W 5 DONE 04:16:51: PASS 2 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
 WORKER-5: no gate killed or without a GATE line: no lone rerun
+== WORKER-5 04:17:27: a correction to meta.txt - ci/ep2g9/ep2g9-W5.txt has 8 non-comment lines in the commit (A0's message said 9), all 8 ran as committed.
