@@ -1,0 +1,220 @@
+c30f-W2 HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 start 2026-12-30T13:29:09Z
+== line 1 start 13:29:09: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 13:29:13
+== line 2 start 13:29:13: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 13:29:13
+== line 3 start 13:29:13: env -i PATH="$PATH" HOME="$HOME" PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAZY   # the browser half, W2 only (30 Dec); :345 accepted by name = WS-871
+   line 3 exit 1 13:31:46
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+GATE LAZY: FAIL (1)
+LAZY      FAIL   153.1 s
+== line 4 start 13:31:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFIRST
+   line 4 exit 0 14:01:24
+GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the world
+GATE CABINFIRST: PASS
+CABINFIRST PASS  1778.0 s
+== line 5 start 14:01:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RESTCAREFUL
+   line 5 exit 0 14:06:47
+GATE RESTCAREFUL: PASS
+RESTCAREFUL PASS   322.2 s
+== line 6 start 14:06:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CESSNAVREF
+   line 6 exit 0 14:26:24
+GATE CESSNAVREF: PASS
+CESSNAVREF PASS  1177.1 s
+== line 7 start 14:26:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
+   line 7 exit 0 14:47:33
+GATE FLOATCG: PASS
+FLOATCG   PASS  1269.1 s
+== line 8 start 14:47:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+== line 8 start 14:47:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+   line 8 exit 0 15:05:27
+GATE CABINFAR: PASS
+CABINFAR  PASS  1057.3 s
+== line 9 start 15:05:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+   line 9 exit 0 15:21:45
+GATE SKIP-AMPHIB: PASS
+SKIP-AMPHIB PASS   978.7 s
+== line 10 start 15:21:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDRIVE
+   line 10 exit 0 15:36:52
+GATE DMGDRIVE: PASS
+DMGDRIVE  PASS   906.7 s
+== line 11 start 15:36:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+   line 11 exit 0 15:45:09
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+GATE PROFILE: PASS
+PROFILE   PASS   497.1 s
+== line 12 start 15:45:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   line 12 exit 0 15:51:03
+GATE COVERBOOT: PASS
+COVERBOOT PASS   353.9 s
+== line 13 start 15:51:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
+   line 13 exit 1 15:55:15
+GATE DMGTYRE: FAIL (3)
+DMGTYRE   FAIL   251.7 s
+== line 14 start 15:55:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+== line 14 start 15:55:28: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+   line 14 exit 0 15:59:01
+GATE DMGPLOUGH: PASS
+DMGPLOUGH PASS   212.9 s
+== line 15 start 15:59:01: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROPCLEAR,FLIGHTSCRIPT,STRIPINC,LINEUP,SKISFLY,STAGES,VILLAGE,SNAPSAME,COWL,BUGBATCH,TARRPACE,GROUNDCEIL
+   line 15 exit 1 16:45:38
+GATE TARRPACE: PASS
+GATE FLIGHTSCRIPT: PASS
+GATE LINEUP: FAIL (1)
+GATE SKISFLY: PASS
+GATE STRIPINC - build 4c3d73eff1a6; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+GATE STRIPINC: PASS
+GATE BUGBATCH: PASS
+GATE COWL: PASS
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+GATE PROPCLEAR: PASS
+GATE SNAPSAME: PASS
+GATE VILLAGE: PASS
+GATE GROUNDCEIL: PASS
+GATE STAGES
+GATE STAGES: PASS
+TARRPACE  PASS     0.0 s
+FLIGHTSCRIPT PASS   555.6 s
+LINEUP    FAIL   348.9 s
+SKISFLY   PASS   316.2 s
+STRIPINC  PASS   505.8 s
+BUGBATCH  PASS   115.7 s
+COWL      PASS    59.5 s
+PROPCLEAR PASS   553.0 s
+SNAPSAME  PASS   150.6 s
+VILLAGE   PASS   144.7 s
+GROUNDCEIL PASS  1321.0 s
+STAGES    PASS   215.9 s
+== line 16 start 16:45:38: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TANKBAYS,MAPBAKE,INTERIORCUT,SUBSTEP,WINGROWS,PILOTCANFLY,KNIFE,FIN,WEATHER,TREEROOM,SUNHZ,GARAGEVIEW
+   line 16 exit 0 16:48:33
+GATE SUBSTEP: PASS
+GATE SUNHZ: PASS
+GATE PILOTCANFLY: PASS
+GATE MAPBAKE: PASS
+GATE WEATHER: PASS
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GATE KNIFE: PASS
+GATE INTERIORCUT: PASS
+GATE FIN: PASS
+GATE WINGROWS: PASS
+GATE TREEROOM: PASS
+GATE TANKBAYS: PASS
+SUBSTEP   PASS    40.3 s
+SUNHZ     PASS    12.2 s
+PILOTCANFLY PASS    32.4 s
+MAPBAKE   PASS    56.6 s
+WEATHER   PASS    12.5 s
+GARAGEVIEW PASS     9.1 s
+KNIFE     PASS    16.5 s
+INTERIORCUT PASS    24.3 s
+FIN       PASS    21.4 s
+WINGROWS  PASS    38.1 s
+TREEROOM  PASS     0.1 s
+TANKBAYS  PASS    66.9 s
+== line 17 start 16:48:33: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FENCES,CONTRACTS,FLAPS,STARTCHOOSER,STORAGE,HANGAR,HYPOT,RAYINDEX,SCENEDETAIL,PROJECTS,EXPERIENCE,LIVERYTEXT
+   line 17 exit 0 16:49:23
+GATE SCENEDETAIL: PASS
+GATE HYPOT: PASS
+GATE FLAPS: PASS
+GATE EXPERIENCE: PASS
+GATE LIVERYTEXT: PASS
+GATE RAYINDEX: PASS
+GATE STARTCHOOSER: PASS
+GATE FENCES: PASS
+GATE STORAGE: PASS
+GATE CONTRACTS: PASS
+GATE PROJECTS: PASS
+GATE HANGAR: PASS
+SCENEDETAIL PASS     0.6 s
+HYPOT     PASS     1.2 s
+FLAPS     PASS     3.0 s
+EXPERIENCE PASS     0.2 s
+LIVERYTEXT PASS     0.2 s
+RAYINDEX  PASS     1.1 s
+STARTCHOOSER PASS     1.8 s
+FENCES    PASS     7.4 s
+STORAGE   PASS     2.0 s
+CONTRACTS PASS    41.5 s
+PROJECTS  PASS     0.6 s
+HANGAR    PASS     1.6 s
+== line 18 start 16:49:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTEVIDENCE,HWCOV,HANGARVIEW,WS156
+   line 18 exit 0 16:49:23
+GATE FLIGHTEVIDENCE: PASS
+GATE HWCOV: PASS
+GATE HANGARVIEW: PASS
+GATE WS156: PASS
+FLIGHTEVIDENCE PASS     0.1 s
+HWCOV     PASS     0.1 s
+HANGARVIEW PASS     0.1 s
+WS156     PASS     0.2 s
+== line 19 start 16:49:23: for n in 106 113 6; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 19 exit 0 17:14:42
+## DERIVED list:106
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:113
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:6
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30f-W2, 17:14:42)
+LAZY FAIL       1 FAIL (1);
+CABINFIRST PASS       1 PASS;
+RESTCAREFUL PASS       1 PASS;
+CESSNAVREF PASS       1 PASS;
+FLOATCG PASS       1 PASS;
+CABINFAR PASS       1 PASS;
+SKIP-AMPHIB PASS       1 PASS;
+DMGDRIVE PASS       1 PASS;
+PROFILE PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+DMGTYRE FAIL       1 FAIL (3);
+DMGPLOUGH PASS       1 PASS;
+PROPCLEAR PASS       1 38 cards, each disc >= 0.1 m over the ground braked at rest;      1 PASS;
+FLIGHTSCRIPT PASS       1 PASS;
+STRIPINC PASS       1 PASS;
+LINEUP FAIL       1 FAIL (1);
+SKISFLY PASS       1 PASS;
+STAGES PASS       1 PASS;
+VILLAGE PASS       1 PASS;
+SNAPSAME PASS       1 PASS;
+COWL PASS       1 PASS;
+BUGBATCH PASS       1 PASS;
+TARRPACE PASS       1 PASS;
+GROUNDCEIL PASS       1 PASS;
+TANKBAYS PASS       1 PASS;
+MAPBAKE PASS       1 PASS;
+INTERIORCUT PASS       1 PASS;
+SUBSTEP PASS       1 PASS;
+WINGROWS PASS       1 PASS;
+PILOTCANFLY PASS       1 PASS;
+KNIFE PASS       1 PASS;
+FIN PASS       1 PASS;
+WEATHER PASS       1 PASS;
+TREEROOM PASS       1 PASS;
+SUNHZ PASS       1 PASS;
+GARAGEVIEW PASS       1 2 packs (jolene_cabin, jolene_home);      1 PASS;
+FENCES PASS       1 PASS;
+CONTRACTS PASS       1 PASS;
+FLAPS PASS       1 PASS;
+STARTCHOOSER PASS       1 PASS;
+STORAGE PASS       1 PASS;
+HANGAR PASS       1 PASS;
+HYPOT PASS       1 PASS;
+RAYINDEX PASS       1 PASS;
+SCENEDETAIL PASS       1 PASS;
+PROJECTS PASS       1 PASS;
+EXPERIENCE PASS       1 PASS;
+LIVERYTEXT PASS       1 PASS;
+FLIGHTEVIDENCE PASS       1 PASS;
+HWCOV PASS       1 PASS;
+HANGARVIEW PASS       1 PASS;
+WS156 PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:106 PASS
+list:113 PASS
+list:6 PASS
+REDS C30F W 2 DONE 17:14:43: PASS 49 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh (START=14) exit 0 17:14:43

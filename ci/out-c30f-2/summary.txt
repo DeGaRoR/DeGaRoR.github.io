@@ -149,3 +149,71 @@ HWCOV     PASS     0.1 s
 HANGARVIEW PASS     0.1 s
 WS156     PASS     0.2 s
 == line 19 start 16:49:23: for n in 106 113 6; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 19 exit 0 17:14:42
+## DERIVED list:106
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:113
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:6
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30f-W2, 17:14:42)
+LAZY FAIL       1 FAIL (1);
+CABINFIRST PASS       1 PASS;
+RESTCAREFUL PASS       1 PASS;
+CESSNAVREF PASS       1 PASS;
+FLOATCG PASS       1 PASS;
+CABINFAR PASS       1 PASS;
+SKIP-AMPHIB PASS       1 PASS;
+DMGDRIVE PASS       1 PASS;
+PROFILE PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+DMGTYRE FAIL       1 FAIL (3);
+DMGPLOUGH PASS       1 PASS;
+PROPCLEAR PASS       1 38 cards, each disc >= 0.1 m over the ground braked at rest;      1 PASS;
+FLIGHTSCRIPT PASS       1 PASS;
+STRIPINC PASS       1 PASS;
+LINEUP FAIL       1 FAIL (1);
+SKISFLY PASS       1 PASS;
+STAGES PASS       1 PASS;
+VILLAGE PASS       1 PASS;
+SNAPSAME PASS       1 PASS;
+COWL PASS       1 PASS;
+BUGBATCH PASS       1 PASS;
+TARRPACE PASS       1 PASS;
+GROUNDCEIL PASS       1 PASS;
+TANKBAYS PASS       1 PASS;
+MAPBAKE PASS       1 PASS;
+INTERIORCUT PASS       1 PASS;
+SUBSTEP PASS       1 PASS;
+WINGROWS PASS       1 PASS;
+PILOTCANFLY PASS       1 PASS;
+KNIFE PASS       1 PASS;
+FIN PASS       1 PASS;
+WEATHER PASS       1 PASS;
+TREEROOM PASS       1 PASS;
+SUNHZ PASS       1 PASS;
+GARAGEVIEW PASS       1 2 packs (jolene_cabin, jolene_home);      1 PASS;
+FENCES PASS       1 PASS;
+CONTRACTS PASS       1 PASS;
+FLAPS PASS       1 PASS;
+STARTCHOOSER PASS       1 PASS;
+STORAGE PASS       1 PASS;
+HANGAR PASS       1 PASS;
+HYPOT PASS       1 PASS;
+RAYINDEX PASS       1 PASS;
+SCENEDETAIL PASS       1 PASS;
+PROJECTS PASS       1 PASS;
+EXPERIENCE PASS       1 PASS;
+LIVERYTEXT PASS       1 PASS;
+FLIGHTEVIDENCE PASS       1 PASS;
+HWCOV PASS       1 PASS;
+HANGARVIEW PASS       1 PASS;
+WS156 PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:106 PASS
+list:113 PASS
+list:6 PASS
+REDS C30F W 2 DONE 17:14:43: PASS 49 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
