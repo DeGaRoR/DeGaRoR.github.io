@@ -10,3 +10,4 @@ WINCH     PASS   223.1 s
 == per gate (c30tv-WW, 08:16:55)
 WINCH PASS       1 PASS;
 REDS C30TV W W DONE 08:16:55: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun

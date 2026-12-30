@@ -1,5 +1,5 @@
 JOB c30tv-W (* A0 REDS: c30tv-WW (build + WINCH alone, from W6's held line), list ci/c30tv/c30tv-WW.txt run EXACTLY as committed); out claude/ci-results-c30tv-WW, ci/out-c30tv-WW/ (the folder out-c30tv-WW as the job names it: summary.txt + line*.log; nothing built is pushed)
-start 2026-12-30T08:12:50Z; RUNNING
+start 2026-12-30T08:12:50Z; end 2026-12-30T08:17:17Z
 the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/c30tv-6x fetched by name; fresh detached worktree at b4aa511062b57e62fd46176730f31ff9c85faf53, HEAD b4aa511062b57e62fd46176730f31ff9c85faf53; from its root: bash ci/c30tv/run.sh W $PWD/out-c30tv-WW (its line 1 builds the sources; never committed; the list unedited, no line skipped)
 afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
