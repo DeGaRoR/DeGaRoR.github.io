@@ -58,3 +58,7 @@ GATE SEATCULL - from the seat the aeroplane's rigid parts wholly outside the vie
 GATE SEATCULL: PASS
 SEATCULL  PASS  1164.3 s
 == line 16 start 14:11:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+   line 16 exit 0 14:42:32
+GATE BOOTLIFT: PASS
+BOOTLIFT  PASS  1845.8 s
+== line 17 start 14:42:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARMLOAD
