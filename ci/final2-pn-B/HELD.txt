@@ -1,0 +1,3 @@
+HELD at [CLOUD] WORKER-9 (not run; the line only - the other 26 run). For a box / WORKER-1 run.
+ROLLANIM  TIMED: _rollanim_check.js:654-655 - t0 = process.hrtime.bigint() ... us = (hrtime - t0) / k; check(us < 200, 'a hooked frame costs ... us (bound 200)') - a verdict on a real-clock time (also on ci/timed_gates.txt, A list)
+FLOATDUP  BROWSER: _floatdup_check.js:57 spawn(CHROME, ['--headless=new', ...]) - it starts Chrome itself (dev.html in headless Chrome, software GL)
