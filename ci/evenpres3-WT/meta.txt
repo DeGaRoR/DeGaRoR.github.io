@@ -2,3 +2,4 @@ job evenpres3-WT (* A0 REDS): claude/game-evenpres3 = f9da9efe6ec5c1a3b3a3e99f9d
 peak RSS from rsswall.py: the summed RSS of run_gates_long.js's whole process tree polled every 0.5 s, and the largest single process (getrusage of the waited children); wall = rsswall.py's own clock
 claude/game-evenpres3 = f9da9efe6ec5c1a3b3a3e99f9d7d8b943f000ae2 (ls-remote: f9da9efe6ec5c1a3b3a3e99f9d7d8b943f000ae2)
 HEAD f9da9efe6ec5c1a3b3a3e99f9d7d8b943f000ae2 (fresh detached worktree); 61660b763d is an ancestor: ok
+kernel kills during the job: 0; end 2026-12-30T19:03:35Z
