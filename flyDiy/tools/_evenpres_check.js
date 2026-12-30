@@ -18,8 +18,9 @@
 //   1. constant 3: work 20-38 ms, switched on - the hold on, every picture shown after exactly 3 refreshes (98 % or more, none
 //      sooner), none lost; off = the 2 / 3 mix (or the gate proves nothing); the recorder never outruns the screen; a busy compositor
 //      missing a refresh in 7 loses nothing; LIGHT scenes (all under 28 ms): no hold, the screen exactly as off.
-//   2. never more than one refresh later than off, picture by picture; a picture off already shows after 3 never later (also with a GPU tail) - work of 30 ms
-//      or more on the real screen; in the model, 29.5-31.8 ms is the tail-made edge (row 7), so the clause reads off's own screen.
+//   2. picture by picture against the same picture off (A0's ruling 30 Dec: =2 is a constant 3 while the hold is on): a picture off already
+//      shows after 3 is never later (work of 30 ms or more on the real screen; 29.5-31.8 ms is the model's tail-made edge, row 7, so the
+//      clause reads off's own screen); while the hold is on at most 2 refreshes later and never after a 4th; the hold off: not one later.
 //   3. off = the same calls in the same order as TODAY: the renderer's calls, the browser's in the loop's head, and the screen -
 //      against TV2b's own PACE, loop head and render() (tools/fixtures/evenpres_today.txt, pinned at d8d0841379).
 //   4. nothing kept where it must not be: the 60 cap, no cap, a rig's clock, the garage, pause, photo mode, a screenshot (and with
@@ -33,6 +34,8 @@
 //      the screen passed =1, a cure that does nothing in reality.
 //   8. the loop never dies between the callback and its task: a hidden tab while the rest is queued, lost messages, a lost context
 //      with a picture held - the loop still draws to the end (the watchdog counted).
+//   9. DELAY IS NOT SLOWNESS: pictures on the screen per second with the switch on no fewer than off less 1 % (20-38, 24-30 ms, a ramp in,
+//      work jumping 10 / 45 ms).
 //   5. A NEGATIVE for each: a fault planted in the switch's own text turns its row red (keep never asked, the work left in the
 //      callback, the hold switching eagerly, the next frame asked only by the rest, the states not consulted, a stale picture shown,
 //      kept with the switch off, the drop cut from the resize path; the tail set to 0).
@@ -225,19 +228,25 @@ function rows(code, tag, textSrc) {
   say(1, ons.lost === 0 && cnt(lS, x => x >= 5) === 0, '1. a busy compositor missing a refresh in 7, work 20-38 ms: ' + ons.lost + ' pictures lost, ' + cnt(lS, x => x >= 5) + ' shown after 5 refreshes or more');
   const lo = run(code, { on: false, work: light }), ln = run(code, { on: true, work: light });
   say(1, same(lo.screen, ln.screen) && !(ln.pres.modes > 0), '1. a light scene (10-26 ms): ' + (ln.pres.modes || 0) + ' hold changes, the screen ' + (same(lo.screen, ln.screen) ? 'exactly as off' : 'NOT as off'));
-  // 2. never more than one refresh later than off; a picture off shows after 3 (work of 30 ms or more on the real screen) never later
+  // 2. (A0's ruling 30 Dec: =2's design is a constant 3 while the hold is on) picture by picture, against the same picture off:
+  //    a picture off already shows after 3 (work of 30 ms or more on the real screen) is never later; while the hold is on, at most
+  //    2 refreshes later and never after a 4th because of the hold (after 3 at most); the hold off: not one refresh later
+  const limOf = (la, hold) => la >= 3 ? la : (hold ? Math.min(la + 2, 3) : la);
   for (const [nm, w, x] of [['20-38 ms', w2038, {}], ['light 10-26 ms', light, {}], ['10-30 ms', work10_30, {}], ['20-34 ms', forest, {}], ['40 ms', () => 40, {}],
     ['31-33 ms', n => 31 + 2 * Math.abs(Math.sin(n * 1.3)), {}], ['20-38 ms with 30 % of it the GPU\'s', n => 0.7 * w2038(n), { gpu: n => 0.3 * w2038(n) }]]) {
     const a = run(code, Object.assign({ on: false, work: w }, x)), b = run(code, Object.assign({ on: true, work: w }, x));
-    let worst = -9, overLate = 0, overN = 0;
-    for (const [n, lb] of b.lat) { const la = a.lat.get(n); if (la == null || la === Infinity || n <= 30 || n >= b.n - 2) continue; worst = Math.max(worst, lb - la); if (la >= 3) { overN++; if (lb > la) overLate++; } }
-    say(2, worst <= 1 && overLate === 0, '2. work ' + nm + ': at most ' + (worst === Infinity ? 'LOST (a picture off shows, on never)' : worst + ' refresh') + ' later than off, ' + overLate + ' of ' + overN + ' pictures off shows after 3 (30 ms or more on the real screen) later' + (overN ? '' : ' (none shown after 3 off at this load: the first clause alone)'));
-    if (TRACE && tag && !(worst <= 1 && overLate === 0)) {   // EVENPRES_TRACE=1: up to 3 failing pictures, each with the two before and one after
+    let overLate = 0, overN = 0, hN = 0, hBad = 0, fN = 0, fBad = 0, worst = -9;
+    for (const [n, lb] of b.lat) { const la = a.lat.get(n); if (la == null || la === Infinity || n <= 30 || n >= b.n - 2) continue;
+      const hold = !!(b.draws[n - 1] && b.draws[n - 1].hold), bad = !(lb <= limOf(la, hold)); worst = Math.max(worst, lb - la);
+      if (la >= 3) { overN++; if (lb > la) overLate++; } if (hold) { hN++; if (bad) hBad++; } else { fN++; if (bad) fBad++; } }
+    say(2, overLate === 0 && hBad === 0 && fBad === 0, '2. work ' + nm + ': ' + overLate + ' of ' + overN + ' pictures off shows after 3 later; hold on: ' + hBad + ' of ' + hN +
+      ' past their limit (2 later, after 3 at most); hold off: ' + fBad + ' of ' + fN + ' later than off' + (worst === Infinity ? ' - a picture LOST (off shows it, on never)' : ''));
+    if (TRACE && tag && !(overLate === 0 && hBad === 0 && fBad === 0)) {   // EVENPRES_TRACE=1: up to 3 failing pictures, each with the two before and one after
       const f1 = v => v == null ? '-' : (+v).toFixed(1);
       const pic = (r, m) => { const d = r.draws[m - 1]; if (!d) return '#' + m + ' -'; const s = r.screenRaw.find(e => e.id === m);
         return '#' + m + ' work ' + f1(w(m)) + ' ts ' + f1(d.ts - 100) + ' start ' + f1(d.start - 100) + ' end ' + f1(d.end - 100) + (d.kept ? ' KEPT' : '') + (d.hold ? ' hold' : '') +
           ' presented ' + (s ? f1(s.t - 100) + ' -> refresh ' + s.k + ' (' + f1(s.k * 1000 / 60) + ' ms)' : 'never') + ' lat ' + r.lat.get(m); };
-      const bad = [...b.lat].filter(([n, lb]) => { const la = a.lat.get(n); return la != null && la !== Infinity && n > 30 && n < b.n - 2 && (lb - la > 1 || (la >= 3 && lb > la)); }).slice(0, 3);
+      const bad = [...b.lat].filter(([n, lb]) => { const la = a.lat.get(n); return la != null && la !== Infinity && n > 30 && n < b.n - 2 && !(lb <= limOf(la, !!(b.draws[n - 1] && b.draws[n - 1].hold))); }).slice(0, 3);
       for (const [n] of bad) { console.log('    TRACE ' + nm + ', picture ' + n + ' (off lat ' + a.lat.get(n) + ', on lat ' + b.lat.get(n) + ') - times in ms from the start:');
         for (let m = n - 2; m <= n + 1; m++) console.log('      off ' + pic(a, m) + '\n      on  ' + pic(b, m)); }
     }
@@ -283,6 +292,15 @@ function rows(code, tag, textSrc) {
     ['a message lost in 50', { dropMsg: m => m % 50 === 0 }, r => (r.pres.lost || 0) > 0], ['a lost context with a picture held', { events: [{ at: 20000, ev: 'lostctx', whenKept: true }] }, r => !!(r.atEvent[0] && r.atEvent[0].kept)]]) {
     const b = run(code, Object.assign({ on: true, work: w2038 }, x)), met = need(b);
     say(8, met && b.late5 >= 100, '8. ' + nm + ': ' + b.late5 + ' pictures drawn in the last 5 s' + (met ? '' : ' - THE CASE NEVER HAPPENED (no rest queued / no message lost / nothing held): the row proves nothing') + ', the watchdog ' + (b.pres.lost || 0));
+  }
+  // 9. DELAY MUST NOT BECOME SLOWNESS (A0 30 Dec): pictures reaching the screen per second, the switch on, no fewer than off less 1 %
+  //    (counted on the screen, 2 s in to 1 s before the end), for 20-38 ms, 24-30 ms, a ramp in and work jumping 10 / 45 ms
+  for (const [nm, w] of [['20-38 ms', w2038], ['24-30 ms', n => 27 + 3 * Math.sin(n * 0.9)], ['a ramp in (10 to 38 ms over 30 s)', n => 10 + 28 * Math.min(1, n / 900)],
+    ['work jumping 10 / 45 ms', n => (n % 2 ? 10 : 45)]]) {
+    const a = run(code, { on: false, work: w }), b = run(code, { on: true, work: w }), T0 = 2000, T1 = 59000;
+    const pps = r => r.screen.filter(s => s.k * 1000 / 60 >= T0 && s.k * 1000 / 60 < T1).length / ((T1 - T0) / 1000);
+    const pa = pps(a), pb = pps(b);
+    say(9, pa > 5 && pb >= 0.99 * pa, '9. work ' + nm + ': ' + pb.toFixed(2) + ' pictures a second on the screen with the switch on, ' + pa.toFixed(2) + ' off (' + (pa > 0 ? ((pb / pa - 1) * 100).toFixed(1) : '-') + ' %; no fewer than 1 % below)');
   }
   return R;
 }
@@ -333,6 +351,7 @@ const neg = [
   [4, 'a held picture shown after a return, however old', plant('head', [['aa.keptAge() > EVEN_STALE_MS', 'false'], ['document.hidden && aa && aa.dropKept && aa.dropKept()', 'false']])],
   [6, 'the frame\'s work left in the drawn callback (no split: the held picture leaves only with that work)', plant('head', [['else if (evenHead2(ts, pc, timed)) return;', 'else if (pc) evenPresent(true);']])],
   [6, 'the hold switching eagerly (off after 3 light pictures)', plant('head', [['EVEN2_OFF_RUN = 300', 'EVEN2_OFF_RUN = 3']])],
+  [2, 'a held picture let out at a 4th refresh (it waits past its first drawn callback)', plant('head', [['    evenPresent(false);   // the drawn refresh', '    if (aa.keptAge() < 40) return false;\n    evenPresent(false);   // the drawn refresh']])],
   [8, 'the next animation frame asked only by the rest', plant('head', [['if (!timed && !cont) requestAnimationFrame(loop);', 'if (!timed && (cont || !EV2.hold)) requestAnimationFrame(loop);']])],
 ];
 for (const [row, nm, c] of neg) {
