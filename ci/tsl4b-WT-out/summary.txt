@@ -1,3 +1,10 @@
+DONE tsl4b-WT (Airfields ws857-2 8801acddaf; ref claude/ci/tsl4b-1 62a69b6bf8; WORKER-7, ALONE on the box (nothing beside it); 10:29-10:40Z 30 Dec, inside the 10:50Z stop (the guard never fired); run.sh exit 0; 0 OOM kills; build never committed): BUILD exit 0; TOWNSLICE twice, both GATE TOWNSLICE: FAIL, on the same single row:
+  run 1 (330 s): FAIL the longest road step was not halved: 112.1 -> 61.4 ms (half 56.05; 5.4 ms over). Steps 924 today / 34419 sliced.
+  run 2 (337 s): FAIL the longest road step was not halved: 91.3 -> 55.3 ms (half 45.65; 9.7 ms over). Steps 924 / 34419.
+  The 'today' road step itself moved 112.1 -> 91.3 ms between the two runs on the same box; the sliced one 61.4 -> 55.3. Row 4 in full: run 1 'road 112.1 -> 61.4, patch 131.4 -> 21.7, aprons 30.6 -> 63.0, the rest 24.0 -> 12.8; overall 131.4 -> 63.0'; run 2 'road 91.3 -> 55.3, patch 155.6 -> 17.6, aprons 33.6 -> 78.5, the rest 28.9 -> 17.5; overall 155.6 -> 78.5'.
+  (run.sh's table lists TOWNSLICE twice because the list names it twice; each row counts both runs: '2 FAIL'.)
+
+== run.sh's own summary (word for word):
 tsl4b-WT HEAD 62a69b6bf8611f27150225193f98a34fdff7dd87 start 2026-12-30T10:29:34Z
 == line 1 start 10:29:34: echo "CHECK ok"
    line 1 exit 0 10:29:34
