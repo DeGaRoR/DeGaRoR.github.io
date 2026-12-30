@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-30T19:12:11Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-30T22:16:14Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 19:12Z b5-final-W7 DONE: MEDIA PASS; PATCHWORKER PASS (peak RSS 7.5 GB, 0 OOM kills); FREE
-- queue: (empty)
+- running job: final2-pn-T HERE (alone, 9 gates, due 07:30Z)
+- last progress: 22:16Z final2-pn-T STARTED
+- queue: final2-pn-T (the timed readers of final-2 cd3d1f5c6d: DERIVED all 18 shards, PATCHWORKER, TOWNSLICE, DMGPAGEW, GDSLICE, HOUSEWORKER, STRIPWORKER, INSTANT, NACLAG; each alone; due 07:30Z): RUNNING HERE since 22:16Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
