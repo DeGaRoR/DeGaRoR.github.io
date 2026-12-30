@@ -1,0 +1,573 @@
+[run_gates] 0/12 jobs done · running SKISARDENT 30 s, POSETOL 30 s
+[run_gates] 0/12 jobs done · running SKISARDENT 60 s, POSETOL 60 s
+[run_gates] 0/12 jobs done · running SKISARDENT 90 s, POSETOL 90 s
+[run_gates] 0/12 jobs done · running SKISARDENT 120 s, POSETOL 120 s
+[run_gates] 0/12 jobs done · running SKISARDENT 150 s, POSETOL 150 s
+[run_gates] 0/12 jobs done · running SKISARDENT 180 s, POSETOL 180 s
+[run_gates] 0/12 jobs done · running SKISARDENT 210 s, POSETOL 210 s
+[run_gates] 0/12 jobs done · running SKISARDENT 240 s, POSETOL 240 s
+[run_gates] 0/12 jobs done · running SKISARDENT 270 s, POSETOL 270 s
+[run_gates] 0/12 jobs done · running SKISARDENT 300 s, POSETOL 300 s
+[run_gates] 0/12 jobs done · running SKISARDENT 330 s, POSETOL 330 s
+[run_gates] 0/12 jobs done · running SKISARDENT 360 s, POSETOL 360 s
+[run_gates] 0/12 jobs done · running SKISARDENT 390 s, POSETOL 390 s
+[run_gates] 0/12 jobs done · running SKISARDENT 420 s, POSETOL 420 s
+[run_gates] 0/12 jobs done · running SKISARDENT 450 s, POSETOL 450 s
+[run_gates] 0/12 jobs done · running SKISARDENT 480 s, POSETOL 480 s
+[run_gates] 1/12 jobs done · running POSETOL 510 s, FLIGHTSCRIPT 17 s
+[run_gates] 1/12 jobs done · running POSETOL 540 s, FLIGHTSCRIPT 47 s
+[run_gates] 1/12 jobs done · running POSETOL 571 s, FLIGHTSCRIPT 77 s
+[run_gates] 2/12 jobs done · running FLIGHTSCRIPT 107 s, WINGFLEX 25 s
+[run_gates] 2/12 jobs done · running FLIGHTSCRIPT 137 s, WINGFLEX 55 s
+[run_gates] 2/12 jobs done · running FLIGHTSCRIPT 167 s, WINGFLEX 85 s
+[run_gates] 2/12 jobs done · running FLIGHTSCRIPT 197 s, WINGFLEX 115 s
+[run_gates] 2/12 jobs done · running FLIGHTSCRIPT 227 s, WINGFLEX 145 s
+[run_gates] 2/12 jobs done · running FLIGHTSCRIPT 257 s, WINGFLEX 175 s
+[run_gates] 2/12 jobs done · running FLIGHTSCRIPT 287 s, WINGFLEX 205 s
+=== FLIGHTSCRIPT ===
+ok   1 the library holds the home circuit and the standard flights  (altiport, cub_home_taxi, east_point, float_circuit, high_final_cessna, high_final_cub, high_final_rufus, home_circuit, rufus_cabin, rufus_cabin_trees, strip_jumbo)
+  ok   1 altiport: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 cub_home_taxi: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 east_point: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 float_circuit: well formed, its plane list:4 there  (bugReports/cessnaFloatsWOrks.json)
+  ok   1 high_final_cessna: well formed, its plane list:50 there  (builds/cessna172r_2026-12-26.json)
+  ok   1 high_final_cub: well formed, its plane list:1 there  (builds/cub_2026-09-20_corrected.json)
+  ok   1 high_final_rufus: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 home_circuit: well formed, its plane list:50 there  (builds/cessna172r_2026-12-26.json)
+  ok   1 rufus_cabin: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 rufus_cabin_trees: well formed, its plane list:7 there  (builds/rufus_2026-10-18_certified.json)
+  ok   1 strip_jumbo: well formed, its plane list:2 there  (builds/jodel_2026-09-20_corrected.json)
+  ok   2 a bad scenario is refused, each fault said  (trees: a list of [x, z, r, h]; step 3 (taxi to the hold): until.phse unknown; step 4 (take-off): a step that waits needs its capS; step 8 (a leg nowhere): a leg needs its to; step 9 (a lift of nothing): a lift needs its by (metres))
+  ok   3 the capped taxi fails its own step with the WHY  (taxi to the hold: the cap: 5 s passed with phase TAXI, wants HOLD|LINEUP|ROLL | phase TAXI, following the taxi route to the hold)
+  ok   3 no step after it ran, the log ends on it  (3 step lines, end {"step":2,"name":"taxi to the hold","what":"the cap: 5 s passed with phase TAXI, wants HOLD|LINEUP|ROLL"})
+  ok   4 board  (t 0 > 0 s )
+  ok   4 start-up  (t 0 > 0 s )
+  ok   4 taxi to the hold  (t 0 > 152.5 s TAXI>STOP>HOLD)
+  ok   4 take-off  (t 152.5 > 187.6 s HOLD>ROLL>LIFTOFF)
+  ok   4 climb to 150 m  (t 187.6 > 222 s LIFTOFF>CLIMB)
+  ok   4 the circuit to the final  (t 222 > 455.3 s CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL)
+  ok   4 land and stop on HOME  (t 455.3 > 542.7 s FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   4 the home circuit flew every step, stopped on HOME  (542.7 s flown, 274 s wall)
+  ok   5 the JSONL parses, a run line first, an ok end line last  (551 lines)
+  ok   5 a step line per step, each flown one with its solver ms  (board; start-up; taxi to the hold p50 14.44/p99 28.43; take-off p50 14.38/p99 21.48; climb to 150 m p50 4.61/p99 7.69; the circuit to the final p50 3.66/p99 5.1; land and stop on HOME p50 4.89/p99 15.9)
+  ok   5 the landing step flight figures: least air speed, most sink, the touch  ({"iasMin":24.1,"sinkMax":-3.1,"hMax":158.4,"hMin":35.6,"touch":{"t":516.5,"sink":-1.13,"Va":23.5,"pitch":4,"ph":"FLARE"}})
+  ok   5 a sample a second, each with its phase, height and speed  (542 samples for 542.7 s)
+every check passed
+GATE FLIGHTSCRIPT: PASS
+[run_gates] 3/12 jobs done · running WINGFLEX 235 s, SEAPLANE 22 s
+[run_gates] 4/12 jobs done · running SEAPLANE 52 s, ENGCONFIG 7 s
+[run_gates] 4/12 jobs done · running SEAPLANE 82 s, ENGCONFIG 37 s
+[run_gates] 4/12 jobs done · running SEAPLANE 112 s, ENGCONFIG 67 s
+[run_gates] 5/12 jobs done · running ENGCONFIG 97 s, TAILSKIN 26 s
+[run_gates] 5/12 jobs done · running ENGCONFIG 127 s, TAILSKIN 56 s
+[run_gates] 5/12 jobs done · running ENGCONFIG 157 s, TAILSKIN 86 s
+[run_gates] 6/12 jobs done · running TAILSKIN 116 s, BUGBATCH 29 s
+[run_gates] 6/12 jobs done · running TAILSKIN 146 s, BUGBATCH 59 s
+[run_gates] 9/12 jobs done · running CABINLAMP 22 s, FLOATKIT 21 s
+[run_gates] 9/12 jobs done · running CABINLAMP 52 s, FLOATKIT 51 s
+[run_gates] 10/12 jobs done · running FLOATKIT 81 s
+[run_gates] 11/12 jobs done · running MONOWHEEL 9 s
+[run_gates] 11/12 jobs done · running MONOWHEEL 39 s
+[run_gates] 11/12 jobs done · running MONOWHEEL 69 s
+[run_gates] 11/12 jobs done · running MONOWHEEL 100 s
+[run_gates] 11/12 jobs done · running MONOWHEEL 130 s
+[run_gates] 11/12 jobs done · running MONOWHEEL 160 s
+[run_gates] 11/12 jobs done · running MONOWHEEL 190 s
+[run_gates] 11/12 jobs done · running MONOWHEEL 220 s
+=== MONOWHEEL ===
+A. THE SPEC
+  ok   A mono kept on a taildragger and a tricycle (true, true), gone on floats and when false
+  ok   A a monowheel keeps its retraction (one kit, WS-558) and drops the trailing link (retract true, oleo)
+  ok   A the tip skid clamps (0.5 -> 0.3, 0.001 -> 0.02) and goes when 0 or not a number
+  ok   A the default (two wheels, no skid) carries neither key: two mains, no skids
+B. THE FRAME
+  ok   B one axle node on the centreline (AXLEC z 0), refs.mains [106], no degenerate member
+  ok   B one wheel billed: the gear 9.6 kg / 5594 (the pair's 16.7 kg / 6759)
+  ok   B two skid shoes, mirrored (1.17,0.822,-6.365)
+  ok   B the shoe at genTipSkidZ's station (6.365 m, 6.365)
+  ok   B the drawn hoop's underside on the shoe's contact (worst 0.4 mm < 5)
+C. THE CERT AND THE DRAG
+  ok   C the ground loads on one main: gSideR gSideL gBrake gTailObs gTailSideR gTailSideL
+  ok   C a monowheel's gear drag counts one wheel (0.0580 m2, the pair's 0.1044)
+D. THE MOTOR GLIDER ON ONE WHEEL AND A TAIL SKID
+  ok   D parked: the wheel, the tail skid and one wingtip skid on the ground (AXLEC TW SK)
+  ok   D the take-off roll: 25.05 m/s in 6.55 s, the heading 8.62 deg (< 15), no crash
+  ok   D HOME's circuit on the autopilot: HOLD@0 ROLL@2 LIFTOFF@8 CLIMB@12 CROSSWIND@28 DOWNWIND@55 BASE@199 FINAL@227 FLARE@346 ROLLOUT@351 STOPPED@386, the touchdown 0.43 m/s
+E. THE NOSE SKID
+  ok   E the tile's Monowheel: a tricycle on one wheel, the nose unit ahead flying the skid's law (twMode 4)
+  ok   E parked on the wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+G. THE FAIRED SKID IS THE BODY GROWN DOWN
+  ok   G one fairing, from the skin (-0.372 m, the keel -0.417) down to just above the shoe's sole (-0.634, the sole -0.649) - no spat
+H. THE BICYCLE WHEEL
+  ok   H the main weighs the bicycle wheel's law: 3.74 kg (the aircraft wheel's 6.31; 16" 1.30 kg)
+  ok   H narrower and cheaper: gear drag 0.0482 m2 (0.0580), gear 4964 (5594)
+  ok   H drawn narrow: the wheel 120 mm across (a 0.20 m wheel)
+I. THE SUNK WHEEL
+  ok   I the mains sunk half (gear.sink 0.5), a square cut through the skin (4 corners), no well (0 well faces)
+  ok   I the drag counts what stands out (0.0177 m2, unsunk 0.0551)
+  ok   I parked on the sunk wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+F. THE EDITOR
+  ok   F the Undercarriage tile reads 'mono' on a centreline main (mono)
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(235 s)
+GATE MONOWHEEL: PASS
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":1472,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":809.9,"maxSkiSinkCm":19.5,"maxSoftZcm":19.5,"skiPos":[1,1],"landing":{"run":81,"sink":-1.64,"V":21.8,"offCentre":0,"pastAim":18,"k":1,"three":true,"onStrip":true,"tdIn":31,"stopLeft":99},"stopLeft":36,"wallS":468}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":1472,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":72.3,"maxSkiSinkCm":19.2,"maxSoftZcm":19.2,"skiPos":[0.98],"roll":60,"vLiftoff":22.7,"tRoll":35,"holdSlide":9.7,"to15m":260,"stripLeftAtLiftoff":120,"wallS":125}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1472,"fuelL":144,"persona":"expert","firstYield":{"t":812.33,"ph":"ROLLOUT","V":5.03,"tail":{"s":198.2,"off":1.4,"clr":0.18,"ground":1055.1},"cg":{"s":204.6,"off":2.4},"reason":null},"damage":{"yields":8825,"breaks":11,"over":true,"reason":"broke up: the fuselage parted (TPB off the core)"},"phase":"ROLLOUT","t":821.4,"maxSkiSinkCm":1.5,"maxSoftZcm":1.5,"skiPos":[1],"landing":null,"stopLeft":null,"wallS":460}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":1472,"fuelL":144,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":150,"maxSkiSinkCm":0.7,"maxSoftZcm":0.7,"skiPos":[0.98],"roll":51,"vLiftoff":28,"tRoll":111.9,"holdSlide":25.5,"to15m":217,"stripLeftAtLiftoff":128,"wallS":222}
+  ok   POWDER, LANDING uphill: the skis down at the touchdown (1,1), 31 m in at 21.8 m/s, run 81 m, stopped with 36 m left, no damage
+  ok   ...the skis in powder: a 19.5 cm rut (the fresh top's decimetres, not the layer's bottom)
+  ok   POWDER, TAKE-OFF downhill: off in 60 m (120 m of the strip left), 15 m over the lift-off point at 260 m, no damage
+  ok   PACKED, TAKE-OFF: off in 51 m (128 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 8825 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+(exit code 1)
+=== CABINFOLD ===
+GATE CABINFOLD
+  ok   app.js: the fold code found (SHADOW_FOLD .. shadowFoldBuild)
+  ok   1 as many folds as with the dial off  (1 / 1)
+  ok   1 the fold is master's: the same casters, vertices, indices  (dial1,dial2,seatL,seatR,skin,wheel,wing 552 / 552)
+  ok   1 the live cabin's casters last (the seats, the panel's dials under its group)  (skin,wing,wheel,seatL,seatR,dial1,dial2)
+  ok   2 one prefix mesh for the fold, hidden at the build, on the aeroplane
+  ok   2 its buffers, index, skeleton and material the fold's own (nothing new to send)
+  ok   2 its drawRange exactly the outside casters' indices  (192 = 192 = 192 of 552)
+  ok   3 ?cabinfold=0: no prefix mesh, as before
+  ok   3 window.FLYDIY_CABIN_FOLD = 0: the same
+  ok   3 no CABIN-FAR cabin: none
+  ok   4 rollOutStand makes CABIN-FAR's cabin right before the fold (dial on, a fold to make)
+  ok   4 cabinFar(): the fold with the whole cabin, the prefix when simple, right after CABIN-FAR decides
+GATE CABINFOLD: PASS
+=== TAILSKIN ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Chinook (chinook_modified_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Stearman-alike (stearman_2026-10.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Camel-alike (camel_2026-10.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   DC-3 (dc3_2026-10.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Super Petrel LS (superpetrel_V4_2.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   Carbon Cub SS (carbon_cub_ss.json): 4 tail skin(s) finSkin:fabricAlu finRud:fabricAlu stabSkin:fabricAlu stabElev:fabricAlu
+  ok   Cessna 172 (cessna172r_2026-12-26.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Electric trainer (electric_trainer.json): 5 tail skin(s) finSkin:glass finRud:glass finVentral:glass stabSkin:glass stabElev:glass
+  ok   Rufus (rufus_2026-10-18_certified.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Client Cub (cub_2026-09-20.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   STOL Cub (stol_cub_showcase.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   ugly bi (ugly_bi.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   mosquito (mosquito.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 4 tail skin(s) finSkin:carbon finRud:carbon stabSkin:carbon stabElev:carbon
+  ok   twinBoomFail (flydiy-build (4).json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   B-ITES (B-ITES.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 5 tail skin(s) finSkin:steel finRud:steel finVentral:steel stabSkin:steel stabElev:steel
+  ok   Skymaster (skymaster_2026-12-21.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 4 tail skin(s) finSkin:dtube finRud:dtube stabSkin:dtube stabElev:dtube
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   LS4-alike (ls4_2026-11.json): 4 tail skin(s) finSkin:glass finRud:glass stabSkin:glass stabElev:glass
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Lazair (lazair_2026-12-04.json): 2 tail skin(s) stabSkin:aluFabric stabElev:aluFabric
+  ok   Mini-Max (minimax_2026-12-04.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 4 tail skin(s) finSkin:aluFabric finRud:aluFabric stabSkin:aluFabric stabElev:aluFabric
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Risen (risen_2026-12-04.json): 2 tail skin(s) stabSkin:carbon stabElev:carbon
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Dart 20 (blue_plane_2026-12-20.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   Dart 40 (blue_plane_4_2026-12-20.json): 5 tail skin(s) finSkin:alloy finRud:alloy finVentral:alloy stabSkin:alloy stabElev:alloy
+  ok   The Bee (the_bee_2026-12-21.json): 4 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric stabElev:fabric
+  ok   Baron (baron_2026-12-20.json): 4 tail skin(s) finSkin:steel finRud:steel stabSkin:steel stabElev:steel
+  ok   Twin Otter v2 (twin_otter_v2_2026-12-24.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   Beaver C-IYUK (beaver_c-iyuk_2026-12-10.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  ok   race Jojo (race_jojo_2026-12-24.json): 3 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric
+  MEMBER: 44 cards, 180 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+=== CABINLAMP ===
+cub        flood:roof@cloth pax:roof@cloth
+jodel      flood:roof@plywood pax:roof@plywood
+metal      flood:roof@headliner pax:roof@headliner pax:roof@headliner pax:roof@headliner
+floats     flood:bulkhead@bulkhead pax:bulkhead@bulkhead pax:roof@toele pax:roof@toele
+twinFloats flood:roof@cloth
+rufus      flood:roof@cloth
+bubble     flood:bulkhead@bulkhead
+skylight   flood:bulkhead@bulkhead pax:bulkhead@bulkhead pax:roof@toele pax:roof@toele
+twin2      flood:roof@toele pax:roof@toele pax:roof@toele pax:roof@toele
+twin2con   flood:console@headliner pax:console@headliner pax:roof@headliner pax:roof@headliner
+GATE CABINLAMP: PASS
+=== POSETOL ===
+PASS 4 ?posetol=0 / FLYDIY_POSE_TOL = 0: the floor everywhere, no link-only frame, every rig written (a future replay sets FLYDIY_POSE_TOL = 0)
+  PASS 2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit's included)
+  PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1
+  (game page live: true)
+  (reference page live: true)
+  (frames 910; the game page kept 244 frames and 574 rigs; damage moved on 2 frames; structural {"damaged":true,"broken":39})
+  (taxi: 144 frames, largest gap 5.175 mm / 0.154 px past the floors; forced 0 (largest 0.000 mm); why {"eye":144}; negative 0 over, 0.00 px)
+  (cockpit: 60 frames, largest gap 1.221 mm / 0.038 px past the floors; forced 0 (largest 0.000 mm); why {"cockpit":60}; negative 0 over, 0.00 px)
+  (back to orbit: 96 frames, largest gap 2.297 mm / 0.035 px past the floors; forced 1 (largest 0.000 mm); why {"inside":1,"eye":94,"net":1}; negative 0 over, 0.00 px)
+  (pause: 60 frames, largest gap 1.406 mm / 0.016 px past the floors; forced 30 (largest 0.273 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (photo: 60 frames, largest gap 1.289 mm / 0.014 px past the floors; forced 30 (largest 0.049 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (hard landing: 310 frames, largest gap 4.019 mm / 0.037 px past the floors; forced 246 (largest 0.000 mm); why {"net":1,"eye":64,"not asked":244,"dmg":1}; negative 0 over, 0.00 px)
+  (negative: 180 frames, largest gap 35.403 mm / 1.139 px past the floors; forced 2 (largest 0.000 mm); why {"eye":178,"net":2}; negative 877 over, 1.14 px)
+  PASS   the pages fly the same: their nodes agree to the bit every frame  [largest node gap 0]
+  PASS SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 244 frames, 574 rigs]
+  PASS 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [144 frames, 0.154 px]
+  PASS 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [60 frames, 0.038 px]
+  PASS 1 back to orbit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [96 frames, 0.035 px]
+  PASS 1 hard landing: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [310 frames, 0.037 px]
+  PASS 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)  [0.211 px]
+  PASS 2 the hard landing breaks the gear and moves the damage state; those frames are forced (why dmg)  [dmg frames 2, broken 39]
+  PASS 2/3 every forced frame (dmg, held, net) within the two floors of the exact pose  [0 mesh-frames over]
+  PASS 3 pause: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 3 photo: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 4 ?posetol=0: no link-only frame, no rig kept  [link-only 0, rigs kept 0]
+  PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]
+  PASS   no new page errors  [0 vs 0]
+GATE POSETOL: PASS
+=== BUGBATCH ===
+WS-008 the open pit's dash
+  ok   WS-008: tigermoth_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: tigermoth_2026-10: the panel stands at the rear (the pilot's) pit's fore coaming, behind it - dash z 1.15..1.33, fore arcs at 1.31 / 2.45
+  ok   WS-008: stearman_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: stearman_2026-10: the panel stands at the rear (the pilot's) pit's fore coaming, behind it - dash z 0.97..1.18, fore arcs at 1.16 / 2.45
+  ok   WS-008: camel_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: camel_2026-10: the panel stands at the pit's fore coaming, behind it - dash z 2.29..2.47, fore arcs at 2.45
+  ok   WS-008: roadster_2026-11 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: roadster_2026-11: the panel stands at the pit's fore coaming, behind it - dash z 2.31..2.47, fore arcs at 2.45
+WS-009 the open pit's front section answers the reference section
+  ok   WS-009: tigermoth_2026-10: every set frame row keeps its deviation as the reference section moves (12 set)
+  ok   WS-009: tigermoth_2026-10: the body's bottom answers the keel row
+  ok   WS-009: tigermoth_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: stearman_2026-10: every set frame row keeps its deviation as the reference section moves (4 set)
+  ok   WS-009: stearman_2026-10: the body's bottom answers the keel row
+  ok   WS-009: stearman_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: camel_2026-10: every set frame row keeps its deviation as the reference section moves (9 set)
+  ok   WS-009: camel_2026-10: the body's bottom answers the keel row
+  ok   WS-009: camel_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: roadster_2026-11: every set frame row keeps its deviation as the reference section moves (12 set)
+  ok   WS-009: roadster_2026-11: the body's bottom answers the keel row
+  ok   WS-009: roadster_2026-11: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: minimax_2026-12-04: every set frame row keeps its deviation as the reference section moves (0 set)
+  ok   WS-009: minimax_2026-12-04: the body's bottom answers the keel row
+  ok   WS-009: minimax_2026-12-04: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+WS-058 a cabin tank saved as a strut pod
+  ok   WS-058: the probe read both tanks
+  ok   WS-058: off the strut the tank is billed as the box it draws (litres = a box tank of its drawn size) - saved 0.74 x 0.28 x 0.58 ogive: form box, 55 L drawn 0.280 x 0.280 x 0.740 m; a 0.74 x 0.28 x 0.28 box: 55 L drawn 0.280 x 0.280 x 0.740
+  ok   WS-058: the height row raised, the tank draws taller and its litres follow - height -> 0.40: drawn 0.280 -> 0.400 m, 55 -> 78 L
+WS-047 the half-width readout
+  ok   WS-047: the shared readout exists (CAGE2.cageLenReadout)
+  ok   WS-047: a half-width row reads the whole width - half width 0.35 at 0.745 -> "≈ 0.52 m wide"
+  ok   WS-047: a frame's half-width row too - "≈ 0.60 m wide"
+  ok   WS-047: any other length row reads as before - "≈ 0.26 m", "≈ 1.20 m"
+  ok   WS-047: every half-width slider is caught by the rule - 27 half rows
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+WS-489 the shared opening rows show for every bay
+  ok   WS-489: the page carries the 7 shared opening rows - openCut openFore openAft openRim openScreen openScreenH openScreenRake
+  ok   WS-489: four bays, bay 4 alone open: every shared opening row shows - 7 of 7 show
+  ok   WS-489: bay 4's switch without a 4th bay opens nothing: the rows stay hidden - 0 show
+  ok   WS-489: the cockpit alone open: every shared row shows, as before - 7 of 7
+WS-006 the round body's front section is a part of its own
+  ok   WS-006: a part owns the 'front' zone and claims the round body's front rows (the Nose does not) - front "Front section": 6 of 6 rows; the Nose keeps 0
+  ok   WS-006: tigermoth_2026-10: every Front section row reads a number
+  ok   WS-006: tigermoth_2026-10: a click on the forward decking selects the Front section - the decking at z 2.88 answers front (zones front cabin pax taper boom tail)
+  ok   WS-006: stearman_2026-10: every Front section row reads a number
+  ok   WS-006: stearman_2026-10: a click on the forward decking selects the Front section - the decking at z 3.18 answers front (zones front cabin pax taper boom tail)
+  ok   WS-006: camel_2026-10: every Front section row reads a number
+  ok   WS-006: camel_2026-10: a click on the forward decking selects the Front section - the decking at z 2.84 answers front (zones front cabin pax boom tail)
+  ok   WS-006: roadster_2026-11: every Front section row reads a number
+  ok   WS-006: roadster_2026-11: a click on the forward decking selects the Front section - the decking at z 2.88 answers front (zones front cabin pax tail)
+  ok   WS-006: minimax_2026-12-04: every Front section row reads a number
+  ok   WS-006: minimax_2026-12-04: a click on the forward decking selects the Front section - the decking at z 2.71 answers front (zones front cabin pax boom tail)
+WS-035 more windscreen choices for the open pits
+  ok   WS-035: the page carries the screen width and top rounding rows - openScreenW yes, openScreenRound yes
+  ok   WS-035: tigermoth_2026-10: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.331 -> 0.133 (x0.40)
+  ok   WS-035: tigermoth_2026-10: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.119 -> 0.270
+  ok   WS-035: stearman_2026-10: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.474 -> 0.189 (x0.40)
+  ok   WS-035: stearman_2026-10: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.122 -> 0.273
+  ok   WS-035: camel_2026-10: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.382 -> 0.153 (x0.40)
+  ok   WS-035: camel_2026-10: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.184 -> 0.336
+  ok   WS-035: roadster_2026-11: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.334 -> 0.134 (x0.40)
+  ok   WS-035: roadster_2026-11: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.112 -> 0.263
+  ok   WS-035: minimax_2026-12-04: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.352 -> 0.141 (x0.40)
+  ok   WS-035: minimax_2026-12-04: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.007 -> 0.237
+WS-519 a following scoop's depth into the fuselage
+  ok   WS-519: following, the depth row shows and the distance row (which moves nothing there) does not - depth true, distance false
+  ok   WS-519: not following, the distance row as it was and no depth row - distance true, depth false
+  ok   WS-519: the depth row reads the third while the key is absent - absent 0.3333333333333333
+  ok   WS-519: cessna172r_2026-11-08: absent draws the scoop it drew, and a third set draws the same - absent = deleted true, third 0.0e+0 m
+  ok   WS-519: cessna172r_2026-11-08: deeper moves the scoop into the body, shallower out of it - mean y -0.2429, depth 1 +0.0148, depth 0 -0.0091 m
+  ok   WS-519: cessna172r_2026-11-08: not following, the depth moves nothing - same bytes
+  ok   WS-519: carbon_cub_ss: absent draws the scoop it drew, and a third set draws the same - absent = deleted true, third 0.0e+0 m
+  ok   WS-519: carbon_cub_ss: deeper moves the scoop into the body, shallower out of it - mean y -0.2876, depth 1 +0.0315, depth 0 -0.0193 m
+  ok   WS-519: carbon_cub_ss: not following, the depth moves nothing - same bytes
+GATE BUGBATCH: PASS
+=== FLOATKIT ===
+CLASS
+  ok     'climb' is master's fm 0.530 (G3443 reverted)
+  ok     'seaplane' is its own class, fm 0.630 (FM 0.50)
+  ok     'auto' never picks 'seaplane' (GEN_PROP_AUTO_ORDER: 'climb', 'standard', 'cruise')
+  ok     GEN_SEAPLANE_PROPS['Wipline 2350'] = McCauley 1A200/WFA8243 (82 x 43 in)
+KIT
+  ok     the float layer publishes its kit and its card (CAGE_FLOAT_KIT / _CARD)
+  ok     the first look records and fires nothing
+  ok     floats on, no catalogue model: its own propeller, the pitch seaplane (pitch, D 1.905, seaplane)
+  ok     the old pitch and the old height kept (standard, 0.55 m)
+  ok     the 1450 (no certified propeller listed): its own propeller, still the seaplane pitch
+  ok     the 2350: the McCauley fitted (D 2.083, 2 blades, material 2, pitch seaplane)
+  ok     the old propeller kept in the cage (1.905 m, 2, alu, standard)
+  ok     a builder's change after the fit is not fought
+  ok     a model with no row after one with: the old propeller back exactly, the pitch seaplane (D 1.905, pitch seaplane)
+  ok     a model change arms the height fit
+  ok     the floats off: the old propeller back (D 1.905, pitch standard)
+  ok     ...and the height (0.55 m)
+  ok     a 1.91 m wooden propeller pitched 'auto': seaplane on the floats, 'auto' off them
+  ok     a 1.91 m wooden propeller pitched 'climb': seaplane on the floats, 'climb' off them
+  ok     a 1.91 m wooden propeller pitched 'standard': seaplane on the floats, 'standard' off them
+  ok     a 1.91 m wooden propeller pitched 'cruise': seaplane on the floats, 'cruise' off them
+  ok     A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller
+  ok     ...a saved 1450 floatplane with a land pitch too: no row written, no height fit armed
+ROWS
+  ok     Wipline 2350: McCauley 1A200/WFA8243 (82 x 43 in) - Cessna 172 / 172R / 172S on Wipline 2350 (Wipaire STC)
+  ok     Wipline 2100: McCauley 1A200/DFA8243 (82 x 43 in) - Cessna 172I-N / 172P on Wipline 2100 (Wipaire's 172 page)
+  ok     EDO 1320: McCauley 1A90CF / 1B90CM (74 in) - Piper J3C-65S on Edo 60-1320 (FAA TCDS A-691, propeller item 2)
+  ok     their sources are written beside them
+  note   no certified propeller found, the pitch alone: Wipline 1450, Wipline 3000, Wipline 3450, Wipline 3730, Wipline 3900, Wipline 4000, Wipline 6000, Wipline 6100, Wipline 7000, Wipline 8000, Wipline 8750, Wipline 10000, Wipline 13000, EDO 1650, EDO 2000, EDO 2440, EDO 2870, EDO 4580, EDO 7170, EDO 78-28000
+CARD
+  ok     the card names the propeller and the one it replaces
+  ok     the ventral fin, the water rudders, the weight (+138 kg) and the gross (1,157 kg)
+  ok     OK and undo, shown
+  ok     undo puts the floats off and rebuilds
+  ok     a model with no row: the card says the pitch changed, from what, and why
+  ok     ...and the height, from and to
+HEIGHT
+  ok     the clearance is the design check's own (0.3 m)
+  ok     a disc short of it: the keel goes down to it (0.55 -> 1.00)
+  ok     a disc already clear: not moved (never raised)
+  ok     the bake reads the engine panel's list (77 engines, the Cub's O-200 is no. 1)
+  ok     the page loads the engine list before the float kit (build.js)
+  ok     the new aeroplane's fit reads the same clearance
+  ok     the chooser's Cub on floats: its disc -0.14 m over the water as baked, 0.31 m as born (keel 1 m)
+  ok     ...with the seaplane pitch, its land pitch kept (seaplane)
+  ok     ...and the Cub on wheels is born without them
+  ok     the editor's reading of the disc over the water agrees with the design check's (-0.142 / -0.142 m)
+  ok     and lowers the same Cub to the same height (1 m; the birth 1)
+AMPH
+  ok     the float layer publishes its amphibian table (CAGE_FLOAT_AMPH)
+  ok     every catalogue model says what it is sold as (23 models)
+  ok     a Wipline sold both ways keeps the player's straight / amphibian choice, on Wipline's wheels (0->0, 1->1, EDO style->1)
+  ok     the EDO 2000 (straight floats only) takes the wheels off
+  ok     the 7000 and the 10000 (amphibian only) put Wipline's wheels on
+  ok     the EDO 78 (the XC-47C's) puts the EDO-style wheels on
+  ok     the amphibian row folds its options (optHide)
+  ok     the row offers what the maker sold: Wipline 2350 ..x, EDO 2440 .xx, Wipline 7000 x.x, custom ... (x = folded)
+  ok     a card saved with EDO-style wheels on a Wipline still shows its own value (...)
+SAVED
+  ok     pa18_floats_2026-10-23.json opened: [1.91,"standard",2,1,0,1.91]
+  ok     client_cub_floats_2026-11-13.json opened: [1.91,"seaplane",2,1,0,1.91]
+  ok     cessnaFloatsWOrks.json opened: [2.06,"standard",2,1.08,0,2.06]
+  ok     Twin_busher_floats_4b.json opened: [1.91,"climb",3,0.87,0,1.91]
+  ok     pc6_floats_2026-11-13.json opened: [2.54,"climb",3,1.75,0,2.54]
+FLOWN
+  ok     joined as the game loads it: prop D 2.083, 2 blades, alu, seaplane
+  ok     the 82 x 43 pulls 3081 N standing (FM 0.50 on 118 kW: ~3,075)
+  ok     the land 172 flies its own propeller: 1.905 m, standard, 2198 N
+
+FLOATKIT: 60/60 ok
+GATE FLOATKIT: PASS
+=== SEAPLANE ===
+CIRCUIT (calm, the pilot, SEA -> SEA)
+   lift-off 8.9 s; touch 306.2 s at (0, 1446), water 33.5 m deep; stopped 354.8 s; max |x| on the water 0.5 m; phases: ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+PASS the circuit stays finite
+PASS off the water inside 25 s (8.9)
+PASS the touch is on the lane's deep water (33.5 m, 0 m off the centreline)
+PASS rolled out to STOPPED (354.8 s)
+PASS never more than 0.5 m off the centreline on the water (bound 30)
+
+CROSSWIND TAKE-OFF (5.0 m/s across the lane = 0.35 V_SO; FAR 23.233 asks 0.2)
+   lift-off 10.0 s (airborne = dry 2 s; 1 skip before it); the run: max |x| 0.7 m, max heading swing 13.7 deg from the roll's -0; phases: ROLL LIFTOFF CLIMB
+PASS off the water inside 25 s (10.0)
+PASS the pilot reaches CLIMB (G1882: ROLL LIFTOFF CLIMB)
+PASS 1 skip before the aeroplane is away (bound 2)
+PASS the run holds the lane: 0.7 m off (bound 30)
+PASS the heading swings 13.7 deg at most (bound 30)
+
+TAXI (5 m/s across, throttle held at idle, 60 s)
+   max |hdg| 6.8 deg, max |x| 1.1 m
+PASS the water rudder holds the heading within 6.8 deg (bound 20)
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+=== WINGFLEX ===
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  Jodel                          cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.38 % (band <= 2) | linearity 1.81
+  metal Cessna                   braced     semi 5.50 m | park-jig -0.12 % | 1 g-park 5.1 cm = 0.93 % (band <= 1) | linearity 1.86
+  Cessna floats                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 3.1 cm = 0.57 % (band <= 1) | linearity 1.84 | CG 0.8 cm ahead of the front spar: rear spar 20 %
+  twin floatplane                braced     semi 5.90 m | park-jig -0.08 % | 1 g-park 1.6 cm = 0.27 % (band <= 1) | linearity 1.68
+  Super Petrel                   braced     semi 4.58 m | park-jig -0.31 % | 1 g-park 8.3 cm = 1.80 % (band <= 1) | linearity 1.82
+  arch cub                       braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  arch pietenpol                 braced     semi 4.40 m | park-jig -0.08 % | 1 g-park 1.3 cm = 0.30 % (band <= 1) | linearity 1.70
+  arch tigermoth                 braced     semi 4.47 m | park-jig -0.01 % | 1 g-park 1.1 cm = 0.25 % (band <= 1) | linearity 2.32
+  arch stearman                  braced     semi 4.90 m | park-jig -0.03 % | 1 g-park 0.9 cm = 0.19 % (band <= 1) | linearity 1.83
+  arch camel                     braced     semi 4.26 m | park-jig 0.00 % | 1 g-park 1.1 cm = 0.26 % (band <= 1) | linearity 2.24
+  arch pittsAlike                braced     semi 3.25 m | park-jig -0.04 % | 1 g-park 1.1 cm = 0.35 % (band <= 1) | linearity 2.04
+  arch sesqui                    braced     semi 5.00 m | park-jig -0.06 % | 1 g-park 2.5 cm = 0.49 % (band <= 1) | linearity 1.87
+  arch jodel                     cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.37 % (band <= 2) | linearity 1.80
+  arch c172                      braced     semi 5.50 m | park-jig -0.16 % | 1 g-park 4.5 cm = 0.82 % (band <= 1) | linearity 1.79
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch caravan                   braced     semi 7.00 m | park-jig -0.04 % | 1 g-park 4.0 cm = 0.57 % (band <= 1) | linearity 1.87
+  arch rv                        cantilever semi 4.90 m | park-jig -0.15 % | 1 g-park 6.0 cm = 1.23 % (band <= 2) | linearity 1.86
+  arch savannah                  braced     semi 4.60 m | park-jig -0.09 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.72
+  arch ul1                       braced     semi 4.70 m | park-jig -0.08 % | 1 g-park 1.4 cm = 0.30 % (band <= 1) | linearity 1.72
+  arch floatplane                braced     semi 5.90 m | park-jig -0.19 % | 1 g-park 2.8 cm = 0.47 % (band <= 1) | linearity 1.60
+  arch pusherPod                 braced     semi 4.60 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.80
+  arch motorglider               cantilever semi 6.50 m | park-jig -0.45 % | 1 g-park 18.2 cm = 2.80 % (band <= 2) | linearity 1.82 | CG 11.3 cm ahead of the front spar: rear spar 20 %
+  arch radial                    cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.84
+  arch etrainer                  cantilever semi 4.50 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.32 % (band <= 2) | linearity 1.86 | CG 17.9 cm ahead of the front spar: rear spar 20 %
+  arch ttail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.2 cm = 1.30 % (band <= 2) | linearity 1.85
+  arch vtail                     cantilever semi 5.50 m | park-jig -0.19 % | 1 g-park 7.1 cm = 1.28 % (band <= 2) | linearity 1.84
+  arch mw5                       braced     semi 4.70 m | park-jig -0.13 % | 1 g-park 2.1 cm = 0.46 % (band <= 1) | linearity 1.73
+  arch archaeopteryx             cantilever semi 6.50 m | park-jig -31.45 % | 1 g-park 292.6 cm = 45.01 % (band <= 2) | linearity 2.18
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.0 cm = 6.00 % (band <= 6) | linearity 1.85 | CG 29.5 cm ahead of the front spar: rear spar 20 %
+  arch da62                      cantilever semi 7.00 m | park-jig -0.65 % | 1 g-park 15.0 cm = 2.14 % (band <= 2) | linearity 2.01
+  arch twinBush                  braced     semi 8.00 m | park-jig -0.32 % | 1 g-park 5.7 cm = 0.71 % (band <= 1) | linearity 1.55
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.51 % (band <= 1) | linearity 1.85 | CG 0.7 cm ahead of the front spar: rear spar 20 %
+  arch p38                       cantilever semi 5.50 m | park-jig -0.43 % | 1 g-park 7.5 cm = 1.36 % (band <= 2) | linearity 1.68
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 1.87 | CG 4.5 cm ahead of the front spar: rear spar 20 %
+  arch trimotor                  braced     semi 5.50 m | park-jig -0.36 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.73
+  arch fourEngine                braced     semi 5.50 m | park-jig -0.59 % | 1 g-park 7.3 cm = 1.33 % (band <= 1) | linearity 1.56
+  arch beaver                    braced     semi 7.30 m | park-jig -0.07 % | 1 g-park 4.4 cm = 0.60 % (band <= 1) | linearity 1.85 | CG 14.3 cm ahead of the front spar: rear spar 20 %
+  stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.2 mm)  [baseline 0.004]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  KNOWN arch motorglider: 1 g - park 2.80 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 64.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.00 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: 1 g - park 2.14 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.55 in [1.6, 2.3]  [baseline 1.542]
+  KNOWN arch trimotor: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (3): arch ls4|lin; arch da62|settled; arch fourEngine|settled - run --rebase to drop them
+  39 wings measured, 16 findings: 15 known, 1 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar
+  223.3 kg on the nose node (ENGL): the CG from x 1.090 to 0.797, the front spar's foremost station 0.847
+  T-RUEX, offset CG, no floor    braced     semi 5.50 m | park-jig -0.22 % | 1 g-park 6.1 cm = 1.12 % (band <= 1) | linearity 1.79 | CG 9.4 cm ahead of the front spar: rear spar 0 %
+  T-RUEX, offset CG              braced     semi 5.50 m | park-jig -0.22 % | 1 g-park 6.1 cm = 1.12 % (band <= 1) | linearity 1.79 | CG 9.4 cm ahead of the front spar: rear spar 20 %
+  ok   SELFTEST: the offset CG is red on the split without the floor and holds with it (linearity 1.79 without, 1.79 with)
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX: FAIL (1)
+(exit code 1)
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+185 kg for 1 x 121.6 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.214, flyable circuit true (mass 747 kg, Vs 22.3 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.93 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 38.4 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  ok    quad      level, every engine: beta 0.14 deg, roll 1.06 deg, r 0.32 deg/s, -0.6 m in 10 s at 40.3 m/s
+  ok    CONTROL twin      cut  0: beta 8.26 deg, r 9.76 deg/s, roll 9.5, hdg 5.58 deg, alt -4.9 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.09 deg, alt -6.9 m, rudder 0.004, thrust [-238 1261] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.06 deg, r 0.16 deg/s, roll 0.5, hdg 0.05 deg, alt -6.2 m, rudder 0.004, thrust [1270 -236] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 9.03 deg, r 15.28 deg/s, roll 23.4, hdg -48.16 deg, alt -26.0 m, rudder 0.119, thrust [-92] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.31 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (9.03 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.93 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  ok    quad      cut  0: beta 4.37 deg, r 4.66 deg/s, roll 5.6, hdg -0.97 deg, alt -2.1 m, rudder 0.185, thrust [-263 469 469 469] N - an inner engine out flies
+  ok    quad      cut  2: beta 8.25 deg, r 8.84 deg/s, roll 10.1, hdg 3.12 deg, alt -2.6 m, rudder 0.220, thrust [484 484 -263 484] N - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (19050 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (13389 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (14993 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 48.6 m/s over one disc's 33.5; the nose off: the pusher's own 36.3
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  ok    pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  ok    trimotor  tri, 3 x rotax912_warp, 814 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.236 as drawn, 0.149 at the worst corner)
+  ok    four      quad, 4 x rotax912_warp, 925 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.222 as drawn, 0.149 at the worst corner)
+  ok    the cards: pushpull: the saved file is the bake; trimotor: the saved file is the bake; four: the saved file is the bake
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.12 deg/s, roll 0.4, hdg -0.09 deg, alt -6.3 m, rudder 0.004, thrust [1322 -242] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.67 deg, r 0.79 deg/s, roll 0.4, hdg -0.11 deg, alt -5.7 m, rudder 0.034, thrust [-265 566 566] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.08 deg, r 7.14 deg/s, roll 9.3, hdg 1.53 deg, alt -3.0 m, rudder 0.225, thrust [463 463 -302 463] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+GATE ENGCONFIG: PASS
+
+──────── summary ────────
+FLIGHTSCRIPT PASS   294.4 s
+MONOWHEEL PASS   235.5 s
+SKISARDENT FAIL   493.9 s
+CABINFOLD PASS     0.1 s
+TAILSKIN  PASS   154.7 s
+CABINLAMP PASS    69.9 s
+POSETOL   PASS   576.0 s
+BUGBATCH  PASS    67.8 s
+FLOATKIT  PASS   101.9 s
+SEAPLANE  PASS   116.6 s
+WINGFLEX  FAIL   257.6 s
+ENGCONFIG PASS   158.0 s
+total           2526.4 s
+wall            1397.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

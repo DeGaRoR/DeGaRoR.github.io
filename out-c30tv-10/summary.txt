@@ -67,3 +67,36 @@ DMGCLUSTERS FAIL   405.0 s
 GATE DMGSETTLE: PASS
 DMGSETTLE PASS    62.1 s
 == line 15 start 07:14:24: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSETOL,SKISARDENT,FLIGHTSCRIPT,WINGFLEX,MONOWHEEL,ENGCONFIG,TAILSKIN,SEAPLANE,CABINLAMP,FLOATKIT,BUGBATCH,CABINFOLD
+   line 15 exit 1 07:37:41
+GATE FLIGHTSCRIPT: PASS
+GATE MONOWHEEL: PASS
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 8825 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+GATE CABINFOLD
+GATE CABINFOLD: PASS
+GATE TAILSKIN: PASS
+GATE CABINLAMP: PASS
+GATE POSETOL: PASS
+GATE BUGBATCH: PASS
+GATE FLOATKIT: PASS
+GATE SEAPLANE: PASS
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar
+GATE WINGFLEX: FAIL (1)
+GATE ENGCONFIG: PASS
+FLIGHTSCRIPT PASS   294.4 s
+MONOWHEEL PASS   235.5 s
+SKISARDENT FAIL   493.9 s
+CABINFOLD PASS     0.1 s
+TAILSKIN  PASS   154.7 s
+CABINLAMP PASS    69.9 s
+POSETOL   PASS   576.0 s
+BUGBATCH  PASS    67.8 s
+FLOATKIT  PASS   101.9 s
+SEAPLANE  PASS   116.6 s
+WINGFLEX  FAIL   257.6 s
+ENGCONFIG PASS   158.0 s
+== line 16 start 07:37:41: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER,INPUT,FLIGHTQ,ENGDRAWN,FETCHQUIET,CITYHOST,WETFX,FLOATSCLASSIC,PODEDITOR,MIRROWN,WEATHER,LEAVES
