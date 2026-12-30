@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/smk/run.sh "$PWD/out-smk-N" 
 out: ci/smk-WN-out/ = out-smk-N/ copied after every step; ci/smk-WN/summary.txt = its summary.txt
+end UTC: 2026-12-30T05:12:52Z
