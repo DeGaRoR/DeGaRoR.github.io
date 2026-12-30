@@ -7,3 +7,12 @@ GATE EVENPRES: FAIL (3)
 == per gate (ep2t-W5, 03:15:31)
 REDS EP2T W 5 DONE 03:15:31: PASS 0 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
 WORKER-5: no gate killed or without a GATE line: no lone rerun
+
+== WORKER-5 03:17:29: EVENPRES's FAIL rows start at column 0, so run.sh's grep misses them. Word for word from the line logs (whole logs pushed beside this file):
+line1.log:## check exit 0
+line2.log:FAIL 2. work 20-38 ms: at most 1 refresh later than off, 9 of 1086 pictures of 30 ms or more later
+line2.log:FAIL 2. work 10-30 ms: at most 2 refresh later than off, 0 of 0 pictures of 30 ms or more later (none of 30 ms or more at this load: the first clause alone)
+line2.log:FAIL 2. work 20-34 ms: at most 1 refresh later than off, 45 of 614 pictures of 30 ms or more later
+line2.log:GATE EVENPRES: FAIL (3)
+line2.log:## trace exit 1
+  ep2t-1 has no run_gates gate (so run.sh counts PASS 0 / FAIL 0); its one check: node --check exit 0, then EVENPRES_TRACE=1 node tools/_evenpres_check.js -> 'GATE EVENPRES: FAIL (3)', exit 1 (the trace is in line2.log). 2 lines as committed, no build.
