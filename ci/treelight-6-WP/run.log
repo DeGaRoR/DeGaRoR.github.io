@@ -1,0 +1,4 @@
+HEADCHECK git rev-parse HEAD = ebbd68afd39bdd756fcd62246fdd96fef5f2d7b4 = the job's ref ebbd68afd39bdd756fcd62246fdd96fef5f2d7b4
+MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-30T16:03:35Z)
+=== CMD 2026-12-30T16:03:35Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/py_treelight-6-WP ci/treelight-6-WP/commands.txt; ( cd flyDiy && node --check src/viewer/render_world.js && node --check src/viewer/trees.js ) > ci/treelight-6-WP/check.txt 2>&1; e=$?; if [ $e = 0 ]; then echo 'CHECK ok (render_world.js, trees.js)' | tee -a ci/treelight-6-WP/check.txt; touch ci/treelight-6-WP/CHECK_OK; else echo "CHECK FAIL exit $e: STOPPED, nothing else run" | tee -a ci/treelight-6-WP/check.txt; fi; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD treelight-6-WP check
+CHECK ok (render_world.js, trees.js)
