@@ -1,2 +1,18 @@
                total        used        free      shared  buff/cache   available
 Mem:           16087         514        8078          16        7822       15572
+=== STRIPINC ===
+GATE STRIPINC - build 32a67668fef0; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  the eye origin, at load: 75 pavement meshes, 34 at the eye, 41 at whole metres
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 7019 ms; the full repaint 33793 ms; 27 of 27 strips the same
+  the eye origin, after a strip's length (w2): 74 pavement meshes, 34 at the eye, 40 at whole metres
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 8586 ms; the full repaint 34496 ms; 27 of 27 strips the same
+  the eye origin, after a road point near a strip (r_taxi_e): 74 pavement meshes, 34 at the eye, 40 at whole metres
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   344.8 s
+total            344.8 s
+
+BATTERY: PASS
