@@ -1,0 +1,4 @@
+job smk-WA (from * A0 REDS: TV3 smoke, the 19 tv2b2-a gates; WORKER-8, node only, one lane; c30tv-W8 paused after its line 9 for it)
+W8 start 2026-12-30T05:05:18Z; ref claude/ci/smk-1 39231b46d1dfc0c67d606acfb91c2ab6d7f4db60; HEAD 39231b46d1dfc0c67d606acfb91c2ab6d7f4db60; nproc 4; node v22.24.0
+cmd (repo root, a fresh shell): bash ci/smk/run.sh A "$PWD/out-smk-A" (list ci/smk/smk-WA.txt, exactly as committed); pushed as ci/smk-WA-out/ after every line; nothing under flyDiy/ committed
+W8 TIMING NOTE: PAVEMENT has an absolute wall-clock row (verdict(ms < 2000) on 100 000 coverAt calls) and a slice budget row, so W8 reads GATE PAVEMENT as SKIPPED-TIMING (it is run as committed; its line is in the log). Any other FAIL row that is a ms reading is marked box-dependent in finished.
