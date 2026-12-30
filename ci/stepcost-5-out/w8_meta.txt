@@ -2,3 +2,4 @@ job stepcost-5 (from * A0 REDS: Pilot, BRUTUS-5 row 6b, WS-858; WORKER-8, node o
 W8 start 2026-12-30T02:51:52Z; ref claude/pilot-stepcost-5-job c71e33d63f3e2aef37d0c8d83d7d8f08812e0570; HEAD c71e33d63f3e2aef37d0c8d83d7d8f08812e0570; nproc 4; node v22.24.0
 cmd (repo root, a fresh shell): bash ci/stepcost-5/run.sh "$PWD/out-stepcost-5", exactly as committed; pushed as ci/stepcost-5-out/ after each step; nothing under flyDiy/ committed
 W8 TIMING NOTE: GATE PILOTSTEP's verdict compares a step's wall-clock ms (process.hrtime) with STEP_MS, so W8 reads its GATE lines as SKIPPED-TIMING (no verdict from this box). The job's point, the profiler's per-function SHARES, is run and reported as asked.
+W8 run.sh ended at 2026-12-30T04:04:37Z (rc not caught: its supervisor was replaced at 03:3xZ to chain stepcost-8; the summary's own lines stand)
