@@ -11,3 +11,5 @@ READERS: COVER COVERBLOCKS COVERGROW DMGSCAR FADES GREENGRASS LAWN SWAY
 == COVERBLOCKS start 15:19:37 (A0: the 3-hour copy, NODE_OPTIONS=--max-old-space-size=13000, peak RSS and wall time)
    COVERBLOCKS exit 1 15:40:49: FAIL (1); wall 1272 s, peak RSS 9169 MB in one process / 9208 MB the whole tree (W8 sampled /proc every 2 s)
   FAIL 13 grass: standing, the corridor was planted (and only with it on)  (0 cells planted ahead, 0 held; 1304 live against 1304)
+== COVERGROW start 15:40:52 (A0: the 3-hour copy, NODE_OPTIONS=--max-old-space-size=13000, peak RSS and wall time)
+   COVERGROW exit 0 15:55:36: PASS; wall 884 s, peak RSS 3532 MB in one process / 3571 MB the whole tree (W8 sampled /proc every 2 s)
