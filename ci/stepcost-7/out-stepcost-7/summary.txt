@@ -34,3 +34,11 @@ SHOW A 20000 | exit 0 | GATE PILOTSTEP: PASS
   A 20000   ok   Cub HOME circuit: B2. no pilot step walks over 30000 drawn trunks (10005)
   A 20000   ok   Cub HOME circuit: C. the flight reaches the air (first CLIMB off the ground: t 146.2 s)
 BUILD B | exit 0
+SHOW B 20000 | exit 1 | GATE PILOTSTEP: FAIL (error)
+  B 20000   Cub HOME > w7, then w6: 54000 steps, track fa2de31c, median 0.096 ms, drawn trees at the end 115 sets / 235021 trunks (--fill=20000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+  B 20000     first air t 146.2 s, air steps 45227
+  B 20000     slowest: t 242.78 CLIMB>ENROUTE 38.79 ms, 18415 world questions, no trunk count [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 21.5 ms (9608 of the questions) at (-1848, -1124) 303 m up
+  B 20000     most questions: t 242.78 CLIMB>ENROUTE 38.79 ms, 18415 world questions, no trunk count [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 21.5 ms (9608 of the questions) at (-1848, -1124) 303 m up
+  B 20000   FAIL the check itself: TypeError: Cannot read properties of undefined (reading 'toFixed')
+TRACKS 20000 | DIFFER | A steps, track fa2de31c steps, track 59ec5b87 steps, track 8594cda1  | B steps, track fa2de31c 
+BUILD A2 | exit 0
