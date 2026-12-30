@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 00:59Z
+# WORKER-2 status, 2026-12-30 01:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1332,6 +1332,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 00:33 A0 insert: piececeil-1 (2346a60ba, PIECE-CEIL, 14 lines) cuts into c30tv-W2: c30tv's line 4 (DESTTO) finishes, the pass stops at line 5's start, piececeil-1 runs in its own fresh tree, then c30tv resumes at START=5 in its tree
 - 00:43 c30tv-W2 PAUSED after line 4 (lines 1-4 done: build 0, WAKELOCK PASS, DESTTO PASS); line 5 (GLARESEAT) stopped 1 s in, reruns whole at START=5. piececeil-1 STARTED 00:43 in /workspace/pc
 - 00:59 A0: piececeil-1 WITHDRAWN by its owner: stopping at line 7's start (line 6 GROUNDCEIL finishes); so far CHECK ok, build 0, COMMITHYGIENE PASS, PIECECEIL FAIL (2c near, 2b far, 2c far); then c30tv-W2 resumes at START=5
+- 01:13 STOPPED piececeil-1 (withdrawn): lines 1-6 run - CHECK ok, build 0, COMMITHYGIENE PASS, PIECECEIL FAIL, GROUNDCEIL PASS; stopped at line 7's start (DMGFALL, killed at once); lines 7-14 not run; worktree removed. c30tv-W2 RESUMED at START=5 (GLARESEAT) 01:13
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1340,6 +1341,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| piececeil-W2 | 01:13 | stopped |  |
 | tv2b2-f | 13:35 | end | DONE (reds: read against master d33acdc92a's base) tv2b2-f; JOB tv2b2-f; HEAD 9214414f89d0fd5b130ac125ebf81d7345389f49; node v22.23.5 nproc 4 start 2026-12-29T12:10:39Z; end 2026-12-29T13:34:40Z; COMMITHYGIENE / exit 0 / 6 s / GATE COMMITHYGIENE: PASS;; BUILD / exit 0; FLOATBITS shard 0/4 / exit 1 / 1267 s / GATE FLOATBITS: FAIL;; FLOATBITS shard 1/4 / exit 0 / 1446 s / GATE FLOATBITS: PASS;; FLOATBITS shard 2/4 / exit 0 / 1482 s / GATE FLOATBITS: PASS;; FLOATBITS shard 3/4 / exit 1 / 816 s / GATE FLOATBITS: FAIL;; EXTRA / exit 0; FLOATBITS.shard0 /   FAIL  list:58 as loaded: the third and fou |
 | ws784-7 | 09:58 | end | DONE (reds: read against master d33acdc92a's base) ws784-7; JOB ws784-7; HEAD 32da8c92b97b31e59e156ca13dd3711d2c561d4e; node v22.23.5 nproc 4 start 2026-12-29T08:31:35Z; end 2026-12-29T09:58:46Z; COMMITHYGIENE / exit 0 / 1 s / GATE COMMITHYGIENE: PASS;; BUILD / exit 0; TANKTAIL / exit 0 / 21 s / GATE TANKTAIL: PASS;; FLOATBITS shard 0/4 / exit 1 / 1317 s / GATE FLOATBITS: FAIL;; FLOATBITS shard 1/4 / exit 0 / 1626 s / GATE FLOATBITS: PASS;; FLOATBITS shard 2/4 / exit 0 / 1437 s / GATE FLOATBITS: PASS;; FLOATBITS shard 3/4 / exit 1 / 806 s / GATE FLOATBITS: FAIL;; EXTRA / exit 0; FLOATBITS.shar |
 | deform-quietcut2 | 04:47 | end | DONE deform-quietcut2; HEAD 3cc3a6b7cd parent 1733560589; build diag rc 0 solver 22f39a73db2aa72c099de0f936124eb978e6bb7d; build plain rc 0 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8; quietcut rc 0 04:47:35 (WORKER-2: 0 = every run rc 0); {"run":"dc3:land","frames":2040,"y":9011,"d":0,"b":33,"armedN":50,"cgY":0.61,"fin":true,"nCuts":3,"plainMs":8166,"diag":{"firstDiff":-1,"end":true,"ybd":true,"cuts":true,"tw":true,"ms":8584,"armBF":1799,"anyMidPeak":20,"rMax":0.9975,"rMaxQuiet":0.1564,"quiet":{"0.25":{"quiet":1680,"viol":0,"ex":[]},"0.5":{"quiet":1725,"viol":0,"ex":[]},"0.75":{"quiet":17 |
