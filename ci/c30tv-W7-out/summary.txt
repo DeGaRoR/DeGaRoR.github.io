@@ -1,1 +1,64 @@
-RUNNING c30tv-W7 on WORKER-7 since 03:47:21
+c30tv-W7 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 start 2026-12-30T01:59:11Z
+== line 1 start 01:59:11: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 01:59:14
+== line 2 start 01:59:14: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 01:59:14
+== line 3 start 01:59:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HUDQUIET
+   line 3 exit 0 02:04:58
+GATE HUDQUIET: PASS
+HUDQUIET  PASS   344.1 s
+== line 4 start 02:04:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+   line 4 exit 0 02:14:18
+GATE STRIPWORKER
+GATE STRIPWORKER: PASS
+STRIPWORKER PASS   560.5 s
+== line 5 start 02:14:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCOMPOSITE
+   line 5 exit 0 02:16:08
+GATE DMGCOMPOSITE: PASS
+DMGCOMPOSITE PASS   109.9 s
+== line 6 start 02:16:08: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLATPOST,CONTACT,MISSIONFEAS,AUDIO,HOTHIGH,MOUNTMATCH,ROUGHWHEEL,ANGLEDLEG,BENCH,BATTPLACE,ANIMOTION,RPM
+   line 6 exit 1 02:24:41
+GATE FLATPOST: PASS
+GATE AUDIO: PASS
+GATE ANIMOTION: PASS
+GATE BATTPLACE: PASS
+GATE BENCH: PASS
+GATE MOUNTMATCH: PASS
+GATE ROUGHWHEEL: PASS
+GATE ANGLEDLEG: PASS
+  FAIL 3d ...and stops on the stand  (920 m)
+GATE MISSIONFEAS: FAIL (2)
+GATE RPM: PASS
+GATE HH-GEN: PASS
+GATE HOTHIGH: PASS
+FLATPOST  PASS   159.8 s
+AUDIO     PASS   211.1 s
+ANIMOTION PASS    15.2 s
+BATTPLACE PASS    16.4 s
+CONTACT   FAIL    33.2 s
+BENCH     PASS    43.6 s
+MOUNTMATCH PASS    84.2 s
+ROUGHWHEEL PASS    69.0 s
+ANGLEDLEG PASS    44.3 s
+MISSIONFEAS FAIL   241.0 s
+RPM       PASS    10.7 s
+HOTHIGH   PASS    68.5 s
+== line 7 start 02:24:41: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEVIEW,ROCKDARK,PROPFIT,HULLOVER,ROUTES,SCENES,WORLDRAIL
+   line 7 exit 0 02:24:47
+GATE WORLDRAIL: PASS
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GATE PROPFIT: PASS
+GATE HULLOVER: PASS
+GATE ROCKDARK: PASS
+GATE ROUTES: PASS
+GATE SCENES: PASS
+WORLDRAIL PASS     0.0 s
+GARAGEVIEW PASS     6.1 s
+PROPFIT   PASS     1.0 s
+HULLOVER  PASS     0.9 s
+ROCKDARK  PASS     3.4 s
+ROUTES    PASS     0.6 s
+SCENES    PASS     0.2 s
+== line 8 start 02:24:47: for n in 56 53; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+2026-12-30T02:34:12Z c30tv-W7 STOPPED by WORKER-7 for the stepcost-6 cut-in (* A0 REDS) - CORRECTION: lines 1-7 were complete; my stop was meant to fall between lines but fired during line 8 (the last, DERIVED list:56 then list:53), killing it about 9.5 min in. Line 8 has NO VERDICT here; it will be rerun whole with START=8 after stepcost-6. line8.log as killed is kept as line8_killed.log.
