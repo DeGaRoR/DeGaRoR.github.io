@@ -18,3 +18,20 @@ MIRROWN   FAIL    12.3 s
 GATE WATER: PASS
 WATER     PASS     7.7 s
 == line 7 start 00:39:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAKEBED
+   line 7 exit 0 00:39:32
+GATE LAKEBED
+GATE LAKEBED: PASS
+LAKEBED   PASS    11.9 s
+== line 8 start 00:39:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SHMOVE
+   line 8 exit 0 00:39:33
+GATE SHMOVE: PASS
+SHMOVE    PASS     0.1 s
+== line 9 start 00:39:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   line 9 exit 0 00:39:33
+GATE BOOT: PASS
+BOOT      PASS     0.1 s
+== line 10 start 00:39:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEFIRST
+   line 10 exit 0 00:39:33
+GATE GARAGEFIRST: PASS
+GARAGEFIRST PASS     0.2 s
+== line 11 start 00:39:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
