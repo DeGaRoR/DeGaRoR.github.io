@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/tv3g/run.sh "$PWD/out-tv3g" 
 out: ci/tv3g-WN-out/ = out-tv3g/ copied after every step; ci/tv3g-WN/summary.txt = its summary.txt
+end UTC: 2026-12-30T03:40:28Z
