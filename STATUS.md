@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 00:43Z
+# WORKER-2 status, 2026-12-30 00:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1331,6 +1331,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 00:09 c30tv-W2 pass 1: build 0 (the core rebuilt), WAKELOCK PASS; line 4 (DESTTO) running
 - 00:33 A0 insert: piececeil-1 (2346a60ba, PIECE-CEIL, 14 lines) cuts into c30tv-W2: c30tv's line 4 (DESTTO) finishes, the pass stops at line 5's start, piececeil-1 runs in its own fresh tree, then c30tv resumes at START=5 in its tree
 - 00:43 c30tv-W2 PAUSED after line 4 (lines 1-4 done: build 0, WAKELOCK PASS, DESTTO PASS); line 5 (GLARESEAT) stopped 1 s in, reruns whole at START=5. piececeil-1 STARTED 00:43 in /workspace/pc
+- 00:59 A0: piececeil-1 WITHDRAWN by its owner: stopping at line 7's start (line 6 GROUNDCEIL finishes); so far CHECK ok, build 0, COMMITHYGIENE PASS, PIECECEIL FAIL (2c near, 2b far, 2c far); then c30tv-W2 resumes at START=5
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
