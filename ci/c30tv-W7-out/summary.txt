@@ -61,4 +61,4 @@ ROCKDARK  PASS     3.4 s
 ROUTES    PASS     0.6 s
 SCENES    PASS     0.2 s
 == line 8 start 02:24:47: for n in 56 53; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
-2026-12-30T02:34:12Z c30tv-W7 STOPPED by WORKER-7 before line 7 (its start line just written; line 7 killed within a second) for the stepcost-6 cut-in (* A0 REDS); lines 1-6 complete; to be resumed with START=7
+2026-12-30T02:34:12Z c30tv-W7 STOPPED by WORKER-7 for the stepcost-6 cut-in (* A0 REDS) - CORRECTION: lines 1-7 were complete; my stop was meant to fall between lines but fired during line 8 (the last, DERIVED list:56 then list:53), killing it about 9.5 min in. Line 8 has NO VERDICT here; it will be rerun whole with START=8 after stepcost-6. line8.log as killed is kept as line8_killed.log.
