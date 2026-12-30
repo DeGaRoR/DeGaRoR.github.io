@@ -52,3 +52,4 @@ COVERBOOT PASS   353.9 s
 GATE DMGTYRE: FAIL (3)
 DMGTYRE   FAIL   251.7 s
 == line 14 start 15:55:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+== line 14 start 15:55:28: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
