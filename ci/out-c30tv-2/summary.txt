@@ -24,3 +24,7 @@ GATE GEN: PASS
 GEN       PASS  1134.6 s
 == line 7 start 01:57:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDRIVE
 == line 7 start 02:36:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDRIVE
+   line 7 exit 0 02:47:02
+GATE DMGDRIVE: PASS
+DMGDRIVE  PASS   662.4 s
+== line 8 start 02:47:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
