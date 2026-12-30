@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T22:57:19Z (UTC)
+- updated: 2026-12-30T23:49:11Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-30T22:57:19Z reds-cloudpin-1 DONE: A CLOUD PASS 260/260; B mutant FAIL 1/260 (the row only); holding
+- running: pilot-birdq-1 (FLIGHTQ Birdman bisect, ~2 h)
+- last progress: 2026-12-30T23:49:11Z pilot-birdq-1 starts: run.sh as committed (it unshallows the clone; a disk watchdog at 2.5 GB free)
 
 ## Queue (in order)
-HOLDING (since 22:58Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: pilot-birdq-1 (cde4a800c8, the FLIGHTQ Birdman bisect, ~2 h; unshallows the clone, disk watchdog) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
