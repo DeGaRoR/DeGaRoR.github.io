@@ -1,0 +1,1 @@
+RUNNING aas2-W1 (started 01:55:04): claude/ci/aas-2 9667cbda1, bash ci/aas/run.sh 1 "/workspace/wt-job-aas2-W1/out-aas2-1" as written from the repo root, list ci/aas/aas-W1.txt as committed, alone; out-aas2-1/ pushed in place after every list line
