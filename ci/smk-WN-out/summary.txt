@@ -20,3 +20,25 @@ KEYHOLD   PASS     0.1 s
 GATE WATER: PASS
 WATER     PASS     5.9 s
 == line 7 start 04:58:24: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=MIRROWN
+   line 7 exit 0 04:58:34
+GATE MIRROWN: PASS
+MIRROWN   PASS     9.9 s
+== line 8 start 04:58:34: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=FOLDWRITTEN
+   line 8 exit 0 04:58:34
+GATE FOLDWRITTEN
+GATE FOLDWRITTEN: PASS
+FOLDWRITTEN PASS     0.1 s
+== line 9 start 04:58:34: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=CABINFOLD
+   line 9 exit 0 04:58:34
+GATE CABINFOLD
+GATE CABINFOLD: PASS
+CABINFOLD PASS     0.1 s
+== line 10 start 04:58:34: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=TREEROOM
+   line 10 exit 0 04:58:34
+GATE TREEROOM: PASS
+TREEROOM  PASS     0.0 s
+== line 11 start 04:58:34: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SHMOVE
+   line 11 exit 0 04:58:34
+GATE SHMOVE: PASS
+SHMOVE    PASS     0.0 s
+== line 12 start 04:58:34: free -m | head -2; NODE_OPTIONS=--max-old-space-size=4096 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
