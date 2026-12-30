@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/inst/run.sh "$PWD/out-inst-9" 
 out: ci/inst-W9-out/ = out-inst-9/ copied after every step; ci/inst-W9/summary.txt = its summary.txt
+end UTC: 2026-12-30T03:08:08Z
