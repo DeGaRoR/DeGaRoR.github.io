@@ -2,3 +2,6 @@ DMGSCAR FAIL rows on cand-3 7e43db8a23, word for word (line14.log; GATE DMGSCAR:
   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 (not edited, not re-pinned: the owner re-pins by name)
+
+BASELINE (W9's own, 12:46-12:55Z): DMGSCAR alone on cand-2 32c9ee64fa (fresh build) = GATE DMGSCAR: FAIL (2 of 111), the SAME two rows word for word
+(dmgscar-cand-2/run.log lines 96-97). So the red is NOT from grassvals-3: cand-2 already has it.
