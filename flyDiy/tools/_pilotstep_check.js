@@ -12,6 +12,7 @@
 //
 //   node tools/_pilotstep_check.js            the rows (below)
 //   node tools/_pilotstep_check.js --show     + the 15 slowest steps of each flight and every phase change's step
+//   --fill=N                                   the drawn trees the worker holds, N a km2 (default 20000; 0 = none; below)
 //
 // ROWS (per flight): A. no single pilot step over STEP_MS (5 ms) - the time is the machine's, so B is the row that cannot
 // flake: B. no single step asks the world more than PROBE_MAX (2000) ground / tree questions (the plan's 100 m corridor samples
@@ -38,6 +39,44 @@ if (C.VPROFILE && typeof C.VPROFILE.plan === 'function') {
 }
 const probes = () => N.terrainH + N.waterH + N.canopyH + N.canopyAt + N.near;
 
+// THE DRAWN TREES THE WORKER HOLDS (A0 30 Dec: "feed the node run with made-up sets of a realistic size ... in the same form the worker
+// gets them"). The page's forest fill registers each built chunk part (1024 m chunks, render_world.js hitPass) within HIT_ON 1200 m of
+// the CG as world.treeHits 'fill:cx,cz:part' and drops it past HIT_OFF 1800 m; sim_link forwards the same sets to the worker (tset).
+// Here: two parts a chunk (base 30 %, fill 70 %) of FILL trees per km2 (--fill=N, default 20000; 0 = none), uniform, seeded per chunk,
+// 12-25 m tall, the trunk TREE_HITS.trunkOf gives (stride 5: x, z, foot y, r, trunk top y) - registered every 0.5 s OUTSIDE the timed
+// step, as the page's own pass is. (+ the cover ring's rock sets: 128 m cells within 500 m, 20 trunks each, 1-3 m)
+const argN = (k, d) => { const a = process.argv.find(q => q.startsWith('--' + k + '=')); return a ? +a.slice(k.length + 3) : d; };
+const FILL = argN('fill', 20000), CH = 1024, HIT_ON = 1200, HIT_OFF = 1800;
+const rngOf = seed => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const setCache = new Map(), live = new Set();
+const trunks = (key, n, x0, z0, w, hMin, hMax) => {
+  if (setCache.has(key)) return setCache.get(key);
+  let h_ = 2166136261; for (let i = 0; i < key.length; i++) h_ = Math.imul(h_ ^ key.charCodeAt(i), 16777619);
+  const R = rngOf(h_), a = new Float32Array(n * 5), tk = [0, 0];
+  for (let i = 0; i < n; i++) {
+    const x = x0 + R() * w, z = z0 + R() * w, H = hMin + R() * (hMax - hMin), y0 = W.terrainH(x, z);
+    C.TREE_HITS.trunkOf(H, 0.2 + 0.2 * R(), tk);
+    a.set([x, z, y0, tk[0], y0 + tk[1]], i * 5);
+  }
+  setCache.set(key, a); return a;
+};
+function fillPass(cg) {
+  const TH = W.treeHits; if (!TH || !FILL) return;
+  const ci = Math.floor(cg[0] / CH), cj = Math.floor(cg[2] / CH), k = Math.ceil(HIT_OFF / CH) + 1;
+  for (let a = ci - k; a <= ci + k; a++) for (let b = cj - k; b <= cj + k; b++) {
+    const nx = Math.max(Math.abs((a + 0.5) * CH - cg[0]) - CH / 2, 0), nz = Math.max(Math.abs((b + 0.5) * CH - cg[2]) - CH / 2, 0), d2 = nx * nx + nz * nz;
+    for (const [part, fr] of [['base', 0.3], ['fill', 0.7]]) {
+      const key = 'fill:' + a + ',' + b + ':' + part;
+      if (!live.has(key) && d2 < HIT_ON * HIT_ON) { TH.set(key, trunks(key, Math.round(FILL * fr * (CH / 1000) ** 2), a * CH, b * CH, CH, 12, 25)); live.add(key); }
+      else if (live.has(key) && d2 > HIT_OFF * HIT_OFF) { TH.drop(key); live.delete(key); }
+    }
+  }
+  const RC = 128, rk = Math.ceil(500 / RC), ri = Math.floor(cg[0] / RC), rj = Math.floor(cg[2] / RC);
+  for (const key of Array.from(live)) if (key.startsWith('rocks:')) { const [a, b] = key.slice(6).split(',').map(Number); if (Math.abs(a - ri) > rk + 1 || Math.abs(b - rj) > rk + 1) { TH.drop(key); live.delete(key); } }
+  for (let a = ri - rk; a <= ri + rk; a++) for (let b = rj - rk; b <= rj + rk; b++) { const key = 'rocks:' + a + ',' + b; if (!live.has(key)) { TH.set(key, trunks(key, 20, a * RC, b * RC, RC, 1, 3)); live.add(key); } }
+}
+const fillReset = () => { if (W.treeHits) W.treeHits.clear(); live.clear(); };
+
 const CUB = 'builds/cub_2026-09-20_corrected.json';
 const defs = {};
 const defOf = f => defs[f] || (defs[f] = C.buildGen(C.genMigrateSpec(LB.loadBuild(path.join(FD, f)).spec)));
@@ -53,11 +92,13 @@ function fly(name, card, fromId, toId, capS, events) {
   if (site && site.stand) C.placeAtStand(sim, a, site.stand); else C.placeAtAerodrome(sim, a);
   C.seatOnGround(sim, (x, z) => W.terrainH(x, z), def.refs);
   const ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, b); ap.departFrom(a, b, site);
+  fillReset();
   const steps = [], ev = (events || []).map(e => Object.assign({ done: false }, e));
   let ph0 = ap.phase, firstAir = null;
   for (let s = 0; s < capS * 60; s++) {
     const t = s / 60;
     for (const e of ev) if (!e.done && (e.t != null ? t >= e.t : (e.phase === ap.phase && (e.after == null || (firstAir != null && t - firstAir >= e.after))))) { e.done = true; e.said = e.do(ap); }
+    if (s % 30 === 0) fillPass(sim.cgPos());
     const p0 = probes(), pl0 = N.plan, pm0 = N.planMs, h0 = process.hrtime.bigint();
     ap.update(1 / 60);
     const ms = Number(process.hrtime.bigint() - h0) / 1e6;
@@ -70,7 +111,8 @@ function fly(name, card, fromId, toId, capS, events) {
     const dm = sim.damage ? sim.damage() : null; if (dm && dm.crashed) break;
   }
   const ms = steps.map(q => q.ms).sort((x, y) => x - y), med = ms[ms.length >> 1] || 0;
-  return { name, steps, med, end: ap.phase, outcome: ap.report.outcome, events: ev.map(e => (e.label || '') + ': ' + (e.done ? (e.said || 'done') : 'not reached')) };
+  const TH = W.treeHits;
+  return { name, steps, med, sets: TH ? TH.sets : 0, trunks: TH ? TH.count : 0, end: ap.phase, outcome: ap.report.outcome, events: ev.map(e => (e.label || '') + ': ' + (e.done ? (e.said || 'done') : 'not reached')) };
 }
 
 const FLIGHTS = [
@@ -87,7 +129,7 @@ for (const F of FLIGHTS) {
   if (r.err) { fails.push(r.name + ': ' + r.err); console.log('  FAIL ' + r.name + ': ' + r.err); continue; }
   const worst = r.steps.reduce((m, q) => q.ms > m.ms ? q : m, { ms: -1 }), most = r.steps.reduce((m, q) => q.q > m.q ? q : m, { q: -1 });
   const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions' + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
-  console.log('  ' + r.name + ': ' + r.steps.length + ' steps, median ' + r.med.toFixed(3) + ' ms, end ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.events.length ? ' | ' + r.events.join(' / ') : ''));
+  console.log('  ' + r.name + ': ' + r.steps.length + ' steps, median ' + r.med.toFixed(3) + ' ms, drawn trees at the end ' + r.sets + ' sets / ' + r.trunks + ' trunks (--fill=' + FILL + ' a km2), end ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.events.length ? ' | ' + r.events.join(' / ') : ''));
   console.log('    slowest: ' + line(worst));
   console.log('    most questions: ' + line(most));
   if (SHOW) {
