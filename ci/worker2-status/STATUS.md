@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 11:07Z
+# WORKER-2 status, 2026-12-30 11:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1370,6 +1370,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:52 A0 'NOW': lzbase-WB (0c5865650, LAZY x2 on TV3 tip) then lzcand-WB (34fd4412b, LAZY x1 on the Brutus-5 candidate), alone, the list lines' own env -i + PLAYWRIGHT_BROWSERS_PATH. STARTED
 - 11:00 A0's new order: lzbase had already run BOTH its LAZY lines (FAIL (1) each, row :345) when it came; lzcand started 10:59 before it, left to finish (3 min); then lzlive (581b17332), the DEBUG345 rerun of TV3 tip (out-lzbase-B2), then lz862 (883e302ac) if before 11:40
 - 11:07 lzbase LAZY x2, lzcand, lzlive: each GATE LAZY: FAIL (1) on row :345 'default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it'. DEBUG345 (out-lzbase-B2): rhit2 = 2 requests of route_draw.551be74d.js, sw:false + sw:true (page + service worker); dem {loaded:true, ran:route_draw.551be74d.js}. lz862 running
+- 11:11 DONE A0's LAZY set (all alone, fresh tree + fresh build each, list lines' env -i + PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers; Chromium found every time):
+  lzbase-WB (0c5865650, TV3 tip) LAZY x2 (both lines had run before the new order came): FAIL (1), FAIL (1)
+  lzlive-WB (581b17332, live master): FAIL (1); lzcand-WB (34fd4412b, Brutus-5 cand): FAIL (1); lz862-WB (883e302ac, ws862-2): FAIL (1)
+  row :345 in EVERY run, word for word: "  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it"
+  DEBUG345 (lzbase-WB/ci/out-lzbase-B2): "  DEBUG345 rhit2 [{"url":"http://127.0.0.1:42847/flyDiy/route_draw.551be74d.js","sw":false},{"url":"http://127.0.0.1:42847/flyDiy/route_draw.551be74d.js","sw":true}] dem {"loaded":true,"ran":"route_draw.551be74d.js"}"
+  = fetched twice (page + service worker), loaded and ran once. W2 IDLE
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
