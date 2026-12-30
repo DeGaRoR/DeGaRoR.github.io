@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T15:21:55Z (UTC)
+- updated: 2026-12-30T15:26:53Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-30T15:21:55Z treelight-3-WN ended; holding
+- last progress: 2026-12-30T15:26:53Z c30f-W6 DONE PASS 37/FAIL 0/NV 12 (= line 8 held); treelight-3-WN DONE PASS 6/FAIL 1 (COVER 8o)/HELD 2 (COVERGROW, COVERBLOCKS); holding
 
 ## Queue (in order)
-RUNNING: c30f-W6 (Brutus-5 full count, line 12 DERIVED - the last; line 8 HELD) -> treelight-3-WN (5941004a8, 7 gates; COVERGROW, COVERBLOCKS HELD) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 15:27Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -194,6 +194,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - w862-WN (* A0 REDS, Engines WS-862, by 10:30Z): DONE 07:10Z 30 Dec on a9ef1f22d, as committed, no line held: PASS 8 / FAIL 0 / NO VERDICT 0 (COMMITHYGIENE SUNHZ GE GROUNDCEIL MICRO MUDLADDER PREMCOOK PREMRASTER) -> claude/ci-results-w862-WN
 - deform-physfig-1 (* A0 REDS for Deform): DONE 11:05Z 30 Dec, job.sh exit 0 ('JOB deform-physfig: DONE'), job.sh of 9e5073fdf as written: both trees built (BEFORE d8d0841379, AFTER 46c25b6488), 18 validated planes, real_check --quick, 415 s -> claude/ci-results-deform-physfig-1 (ci/deform-physfig-1/out/phys_table.md/.json; no built file committed)
 - c30f-W6 (* A0 REDS, the Brutus-5 full count): DONE 15:13Z 30 Dec on 17e83898, the list as committed, unedited: PASS 37 / FAIL 0 / NO VERDICT 12 = line 8 HELD (TAKEOFF's CPU-time row; stopped 11 ms after start, log empty); DERIVED 4/4 -> claude/ci-results-c30f-W6 (HELD.txt, watcher.txt, PAUSE.txt)
+- treelight-3-WN (* A0 REDS, Brutus-5, claude/ready/treelight-3 = 5941004a8, after c30f's last line, no pause): DONE 15:21Z 30 Dec: PASS 6 (COMMITHYGIENE TREES IMPHOLD FADES GREENGRASS LAWN) / FAIL 1 (COVER row 8o GRASS-TRIO: 'rungs wrong: full') / NO VERDICT 0 / HELD 2 (COVERGROW, COVERBLOCKS: real-ms budget rows) -> claude/ci-results-treelight-3-WN (wall + peak RSS per gate; IMPHOLD mean rows)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
