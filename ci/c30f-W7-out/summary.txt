@@ -1,3 +1,11 @@
+DONE c30f-W7 (THE BRUTUS-5 FULL COUNT on cand-4 572b586bf7; ref claude/ci/c30f-1 17e8389824, HEAD checked before and after; WORKER-7, ALONE on the box - nothing else ran and no other tree was made; 13:28-16:52Z 30 Dec; run.sh exit 0; 0 OOM kills; no browser process ever seen; every line as committed, none changed, skipped or reordered; the build (line 1) never committed): REDS C30F W 7 DONE 16:52:24: PASS 57 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above); DERIVED 6/6 PASS (list:8, 10, 1, 17, 23, 57).
+  The one red: DMGCLUSTERS FAIL (line 21, 561 s), 3 rows:
+    - the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:atta
+    - the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:atta
+    - SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR
+  Every other line exit 0. TAXICLEAR prints 4 GATE rows, all PASS.
+
+== run.sh's own summary (word for word):
 c30f-W7 HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 start 2026-12-30T13:28:00Z
 == line 1 start 13:28:00: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
    line 1 exit 0 13:28:02
