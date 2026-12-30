@@ -20,3 +20,7 @@ TREESHEETS PASS  1284.5 s
 GATE IMPSHARE: PASS
 IMPSHARE  PASS   468.8 s
 == line 7 start 01:12:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
+   line 7 exit 0 01:20:56
+GATE NOCONES: PASS
+NOCONES   PASS   528.2 s
+== line 8 start 01:20:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
