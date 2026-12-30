@@ -1,1 +1,4 @@
 final-A-WN HEAD facba347592452e7525e73a8069ccc4924ce51db start 2026-12-30T16:19:45Z
+== line 1 start 16:19:48: node --check src/viewer/trees.js && node --check src/viewer/render_world.js && echo "CHECK ok trees.js render_world.js"
+   line 1 exit 0 16:19:58 wall 10 s, peak RSS one process 25 MB, all processes 25 MB (ps every 10 s)
+CHECK ok trees.js render_world.js
