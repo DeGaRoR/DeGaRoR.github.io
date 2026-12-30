@@ -31,3 +31,7 @@ pushed (after CLOUD): 24647406ac
 ROCKMAP exit 0, wall 325 s
 GATE ROCKMAP: PASS
 ROCKMAP   PASS   325.0 s
+pushed (after ROCKMAP): f484a5daef
+CLOUDSOFT exit 0, wall 1033 s
+GATE CLOUDSOFT: PASS
+CLOUDSOFT PASS  1033.0 s
