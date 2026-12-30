@@ -1,0 +1,1 @@
+RUNNING evsw5-W1 (started 01:46:45): claude/ci/evsw-5 b072908bc, bash ci/evsw5/run.sh 1 "/workspace/wt-job-evsw5-W1/out-evsw5-1" as written from the repo root, list ci/evsw5/evsw5-W1.txt as committed, alone; out-evsw5-1/ pushed in place after every list line
