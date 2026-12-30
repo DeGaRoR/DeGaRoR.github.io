@@ -1,13 +1,14 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T15:19:25Z (UTC)
+- updated: 2026-12-30T15:39:43Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - treelight-2b-WN RUNNING (8 readers, one at a time); c30f-W8 paused after line 5, resumes START=6 after it
-- last progress: 15:19Z: c30f PAUSED after line 5; treelight-2b-WN at its readers
-- queue: 1. c30f-W8 (from * A0 REDS: THE BRUTUS-5 FULL COUNT, alone): started 13:27:58Z on 17e838982; lines 1-4 done (BUILD 0, FLOATBITS FAIL (2 of 4 shards: list:58, list:27 not the same bits), DMGCRASHUI PASS, TAILWHEEL FAIL); PAUSED after line 5 at 15:17:47Z for treelight-2b-WN, then resumes START=6 in its own tree (same OUT)
+- last progress: 15:39Z: treelight-4-WN accepted, after treelight-2b-WN, before c30f resumes
+- queue: 1. c30f-W8 (from * A0 REDS: THE BRUTUS-5 FULL COUNT, alone): started 13:27:58Z on 17e838982; lines 1-4 done (BUILD 0, FLOATBITS FAIL (2 of 4 shards: list:58, list:27 not the same bits), DMGCRASHUI PASS, TAILWHEEL FAIL); PAUSED after line 5 at 15:17:47Z for treelight-2b-WN, then (after treelight-2b-WN AND treelight-4-WN) resumes START=6 in its own tree (same OUT)
 2. treelight-2b-WN [RUNNING since 15:18Z; ancestor ok, CHECK 0, BUILD 0, COMMITHYGIENE PASS; readers: COVER COVERBLOCKS COVERGROW DMGSCAR FADES GREENGRASS LAWN SWAY, each alone - longer than 20-30 min with the two COVER* ones] (from * A0 REDS, a small Brutus-5 job between two c30f lines): claude/ready/treelight-2b 417cef12b (read only), fresh tree; b945ee431b is its ancestor (checked); diff.txt (2 default numbers: 0.6/0.75 -> 0.84/1.0); node --check x2; build; COMMITHYGIENE; readers of the change's own identifiers (uIRoot TREE_LEAF treeRoot U_TROOT U_TTOP_OFF) in tools/_*_check.js -> readers.txt, each alone (COVERBLOCKS/COVERGROW via the 3-hour copy with NODE_OPTIONS=--max-old-space-size=13000, wall time and peak RSS); out claude/ci-results-treelight-2b-WN after each step
+3. treelight-4-WN (from * A0 REDS, the same kind of small job, after treelight-2b and BEFORE the count resumes): claude/ready/treelight-4 61660b763 (read only), fresh tree; treelight-3 5941004a8e is its ancestor (checked); diff.txt (one default number: U_TROOT / uIRoot y0 0.15 -> 0); node --check x2; build; COMMITHYGIENE; readers = grep -ln -E 'U_TROOT|uIRoot|treeRoot' tools/_*_check.js (A0's grep) + IMPHOLD, each alone; out claude/ci-results-treelight-4-WN after each step
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
