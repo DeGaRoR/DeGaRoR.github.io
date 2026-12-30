@@ -45,3 +45,4 @@ AA PASS       1 PASS;
 INTROSCENE PASS       1 PASS;
 REDS EP2G6 W 5 DONE 03:38:04: PASS 6 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
 WORKER-5: no gate killed or without a GATE line: no lone rerun
+== WORKER-5 03:38:31: a correction to meta.txt - ci/ep2g6/ep2g6-W5.txt has 11 non-comment lines in the commit (A0's message said 12), all 11 ran as committed.
