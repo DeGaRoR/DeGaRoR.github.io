@@ -8,3 +8,7 @@ c30f-W6 HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 start 2026-12-30T13:28:23Z
 GATE WAKELOCK: PASS
 WAKELOCK  PASS   447.6 s
 == line 4 start 13:35:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+   line 4 exit 0 13:56:14
+GATE CLOUD: PASS
+CLOUD     PASS  1220.8 s
+== line 5 start 13:56:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE
