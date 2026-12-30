@@ -447,26 +447,54 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // node, as before GROUND-CEIL: its skip only ever lets go of nodes the ground pass would let go, so the same flight). A burst
   // airframe's parts 1-2.6 km apart cost the premises' lattice walk below 10-250 ms a frame (the island's part < 3.5 ms); an
   // aeroplane's own box, its margin and a tow rope stay far under it (a 200 m box: < 1 ms)
-  // WS-862 (30 Dec, REDS: GATE SUNHZ red on TV2b): THE WHOLE WORLD is the one box past the span that still answers - the glare's
-  // horizon cap (sky_glare hzCap: once per ground version) asks the ceiling over the world's bounds; a box that covers them whole
-  // takes the walk as it was before the cap (the 26-28 Dec number). No aeroplane's box covers the world: the flight's bits stand
+  // WS-862 (30 Dec, REDS: GATE SUNHZ red on TV2b / TV3): THE WORLD'S OWN BOUNDS are the one box past the span that still answers -
+  // the glare's horizon cap (sky_glare hzCap, once per ground version) asks the ceiling over them - and from a KEPT answer
+  // (groundMaxWorld below): the walk over the whole world cost 137 ms cold, 67-71 warm on Jolene (REDS' probe, W5 x2), a hitch
+  // in any frame. No aeroplane's box is the world's: the solver's calls, and the flight, stand to the bit
   const GM_SPAN = 300;
-  function groundMaxRect(ax, az, bx, bz) {
-    if (!ISL || !ISL.hMaxRect) return Infinity;
-    if ((bx - ax > GM_SPAN || bz - az > GM_SPAN) && !(ax <= BOUNDS.x0 && az <= BOUNDS.z0 && bx >= BOUNDS.x1 && bz >= BOUNDS.z1)) return Infinity;
+  function gmIslandMax(ax, az, bx, bz) {
     let B = ISL.hMaxRect(ax, az, bx, bz);
     if (ISL_CUT) B = Math.max(B, PADH);
     for (const m of meadows) {
       const dx = Math.max(ax - m.x, 0, m.x - bx), dz = Math.max(az - m.z, 0, m.z - bz);
       if (dx * dx + dz * dz < m.r * m.r) B = Math.max(B, Number.isFinite(m.h) ? m.h : Infinity);
     }
-    const H = PM && PM.hMaxRect ? PM.hMaxRect(ax, az, bx, bz, B) : B;
-    // (SNOW-MUD LADDER: a weather strip's worn relief may stand up to |wear - 1| x its bound over the raster's: 0.35 covers every rung)
-    // (GROUND-CEIL, Astra's review 26 Dec: the rung's scale runs 0.3-2.5 - the margin the live scales' own, never under the ladder's 0.35)
-    if (!(PM && PM.wearBoundRect)) return H;
-    let dev = 0.35; for (const c of [20, 21, 22]) { const d = Math.abs(wearScale(c) - 1); if (d > dev) dev = d; }
-    return H + PM.wearBoundRect(ax, az, bx, bz, dev);
+    return B;
   }
+  // (SNOW-MUD LADDER: a weather strip's worn relief may stand up to |wear - 1| x its bound over the raster's: 0.35 covers every rung)
+  // (GROUND-CEIL, Astra's review 26 Dec: the rung's scale runs 0.3-2.5 - the margin the live scales' own, never under the ladder's 0.35)
+  function gmWear(ax, az, bx, bz) {
+    let dev = 0.35; for (const c of [20, 21, 22]) { const d = Math.abs(wearScale(c) - 1); if (d > dev) dev = d; }
+    return PM.wearBoundRect(ax, az, bx, bz, dev);
+  }
+  function groundMaxRect(ax, az, bx, bz) {
+    if (!ISL || !ISL.hMaxRect) return Infinity;
+    if (bx - ax > GM_SPAN || bz - az > GM_SPAN) return ax === BOUNDS.x0 && az === BOUNDS.z0 && bx === BOUNDS.x1 && bz === BOUNDS.z1 ? groundMaxWorld() : Infinity;
+    const B = gmIslandMax(ax, az, bx, bz);
+    const H = PM && PM.hMaxRect ? PM.hMaxRect(ax, az, bx, bz, B) : B;
+    if (!(PM && PM.wearBoundRect)) return H;
+    return H + gmWear(ax, az, bx, bz);
+  }
+  // THE WORLD-WIDE CEILING, KEPT (WS-862, A0 30 Dec): the island's part walked ONCE for the world's life (the raster never changes),
+  // the premises' part once per record (premisesTake refreshes it inside the set - the load, a roll-out's recompose, an edit: never
+  // a flight frame - once anything has asked; a world nobody asks, the physics and house workers', never walks it), the weather
+  // strips' worn relief live (a loop over the strips), and GM_WORLD_MARGIN on top: a true bound with room for what moves the ground
+  // by centimetres without a new record (a cook's 0.1 mm, deposits). The page asks it while the world loads (world_boot.js).
+  // groundMaxRect.world counts: walks (island + premises), asks
+  const GM_WORLD_MARGIN = 3;
+  const gmW = { isl: NaN, pm: undefined, pmH: NaN, want: false, walks: 0, asks: 0 };
+  function gmWorldPM() {
+    gmW.walks++; gmW.pm = PM;
+    gmW.pmH = PM && PM.hMaxRect ? PM.hMaxRect(BOUNDS.x0, BOUNDS.z0, BOUNDS.x1, BOUNDS.z1, gmW.isl) : gmW.isl;
+  }
+  function groundMaxWorld() {
+    gmW.asks++; gmW.want = true;
+    if (gmW.isl !== gmW.isl) { gmW.walks++; gmW.isl = gmIslandMax(BOUNDS.x0, BOUNDS.z0, BOUNDS.x1, BOUNDS.z1); }
+    if (gmW.pm !== PM) gmWorldPM();
+    const H = Math.max(gmW.isl, gmW.pmH) + GM_WORLD_MARGIN;
+    return PM && PM.wearBoundRect ? H + gmWear(BOUNDS.x0, BOUNDS.z0, BOUNDS.x1, BOUNDS.z1) : H;
+  }
+  groundMaxRect.world = gmW;
   // the terrainH it bounds: a world re-wrapped with another ground (HOTHIGH's tilt, pilot_trace --slope)
   // keeps this function but not its ground, and the solver reads it only where the two still agree
   groundMaxRect.of = terrainH;
@@ -577,6 +605,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     // a premises runway named HOME REPLACES the world's own (an island's field is its premises')
     if (ISL && PM.aerodromes.some(a => a.id === 'HOME')) { const i = aerodromes.findIndex(a => a.id === 'HOME' && !a.premises); if (i >= 0) aerodromes.splice(i, 1); }
     PM.aerodromes.forEach((a, i) => { aerodromes.push(a); if (typeof AIRFIELD_SITES !== 'undefined') { const st = PM.runways[i] && PM.runways[i].site; if (st) AIRFIELD_SITES[a.id] = st; else delete AIRFIELD_SITES[a.id]; } });
+    if (gmW.want && ISL && ISL.hMaxRect) gmWorldPM();   // (WS-862: the world-wide ceiling's premises part, here in the set - never in a frame)
     return PM;
   }
   function setPremises(rec0, extra) {
