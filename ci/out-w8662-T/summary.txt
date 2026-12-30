@@ -22,3 +22,4 @@ TARRPACE PASS       1 PASS;
 TARR PASS       1 PASS;
 PACKINPUTS PASS       1 PASS;
 REDS W8662 W T DONE 09:46:25: PASS 3 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
