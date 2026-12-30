@@ -1,1 +1,46 @@
-RUNNING since 2026-12-30T03:37:17Z (WORKER-5)
+ep2g6-W5 HEAD 1c5634a139c6a2d71b806579550b473c602c49a1 start 2026-12-30T03:37:51Z
+== line 1 start 03:37:51: node --check tools/_evenpres_check.js; e=$?; echo "## check exit $e"; exit $e
+   line 1 exit 0 03:37:51
+== line 2 start 03:37:51: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 03:37:54
+== line 3 start 03:37:54: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 03:37:54
+== line 4 start 03:37:54: EVENPRES_SELFTEST=1 node tools/_evenpres_check.js; echo "## selftest exit $?"
+   line 4 exit 0 03:37:54
+GATE EVENPRES: PASS
+== line 5 start 03:37:54: EVENPRES_TRACE=1 node tools/_evenpres_check.js; echo "## verdict exit $?"
+   line 5 exit 0 03:37:58
+GATE EVENPRES: PASS
+== line 6 start 03:37:58: node tools/run_gates.js --no-build --jobs=1 --verbose --only=EVENPRES
+   line 6 exit 0 03:38:03
+GATE EVENPRES: PASS
+EVENPRES  PASS     4.2 s
+== line 7 start 03:38:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STEADY20
+   line 7 exit 0 03:38:03
+GATE STEADY20
+GATE STEADY20: PASS
+STEADY20  PASS     0.1 s
+== line 8 start 03:38:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PACE
+   line 8 exit 0 03:38:03
+GATE PACE: PASS
+PACE      PASS     0.1 s
+== line 9 start 03:38:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PACECADENCE
+   line 9 exit 0 03:38:03
+GATE PACECADENCE: PASS
+PACECADENCE PASS     0.3 s
+== line 10 start 03:38:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=AA
+   line 10 exit 0 03:38:03
+GATE AA: PASS
+AA        PASS     0.0 s
+== line 11 start 03:38:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INTROSCENE
+   line 11 exit 0 03:38:04
+GATE INTROSCENE: PASS
+INTROSCENE PASS     0.0 s
+== per gate (ep2g6-W5, 03:38:04)
+EVENPRES PASS       3 PASS;
+STEADY20 PASS       1 PASS;
+PACE PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+AA PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+REDS EP2G6 W 5 DONE 03:38:04: PASS 6 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
