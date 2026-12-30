@@ -13,3 +13,7 @@ GATE STRIPWORKER
 GATE STRIPWORKER: PASS
 STRIPWORKER PASS   560.5 s
 == line 5 start 02:14:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCOMPOSITE
+   line 5 exit 0 02:16:08
+GATE DMGCOMPOSITE: PASS
+DMGCOMPOSITE PASS   109.9 s
+== line 6 start 02:16:08: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLATPOST,CONTACT,MISSIONFEAS,AUDIO,HOTHIGH,MOUNTMATCH,ROUGHWHEEL,ANGLEDLEG,BENCH,BATTPLACE,ANIMOTION,RPM
