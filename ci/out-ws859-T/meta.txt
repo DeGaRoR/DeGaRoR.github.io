@@ -1,0 +1,5 @@
+JOB ws859-T (* A0 REDS: ws859-WT, a 2-gate TV3 job (DEPOSITCOST + MUDCOAT, timed) cutting into covr (held after its line 5), list ci/ws859/ws859-WT.txt run EXACTLY as committed); out claude/ci-results-ws859-WT, ci/out-ws859-T/ (the folder out-ws859-T as the job names it: summary.txt + line*.log; nothing built is pushed)
+start 2026-12-30T03:54:08Z; RUNNING
+the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/ws859-1b fetched by name; fresh detached worktree at 60ca812f790fcb2a028ed2b5aad736f1cf5d3fd7, HEAD 60ca812f790fcb2a028ed2b5aad736f1cf5d3fd7; from its root: bash ci/ws859/run.sh T $PWD/out-ws859-T (its line 1 builds the sources; never committed; the list unedited, no line skipped)
+afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
