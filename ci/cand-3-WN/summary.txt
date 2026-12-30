@@ -32,3 +32,7 @@ FADES     PASS     0.7 s
 GATE LAWN
 GATE LAWN: PASS
 LAWN      PASS    34.5 s
+== line 9 start 12:07:54: node tools/run_gates.js --no-build --jobs=1 --verbose --only=TREES
+   line 9 exit 0 12:08:03
+GATE TREES: PASS
+TREES     PASS     8.8 s
