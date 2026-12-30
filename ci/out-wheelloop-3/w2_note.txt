@@ -1,1 +1,2 @@
 -- WORKER-2: HEAD 88f2175bb8c6c94d006295e4c78c1a9091de5240 checked; 8c23bbe1d5 an ancestor (checked); its ci/wheelloop-3/run.sh run as committed from the repo root of a fresh worktree, in a fresh env -i shell (node only)
+   run.sh wall 81 s; PROBE | exit 0
