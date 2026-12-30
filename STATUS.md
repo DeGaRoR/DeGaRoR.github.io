@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T01:05:17Z
+2026-12-30T01:05:45Z
 RUNNING: idle
-QUEUE PLACES: 1 tv3def-W4 RUNNING since 23:59Z (A0 REDS, TV3 defaults, 7f1b2b9a8d, 19 lines; paused 00:01-00:11Z for evenpres-3 and 00:42-00:43Z for mirw2-W4; on line 15) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE for smoothness jobs (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-deform-cutms-2 DONE 14:15Z (A0 REDS, Deform analysis): DONE, builds 0/0, 3 runs rc 0 (35eaa8aba3)
 fseed2 DONE 14:27Z (A0 REDS): DONE ALL PASS (COMMITHYGIENE, build, UPDATE, PLANETHUMB, CANDIDATES, WEARTAB) (2844c5cfdc)
 fseed2-rc DONE 14:31Z (A0 REDS, control on the RC tree): DONE ALL PASS, same 6 as fseed2 (a148cc98a9)
 stolprobe-1 DONE 14:33Z (A0 REDS, Pilot's STOL probe): build 0, both probes exit 0 (C172 rejected-takeoff at 9 s; STOL Cub liftoff 8 s) (3e89cf7fed)
@@ -56,3 +55,4 @@ evenpres-1 DONE 23:52Z (A0 REDS, WS-847): node --check 0; SELFTEST FAIL (1) - mu
 evenpres-2 DONE 23:59Z (A0 REDS, WS-847 row-2 fix): node --check 0; SELFTEST still FAIL (1) - must PASS: NEGATIVE for row 2 (work over a refresh kept too...) goes GREEN; gate + run_gates FAIL as expected (15e531b67f)
 evenpres-3 DONE 00:11Z (A0 REDS, WS-847, cut into tv3def-W4): node --check 0; SELFTEST PASS (33 rows); gate + run_gates FAIL as expected (ac39ff4672)
 mirw2-W4 DONE 00:43Z (A0 REDS, cut into tv3def-W4): PASS 2 / FAIL 0 / NO VERDICT 0 (COMMITHYGIENE, MIRROWN) (13d012ad24)
+tv3def-W4 DONE 01:05Z (A0 REDS, TV3 defaults): PASS 18 / FAIL 0 / NO VERDICT 0, all 18 command lines exit 0 (a7f459043c)
