@@ -1,0 +1,5 @@
+paused after line 6 for grasslook-H, 13:55-14:57 Z
+paused after line 6 for treelight-2, 14:57-15:23 Z (a spoiled first run 14:57-15:03Z - my queue error ran two at once - then a clean re-run 15:03-15:23Z)
+paused after line 6 for treelight-3, 15:23-15:44 Z
+(grasspanel-minh03 was queued, then dropped by REDS before it started: never run; treelight-1 was moved to treelight-2 before it started: nothing ran on -1)
+(how: run.sh was SIGSTOPped at 13:50:34Z while line 6 SOFTGPU ran; SOFTGPU's node ended 13:55:15Z - GATE SOFTGPU: PASS 357.1 s, see line6.log; then the tests ran alone, each in its own worktree (except the spoiled treelight-2 minutes); then SIGCONT, so line 6's exit time in summary.txt reads the resume time and line 7 starts at once - the same as START=7: no line skipped or rerun)
