@@ -30,3 +30,8 @@ MICRO     PASS   171.5 s
 GATE MUDLADDER: PASS
 MUDLADDER PASS    41.8 s
 == line 10 start 07:52:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMCOOK
+   line 10 exit 0 08:03:32
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+PREMCOOK  PASS   679.5 s  [1 row PARKED]
+== line 11 start 08:03:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMRASTER
