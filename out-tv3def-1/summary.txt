@@ -16,3 +16,7 @@ GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, a
 GATE TREESHEETS: PASS
 TREESHEETS PASS  1284.5 s
 == line 6 start 01:04:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+   line 6 exit 0 01:12:07
+GATE IMPSHARE: PASS
+IMPSHARE  PASS   468.8 s
+== line 7 start 01:12:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
