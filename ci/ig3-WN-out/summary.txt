@@ -27,3 +27,8 @@ TREEWALK  PASS   342.8 s
    line 10 exit 0 07:55:57
 GATE FARSLOTS: PASS
 FARSLOTS  PASS     6.1 s
+== line 11 start 07:55:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SMALLFAR
+   line 11 exit 0 07:55:59
+GATE SMALLFAR
+GATE SMALLFAR: PASS
+SMALLFAR  PASS     0.1 s
