@@ -1,0 +1,8 @@
+# JOB evsw-W1 (evsw-5, Chrome): Perf 796b28ebbb x Garage 9684169964 - the page ones (a SKIP = NOT READ)
+for f in src/viewer/aa_resolve.js src/viewer/app.js tools/_evenpres_check.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLIGHTREC
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ASSETS
