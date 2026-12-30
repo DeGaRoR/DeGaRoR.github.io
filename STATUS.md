@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T18:56:34Z (UTC)
+- updated: 2026-12-30T19:50:22Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: final-2-WN readers (51 node gates, due 07:30Z)
-- last progress: 2026-12-30T18:56:34Z final-2 readers start: 51 node gates each alone; Chrome/timing/page-in-node listed for W1/W3/W4 (readers.txt)
+- running: none: HOLDING
+- last progress: 2026-12-30T19:50:22Z final-2 readers ended; holding
 
 ## Queue (in order)
 RUNNING: final-2-WN readers (da78e1c307, 51 node gates each alone, due 07:30Z) -> then HOLDING. HELD for a decision: ws846u-1n.
