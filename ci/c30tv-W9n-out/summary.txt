@@ -1,1 +1,3 @@
 c30tv-W9n HEAD b68e406b75b7abaf1c4a1d6cf58599535f7fe542 start 2026-12-30T00:24:06Z
+== line 1 start 00:24:10: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 00:24:12
