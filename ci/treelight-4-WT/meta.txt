@@ -3,3 +3,4 @@ c30f-W4 was NOT paused: it was already on its last line (19) when the order came
 peak RSS = GNU time's 'Maximum resident set size' of run_gates_long.js and the largest child it waited for; wall = its 'Elapsed (wall clock)'
 claude/ready/treelight-4 = 61660b763d46cff745191a70d6ee07515ece06a8 (ls-remote: 61660b763d46cff745191a70d6ee07515ece06a8)
 HEAD 61660b763d46cff745191a70d6ee07515ece06a8 (fresh detached worktree); treelight-3 5941004a8ef1679962d026cc5ab2230fc03356a3 is an ancestor: ok
+kernel kills during the job: 0; end 2026-12-30T16:04:12Z
