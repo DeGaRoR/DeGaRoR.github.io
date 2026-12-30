@@ -96,11 +96,12 @@ function staticRun(key, sense, fx) {
   return { bank: (sim.out.roll - r0) * 57.2958, rpm: P.rpm[0], Q: Array.from(P.Q), H: P.H[0], tq: Array.from({ length: P.Q.length }, (_, k) => P.tq[k*3]),
     published: Math.abs(P.tq[0]) + Math.abs(P.gyro[1]) + Math.abs(P.pf[1]) + Math.abs(P.swirl[0]), sim };
 }
-// hands-off from the brakes at full power, 5 s: the swing (deg, + = LEFT)
-function handsOff(key, sense, fx, sw) {
+// hands-off from the brakes at full power, 5 s: the swing (deg, + = LEFT). de: the stick held there from full power on
+// (WS-899 -5, Pilot spittrace-1: at de 0 the Spitfire noses over in 0.75 s - its "swing" was a plane pivoting on its nose)
+function handsOff(key, sense, fx, sw, de) {
   const { sim } = simOf(key, sense, fx, 0, 0, sw);
   for (let i = 0; i < 180; i++) sim.step(1 / 60);
-  sim.ctl.thr = 1; sim.ctl.brake = 1;
+  sim.ctl.thr = 1; sim.ctl.brake = 1; if (de) sim.ctl.de = de;
   for (let i = 0; i < 60; i++) sim.step(1 / 60);
   let f0 = fwd(sim), turned = 0; sim.ctl.brake = 0;
   // (ENGTORQUE-WRAP, Pilot 8 Dec: the swing SUMMED a frame at a time - since the tail contact's laws (G3800 3cfc6d101)
@@ -255,6 +256,9 @@ function sharesOf(key) {
 }
 // walking pace, half the lift-off speed and the lift-off (the study's table, B)
 const SN_PLANES = [['cub', 'Cub', [5, 9, 17.5]], ['metal', 'C172', [5, 14, 28]], ['spitfire', 'Spitfire', [5, 20, 38]]];
+// (-5: the taildraggers' hands-off swing with the stick held back 0.5 - the tail down, as the Pilot's Notes hold it until
+// the rudder bites; the tricycle's stick at 0. Pilot spittrace-1: at 0 the Spitfire stood on its nose in 0.75 s)
+const SN_DE = { cub: 0.5, spitfire: 0.5 };
 function swirlNewMeasure() {
   const N = {};
   N.leakA = handsOff('cub', [1], ALL, false);
@@ -276,7 +280,7 @@ function swirlNewMeasure() {
       row.gridPhi = row.nw.tube ? gridFrac(row.nw.tube.c, 0.5 * row.nw.tube.span, row.nw.Rw) : -1;
       rows.push(row);
     }
-    N.planes[key] = { name, rows, shares: sharesOf(key), swingLv: handsOff(key, [1], ALL, false), swingSh: handsOff(key, [1], Object.assign({}, ALL, { finCap: 0 }), true), swingNw: handsOff(key, [1], ALL, true) };
+    N.planes[key] = { name, rows, shares: sharesOf(key), swingLv: handsOff(key, [1], ALL, false, SN_DE[key]), swingSh: handsOff(key, [1], Object.assign({}, ALL, { finCap: 0 }), true, SN_DE[key]), swingNw: handsOff(key, [1], ALL, true, SN_DE[key]) };
   }
   N.dc3Lv = handsOff('dc3', [1, 1], ALL, false); N.dc3Nw = handsOff('dc3', [1, 1], ALL, true);
   N.cases = casesMeasure();
@@ -417,7 +421,7 @@ function infoSwirlNew(N) {
   for (const [key] of SN_PLANES) {
     const P = N.planes[key];
     for (const r of P.rows) console.log(`INFO   ${P.name} ${String(r.V).padStart(4)} m/s  push ${f(r.lv.push, 0)} -> ${f(r.sh.push, 0)} -> ${f(r.nw.push, 0)}  rudder ${f(r.lv.rudder, 0)} -> ${f(r.sh.rudder, 0)} -> ${f(r.nw.rudder, 0)}  pedal ${f(r.lv.pedal, 3)} -> ${f(r.sh.pedal, 3)} -> ${f(r.nw.pedal, 3)}  spin taken ${f(Math.abs(r.lv.roll), 0)} -> ${f(Math.abs(r.sh.roll - r.ns.roll), 0)} -> ${f(Math.abs(r.nw.roll - r.ns.roll), 0)} of Qs ${f(r.nw.Qs, 0)} (tube share ${f(r.nw.capPhi, 3)}, K ${f(r.nw.capK, 3)})`);
-    console.log(`INFO   ${P.name} hands-off 5 s from the brakes: ${f(P.swingLv, 1)} -> ${f(P.swingSh, 1)} -> ${f(P.swingNw, 1)} deg left; fin shares ${P.shares.map(x => f(x, 2)).join(' ')}`);
+    console.log(`INFO   ${P.name} hands-off 5 s from the brakes${SN_DE[key] ? ' (stick back ' + SN_DE[key] + ')' : ''}: ${f(P.swingLv, 1)} -> ${f(P.swingSh, 1)} -> ${f(P.swingNw, 1)} deg left; fin shares ${P.shares.map(x => f(x, 2)).join(' ')}`);
   }
   console.log(`INFO   DC-3 hands-off: ${f(N.dc3Lv, 2)} -> ${f(N.dc3Nw, 2)} deg (wing engines: the fin flies in no wash)`);
   console.log('INFO   OUTSIDE: Spitfire II Pilot\'s Notes - full throttle, swing held by COARSE rudder against a full starboard trim (most of the travel at the start of the run)');
