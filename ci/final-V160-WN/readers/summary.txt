@@ -32,3 +32,4 @@ RWYKIT  GATE RWYKIT: PASS  | exit 0, wall 13 s
 RWYLIGHTS  GATE RWYLIGHTS: PASS  | exit 0, wall 7 s
 SHADOWSKY  GATE SHADOWSKY: PASS  | exit 0, wall 0 s
 SHMOVE  GATE SHMOVE: PASS  | exit 0, wall 0 s
+SITE  GATE SITE: PASS  | exit 0, wall 15 s
