@@ -7,3 +7,4 @@ runner: [CLOUD] WORKER-9, alone (c30f paused)
 commands: ci/treelight-2-WN/commands.txt, each from flyDiy/
 peak RSS: no /usr/bin/time here - ps -o rss of every process under the line, polled every 10 s; max of one process and max of the sum
 note: wall time and RSS are read by a 10 s poll, so a line under ~10 s shows 'wall 10 s' and 0 MB (it ended before the first reading); the gate's own time is in its row
+end UTC: 2026-12-30T15:42:20Z
