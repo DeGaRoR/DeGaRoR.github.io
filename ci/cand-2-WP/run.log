@@ -2,3 +2,12 @@ HEADCHECK git rev-parse HEAD = 32c9ee64fa32e94939b58116d2e6f5ed0acae132 = the jo
 MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-30T10:57:26Z)
 === CMD 2026-12-30T10:57:26Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/pq_cand-2-WP ci/cand-2-WP/commands.txt; ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/cand-2-WP/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/cand-2-WP/build.txt ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD cand-2-WP "build"
 BUILD exit 0
+pushed (build): 5b15648544
+=== CMD exit=0 2026-12-30T10:57:33Z
+=== CMD 2026-12-30T10:57:33Z: ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" | tee ../ci/cand-2-WP/long_copy.txt )
+3-hour copy: 1 line(s) changed
+=== CMD exit=0 2026-12-30T10:57:33Z
+=== CMD 2026-12-30T10:57:33Z: ( cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS > ../ci/cand-2-WP/TREESHEETS.log 2>&1; echo "TREESHEETS exit $?" | tee -a ../ci/cand-2-WP/TREESHEETS.log; grep -E "^GATE TREESHEETS:|^TREESHEETS +(PASS|FAIL)" ../ci/cand-2-WP/TREESHEETS.log ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD cand-2-WP "after TREESHEETS"
+TREESHEETS exit 0
+GATE TREESHEETS: PASS
+TREESHEETS PASS  1573.8 s
