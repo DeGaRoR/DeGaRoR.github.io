@@ -17,3 +17,7 @@ GATE GDSLICE: PASS
    line 5 exit 0 10:56:54
 GATE WATER: PASS
 WATER     PASS     7.8 s
+== line 6 start 10:56:57: node tools/run_gates.js --no-build --jobs=1 --verbose --only=SUNHZ
+   line 6 exit 0 10:57:06
+GATE SUNHZ: PASS
+SUNHZ     PASS     9.2 s

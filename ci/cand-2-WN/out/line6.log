@@ -1,0 +1,36 @@
+=== SUNHZ ===
+ok   0 the walk stops at the ground's own ceiling (the header has no hMax)
+  ok   0 the horizon walks the world's cells by their true ceiling
+  ok   0 the glare: its rays judge the meshes, the horizon the ground
+  ok   0 the old terrain walk only when the horizon is off
+  ok   0 the halo reads the same walk; app hands the glare the world (none in the shed)
+  ok   0 ?sunhz=0 keeps the old walks
+  ok   1 the module answers horizon / sunClear / HZ
+  ok   2 the shipped island, its Plateau Wild Strip (w15) and the ground's ceiling
+  ok   2 the ground's ceiling over the world stands over the strip (1117.3 m)
+  2: 360 azimuths over 2 eyes; the walk vs the dense one, worst 0.00015 (tangent); the old walk let a sun a disc under the ridge through at 337 (the most: the strip, the eye 2 m up, az 16 deg, 100 % of the fan)
+  ok   2 the azimuths judged (360)
+  ok   2 the horizon within 0.0015 (~0.09 deg) of the dense walk at every azimuth (0.00015)
+  ok   2 a sun a disc under the ridge: hidden whole, everywhere (0 leaks)
+  ok   2 the old walk let it through somewhere - the user's report, on this island (337 azimuths)
+  ok   2 half a sun over the ridge gives half, +-0.15 (0 off)
+  3: 60 frames, the eye 1.2 m sideways: new share 0.250..0.276 (0 jumps > 0.1), old 1.00..1.00 (0 jumps)
+  ok   3 the new share steady over 60 frames of eye motion (range 0.026, no frame-to-frame jump over 0.1)
+  4: ground reads a walk median 192, p95 556, max 997; ms (node, cells cold then warm) median 0.516, p95 2.557; cells read 7246
+  ok   4 a walk reads the ground a few hundred times (median 192 <= 600, p95 556 <= 2500)
+  ok   4 a still eye and sun: no new walk (the cache, 5 cm)
+  ok   5 no ceiling: the dense walk sees a thin wall the old walk stepped over (share 0.000)
+  ok   6 the page asks the world-wide ceiling while the world loads (world_boot.js)
+  ok   6 the world-wide ceiling is kept and counted (groundMaxRect.world)
+  ok   6 since the world was made: the island walked once and the premises once (2 walks over 2 asks, rows 2-4 among them)
+  ok   6 fifty more asks: no walk, the same answer (0 walks, 50 of 50 the same)
+  ok   6 a true bound: over every one of 1521 cells of 256 m on a 1 km lattice (their highest 1046.8 m, the kept 1117.3 m)
+  ok   6 only the world's own bounds answer past the span (a box 1 m wider, a 301 m box: Infinity)
+  ok   6 a new premises record: its part walked once inside the set, the island not again, the next ask from the kept answer (1 in the set, 0 after)
+GATE SUNHZ: PASS
+
+──────── summary ────────
+SUNHZ     PASS     9.2 s
+total              9.2 s
+
+BATTERY: PASS
