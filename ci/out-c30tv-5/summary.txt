@@ -114,3 +114,30 @@ PARKED    PASS   547.7 s
 PETRELTRIM PASS    73.4 s
 == WORKER-5 05:25:33: the list is HELD here, after line 18, for ws8592-WB (A0: a job NOW, needed by 05:45Z). run.sh was frozen while line 18 ran, so it never started line 19; the 'line 18 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 18's process status). It resumes in this same tree with START=19 bash ci/c30tv/run.sh 5 <same OUT>.
 == line 19 start 05:27:58: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NEWPLANE,METKIT,MAPBAKE,PANELGEAR,MIXLEAD,TOWNKIT,FITMANUAL,HEADING,STORYPACK,GRASSSIDES,DRYHULL,JOIN
+   line 19 exit 0 05:30:54
+GATE MIXLEAD: PASS
+GATE MAPBAKE: PASS
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GATE FITMANUAL: PASS
+GATE PANELGEAR: PASS
+GATE JOIN: PASS
+GATE NEWPLANE: PASS
+GATE TOWNKIT: PASS
+GATE METKIT: PASS
+GATE DRYHULL: PASS
+GATE STORYPACK: PASS
+GATE HEADING: PASS
+MIXLEAD   PASS    27.5 s
+MAPBAKE   PASS    39.0 s
+GRASSSIDES PASS    13.1 s
+FITMANUAL PASS    21.2 s
+PANELGEAR PASS    41.9 s
+JOIN      PASS    10.8 s
+NEWPLANE  PASS    68.6 s
+TOWNKIT   PASS    30.3 s
+METKIT    PASS    43.8 s
+DRYHULL   PASS    14.4 s
+STORYPACK PASS    16.8 s  [1 row PARKED]
+HEADING   PASS    17.1 s
+== line 20 start 05:30:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SITE,PLANELISTS,MUDCOAT,SKIN,STRUT,PICADDR,GENPAIRS,WINGSPLIT,ENGINE,DEFAULT,BOOMBOX,PLAYER
