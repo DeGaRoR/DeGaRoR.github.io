@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 09:42Z
+# WORKER-2 status, 2026-12-30 10:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1366,6 +1366,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:18 w2pg-WB: TREESHEETS still running at 35 min (page booted; the GPU process = SwiftShader at ~350% CPU, renderer 6.6 GB) - past where ig3b's run gave up at 5 min. No output yet (run_gates holds it till the gate ends)
 - 09:24 w2pg-WB: TREESHEETS PASS (2444 s) on TV3 tip f596644994: the page booted in 68 s and the loading cover went through 'patch ground: its fields' in <32 s (ig3b's impguard-3 tree sat on that step >150 s, twice), flew; P1-P4 ok, page exceptions none. IMPSHARE running
 - 09:42 DONE w2pg-WB (358a54afa): TREESHEETS PASS (2444 s), IMPSHARE PASS (1056 s) - page gates run on W2. Chrome = /usr/bin/google-chrome wrapper -> Chrome for Testing 158.0.8127.88 FULL (not headless shell), --headless=new, SwiftShader. On TV3 tip the 'patch ground' step passed (16-48 s); on ig3b's tree it stayed past 150 s twice: points at ig3b's tree, not proof. Pushed on claude/ci-results-w2pg-WB. W2 IDLE
+- 10:52 A0 'NOW': lzbase-WB (0c5865650, LAZY x2 on TV3 tip) then lzcand-WB (34fd4412b, LAZY x1 on the Brutus-5 candidate), alone, the list lines' own env -i + PLAYWRIGHT_BROWSERS_PATH. STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
