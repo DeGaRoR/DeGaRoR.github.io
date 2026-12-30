@@ -10170,7 +10170,13 @@
     if (!(w > 0) || !(f > 0)) return GD_ROOM.min;   // (no average yet: the least)
     return Math.max(GD_ROOM.min, Math.min(GD_ROOM.max, GD_ROOM.share * f - w));
   }
-  function gdJobStart() { GDX.job = { g: gdBuildSteps(), key: def, n: 0, max: 0, sum: 0, t0: performance.now() }; gdJobRun(); }
+  // ?gdcheck=1 (GATE GDSLICE only): the one-shot gather taken at the job's own moment, in the same task as its first slice (the
+  // propeller turns, the gear settles: a one-shot made later is another moment's grid) - the finished job's grid is held to it
+  function gdJobStart() {
+    let ref = null;
+    if (typeof location !== 'undefined' && /[?&]gdcheck=1(&|$)/.test(location.search)) { const U = gdU(), FBk = window.FLOWN_BAKE && window.FLOWN_BAKE.withKept; if (U) ref = FBk ? FBk(() => gdGather(U)) : gdGather(U); }
+    GDX.job = { g: gdBuildSteps(), key: def, n: 0, max: 0, sum: 0, t0: performance.now(), ref }; gdJobRun();
+  }
   function gdJobRun() {
     const J = GDX.job;
     if (!J) return;
@@ -10186,6 +10192,11 @@
     GDX.job = null;
     const G = r.value;
     GDX.slice = { slices: J.n, maxMs: Math.round(J.max * 100) / 100, sumMs: Math.round(J.sum), wallMs: Math.round(performance.now() - J.t0), grid: G ? [G.nx, G.ny, G.nz] : null };
+    if (J.ref && G) {   // (?gdcheck=1: the same moment's one-shot grid, cell for cell)
+      const R = J.ref.tris.length ? GROUND_DEPOSIT.make(J.ref.tris, J.ref.part, { h: G.h, zLow: J.ref.zLow }) : null;
+      let d = R ? 0 : -1; if (R) { const n = Math.min(R.occ.length, G.occ.length); for (let i = 0; i < n; i++) if (R.occ[i] !== G.occ[i]) d++; }
+      GDX.slice.check = { same: !!(R && R.nx === G.nx && R.ny === G.ny && R.nz === G.nz && R.o.join() === G.o.join() && d === 0), diff: d, occ: [G.occupied, R ? R.occupied : -1], o: [G.o.map(x => Math.round(x * 1000) / 1000), R ? R.o.map(x => Math.round(x * 1000) / 1000) : null] };
+    }
     if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('gdslice', GDX.slice.maxMs, GDX.slice);
   }
   function gdTake(U, G, t0) {

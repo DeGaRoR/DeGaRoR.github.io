@@ -15,7 +15,9 @@
 //      and each must be caught (a break that no longer applies to the source is a FAIL - REDS 30 Dec)
 //   P  the page (tools/_page_node.js: dev.html's own scripts, the virtual clock), three children, one page each:
 //      home   a garage boot, Go: the roll-out lands, the plane stands - the grid made in >= 10 slices, none past 4.5 ms of
-//             the page's clock, and the same bytes as FLYDIY_GD.build()'s one-shot grid made right after it
+//             the page's clock, and the same bytes as the one-shot grid of the job's OWN moment (?gdcheck=1: gdJobStart takes a
+//             one-shot gather in the same task as the first slice; a one-shot made later is another moment - the propeller
+//             turns, the gear settles: the first door run, 30 Dec, 272 / 104 cells - printed as INFO with both origins and counts)
 //      w14    the same from Forest Air Club (FLYDIY_ROUTE.spawn('w14') pressed in the shed, as the camp does)
 //      neg    THE PLANTED NEGATIVE: home with ?gdslice=0 - one slice (the old one-picture build): the rule above must call
 //             it red, or the gate is blind
@@ -95,8 +97,9 @@ function breaks(appSrc, gdSrc) {
 }
 
 // ---- P: the page ---------------------------------------------------------------------------------------------------------
-const PAGES = { home: { q: 'simw=0' }, w14: { q: 'simw=0', spawn: 'w14' }, neg: { q: 'simw=0&gdslice=0' } };
-const okSlices = r => !!(r.slice && r.slice.slices >= 10 && r.slice.maxMs <= 4.5 && r.same);
+const PAGES = { home: { q: 'simw=0&gdcheck=1' }, w14: { q: 'simw=0&gdcheck=1', spawn: 'w14' }, neg: { q: 'simw=0&gdslice=0&gdcheck=1' } };   // (?gdcheck=1: the job holds its grid to a one-shot gather of its OWN moment - 30 Dec, the first door run: a one-shot made ~27 s later differed by 272 / 104 cells, another moment's propeller and gear)
+const sameNow = r => !!(r.slice && r.slice.check && r.slice.check.same);
+const okSlices = r => !!(r.slice && r.slice.slices >= 10 && r.slice.maxMs <= 4.5 && sameNow(r));
 async function child(k) {
   const C = PAGES[k], out = { k, errors: [] };
   const { openPage } = require('./_page_node.js');
@@ -113,10 +116,10 @@ async function child(k) {
   const G = X().G;
   out.slice = X().slice || null;
   if (G) {
-    out.grid = [G.nx, G.ny, G.nz]; const occ = Buffer.from(G.occ), o = G.o.join();
+    out.grid = [G.nx, G.ny, G.nz]; const occ = Buffer.from(G.occ), o = G.o.join(); out.occ = G.occupied; out.o = G.o.map(x => Math.round(x * 1000) / 1000);
     const G2 = W.FLYDIY_GD.build();
     out.same = !!(G2 && G2.nx === G.nx && G2.ny === G.ny && G2.nz === G.nz && G2.o.join() === o && Buffer.compare(Buffer.from(G2.occ), occ) === 0);
-    if (G2 && !out.same) { let d = 0; const n = Math.min(G2.occ.length, occ.length); for (let i = 0; i < n; i++) if (G2.occ[i] !== occ[i]) d++; out.diffCells = d; out.grid2 = [G2.nx, G2.ny, G2.nz]; }
+    if (G2 && !out.same) { let d = 0; const n = Math.min(G2.occ.length, occ.length); for (let i = 0; i < n; i++) if (G2.occ[i] !== occ[i]) d++; out.diffCells = d; out.grid2 = [G2.nx, G2.ny, G2.nz]; out.occ2 = G2.occupied; out.o2 = G2.o.map(x => Math.round(x * 1000) / 1000); }
   }
   out.errors.push(...(P.errors || []).slice(0, 3).map(e => String(e).slice(0, 200)));
   return out;
@@ -128,8 +131,10 @@ function verdict(r) {
   if (r.k === 'neg') yes(!okSlices(r) && r.slice && r.slice.slices === 1, 'neg: ?gdslice=0 builds in ONE slice and the slice rule calls it red (' + sl + ') - the rule is not blind');
   else {
     yes(r.slice && r.slice.slices >= 10 && r.slice.maxMs <= 4.5, r.k + ': made in slices, none past 4.5 ms of the page\'s clock (' + sl + ')');
-    yes(r.same, r.k + ': the sliced grid = FLYDIY_GD.build()\'s one-shot grid, to the byte' + (r.same ? '' : ' (' + (r.diffCells != null ? r.diffCells + ' cells differ' : 'no one-shot grid') + ')'));
+    const C = r.slice && r.slice.check;
+    yes(sameNow(r), r.k + ': the sliced grid = the one-shot grid of the SAME moment (?gdcheck=1), to the byte' + (C ? ' (' + C.diff + ' cells differ; occupied ' + C.occ.join(' / ') + '; origin ' + JSON.stringify(C.o) + ')' : ' (no check record)'));
   }
+  if (r.grid) lines.push('  INFO ' + r.k + ': a one-shot FLYDIY_GD.build() made after the job (another moment: the propeller, the gear) - ' + (r.same ? 'the same bytes' : (r.diffCells != null ? r.diffCells + ' cells differ' : 'no grid')) + '; occupied ' + r.occ + (r.occ2 != null ? ' / ' + r.occ2 : '') + ', origin ' + JSON.stringify(r.o) + (r.o2 ? ' / ' + JSON.stringify(r.o2) : ''));
   if (r.k === 'w14') yes(!!r.spawned, 'w14: FLYDIY_ROUTE.spawn(\'w14\') pressed in the shed');
   return { lines, bad };
 }
