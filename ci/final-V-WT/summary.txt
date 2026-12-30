@@ -4,3 +4,4 @@ BUILD | exit 0 (log build.log; never committed)
 3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)
 COVERBLOCKS | exit 0 | GATE COVERBLOCKS: PASS | peak RSS 5988 MiB summed tree / 5948 MiB largest process | wall 603.0 s | 16:07:57-16:18:00Z
 COVERBLOCKS PASS   602.6 s
+DONE final-V-WT 16:18:06Z
