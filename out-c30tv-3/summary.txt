@@ -15,3 +15,7 @@ GATE SEATCULL - from the seat the aeroplane's rigid parts wholly outside the vie
 GATE SEATCULL: PASS
 SEATCULL  PASS  1357.7 s
 == line 5 start 00:03:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEIDS
+   line 5 exit 0 00:34:44
+GATE GARAGEIDS: PASS
+GARAGEIDS PASS  1848.3 s
+== line 6 start 00:34:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
