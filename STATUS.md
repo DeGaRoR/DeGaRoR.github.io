@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T15:55:21Z (UTC)
+- updated: 2026-12-30T16:04:32Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: c30f-W9 line 4, then treelight-4t, treelight-6 (pause 2), then c30f from line 5. savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE. BUSY: c30f-W9 (from line 5). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,14 +64,14 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c30f-W9 (the Brutus-5 full count): line 4 (GDSLICE) running since 15:43:46Z (resumed START=4). A0's new jobs came after the resume, so c30f PAUSES AGAIN after line 4, then resumes START=5 -> claude/ci-results-c30f-W9.
+- c30f-W9 (the Brutus-5 full count, from * A0 REDS): ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0. Lines 1-4 done (BUILD 0, TOUR PASS, GDSLICE PASS). Paused twice (after line 3 for treelight-2; after line 4 for treelight-4t / treelight-6); RESUMED 16:04:13Z with START=5 -> claude/ci-results-c30f-W9, a push after every line.
 
 ## Queue (in order)
-- treelight-4t-WN (A0): claude/ready/treelight-4t = 3fd02b3cac5d382a5ab3a159239218d1256fe070 (treelight-4 61660b763d an ancestor: yes). diff.txt pushed (_cover_check.js: 8o's full-rung wideK 0.5 -> 1). CHECK, BUILD, COMMITHYGIENE, COVER -> claude/ci-results-treelight-4t-WN.
-- treelight-6-WN (A0): claude/ready/treelight-6 = ebbd68afd39bdd756fcd62246fdd96fef5f2d7b4 (61660b763d and treelight-5 d563dfc556 ancestors: yes). Diffs pushed: --stat 2 files (render_world.js +5, _cover_check.js +3 -1); _cover_check.js 3fd02b3cac..ebbd68afd3 EMPTY; render_world.js TREELIGHT-5 (a sheet's trunk texels lit as bark). CHECK, BUILD, COMMITHYGIENE COVER IMPHOLD FADES -> claude/ci-results-treelight-6-WN.
-- then c30f-W9 resumes START=5.
+- (empty)
 
 ## Finished
+- treelight-6-WN (A0) -> claude/ci-results-treelight-6-WN: DONE 16:04:06Z PASS 4 / FAIL 0 / NO VERDICT 0 (ebbd68afd39bdd756fcd62246fdd96fef5f2d7b4; ancestors 61660b763d, d563dfc556 checked). CHECK ok, BUILD 0, COMMITHYGIENE COVER IMPHOLD FADES PASS. IMPHOLD's mean / card / trunk / brightness rows (all ok): 1, 2b, 3, 8 - word for word in summary.txt. Diffs in ci/treelight-6-WN/ (_cover_check.js 3fd02b3cac..ebbd68afd3: EMPTY).
+- treelight-4t-WN (A0) -> claude/ci-results-treelight-4t-WN: DONE 16:01:33Z PASS 2 / FAIL 0 (3fd02b3cac5d382a5ab3a159239218d1256fe070; ancestor 61660b763d checked). CHECK ok, BUILD 0, COMMITHYGIENE PASS, COVER PASS (8o: 'rungs wrong: none'). diff.txt = git diff 61660b763d 3fd02b3cac -- flyDiy/tools/_cover_check.js.
 - treelight-2-WN (from * A0 REDS) -> claude/ci-results-treelight-2-WN: TREELIGHT-2 WN DONE 15:42:20Z: PASS 8 / FAIL 1 / NO VERDICT 0 (treelight-2 = b945ee431b4f8f614bf4fb17e12e720e71f73731, alone between c30f lines 3 and 4).
     CHECK ok (render_world.js, trees.js), BUILD 0. PASS: COMMITHYGIENE TREES IMPHOLD FADES COVERBLOCKS COVERGROW GREENGRASS LAWN.
     COVER FAIL (1), word for word: '  FAIL 8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: full)'
