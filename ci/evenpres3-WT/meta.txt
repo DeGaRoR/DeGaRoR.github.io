@@ -1,2 +1,4 @@
 job evenpres3-WT (* A0 REDS): claude/game-evenpres3 = f9da9efe6ec5c1a3b3a3e99f9d7d8b943f000ae2 (not a ready; ancestor 61660b763d required); node --check src/viewer/app.js and src/viewer/render_world.js first (stop on failure), build, the 3 h copy, then COMMITHYGIENE FLIGHTREC AA INTROSCENE UISMOKE each alone, --jobs=1, no NODE_OPTIONS (as sent), CHROME=/opt/pw-browsers/chromium; WORKER-4, nproc 4, 16087 MiB, nothing else running; start 2026-12-30T18:58:57Z
 peak RSS from rsswall.py: the summed RSS of run_gates_long.js's whole process tree polled every 0.5 s, and the largest single process (getrusage of the waited children); wall = rsswall.py's own clock
+claude/game-evenpres3 = f9da9efe6ec5c1a3b3a3e99f9d7d8b943f000ae2 (ls-remote: f9da9efe6ec5c1a3b3a3e99f9d7d8b943f000ae2)
+HEAD f9da9efe6ec5c1a3b3a3e99f9d7d8b943f000ae2 (fresh detached worktree); 61660b763d is an ancestor: ok
