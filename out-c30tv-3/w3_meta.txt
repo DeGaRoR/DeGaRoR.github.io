@@ -1,3 +1,4 @@
 23:41:02 fresh detached worktree /workspace/wt-c30tv-W3 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 (TV2b d8d0841379 + ci/ only); cmd from the root: bash ci/c30tv/run.sh 3 "$PWD/out-c30tv-3" (run.sh + c30tv-W3.txt read first: 24 lines as committed, build, COMMITHYGIENE,BUILT, run_gates_long copy (untracked), 52 gates, DERIVED list:8,10,18,57; nothing committed under flyDiy/; built files never pushed)
 01:41:28 PAUSED after line 6 (line 6 exit 0 01:41:22); line 7 had just started and was stopped (A0: covr-W3 and mirr-W3 cut in); it resumes with START=7 in this same tree (built tree kept)
 02:16:39 RESUME START=7 in /workspace/wt-c30tv-W3 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 (git status, tracked, built aside: )
+03:56:03 run.sh (START=7) exit 0; git status at the end (tracked, built aside): 
