@@ -1,0 +1,57 @@
+--- a/flyDiy/src/viewer/render_world.js
++++ b/flyDiy/src/viewer/render_world.js
+@@ -5027,7 +5027,7 @@
+       pick.forEach((a, k) => {
+         const t = IMPA.tintU[a.layer];
+         U.uLayer.value = IMPA.sheetOf(a.layer); U.uHue.value = t ? t.uHue.value : 0; U.uSat.value = t ? t.uSat.value : 1; U.uLight.value = t ? (t.uLightB || t.uLight).value : 1;
+-        renderer.setViewport(k * T, 0, T, T); renderer.render(sc, cam);
++        { const rtPR = renderer.getPixelRatio(); renderer.setViewport(k * T / rtPR, 0, T / rtPR, T / rtPR); } renderer.render(sc, cam);
+         list.push({ u0: k / K, u1: (k + 1) / K, cy: a.cy, diam: a.diam, key: a.key });
+       });
+       renderer.setRenderTarget(pRT); renderer.setViewport(pVP); renderer.autoClear = pAC; renderer.setClearColor(pCol, pA);
+@@ -5299,6 +5299,9 @@
+       { const gc = renderer.getClearColor(pCol); if (gc && gc !== pCol) pCol.copy(gc); }
+       const pTM = renderer.toneMapping;
+       renderer.toneMapping = THREE.NoToneMapping;   // once, at the real draw
++      // a render target's rectangle is in ITS OWN pixels, and setViewport / setScissor multiply by the canvas's pixel ratio whatever is bound
++      // (a display at 125 / 150 % drew every cell that much too large and too far out: trees across cell borders, no cell empty)
++      const rtPR = renderer.getPixelRatio();
+       // ONE CAMERA BASIS, TWO SHEETS: albedo texel (x,y) and normal texel (x,y)
+       // are the same point on the same tree, which is what lets the draw light
+       // one with the other. Clear to transparent BLACK and unpremultiply at
+@@ -5317,15 +5320,15 @@
+           cam.lookAt(ctr);
+           cam.updateProjectionMatrix();
+           const TS = target === rtS || target === rtNS ? IMP_TILE * SS : IMP_TILE;
+-          renderer.setViewport(i * TS, j * TS, TS, TS);
+-          renderer.setScissor(i * TS, j * TS, TS, TS);
++          renderer.setViewport(i * TS / rtPR, j * TS / rtPR, TS / rtPR, TS / rtPR);
++          renderer.setScissor(i * TS / rtPR, j * TS / rtPR, TS / rtPR, TS / rtPR);
+           renderer.clearDepth();
+           renderer.render(sc, cam);
+         }
+         renderer.setScissorTest(false);
+       };
+       // the 2x target into the sheet's: one bilinear tap at each texel's corner is the box of its four
+-      const reduce = (from, to) => { if (from === to) return; renderer.setRenderTarget(to); renderer.setViewport(0, 0, N, N); renderer.clear(true, true, false); const R_ = bakeReduce(); R_.q.material.uniforms.uSrc.value = from.texture; renderer.render(R_.sc, R_.cam); };
++      const reduce = (from, to) => { if (from === to) return; renderer.setRenderTarget(to); renderer.setViewport(0, 0, N / rtPR, N / rtPR); renderer.clear(true, true, false); const R_ = bakeReduce(); R_.q.material.uniforms.uSrc.value = from.texture; renderer.render(R_.sc, R_.cam); };
+       const BAKE = (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.bake) || { value: 0 };
+       uNoBand.value = 1;                     // the bake sees every rung whole
+       BAKE.value = 1;                        // pass 1: albedo + coverage
+@@ -5489,6 +5492,7 @@
+       const pVP = renderer.getViewport(new THREE.Vector4()), pSC = renderer.getScissor(new THREE.Vector4());
+       { const gc = renderer.getClearColor(pCol); if (gc && gc !== pCol) pCol.copy(gc); }
+       const pTM = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping;
++      const rtPR = renderer.getPixelRatio();   // (as the tree sheets: the rectangle in the target's own pixels)
+       const drawAll = (target, pass) => {
+         mat.uniforms.uPass.value = pass;
+         renderer.setRenderTarget(target); renderer.autoClear = false; renderer.setClearColor(0x000000, 0); renderer.clear(true, true, false);
+@@ -5498,7 +5502,7 @@
+           mat.uniforms.uDir.value.copy(d);
+           cam.up.set(0, 1, 0); if (Math.abs(d.y) > 0.999) cam.up.set(0, 0, 1);
+           cam.position.copy(ctr).addScaledVector(d, R * 4); cam.lookAt(ctr); cam.updateProjectionMatrix();
+-          renderer.setViewport(i * IMP_TILE, j * IMP_TILE, IMP_TILE, IMP_TILE); renderer.setScissor(i * IMP_TILE, j * IMP_TILE, IMP_TILE, IMP_TILE);
++          renderer.setViewport(i * IMP_TILE / rtPR, j * IMP_TILE / rtPR, IMP_TILE / rtPR, IMP_TILE / rtPR); renderer.setScissor(i * IMP_TILE / rtPR, j * IMP_TILE / rtPR, IMP_TILE / rtPR, IMP_TILE / rtPR);
+           renderer.clearDepth(); renderer.render(sc, cam);
+         }
+         renderer.setScissorTest(false);
