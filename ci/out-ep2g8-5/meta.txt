@@ -1,5 +1,5 @@
 JOB ep2g8-5 (* A0 REDS: ep2g-8, list ci/ep2g8/ep2g8-W5.txt run EXACTLY as committed: 13 non-comment lines in the commit (A0's message said 14); pushed after every line (FLIGHTREC's run_gates is line 5), all run); out claude/ci-results-ep2g8-W5, ci/out-ep2g8-5/ (the folder out-ep2g8-5 as the job names it: summary.txt + line*.log; nothing built is pushed)
-start 2026-12-30T04:03:52Z; RUNNING
+start 2026-12-30T04:03:52Z; end 2026-12-30T04:04:51Z
 the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/ep2g-8 fetched by name; fresh detached worktree at 53bdcc933416d540d9889d6959bd4fb940667cf8, HEAD 53bdcc933416d540d9889d6959bd4fb940667cf8; from its root: bash ci/ep2g8/run.sh 5 $PWD/out-ep2g8-5 (its line 1 builds the sources; never committed; the list unedited, no line skipped)
 afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine (covr held between its lines 6 and 7, c30tv-W5 between 14 and 15; no process of either running)
