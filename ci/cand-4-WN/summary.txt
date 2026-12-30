@@ -19,3 +19,5 @@ PATCHFAR PASS
    (5 s)
 COVERBLOCKS PASS
    (996 s)
+rows with 'complementary': 
+DONE PASS 8 / FAIL 0 / NO VERDICT 0
