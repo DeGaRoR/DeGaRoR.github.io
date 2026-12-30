@@ -6,3 +6,5 @@ vegdesk-1-WP (WORKER-5) - ref claude/ready/vegdesk-1 = d5c3b03f12be11c6134609105
 12:36:23    PROGRAMS exit 0: GATE PROGRAMS: PASS
 12:36:23    program count rows: (22 programs warmed) (22 programs) (11 programs) 
 12:36:23 DONE PASS 1 / FAIL 0
+
+== WORKER-5 12:36:58: every count row of PROGRAMS here matches cand-4-WP's PROGRAMS (claude/ready/treefade-1 572b586bf7) row for row (0 differing lines): 22 programs warmed, 22 programs, 22 links, 11 stand-ins, 3 links 3 distinct, 0 links, 2 / 0 / 2 links, 11 rows 11 links, 11 programs, 11 links 2000 switches.
