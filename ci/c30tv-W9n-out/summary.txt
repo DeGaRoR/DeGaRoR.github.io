@@ -33,3 +33,10 @@ GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.htm
   FAIL  cub: STALE GPU BUFFERS after crash -> the shed -> roll-out (the CPU written without the upload): mesh:craftShadowFoldOut.position 303275 (bake off)
 GATE DMGUPLOAD: FAIL
 DMGUPLOAD FAIL   742.4 s  [3 shards]
+== line 8 start 02:30:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
+   line 8 exit 0 02:45:07
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+TAXICLEAR PASS   337.5 s  [4 shards]
