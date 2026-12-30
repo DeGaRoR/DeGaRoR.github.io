@@ -23,3 +23,18 @@ PACKINPUTS PASS     0.0 s
 GATE TARR: FAIL
 TARR      FAIL     1.1 s
 == line 8 start 09:38:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORLDRENDER
+   line 8 exit 0 09:38:39
+GATE WORLDRENDER: PASS
+WORLDRENDER PASS    11.0 s
+== line 9 start 09:38:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   line 9 exit 0 09:38:40
+GATE BOOT: PASS
+BOOT      PASS     0.1 s
+== per gate (w866-WT, 09:38:40)
+COMMITHYGIENE PASS       1 PASS;
+TARRPACE FAIL       1 FAIL (threw);
+PACKINPUTS PASS       1 PASS;
+TARR FAIL       1 FAIL;
+WORLDRENDER PASS       1 PASS;
+BOOT PASS       1 PASS;
+REDS W866 W T DONE 09:38:40: PASS 4 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
