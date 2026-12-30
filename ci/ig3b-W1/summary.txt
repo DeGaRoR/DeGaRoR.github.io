@@ -1,0 +1,1 @@
+RUNNING ig3b-W1 (started 08:41:07): claude/ci/ig3b-1 fe28f9c10, bash ci/ig3b/run.sh B "/workspace/wt-job-ig3b-W1/out-ig3b-B1" as written from the repo root, list ci/ig3b/ig3b-WB.txt as committed, alone; out-ig3b-B1/ pushed in place after every list line
