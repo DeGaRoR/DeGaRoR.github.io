@@ -1,0 +1,9 @@
+# cand-4-WP (WORKER-5), A0's Brutus-5 job; the list below is fixed before any gate runs
+# ref claude/ready/treefade-1 = 572b586bf7517288ebe2042ba252a287198671d3 (seen 2026-12-30T11:55:40Z)
+git merge-base --is-ancestor 7e43db8a235633d950ceeb3c7fdb45187ce8e61a 572b586bf7517288ebe2042ba252a287198671d3   # must be true, else STOP
+git worktree add --detach <fresh tree> 572b586bf7517288ebe2042ba252a287198671d3; cd flyDiy
+rm -rf tools/.joincache && node tools/build.js
+sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS
+# then every gate listed in ci/cand-4-WN/for-w1.txt on claude/ci-results-cand-4-WN (read once PROGRAMS ends; missing or empty = none), one at a time, same command
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS

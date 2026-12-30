@@ -1,0 +1,1 @@
+cand-4-WP: ref claude/ready/treefade-1 = 572b586bf7517288ebe2042ba252a287198671d3; started 2026-12-30T11:55:40Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone
