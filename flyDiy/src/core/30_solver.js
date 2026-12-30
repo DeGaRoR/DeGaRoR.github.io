@@ -2465,6 +2465,58 @@ function makeSim(def, world) {
     if (j < 0) j = 0; else if (j >= hbKz) j = hbKz - 1;
     return hbG[j * hbKx + k];
   }
+  // PIECE-CEIL (WS-841, * Engines · heat 30 Dec; A0): A WRECK IN PIECES LYING FAR APART had ONE box over all of them - the ceiling
+  // walked every metre between the pieces (300 m a side at the raster's 0.25 m: ~1.4 M lattice points a frame, then CEIL-GRID's 64
+  // cells over the same area again), and past GM_SPAN the box answered Infinity: every node read the ground every substep. When the
+  // nodes' box is wider than PB_SPAN a side (no aeroplane whole is: a 747 is 71 m long; so before a break, and while the pieces lie
+  // together, nothing here runs - the box as before, to the bit) the nodes are grouped into PIECES - the 8-neighbour components of
+  // the PB_C m cells they stand in, the cell doubled until at most PB_MAX pieces - and each piece takes its own box (its nodes' box
+  // grown by the frame's margin) and its own ceiling (groundMaxRect over it). A node skips over its piece's ceiling while it stands
+  // in its piece's box - the same true bound and the same `pen <= 0 -> continue`, the bits of FLYDIY_EXACT_GROUND=1; a node out of
+  // it, or in a piece whose box has no ceiling (past GM_SPAN), samples as before. FLYDIY_PIECECEIL=0 is the off switch (GATE
+  // PIECECEIL's A/B: the one box); params.pbMut lowers every piece's ceiling by that much (its mutant)
+  const PB_ON = !(typeof process !== 'undefined' && process.env && process.env.FLYDIY_PIECECEIL === '0');
+  const PB_SPAN = 96, PB_C = 8, PB_MAX = 16, PB_MUT = typeof P_.pbMut === 'number' ? P_.pbMut : 0;
+  const pbX0 = new Float64Array(PB_MAX), pbX1 = new Float64Array(PB_MAX), pbZ0 = new Float64Array(PB_MAX), pbZ1 = new Float64Array(PB_MAX);
+  const pbH = new Float64Array(PB_MAX), pbOf = new Int32Array(n).fill(-1);
+  let pbN = 0, pbK = -1;
+  // the frame's pieces over the nodes' box (x0..x1, z0..z1, not grown) - their count (0: none, the caller keeps the one box)
+  function pieceFrame(GM, x0, z0, mg) {
+    let C = PB_C, cellOf = null, root = null, nc = 0;
+    for (;;) {
+      const key = new Map(); cellOf = new Int32Array(n);
+      for (let i = 0; i < n; i++) {
+        const k = Math.floor((p[i*3] - x0) / C) * 65536 + Math.floor((p[i*3+2] - z0) / C);
+        let c = key.get(k); if (c === undefined) { c = key.size; key.set(k, c); } cellOf[i] = c;
+      }
+      const par = new Int32Array(key.size); for (let c = 0; c < par.length; c++) par[c] = c;
+      const find = c => { while (par[c] !== c) { par[c] = par[par[c]]; c = par[c]; } return c; };
+      for (const [k, c] of key) {
+        const kx = Math.floor(k / 65536), kz = k - kx * 65536;
+        for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
+          if (dx === 0 && dz === 0) continue;
+          const o = key.get((kx + dx) * 65536 + kz + dz); if (o === undefined) continue;
+          const a = find(c), b = find(o); if (a !== b) par[a < b ? b : a] = a < b ? a : b;
+        }
+      }
+      root = new Int32Array(par.length).fill(-1); nc = 0;
+      for (let c = 0; c < par.length; c++) { const r = find(c); if (root[r] < 0) root[r] = nc++; root[c] = root[r]; }
+      if (nc <= PB_MAX) break;
+      C *= 2;
+    }
+    for (let k = 0; k < nc; k++) { pbX0[k] = Infinity; pbX1[k] = -Infinity; pbZ0[k] = Infinity; pbZ1[k] = -Infinity; }
+    for (let i = 0; i < n; i++) {
+      const k = root[cellOf[i]], x = p[i*3], z = p[i*3+2]; pbOf[i] = k;
+      if (x < pbX0[k]) pbX0[k] = x; if (x > pbX1[k]) pbX1[k] = x; if (z < pbZ0[k]) pbZ0[k] = z; if (z > pbZ1[k]) pbZ1[k] = z;
+    }
+    for (let k = 0; k < nc; k++) {
+      pbX0[k] -= mg; pbX1[k] += mg; pbZ0[k] -= mg; pbZ1[k] += mg;
+      // (a piece of non-finite nodes has no box: no ceiling asked, none of its nodes skips)
+      const H = Number.isFinite(pbX0[k] + pbX1[k] + pbZ0[k] + pbZ1[k]) ? GM(pbX0[k], pbZ0[k], pbX1[k], pbZ1[k]) : Infinity;
+      pbH[k] = Number.isFinite(H) ? H + GC_MARGIN + 1e-6 - PB_MUT : Infinity;   // (Infinity: no node of it ever skips)
+    }
+    return nc;
+  }
   out.gndSampled = 0; out.gndSkipped = 0; out.gcCells = 0;
   function setGroundCone(on) { coneOn = !!on; }
   // THE FLOATS (H1, G382): a build on floats carries parts.floats — two
@@ -5194,7 +5246,9 @@ function makeSim(def, world) {
         gy = gH(p[i3], p[i3+2]); gcx[i] = p[i3]; gcz[i] = p[i3+2]; gcy[i] = gy; out.gndSampled++;
       } else if (hbLive && (SKI === null || SKI.of[i] < 0) && (!envLive || ENVK[i] < 0 || ENVL[ENVK[i]] === 0) && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1 && p[i3+1] - rC[i] > (hbGrid ? hbCell(p[i3], p[i3+2]) : hbH)) {
         out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue;
-      } else { gy = gH ? gH(p[i3], p[i3+2]) : 0; if (hbLive) out.gndSampled++; }
+      } else if (pbN > 0 && (SKI === null || SKI.of[i] < 0) && (!envLive || ENVK[i] < 0 || ENVL[ENVK[i]] === 0) && (pbK = pbOf[i]) >= 0 && p[i3] >= pbX0[pbK] && p[i3] <= pbX1[pbK] && p[i3+2] >= pbZ0[pbK] && p[i3+2] <= pbZ1[pbK] && p[i3+1] - rC[i] > pbH[pbK]) {
+        out.gndSkipped++; continue;   // PIECE-CEIL: over its piece's ceiling, in its piece's box (never a ski node - as the box's skip)
+      } else { gy = gH ? gH(p[i3], p[i3+2]) : 0; if (hbLive || pbN > 0) out.gndSampled++; }
       if (envLive && (kE = ENVK[i]) >= 0 && ENVL[kE]) {   // ROUGH GROUND: the tandem cam off the frame's profile
         const o = kE * 7, lf = ENVO[o+6];
         const a = (p[i3] - ENVO[o]) * ENVO[o+2] + (p[i3+2] - ENVO[o+1]) * ENVO[o+3] - ENVO[o+4];   // the axle along the profile
@@ -5549,7 +5603,7 @@ function makeSim(def, world) {
     }
     // the ceiling (above): only where the world's ground is the one it bounds
     const GM = coneOn && !coneLive && world ? world.groundMaxRect : null;
-    hbLive = false;
+    hbLive = false; pbN = 0;
     if (GM && GM.of === world.terrainH) {
       let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, v2 = 0;
       for (let i = 0; i < n; i++) {
@@ -5559,7 +5613,9 @@ function makeSim(def, world) {
       }
       const mg = 0.5 + 2 * Math.sqrt(v2) * dtFrame;
       hbX0 = x0 - mg; hbX1 = x1 + mg; hbZ0 = z0 - mg; hbZ1 = z1 + mg;
-      const H = GM(hbX0, hbZ0, hbX1, hbZ1);
+      // PIECE-CEIL (above): a box wider than PB_SPAN is the pieces' boxes, never the one walk between them (hbLive stays false)
+      if (PB_ON && (x1 - x0 > PB_SPAN || z1 - z0 > PB_SPAN)) pbN = pieceFrame(GM, x0, z0, mg);
+      const H = pbN > 0 ? Infinity : GM(hbX0, hbZ0, hbX1, hbZ1);
       // GROUND-CEIL (Astra's review, 26 Dec): a node within 3 cm OVER the ground still sets gTouch (the ground pass: pen > -0.03, the
       // next frame's aero cadence) - so the skip starts 3 cm over the ceiling: a skipped node is one the ground pass would have let go
       // without touching anything, the flight the no-skip flight's (FLYDIY_EXACT_GROUND=1) to the bit
@@ -5588,6 +5644,7 @@ function makeSim(def, world) {
       }
     }
     out.gcCells = hbGrid ? hbKx * hbKz : 0;          // (CEIL-GRID: the frame's cells, 0 = the box's one ceiling - GATE GROUNDCEIL 10's reading)
+    out.pbN = pbN;                                   // (PIECE-CEIL: the frame's pieces, 0 = the one box - GATE PIECECEIL's reading)
     _fbOk = false; obstFrame(dtFrame);              // WS-768: the frame box is worked out afresh, on first use
     out.obstNear = _obNearN;                        // (WS-768: the obstacles in reach this frame, armFrame's _obNear; GATE OBSTARM counts it)
     trunkFrame(dtFrame);
@@ -5806,6 +5863,7 @@ function makeSim(def, world) {
           vPrev && vPrev.slice(), hdgPrev, totalM, coneOn, coneLive, coneS2, hbLive, hbH, hbX0, hbX1, hbZ0, hbZ1, wetArm,
           _tkN, _prN, _tkHits, postLive, clMs, clArm, clDirty, _w0x, _w0y, _w0z, hbGrid, hbKx, hbKz, hbCw, hbCd],
       G: hbGrid ? hbG.slice(0, hbKx * hbKz) : null,   // CEIL-GRID: the frame's cells
+      PB: pbN > 0 ? [pbN, pbX0.slice(0, pbN), pbX1.slice(0, pbN), pbZ0.slice(0, pbN), pbZ1.slice(0, pbN), pbH.slice(0, pbN), pbOf.slice()] : null,   // PIECE-CEIL: the frame's pieces
       // G2400: the load aboard rides the snapshot (its masses are in `m` above; the list says what they are on top of)
       X: FRX ? FRX.slice() : null, L: FRL ? FRL.map(a => a.slice()) : null,
       // WATER TANKS: what has left each node, and the tanks' state (the masses themselves are in `m` above)
@@ -5837,6 +5895,7 @@ function makeSim(def, world) {
      _tkN, _prN, _tkHits, postLive, clMs, clArm, clDirty, _w0x, _w0y, _w0z, hbGrid, hbKx, hbKz, hbCw, hbCd] = Sn.S;
     if (hbGrid === undefined) { hbGrid = false; hbKx = 1; hbKz = 1; hbCw = 0; hbCd = 0; }   // (a snapshot from before CEIL-GRID)
     if (hbGrid && Sn.G) hbG.set(Sn.G); else hbGrid = false;
+    if (Sn.PB) { pbN = Sn.PB[0]; pbX0.set(Sn.PB[1]); pbX1.set(Sn.PB[2]); pbZ0.set(Sn.PB[3]); pbZ1.set(Sn.PB[4]); pbH.set(Sn.PB[5]); pbOf.set(Sn.PB[6]); } else pbN = 0;   // PIECE-CEIL
     if (vPrev) vPrev = vPrev.slice();
     if (OCC) { genOccReset(OCS); DMG.occ = null; }   // G2373: a snapshot is a whole aeroplane - no record carried over
     return true;
