@@ -2,3 +2,4 @@
 -- WORKER-2: pass 2 stopped at line 6's start 01:32:28 for A0's covr-W1 insert (line 5 was the last one finished); line 6 reruns whole on resume
 -- WORKER-2: a pass stopped at line 7's start 01:57:46 for A0's keyh-W1 + mirw-W1 insert (line 6 was the last one finished); line 7 reruns whole on resume
 -- WORKER-2: a pass stopped at line 9's start 02:54:34 for A0's w860-W2 insert (line 8 was the last one finished); line 9 reruns whole on resume
+-- WORKER-2: line 9 cut mid-run 04:51:05 for A0's tv3s4-WN insert (NO VERDICT, cut); line 8 was the last one finished; line 9 reruns whole on resume
