@@ -1,0 +1,28 @@
+  1 OFF IS TODAY: no assist 6d6f7efd, step at OFF 6d6f7efd, LIGHT 90aa5dee - ok
+  2 Cub calm (Vs 16.0 m/s)
+      OFF  : worst 21.9 m off the line, heading 179.9 deg, ground yaw rate 112.4 deg/s, lift-off NONE
+      LIGHT: worst 9.2 m off the line, heading 9.5 deg, ground yaw rate 9.0 deg/s, lift-off t 10.9 s - FAIL: off the line 9.2 m > 6
+      FULL : worst 3.2 m off the line, heading 4.1 deg, ground yaw rate 7.9 deg/s, lift-off t 10.9 s - FAIL: off the line 3.2 m > 3
+  2 Cub 3 m/s across (Vs 16.0 m/s)
+      OFF  : worst 16.6 m off the line, heading 179.9 deg, ground yaw rate 119.0 deg/s, lift-off NONE
+      LIGHT: worst 25.4 m off the line, heading 21.1 deg, ground yaw rate 9.5 deg/s, lift-off t 10.9 s - FAIL: off the line 25.4 m > 6
+      FULL : worst 5.1 m off the line, heading 6.4 deg, ground yaw rate 9.9 deg/s, lift-off t 10.8 s - FAIL: off the line 5.1 m > 3
+  2 Jodel calm (Vs 19.0 m/s)
+      OFF  : worst 36.9 m off the line, heading 179.9 deg, ground yaw rate 125.6 deg/s, lift-off NONE
+      LIGHT: worst 5.2 m off the line, heading 10.4 deg, ground yaw rate 9.1 deg/s, lift-off t 15.2 s - FAIL: heading 10.4 deg > 5
+      FULL : worst 2.8 m off the line, heading 6.6 deg, ground yaw rate 13.5 deg/s, lift-off t 15.1 s - FAIL: heading 6.6 deg > 5
+  2 Jodel 3 m/s across (Vs 19.0 m/s)
+      OFF  : worst 26.8 m off the line, heading 180.0 deg, ground yaw rate 129.8 deg/s, lift-off NONE
+      LIGHT: worst 13.5 m off the line, heading 13.9 deg, ground yaw rate 15.8 deg/s, lift-off t 14.6 s - FAIL: off the line 13.5 m > 6
+      FULL : worst 4.1 m off the line, heading 5.6 deg, ground yaw rate 17.0 deg/s, lift-off t 14.7 s - FAIL: off the line 4.1 m > 3
+  2 C172 calm (Vs 25.8 m/s)
+      OFF  : worst 48.9 m off the line, heading 179.8 deg, ground yaw rate 52.0 deg/s, lift-off NONE
+      LIGHT: worst 42.4 m off the line, heading 9.4 deg, ground yaw rate 4.9 deg/s, lift-off t 19.0 s - FAIL: off the line 42.4 m > 6
+      FULL : worst 4.4 m off the line, heading 3.8 deg, ground yaw rate 3.3 deg/s, lift-off t 19.0 s - FAIL: off the line 4.4 m > 3
+  2 C172 3 m/s across (Vs 25.8 m/s)
+      OFF  : worst 176.8 m off the line, heading 179.9 deg, ground yaw rate 26.8 deg/s, lift-off t 35.5 s
+      LIGHT: worst 97.4 m off the line, heading 25.2 deg, ground yaw rate 5.9 deg/s, lift-off t 20.3 s - FAIL: off the line 97.4 m > 6
+      FULL : worst 6.7 m off the line, heading 5.2 deg, ground yaw rate 4.0 deg/s, lift-off t 19.1 s - FAIL: off the line 6.7 m > 3
+  3 THE FEET WIN (Cub, LIGHT): FAIL: the rudder moved 35.22 /s after the release (after the release the assist's rudder at most 35.22 /s)
+  A0 THE ROWS GO RED: a run 6 m off at FULL -> off the line 6.0 m > 3; a share of 0.1 under the pedal -> the share 0.100 0.35 s after the pedal step - ok
+GATE RUDDERASSIST: FAIL (13) 2 Cub calm light, 2 Cub calm full, 2 Cub 3 m/s across light, 2 Cub 3 m/s across full, 2 Jodel calm light, 2 Jodel calm full, 2 Jodel 3 m/s across light, 2 Jodel 3 m/s across full, 2 C172 calm light, 2 C172 calm full, 2 C172 3 m/s across light, 2 C172 3 m/s across full, 3
