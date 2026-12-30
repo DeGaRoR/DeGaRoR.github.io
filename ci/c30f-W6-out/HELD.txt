@@ -1,0 +1,9 @@
+HELD by WORKER-6: line 8 of ci/c30f/c30f-W6.txt, as committed (12 gates):
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,SKISARDENT,RODROW,LINKFLEX,TAKEOFF,PHONETRIP,BENCHTORN,STICKERFIT,SNOWFLY,COOL,WXMENU,PILLAR
+WHY: TAKEOFF holds a verdict on measured time - tools/_takeoff_check.js:325 check(cpu < 60, 'crosswind limit: measured inside a
+  minute of CPU time'), cpu from process.cpuUsage around genCrosswindLimit (lines 304-307). This worker's rules from the user
+  refuse timing gates. The line runs its 12 gates in one run_gates call, so the whole line is held (A0: "HOLD that line only");
+  the other 11 gates on it are node-only and could run on their own line, as c30tv-W6x did.
+HOW: the list is NOT edited (its blob 04b623680292f03523eeb499f0cc1530c6321c64 = the commit's 04b623680292f03523eeb499f0cc1530c6321c64). run.sh runs every line in order; a watcher (polling every 20 ms)
+  stops line 8's run_gates process tree the moment it appears. Line 8 ends non-zero with no GATE line, and its 12 gates show as
+  NO VERDICT in run.sh's per-gate rows: that NO VERDICT is this HOLD, not a fault. The watcher's own log is watcher.txt.
