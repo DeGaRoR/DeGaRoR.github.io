@@ -1,2 +1,8 @@
-RUNNING sm5-WN on WORKER-4, 05:23Z; run.sh's summary so far is ci/sm5-WN/out-sm5-N/summary.txt; its last line:
-== line 8 start 05:23:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+run.sh exit 0; its per-gate rows word for word (whole summary: ci/sm5-WN/out-sm5-N/summary.txt):
+== per gate (sm5-WN, 05:27:13)
+COMMITHYGIENE PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+COVER PASS       1 PASS;
+LAWN PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+REDS SM5 W N DONE 05:27:13: PASS 5 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

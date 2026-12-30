@@ -25,3 +25,13 @@ GATE LAWN
 GATE LAWN: PASS
 LAWN      PASS    30.7 s
 == line 8 start 05:23:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   line 8 exit 0 05:27:13
+GATE COVERBOOT: PASS
+COVERBOOT PASS   207.4 s
+== per gate (sm5-WN, 05:27:13)
+COMMITHYGIENE PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+COVER PASS       1 PASS;
+LAWN PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+REDS SM5 W N DONE 05:27:13: PASS 5 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
