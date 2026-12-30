@@ -52,3 +52,7 @@ PAGERIG   PASS     5.1 s
 GATE SETTLE: PASS
 SETTLE    PASS     4.3 s
 == line 14 start 13:59:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STANDYIELD
+   line 14 exit 0 14:53:47
+GATE STANDYIELD: PASS
+STANDYIELD PASS  3232.9 s
+== line 15 start 14:53:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
