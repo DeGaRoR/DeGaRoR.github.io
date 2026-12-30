@@ -27,3 +27,15 @@ LAKEBED   PASS    11.5 s
 GATE SHMOVE: PASS
 SHMOVE    PASS     0.0 s
 == line 9 start 06:18:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   line 9 exit 0 06:23:13
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   307.2 s
+== per gate (wp4-WN, 06:23:13)
+COMMITHYGIENE PASS       1 PASS;
+WATER PASS       1 PASS;
+MIRROWN PASS       1 PASS;
+LAKEBED PASS       1 PASS;
+SHMOVE PASS       1 PASS;
+FRAMECOST PASS       1 PASS;
+REDS WP4 W N DONE 06:23:13: PASS 6 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
