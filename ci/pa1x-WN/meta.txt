@@ -1,0 +1,7 @@
+id: pa1x-WN (from * A0 REDS)
+ref: 432d2cb322ecef719cbd8ecc7c0165f59603c2ed (claude/ci/pa1x-WN), fresh detached worktree, HEAD 432d2cb322ecef719cbd8ecc7c0165f59603c2ed
+start UTC: 2026-12-30T08:13:22Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/pa1x/run.sh "$PWD/out-pa1x-N" 
+out: ci/pa1x-WN-out/ = out-pa1x-N/ copied after every step; ci/pa1x-WN/summary.txt = its summary.txt
