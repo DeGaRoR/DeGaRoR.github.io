@@ -43,3 +43,8 @@ DMGWALL   PASS   427.9 s
 GATE PILOTACT: PASS
 PILOTACT  PASS    89.9 s
 == line 10 start 16:38:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
+   line 10 exit 0 16:38:37
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+GATE QSPARITY: PASS
+QSPARITY  PASS    18.0 s
+== line 11 start 16:38:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,WETFX-PAGE,GPSFACE,MISSIONFEAS,STOL,BOATLAB,POD,PHONEFX,LABEND,NACELLE,PANELRULES,BIPLANE
