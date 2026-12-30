@@ -1,0 +1,2 @@
+2026-12-30T02:47:37.300Z line 12 started: pid 25865 (+ tree: 25865 25872 25874 25875 25876 25877 25878 25884 25873 25879 25880 25881 25882 25883 25885 25866 25867 25868 25869 25870 25871 ) - node tools/run_gates_long.js --no-build --jobs=2 --verbose -|/opt/node22/bin/node _finalclear_check.js|/opt/node22/bin/node _turnpad_check.js --selftest|
+2026-12-30T02:47:37.307Z line 12 stopped (HELD)

@@ -41,3 +41,9 @@ PILOTMATRIX PASS   377.3 s
 GATE TREEWALK: PASS
 TREEWALK  PASS   275.1 s
 == line 11 start 02:47:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGLOOK
+   line 11 exit 0 02:47:37
+GATE DMGLOOK: PASS
+DMGLOOK   PASS    30.6 s
+== line 12 start 02:47:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERTANK,LINKFLEX,TURNPAD,PLAN,WINCH,FLOATSCLASSIC-WATER,ENGN,DESIGNCHECK,PHONEFX,COWL,DASH,FINALCLEAR
+   line 12 exit 137 02:47:37
+== line 13 start 02:47:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MATLIB,TANKBAYS,WATERRAMP,GREENGRASS,ENGMESH,ECON,CREWSYM,HONEST,KNIFE,STRIPSURF,CLOCK,ENGHEADS
