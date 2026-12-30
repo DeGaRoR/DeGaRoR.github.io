@@ -17,3 +17,20 @@ GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, a
 GATE TREESHEETS: PASS
 TREESHEETS PASS  1141.9 s
 == line 6 start 02:46:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+   line 6 exit 0 02:51:26
+GATE SOFTGPU: PASS
+SOFTGPU   PASS   299.2 s
+== line 7 start 02:51:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAGERIG
+   line 7 exit 0 02:51:32
+GATE PAGERIG: PASS
+PAGERIG   PASS     5.1 s
+== line 8 start 02:51:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT
+   line 8 exit 0 02:51:37
+GATE SPLAT: PASS
+SPLAT     PASS     5.2 s
+== line 9 start 02:51:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLLOSS
+   line 9 exit 0 02:51:37
+GATE GLLOSS
+GATE GLLOSS: PASS
+GLLOSS    PASS     0.1 s
+== line 10 start 02:51:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RADIALDIV
