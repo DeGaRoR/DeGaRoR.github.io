@@ -259,3 +259,293 @@ GATE DMGDAMP: FAIL (4)
 [run_gates] 11/12 jobs done · running WALKSKIP 261 s
 [run_gates] 11/12 jobs done · running WALKSKIP 291 s
 [run_gates] 11/12 jobs done · running WALKSKIP 321 s
+=== WALKSKIP ===
+GATE WALKSKIP - on by default (?mwfix=0 off): the standing scenery out of the matrix walk, everything else as it was (the page in node)
+  ok   0  the switch: on by default and with ?mwfix=1, off with ?mwfix=0 and with no page
+  ok   1a  the switch is on by default (no ?mwfix in the query)
+  ok   1b  the garage: 2406 objects drawn from, stops 0
+  ok   2  HOME: 174 stops, 6044 objects under them, 3538 visited of 10478, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 10489 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":8,"premises:animals":968,"craft":464}, on {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":464}
+  ok   3c  on again: 174 stops, 6044 objects under them, 3581 visited of 10528, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 172 stops, 5869 objects under them, 4497 visited of 11278, wrong 0, elsewhere 0
+  ok   4b  back at HOME: 174 stops, 6059 objects under them, 4020 visited of 10947, wrong 0, elsewhere 0
+  ok   5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 16 frames
+  ok   5c  after: 173 stops, 4276 objects under them, 5797 visited of 10942, wrong 0, elsewhere 0
+  ok   6  a wing torn off (20 breaks): wrong or stray stops on any frame 0; after 174 stops, 6060 objects under them, 3985 visited of 10913, wrong 0, elsewhere 0
+  ok   7a  rolling in: stray stops 0
+  ok   7b  the garage: 2424 objects drawn from, stops 0
+  ok   7c  out again: 174 stops, 6060 objects under them, 3971 visited of 10899, wrong 0, elsewhere 0
+  ok   8  the page's own check agrees: 174 stops, 6060 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+GATE WALKSKIP: PASS
+=== POSETOL ===
+PASS 4 ?posetol=0 / FLYDIY_POSE_TOL = 0: the floor everywhere, no link-only frame, every rig written (a future replay sets FLYDIY_POSE_TOL = 0)
+  PASS 2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit's included)
+  PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1
+  (game page live: true)
+  (reference page live: true)
+  (frames 910; the game page kept 244 frames and 574 rigs; damage moved on 2 frames; structural {"damaged":true,"broken":39})
+  (taxi: 144 frames, largest gap 5.175 mm / 0.154 px past the floors; forced 0 (largest 0.000 mm); why {"eye":144}; negative 0 over, 0.00 px)
+  (cockpit: 60 frames, largest gap 1.221 mm / 0.038 px past the floors; forced 0 (largest 0.000 mm); why {"cockpit":60}; negative 0 over, 0.00 px)
+  (back to orbit: 96 frames, largest gap 2.297 mm / 0.035 px past the floors; forced 1 (largest 0.000 mm); why {"inside":1,"eye":94,"net":1}; negative 0 over, 0.00 px)
+  (pause: 60 frames, largest gap 1.406 mm / 0.016 px past the floors; forced 30 (largest 0.273 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (photo: 60 frames, largest gap 1.289 mm / 0.014 px past the floors; forced 30 (largest 0.049 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (hard landing: 310 frames, largest gap 4.019 mm / 0.037 px past the floors; forced 246 (largest 0.000 mm); why {"net":1,"eye":64,"not asked":244,"dmg":1}; negative 0 over, 0.00 px)
+  (negative: 180 frames, largest gap 35.403 mm / 1.139 px past the floors; forced 2 (largest 0.000 mm); why {"eye":178,"net":2}; negative 877 over, 1.14 px)
+  PASS   the pages fly the same: their nodes agree to the bit every frame  [largest node gap 0]
+  PASS SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 244 frames, 574 rigs]
+  PASS 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [144 frames, 0.154 px]
+  PASS 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [60 frames, 0.038 px]
+  PASS 1 back to orbit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [96 frames, 0.035 px]
+  PASS 1 hard landing: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [310 frames, 0.037 px]
+  PASS 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)  [0.211 px]
+  PASS 2 the hard landing breaks the gear and moves the damage state; those frames are forced (why dmg)  [dmg frames 2, broken 39]
+  PASS 2/3 every forced frame (dmg, held, net) within the two floors of the exact pose  [0 mesh-frames over]
+  PASS 3 pause: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 3 photo: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 4 ?posetol=0: no link-only frame, no rig kept  [link-only 0, rigs kept 0]
+  PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]
+  PASS   no new page errors  [0 vs 0]
+GATE POSETOL: PASS
+=== ENGN ===
+PASS 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less
+PASS 1 five engines: thrL / thrR are the throttle times their side's mean lever, a cut engine 0
+PASS 1 eight engines, no lever touched: both sides on the main throttle
+PASS 1 side levers: none up to four engines, none when a side has no engine, twenty engines have them
+PASS 1 engines are counted from the left: a pair's left one first, the others as they stand
+PASS 1 a nose engine added after others keeps the number the garage calls it by, and the order is the numbers turned round
+PASS 2 a twin, the engines menu never opened: the key of engine 2 moves the RIGHT engine's lever alone (the frame's first)
+PASS 2 ...and the base's did nothing there (the fault this row holds)
+PASS 2 no lever touched: no record made (the main throttle's, as before)
+PASS 2 a single engine: no record made
+PASS 2 seven engines: engine 1's key moves the left side, the right and the centre engine stay
+PASS 2 ...engine 2's key the right side
+PASS 2 one engine of a side moved by itself: it stays where it was put, the side's lever lets go
+PASS 2 the controls panel names the sides on an eight, and engine 1 again on a twin
+PASS 3 the sound: 1 to 4 engines, the parameter block = the base's to the bit, the eye moving
+PASS 3 eight engines, heard from the right: the four slots are the right wing's four, each with its own engine's numbers
+PASS 3 ...the eye crossing to 3 m off the left tip, they move over within two seconds
+PASS 3 ...then 40 m off the right: an engine only a tenth nearer takes no slot (engine 0 at 42 m keeps its own against engine 1 at 38 m)
+PASS 3 ...the eye on the centreline, trembling: two equal engines never trade places
+PASS 3 a new aeroplane: every slot its own engine again
+PASS 4 the cockpit is drawn in every case (crew and panel parts found)
+PASS 4 one to four engines: the levers, the panel and their every vertex = the base's (12 layouts)
+PASS 4 the tandem: two engines, two levers (one on the base)
+PASS 4 the levers stand as the engines do, from the left
+PASS 4 five engines: one lever a side, on the wall, the dash and the console
+PASS 4 five: the engine selector has 5 positions
+PASS 4 eight engines: one lever a side, on the wall, the dash and the console
+PASS 4 eight: the engine selector has 8 positions
+PASS 4 twenty engines: one lever a side, on the wall, the dash and the console
+PASS 4 twenty: the engine selector has 20 positions
+PASS 4 centre (six, none off the centreline): one lever, the main throttle's, on the wall, the dash and the console
+PASS 4 centre: the engine selector has 6 positions
+PASS 4 no selector up to four engines
+PASS 5 the dials read the selector's engine on an eight, held to the engines there are
+PASS 5 up to four engines: engine 1, as before
+GATE ENGN: PASS
+=== NEWPLANE-BUILDS ===
+3 FIXED BUILDS (the chooser's path, joined) - one per gear kind + the saved failure fixtures
+  ok     fixed taildragger: {"model":"continental O-200","cowl":"flat","fit":{"s1Z":2.092,"s1Drop":0.368,"passes":1},"engines":1,"empty":360.21,"gross":525.01,"Vs":76.25,"TORun":187,"climb":4.91,"sm":0.28,"deck":11.87,"propClear":0.24,"noseOver":15 (11.0 s)
+  ok     fixed tricycle: {"model":"lycoming IO-360","cowl":"flat~tour","fit":{"wgDx":-0.08,"s1Z":1.469,"s1Drop":0.54,"s2Drop":0.6,"passes":2},"engines":1,"empty":573.41,"gross":758.21,"Vs":78.7,"TORun":160,"climb":6.31,"sm":0.28,"deck":1.17,"pro (22.9 s)
+  ok     fixed floats: {"model":"rotax 582","cowl":"inline","fit":{"fltDrop":1.55,"passes":1},"engines":1,"empty":314.7,"gross":409.1,"Vs":64.52,"TORun":96,"climb":4.87,"sm":0.15,"deck":0,"propClear":0.38,"noseOver":null,"dcWarn":[],"band":"gr (9.0 s)
+  ok     fixed f1_lsa_trike_stance (validation A: the LSA tricycle sat 5.5 deg nose-up with 0.10 m of prop clearance, then -9 deg after a first fit): {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.723,"s1Drop":0.457,"passes":3,"s2Drop":0.518},"engines":1,"empty":254.65,"gross":396.45,"Vs":70.45,"TORun":132,"climb":5.39,"sm":0.29,"deck":1.21,"propClear":0.37, (11.9 s)
+  ok     fixed f2_ulm_pusher_balance (validation A: the microlight pusher flew a -13.5 % margin (unstable) and its pilot rejected the take-off): {"model":"rotax 582","cowl":"inline@pusher","fit":{"wgDx":-0.54,"s1Z":1.049,"s1Drop":0.45,"s2Drop":0.131,"passes":1},"engines":1,"empty":302.34,"gross":428.34,"Vs":67.09,"TORun":151,"climb":3.56,"sm":0.15,"deck":1.19,"pr (11.1 s, 1 standing)
+  ok     fixed f4_twinrod_taildragger_deck (validation A pair 3: a twin-tube taildragger sat 17.6 deg three-point, 35-40 deg after the fit nosed it over (the tailwheel leg is s2_twLegDrop)): {"model":"pipistrel E-811","cowl":"electric","fit":{"s1Z":1.563,"s1Drop":0.56,"passes":1},"engines":3,"empty":661.06,"gross":845.86,"Vs":90.87,"TORun":154,"climb":9.54,"sm":0.21,"deck":12.18,"propClear":0.26,"noseOver":1 (14.6 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20817 (NEWPLANE_SEED=20817 replays it)
+  ok     random 20817#0: composed and built (ulm pusher inline low floats, empty 211 kg)
+  ok     random 20817#1: composed and built (eab pushPull electric mid trike, empty 407 kg)
+  ok     random 20817#2: composed and built (n23 pusher electric biplane trike, empty 636 kg)
+  ok     random 20817#3: composed and built (ul1 twin electric low trike, empty 183 kg)
+  ok     random 20817#4: composed and built (ulm pusher radial mid trike, empty 302 kg)
+  11 ok, 0 failed, 88.3 s
+GATE NEWPLANE-BUILDS: PASS
+=== PETRELTRIM ===
+card builds/candidates/superpetrel_V4_2.json  599.4 kg  gear tricycle
+  CG x 1.391 y 0.605; the hull step keel x 1.624 y 0.003, stern x 3.05: the step 21.2 deg aft of the CG (the seaplane rule 10-15)
+  the thrust line 0.841 m over the CG; the tail 47 nodes, its underside 0.590 m over the step keel; the boom upsweep 15.4 deg (node 16 -> 28)
+PASS (a) REST: the tail 0.17 m over the water at rest (>= 0.10)
+PASS (b) RUN: the fin, the rudder (over the root) and the tailplane lowest on the run 0.26 m over the water (> 0: never touch)
+PASS (b3) FOOT: the fin's root and the tail post (on the boom) lowest on the run -0.09 m over the water (>= -0.15: a brief dip over the hump allowed, A0 13 Nov)
+PASS (b2) BOOM ROOT: the boom's lowest on the run -0.20 m over the water (>= -0.4: the hump's squat, a coarse bound)
+PASS (c) LEVEL: the highest pitch on the water 7.2 deg <= the boom's upsweep 15.4 deg (at most parallel)
+PASS (d) AWAY: 30 kt at 17.8 s, lift-off at 25.8 s (inside 90 s)
+PASS (e) STABLE MIN: 458.1 kg, CG 37.5 % MAC, static margin 0.96 % (>= 0.15)
+PASS (e) STABLE TYP: 485.2 kg, CG 36.6 % MAC, static margin 2.03 % (>= 1.25)
+PASS (e) STABLE MTOW: 649.0 kg, CG 27.1 % MAC, static margin 13.06 % (>= 12.15)
+PASS (g) FINITE HOME: 300 steps from rest all finite
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+=== FLOATSCLASSIC-WATER ===
+WATER - stands, floats at gross, taxies, lifts off
+  ok    the DC-3 candidate carries the EDO 78-28000 through the join (12.8 m x 1.73 m: inside the EDO family's widened bounds)
+  DC-3 on EDO 78-28000: 13129 kg, floats EDO 78-28000 12.80 x 1.73 x 1.26 m (edo), pair 26527 kg
+  ok    DC-3 on EDO 78-28000: floats at gross - reserve 2.02 (1.8 needed), sized
+  ok    DC-3 on EDO 78-28000: stands afloat - trim 2.71 deg, keel draft 0.793 m, |v| 0.044 m/s, props dry
+  ok    DC-3 on EDO 78-28000: taxies - 131 m in 30 s at throttle 0.25, top 5.6 m/s (displacement mode)
+  FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  PA-18 on its floats, EDO classic: 737 kg, floats Wipline 2100 5.36 x 0.74 x 0.53 m (edo), pair 1823 kg
+  ok    PA-18 on its floats, EDO classic: floats at gross - reserve 2.47 (1.8 needed), sized
+  ok    PA-18 on its floats, EDO classic: stands afloat - trim -0.35 deg, keel draft 0.296 m, |v| 0.007 m/s, props dry
+  ok    PA-18 on its floats, EDO classic: taxies - 91 m in 30 s at throttle 0.25, top 3.5 m/s (displacement mode)
+  ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 21.8 s, 21.9 m/s, 221 m
+  PA-18 on EDO 2000s: 727 kg, floats EDO 2000 4.72 x 0.71 x 0.57 m (edo), pair 1820 kg
+  ok    PA-18 on EDO 2000s: floats at gross - reserve 2.50 (1.8 needed), sized
+  ok    PA-18 on EDO 2000s: stands afloat - trim 0.17 deg, keel draft 0.315 m, |v| 0.008 m/s, props dry
+  ok    PA-18 on EDO 2000s: taxies - 89 m in 30 s at throttle 0.25, top 3.4 m/s (displacement mode)
+  ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 22.2 s, 21.8 m/s, 214 m
+12/13 checks
+GATE FLOATSCLASSIC-WATER: FAIL
+(exit code 1)
+=== LOAD ===
+LOAD — the sandbag test. FAR 23 normal category: LIMIT +3.8 g (no permanent
+set), ULTIMATE +5.7 g (no failure). Load laid out over the wing strips in
+proportion to their area, applied against the aeroplane's own inertia, and
+measured from the FREE-FALL jig shape. Deflection is % of semispan.
+
+Real light aircraft, for scale: ~0.3-1 % of semispan at 1 g, ~2-4 % at limit.
+
+airframe                     1.0 g    3.8 g LIMIT   5.7 g ULT    worst member @ult
+  GEN tubeFabric strut         0.18 %      0.68 %        1.02 %     37% of yield (wing)   ok
+  GEN tubeFabric cantilever    2.86 %     10.85 %       16.25 %    125% of yield (wing)   over yield
+  GEN wood strut               0.22 %      0.82 %        1.23 %     37% of yield (wing)   ok
+  GEN wood cantilever          2.11 %      7.91 %       11.73 %     99% of yield (wing)   ok
+  GEN alloy strut              0.08 %      0.29 %        0.44 %     29% of yield (wing)   ok
+  GEN alloy cantilever         1.01 %      3.81 %        5.70 %     83% of yield (wing)   ok
+  GEN carbon strut             0.08 %      0.32 %        0.48 %      9% of yield (wing)   ok
+  GEN carbon cantilever        1.10 %      4.15 %        6.21 %     24% of yield (wing)   ok
+  GEN aluTube strut            0.52 %      2.00 %        3.01 %     38% of yield (wing)   ok
+  GEN aluTube cantilever       6.90 %     25.32 %       37.26 %    105% of yield (wing)   over yield
+  GEN glass strut              0.09 %      0.36 %        0.54 %     29% of yield (wing)   ok
+  GEN glass cantilever         1.23 %      4.67 %        6.99 %     82% of yield (wing)   ok
+  GEN softShell strut          0.76 %      2.88 %        4.34 %     35% of yield (wing)   ok
+  GEN softShell cantilever    17.22 %     82.19 %       83.11 %     46% of yield (wing)   folds, as built (the soft shell: a cantilever wing on its poles folds (the user 12 Nov: "it should crumble"))
+  GEN tubeFabric biplane       0.23 %      1.16 %        1.79 %    164% of yield (wire)   over yield
+  GEN wood biplane             0.20 %      1.01 %        1.57 %     15% of yield (wing)   ok
+
+OVER YIELD AT ULTIMATE — reported, deliberately NOT gated:
+    GEN tubeFabric cantilever — 125% of yield
+    GEN aluTube cantilever — 105% of yield
+    GEN tubeFabric biplane — 164% of yield
+  The load is right and the force is right (the root bending moment
+  checks out by hand), but the ALLOWABLE is coarse: `A = lin/rho` gives
+  ONE area for the whole wing class, and the worst member here is not a
+  spar cap — it is the 3.4 m LIFT STRUT, which a real aeroplane sizes
+  separately. The wood row is the loud case because it pairs a big
+  section (12.9 cm2) with a small allowable (39 MPa crushing), i.e. a
+  WOODEN lift strut, which nobody builds: wooden aeroplanes use steel
+  struts, and the Jodel is a cantilever precisely to avoid the joint.
+  Gating this would be gating the proxy, not the aeroplane. What it is
+  really saying is that strut sizing wants its own area, and that is a
+  materials-model change, not a load-test result.
+
+STOCK BUILD, right wing seen from the front, root -> tip.
+Full height = 1.02 % of semispan (5.1 cm at the tip).
+  5.7 g ULTIMATE   tip 1.02 % = 5.1 cm
+                         ===
+                     =======
+                  ==========
+               =============
+             ===============
+       =====================
+    ========================
+  3.8 g LIMIT   tip 0.68 % = 3.4 cm
+                            
+                            
+                        ====
+                   =========
+               =============
+         ===================
+    ========================
+  1.0 g level   tip 0.18 % = 0.9 cm
+                            
+                            
+                            
+                            
+                            
+                ============
+    ========================
+
+  spanwise profile (% of semispan), station z in metres:
+    z           0.36   1.91   3.45   5.00
+    1.0 g       0.00   0.04   0.12   0.18
+    3.8 g       0.00   0.15   0.47   0.68
+    5.7 g       0.00   0.23   0.71   1.02
+
+THE TAIL — the stab under bags, the fin on its side, on every material
+airframe                     surface   1.0 g    3.8 g LIMIT   5.7 g ULT    worst member @ult
+  GEN tubeFabric             stab     1.14 %      4.24 %        6.07 %     25% of yield (tail)   ok
+  GEN tubeFabric             fin     -0.21 %     -0.79 %       -1.18 %      9% of yield (wire)   ok
+  GEN wood                   stab     0.86 %      3.24 %        4.74 %     26% of yield (tail)   ok
+  GEN wood                   fin     -3.11 %    -11.67 %      -17.27 %     20% of yield (tail)   ok
+  GEN alloy                  stab     0.55 %      2.10 %        3.14 %     20% of yield (tail)   ok
+  GEN alloy                  fin     -0.75 %     -2.86 %       -4.28 %      5% of yield (tail)   ok
+  GEN carbon                 stab     0.60 %      2.30 %        3.41 %      6% of yield (tail)   ok
+  GEN carbon                 fin     -0.45 %     -1.69 %       -2.54 %      1% of yield (tail)   ok
+  GEN aluTube                stab     1.90 %      6.58 %        8.83 %     23% of yield (tail)   ok
+  GEN aluTube                fin     -0.51 %     -1.95 %       -2.93 %      1% of yield (tail)   ok
+  GEN glass                  stab     0.68 %      2.58 %        3.82 %     20% of yield (tail)   ok
+  GEN glass                  fin     -2.40 %     -9.04 %      -13.43 %     14% of yield (tail)   ok
+  GEN softShell              stab     1.95 %      6.73 %        9.00 %     21% of yield (tail)   ok
+  GEN softShell              fin     -0.71 %     -2.68 %       -4.02 %      2% of yield (tail)   ok
+  TWIN BOOM tubeFabric       stab    -2.13 %     -6.41 %       -8.30 %     37% of yield (tail)   ok
+  TWIN BOOM tubeFabric       fin     -0.41 %     -1.57 %       -2.35 %      4% of yield (tail)   ok
+  V-TAIL tubeFabric          stab   *** NOT MEASURABLE: no HF/HR spar stations (the stab has no tagged truss on this airframe) — OWED (REVIEW D4: no spar truss)
+  V-TAIL tubeFabric          fin    *** NOT MEASURABLE: no VF/VR spar stations (the fin has no tagged truss on this airframe) — OWED (REVIEW D4: no spar truss)
+
+THE FIN'S SIDE DEFLECTION IS REPORTED, NOT GATED — the lattice has two
+chords where the real fin has a skin (see the note in this file):
+    tubeFabric fin — -1 % of its height at ultimate
+    wood fin — -17 % of its height at ultimate
+    alloy fin — -4 % of its height at ultimate
+    carbon fin — -3 % of its height at ultimate
+    aluTube fin — -3 % of its height at ultimate
+    glass fin — -13 % of its height at ultimate
+    softShell fin — -4 % of its height at ultimate
+    twin fin — -2 % of its height at ultimate
+  GEN tubeFabric strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN tubeFabric cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN alloy strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN alloy cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN carbon strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN carbon cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN aluTube strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN aluTube cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN glass strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN glass cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN softShell strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN softShell cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN tubeFabric biplane: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood biplane: wire-braced, bilinear by construction — held to "grows", not to linear
+
+  ok    every airframe survived the ultimate load
+  ok    D4: the rig refuses the V-tail's stab and fin, naming the missing tag
+  ok    P4: every tail surface survived its ultimate case
+  ok    P4: the stab stays inside 10 % of its semispan at ultimate
+  ok    deflection grows with load on every airframe
+  ok    deflection scales with load (linear, +/-15%)
+  ok    every case was measured
+GATE LOAD: PASS
+
+──────── summary ────────
+CLOCKBAKE PASS   233.4 s
+ENGINELESS PASS   355.5 s
+DMGINST   PASS   191.5 s
+DMGNOSEOVER PASS   114.5 s
+DMGDAMP   FAIL    81.3 s
+WALKSKIP  PASS   348.0 s
+POSETOL   PASS   813.1 s
+ENGN      PASS   214.2 s
+NEWPLANE-BUILDS PASS    88.4 s
+PETRELTRIM PASS    83.3 s
+FLOATSCLASSIC-WATER FAIL   240.0 s
+LOAD      PASS   495.5 s
+total           3258.7 s
+wall            1828.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
