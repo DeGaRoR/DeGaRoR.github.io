@@ -1,0 +1,3 @@
+job mirw-W8 (from * A0 REDS: World water, MIRROR WARM, wanted by 06:00Z; WORKER-8, node only, one lane; c30tv-W8 paused after its line 4 for it)
+W8 start 2026-12-30T00:38:51Z; ref claude/ci/mirw 8fb0f8668cf0469c016e9b79db7cfab5cd69801c; HEAD 8fb0f8668cf0469c016e9b79db7cfab5cd69801c; nproc 4; node v22.24.0
+cmd (repo root, a fresh shell): bash ci/mirw/run.sh 8 "$PWD/out-mirw-8"; the list ci/mirw/mirw-W8.txt EXACTLY as committed; pushed as ci/mirw-W8-out/ after every line; nothing under flyDiy/ committed
