@@ -33,3 +33,7 @@ FLEX      PASS   431.6 s
 GATE DMGTYRE: FAIL (3)
 DMGTYRE   FAIL   160.7 s
 == line 10 start 09:42:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+   line 10 exit 0 09:44:29
+GATE DMGPLOUGH: PASS
+DMGPLOUGH PASS   143.5 s
+== line 11 start 09:44:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-FLOAT,PROPCLEAR,SOAR,DRAGPAUSE,ENGINELESS,COOKRETRY,SLOPE,HANDLE,OBSTACLE,DESIGNSIM,NACELLE,PICKHOVER
