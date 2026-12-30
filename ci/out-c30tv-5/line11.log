@@ -1,0 +1,21 @@
+=== ALTIPORT ===
+the user's Cub: ok   HOME > tw_ski          576 s | dep: turned 147.6 deg, roll 911.6 m in, lift-off 89.7 m | final 1536.8 m / 778 m, clear 13.6 m (ground) | td sink 1.44 m/s, 13.6 m/s, run 9 m, off -0.6 m | fuel 26.8 L (156 s)
+  doctored: ok   HOME > tw_ski          574 s | dep: turned 147.6 deg, roll 911.6 m in, lift-off 89.7 m | final 1536.5 m / 704.6 m, clear 13.6 m (ground) | td sink 1.45 m/s, 13.7 m/s, run 9 m, off -0.5 m | fuel 26.8 L (165 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+  the metal Cessna: FAIL HOME > tw_ski          396 s | dep: turned 129.5 deg, roll 553.4 m in, lift-off 164.6 m | final 1641.4 m / 810.7 m, clear 16.5 m (ground) | td sink 0.27 m/s, 32.7 m/s, run 250 m, off 12.4 m | fuel 21.3 L | FAULTS off-strip (the landing roll left tw_ski's box); prop-strike (the propeller struck (ground, t 383)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED (203 s)
+    verdicts rotate-pull: the nose will not come up at 27.9 m/s on the stop - full back stick | vx-climb: ground ahead above the aeroplane — climbing at Vx 30.7 m/s until clear | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.5 m/s at this power — flying the approach faster | slip: high on energy on the short final (+16.2 m at idle) — slipping it down
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 383))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":250,"sink":0.27,"V":32.7,"offCentre":12.4,"pastAim":17,"k":1,"three":false,"onStrip":true,"tdIn":27,"stopLeft":56}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 383))
+  5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 19 m below the top end, 2.5 m up after 152.2 m; the law 209 m (flat 246 m): measured ratio 0.618 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 19 m below the top end, 2.5 m up after 295.1 m; the law 493 m (flat 580 m): measured ratio 0.509 vs altiK 0.85
+  6 the user's Cub HOME > w17: ok   HOME > w17             872 s | dep: turned 147.6 deg, roll 911.6 m in, lift-off 89.7 m | final 373.7 m / 379.1 m, clear 44.3 m (ground) | td sink -0.09 m/s, 15.7 m/s, run 0 m, off -0.5 m | fuel 26.3 L (198 s)
+  6 the user's Cub HOME > w11: FAIL HOME > w11             975 s | dep: turned 147.6 deg, roll 911.6 m in, lift-off 89.7 m | final 337.2 m / 363 m, clear 10.6 m (ground) | td sink 1.08 m/s, 14.1 m/s, run 48 m, off -0.3 m | fuel 25.9 L | FAULTS obstacle (a node inside an obstacle on 8 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (238 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+GATE ALTIPORT: FAIL (4)
+(exit code 1)
+
+──────── summary ────────
+ALTIPORT  FAIL  1075.0 s
+total           1075.0 s
+
+BATTERY: FAIL — never deliver red.

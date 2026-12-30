@@ -40,3 +40,11 @@ GATE WS109: PASS
 WS109     PASS  1506.6 s
 == WORKER-5 02:23:12: the list is HELD here, after line 10, for ep2-1 (A0: a short smoothness cut-in, WS-847). run.sh was frozen while line 10 ran, so it never started line 11; the 'line 10 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 10's process status). It resumes in this same tree with START=11 bash ci/c30tv/run.sh 5 <same OUT>.
 == line 11 start 02:24:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ALTIPORT
+   line 11 exit 1 02:42:31
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 383))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":250,"sink":0.27,"V":32.7,"offCentre":12.4,"pastAim":17,"k":1,"three":false,"onStrip":true,"tdIn":27,"stopLeft":56}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 383))
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+GATE ALTIPORT: FAIL (4)
+ALTIPORT  FAIL  1075.0 s
+== WORKER-5 02:42:31: the list is HELD here, after line 11, for ep2g-2 (A0: the last short smoothness cut-in before the 05:00Z cut-off). run.sh was frozen while line 11 ran, so it never started line 12; the 'line 11 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 11's process status). It resumes in this same tree with START=12 bash ci/c30tv/run.sh 5 <same OUT>.
