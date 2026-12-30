@@ -1,1 +1,9 @@
-RUNNING since 2026-12-30T07:04:39Z (WORKER-5)
+w862p-WT HEAD f8920b1a5bd9f5c5b27800450cf4ee6014e29fe0 start 2026-12-30T07:05:14Z
+== line 1 start 07:05:14: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 07:05:18
+== line 2 start 07:05:18: node tools/_ws862_probe.js; echo "## probe exit $?"
+   line 2 exit 0 07:05:25
+== line 3 start 07:05:25: node tools/_ws862_probe.js; echo "## probe (2nd run) exit $?"
+   line 3 exit 0 07:05:32
+== per gate (w862p-WT, 07:05:32)
+REDS W862P W T DONE 07:05:32: PASS 0 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

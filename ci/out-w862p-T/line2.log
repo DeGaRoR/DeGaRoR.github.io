@@ -1,0 +1,8 @@
+PROBE world built 6317 ms; bounds {"x0":-13824,"z0":-29591,"x1":25371,"z1":9604}; groundVer n/a
+PROBE world-wide groundMaxRect (hzCap): first 137.009 ms, median 67.033 ms, max 137.009 ms over 9; answer 1114.3167090198492
+PROBE one 256 m cell: first 0.421 ms, median 0.167 ms, max 2.270 ms over 50; answer 238.4423322989129
+PROBE a 300 m box: first 0.095 ms, median 0.033 ms, max 0.348 ms over 50; answer 238.4423322989129
+PROBE a 301 m box (past the span): first 0.050 ms, median 0.000 ms, max 0.050 ms over 50; answer Infinity
+PROBE groundVer after the calls n/a (the calls never raise it)
+PROBE done
+## probe exit 0

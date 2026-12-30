@@ -1,0 +1,5 @@
+JOB w862p-T (* A0 REDS: w862p-WT, a 2-minute timing probe alone, after tsl-1 and before c30tv-WTR (A0), list ci/w862p/w862p-WT.txt run EXACTLY as committed); out claude/ci-results-w862p-WT, ci/out-w862p-T/ (the folder out-w862p-T as the job names it: summary.txt + line*.log; nothing built is pushed)
+start 2026-12-30T07:04:39Z; RUNNING
+the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/w862p-1 fetched by name; fresh detached worktree at f8920b1a5bd9f5c5b27800450cf4ee6014e29fe0, HEAD f8920b1a5bd9f5c5b27800450cf4ee6014e29fe0; from its root: bash ci/w862p/run.sh T $PWD/out-w862p-T (its line 1 builds the sources; never committed; the list unedited, no line skipped)
+afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
