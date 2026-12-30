@@ -70,3 +70,23 @@ REFLOCK   PASS     0.0 s
 FLOWNBAKE PASS     0.1 s
 IMPHOLD   PASS     0.1 s
 ENERGYBASE PASS     0.2 s
+== line 16 start 03:17:40: for n in 123 107 9 1 105 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 16 exit 0 03:39:41
+## DERIVED list:123
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:107
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:9
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:1
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:105
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:54
+GATE DERIVED: PASS
+## exit 0
