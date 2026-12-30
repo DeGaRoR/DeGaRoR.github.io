@@ -56,7 +56,11 @@
 
   // ---- THE GRID ------------------------------------------------------------------------------------------------------
   // tris: Float32Array / Array of 9 numbers a triangle (craft space); part: Uint8Array a triangle (1 airframe, 2 tyre)
-  function make(tris, part, opts) {
+  // WS-859 (Game 30 Dec): THE GRID A FEW TRIANGLES AT A TIME. makeSteps is make as a generator: it yields every 16 triangles,
+  // and its caller (app.js gdJob) spends the room a picture has left on it; make() is makeSteps drained in one call - the same
+  // grid to the byte (nothing outside its arguments is read, the order is the same). GATE GDSLICE runs both on the same triangles.
+  function make(tris, part, opts) { const g = makeSteps(tris, part, opts); let r; while (!(r = g.next()).done); return r.value; }
+  function* makeSteps(tris, part, opts) {
     const o = Object.assign({}, DEF, opts || {}), h = o.h, nT = Math.floor(tris.length / 9);
     let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9;
     for (let i = 0; i < nT * 9; i += 3) {
@@ -79,6 +83,7 @@
       if (G.occ[c] !== 1) G.occ[c] = p;                    // (the airframe wins a cell it shares with a tyre)
     };
     for (let t = 0; t < nT; t++) {
+      if ((t & 15) === 15) yield t;
       const b = t * 9, p = part ? part[t] || 1 : 1;
       const ax = tris[b], ay = tris[b + 1], az = tris[b + 2], ux = tris[b + 3] - ax, uy = tris[b + 4] - ay, uz = tris[b + 5] - az,
             vx = tris[b + 6] - ax, vy = tris[b + 7] - ay, vz = tris[b + 8] - az;
@@ -454,7 +459,7 @@
     return o;
   }
 
-  const GROUND_DEPOSIT = { K, SP, PBR, DEF, RAIN, rainStep, BINS, make, march, deposit, collide, dustRays, filmAt, smooth, eachRun, sample, sample2, look, spatter, erode, mudAt, pbrAt, wash, clear, total, bytes };
+  const GROUND_DEPOSIT = { K, SP, PBR, DEF, RAIN, rainStep, BINS, make, makeSteps, march, deposit, collide, dustRays, filmAt, smooth, eachRun, sample, sample2, look, spatter, erode, mudAt, pbrAt, wash, clear, total, bytes };
   if (typeof window !== 'undefined') window.GROUND_DEPOSIT = GROUND_DEPOSIT;
   if (typeof module !== 'undefined' && module.exports) module.exports = GROUND_DEPOSIT;
 })();
