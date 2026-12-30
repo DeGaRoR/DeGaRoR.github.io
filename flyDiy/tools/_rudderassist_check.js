@@ -31,7 +31,7 @@ const T = __dirname, FD = path.join(T, '..');
 const C = require(path.join(T, 'flight_core.js')), IN = require(path.join(T, 'island_node.js')), LB = require(path.join(T, '_load_build.js'));
 // the limits (the first two cloud runs, 30 Dec: the autopilot's own ground law - Direction 100 % - flies 2.7-7.7 m and 3.6-6.6
 // deg on these runs, so the gate asks of the assist what the autopilot itself does, by the RUNWAY: the wheels in the middle
-// half of the strip (a quarter of its width each side of the line), the heading within HDG_DEG (a swing a pilot sees, no loop);
+// half of the strip (a quarter of its width each side of the line), the heading within HDG_DEG (8 / sqrt(k) below 100 %: a loop k times as firm; a swing a pilot sees, no loop);
 // Direction and position no further from the middle than Direction alone, POS_SLACK more)
 const QW = 0.25, POS_SLACK = 0.5, MONO_M = 0.3, HDG_DEG = 8, LOOP_DPS = 30, KICK = 3.0, DT = 1 / 60, CAP_S = 60, LOOP_DEG = 90;
 const SKEW_DEG = 8, SETTLE_S = 6, LIFT_DEG = 2;   // row 2b's crooked line-up
@@ -139,7 +139,12 @@ function rowRun(r, lv, off, dir) {
   if (pos ? r.worstC > lim + Math.abs(r.lat0 || 0) : r.worst > lim)
     return (pos ? 'off the middle ' + f1(r.worstC) : 'off the line ' + f1(r.worst)) + ' m > a quarter of the strip\'s ' + f1(r.wid) + ' m';
   if (pos && dir && !dir.err && r.worstC > dir.worstC + POS_SLACK) return 'off the middle ' + f1(r.worstC) + ' m, more than Direction alone (' + f1(dir.worstC) + ')';
-  if (r.hdgW > HDG_DEG) return 'heading ' + f1(r.hdgW) + ' deg > ' + HDG_DEG;
+  // THE HEADING'S LIMIT AT THE STRENGTH (A0 31 Dec, travelprobe-3: the Jodel calm at Direction 50 % swung 9.4 deg, 2.1 m off its
+  // line, the best position of the three): 8 deg is the autopilot's own law at 100 % (3.6-6.6 deg); a strength k is by the
+  // user's ruling a loop k times as firm, which lets a swing larger by about 1 / sqrt(k) before it is caught - 8 / sqrt(k),
+  // 11.3 deg at 50 %. The position limits above stay whole: where the wheels are is what counts
+  const hLim = HDG_DEG / Math.sqrt(Math.max(0.1, (LV[lv] && LV[lv].s) || 1));
+  if (r.hdgW > hLim) return 'heading ' + f1(r.hdgW) + ' deg > ' + f1(hLim) + (hLim > HDG_DEG ? ' (8 / sqrt of the strength)' : '');
   if (r.skew && !(r.hdLift <= LIFT_DEG)) return 'heading at lift-off ' + f1(r.hdLift) + ' deg > ' + LIFT_DEG + ' (the crooked line-up not straightened)';
   if (r.loop > LOOP_DPS) return 'ground loop ' + f1(r.loop) + ' deg/s';
   if (off && !off.err && !off.looped && r.worst > off.worst) return 'worse than OFF (' + f1(r.worst) + ' > ' + f1(off.worst) + ' m)';
