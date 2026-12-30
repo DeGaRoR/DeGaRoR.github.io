@@ -42,3 +42,7 @@ DMGWIND   PASS   702.4 s
 GATE DMGINTEGRITY: PASS
 DMGINTEGRITY PASS    78.3 s
 == line 12 start 16:42:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGLOOK
+   line 12 exit 0 16:42:51
+GATE DMGLOOK: PASS
+DMGLOOK   PASS    41.2 s
+== line 13 start 16:42:51: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHTWING,PREMRASTER,ROOMMERGE,ONEWAYLAND,NEWPLANE,GEOPARITY,TOWNKIT,WEARPRICE,DRYHULL,WIPLINE,STRIPGROUND,DAY
