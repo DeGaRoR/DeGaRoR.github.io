@@ -1,0 +1,1 @@
+RUNNING ws8594-WA (started 06:30:32): claude/ci/ws8594-1 0dc861f22, bash ci/ws8594/run.sh A "/workspace/wt-job-ws8594-WA/out-ws8594-A" as written from the repo root, list ci/ws8594/ws8594-WA.txt as committed, alone; out-ws8594-A/ pushed in place after every list line
