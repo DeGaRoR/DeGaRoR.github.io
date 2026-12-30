@@ -7,3 +7,8 @@ pushed (build): b3d72587ff
 === CMD 2026-12-30T13:55:40Z: ( cd flyDiy && T0=$(date +%s); node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVERBLOCKS > ../ci/grasslook-H/COVERBLOCKS.log 2>&1; e=$?; echo "COVERBLOCKS exit $e, wall $(($(date +%s)-T0)) s" | tee -a ../ci/grasslook-H/COVERBLOCKS.log; grep -E "^GATE COVERBLOCKS:|^COVERBLOCKS +(PASS|FAIL)" ../ci/grasslook-H/COVERBLOCKS.log ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD grasslook-H "after COVERBLOCKS"
 COVERBLOCKS exit 1, wall 1801 s
 COVERBLOCKS FAIL  1800.5 s
+pushed (after COVERBLOCKS): 2fdde14a35
+=== CMD exit=0 2026-12-30T14:25:45Z
+=== CMD 2026-12-30T14:25:45Z: ( cd flyDiy && T0=$(date +%s); node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVERGROW > ../ci/grasslook-H/COVERGROW.log 2>&1; e=$?; echo "COVERGROW exit $e, wall $(($(date +%s)-T0)) s" | tee -a ../ci/grasslook-H/COVERGROW.log; grep -E "^GATE COVERGROW:|^COVERGROW +(PASS|FAIL)" ../ci/grasslook-H/COVERGROW.log ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD grasslook-H "after COVERGROW"
+COVERGROW exit 1, wall 1801 s
+COVERGROW FAIL  1800.3 s
