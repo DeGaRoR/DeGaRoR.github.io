@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T11:52:26Z (UTC)
+- updated: 2026-12-30T12:08:33Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: cand-3-WN (cand-3 7e43db8a235633d950ceeb3c7fdb45187ce8e61a PUSHED). savecyc-1 shard 4 of 6 on hold.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- cand-3-WN (from * A0 REDS, by 12:45Z). A) cand-3 = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a PUSHED 11:49Z -> claude/ci/cand-3 (cand-2 32c9ee64fa + grassvals-3 7f5b5c1af2; merge-tree rc 0, tree ced80dbe90 = A0's, 4 files). B) PUSHED before any run on claude/ci-results-cand-3-WN: files.txt, readers.txt (72 gates), for-w1.txt (WORKER-1: 7 timed DRIVE-TRIP FLIGHTREC LOOKS PAVEMENT PREMISES PROGRAMS TOWNSLICE + 4 page IMPSHARE NOCONES SPLAT TREESHEETS), commands.txt. C) RUNNING: the 61 node gates one by one, the floor first (COMMITHYGIENE COVER GREENGRASS COVERBLOCKS FADES LAWN TREES IMPHOLD), a push after each.
+- cand-3-WN (from * A0 REDS, by 12:45Z). A) cand-3 = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a PUSHED 11:49Z -> claude/ci/cand-3 (cand-2 32c9ee64fa + grassvals-3 7f5b5c1af2; merge-tree rc 0, tree ced80dbe90 = A0's, 4 files). B) PUSHED before any run on claude/ci-results-cand-3-WN: files.txt, readers.txt (72 gates), for-w1.txt (WORKER-1: 7 timed DRIVE-TRIP FLIGHTREC LOOKS PAVEMENT PREMISES PROGRAMS TOWNSLICE + 4 page IMPSHARE NOCONES SPLAT TREESHEETS), commands.txt. C) FLOOR DONE PASS 8 / FAIL 0 at 12:08Z (CHECK ok, BUILD 0; COMMITHYGIENE COVER GREENGRASS COVERBLOCKS FADES LAWN TREES IMPHOLD PASS; floor.txt). COVER row 24: 'ok   24 the plants' look is the user's (shine / glow per group = the panel's table), the trees' leaves without specular, the panel only behind its flag  (grass 0.05/1.05, bushes 0.17/0.54, trees 0/0.88, distant 0.21/1)'. The other 53 node gates RUNNING one by one (FRAMECOST, MATLIB, MEDIA open no browser here: node page / fake GL / git); hard stop 12:45Z, the rest left to the 15:00 count.
 
 ## Queue (in order)
 - tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
