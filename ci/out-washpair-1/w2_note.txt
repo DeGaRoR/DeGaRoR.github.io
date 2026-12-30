@@ -1,1 +1,2 @@
 -- WORKER-2: HEAD 511c8a5bbde01daca8fa07cdbad696dd172bcad5 checked; 19c27d9b65 and d66dfa1eb9 ancestors (checked); its ci/washpair-1/run.sh run as committed from the repo root of a fresh worktree, in a fresh env -i shell (node only)
+   run.sh wall 254 s; PROBE | exit 0
