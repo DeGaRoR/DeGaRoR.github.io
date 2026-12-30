@@ -19,3 +19,12 @@ GATE COMPSTEPS - build 32a67668fef0; inline {"on":false,"used":false}, steps {"o
 GATE COMPSTEPS: PASS
 COMPSTEPS PASS   409.6 s
 == line 6 start 05:59:52: free -m | head -2; NODE_OPTIONS=--max-old-space-size=6144 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEMENT
+   line 6 exit 0 06:00:57
+GATE PAVEMENT: PASS
+PAVEMENT  PASS    64.8 s
+== per gate (smr-WN, 06:00:57)
+STRIPINC PASS       1 PASS;
+PAVEXACT PASS       1 PASS;
+COMPSTEPS PASS       1 PASS;
+PAVEMENT PASS       1 PASS;
+REDS SMR W N DONE 06:00:57: PASS 4 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

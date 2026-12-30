@@ -1,1 +1,2 @@
 OOM / dmesg note for smr-WN on WORKER-4 (4 CPUs, 16087 MiB): kernel lines matching kill|oom|out of memory since the job started, checked every 10 s; dmesg had 388 lines at the start
+END 06:01:08Z: no OOM kill and no kill/oom line in dmesg during the job

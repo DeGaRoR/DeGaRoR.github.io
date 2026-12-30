@@ -1,0 +1,30 @@
+smr-WN HEAD aca5232695c18ed3c4b2f3f13c21f713073aa1bb start 2026-12-30T05:40:58Z
+== line 1 start 05:40:58: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 05:41:02
+== line 2 start 05:41:02: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 05:41:02
+== line 3 start 05:41:02: free -m | head -2; NODE_OPTIONS=--max-old-space-size=6144 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+   line 3 exit 0 05:46:47
+GATE STRIPINC - build 32a67668fef0; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+GATE STRIPINC: PASS
+STRIPINC  PASS   344.8 s
+== line 4 start 05:46:47: free -m | head -2; NODE_OPTIONS=--max-old-space-size=6144 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+   line 4 exit 0 05:53:02
+GATE PAVEXACT - build 32a67668fef0; old: polygon bound false, height reuse false | new: true, true
+GATE PAVEXACT: PASS
+PAVEXACT  PASS   375.4 s
+== line 5 start 05:53:02: free -m | head -2; NODE_OPTIONS=--max-old-space-size=6144 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMPSTEPS
+   line 5 exit 0 05:59:52
+GATE COMPSTEPS - build 32a67668fef0; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+GATE COMPSTEPS: PASS
+COMPSTEPS PASS   409.6 s
+== line 6 start 05:59:52: free -m | head -2; NODE_OPTIONS=--max-old-space-size=6144 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEMENT
+   line 6 exit 0 06:00:57
+GATE PAVEMENT: PASS
+PAVEMENT  PASS    64.8 s
+== per gate (smr-WN, 06:00:57)
+STRIPINC PASS       1 PASS;
+PAVEXACT PASS       1 PASS;
+COMPSTEPS PASS       1 PASS;
+PAVEMENT PASS       1 PASS;
+REDS SMR W N DONE 06:00:57: PASS 4 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

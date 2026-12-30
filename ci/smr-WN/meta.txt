@@ -1,3 +1,4 @@
 job smr-WN (* A0 REDS, TV3, TV3 final tip: ref claude/ci/smr-1, list ci/smr/smr-WN.txt as committed: build, then STRIPINC PAVEXACT COMPSTEPS PAVEMENT one at a time; OOM kills and dmesg lines noted in ci/smr-WN/oom_note.txt) on WORKER-4, 4 CPUs; commands from the repo root: bash ci/smr/run.sh N "$PWD/out-smr-N"
 claude/ci/smr-1 = aca5232695c18ed3c4b2f3f13c21f713073aa1bb
 HEAD aca5232695c18ed3c4b2f3f13c21f713073aa1bb (fresh detached worktree); cmd from the repo root: bash ci/smr/run.sh N "$PWD/out-smr-N"; summary.txt + line*.log pushed to ci/smr-WN/out-smr-N/ whenever the summary changes; nothing built is pushed
+run.sh exit 0 start 2026-12-30T05:40:58Z end 2026-12-30T06:01:08Z; kernel kills 0
