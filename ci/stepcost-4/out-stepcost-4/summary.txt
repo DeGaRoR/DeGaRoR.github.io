@@ -140,3 +140,4 @@ SHOW B 60000 | exit 1 | GATE PILOTSTEP: FAIL (7)
   B 60000   FAIL Cub HOME circuit: B. no pilot step asks the world over 2000 questions (7101)
   B 60000 GATE PILOTSTEP: FAIL (7)
 TRACKS 60000 | SAME | steps, track 780dbb4f steps, track d89dcdc0 steps, track 7c1493bc 
+STOPPED by WORKER-4 at 03:36:59Z right after TRACKS 60000, as A0 REDS asked: the final rebuild to A and the run_gates door line (RUNGATES) were SKIPPED (stepcost-7's door supersedes it): no verdict for them. (run.sh exit 143 = this stop.) [note added after the copy: the cut script's own note came too late for the wrapper's copy]
