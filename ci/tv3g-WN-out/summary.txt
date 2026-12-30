@@ -10,3 +10,25 @@ tv3g-WN HEAD 2c5968bd40e07874213515f717af856f7c7b9ebb start 2026-12-30T03:40:04Z
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     2.2 s
 == line 5 start 03:40:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATER
+   line 5 exit 0 03:40:14
+GATE WATER: PASS
+WATER     PASS     5.6 s
+== line 6 start 03:40:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MIRROWN
+   line 6 exit 0 03:40:24
+GATE MIRROWN: PASS
+MIRROWN   PASS     9.3 s
+== line 7 start 03:40:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INTROSCENE
+   line 7 exit 0 03:40:24
+GATE INTROSCENE: PASS
+INTROSCENE PASS     0.0 s
+== line 8 start 03:40:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   line 8 exit 0 03:40:24
+GATE BOOT: PASS
+BOOT      PASS     0.0 s
+== per gate (tv3g-WN, 03:40:24)
+COMMITHYGIENE PASS       1 PASS;
+WATER PASS       1 PASS;
+MIRROWN PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+BOOT PASS       1 PASS;
+REDS TV3G W N DONE 03:40:24: PASS 5 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
