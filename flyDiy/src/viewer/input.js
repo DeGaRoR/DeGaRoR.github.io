@@ -1068,11 +1068,20 @@
     // travel. The hand only: the autopilot writes ctl itself (bit-identical), the rudder assist stops at the same travel
     // (travelLim, its step's last argument). No parameter: today's, to the bit
     const TRAVEL_DEG = { de: 28, da: 25, dr: 27 };   // (GEN_TRAVEL's elevator / aileron / rudder, read live when the core is here)
+    // TRAVEL-TRY 3: THE PEDAL ALSO STEERS THE WHEEL (30_solver: the steered wheel at twSteer x dr), so the rudder's real travel
+    // would halve every taxi turn (a Cub's 28.6 deg tail wheel to 13). The rudder's stop fades in with the ground speed the
+    // page reports (travelSpeed): today's whole ctl below TRAVEL_V0 (a walk: the fin has no air to speak of), the real travel
+    // from TRAVEL_V1 (the take-off run, the air). The elevator and the ailerons: the real travel at any speed
+    const TRAVEL_V0 = 4, TRAVEL_V1 = 10;
+    let travelV = 99;
     function travelLim(k) {
       if (typeof window === 'undefined' || window.FLYDIY_TRAVEL !== 'real') return 1;
       const G = typeof GEN_TRAVEL !== 'undefined' ? GEN_TRAVEL : null;
       const d = G ? (k === 'de' ? G.elevator : k === 'da' ? G.aileron : G.rudder) : TRAVEL_DEG[k];
-      return Math.min(1, (Number.isFinite(d) && d > 0 ? d : TRAVEL_DEG[k]) / 57.29577951308232);
+      const K = Math.min(1, (Number.isFinite(d) && d > 0 ? d : TRAVEL_DEG[k]) / 57.29577951308232);
+      if (k !== 'dr') return K;
+      const f = Math.max(0, Math.min(1, (travelV - TRAVEL_V0) / (TRAVEL_V1 - TRAVEL_V0)));
+      return 1 + (K - 1) * f;
     }
     // ---- write: the one door into the aeroplane -----------------------------
     function write(ctl) {
@@ -1195,6 +1204,7 @@
       // WS-291: the pedal alone in ctl units (dr > 0 nose left; no trim), and the assist's level ('auto' resolved)
       pedal: () => clamp(fin(S.yaw.out, 0) * BY_ID.yaw.scale, -1, 1),
       travelLim,
+      travelSpeed: v => { travelV = Number.isFinite(v) ? v : 99; },
       pedalsFound,
       rudderAssist: () => { const v = profile.opts && profile.opts.rudderAssist; return RA_LEVELS.includes(v) ? v : (pedalsFound() ? 'off' : 'dir'); },
       rudderStrength: () => { const v = profile.opts ? +profile.opts.rudderStrength : 50; return Math.max(10, Math.min(100, Math.round((Number.isFinite(v) ? v : 50) / 10) * 10)); },

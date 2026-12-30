@@ -25587,6 +25587,9 @@
     // and in the air — the toggle and the view keys work under the AP, and
     // a stand with a real hand on it shows THAT instead of the sweep below.
     inpEv = INP ? INP.update(fdt) : null;
+    // TRAVEL-TRY 3: the ground speed the hand's rudder travel fades in with (input.js travelLim: the pedal also turns the
+    // steered wheel, twSteer x dr - a taxi keeps today's whole wheel angle)
+    if (INP && typeof INP.travelSpeed === 'function' && window.FLYDIY_TRAVEL === 'real' && sim && typeof sim.cgVel === 'function') { const v = sim.cgVel(); INP.travelSpeed(Math.hypot(v[0], v[2])); }
     // G3325 (AP-TOGGLE): THE TAKEOVER - a hand on a flight control (the stick, the pedals, the lever, the brakes: INP.flown,
     // never a view key or a trim) while the autopilot flies takes the aeroplane, as a pilot's hand on the yoke does; the
     // toggle says so, a press gives it back
