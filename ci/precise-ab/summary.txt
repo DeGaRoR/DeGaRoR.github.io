@@ -26,3 +26,12 @@ precise-ab: A = cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (claude/ci-input-b5-fin
        ok   PRECISE: WS-554 E - the knob is amber (.edFine) while Shift holds it fine, and only then  ([false,false,false,true,true,true,false,false,false] after false)
        ok   PRECISE: WS-554 E - the Lab's knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way  (moves 0.075, 0.07, 0.010000000000000009, 0.004999999999999977, 0.010000000000000009, 0.07500000000000001, 0.07 vs 0.07398273736128237)
        ok   PRECISE: WS-554 E - the Lab's knob is amber while Shift holds it  ([false,false,false,true,true,true,false,false,false])
+== run 4 (B 4d5ce1961a): GATE PRECISE: PASS  (wall 153 s, exit 0)
+   FAIL rows:
+   WS-554 E rows:
+       ok   PRECISE: WS-554 E - a drag with Shift pressed and let go mid-drag ran  ({"v":[0,0.075,0.145,0.22,0.225,0.235,0.24,0.315,0.39,0.46],"cue":[false,false,false,true,true,true,false,false,false],"unit":0.07326007326007326,"cueAfter":false})
+       ok   PRECISE: WS-554 E - Shift pressed mid-drag: the next moves go a tenth of their share, no jump  (moves 0.0050000000000000044, 0.009999999999999981, 0.0050000000000000044 vs 0.007326007326007326)
+       ok   PRECISE: WS-554 E - Shift let go mid-drag: the next move goes its whole share, no jump  (move 0.07500000000000001 vs 0.07326007326007326)
+       ok   PRECISE: WS-554 E - the knob is amber (.edFine) while Shift holds it fine, and only then  ([false,false,false,true,true,true,false,false,false] after false)
+       ok   PRECISE: WS-554 E - the Lab's knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way  (moves 0.075, 0.07, 0.010000000000000009, 0.004999999999999977, 0.010000000000000009, 0.07500000000000001, 0.07 vs 0.07398273736128237)
+       ok   PRECISE: WS-554 E - the Lab's knob is amber while Shift holds it  ([false,false,false,true,true,true,false,false,false])
