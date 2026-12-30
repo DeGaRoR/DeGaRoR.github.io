@@ -37,3 +37,13 @@ COVERGROW PASS   505.7 s
 GATE COVERIDLE: PASS
 COVERIDLE PASS     0.0 s
 == line 11 start 06:49:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAWN
+   line 11 exit 0 06:49:58
+GATE LAWN
+GATE LAWN: PASS
+LAWN      PASS    37.7 s
+== line 12 start 06:49:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FADES
+   line 12 exit 0 06:49:58
+GATE FADES
+GATE FADES: PASS
+FADES     PASS     0.8 s
+== line 13 start 06:49:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
