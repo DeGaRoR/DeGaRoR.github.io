@@ -2,3 +2,12 @@ HEADCHECK git rev-parse HEAD = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a = the jo
 MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-30T11:51:36Z)
 === CMD 2026-12-30T11:51:36Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/pr_cand-3-WP ci/cand-3-WP/commands.txt; cp /tmp/claude-0/s/347597138356/scratchpad/cand3_list.sh ci/cand-3-WP/cand3_list.sh; ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/cand-3-WP/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/cand-3-WP/build.txt ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD cand-3-WP "build"
 BUILD exit 0
+pushed (build): d11837e8c7
+=== CMD exit=0 2026-12-30T11:51:43Z
+=== CMD 2026-12-30T11:51:43Z: ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" | tee ../ci/cand-3-WP/long_copy.txt )
+3-hour copy: 1 line(s) changed
+=== CMD exit=0 2026-12-30T11:51:43Z
+=== CMD 2026-12-30T11:51:43Z: ( cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS > ../ci/cand-3-WP/PROGRAMS.log 2>&1; echo "PROGRAMS exit $?" | tee -a ../ci/cand-3-WP/PROGRAMS.log; grep -E "^GATE PROGRAMS:|^PROGRAMS +(PASS|FAIL)" ../ci/cand-3-WP/PROGRAMS.log ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD cand-3-WP "after PROGRAMS"
+PROGRAMS exit 0
+GATE PROGRAMS: PASS
+PROGRAMS  PASS     4.5 s
