@@ -49,12 +49,15 @@ const argN = (k, d) => { const a = process.argv.find(q => q.startsWith('--' + k 
 const FILL = argN('fill', 20000), CH = 1024, HIT_ON = 1200, HIT_OFF = 1800;
 const rngOf = seed => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const setCache = new Map(), live = new Set();
+// (REDS 30 Dec: a world without the clearing test would put the trees back on the strip silently - row C would catch it, this names it)
+let noClearSaid = false;
+const NOCLEAR = () => { if (!noClearSaid) { noClearSaid = true; console.log('  NOTE: W.treeAeroBlocked missing - the made-up sets stand on the strips too (row C will say whether the taxi still flies)'); } return false; };
 const trunks = (key, n, x0, z0, w, hMin, hMax) => {
   if (setCache.has(key)) return setCache.get(key);
   let h_ = 2166136261; for (let i = 0; i < key.length; i++) h_ = Math.imul(h_ ^ key.charCodeAt(i), 16777619);
   // (STEPCOST-4: never on the strip's clearing - the fill's own rule, 20_world.js treeAeroBlocked, G1091; stepcost-3's sets stood on
   //  the runway and the taxiway, the taxi stopped at every trunk and no flight left the ground)
-  const R = rngOf(h_), a = new Float32Array(n * 5), tk = [0, 0], blocked = W.treeAeroBlocked || (() => false);
+  const R = rngOf(h_), a = new Float32Array(n * 5), tk = [0, 0], blocked = W.treeAeroBlocked || NOCLEAR;
   let m = 0;
   for (let i = 0; i < n; i++) {
     const x = x0 + R() * w, z = z0 + R() * w, H = hMin + R() * (hMax - hMin), rr = R();
@@ -109,11 +112,14 @@ function fly(name, card, fromId, toId, capS, events) {
     const t = s / 60;
     for (const e of ev) if (!e.done && (e.t != null ? t >= e.t : (e.phase === ap.phase && (e.after == null || (firstAir != null && t - firstAir >= e.after))))) { e.done = true; e.said = e.do(ap); }
     if (s % 30 === 0) fillPass(sim.cgPos());
-    const p0 = probes(), pl0 = N.plan, pm0 = N.planMs, h0 = process.hrtime.bigint();
+    const p0 = probes(), pl0 = N.plan, pm0 = N.planMs, n0 = [N.terrainH, N.waterH, N.canopyH, N.canopyAt, N.near], h0 = process.hrtime.bigint();
     ap.update(1 / 60);
     const ms = Number(process.hrtime.bigint() - h0) / 1e6;
     const c = sim.cgPos();
-    steps.push({ t: +t.toFixed(2), ph: ph0, to: ap.phase, ms, q: probes() - p0, plan: N.plan - pl0, planMs: N.planMs - pm0, x: Math.round(c[0]), z: Math.round(c[2]), agl: Math.round(c[1] - W.terrainH(c[0], c[2])) });
+    const q_ = probes() - p0;
+    // a heavy step keeps WHICH questions it asked (terrainH / waterH / canopyH / canopyAt / obstacles.near)
+    const by = (q_ > 500 || ms > 2) ? [N.terrainH - n0[0], N.waterH - n0[1], N.canopyH - n0[2], N.canopyAt - n0[3], N.near - n0[4]] : null;
+    steps.push({ t: +t.toFixed(2), ph: ph0, to: ap.phase, ms, q: q_, by, plan: N.plan - pl0, planMs: N.planMs - pm0, x: Math.round(c[0]), z: Math.round(c[2]), agl: Math.round(c[1] - W.terrainH(c[0], c[2])) });
     ph0 = ap.phase;
     mix(c[0]); mix(c[1]); mix(c[2]);
     if (ap.legs) for (const L of ap.legs) { if (L.hPlan != null) mix(L.hPlan); if (L.hPlanA != null) mix(L.hPlanA); if (L.hCruiseLeg != null) mix(L.hCruiseLeg); }
@@ -140,7 +146,7 @@ for (const F of FLIGHTS) {
   const r = F();
   if (r.err) { fails.push(r.name + ': ' + r.err); console.log('  FAIL ' + r.name + ': ' + r.err); continue; }
   const worst = r.steps.reduce((m, q) => q.ms > m.ms ? q : m, { ms: -1 }), most = r.steps.reduce((m, q) => q.q > m.q ? q : m, { q: -1 });
-  const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions' + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
+  const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions' + (q.by ? ' [terrainH ' + q.by[0] + ', waterH ' + q.by[1] + ', canopyH ' + q.by[2] + ', canopyAt ' + q.by[3] + ', near ' + q.by[4] + ']' : '') + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
   console.log('  ' + r.name + ': ' + r.steps.length + ' steps, track ' + r.track + ', median ' + r.med.toFixed(3) + ' ms, drawn trees at the end ' + r.sets + ' sets / ' + r.trunks + ' trunks (--fill=' + FILL + ' a km2), end ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.events.length ? ' | ' + r.events.join(' / ') : ''));
   console.log('    first air ' + (r.firstAir == null ? 'NEVER' : 't ' + r.firstAir.toFixed(1) + ' s') + ', air steps ' + (r.firstAir == null ? 0 : r.steps.filter(q => q.t >= r.firstAir).length));
   for (const v of r.said) console.log('    said t ' + v.t + ' ' + v.code + ': ' + String(v.note || '').slice(0, 200));
