@@ -87,3 +87,10 @@ GATE OPENORDER [shard 3/4]: 40 rows
 GATE OPENORDER: PASS
 OPENORDER PASS   927.9 s  [4 shards]
 == line 19 start 17:52:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCAR
+   line 19 exit 1 18:02:01
+GATE DMGSCAR (274 s, 3 builds, the certificate stamped)
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+DMGSCAR   FAIL   590.9 s
+== line 20 start 18:02:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH
