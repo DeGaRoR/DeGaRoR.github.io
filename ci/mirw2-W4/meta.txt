@@ -1,3 +1,4 @@
 job mirw2-W4 (* A0 REDS, smoothness, cut into tv3def-W4: list ci/mirw2/mirw2-W4.txt as committed, 5 lines: check, build, long copy, COMMITHYGIENE, MIRROWN); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-30T00:42:44Z
 claude/ci/mirw2 = f9118a2a41043166420be9bef3bae17bba6ae683 (World-water MIRROR WARM -2, MIRROWN rerun)
 HEAD f9118a2a41043166420be9bef3bae17bba6ae683 (fresh detached worktree); cmd from the repo root: bash ci/mirw2/run.sh 4 "$PWD/out-mirw2-4"; summary.txt + line*.log pushed to ci/mirw2-W4/out-mirw2-4/ whenever the summary changes; nothing built is pushed
+run.sh exit 0 start 2026-12-30T00:42:57Z end 2026-12-30T00:43:13Z; kernel kills 0
