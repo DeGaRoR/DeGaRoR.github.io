@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T16:44:19Z
+2026-12-30T16:44:32Z
 RUNNING: idle
-QUEUE PLACES: 1 final-V160-WT RUNNING since 16:36Z (A0 REDS, 19c27d9b65: COVERBLOCKS alone, peak RSS + wall; A0 picks ~16:42Z) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-deform-restcareful DONE 19:34Z (A0 REDS, Deform): DONE; RESTCAREFUL PASS, COMMITHYGIENE PASS, eqv dive 3 of 3 IDENTICAL (685219ed9c)
 liftoff-10 DROPPED 19:50Z (A0 REDS: superseded by liftoff-13p; stopped in its plateau check) (23a2e4fbd1)
 liftoff-9s-b DROPPED 19:50Z (A0 REDS: superseded by liftoff-13s; never started) (8ee9aac2f7)
 liftoff-13s-b DONE 20:39Z (A0 REDS, LIFTOFF shards 6-11 of 24): FAIL in all 6 (4/6/3/2/3/1 = 19 rows), build 0
@@ -56,3 +55,4 @@ c30tv-W4 DONE 08:44Z (A0 REDS, the count, 9fa6d83302): PASS 49 / FAIL 2 (UNIFY 1
 c30f-W4 DONE 16:03Z (A0 REDS, Brutus-5 full count, 17e8389824): PASS 48 / FAIL 2 (ALTIPORT 4 rows, DESIGNCHECK 1 row) / NO VERDICT 0; DERIVED 4/4 PASS (ae97ccec0c)
 treelight-4-WT STOPPED 16:05Z (A0 REDS's change: the grass row changes): attempt 1 no verdict (WORKER-4's /usr/bin/time error), attempt 2 stopped 20 s in: COVERBLOCKS, COVERGROW NO VERDICT (ca5ba4dd92)
 final-V-WT DONE 16:18Z (A0 REDS, ae4a7c9b3d): COVERBLOCKS PASS, 603 s, peak RSS 5988 MiB tree / 5948 MiB largest process (ebb64ad1b3)
+final-V160-WT DONE 16:44Z (A0 REDS, 19c27d9b65): COVERBLOCKS PASS, 486 s, peak RSS 4445 MiB tree / 4417 MiB largest (b27563afda)
