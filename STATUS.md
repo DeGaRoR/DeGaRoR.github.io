@@ -1,13 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T05:06:27Z (UTC)
+- updated: 2026-12-30T05:45:42Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - smk-WA RUNNING since 05:05Z (BUILD 0, COMMITHYGIENE line done); c30tv paused after line 9, resumes at line 10 after it
-- last progress: 05:06Z: c30tv PAUSED after line 9 (COVERBLOCKS PASS); smk-WA STARTED 05:05Z
+- running job: - smk-WA: the list is done (05:44Z); alone reruns of STRIPINC, PAVEXACT, COMPSTEPS running (all three lost to OOM kills in the jobs=2 lines); then c30tv from line 10
+- last progress: 05:45Z: smk-WA list done (16 PASS, 3 lost to OOM kills); alone reruns running
 - queue: 1. c30tv-W8 (from * A0 REDS): lines 1-9 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL, CLOUD PASS, SIMDIVERGE PASS, SKIP-AMPHIB PASS, COVERBLOCKS PASS); PAUSED after line 9 at 05:05Z; resumes with START=10 in its own tree (same OUT)
-2. smk-WA [RUNNING since 05:05Z] (from * A0 REDS: TV3 smoke NOW, the 19 tv2b2-a gates in 4 lines): claude/ci/smk-1 39231b46d, fresh tree, bash ci/smk/run.sh A, list exactly as committed; out claude/ci-results-smk-WA (ci/smk-WA-out/), pushed after every line. GATE PAVEMENT read as SKIPPED-TIMING (an absolute ms row: verdict(ms < 2000)); it still runs as committed
+2. smk-WA [RUNNING since 05:05Z; list done 05:44Z: 16 PASS, PAVEXACT/COMPSTEPS FAIL from killed children, STRIPINC NO VERDICT (killed) - three OOM kills of ~6.9 GB processes in the --jobs=2 lines; now each of the three ALONE] (from * A0 REDS: TV3 smoke NOW, the 19 tv2b2-a gates in 4 lines): claude/ci/smk-1 39231b46d, fresh tree, bash ci/smk/run.sh A, list exactly as committed; out claude/ci-results-smk-WA (ci/smk-WA-out/), pushed after every line. GATE PAVEMENT read as SKIPPED-TIMING (an absolute ms row: verdict(ms < 2000)); it still runs as committed
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
