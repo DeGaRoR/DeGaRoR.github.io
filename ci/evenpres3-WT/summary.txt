@@ -8,3 +8,5 @@ FLIGHTREC | exit 0 | GATE FLIGHTREC: PASS | peak RSS 239 MiB summed tree / 160 M
 FLIGHTREC PASS     1.1 s
 AA | exit 0 | GATE AA: PASS | peak RSS 14 MiB summed tree / 46 MiB largest process | wall 0.5 s | 19:01:32-19:01:33Z
 AA        PASS     0.0 s
+INTROSCENE | exit 0 | GATE INTROSCENE: PASS | peak RSS 14 MiB summed tree / 45 MiB largest process | wall 0.5 s | 19:01:35-19:01:35Z
+INTROSCENE PASS     0.0 s
