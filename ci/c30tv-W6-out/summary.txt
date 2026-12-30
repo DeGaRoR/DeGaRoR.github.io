@@ -22,3 +22,10 @@ DMGCRASHUI PASS  1118.4 s
 GATE TAILWHEEL: FAIL (1)
 TAILWHEEL FAIL   772.9 s
 == line 7 start 02:16:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCAR
+   line 7 exit 1 02:26:17
+GATE DMGSCAR (230 s, 3 builds, the certificate stamped)
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+DMGSCAR   FAIL   559.2 s
+== line 8 start 02:26:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH
