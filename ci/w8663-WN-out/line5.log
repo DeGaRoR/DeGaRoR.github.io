@@ -1,0 +1,15 @@
+=== TARRPACE ===
+PASS T1 paced: one draw a frame, none before the first frame, in order, resolved, nothing left (draws before the first frame 0, then per frame 1 1 1 1 1 1; order 1,2,3,4,5,6; left 0)
+PASS T2 unpaced (no flag: a screen, the garage): all at once in the first tasks, as today (first round 6)
+PASS T3 hidden page: all at once, as today (first round 6)
+PASS T4 the screen comes up after two draws: the rest at once, in order, nothing stranded (per step 0 1 2 6 6 6 6 6 6 6; left 0)
+PASS T5 __tarrPace.flush() (the town needed now): the rest at once, in order (per step 0 1 2 6 6 6 6 6 6 6; flushed 4)
+PASS T6 a frame that never comes: the 500 ms watchdog runs the draw (per step 0 1 2 3 4 5 6 6 6 6)
+PASS LIVE CONTROL: today's here-draw (a setTimeout(0) each, all at once) fails T1
+GATE TARRPACE: PASS
+
+──────── summary ────────
+TARRPACE  PASS     0.0 s
+total              0.0 s
+
+BATTERY: PASS
