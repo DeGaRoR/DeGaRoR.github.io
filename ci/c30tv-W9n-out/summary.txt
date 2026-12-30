@@ -8,3 +8,7 @@ c30tv-W9n HEAD b68e406b75b7abaf1c4a1d6cf58599535f7fe542 start 2026-12-30T00:24:0
 GATE STANDYIELD: PASS
 STANDYIELD PASS  2248.2 s
 == RESUME at line 4 01:20:31 at [CLOUD] WORKER-9 (keyh-W9 cut in after line 3; REDS)
+== line 4 start 01:20:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOSELEG
+   line 4 exit 0 01:41:35
+GATE NOSELEG: PASS
+NOSELEG   PASS  1261.7 s
