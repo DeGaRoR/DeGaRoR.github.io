@@ -27,3 +27,7 @@ pushed (after IMPHOLD): fecda623c5
 ATMO exit 0, wall 1 s
 GATE ATMO: PASS
 ATMO      PASS     1.6 s
+pushed (after ATMO): f6f4ace1fc
+CLOUD exit 1, wall 1184 s
+GATE CLOUD: FAIL (1 of 260)
+CLOUD     FAIL  1183.7 s
