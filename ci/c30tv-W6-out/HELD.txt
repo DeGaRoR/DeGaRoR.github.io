@@ -1,0 +1,10 @@
+HELD by WORKER-6: line 12 of ci/c30tv/c30tv-W6.txt, as committed (12 gates):
+  node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERTANK,LINKFLEX,TURNPAD,PLAN,WINCH,FLOATSCLASSIC-WATER,ENGN,DESIGNCHECK,PHONEFX,COWL,DASH,FINALCLEAR
+WHY: WINCH's row PERF is a verdict on measured time - tools/_winch_check.js:146 row('PERF', b < a * 1.5 + 0.3, ...) on the glider's
+  frame ms from process.hrtime (line 73). This worker's rules from the user refuse timing gates. The line runs its 12 gates in one
+  run_gates call, so the whole line is held (A0: "HOLD that line only"); the other 11 gates on it are node-only and could run on
+  their own line.
+HOW: the list is NOT edited (its blob cf50dc44edd21a3a1e22f01363307de9ed8e1696 = the commit's cf50dc44edd21a3a1e22f01363307de9ed8e1696). run.sh runs every line in order; a watcher stops line 12's
+  run_gates process (and anything under it) the moment it appears, before any gate on it starts. So line 12 ends with a non-zero
+  exit and no GATE line, and its 12 gates show as NO VERDICT in run.sh's per-gate rows: that NO VERDICT is this HOLD, not a fault.
+  The watcher's own log is watcher.txt.
