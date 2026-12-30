@@ -88,3 +88,48 @@ WATERRAMP PASS    40.5 s
 ECON      PASS    22.5 s
 TANKBAYS  PASS    34.0 s
 == line 14 start 02:49:53: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WIPLINE,STABILATOR,TIPROW,SETTLE,IDLEPROP,STARTCHOOSER,CGBAND,DRIVETRAFFIC,HANGAR,PANEL,TUTORLOCK,CHARS
+   line 14 exit 0 02:50:08
+GATE DRIVETRAFFIC: PASS
+GATE STABILATOR: PASS
+GATE CHARS: PASS
+GATE TIPROW
+GATE TIPROW: PASS
+GATE CGBAND: PASS
+GATE STARTCHOOSER: PASS
+GATE IDLEPROP: PASS
+GATE WIPLINE: PASS
+GATE TUTORLOCK: PASS
+GATE HANGAR: PASS
+GATE PANEL: PASS
+GATE SETTLE: PASS
+DRIVETRAFFIC PASS     1.1 s
+STABILATOR PASS     5.5 s
+CHARS     PASS     0.4 s
+TIPROW    PASS     3.0 s
+CGBAND    PASS     1.3 s
+STARTCHOOSER PASS     1.7 s
+IDLEPROP  PASS     2.2 s
+WIPLINE   PASS     5.8 s
+TUTORLOCK PASS     0.5 s
+HANGAR    PASS     1.0 s
+PANEL     PASS     0.8 s
+SETTLE    PASS     3.4 s
+== line 15 start 02:50:08: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAIN,PACE,PICFRESH,NIGHTEXPOSURE,SMALLSKIN,PICHEAL,BLUEPRINT
+   line 15 exit 0 02:50:08
+GATE NIGHTEXPOSURE: PASS
+GATE PACE: PASS
+GATE SMALLSKIN: PASS
+GATE RAIN: PASS
+GATE PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab
+GATE PICFRESH: PASS
+GATE PICHEAL: every way a plane picture goes missing, closed or said (one 'thumb' log line)
+GATE PICHEAL: PASS
+GATE BLUEPRINT: PASS
+NIGHTEXPOSURE PASS     0.0 s
+PACE      PASS     0.1 s
+SMALLSKIN PASS     0.1 s
+RAIN      PASS     0.2 s
+PICFRESH  PASS     0.1 s
+PICHEAL   PASS     0.1 s
+BLUEPRINT PASS     0.0 s
+== line 16 start 02:50:08: for n in 125 11 113 85 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
