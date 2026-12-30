@@ -61,3 +61,7 @@ HYDRO     PASS     3.4 s
 GATE ARCHETYPES: FAIL (1)
 ARCHETYPES FAIL  2014.4 s
 == line 16 start 14:27:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PBLUR
+   line 16 exit 0 14:39:54
+GATE PBLUR: PASS
+PBLUR     PASS   717.9 s
+== line 17 start 14:39:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGGEAR
