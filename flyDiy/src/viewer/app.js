@@ -25249,6 +25249,12 @@
       // says NaN (its clock never ran) - it read 1.000 there, taken for 100 % physics
       get dilation() { const w = wk(); if (w) return Number.isNaN(w.dil) ? null : w.dil; if (P.legacy) return null; return P.wallW > 0.2 ? P.simW / P.wallW : 1; },   // the sim's seconds over the wall's, the last second (G612)
       budgetMs: () => 1000 / (capOf() || 60),
+      // WS-847 EVENPRES: may the loop keep a picture's last pass for the next callback? Only under a cap of 30 or less (STEADY-20's
+      // 20 included) on the pacer's own clock: at 60, or with no cap (off), or on the rig's legacy clock, no picture is ever delayed
+      mayKeep: () => { if (P.legacy || P.mode === 'off') return false; const c = (ST.cap && P.mode === 30) ? ST.cap : capOf(); return c > 0 && c <= 30; },
+      // the latest moment (performance.now ms) a picture's work may end and still be kept: the next drawn refresh's deadline (P.due,
+      // set by frame() for the NEXT frame - STEADY-20's 50 ms included) less the margin; a callback before P.due - 2 is refused (frame)
+      keepUntil: m => (P.due > 0 ? P.due - (m > 0 ? m : 4) : 0),
       state: () => ({ mode: P.mode, cap: capOf(), legacy: P.legacy, steps: P.steps, dt: P.dt, stats: Object.assign({}, P.stats), holdUpS: Math.max(0, (P.holdUp - performance.now()) / 1000) | 0,
                       dilation: api.dilation, stepMs: wk() ? wk().stepMs : P.stepMs, otherMs: P.otherMs, droppedS: wk() ? wk().droppedS : P.droppedS, workMs: P.lastWork, rateFps: P.lastRate || 0, trials: P.trials,
                       simw: !!wk(), steady: { on: ST.on, cap: ST.cap || null, trial: !!ST.trial, tries: ST.tries, holdUpS: Math.max(0, (ST.holdUp - performance.now()) / 1000) | 0, stats: Object.assign({}, ST.stats) } }) };
@@ -25526,11 +25532,81 @@
     };
   }
   let evenT = 0, evenRun = false;   // EVEN-WAIT: the timer a refused refresh left (PACE.waitMs); this frame is the timer's
+  // WS-847 EVENPRES (perf lead, 30 Dec 2026; ?evenpres=1, off by default): THE LAST PASS GOES OUT IN THE NEXT CALLBACK. Under the cap
+  // of 30 a picture's work of about one refresh straddles the refresh edge: one picture reaches the screen after 1 refresh, the next
+  // after 3 (the 1/3 pairs, WS-847 plan). Kept back, the last pass (the resolve onto the canvas, the post hook, the tap, the sun's
+  // glare) goes out at the pacer's next callback, the REFUSED refresh in between - so a picture's commit lands on a refresh after its
+  // work, whatever its length up to ~29 ms. A picture is kept only while that refused callback is still coming: its work ended before
+  // the next drawn refresh's deadline less EVEN_MARGIN_MS (PACE.keepUntil, tested in aa_resolve.js after the scene pass, A0 30 Dec);
+  // later than that its last pass goes out at once, exactly as today (no delay where the game is already slow). A kept picture still
+  // pending at a DRAWN callback (the task's tail ran past the refresh) goes out first there: the safety net, counted (PRES.late, ~0).
+  // The cost: a quick picture is shown up to one refresh later. Never kept (evenMayKeep): no cap or 60, the rig's clock, the garage,
+  // a pause or photo mode or a shot pending, a hold, a hidden page, the first pictures after any of those (a load included); a kept
+  // picture older than EVEN_STALE_MS (the page was away) is dropped, never shown. FLYDIY_PRES counts the pictures as they reach the canvas.
+  // WS-847 EVENPRES=2 (perf lead, 30 Dec 2026, A0's design on the trace of 1775 real pictures: a picture leaves for the screen 3.8 / 5.0 /
+  // 6.8 ms after its script ends, so work under ~29.5 ms is shown after 2 refreshes, 30-46 ms after 3, never after 1 - the uneven gaps are
+  // the 2 <-> 3 switches round 29.5 ms of work, not a 1 / 3 straddle of 16.7). =2 makes it a CONSTANT 3: a held picture's last pass goes
+  // out ALONE at the NEXT DRAWN callback (evenHead2), so it leaves with that callback's task and lands at +50 ms; the next picture's work
+  // then runs in its OWN task (a MessageChannel message, evenRest2), never in the callback, whose canvas would leave only at the end of that
+  // work. A picture whose scene pass ends past the drawn refresh's deadline PLUS EVEN2_PAST_MS goes out at once, as today - it lands
+  // after 3 refreshes by itself up to ~46 ms. THE HOLD MODE (evenHoldMode, A0): holding costs a light picture one refresh for nothing, so
+  // =2 holds only while the game is near the edge - ON when EVEN2_ON_N or more of the last EVEN2_WIN pictures had work (callback to the
+  // frame's end) over EVEN2_ON_MS, OFF again only after EVEN2_OFF_RUN pictures in a row under EVEN2_OFF_MS; each change is one uneven gap,
+  // so it is rare by design (counted: FLYDIY_PRES.modes, said once a change in the console). WATCHDOG: the loop's next animation frame is
+  // asked for BEFORE the split, so a lost message, a hidden tab or a lost context between the callback and the task can never leave the
+  // loop dead; a queued rest still pending at the next callback is dropped there (FLYDIY_PRES.lost) and that callback draws its own frame.
+  // =1 (the refused-callback form) is left as it was - it does nothing on the real screen (the table above) and never flies.
+  const EVENPRES = !!(typeof window !== 'undefined' && window.location && /[?&]evenpres=[12](&|$)/.test(window.location.search || ''));
+  const EVEN2 = EVENPRES && /[?&]evenpres=2(&|$)/.test(window.location.search || '');
+  const EVEN_STALE_MS = 100, EVEN_LEAD = 3, EVEN_MARGIN_MS = 4;   // (the first 3 keepable frames of a run present at once)
+  const EVEN2_ON_MS = 28.5, EVEN2_ON_N = 2, EVEN2_WIN = 60, EVEN2_OFF_MS = 27, EVEN2_OFF_RUN = 300;
+  const EVEN2_PAST_MS = 4;   // =2 holds a picture whose scene pass ends up to 4 ms PAST the drawn refresh (A0 30 Dec): the edge is held whole - its callback comes right after the task, the last pass alone lands at +50; past it nothing reaches +33 any more and it goes out at once
+  const EVK = { run: 0 };
+  const EV2 = { hold: false, win: [], over: 0, run: 0, q: null, ch: null, cont: null };
+  function evenMayKeep(s) { return !!(s.on && s.pace && s.aa && !s.garage && !s.paused && !s.photo && !s.hold && !s.hidden); }
+  const PRES = (typeof window !== 'undefined') ? (window.FLYDIY_PRES = { on: EVENPRES, mode: EVEN2 ? 2 : (EVENPRES ? 1 : 0), n: 0, t: 0, kept: 0, shownKept: 0, late: 0, dropped: 0, now: 0, hold: false, modes: 0, split: 0, lost: 0 }) : { n: 0 };
+  function evenHoldMode(workMs) {   // =2's slow switch: one call a finished frame, its work from the callback's time to the frame's end (ms)
+    const o = workMs > EVEN2_ON_MS ? 1 : 0; EV2.win.push(o); EV2.over += o; if (EV2.win.length > EVEN2_WIN) EV2.over -= EV2.win.shift();
+    if (!EV2.hold) { if (EV2.over >= EVEN2_ON_N) { EV2.hold = true; EV2.run = 0; PRES.modes++; console.info('flyDiy: evenpres=2 hold ON (' + PRES.modes + ' changes)'); } }
+    else { EV2.run = workMs < EVEN2_OFF_MS ? EV2.run + 1 : 0;
+      if (EV2.run >= EVEN2_OFF_RUN) { EV2.hold = false; EV2.win = []; EV2.over = 0; PRES.modes++; console.info('flyDiy: evenpres=2 hold OFF (' + PRES.modes + ' changes)'); } }
+    PRES.hold = EV2.hold; return EV2.hold;
+  }
+  // (-3: the rest re-enters loop(ts) itself with EV2.cont set, and its frame clock - PACE.frame(ts), the same ts - runs THERE, in the rest's
+  // task, as the head's would have: GATE FLIGHTREC's wiring lifts the loop by its exact head and frame-clock lines (never quote them in a comment: its lift takes the first match)
+  // FR.begin. So the head tells a drawn refresh from a refused one the pacer's own way, before asking it: a callback before P.due - 2 is
+  // refused (frame(), PACE.keepUntil(2) = P.due - 2; 0 before the first due, a drawn one))
+  function evenRest2() { const q = EV2.q; EV2.q = null; if (q) { EV2.cont = q; loop(q.ts); } }   // =2: the frame's work, in its own task after the drawn callback
+  function evenHead2(ts, timed) {   // =2, a picture held: true = this callback presented it ALONE and queued the frame's work as its own task
+    if (ts < PACE.keepUntil(2)) { if (aa.keptAge() > EVEN_STALE_MS) { aa.dropKept(); PRES.dropped++; } return false; }   // a refused refresh: it waits for the drawn one
+    evenPresent(false);   // the drawn refresh: the held last pass alone in this callback - the canvas leaves when this task ends
+    if (!EV2.ch && typeof MessageChannel === 'function') { EV2.ch = new MessageChannel(); EV2.ch.port1.onmessage = evenRest2; }
+    if (!EV2.ch) return false;   // (no channel - a test harness: the frame goes on in this callback)
+    EV2.q = { ts, timed }; EV2.ch.port2.postMessage(0); PRES.split++;
+    return true;
+  }
+  function presMark(kind) { PRES.n++; PRES.t = perfNow(); if (kind === 'late') { PRES.late++; PRES.shownKept++; } else if (kind === 'kept') PRES.shownKept++; }
+  function evenPresent(drawn) {   // the kept picture out now (drawn: at a drawn callback, the safety net) - or dropped when the page was away
+    if (aa.keptAge() > EVEN_STALE_MS) { aa.dropKept(); PRES.dropped++; return; }
+    if (aa.presentKept()) presMark(drawn ? 'late' : 'kept');
+  }
+  if (EVENPRES && typeof document !== 'undefined' && document.addEventListener)
+    document.addEventListener('visibilitychange', () => { if (document.hidden && aa && aa.dropKept && aa.dropKept()) PRES.dropped++; });
+  if (EVENPRES && renderer && renderer.domElement && renderer.domElement.addEventListener)
+    renderer.domElement.addEventListener('webglcontextlost', () => { if (aa && aa.dropKept && aa.dropKept()) PRES.dropped++; });
   function loop(ts) {
-    const timed = evenRun; evenRun = false;
-    if (!timed) requestAnimationFrame(loop);   // (a timed frame: the refresh asked for at the refused one is still pending)
+    const cont = EV2.cont; EV2.cont = null;   // (=2's queued rest of a drawn callback's frame - evenRest2 - its ts and timed; null from the refresh)
+    const timed = cont ? cont.timed : evenRun; if (!cont) evenRun = false;
+    if (!timed && !cont) requestAnimationFrame(loop);   // (a timed frame: the refresh asked for at the refused one is still pending; =2's rest: asked by its callback)
     POSE_LERP.back();                  // G1100: a frame that threw between the swap and its restore leaves nothing drawn behind
+    if (!cont && EV2.q) { EV2.q = null; PRES.lost++; }   // =2's WATCHDOG: a queued rest that never ran - this callback draws its own frame
+    // WS-847 =2: a held picture goes out ALONE at the drawn refresh and the frame's work - its frame clock included - is queued as its
+    // own task (evenHead2); at a refused refresh it waits
+    if (!cont && EVEN2 && aa && aa.kept && aa.kept() && evenHead2(ts, timed)) return;
     const pc = PACE.frame(ts);
+    // WS-847: a kept picture goes out first, before anything of this callback can move the camera, the scene or the target -
+    // at a refused refresh (the plan) or, the safety net, at the head of a drawn one (counted late) - =1's
+    if (EVENPRES && !EVEN2 && aa && aa.kept && aa.kept()) evenPresent(!!pc);
     if (!pc) {                         // the cap: this refresh is not ours
       const left = evenT ? -1 : PACE.waitMs(perfNow());
       if (left >= 0) evenT = setTimeout(() => { evenT = 0; if (!document.hidden) { evenRun = true; loop(perfNow()); } }, Math.max(0, left - 1));
@@ -25990,11 +26066,28 @@
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
     solidSort.cabin(CABIN_FIRST && !inShed && !inGarage && cam.mode === 'cockpit' ? craft : null);   // CABIN-FIRST (top of the file): the main picture only
     seatCullApply(inShed);   // SEAT-CULL (above GAUGECULL): the main picture only
+    // WS-847 EVENPRES: may this picture's last pass wait for the next callback (evenMayKeep, above the loop)
+    let evenKept = false;
+    if (EVENPRES) {
+      const may = evenMayKeep({ on: true, pace: PACE.mayKeep(), aa: !!(aa && aa.target && aa.target()), garage: inGarage || !!introAt || inShed,
+                                paused: !!(userPaused || photoOn), photo: !!photoGrab, hold: !!(holdRender || relHold),
+                                hidden: !!(typeof document !== 'undefined' && document.hidden) });
+      EVK.run = may ? EVK.run + 1 : 0;
+      evenKept = may && EVK.run > EVEN_LEAD && (!EVEN2 || EV2.hold);   // (=2: only in its hold mode, evenHoldMode)
+    }
     try {
       if (relHold) framePresented = false;
-      else if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
+      else if (aa) {
+        // WS-847: keep is a deadline - aa_resolve.js keeps the picture only if its scene pass ended before it, else presents at once.
+        // Handed by aa.keepNext (the next render() alone takes it), so the call below stays GATE AA's one default-framebuffer render
+        const keepU = evenKept ? PACE.keepUntil(EVEN_MARGIN_MS) : 0, keepBy = keepU && EVEN2 ? keepU + EVEN_MARGIN_MS + EVEN2_PAST_MS : keepU;   // (=2: P.due + EVEN2_PAST_MS; =1: P.due - EVEN_MARGIN_MS)
+        if (keepBy) aa.keepNext(keepBy);
+        const r = aa.render(inGarage && !introAt ? garageScene() : scene, camera);
+        framePresented = r !== 'held'; if (evenKept && r !== 'kept' && r !== 'held') PRES.now++; evenKept = r === 'kept';
+      }
       else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     } finally { seatCullRestore(); }
+    if (EVENPRES) { if (evenKept) PRES.kept++; else if (framePresented) presMark(false); }   // (WS-847: a kept picture is counted when it goes out; off: nothing)
     solidSort.cabin(null);
     matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
@@ -26036,7 +26129,8 @@
         const hE = window.ATMO && ATMO.seen && !ATMO.NIGHTSUN_OFF ? (L.isMoon ? ATMO.seen().moon.hor : ATMO.seen().sun.hor) : 1;
         SKY_GLARE.update(camera, glareDir, { lum: (0.2126 * L.T[0] + 0.7152 * L.T[1] + 0.0722 * L.T[2]) * cT, seen: hE, isMoon: L.isMoon, phase: L.phase, seat: !inShed && cam.mode === 'cockpit',   // (GLARE-SEAT: no ray from the seat)
                                              aspect: renderer.domElement.width / Math.max(1, renderer.domElement.height), tint: [L.T[0] / mT, L.T[1] / mT, L.T[2] / mT] });
-        SKY_GLARE.render(renderer);
+        if (evenKept) aa.keptAlso(() => SKY_GLARE.render(renderer));   // WS-847: the glare's quads go over the kept picture, with it
+        else SKY_GLARE.render(renderer);
         // NIGHT-SUN: the key light's disc over the WATER's horizon (the path's) - the moon's at night, as the terrain's share below
         const NS = window.ATMO && ATMO.discOver && !ATMO.NIGHTSUN_OFF ? ATMO : null, horW = NS ? NS.discOver(glareDir.y, 0, L.isMoon ? NS.P.moonRad : NS.P.sunRad) : null;
         if (!inShed && window.WATER && WATER.glint && typeof world.waterH === 'function' && typeof world.terrainH === 'function') WATER.glint.vis = glintVis(camera.position, glareDir, WATER.glint.vis, horW);   // LOOK-GLINT
@@ -26049,6 +26143,7 @@
     if (window.BOOMBOX) BOOMBOX.frame(camera, bbProp);   // G1711: the radio's panel follows the radio - nothing while it is closed
     if (FR && !framePresented && FR.notShown) FR.notShown();   // PERF-TRACE 7: rendered, held by the draw guard, NOT on the screen (the row's notShown flag)
     if (FR) FR.end(true, frCg(cg));    // G620 (B.1: the car's place while driving): the glare and the rest to `other`; the row written
+    if (EVEN2) evenHoldMode(perfNow() - (typeof ts === 'number' ? ts : tLoop0));   // WS-847 =2: the frame's work from its callback (the queued rest's too) to here
     PACE.end(perfNow() - tLoop0, physMs, pc.steps, typeof ts === 'number' ? ts : perfNow(), simwRan >= 0 ? 0 : ran);   // (G820: the worker's steps are not the page's: their cost is not a page step's)   // G586: auto's reading (G612: and the guard's)
     BOOT.frame();     // the loading screen counts frames: it lifts three quiet ones after the last landing
     if (frameWait && --frameWait.n <= 0) { const r = frameWait.res; frameWait = null; r(); }
