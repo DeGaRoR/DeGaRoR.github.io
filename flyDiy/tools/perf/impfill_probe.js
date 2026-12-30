@@ -12,6 +12,8 @@
 //   nomip    the arrays' generateMipmap skipped (A0's suspect b, levels never filled)
 //   coarse   the arrays sampled 3 levels too coarse (A0's suspect b, a wrong level: TEXTURE_MIN_LOD 3 after each generateMipmap)
 //   alpha1   the bake's transparent-black clear written with alpha 1 (the sheet's background opaque: the read-back's cover ~100 %)
+//   row0cut  (WS-850 ROW-GUARD) the TABLE row's cut read as 0 in the vertex shader - with the guard's floor it must look like control
+//   rowbig   (WS-850 ROW-GUARD) the table row's size read 50 x - the guard must hide those far trees (the near 3D trees stay)
 // node flyDiy/tools/perf/impfill_probe.js <outDir> [--cases control,cut0,...] [--q gfx=potato] [--size 960x540] [--cap 1200]
 // Writes <outDir>/<case>_<view>.png and <outDir>/report.json; prints one line per case. Needs Chrome (page_rig.js).
 'use strict';
@@ -32,6 +34,8 @@ const CASES = {
     ' C.prototype.generateMipmap = function (t) { if (t === this.TEXTURE_2D_ARRAY) { hit("skip"); return; } return f.call(this, t); }; })();',
   coarse: '(() => { ' + HITS + ' const C = window.WebGL2RenderingContext; if (!C) return; const f = C.prototype.generateMipmap;' +
     ' C.prototype.generateMipmap = function (t) { const r = f.call(this, t); if (t === this.TEXTURE_2D_ARRAY) { this.texParameterf(t, this.TEXTURE_MIN_LOD, 3.0); hit("minlod3"); } return r; }; })();',
+  row0cut: repl([['uCy = impP0.x; uDiam = impP0.y;', 'impP0.w = 0.0; uCy = impP0.x; uDiam = impP0.y;']]),
+  rowbig: repl([['uCy = impP0.x; uDiam = impP0.y;', 'impP0.y *= 50.0; uCy = impP0.x; uDiam = impP0.y;']]),
   alpha1: '(() => { ' + HITS + ' for (const C of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) { if (!C) continue; const f = C.prototype.clearColor;' +
     ' C.prototype.clearColor = function (r, g, b, a) { if (r === 0 && g === 0 && b === 0 && a === 0) { hit("a1"); a = 1; } return f.call(this, r, g, b, a); }; } })();',
 };

@@ -25,7 +25,12 @@
   const thin = tag => !!tag && (tag.series === 'snag' || /^dead_/.test(String(tag.key || '')));
   const floorOf = tag => thin(tag) ? THIN_FLOOR : FLOOR;
   const empty = c => !!c && c.cover < (c.floor > 0 ? c.floor : FLOOR);
-  const bad = c => !!c && (empty(c) || c.mean < 8);
+  // WS-850 FULL (A0 30 Dec, a tester's far trees drawn as whole brown rectangles): a sheet drawn over most of its area is a sheet whose
+  // background came out opaque (the bake's clear lost, a layer not cleared). The good sheets measure 0.65-23.9 % (imp_sheet_stats.json);
+  // over FULL_CEIL (80 %) the layer is held and baked again like an EMPTY one, logged 'FULL' with its cover
+  const FULL_CEIL = 0.8;
+  const full = c => !!c && c.cover > FULL_CEIL;
+  const bad = c => !!c && (empty(c) || c.mean < 8 || full(c));
   const make = io => {
     const held = [], dia = [], uL = [], state = [], fol = [];   // fol[m]: the rows that draw row m's sheet (IMP-SHARE)
     const sheetOf = l => (io && io.sheetOf) ? io.sheetOf(l) : l;
@@ -37,7 +42,7 @@
       if (fol[l]) for (const f of fol[l]) apply(f, shown);
     };
     const H = {
-      TRIES, bad, empty, floorOf,
+      TRIES, bad, empty, full, floorOf,
       // the one-layer materials' uLayer: one object a layer, so a hold reaches every material made from that sheet
       layerU: l => uL[l] || (uL[l] = { value: held[l] ? -1 : sheetOf(l) }),
       held: l => !!held[l],
@@ -57,7 +62,7 @@
           return 'shown';
         }
         apply(l, false);
-        const why = (empty(c) ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')';
+        const why = (empty(c) ? 'EMPTY' : full(c) ? 'FULL' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')';
         if (n < TRIES && typeof rebake === 'function' && !(io && io.retryOn && !io.retryOn())) {
           state[l] = 'retry'; retries++;
           const ms = 1000 * Math.pow(2, n + 1);
@@ -83,7 +88,7 @@
   // A dial moved without its replant (TREE_MIX.apply) deals no 'stand' from a list that has none. GATE TREESHEETS
   const made = (ser, furnished) => ser !== 'stand' || furnished < 1;
   const deal = (r, dead, furnished, st) => r < dead ? 2 : (!st || (r - dead) / Math.max(1e-6, 1 - dead) < furnished) ? 0 : 1;
-  const IMP_HOLD = { make, made, deal, TRIES, bad, empty, floorOf, FLOOR, THIN_FLOOR };
+  const IMP_HOLD = { make, made, deal, TRIES, bad, empty, full, floorOf, FLOOR, THIN_FLOOR, FULL_CEIL };
   if (typeof window !== 'undefined') window.IMP_HOLD = IMP_HOLD;
   if (typeof globalThis !== 'undefined') globalThis.IMP_HOLD = IMP_HOLD;
   if (typeof module !== 'undefined' && module.exports) module.exports = IMP_HOLD;
