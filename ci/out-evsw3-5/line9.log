@@ -1,0 +1,11 @@
+=== AA ===
+FAILED CHECKS: app.js routes the one default-framebuffer render through the pass
+33/34 checks
+GATE AA: FAIL
+(exit code 1)
+
+──────── summary ────────
+AA        FAIL     0.0 s
+total              0.0 s
+
+BATTERY: FAIL — never deliver red.
