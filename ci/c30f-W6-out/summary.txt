@@ -20,3 +20,9 @@ SIMDIVERGE PASS   545.2 s
 GATE GEN: PASS
 GEN       PASS   875.4 s
 == line 7 start 14:19:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGNOSE
+   line 7 exit 0 14:27:01
+GATE DMGNOSE: PASS
+DMGNOSE   PASS   426.0 s
+== line 8 start 14:27:01: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,SKISARDENT,RODROW,LINKFLEX,TAKEOFF,PHONETRIP,BENCHTORN,STICKERFIT,SNOWFLY,COOL,WXMENU,PILLAR
+   line 8 exit 137 14:27:01
+== line 9 start 14:27:01: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=KTX2,COCKPITCTL,FOLDWRITTEN,ROUGHWHEEL,CARDFUZZ,LAWN,MOUNT,CLIP,ENERGY,FLOATS,STORYPACK,PODEDITOR
