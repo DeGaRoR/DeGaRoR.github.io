@@ -44,3 +44,12 @@ MUDDEPOSIT PASS    38.6 s
 GATE DEPOSITCOST: PASS
 DEPOSITCOST PASS     4.7 s
 == line 13 start 13:52:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS
+   line 13 exit 0 13:52:22
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+PROGRAMS  PASS     4.0 s
+== line 14 start 13:52:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOILWET
+   line 14 exit 0 13:52:22
+GATE SOILWET: PASS
+SOILWET   PASS     0.5 s
+== line 15 start 13:52:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SEATCULL
