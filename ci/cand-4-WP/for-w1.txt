@@ -1,0 +1,3 @@
+cand-4-WN (W3) on 572b586bf7517288ebe2042ba252a287198671d3: gates of the list whose check file names playwright / chromium / puppeteer, for W1:
+NONE - all 8 (COMMITHYGIENE FADES TREES IMPHOLD TREEWALK SMALLFAR PATCHFAR COVERBLOCKS) run here on W3
+(PROGRAMS and TREESHEETS are W1's)
