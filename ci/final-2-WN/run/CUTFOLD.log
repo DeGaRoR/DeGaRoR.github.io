@@ -1,0 +1,34 @@
+=== CUTFOLD ===
+GATE CUTFOLD
+  ok   the cut block found in app.js
+  ok   the switch is ON by default, ?cutfold=0 off, through LABQ (read once, node-safe)
+  ok   buildModel folds its group after the scuff's copies and the bake's (before the kept meshes park), and again after the crew, before the model is handed out
+  ok   the prelink's wing structure folded before its first link
+  ok   OFF the old copy's hook and recipe untouched
+  ok   OFF ?cutfold=0 reads off
+  ok   OFF brkCutFold folds nothing, the hook untouched
+  ok   OFF the copy's key is the source's + |cut4102  ( <lights_physical_fragment>'); }|cut4102)
+  ok   OFF the copy's text is the base's with the old cut, byte for byte; no fold anywhere
+  ok   OFF CONTROL: base + cut copy link two programs  (2 links)
+  ok   ON the switch is on by default
+  ok   ON the skin and a hookless material folded (2), their keys end |cutfold4102  (2 / nclude <lights_physical_fragment>'); }|cutfold4102)
+  ok   ON the fold sits LAST in the own chain, where the copy put the cut
+  ok   ON a second fold is no fold
+  ok   ON the copy's hook IS the base's (own hook and ATMO's served wrapper: the same objects)
+  ok   ON the copy's cache key equals the base's  (SkinK;\n#include <lights_physical_fragment>'); }|cutfold4102)
+  ok   ON one copy per material; the copy alone says cutOn4102; the skin's uniforms by reference
+  ok   ON base and copy write byte-identical vertex and fragment text
+  ok   ON uCutOn 0 on the base, 1 on the copy; the skin's own uniforms on both
+  ok   ON base + cut copy link ONE program (the copy finds the base's)  (1 links)
+  ok   GUARD the jag and the discard behind cutOn4102 (uCutOn and vCut.y), first thing in main
+  ok   GUARD outside its two guarded blocks main runs no jag, no noise, no discard, no torn edge  (2 blocks)
+  ok   ON a scuffed material: the copy's key equals the base's asleep and awake, and flips with it
+  ok   ON the scuff's awake twin folded: its key is the awake base's (the lab's background pass)
+  ok   ON a ShaderMaterial and a material with its own key keep the old copy (|cut4102)
+GATE CUTFOLD: PASS
+
+──────── summary ────────
+CUTFOLD   PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS

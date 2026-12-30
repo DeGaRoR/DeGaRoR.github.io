@@ -7,3 +7,4 @@ BOXCRAFT  GATE BOXCRAFT: PASS  | exit 0, wall 0 s
 CITYHOST  GATE CITYHOST: PASS  | exit 0, wall 28 s
 CLOUDGHOST  GATE CLOUDGHOST: PASS  | exit 0, wall 0 s
 COVER  GATE COVER: PASS  | exit 0, wall 66 s
+CUTFOLD  GATE CUTFOLD: PASS  | exit 0, wall 0 s
