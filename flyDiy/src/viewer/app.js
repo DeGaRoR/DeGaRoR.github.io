@@ -25429,7 +25429,7 @@
   // a pause or photo mode or a shot pending, a hold, a hidden page, the first pictures after any of those (a load included); a kept
   // picture older than EVEN_STALE_MS (the page was away) is dropped, never shown. FLYDIY_PRES counts the pictures as they reach the canvas.
   const EVENPRES = !!(typeof window !== 'undefined' && window.location && /[?&]evenpres=1(&|$)/.test(window.location.search || ''));
-  const EVEN_STALE_MS = 100, EVEN_LEAD = 3, EVEN_MARGIN_MS = 4;   // (the first 3 keepable frames of a run present at once)
+  const EVEN_STALE_MS = 100, EVEN_LEAD = 3, EVEN_MARGIN_MS = 6;   // (margin 6: the pacer draws from P.due - 2, so 4 ms of the task's tail fit after the test - A0 30 Dec) (the first 3 keepable frames of a run present at once)
   const EVK = { run: 0 };
   function evenMayKeep(s) { return !!(s.on && s.pace && s.aa && !s.garage && !s.paused && !s.photo && !s.hold && !s.hidden); }
   const PRES = (typeof window !== 'undefined') ? (window.FLYDIY_PRES = { on: EVENPRES, n: 0, t: 0, kept: 0, shownKept: 0, late: 0, dropped: 0, now: 0 }) : { n: 0 };
