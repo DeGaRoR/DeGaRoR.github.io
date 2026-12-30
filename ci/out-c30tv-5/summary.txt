@@ -48,3 +48,4 @@ WS109     PASS  1506.6 s
 GATE ALTIPORT: FAIL (4)
 ALTIPORT  FAIL  1075.0 s
 == WORKER-5 02:42:31: the list is HELD here, after line 11, for ep2g-2 (A0: the last short smoothness cut-in before the 05:00Z cut-off). run.sh was frozen while line 11 ran, so it never started line 12; the 'line 11 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 11's process status). It resumes in this same tree with START=12 bash ci/c30tv/run.sh 5 <same OUT>.
+== line 12 start 02:43:51: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUTE
