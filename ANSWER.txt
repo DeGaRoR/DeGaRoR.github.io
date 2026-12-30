@@ -1,0 +1,1 @@
+YES: WORKER-2's container runs the Chrome page gates (headless Chromium at /opt/pw-browsers/chromium; FRAMECOST booted the page and gave real GATE verdicts here on 29 Dec: fcbis-*, fcq-cand1, cuts2-c1). The GPU is software (no real GPU), so ms timings are a cloud worker's. 2026-12-30T01:21:39Z
