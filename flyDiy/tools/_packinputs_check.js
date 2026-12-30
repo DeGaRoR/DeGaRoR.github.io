@@ -61,4 +61,4 @@ async function once(){
   await pack(q);assert.strictEqual(draws,4);assert.strictEqual(stats.hereFlight,1,'2e. a map first wished in flight is counted (hereFlight)');
   console.log('2. a shrunk map drawn once: 4 draws for 6 packs and 3 pre-draw calls (first, kept, kept, new src; pre-drawn once then kept in flight; the flight seen: no pre-draw, drawn and counted)'+(NOKEEP?' - CONTROL nokeep':''));
 }
-(async()=>{await check(false);await check(true);await once();console.log('GATE PACKINPUTS: PASS');})().catch(e=>{console.error(e);process.exitCode=1;});
+(async()=>{await check(false);await check(true);await once();console.log('GATE PACKINPUTS: PASS');})().catch(e=>{console.error(e);console.log('  FAIL '+String(e&&e.message||e).split('\n')[0]);console.log('GATE PACKINPUTS: FAIL');process.exitCode=1;});
