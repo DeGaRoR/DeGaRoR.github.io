@@ -10,3 +10,8 @@ GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice
 GATE TOWNSLICE: FAIL
 TOWNSLICE FAIL   581.8 s
 == line 4 start 13:35:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE   # ALONE, run 2 of 2 (A0 30 Dec: 1 of 2 passing with the same steps/yields = accepted by name, both numbers in the note)
+   line 4 exit 0 13:44:40
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1); children 284 s / 263 s
+GATE TOWNSLICE: PASS
+TOWNSLICE PASS   547.3 s
+== line 5 start 13:44:40: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=AFB0220
