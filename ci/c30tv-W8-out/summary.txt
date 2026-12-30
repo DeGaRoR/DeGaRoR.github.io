@@ -33,3 +33,7 @@ CLOUD     PASS  1134.6 s
 GATE SIMDIVERGE: PASS
 SIMDIVERGE PASS   527.8 s
 == line 8 start 04:38:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+   line 8 exit 0 04:51:07
+GATE SKIP-AMPHIB: PASS
+SKIP-AMPHIB PASS   752.5 s
+== line 9 start 04:51:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
