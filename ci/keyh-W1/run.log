@@ -1,3 +1,7 @@
 HEADCHECK git rev-parse HEAD = 3aac382f044a5971d70774cd1ab73599e9aff849 = the job's ref 3aac382f044a5971d70774cd1ab73599e9aff849
 MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-30T01:34:46Z)
 === CMD 2026-12-30T01:34:46Z: W=$PWD; ID=keyh-W1; O=$W/ci/$ID; X=$W/out-keyh-1; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $X; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/keyh 3aac382f0, bash ci/keyh/run.sh 1 \"$X\" as written from the repo root, list ci/keyh/keyh-W1.txt as committed, alone; out-keyh-1/ pushed in place after every list line" > $O/summary.txt; git add -f out-keyh-1; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/keyh/run.sh 1 "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(grep -c "^   line [0-9]* exit" $X/summary.txt 2>/dev/null); M=${M:-0}; if [ "$M" -gt "$N" ]; then N=$M; git add -f out-keyh-1; bash $FB $W $ID "after list line $M" > /dev/null 2>&1; fi; done; wait $P; tail -3 $X/summary.txt
+CARDS PASS       1 PASS;
+GARAGEBUGS-PAGE PASS       1 PASS;
+REDS KEYH W 1 DONE 01:46:12: PASS 5 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+=== CMD exit=0 2026-12-30T01:46:22Z
