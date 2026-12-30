@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-30T06:26:35Z
+# WORKER-1 status, 2026-12-30T06:30:20Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -1190,6 +1190,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:17Z A0 REDS: wp4-WN STARTED now (claude/ci/wp4-1 fetched, tip 992500ff511c7f09 on cc124ee174; fresh tree; bash ci/wp4/run.sh N (tree)/out-wp4-N, wp4-WN.txt as committed: CHECK, build, timer copy, COMMITHYGIENE WATER MIRROWN LAKEBED SHMOVE FRAMECOST one at a time (jobs=1); pushed in place after every line to claude/ci-results-wp4-WN). Alone on the box.
 - 06:22Z A0 REDS: cr6-WP taken, queued right after wp4-WN (claude/ci/cr6-1 fetched, tip 88d307dcae41f153 on f9799d81f4; fresh tree; bash ci/cr6/run.sh P (tree)/out-cr6-P, cr6-WP.txt as committed: build, timer copy, FRAMECOST alone -> claude/ci-results-cr6-WP). wp4-WN at its last line (FRAMECOST) now; COMMITHYGIENE WATER MIRROWN LAKEBED SHMOVE all read PASS so far.
 - 06:26Z A0 REDS + World-water: wp4-WN PUSHED, DONE ALL PASS (claude/ci-results-wp4-WN 92762d032, out-wp4-N/: summary + line logs; 992500ff5, HEADCHECK ok; 06:17-06:23Z, alone): REDS WP4 W N DONE 06:23:13: PASS 6 / FAIL 0 / NO VERDICT 0. CHECK exit 0, BUILD exit 0, timer copy exit 0; COMMITHYGIENE PASS 5.9 s; WATER PASS 7.8 s; MIRROWN PASS 12.2 s; LAKEBED PASS 11.5 s; SHMOVE PASS 0.0 s (it ran: 7 PASS rows - off is today, standing still 7 in 200 frames, moving, the sun, the wiring, the movers' watch, the controls; just fast); FRAMECOST PASS 307.2 s (ran, no SKIP). cr6-WP STARTED 06:23:43Z (FRAMECOST alone, ~6 min).
+- 06:30Z A0 REDS: cr6-WP PUSHED, DONE PASS (claude/ci-results-cr6-WP da60daebf, out-cr6-P/; 88d307dca, HEADCHECK ok; 06:23-06:29Z, alone): REDS CR6 W P DONE 06:29:12: PASS 1 / FAIL 0 / NO VERDICT 0. BUILD exit 0, timer copy exit 0, FRAMECOST PASS 305.2 s (ran, no SKIP).
+- 06:30Z A0 REDS: ws8594-WA STARTED now, alone (claude/ci/ws8594-1 fetched, tip 0dc861f22deefdc4 on 97ff8cc4f7; fresh tree; bash ci/ws8594/run.sh A (tree)/out-ws8594-A, ws8594-WA.txt as committed: CHECK, build, timer copy, GDSLICE (door run), COMMITHYGIENE -> claude/ci-results-ws8594-WA). Nothing else on the box (15 GB).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
