@@ -28,9 +28,10 @@
 //             evidence (Pilot's Notes, the C172's guides). (-1's band referee and its two hand-figure rows retired at -3,
 //             A0's condition: no band from a hand figure)
 //   CASES WS-899 (the user 21:3x via A0, switched, each live beside it, expected written first - see casesMeasure):
-//             1 contra (the push-pull +1/-1: push within a quarter of the single's, torques cancel, rudder kept),
+//             1a coax (-4: two equal discs on one hub, opposite hands, a harness def: push, torque, swirl within 2 % of
+//             zero), 1b the push-pull as built (+1/-1: torques cancel, push below the same-hand pair, rudder kept),
 //             2 wing twins (Twin Otter, DC-3: no wash on the fin, switched = live to the bit), 3 handed (torques and push
-//             ~0), 4 one out (the fin unchanged, thrust x arm printed), 5 the three (the nose's push does not grow)
+//             ~0), 4 one out (the fin unchanged, thrust x arm printed), 5 the three (-4: the nose's push as the single's, 5 %)
 //
 //   node tools/_engtorque_check.js             -> "GATE ENGTORQUE: PASS|FAIL"
 //   node tools/_engtorque_check.js --selftest  -> a doctored record each way must go red
@@ -49,11 +50,23 @@ const layoutSpec = lay => { const s = clone(C.GEN_DEFAULT); s.engines = C.genEng
 // the stock single; the push-pull (nose + pusher on the centreline, the CONTRA-ROTATING case: two discs of opposite sense
 // on one line - the garage has no coaxial contra-prop); the three (nose + a wing pair, WS-403's type)
 const LAYS = { single: () => clone(C.GEN_DEFAULT), pushpull: () => layoutSpec('pushPull'), tri: () => layoutSpec('tri') };
+// WS-899 CASE 1a (A0 30 Dec: "two equal discs, same station, same radius, same thrust, opposite hands" - our SUM's test,
+// whether the garage has the part or not): the stock single's def with its one disc doubled on the same nodes - two
+// engines of the same powerplant, engineOf 0 and 1 on the same hub, every washed strip naming disc 0 (washE: the layouts'
+// summing branch, where swirlAt adds every running disc's). The damage layer off (its drivetrain reads the card's own
+// engine list). A harness def, never a card
+function coaxDef() {
+  const d = C.buildGen(clone(C.GEN_DEFAULT)), EN = d.refs.engine;
+  return Object.assign({}, d, {
+    params: Object.assign({}, d.params, { nEngines: 2, damage: false, engines: [d.params.engines[0], Object.assign({}, d.params.engines[0])] }),
+    refs: Object.assign({}, d.refs, { engine: EN.concat(EN), engineOf: EN.map(() => 0).concat(EN.map(() => 1)) }),
+    strips: d.strips.map(st => Object.assign({}, st, { washE: st.wash > 0 ? 0 : -1 })) });
+}
 function defOf(key, sense) {
   const id = key + ':' + sense.join(',');
   if (_defs[id]) return _defs[id];
   // (WS-899's layouts off the stock airframe, as GATE ENGCONFIG builds them: the generator's own engine list for the layout)
-  const d = LAYS[key] ? C.buildGen(LAYS[key]()) : L.defOf(key, { elastic: true });
+  const d = key === 'coax' ? coaxDef() : LAYS[key] ? C.buildGen(LAYS[key]()) : L.defOf(key, { elastic: true });
   const o = Object.assign({}, d, { params: Object.assign({}, d.params, { engines: d.params.engines.map((e, i) => Object.assign({}, e, { sense: sense[i] })) }) });
   return (_defs[id] = o);
 }
@@ -177,7 +190,7 @@ function finAt(key, V, sw, dr, sense, eng, fxx) {
   if (eng) sim.ctl.eng = eng.map(e => Object.assign({}, e));   // (one engine at idle: { on: false })
   sim.step(1 / 60); sim.step(1 / 60);
   const o = sim.out, P = o.propFx, nk = P.Q.length;
-  let tq = 0, pf = 0; for (let k = 0; k < nk; k++) { tq += P.tq[k*3]; pf += P.pf[k*3+1]; }
+  let tq = 0, pf = 0, swS = 0; for (let k = 0; k < nk; k++) { tq += P.tq[k*3]; pf += P.pf[k*3+1]; swS += P.swirl[k] || 0; }   // (swS: the discs' signed solid-body rates summed, rad/s)
   // each disc's hub and the fin strips' middles off its axis (the TWIN case's distances), the CG's side offset of disc 0
   const [xA, , zR] = sim.axes(), cg = sim.cgPos(), EN = def.refs.engine, EO = def.refs.engineOf || EN.map(() => 0);
   const hubs = [];
@@ -193,7 +206,7 @@ function finAt(key, V, sw, dr, sense, eng, fxx) {
   const arm0 = hubs.length ? (hubs[0][0] - cg[0]) * zR[0] + (hubs[0][1] - cg[1]) * zR[1] + (hubs[0][2] - cg[2]) * zR[2] : 0;
   return { yaw: o.finYaw, roll: o.finRoll, side: o.finSide, Qs: o.finQs, dmin: Number.isFinite(o.finDmin) ? o.finDmin : -1,   // (-1: no strip inside)
     Rw: o.wakeRW ? o.wakeRW[0] : (P.wakeR ? P.wakeR[0] : 0), RwAll: o.wakeRW ? Array.from(o.wakeRW) : Array.from(P.wakeR || []),
-    tq, pf, thrust: o.thrust, finD, arm0, wash: wash0(def),
+    tq, pf, swv: Math.abs(swS), thrust: o.thrust, finD, arm0, wash: wash0(def),
     // (c) the momentum bound as the solver took it, and the gate's own reading of the first fin's tube (tubeOf)
     capK: o.finCapK, capB: o.finCapB, capTake: o.finCapTake, capRaw: o.finCapRaw, capPhi: o.finCapPhi,
     tube: hubs.length ? tubeOf(def, sim, hubs[0], xA) : null };
@@ -301,6 +314,8 @@ function caseRow(key, sense, eng) {
 function casesMeasure() {
   const K = {};
   K.single = caseRow('single', [1]);
+  K.coax = caseRow('coax', [1, -1]);
+  K.coaxSame = caseRow('coax', [1, 1]);
   K.contra = caseRow('pushpull', [1, -1]);
   K.pairSame = caseRow('pushpull', [1, 1]);
   K.otter = caseRow('otter', [1, 1]);
@@ -319,9 +334,19 @@ function judgeCases(K, chk) {
   const S = K.single;
   for (let i = 0; i < CASE_V.length; i++) {
     const s = S[i].nw, c = K.contra[i].nw, ps = K.pairSame[i].nw, V = CASE_V[i];
-    chk(Math.abs(c.yaw) <= 0.25 * Math.abs(s.yaw) && Math.abs(c.tq) < 1, `CASE 1 CONTRA ${V} m/s (switched): the opposite pair's fin push within a quarter of the single's, torques cancelled (< 1 N.m)`,
-      `push ${f(c.yaw, 0)} vs single ${f(s.yaw, 0)} N.m (same-hand pair ${f(ps.yaw, 0)}), torque sum ${f(c.tq, 2)} N.m`);
-    chk(c.rudder >= 0.8 * s.rudder, `CASE 1 CONTRA ${V} m/s (switched): the axial wash stays - rudder power >= 0.8 x the single's`, `${f(c.rudder, 0)} vs ${f(s.rudder, 0)} N.m per pedal`);
+    // 1a THE SUM (A0): two equal discs on one hub, opposite hands - swirl, torque and push within 2 % of zero (of the
+    // same pair same-handed: the size the sum has to cancel), live and switched
+    for (const sw of ['lv', 'nw']) {
+      const a = K.coax[i][sw], b = K.coaxSame[i][sw];
+      chk(Math.abs(b.yaw) > 1 && Math.abs(a.yaw) <= 0.02 * Math.abs(b.yaw) && Math.abs(a.tq) <= 0.02 * Math.abs(b.tq) && a.swv <= 0.02 * b.swv,
+        `CASE 1a COAX ${V} m/s (${sw === 'nw' ? 'switched' : 'live'}): two equal discs on one hub, opposite hands - fin push, torque and swirl within 2 % of zero (of the same-hand pair's)`,
+        `push ${f(a.yaw, 1)} vs ${f(b.yaw, 0)} N.m, torque ${f(a.tq, 2)} vs ${f(b.tq, 0)} N.m, swirl rate ${f(a.swv, 3)} vs ${f(b.swv, 2)} rad/s`);
+    }
+    // 1b THE PUSH-PULL AS BUILT (two discs ~5 m apart, the pusher in the nose's wash: unequal wakes, so the swirls cancel
+    // only where both reach - no limit invented): the torques cancel exactly, the push below the same-hand pair's, printed
+    chk(Math.abs(c.tq) < 1 && Math.abs(c.yaw) < Math.abs(ps.yaw), `CASE 1b PUSH-PULL ${V} m/s (switched): the torques cancel (< 1 N.m), the fin's push below the same-hand pair's`,
+      `push ${f(c.yaw, 0)} vs same-hand ${f(ps.yaw, 0)} (${f(Math.abs(c.yaw) / Math.max(1e-9, Math.abs(ps.yaw)), 2)} of it; the single ${f(s.yaw, 0)}) N.m, torque sum ${f(c.tq, 2)} N.m`);
+    chk(c.rudder >= 0.8 * s.rudder, `CASE 1b PUSH-PULL ${V} m/s (switched): the axial wash stays - rudder power >= 0.8 x the single's`, `${f(c.rudder, 0)} vs ${f(s.rudder, 0)} N.m per pedal`);
   }
   for (const [k, name] of [['otter', 'Twin Otter'], ['dc3', 'DC-3']]) {
     const R = K[k];
@@ -335,16 +360,21 @@ function judgeCases(K, chk) {
   chk(O.every(r => near(r.lv.yaw, r.nw.yaw)), 'CASE 4 ONE OUT Twin Otter: the fin\'s reading switched = live to the bit (no slipstream on the fin)',
     O.map(r => `${r.V}: ${f(r.lv.yaw, 1)} / ${f(r.nw.yaw, 1)} N.m, thrust ${f(r.nw.thrust, 0)} N x arm ${f(Math.abs(r.nw.arm0), 2)} m = ${f(r.nw.thrust * Math.abs(r.nw.arm0), 0)} N.m`).join('; '));
   for (let i = 0; i < CASE_V.length; i++) {
-    const t = K.tri[i];
-    chk(t.lv.yaw > 0 && t.nw.yaw > 0 && t.nw.yaw <= t.lv.yaw, `CASE 5 THREE ${CASE_V[i]} m/s: the nose's wake on the fin - the push stays left and does not grow switched`,
-      `${f(t.nw.yaw, 0)} vs ${f(t.lv.yaw, 0)} N.m; fin side force ${f(t.nw.side, 0)} vs ${f(t.lv.side, 0)} N`);
+    // (-4, A0: the expectation corrected for a physical reason - a straddling strip now carries the FULL swirl on its
+    // inside part, so the push can grow where live sampled the middle in the fade ring: "falls" was wrong. The three on
+    // the stock airframe is judged against the single on it: the nose's wake on the fin as on the single, within 5 %)
+    const t = K.tri[i], s1 = S[i].nw;
+    chk(t.nw.yaw > 0 && Math.abs(t.nw.yaw - s1.yaw) <= 0.05 * Math.abs(s1.yaw), `CASE 5 THREE ${CASE_V[i]} m/s (switched): the nose's wake on the fin as on the single, within 5 %`,
+      `${f(t.nw.yaw, 0)} vs the single's ${f(s1.yaw, 0)} N.m (live ${f(t.lv.yaw, 0)} / ${f(S[i].lv.yaw, 0)}); fin side force ${f(t.nw.side, 0)} vs ${f(t.lv.side, 0)} N live`);
   }
 }
 function infoCases(K) {
   console.log('INFO CASES (plane | case | V m/s | fin yaw live | fin yaw new | expected), N.m, + = nose left; rudder N.m per pedal live -> new');
   const line = (plane, kase, rows, exp) => { for (const r of rows) console.log(`INFO   ${plane.padEnd(11)}| ${kase.padEnd(16)}| ${String(r.V).padStart(3)} | ${f(r.lv.yaw, 0).padStart(7)} | ${f(r.nw.yaw, 0).padStart(7)} | ${exp}   (rudder ${f(r.lv.rudder, 0)} -> ${f(r.nw.rudder, 0)}, torque sum ${f(r.nw.tq, 1)}, side ${f(r.lv.side, 0)} -> ${f(r.nw.side, 0)} N)`); };
   line('stock single', 'single', K.single, 'the reference');
-  line('push-pull', 'contra (+1/-1)', K.contra, '~0, torques 0, rudder kept');
+  line('coax (harness)', 'opposite hands', K.coax, '0 within 2 % (the sum)');
+  line('coax (harness)', 'same hand', K.coaxSame, 'two swirls add');
+  line('push-pull', 'contra (+1/-1)', K.contra, 'torques 0, push below same hand');
   line('push-pull', 'same hand', K.pairSame, '> the single (two swirls add)');
   line('Twin Otter', 'twin same hand', K.otter, '0 (no wash on the fin), new = live');
   line('DC-3', 'twin same hand', K.dc3, '0 (no wash on the fin), new = live');
@@ -443,6 +473,7 @@ if (SELF) {
     ['SWIRL-NEW (c) fin taking more spin than its tube carries', R2 => { const r = R2.sn.planes.metal.rows[0]; r.nw.roll = r.ns.roll + 2 * r.nw.capB + 10; }],
     ['SWIRL-NEW (c) a bound above the shaft torque', R2 => { const n = R2.sn.planes.cub.rows[1].nw; n.capB = 2 * Math.abs(n.Qs); }],
     ['SWIRL-NEW (c) the tube integral off', R2 => { R2.sn.planes.spitfire.rows[0].gridPhi += 0.05; }],
+    ['CASE 1a the opposite pair not cancelling', R2 => { const r = R2.sn.cases.coax[1].nw; r.yaw = 0.1 * R2.sn.cases.coaxSame[1].nw.yaw; }],
     ['SWIRL-NEW share out of range', R2 => { R2.sn.planes.cub.shares[0] = 1.2; }],
   ];
   let caught = 0;
