@@ -8,3 +8,5 @@ w862p-WT HEAD f8920b1a5bd9f5c5b27800450cf4ee6014e29fe0 start 2026-12-30T07:05:14
 == per gate (w862p-WT, 07:05:32)
 REDS W862P W T DONE 07:05:32: PASS 0 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
 WORKER-5: no gate killed or without a GATE line: no lone rerun
+
+== WORKER-5 07:05:59: this list has no gates (build + a probe twice), so the 0/0/0 count above is expected. build exit 0; probe exit 0 both runs; their PROBE lines are in line2.log and line3.log (e.g. groundMaxRect median 67.033 ms / 71.110 ms; one 256 m cell median 0.167 / 0.197 ms). Run alone on the machine.
