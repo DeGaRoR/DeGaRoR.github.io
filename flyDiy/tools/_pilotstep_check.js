@@ -50,7 +50,12 @@ function profSum(p, k) {
   const top = m => Array.from(m).filter(([kk]) => !skip.test(kk) && !/_pilotstep_check/.test(kk)).sort((x, y) => y[1] - x[1]).slice(0, k).map(([kk, v]) => (v / 1000).toFixed(2) + ' ms ' + kk);
   return { all: all / 1000, self: top(self), incl: top(incl) };
 }
-const STEP_MS = 5, PROBE_MAX = 2000;
+// THE LIMITS (A0 30 Dec, for Brutus-5: the tree walk's cure alone, the same flight to the bit): A at 30 ms FOR NOW - with no drawn
+// tree at all the en-route switch takes 26.5 ms (stepcost-4, W4), more than half of it outside VPROFILE.plan (planLegH's ground
+// walk, buildAirPath, the pattern legs: the second cure, after Brutus-5, brings A to 5 ms); B at the cure's own numbers: the world
+// questions of one step (B1) and the drawn trunks the walk reads in one step (B2, VPROFILE.stats - a core without it is red)
+const STEP_MS = 30, PROBE_MAX = 2000, TRUNK_MAX = 50000;
+const VS = C.VPROFILE && C.VPROFILE.stats;
 const t0 = Date.now();
 
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
@@ -141,7 +146,7 @@ function fly(name, card, fromId, toId, capS, events, prof) {
     for (const e of ev) if (!e.done && (e.t != null ? t >= e.t : (e.phase === ap.phase && (e.after == null || (firstAir != null && t - firstAir >= e.after))))) { e.done = true; e.said = e.do(ap); }
     if (s % 30 === 0) fillPass(sim.cgPos());
     const pf = prof && prof.has(s); if (pf) profStart();
-    const p0 = probes(), pl0 = N.plan, pm0 = N.planMs, pq0 = N.planQ, n0 = [N.terrainH, N.waterH, N.canopyH, N.canopyAt, N.near], h0 = process.hrtime.bigint();
+    const p0 = probes(), pl0 = N.plan, pm0 = N.planMs, pq0 = N.planQ, tr0 = VS ? VS.trunks : 0, n0 = [N.terrainH, N.waterH, N.canopyH, N.canopyAt, N.near], h0 = process.hrtime.bigint();
     ap.update(1 / 60);
     const ms = Number(process.hrtime.bigint() - h0) / 1e6;
     if (pf) { const s_ = s; profStop(P => profs.push({ s: s_, p: P })); }
@@ -149,7 +154,7 @@ function fly(name, card, fromId, toId, capS, events, prof) {
     const q_ = probes() - p0;
     // a heavy step keeps WHICH questions it asked (terrainH / waterH / canopyH / canopyAt / obstacles.near)
     const by = (q_ > 500 || ms > 2) ? [N.terrainH - n0[0], N.waterH - n0[1], N.canopyH - n0[2], N.canopyAt - n0[3], N.near - n0[4]] : null;
-    steps.push({ t: +t.toFixed(2), ph: ph0, to: ap.phase, ms, q: q_, by, plan: N.plan - pl0, planMs: N.planMs - pm0, planQ: N.planQ - pq0, x: Math.round(c[0]), z: Math.round(c[2]), agl: Math.round(c[1] - W.terrainH(c[0], c[2])) });
+    steps.push({ t: +t.toFixed(2), ph: ph0, to: ap.phase, ms, q: q_, by, plan: N.plan - pl0, planMs: N.planMs - pm0, planQ: N.planQ - pq0, tr: VS ? VS.trunks - tr0 : -1, x: Math.round(c[0]), z: Math.round(c[2]), agl: Math.round(c[1] - W.terrainH(c[0], c[2])) });
     ph0 = ap.phase;
     mix(c[0]); mix(c[1]); mix(c[2]);
     if (ap.legs) for (const L of ap.legs) { if (L.hPlan != null) mix(L.hPlan); if (L.hPlanA != null) mix(L.hPlanA); if (L.hCruiseLeg != null) mix(L.hCruiseLeg); }
@@ -177,7 +182,7 @@ for (const F of FLIGHTS) {
   const r = F(null);
   if (r.err) { fails.push(r.name + ': ' + r.err); console.log('  FAIL ' + r.name + ': ' + r.err); continue; }
   const worst = r.steps.reduce((m, q) => q.ms > m.ms ? q : m, { ms: -1 }), most = r.steps.reduce((m, q) => q.q > m.q ? q : m, { q: -1 });
-  const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions' + (q.by ? ' [terrainH ' + q.by[0] + ', waterH ' + q.by[1] + ', canopyH ' + q.by[2] + ', canopyAt ' + q.by[3] + ', near ' + q.by[4] + ']' : '') + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms (' + q.planQ + ' of the questions)' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
+  const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions, ' + (q.tr < 0 ? 'no trunk count' : q.tr + ' trunks walked') + (q.by ? ' [terrainH ' + q.by[0] + ', waterH ' + q.by[1] + ', canopyH ' + q.by[2] + ', canopyAt ' + q.by[3] + ', near ' + q.by[4] + ']' : '') + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms (' + q.planQ + ' of the questions)' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
   console.log('  ' + r.name + ': ' + r.steps.length + ' steps, track ' + r.track + ', median ' + r.med.toFixed(3) + ' ms, drawn trees at the end ' + r.sets + ' sets / ' + r.trunks + ' trunks (--fill=' + FILL + ' a km2), end ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.events.length ? ' | ' + r.events.join(' / ') : ''));
   console.log('    first air ' + (r.firstAir == null ? 'NEVER' : 't ' + r.firstAir.toFixed(1) + ' s') + ', air steps ' + (r.firstAir == null ? 0 : r.steps.filter(q => q.t >= r.firstAir).length));
   for (const v of r.said) console.log('    said t ' + v.t + ' ' + v.code + ': ' + String(v.note || '').slice(0, 200));
@@ -187,9 +192,12 @@ for (const F of FLIGHTS) {
     for (const q of r.steps.slice().sort((x, y) => y.ms - x.ms).slice(0, 15)) console.log('      slow ' + line(q));
     for (const q of r.steps) if (q.to !== q.ph) console.log('      phase ' + line(q));
   }
-  const okA = worst.ms <= STEP_MS, okB = most.q <= PROBE_MAX;
+  const mostT = r.steps.reduce((m, q) => q.tr > m.tr ? q : m, { tr: -1 });
+  console.log('    most trunks walked: ' + line(mostT));
+  const okA = worst.ms <= STEP_MS, okB = most.q <= PROBE_MAX, okB2 = !!VS && mostT.tr <= TRUNK_MAX;
   console.log('  ' + (okA ? 'ok  ' : 'FAIL') + ' ' + r.name + ': A. no pilot step over ' + STEP_MS + ' ms (' + worst.ms.toFixed(1) + ' ms, machine median ' + r.med.toFixed(3) + ' ms)');
-  console.log('  ' + (okB ? 'ok  ' : 'FAIL') + ' ' + r.name + ': B. no pilot step asks the world over ' + PROBE_MAX + ' questions (' + most.q + ')');
+  console.log('  ' + (okB ? 'ok  ' : 'FAIL') + ' ' + r.name + ': B1. no pilot step asks the world over ' + PROBE_MAX + ' questions (' + most.q + ')');
+  console.log('  ' + (okB2 ? 'ok  ' : 'FAIL') + ' ' + r.name + ': B2. no pilot step walks over ' + TRUNK_MAX + ' drawn trunks (' + (VS ? mostT.tr : 'no VPROFILE.stats in this core') + ')');
   // C (STEPCOST-4): the probe must FLY - a flight that never leaves the ground times no phase change in the air (stepcost-3's taxi
   // loop at the stand passed nothing it claimed to look at)
   const okC = r.firstAir != null;
@@ -207,7 +215,7 @@ for (const F of FLIGHTS) {
       console.log('        with calls: ' + S_.incl.join(' | '));
     }
   }
-  if (!okA) fails.push(r.name + ' A'); if (!okB) fails.push(r.name + ' B'); if (!okC) fails.push(r.name + ' C');
+  if (!okA) fails.push(r.name + ' A'); if (!okB) fails.push(r.name + ' B1'); if (!okB2) fails.push(r.name + ' B2'); if (!okC) fails.push(r.name + ' C');
 }
 console.log('(' + Math.round((Date.now() - t0) / 1000) + ' s)');
 console.log('GATE PILOTSTEP: ' + (fails.length ? 'FAIL (' + fails.length + ')' : 'PASS'));

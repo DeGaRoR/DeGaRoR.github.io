@@ -52,6 +52,8 @@
 const VPROFILE = (() => {
   'use strict';
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  // STEPCOST (WS-858): the drawn trunks the walk below has read, ever (GATE PILOTSTEP's row B reads it per pilot step; a count, no value)
+  const STATS = { trunks: 0 };
 
   // ---- the take-off climb's speeds ----------------------------------------------------------------------------
   function climbSpeeds(S, A, o) {
@@ -127,7 +129,8 @@ const VPROFILE = (() => {
         for (let b = b0; b <= b1; b++) for (let a = a0; a <= a1; a++) {
           const c = b * S.nx + a;
           if (CR && CR[c] - g <= top) continue;
-          for (let j = S.start[c], j1 = S.start[c + 1]; j < j1; j++) {
+          const j0 = S.start[c], j1 = S.start[c + 1]; STATS.trunks += j1 - j0;
+          for (let j = j0; j < j1; j++) {
             const q = S.idx[j] * 5, dx = A[q] - x, dz = A[q + 1] - z;
             if (dx * dx + dz * dz > r * r) continue;
             const h = A[q + 2] + (A[q + 4] - A[q + 2]) / 0.65 - g;
@@ -275,5 +278,5 @@ const VPROFILE = (() => {
     }
     return n;
   }
-  return { climbSpeeds, obstAbove, topAt, surfaceAt, plan, at, legS, reversals };
+  return { climbSpeeds, obstAbove, topAt, surfaceAt, plan, at, legS, reversals, stats: STATS };
 })();
