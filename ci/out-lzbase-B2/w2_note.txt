@@ -1,1 +1,6 @@
 -- WORKER-2: A0's step 4. Fresh tree at 0c5865650acb573424219d23d0b17502cac6c90e, fresh build, then A0's sed adding ONE console.log (DEBUG345) after line 344 of tools/_lazy_check.js in this tree only (debug.diff), never committed; LAZY run from flyDiy/ as the list lines (env -i PATH HOME PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers)
+-- WORKER-2 reading: DEBUG345 count 1; GATE LAZY: FAIL (1). The DEBUG345 line, word for word:
+  DEBUG345 rhit2 [{"url":"http://127.0.0.1:42847/flyDiy/route_draw.551be74d.js","sw":false},{"url":"http://127.0.0.1:42847/flyDiy/route_draw.551be74d.js","sw":true}] dem {"loaded":true,"ran":"route_draw.551be74d.js"}
+   So dem is fine (loaded, ran = route_draw.551be74d.js); row :345 fails on rhit2.length === 1: the chunk is requested TWICE, once by the page
+   (sw:false) and once by the service worker (sw:true). debug.diff: the only source edit is the one line in tools/_lazy_check.js; the other 8 files
+   (dev.html, index.html, sw.js, lab/, handbook chunk, flight_core.js, version.json) are this tree's fresh build outputs, as in every job here.
