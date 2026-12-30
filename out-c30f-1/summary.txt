@@ -34,3 +34,7 @@ GLLOSS    PASS     0.1 s
 GATE ROUTE: PASS
 ROUTE     PASS  1097.3 s
 == line 10 start 16:29:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWIND
+   line 10 exit 0 16:40:52
+GATE DMGWIND: PASS
+DMGWIND   PASS   702.4 s
+== line 11 start 16:40:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY
