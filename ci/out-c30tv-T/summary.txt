@@ -10,3 +10,5 @@ GATE TOW: PASS
 GATE TOW: PASS
 TOW       FAIL   332.1 s  [3 shards]
 == WORKER-5 01:51:17: the list is HELD here, after line 3, for evsw-5 (A0: a short smoothness job cuts in). run.sh was frozen while line 3 ran, so it never started line 4; the 'line 3 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 3's process status). It resumes in this same tree with START=4 bash ci/c30tv/run.sh T <same OUT>.
+== line 4 start 01:52:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCUFF
+   (WORKER-5: TOW's FAIL row, at column 0 so the grep above misses it, word for word: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed))

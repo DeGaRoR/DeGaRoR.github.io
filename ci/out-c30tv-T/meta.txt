@@ -1,6 +1,5 @@
 JOB c30tv-T (* A0 REDS: c30tv-WT (6 timing gates moved off W9), list ci/c30tv/c30tv-WT.txt run EXACTLY as committed); out claude/ci-results-c30tv-WT, ci/out-c30tv-T/ (the folder out-c30tv-T as the job names it: summary.txt + line*.log; nothing built is pushed)
-start 2026-12-30T01:37:22Z; RUNNING
+start 2026-12-30T01:52:32Z; RUNNING
 the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/c30tv-9n fetched by name; fresh detached worktree at b68e406b75b7abaf1c4a1d6cf58599535f7fe542, HEAD b68e406b75b7abaf1c4a1d6cf58599535f7fe542; from its root: bash ci/c30tv/run.sh T $PWD/out-c30tv-T (its line 1 builds the sources; never committed; the list unedited, no line skipped)
 afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
-nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine (c30tv-W5 held between its lines 9 and 10, no process of it running)
-HELD 2026-12-30T01:51:17Z after line 3 (rc 1) for evsw-5 (A0); resumes with START=4 in the same worktree /tmp/claude-0/s/667929134728/scratchpad/w_c30tvT
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine (c30tv-W5 held between its lines 9 and 10); HELD after line 3 (A0: evsw-5 cut in), RESUMED 2026-12-30T01:52:32Z in the same worktree with START=4 bash ci/c30tv/run.sh T <same OUT>
