@@ -1,1 +1,4 @@
 RUNNING final-V160-WT on WORKER-4 since 16:35Z, alone
+CHECK tools/_cover_check.js, src/viewer/cover_ring.js | exit 0
+BUILD | exit 0 (log build.log; never committed)
+3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)

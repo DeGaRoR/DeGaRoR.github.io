@@ -1,3 +1,5 @@
 job final-V160-WT (* A0 REDS): claude/ci/final-V160 = 19c27d9b65a9a5d0f4cd567114f5727712dc1014, ancestor final-V ae4a7c9b3d748c7bbefe82a5d395853a1fdad874 required; COVERBLOCKS alone, --jobs=1, NODE_OPTIONS=--max-old-space-size=13000, through the 3 h copy run_gates_long.js; WORKER-4, nproc 4, 16087 MiB, nothing else running; start 2026-12-30T16:35:39Z
 c30f-W4 is not paused: it had already ended (16:03:28Z, all 19 lines); nothing to resume.
 peak RSS from rsswall.py: the summed RSS of run_gates_long.js's whole process tree polled every 0.5 s, and the largest single process (getrusage of the waited children); wall = rsswall.py's own clock
+claude/ci/final-V160 = 19c27d9b65a9a5d0f4cd567114f5727712dc1014 (ls-remote: 19c27d9b65a9a5d0f4cd567114f5727712dc1014)
+HEAD 19c27d9b65a9a5d0f4cd567114f5727712dc1014 (fresh detached worktree); final-V ae4a7c9b3d748c7bbefe82a5d395853a1fdad874 is an ancestor: ok
