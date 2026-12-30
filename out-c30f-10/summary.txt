@@ -75,3 +75,7 @@ PBLUR     PASS   717.9 s
 GATE DMGGEAR: FAIL
 DMGGEAR   FAIL   988.6 s
 == line 18 start 14:56:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UNIFY
+   line 18 exit 1 15:11:54
+GATE UNIFY: FAIL
+UNIFY     FAIL   931.9 s
+== line 19 start 15:11:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
