@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-30T20:35:35Z)
+# WORKER-3 status (2026-12-30T23:46:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2864,6 +2864,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     ok   PRECISE: WS-554 E - the Lab's knob with a mouse: Shift mid-drag = a tenth, let go = the whole share, no jump either way  (moves 0.075, 0.07, 0.010000000000000009, 0.004999999999999977, 0.010000000000000009, 0.07500000000000001, 0.07 vs 0.07398273736128237)
     ok   PRECISE: WS-554 E - the Lab's knob is amber while Shift holds it  ([false,false,false,true,true,true,false,false,false])
   No gate edited; worktrees removed. Queue EMPTY; W3 free.
+[23:46Z] * A0 REDS: ws772-12 STARTED 23:45Z ALONE, NO cap of mine (each leg keeps only job12.sh's own timeouts; nothing cut). claude/ci-input-ws772-12 = a8bd5c469df95f9fa5d0082f17cdd202b10b5f43 (parent 95fa59dfed; +ci_input/ws772/{job12.sh,probe10.js,survey2.js}); fresh detached tree, HEAD checked; from flyDiy/: bash ci_input/ws772/job12.sh <out> exactly as committed (it makes the BEFORE tree 46c25b6488 itself). Every file it writes lands at the ROOT of ci/ws772-12/ on claude/ci-results-ws772-12 (exit.txt there, ending 'ALL DONE' as the script writes it), pushed at each new exit.txt line, + walls.txt (each exit line's UTC time and seconds from the start). Note: a first start at 23:44Z wrote into ci/ws772-12/out/; I stopped it at minute 2 (in page_after) only to put exit.txt where Seaplanes' waiter reads it - the stale ci/ws772-12/out/ (2 lines, superseded) stays on the branch, ignore it. build_after 0; page_after (probe10 W0) running. ~2 h.
 
 ## Running now
 none
