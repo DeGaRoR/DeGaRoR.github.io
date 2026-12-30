@@ -1,0 +1,7 @@
+=== 19c27d9b65 2026-12-30 17:33:35 +0100 GRASS V160: the user's row with reach 160 (was 310, then 220) and block 4, all else theirs - COVER 8n / 22a state it
+  outcome rejected-takeoff | quality null air 0 s leg 0 s | 
+  phases 8 ABORT > 9.9 STOPPED
+  verdicts 8 rejected-takeoff: not accelerating (-0.39 m/s^2 at V=6.1) — thrust is going nowhere
+  sim 11.9 s, max agl - m, wall 8.9 s
+  exit 1
+=== 4ab59993cf 2026-11-28 20:23:17 +0000 WS-088: the test flight judges how the aeroplane flew, not only that it arrived; the rudder row's sideslip fixed
