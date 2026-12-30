@@ -1,2 +1,3 @@
 WORKER-10 01:35:15Z 30 Dec: tgp-1's node process alive: yes (11409, on side B, 01:10:52 elapsed, 7602 MB resident, ~100 % of one core); side A not started yet; let to run to its own end (40000 frames a side)
 WORKER-10 02:00:13Z 30 Dec: tgp-1's node process alive: yes (11409, on side B, 01:35:50 elapsed, 7615 MB resident, 101 % of one core); sides done so far: 
+WORKER-10 02:29:47Z 30 Dec: tgp-1's node process alive: yes (11409, on side B, 02:05:24 elapsed, 7641 MB resident, 101 % of one core); sides done so far: 
