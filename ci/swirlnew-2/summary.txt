@@ -52,3 +52,9 @@ swirlnew-2 (WORKER-5) - ref claude/ready/swirlnew-2 = 9c4e1e40c0834d80d60b91f16f
       INFO   three      | nose + wing pair|  25 |     680 |     462 | as the single: falls switched   (rudder 5452 -> 4686, torque sum 594.2, side 147 -> 100 N)
       INFO   Twin Otter at 14 m/s: fin strips off each disc's axis 2.76/2.76, 2.90/2.90, 3.38/3.38 m against wake radii 0.94 / 0.94 m; torque roll 3560 N.m (both discs); P-factor yaw at alpha 2.4 deg, 30 m/s: 123.8 N.m
       GATE ENGTORQUE: FAIL (4)
+20:48:30 step 5 selftest exit 1, wall 241 s: caught 13 of 13 selftest rows
+      FAIL CASE 1 CONTRA 5 m/s (switched): the opposite pair's fin push within a quarter of the single's, torques cancelled (< 1 N.m) - push -185 vs single 709 N.m (same-hand pair 1784), torque sum 0.00 N.m
+      FAIL CASE 1 CONTRA 14 m/s (switched): the opposite pair's fin push within a quarter of the single's, torques cancelled (< 1 N.m) - push 200 vs single 558 N.m (same-hand pair 1649), torque sum 0.00 N.m
+      FAIL CASE 1 CONTRA 25 m/s (switched): the opposite pair's fin push within a quarter of the single's, torques cancelled (< 1 N.m) - push 142 vs single 455 N.m (same-hand pair 1228), torque sum 0.00 N.m
+      FAIL CASE 5 THREE 5 m/s: the nose's wake on the fin - the push stays left and does not grow switched - 706 vs 564 N.m; fin side force 154 vs 123 N
+      GATE ENGTORQUE: FAIL (4)
