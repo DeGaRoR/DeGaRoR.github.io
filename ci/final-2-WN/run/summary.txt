@@ -12,3 +12,4 @@ FADES  GATE FADES: PASS  | exit 0, wall 1 s
 FARSLOTS  GATE FARSLOTS: PASS  | exit 0, wall 8 s
 FLIGHTREC  GATE FLIGHTREC: PASS  | exit 0, wall 1 s
 FMIST  GATE FMIST: PASS  | exit 0, wall 4 s
+GAMEPREM  GATE GAMEPREM: PASS  | exit 0, wall 16 s
