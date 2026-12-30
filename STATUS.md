@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T06:01:13Z
+2026-12-30T06:01:37Z
 RUNNING: idle
-QUEUE PLACES: 1 smr-WN RUNNING since 05:40Z (A0 REDS, TV3 final tip, aca5232695, STRIPINC PAVEXACT COMPSTEPS PAVEMENT one at a time; OOM note kept) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE (A0 REDS: TV3 jobs may come) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-deform-perfrest-a2 DONE 16:18Z (A0 REDS, Deform): DONE; build 0, 4 gates PASS, probe PASS, 1 PERFS line (ageMs now 13-18) (21b2ac5c7e)
 mw4-d DONE 17:44Z (A0 REDS, tonight's test tree, deadline 18:05Z): DONE ALL PASS (COMMITHYGIENE, build, CABIN, SWAY, STAGES, PREMISES, PARKED, TURNPAD) (557e550bfb)
 deform-perfrest-b2 DONE 19:03Z (A0 REDS, Deform; rerun from its start after mw4-d): DONE ALL PASS (COMMITHYGIENE, build, SIMWORKER-EDGES 1777 s, -PAGE, -PLACE, -FLOAT) (59b2cecb5a)
 deform-quietcut DONE 19:19Z (A0 REDS, Deform): DONE; builds 0/0, quietcut rc 0, 12 rows (ea597ee863)
@@ -56,3 +55,4 @@ stepcost-4 DONE 03:37Z (A0 REDS): probe flies at 0 trees; PILOTSTEP FAIL (4/7/7/
 stepcost-7 STOPPED 04:20Z (A0 REDS): door PILOTSTEP PASS (740 s); SHOW A 20000 PASS, A 60000 PASS; B 20000 FAIL (error, gate bug); B 60000 + TRACKS 60000 skipped (af13e3deac)
 cr4-WN DONE 05:06Z (A0 REDS, TV3): COMMITHYGIENE PASS, COVERBLOCKS PASS (699 s): PASS 2 / FAIL 0 / NO VERDICT 0 (8181e6d874)
 sm5-WN DONE 05:27Z (A0 REDS, TV3 step 5): COMMITHYGIENE, COVERBLOCKS, COVER, LAWN, COVERBOOT all PASS: PASS 5 / FAIL 0 / NO VERDICT 0 (58ab242012)
+smr-WN DONE 06:01Z (A0 REDS, TV3 final tip): STRIPINC, PAVEXACT, COMPSTEPS, PAVEMENT all PASS, jobs=1: PASS 4 / FAIL 0 / NO VERDICT 0; no OOM, no kill line in dmesg (2f6bf7355a)
