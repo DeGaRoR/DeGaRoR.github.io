@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-30T01:28:07Z
+# WORKER-1 status, 2026-12-30T01:38:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -1171,6 +1171,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:03Z A0 REDS: aas DROPPED (never started), aas-2 queued as item 5, last before c30tv: aas2-W1 = claude/ci/aas-2 fetched, tip 9667cbda1687193c on 897df5e335; ci/aas/run.sh 1 (fresh tree)/out-aas2-1, the 6-line aas-W1.txt as committed (node --check x5, build, timer copy, FLIGHTREC, then impfill_probe.js ../ci/impfill-2-out --q gfx=potato, run whole). out-aas2-1 AND ci/impfill-2-out pushed after every line to claude/ci-results-aas2-W1; at the end that commit is pushed as is to claude/ci-results-impfill-2 (a new branch, plain push). Chain: tv3def-W1 (line 5 TREESHEETS) -> evsw4-W1 -> mirw-W1 -> covr-W1 -> keyh-W1 -> aas2-W1 -> c30tv-W1 resumed at line 6.
 - 01:23Z A0 REDS: TV3's order set (nothing after tv3def had started): tv3def-W1 -> evsw4-W1 -> keyh-W1 -> covr-W1 -> mirw-W1 -> aas2-W1 (+ impfill-2) -> c30tv-W1 resumed at line 6. Every job pushes after EVERY list line (each gate line included). tv3def-W1 now: lines 1-3 ok; RWYTREES PASS; TREESHEETS PASS (00:42:54-01:04:19Z); IMPSHARE PASS (01:04:19-01:12:07Z); NOCONES PASS (01:12:07-01:20:56Z); line 8 FRAMECOST running since 01:20:56Z - the last line.
 - 01:28Z A0 REDS: tv3def-W1 PUSHED, DONE ALL PASS (claude/ci-results-tv3def-W1 3db22093f, out-tv3def-1/: summary.txt + line1-8.log; 7f1b2b9a8, HEADCHECK ok; 00:07-01:26Z, alone): REDS TV3DEF W 1 DONE 01:26:05: PASS 5 / FAIL 0 / NO VERDICT 0. line 1 CHECK ok 6 files exit 0; line 2 BUILD exit 0; line 3 timer copy exit 0; RWYTREES PASS 2130.4 s; TREESHEETS PASS 1284.5 s; IMPSHARE PASS 468.8 s; NOCONES PASS 528.2 s; FRAMECOST PASS 308.8 s (it ran and passed here, no SKIP). (run.sh's header HEAD 69d2d74bc is my RUNNING commit on top of 7f1b2b9a8.) evsw4-W1 started 01:26Z, then keyh covr mirw aas2, then c30tv line 6.
+- 01:38Z A0 REDS: evsw4-W1 PUSHED, DONE ALL PASS (claude/ci-results-evsw4-W1 c1ed31fdb, out-evsw4-1/: summary + line logs; 61afe5175, HEADCHECK ok; 01:26-01:34Z, alone): REDS EVSW W 1 DONE 01:34:23: PASS 4 / FAIL 0 / NO VERDICT 0. line 1 CHECK ok 3 files; BUILD exit 0; timer copy exit 0; UISMOKE PASS 121.6 s; FRAMECOST PASS 300.6 s (ran, no SKIP); FLIGHTREC PASS 1.3 s; ASSETS PASS 24.4 s. keyh-W1 started 01:34Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
