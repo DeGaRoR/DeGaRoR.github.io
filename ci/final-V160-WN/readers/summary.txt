@@ -40,3 +40,4 @@ TREEROOM  GATE TREEROOM: PASS  | exit 0, wall 1 s
 UILAYER  GATE UILAYER: PASS  | exit 0, wall 1 s
 WATER  GATE WATER: PASS  | exit 0, wall 7 s
 TREEWALK  GATE TREEWALK: PASS  | exit 0, wall 363 s
+SMALLFAR  GATE SMALLFAR: PASS  | exit 0, wall 0 s
