@@ -44,3 +44,11 @@ GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the
 GATE CABINFIRST: PASS
 CABINFIRST PASS  1318.1 s
 == line 13 start 01:05:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+   line 13 exit 0 01:18:59
+GATE SKIP-AMPHIB: PASS
+SKIP-AMPHIB PASS   784.1 s
+== line 14 start 01:18:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INTROSCENE
+   line 14 exit 0 01:18:59
+GATE INTROSCENE: PASS
+INTROSCENE PASS     0.0 s
+== line 15 start 01:18:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
