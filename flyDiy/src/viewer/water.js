@@ -1975,7 +1975,9 @@ const WATER = (() => {
   // mirrorCensus (MEASURING BUILD meas-5, never for a ready): what this capture will draw, by kind (a mesh's name up to ':' '#' or a space; nameless: its
   // parent's), meshes and triangles (an instanced set: x its count) - the flat list when there is one, the scene's visible tree otherwise; culled = mask 0
   function mirrorCensus(scene, eyeAgl, lake) {
-    const K = {}; let n = 0, t = 0; const kind = o => { const nm = o.name || (o.parent && o.parent.name) || '?'; const i = nm.search(/[:#\s]/); return i > 0 ? nm.slice(0, i) : nm; };
+    const K = {}; let n = 0, t = 0; const kind = o => { let nm = o.name, p = o.parent; while (!nm && p) { nm = p.name; p = p.parent; }   // (meas-6: the nearest named ancestor; none = the material's and geometry's types)
+      if (!nm) { const m = Array.isArray(o.material) ? o.material[0] : o.material; nm = '?' + (m && (m.name || m.type) || '') + '/' + (o.geometry && o.geometry.type || '') + (o.userData && o.userData.patch != null ? '/patch' : ''); return nm; }
+      const i = nm.search(/[:#\s]/); return i > 0 ? nm.slice(0, i) : nm; };
     const add = o => { if (!o.isMesh || !o.visible || !o.layers.mask) return; const g = o.geometry; if (!g) return; const tc = (g.index ? g.index.count : (g.attributes.position ? g.attributes.position.count : 0)) / 3 * (o.isInstancedMesh ? o.count : 1);
       const k = kind(o), e = K[k] || (K[k] = [0, 0]); e[0]++; e[1] += tc; n++; t += tc; };
     if (MIR_FL.length) for (const r of MIR_FL) r.traverseVisible(add); else scene.traverseVisible(add);
