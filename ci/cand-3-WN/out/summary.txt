@@ -40,3 +40,7 @@ TREES     PASS     8.8 s
    line 10 exit 0 12:08:05
 GATE IMPHOLD: PASS
 IMPHOLD   PASS     0.1 s
+== line 11 start 12:08:06: node tools/run_gates.js --no-build --jobs=1 --verbose --only=ATMO
+   line 11 exit 0 12:08:08
+GATE ATMO: PASS
+ATMO      PASS     1.2 s
