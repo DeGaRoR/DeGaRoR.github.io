@@ -30,3 +30,4 @@ ARCHETYPES FAIL  2036.9 s
 GATE RESTCAREFUL: PASS
 RESTCAREFUL PASS   169.5 s
    (WORKER-10 00:24:00Z: PAUSED after line 8 for A0's smoothness jobs tgp-1 and stepcost-3 (the runner held from line 8's start, so no later line began; line 8's exit and rows written as run.sh writes them); resumes with START=9)
+   (WORKER-10 05:58:21Z: RESUMED with START=9 after the smoothness jobs tgp-1 and stepcost-3; lines 1-8 ran before them, line 8 whole)
