@@ -27,3 +27,4 @@ SHOW A page | exit 0 | GATE PILOTSTEP: PASS
   A page     first air t 146.2 s, air steps 20871
   A page     slowest: t 0 DEPART>TAXI 8.62 ms, 7101 world questions, 11618 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
   A page     most trunks walked: t 0 DEPART>TAXI 8.62 ms, 7101 world questions, 11618 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+BUILD B | exit 0
