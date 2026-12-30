@@ -1,0 +1,47 @@
+=== INSTANT ===
+== cub  boot spec 7b881bf93d2eba1e  chain ok, 17 layers
+  pick: not judged (no drawn gear part)
+  cowl table: ok - after a stand move kept true, vs fresh 0 m; put back kept true, vs fresh 0 m (z 2.630..3.295)
+  interrupt: rimW released, its structural slices waiting [crew cowl eng gear float fin stab access light energy hinge pod]; wgSpan pressed: the hold off
+  wgSpan       previews 8/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 18 task(s)  (12.0 s)
+  wgChord      previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light energy hinge] in 5 task(s)  (8.2 s)
+  stSpan       previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.4 s)
+  s1X          previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [access light hinge] in 4 task(s)  (7.5 s)
+  seatH        previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (10.4 s)
+  paxLen       previews 4/4 (deformed 4)  objects 686/686  same  (noise 3)  release: whole (a deformed drag)  (8.3 s)
+  halfW        previews 4/4 (deformed 4)  objects 686/686  same  (noise 3)  release: whole (a deformed drag)  (10.8 s)
+  roofY        previews 4/4 (deformed 4)  objects 686/686  same  (noise 3)  release: whole (a deformed drag)  (10.4 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 686/686  same  (noise 3)  release: whole (a deformed drag)  (10.6 s)
+  rimW         previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng gear float fin stab access light energy hinge pod] in 13 task(s)  (9.5 s)
+  dashDepth    previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng wing brace gear float fin stab access light energy hinge pod] in 15 task(s)  (8.8 s)
+  frCabTopW    (no visible slider)
+  dashBack     previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [cowl eng wing brace gear float fin stab access light energy hinge pod] in 14 task(s)  (14.5 s)
+  shoulderT    previews 4/4 (deformed 0)  objects 686/686  same  (noise 3)  release: partial [panel(always) cowlAft(always) ext(always); floor put back] sliced [crew cowl eng wing brace gear float fin stab access light energy hinge pod] in 15 task(s)  (8.6 s)
+  thrX         previews 4/4 (deformed 0, posed 4)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (7.9 s)
+  stickX       previews 4/4 (deformed 0, posed 4)  objects 686/686  same  (noise 3)  release: whole (the crew moved in the drag)  (7.6 s)
+  wall cub: 466 s (boot 232 s; slowest rows dashBack 15 s, wgSpan 12 s, halfW 11 s)
+[stderr]
+<--- Last few GCs --->
+
+[12987:0x1ec95000]   739566 ms: Mark-Compact 2015.3 (2079.9) -> 1998.3 (2078.3) MB, pooled: 17 MB, 414.59 / 0.00 ms  (average mu = 0.195, current mu = 0.257) allocation failure; scavenge might not succeed
+[12987:0x1ec95000]   740103 ms: Mark-Compact 2019.5 (2083.9) -> 2000.4 (2080.9) MB, pooled: 16 MB, 519.46 / 0.00 ms  (average mu = 0.116, current mu = 0.032) allocation failure; scavenge might not succeed
+
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x578312c node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 2: 0x59af9e8 v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/opt/node22/bin/node]
+ 3: 0x5b313e5  [/opt/node22/bin/node]
+ 4: 0x4630cd8  [/opt/node22/bin/node]
+ 5: 0x4630775  [/opt/node22/bin/node]
+ 6: 0x40ee577  [/opt/node22/bin/node]
+(exit code null)
+
+──────── summary ────────
+INSTANT   FAIL   740.3 s
+total            740.3 s
+
+BATTERY: FAIL — never deliver red.

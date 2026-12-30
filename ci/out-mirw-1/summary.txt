@@ -15,3 +15,11 @@ FRAMECOST PASS   340.5 s
 GATE MATONCE: PASS
 MATONCE   PASS     0.1 s
 == line 6 start 02:23:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+   line 6 exit 1 02:35:34
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+INSTANT   FAIL   740.3 s
+== per gate (mirw-W1, 02:35:34)
+FRAMECOST PASS       1 PASS;
+MATONCE PASS       1 PASS;
+INSTANT NO VERDICT (no GATE line)
+REDS MIRW W 1 DONE 02:35:34: PASS 2 / FAIL 0 / NO VERDICT 1 (run_gates gates; DERIVED rows above)
