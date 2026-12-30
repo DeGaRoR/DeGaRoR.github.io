@@ -44,3 +44,7 @@ GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&dama
 GATE DMGHEAL: PASS
 DMGHEAL   PASS   549.9 s
 == line 11 start 03:04:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+   line 11 exit 0 03:12:03
+GATE DMGWALL: PASS
+DMGWALL   PASS   457.9 s
+== line 12 start 03:12:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
