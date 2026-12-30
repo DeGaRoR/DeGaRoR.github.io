@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T02:16:51Z (UTC)
+- updated: 2026-12-30T02:37:02Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c30tv-W8: RESUMED 02:12Z at line 5 (DMGGEAR), START=5, same tree and OUT; pushes on claude/ci-results-c30tv-W8 (@ c1a603f4f); ~3.3 h left, so ~05:3xZ
-- last progress: 02:16Z: mirw-W8 DONE @ a9d7a207d (12 PASS / MIRROWN FAIL 2); c30tv-W8 resumed at line 5
-- queue: 1. c30tv-W8 (from * A0 REDS, the 30 Dec catch-up count on TV2b) [RUNNING]: started 23:42Z on 9fa6d8330; lines 1-4 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS), paused 00:38Z for mirw-W8, RESUMED 02:12Z with START=5 in its own tree (same OUT); ~3.3 h left
+- running job: - c30tv-W8 line 6 (CLOUD) running since 02:32Z; then stepcost-5 cuts in (A0), then c30tv from line 7
+- last progress: 02:37Z: stepcost-5 accepted (runs after c30tv line 6; PILOTSTEP's GATE line = SKIPPED-TIMING, the shares are reported)
+- queue: 1. c30tv-W8 (from * A0 REDS) [line 6 CLOUD running]: lines 1-5 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS, DMGGEAR FAIL); its runner is held, so it PAUSES after line 6 for stepcost-5, then resumes with START=7 in its own tree (same OUT)
+2. stepcost-5 (from * A0 REDS: Pilot, BRUTUS-5 row 6b, WS-858): claude/pilot-stepcost-5-job c71e33d63, fresh tree, bash ci/stepcost-5/run.sh exactly as committed (~40 min); out claude/ci-results-stepcost-5 (ci/stepcost-5-out/), pushed after each step. NOT REFUSED: the profile shares are run; GATE PILOTSTEP's own verdict compares wall-clock ms with STEP_MS, so W8 reads its GATE lines as SKIPPED-TIMING
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
