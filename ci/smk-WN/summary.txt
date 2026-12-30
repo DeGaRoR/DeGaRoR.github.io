@@ -44,3 +44,18 @@ TREEROOM  PASS     0.0 s
 GATE SHMOVE: PASS
 SHMOVE    PASS     0.0 s
 == line 12 start 04:58:34: free -m | head -2; NODE_OPTIONS=--max-old-space-size=4096 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+   line 12 exit 0 05:12:48
+GATE INSTANT: PASS
+INSTANT   PASS   854.4 s
+== per gate (smk-WN, 05:12:48)
+BOOT PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+KEYHOLD PASS       1 PASS;
+WATER PASS       1 PASS;
+MIRROWN PASS       1 PASS;
+FOLDWRITTEN PASS       1 PASS;
+CABINFOLD PASS       1 PASS;
+TREEROOM PASS       1 PASS;
+SHMOVE PASS       1 PASS;
+INSTANT PASS       1 PASS;
+REDS SMK W N DONE 05:12:48: PASS 10 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

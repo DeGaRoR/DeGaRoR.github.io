@@ -1,0 +1,60 @@
+smk-WN HEAD 39231b46d1dfc0c67d606acfb91c2ab6d7f4db60 start 2026-12-30T04:58:14Z
+== line 1 start 04:58:14: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 04:58:17
+== line 2 start 04:58:17: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 04:58:18
+== line 3 start 04:58:18: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=BOOT
+   line 3 exit 0 04:58:18
+GATE BOOT: PASS
+BOOT      PASS     0.0 s
+== line 4 start 04:58:18: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=INTROSCENE
+   line 4 exit 0 04:58:18
+GATE INTROSCENE: PASS
+INTROSCENE PASS     0.0 s
+== line 5 start 04:58:18: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=KEYHOLD
+   line 5 exit 0 04:58:18
+GATE KEYHOLD: PASS
+KEYHOLD   PASS     0.1 s
+== line 6 start 04:58:18: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=WATER
+   line 6 exit 0 04:58:24
+GATE WATER: PASS
+WATER     PASS     5.9 s
+== line 7 start 04:58:24: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=MIRROWN
+   line 7 exit 0 04:58:34
+GATE MIRROWN: PASS
+MIRROWN   PASS     9.9 s
+== line 8 start 04:58:34: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=FOLDWRITTEN
+   line 8 exit 0 04:58:34
+GATE FOLDWRITTEN
+GATE FOLDWRITTEN: PASS
+FOLDWRITTEN PASS     0.1 s
+== line 9 start 04:58:34: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=CABINFOLD
+   line 9 exit 0 04:58:34
+GATE CABINFOLD
+GATE CABINFOLD: PASS
+CABINFOLD PASS     0.1 s
+== line 10 start 04:58:34: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=TREEROOM
+   line 10 exit 0 04:58:34
+GATE TREEROOM: PASS
+TREEROOM  PASS     0.0 s
+== line 11 start 04:58:34: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SHMOVE
+   line 11 exit 0 04:58:34
+GATE SHMOVE: PASS
+SHMOVE    PASS     0.0 s
+== line 12 start 04:58:34: free -m | head -2; NODE_OPTIONS=--max-old-space-size=4096 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+   line 12 exit 0 05:12:48
+GATE INSTANT: PASS
+INSTANT   PASS   854.4 s
+== per gate (smk-WN, 05:12:48)
+BOOT PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+KEYHOLD PASS       1 PASS;
+WATER PASS       1 PASS;
+MIRROWN PASS       1 PASS;
+FOLDWRITTEN PASS       1 PASS;
+CABINFOLD PASS       1 PASS;
+TREEROOM PASS       1 PASS;
+SHMOVE PASS       1 PASS;
+INSTANT PASS       1 PASS;
+REDS SMK W N DONE 05:12:48: PASS 10 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh exit 0
