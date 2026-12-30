@@ -51,3 +51,19 @@ FADES     PASS     0.8 s
 GATE COVERBOOT: PASS
 COVERBOOT PASS   248.0 s
 == line 14 start 06:54:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+   line 14 exit 0 07:00:19
+GATE TREEWALK: PASS
+TREEWALK  PASS   372.9 s
+== per gate (cr6-WN, 07:00:19)
+COMMITHYGIENE PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+ROCKMAP PASS       1 PASS;
+ROCKS PASS       1 PASS;
+COVER PASS       1 PASS;
+COVERGROW PASS       1 PASS;
+COVERIDLE PASS       1 PASS;
+LAWN PASS       1 PASS;
+FADES PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+TREEWALK PASS       1 PASS;
+REDS CR6 W N DONE 07:00:20: PASS 11 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

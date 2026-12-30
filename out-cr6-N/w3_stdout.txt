@@ -1,0 +1,69 @@
+cr6-WN HEAD 88d307dcae41f153277fd92b21fb4c595900f174 start 2026-12-30T06:18:24Z
+== line 1 start 06:18:24: node --check src/viewer/cover_ring.js && node --check tools/_coverblocks_check.js && echo "CHECK ok 2 files"
+   line 1 exit 0 06:18:24
+== line 2 start 06:18:24: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 06:18:28
+== line 3 start 06:18:28: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 06:18:28
+== line 4 start 06:18:28: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 4 exit 0 06:18:33
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     4.8 s
+== line 5 start 06:18:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 5 exit 0 06:33:59
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   926.1 s
+== line 6 start 06:33:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+   line 6 exit 0 06:39:37
+GATE ROCKMAP: PASS
+ROCKMAP   PASS   337.6 s
+== line 7 start 06:39:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKS
+   line 7 exit 0 06:39:53
+GATE ROCKS: PASS
+ROCKS     PASS    16.0 s
+== line 8 start 06:39:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
+   line 8 exit 0 06:40:54
+GATE COVER
+GATE COVER: PASS
+COVER     PASS    61.3 s
+== line 9 start 06:40:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+   line 9 exit 0 06:49:20
+GATE COVERGROW
+GATE COVERGROW: PASS
+COVERGROW PASS   505.7 s
+== line 10 start 06:49:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE
+   line 10 exit 0 06:49:20
+GATE COVERIDLE: PASS
+COVERIDLE PASS     0.0 s
+== line 11 start 06:49:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAWN
+   line 11 exit 0 06:49:58
+GATE LAWN
+GATE LAWN: PASS
+LAWN      PASS    37.7 s
+== line 12 start 06:49:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FADES
+   line 12 exit 0 06:49:58
+GATE FADES
+GATE FADES: PASS
+FADES     PASS     0.8 s
+== line 13 start 06:49:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   line 13 exit 0 06:54:06
+GATE COVERBOOT: PASS
+COVERBOOT PASS   248.0 s
+== line 14 start 06:54:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+   line 14 exit 0 07:00:19
+GATE TREEWALK: PASS
+TREEWALK  PASS   372.9 s
+== per gate (cr6-WN, 07:00:19)
+COMMITHYGIENE PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+ROCKMAP PASS       1 PASS;
+ROCKS PASS       1 PASS;
+COVER PASS       1 PASS;
+COVERGROW PASS       1 PASS;
+COVERIDLE PASS       1 PASS;
+LAWN PASS       1 PASS;
+FADES PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+TREEWALK PASS       1 PASS;
+REDS CR6 W N DONE 07:00:20: PASS 11 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
