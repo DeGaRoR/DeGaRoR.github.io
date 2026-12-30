@@ -8,3 +8,5 @@ PACKINPUTS | exit 0 | GATE PACKINPUTS: PASS | wall 0.5 s | peak RSS 16 MiB / 39 
   PACKINPUTS PASS     0.1 s
 CONTROL | exit 1 | NO VERDICT (no GATE line; exit 1) | wall 0.5 s | peak RSS 12 MiB / 39 MiB | 22:19:55-22:19:56Z
   CONTROL NOT AS MEANT: no FAIL row on "2b. the second pack draws 0 here" (see CONTROL.log)
+TARRPACE | exit 0 | GATE TARRPACE: PASS | wall 0.5 s | peak RSS 16 MiB / 41 MiB | 22:20:01-22:20:01Z
+  TARRPACE  PASS     0.0 s
