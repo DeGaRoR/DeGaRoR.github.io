@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-30T19:10:24Z (UTC)
+- state: RUNNING
+- updated: 2026-12-30T19:38:39Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 19:10Z: chinookknown-2-WN DONE (COMMITHYGIENE PASS, WINGFLEX PASS, chinook KNOWN); queue empty
-- queue: (empty: every job asked of W8 is done)
+- running job: - b5-final2-WB RUNNING (3 short gates). Note: this container restarted at ~19:38Z with nothing running
+- last progress: 19:38Z: b5-final2-WB STARTED
+- queue: 1. b5-final2-WB (from * A0 REDS: the new Brutus-5 release candidate's built commit) [RUNNING since 19:4xZ]: claude/ci-input-b5-final2 cd3d1f5c6 (read only); one parent da78e1c30 (checked); diff --stat = 8 paths, all built-only; fresh tree, NO build; BUILT, COMMITHYGIENE, MEDIA each alone; out claude/ci-results-b5-final2-WB after each gate
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
