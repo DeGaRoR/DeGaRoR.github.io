@@ -98,3 +98,7 @@ DMGSCAR   FAIL   590.9 s
 GATE APSMOOTH: PASS
 APSMOOTH  PASS   735.0 s
 == line 21 start 18:14:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE
+   line 21 exit 0 18:15:37
+GATE DMGSETTLE: PASS
+DMGSETTLE PASS    81.0 s
+== line 22 start 18:15:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEBACK
