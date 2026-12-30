@@ -25458,7 +25458,7 @@
     PRES.hold = EV2.hold; return EV2.hold;
   }
   // (-3: the rest re-enters loop(ts) itself with EV2.cont set, and its frame clock - PACE.frame(ts), the same ts - runs THERE, in the rest's
-  // task, as the head's would have: GATE FLIGHTREC's wiring reads the loop as '  function loop(ts) {' ... 'const pc = PACE.frame(ts);' ...
+  // task, as the head's would have: GATE FLIGHTREC's wiring lifts the loop by its exact head and frame-clock lines (never quote them in a comment: its lift takes the first match)
   // FR.begin. So the head tells a drawn refresh from a refused one the pacer's own way, before asking it: a callback before P.due - 2 is
   // refused (frame(), PACE.keepUntil(2) = P.due - 2; 0 before the first due, a drawn one))
   function evenRest2() { const q = EV2.q; EV2.q = null; if (q) { EV2.cont = q; loop(q.ts); } }   // =2: the frame's work, in its own task after the drawn callback
