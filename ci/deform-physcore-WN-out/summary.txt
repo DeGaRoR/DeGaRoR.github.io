@@ -11,3 +11,8 @@ the 3-hour copy made
    DMGINTEGRITY exit 0 11:28:49: PASS
 == FINKEEL start 11:28:51
    FINKEEL exit 0 11:29:37: PASS
+== STOL start 11:29:40
+   STOL exit 1 11:34:16: FAIL FAIL
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: c172 fly, caravan fly, rv fly, roadster fly, pusherPod fly, motorglider def fly draw, etrainer def fly draw, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, ls4 def fly draw, da62 def fly draw, twinBush fly, skymaster f
+  FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75,
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61
