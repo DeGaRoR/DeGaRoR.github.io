@@ -63,3 +63,38 @@ SCENES    PASS     0.2 s
 == line 8 start 02:24:47: for n in 56 53; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
 2026-12-30T02:34:12Z c30tv-W7 STOPPED by WORKER-7 for the stepcost-6 cut-in (* A0 REDS) - CORRECTION: lines 1-7 were complete; my stop was meant to fall between lines but fired during line 8 (the last, DERIVED list:56 then list:53), killing it about 9.5 min in. Line 8 has NO VERDICT here; it will be rerun whole with START=8 after stepcost-6. line8.log as killed is kept as line8_killed.log.
 == line 8 start 03:47:23: for n in 56 53; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 8 exit 0 03:58:15
+## DERIVED list:56
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:53
+GATE DERIVED: PASS
+## exit 0
+== per gate (c30tv-W7, 03:58:15)
+HUDQUIET PASS       1 PASS;
+STRIPWORKER PASS       1 PASS;
+DMGCOMPOSITE PASS       1 PASS;
+FLATPOST PASS       1 PASS;
+CONTACT NO VERDICT (no GATE line)
+MISSIONFEAS FAIL       1 FAIL (2);
+AUDIO PASS       1 PASS;
+HOTHIGH PASS       1 PASS;
+MOUNTMATCH PASS       1 PASS;
+ROUGHWHEEL PASS       1 PASS;
+ANGLEDLEG PASS       1 PASS;
+BENCH PASS       1 PASS;
+BATTPLACE PASS       1 PASS;
+ANIMOTION PASS       1 PASS;
+RPM PASS       1 PASS;
+GARAGEVIEW PASS       1 2 packs (jolene_cabin, jolene_home);      1 PASS;
+ROCKDARK PASS       1 PASS;
+PROPFIT PASS       1 PASS;
+HULLOVER PASS       1 PASS;
+ROUTES PASS       1 PASS;
+SCENES PASS       1 PASS;
+WORLDRAIL PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:56 PASS
+list:53 PASS
+list:56 PASS
+REDS C30TV W 7 DONE 03:58:15: PASS 20 / FAIL 1 / NO VERDICT 1 (run_gates gates; DERIVED rows above)
