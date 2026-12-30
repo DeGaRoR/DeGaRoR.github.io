@@ -5061,7 +5061,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // IMPA.tbl in the vertex shader). The bytes on the card are the sheets' own, not doubled.
     const IMPA_MAX = 128;
     const IMPA = { cap: 0, used: 0, col: null, nrm: null, tbl: null, tintU: [], dirtyMips: false,
-                   U: { col: { value: null }, nrm: { value: null }, tbl: { value: null } } };
+                   U: { col: { value: null }, nrm: { value: null }, tbl: { value: null }, maxD: { value: 0 } } };   // maxD: WS-850 ROW-GUARD's ceiling (3 x the largest diameter written; 0 = none yet)
     const impaArr = (cap, srgb) => {
       const N = IMP_G * IMP_TILE;
       const t = new THREE.DataArrayTexture(null, N, N, cap);
@@ -5172,6 +5172,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (!IMPA.tbl || !(layer >= 0)) return;
       const d = IMPA.tbl.image.data, o = layer * 4;
       d[o] = cy; d[o + 1] = IMPA.H.diamOf(layer, diam); d[o + 2] = gain; d[o + 3] = cut;   // WS-171: 0 while the layer is held
+      if (diam > 0 && diam < 1e4 && 3 * diam > IMPA.U.maxD.value) IMPA.U.maxD.value = 3 * diam;   // (WS-850 ROW-GUARD: the shader's ceiling on a row's size)
       IMPA.tintU[layer] = tintU || null;
       const o2 = (IMPA_MAX + layer) * 4;
       d[o2] = tintU ? tintU.uHue.value : 0; d[o2 + 1] = tintU ? tintU.uSat.value : 1; d[o2 + 2] = tintU ? tintU.uLight.value : 1;
@@ -5345,12 +5346,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const shout = c => { if (c) c.floor = IMPA.H.floorOf(tag);   // the per-series EMPTY floor (imp_hold.js: a snag / dead_* sheet is thin)
         atlas.check = c; verdict = c || null; if (c && IMPA.H.bad(c))
         console.error('impostor bake: ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' sheet ' +
-          (IMPA.H.empty(c) ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
+          (IMPA.H.empty(c) ? 'EMPTY' : IMPA.H.full && IMPA.H.full(c) ? 'FULL' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
         if (atlas.layer >= 0) judge(atlas.layer);
         if (verdictDue) logVerdict(c); };
       let tRead0 = 0;
       const logVerdict = c => {
-        const v = !c ? 'UNJUDGED' : IMPA.H.bad(c) ? (IMPA.H.empty(c) ? 'EMPTY' : 'BLACK') : 'GOOD';
+        const v = !c ? 'UNJUDGED' : IMPA.H.bad(c) ? (IMPA.H.empty(c) ? 'EMPTY' : IMPA.H.full && IMPA.H.full(c) ? 'FULL' : 'BLACK') : 'GOOD';
         BAKE_EV.judged++;
         bakeEvent('impostor sheet L' + atlas.layer + ' ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' ' + v +
           (c ? ' cover ' + (c.cover * 100).toFixed(3) + ' % mean ' + c.mean.toFixed(1) : '') +
@@ -5599,16 +5600,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.uniforms.uShadowR = farPass ? U_FARR : uShadowR;
         if (!inst) { sh.uniforms.uCy = { value: atlas.cy }; sh.uniforms.uDiam = { value: atlas.diam }; sh.uniforms.uLayer = atlas.layer >= 0 ? IMPA.H.layerU(atlas.layer) : { value: atlas.layer };   // WS-171: the layer's shared uniform (-1 while held)
           sh.uniforms.uIGain = { value: gain || 6 }; sh.uniforms.uICut = { value: IMP_CUT[si || 0] }; }
-        else sh.uniforms.uImpTbl = IMPA.U.tbl;
+        else { sh.uniforms.uImpTbl = IMPA.U.tbl; sh.uniforms.uImpMaxD = IMPA.U.maxD; }
         sh.uniforms.uG = { value: IMP_G }; sh.uniforms.uTile = { value: IMP_TILE };
         sh.uniforms.uImpC = IMPA.U.col;
         sh.uniforms.uIGainK = uIGainK; sh.uniforms.uISolid = uISolid;
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', '#include <common>\nuniform vec3 uCam, uSunDir;\n' +
             'uniform float uNearB, uFadeW, uShadowR;\nvarying vec3 vImpDir;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
-            (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nflat varying vec2 vImpP;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
+            (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nuniform float uImpMaxD;\nflat varying vec2 vImpP;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
           .replace('#include <project_vertex>', [
-            inst ? 'vec4 impP0 = texelFetch(uImpTbl, ivec2(int(max(aLayer, 0.0) + 0.5), 0), 0); uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpL = aLayer < 0.0 ? aLayer : texelFetch(uImpTbl, ivec2(int(aLayer + 0.5), 2), 0).z;' : 'vImpL = uLayer;',   // row 2 .z: the row's sheet (IMP-SHARE)
+            inst ? 'vec4 impP0 = texelFetch(uImpTbl, ivec2(int(max(aLayer, 0.0) + 0.5), 0), 0); uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpL = aLayer < 0.0 ? aLayer : texelFetch(uImpTbl, ivec2(int(aLayer + 0.5), 2), 0).z; if (!(impP0.z >= 1.0 && impP0.z <= 50.0) || !(impP0.w >= 0.0 && impP0.w <= 1.0) || !(impP0.y >= 0.0) || !(abs(impP0.x) < 1e4) || (uImpMaxD > 0.0 && impP0.y > uImpMaxD)) vImpL = -1.0;' : 'vImpL = uLayer;',   // (WS-850 ROW-GUARD: the same guard at the silhouette pass's read, below)   // row 2 .z: the row's sheet (IMP-SHARE)
             'vec3 iPos = instanceMatrix[3].xyz;',
             'float sX = length(instanceMatrix[0].xyz), sY = length(instanceMatrix[1].xyz);',
             'vec3 ctr = iPos + vec3(0.0, uCy * sY, 0.0);',
@@ -5631,7 +5632,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           .replace('#include <common>', '#include <common>\nuniform highp sampler2DArray uImpC;\n' +
             'uniform float uG, uTile, uIGainK, uISolid;\nvarying vec3 vImpDir;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
             (inst ? 'flat varying vec2 vImpP;\nfloat uIGain, uICut;\n' : 'uniform float uIGain, uICut;\n'))
-          .replace('#include <map_fragment>', (inst ? 'uIGain = vImpP.x; uICut = vImpP.y;\n' : '') + IMP_FOLD_GLSL);
+          .replace('#include <map_fragment>', (inst ? 'uIGain = vImpP.x; uICut = max(vImpP.y, 0.1);\n' : '') + IMP_FOLD_GLSL);
         // the canopy map is a mask: white where the crown is, after the cut
         if (cover) sh.fragmentShader = sh.fragmentShader.replace('packDepthToRGBA( fragCoordZ )', 'vec4( 1.0 )');
       };
@@ -5691,7 +5692,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           sh.uniforms.uBark = { value: tintU && tintU.bark ? 1 : 0 };
           sh.uniforms.uLightB = tintU ? (tintU.uLightB || tintU.uLight) : { value: 1 };   // G2590: the bark's light (live)
           sh.uniforms.uLayerK = impLevelU(atlas.key ? atlas.key + '|' + atlas.series : null);   // G2591: the sheet's level
-        } else sh.uniforms.uImpTbl = IMPA.U.tbl;
+        } else { sh.uniforms.uImpTbl = IMPA.U.tbl; sh.uniforms.uImpMaxD = IMPA.U.maxD; }
         sh.uniforms.uImpC = IMPA.U.col; sh.uniforms.uImpN = IMPA.U.nrm;
         sh.uniforms.uG = { value: IMP_G };
         sh.uniforms.uILit = uILit; sh.uniforms.uIRoot = uIRoot; sh.uniforms.uICrown = uICrown; sh.uniforms.uTrunkOn = uTrunkOn;
@@ -5755,7 +5756,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'uniform vec3 uCam;\nuniform float uNearB, uFarB, uFadeB, uFadeW;\nuniform vec2 uThin;\n' + SWAY_GLSL + '\nuniform vec3 uKeyD;\nvarying vec3 vFarP;\n' +
             'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH;\n' +
             (rdy ? 'uniform highp sampler2D uRdy;\nuniform vec4 uRdyG;\n' : '') +
-            (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nflat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
+            (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nuniform float uImpMaxD;\nflat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
           // The quad is built around the instance's own axes, NOT the screen's.
           // Instances carry a random yaw for the 3D tier; impostors ignore it
           // and read only position and scale out of the instance matrix. Scale
@@ -5765,7 +5766,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           .replace('#include <project_vertex>', [
             // the layer: the instance's (merged) or the material's; its numbers from the table (merged)
             inst ? 'int impL = int(max(aLayer, 0.0) + 0.5); vec4 impP0 = texelFetch(uImpTbl, ivec2(impL, 0), 0), impP1 = texelFetch(uImpTbl, ivec2(impL, 1), 0), impP2 = texelFetch(uImpTbl, ivec2(impL, 2), 0);\n' +
-                   'uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpT = impP1; vImpB = impP2.xy; vImpL = aLayer < 0.0 ? aLayer : impP2.z;' : 'vImpL = uLayer;',
+                   'uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpT = impP1; vImpB = impP2.xy; vImpL = aLayer < 0.0 ? aLayer : impP2.z;' +
+                   // WS-850 ROW-GUARD (A0 30 Dec, a tester's far trees as whole brown rectangles, some taller than the trees before them): a row
+                   // that reads back as nonsense - a gain outside 1-50 (the sheets' are 6-6.5), a cut outside 0-1, a size below 0, NaN or over
+                   // 3 x the largest written (uImpMaxD), a centre past 10 km - is not drawn (the far tree's existing cull, vImpL < 0); a good row
+                   // passes untouched
+                   'if (!(impP0.z >= 1.0 && impP0.z <= 50.0) || !(impP0.w >= 0.0 && impP0.w <= 1.0) || !(impP0.y >= 0.0) || !(abs(impP0.x) < 1e4) || (uImpMaxD > 0.0 && impP0.y > uImpMaxD)) vImpL = -1.0;' : 'vImpL = uLayer;',
             'vUvI = uv;',
             'vec3 iPos = instanceMatrix[3].xyz;',
             'float sX = length(instanceMatrix[0].xyz), sY = length(instanceMatrix[1].xyz);',
@@ -5830,7 +5836,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // regular grid of tiles is a near-uniform spread of view directions
             // with the horizon ring on the square's edge (where a plane spends
             // most of its life) and straight-down at the centre.
-            inst ? 'uIGain = vImpP.x; uICut = vImpP.y; uHue = vImpT.x; uSat = vImpT.y; uLight = vImpT.z; uLightB = vImpB.x; uLayerK = vImpB.y;' : '',
+            inst ? 'uIGain = vImpP.x; uICut = max(vImpP.y, 0.1); uHue = vImpT.x; uSat = vImpT.y; uLight = vImpT.z; uLightB = vImpB.x; uLayerK = vImpB.y;' : '',
             // a bark-only sheet takes its own share of the leaf terms and its own contrast (G1975)
             '{ bool _bk = ' + (inst ? 'vImpT.w' : 'uBark') + ' > 0.5; uWrap = _bk ? uWrapK * uBarkW : uWrapK; uSSS = _bk ? uSSSK * uBarkS : uSSSK; uFlat = _bk ? uBarkF : uFlatK; _iSol = _bk ? uBarkSol : uISolid; _iCut = _bk ? max(uICut, uBarkCut) : uICut; _iLit = (_bk ? uBarkL : uILit) * uLayerK; }',
             'vec3 dI = vImpDir;',
