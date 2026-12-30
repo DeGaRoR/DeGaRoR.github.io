@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 20:20Z
+# WORKER-2 status, 2026-12-30 20:37Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1412,6 +1412,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   = with swirl ON every case loops (a, c, d, e, g); swirl off (b) or all off (f, h) runs straight to 25 m/s. Extra rudassist-1e-long (3600 s) STARTED 20:11
 - 20:19 my extra rudassist-1e-long STOPPED 7 min in, so A0's tyreprobe-1 goes first; it reruns whole after (its interim push says NO VERDICT: that is this stop, not a result)
 - 20:20 DONE Pilot tyreprobe-1 (ab88a86b5): CHECK 2/2, build 0, PROBE exit 0 ('DONE probe'), wall 41 s; probe.txt (4 C172 rolls at 2/5/10/20 m/s, couple 68.2 N x 6.74 m, per-wheel Fn/slip/Fside/C tan a/ratio/cap every 0.25 s; 1 rows with a CAP) + summary pushed on claude/ci-results-pilot-tyreprobe-1. Extra rudassist-1e-long (3600 s) restarted 20:20
+- 20:37 queued after the extra: Pilot washpair-1 (511c8a5bb) then washpair-2 (332e28dc1), both on 8c23bbe1d, d66dfa1eb9 + 19c27d9b65 ancestors checked
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
