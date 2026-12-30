@@ -1,1 +1,1 @@
-RUNNING since 2026-12-30T06:29:08Z (WORKER-5)
+QUEUED (WORKER-5 06:31:44Z): not started. Its runner had only pushed a RUNNING placeholder when A0 slotted tsl-1 ahead of it; c30tv-WTR runs after tsl-1.
