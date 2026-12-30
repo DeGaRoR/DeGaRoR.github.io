@@ -1,0 +1,5 @@
+JOB w8622p-T (* A0 REDS: w8622p-WT, build + the probe twice, alone, after sgl-1 (A0), list ci/w8622p/w8622p-WT.txt run EXACTLY as committed); out claude/ci-results-w8622p-WT, ci/out-w8622p-T/ (the folder out-w8622p-T as the job names it: summary.txt + line*.log; nothing built is pushed)
+start 2026-12-30T07:41:12Z; RUNNING
+the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/w8622p-1 fetched by name; fresh detached worktree at 89ced7e9748dbea4a0801105ca238dfb948a6c3d, HEAD 89ced7e9748dbea4a0801105ca238dfb948a6c3d; from its root: bash ci/w8622p/run.sh T $PWD/out-w8622p-T (its line 1 builds the sources; never committed; the list unedited, no line skipped)
+afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine

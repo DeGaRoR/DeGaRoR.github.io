@@ -1,0 +1,11 @@
+PROBE world built 5893 ms; bounds {"x0":-13824,"z0":-29591,"x1":25371,"z1":9604}
+PROBE first ask (island + premises, cold): 109.551 ms; walks 2, asks 1; answer 1117.3167090198492
+PROBE a kept ask (every later one): median 0.0072 ms, p95 0.0155 ms, max 1.8999 ms over 1000; walks 2; answer 1117.3167090198492
+PROBE the worn relief alone (wearBoundRect over the world): median 0.0053 ms, p95 0.0071 ms, max 1.2131 ms over 1000; walks 2; answer 0.12202084999999999
+PROBE the premises part alone (hMaxRect over the world, warm): median 43.6610 ms, p95 43.9116 ms, max 43.9116 ms over 9; walks 2; answer 1114.1946881698493
+PROBE the island part alone (again, warm caches): 13.788 ms; walks 3, asks 1002; answer 1117.3167090198492
+PROBE a premises set, the kept answer NOT wanted: 533.093 ms; walks 3, asks 1002
+PROBE a premises set, wanted (its premises walk inside): 552.248 ms; walks 4, asks 1002
+PROBE the next ask after the set: 0.056 ms; walks 4, asks 1003; answer 1117.3167090198492
+PROBE done
+## probe exit 0
