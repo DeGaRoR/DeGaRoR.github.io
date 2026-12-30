@@ -6,6 +6,7 @@ node v22.23.5 nproc 4 start 2026-12-30T06:32:09Z
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 TOWNSLICE | exit 1 | 446 s | GATE TOWNSLICE: FAIL;
+PREMISES | exit 0 | 78 s | GATE PREMISES: PASS;
 == FAIL rows, word for word
 TOWNSLICE |   FAIL today: page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
 TOWNSLICE |   FAIL sliced: page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
