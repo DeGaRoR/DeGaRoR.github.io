@@ -1,2 +1,7 @@
 fit check: flex 1.487 mm (1.5), follow slip 0.0160 mm (0), unturned slip 31.04 mm / 0.800 mrad (0.8) - OK
 == n50 Cessna 172 at home (builds/cessna172r_2026-12-26.json)
+   census: 162 craft draws (main + mirror), 88 craft shadow draws, 679 others, 23 renders
+   n50: park0 120 pics, flag 204 KB mean, body 0.844 / flex 0.732 mm; park30 120 pics, flag 19 KB mean, body 0.000 / flex 0.000 mm; park60 120 pics, flag 19 KB mean, body 0.000 / flex 0.000 mm; stand 40 pics, flag 18 KB mean, body 0.007 / flex 0.007 mm; slow 65 pics, flag 1006 KB mean, body 2.531 / flex 2.609 mm; moving 235 pics, flag 129 KB mean, body 0.124 / flex 0.122 mm; apTaxi 0 pics, flag 0 KB mean, body - / flex - mm; apRoll 0 pics, flag 0 KB mean, body - / flex - mm; apAir 0 pics, flag 0 KB mean, body - / flex - mm
+   page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+   exit 0, 402 s
+== n50-ap Cessna 172 at home (builds/cessna172r_2026-12-26.json)
