@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-30T18:58:04Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-30T19:12:11Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: b5-final-W7 HERE (alone)
-- last progress: 18:58Z b5-final-W7 STARTED (MEDIA, then PATCHWORKER with peak RSS + dmesg)
-- queue: b5-final-W7 (the BUILT Brutus-5 final a94c29caef; MEDIA alone then PATCHWORKER alone, no build): RUNNING HERE since 18:58Z
+- running job: nothing
+- last progress: 19:12Z b5-final-W7 DONE: MEDIA PASS; PATCHWORKER PASS (peak RSS 7.5 GB, 0 OOM kills); FREE
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -241,6 +241,7 @@
 - tsl5ta-WT (* A0 REDS, TOWNSLICE on ws866-3; d9f5eec951; 10:47-10:53Z 30 Dec, alone): DONE TOWNSLICE PASS; out 2d72ff8e5
 - tsl5tb-WT (* A0 REDS, TOWNSLICE on ws857-1; ed6319e488; 10:53-10:59Z 30 Dec, alone): DONE TOWNSLICE FAIL (road 79.3->40.1 ms, 0.45 over half); out 37d8f673b
 - c30f-W7 (* A0 REDS, THE BRUTUS-5 FULL COUNT on cand-4 572b586bf7; 17e8389824; 13:28-16:52Z 30 Dec, alone): DONE PASS 57 / FAIL 1 (DMGCLUSTERS, 3 rows) / NO VERDICT 0; DERIVED 6/6; out 0f7d4cda0
+- b5-final-W7 (* A0 REDS, the BUILT Brutus-5 final a94c29caef; 19:03-19:11Z 30 Dec, alone): DONE MEDIA PASS, PATCHWORKER PASS (peak RSS 7.5 GB, 0 kills); out 819fdd2d2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
