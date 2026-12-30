@@ -8,3 +8,7 @@ c30f-W7 HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 start 2026-12-30T13:28:00Z
 GATE DMGCERT: PASS
 DMGCERT   PASS   544.8 s
 == line 4 start 13:37:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ACCEPT
+   line 4 exit 0 13:41:35
+GATE ACCEPT: PASS
+ACCEPT    PASS   267.2 s
+== line 5 start 13:41:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=AUDIOENG
