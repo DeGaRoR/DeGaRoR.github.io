@@ -54,3 +54,7 @@ GATE ROUTE: PASS
 ROUTE     PASS   944.7 s
 == WORKER-5 02:59:38: the list is HELD here, after line 12, for ep2g-3 (A0: a short cut-in, WS-847, the 05:00Z TV3 cut-off). run.sh was frozen while line 12 ran, so it never started line 13; the 'line 12 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 12's process status). It resumes in this same tree with START=13 bash ci/c30tv/run.sh 5 <same OUT>.
 == line 13 start 03:00:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGUNITS
+   line 13 exit 0 03:13:36
+GATE ENGUNITS: PASS
+ENGUNITS  PASS   759.8 s
+== WORKER-5 03:13:36: the list is HELD here, after line 13, for ep2g-4 then ep2t-1 (A0: short cut-ins on the TV3 path). run.sh was frozen while line 13 ran, so it never started line 14; the 'line 13 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 13's process status). It resumes in this same tree with START=14 bash ci/c30tv/run.sh 5 <same OUT>.
