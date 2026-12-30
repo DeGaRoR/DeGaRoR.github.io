@@ -6,3 +6,12 @@ pushed (check): 49d40bda2d
 === CMD exit=0 2026-12-30T14:57:27Z
 === CMD 2026-12-30T14:57:27Z: [ -f ci/treelight-2-WP/CHECK_OK ] && ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/treelight-2-WP/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/treelight-2-WP/build.txt ); [ -f ci/treelight-2-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD treelight-2-WP build
 BUILD exit 0
+pushed (build): b1a9aa7b47
+=== CMD exit=0 2026-12-30T14:57:33Z
+=== CMD 2026-12-30T14:57:33Z: [ -f ci/treelight-2-WP/CHECK_OK ] && ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" | tee ../ci/treelight-2-WP/long_copy.txt )
+3-hour copy: 1 line(s) changed
+=== CMD exit=0 2026-12-30T14:57:33Z
+=== CMD 2026-12-30T14:57:33Z: [ -f ci/treelight-2-WP/CHECK_OK ] && ( cd flyDiy && T0=$(date +%s); node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS > ../ci/treelight-2-WP/PROGRAMS.log 2>&1; e=$?; echo "PROGRAMS exit $e, wall $(($(date +%s)-T0)) s" | tee -a ../ci/treelight-2-WP/PROGRAMS.log; grep -E "^GATE PROGRAMS:|^PROGRAMS +(PASS|FAIL)" ../ci/treelight-2-WP/PROGRAMS.log ); [ -f ci/treelight-2-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD treelight-2-WP "after PROGRAMS"
+PROGRAMS exit 0, wall 5 s
+GATE PROGRAMS: PASS
+PROGRAMS  PASS     4.8 s
