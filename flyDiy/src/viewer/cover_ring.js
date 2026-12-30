@@ -2419,7 +2419,9 @@ var COVER_RING = (() => {
         const nearC = (cx, cz) => { const mx = (cx + 0.5) * C - ex, mz = (cz + 0.5) * C - ez; return mx * mx + mz * mz <= rr || (mx - ax) * (mx - ax) + (mz - az) * (mz - az) <= rr; };
         if (pend && pend.cx !== undefined) pend.u = nearC(pend.cx, pend.cz);
         for (const q of queue) if (nearC(q[1], q[2])) { q.u = true; uLeft++; } }
-      const urgentNow = () => !ROOM.on || uLeft > 0 || !!(pend && pend.u), urgent = urgentNow();
+      // WS-854 -2 (A0 30 Dec, the legs: with the switch the grass field had gaps at 58-60 m, 75-79 m ahead, against 115 m without - seen on
+      // the roll): the GRASS FIELD AND THE LAWN KEEP THEIR WHOLE REACH ON TODAY'S LEDGER (always urgent); only the cover and the rocks wait
+      const urgentNow = () => !ROOM.on || FIELD || LAWN || uLeft > 0 || !!(pend && pend.u), urgent = urgentNow();
       if (ROOM.on && urgent) ROOM.urgent++;
       const share = ROCKS && S.shareMs > 0 && urgent && !ledgerOpen() && !sunMapFrame(); if (share) STAT.shared++;
       const room = () => { const ms = performance.now() - t0; return ms < budget && (share ? ms < S.shareMs : ledgerOpen(urgentNow())); };

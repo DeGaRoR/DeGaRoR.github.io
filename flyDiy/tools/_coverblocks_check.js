@@ -370,8 +370,9 @@ if (want('13')) {
 //     standing settled, a roll from 0 to 35 m/s in 10 s, a climb to 100 m in 6 s, the pacer saying NO ROOM (work 40 ms at a 33 ms cap), then
 //     the pacer saying room and a settle. With it and without: 14b at the end what is drawn is what a fresh planting shows, the whole cells the
 //     same on the squares both hold; 14c it cut pictures (held) and planted less a picture on the roll; 14d the nearest missing cell during
-//     the take-off no nearer with it than without, less one cell (the floor: near the aeroplane and ahead nothing waits). The clock: every
-//     look 0.02 ms (CK.look, any machine the same run). Then the same take-off on the real clock, by speed, printed (no verdict)
+//     the take-off no nearer with it than without, less one cell (the floor: near the aeroplane and ahead nothing waits); 14e (-2) the grass
+//     field and the lawn the same over their whole reach (they never wait). The clock: every
+//     look 0.1 ms (CK.look, any machine the same run). Then the same take-off on the real clock, by speed, printed (no verdict)
 if (want('14')) {
   { const src = path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), G = 'Math, Map, Set, Array, Object, Number, Float32Array, Uint32Array, Uint8Array, Int32Array, isFinite';
     const onFor = q => { const { ctx } = boot(); ctx.location = { search: q }; vm.runInContext('var COVER_RING = (function (' + G + ') {' + fs.readFileSync(src, 'utf8').replace(/^'use strict';/m, '') + '\nreturn COVER_RING; })(' + G + ');', ctx, { filename: src }); return ctx.COVER_RING.ROOM.on; };
@@ -382,24 +383,27 @@ if (want('14')) {
   const takeoff = (on, look) => { const T = stage(null, true); T.K.ROOM.on = on; const P = { work: 5 }; T.ctx.FLYDIY_PACE = { workAvg: () => P.work, frameMs: () => 1000 / 30, dt: 1 / 30 };
     if (look) T.CK.look = look; const W = T.set(false, false);
     const tick = (x, y, z) => { T.frame(DT); T.CK.ledger = true; W.eye(x, y, z); W.update(); T.CK.ledger = false; };
-    W.eye(10, 2.5, 0); for (let i = 0; i < 900; i++) { tick(10, 2.5, 0); if (i > 2 && NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+    W.eye(10, 2.5, 0); for (let i = 0; i < 4000; i++) { tick(10, 2.5, 0); if (i > 2 && NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
     const gap = NAMES.map(() => Infinity), plant = NAMES.map(() => 0), band = BANDS.map(() => ({ n: 0, ms: NAMES.map(() => 0), q: NAMES.map(() => 0) }));
     let z = 0, y = 2.5, v = 0, frames = 0; const held0 = T.K.ROOM.held; P.work = 40;   // (settled standing with room; the take-off with none)
     for (let f = 1; f <= 16 * 30; f++) { const t = f / 30; v = Math.min(35, 3.5 * t); if (t > 10) y = 2.5 + (t - 10) * 16.25; z += v / 30;
       tick(10, y, z); frames++; const bi = t > 10 ? 3 : BANDS.findIndex(b => v >= b[1] && v < b[2]), B = band[bi]; B.n++;
       NAMES.forEach((n, k) => { const s = W.R[n].stat(); plant[k] += s.plantMs || 0; B.ms[k] += s.plantMs || 0; B.q[k] += s.queued || 0; if (s.gap >= 0 && s.gap < gap[k]) gap[k] = s.gap; }); }
     const held = T.K.ROOM.held - held0; P.work = 5;   // the room comes back: the catch-up
-    for (let i = 0; i < 3000; i++) { tick(10, y, z); if (NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+    for (let i = 0; i < 9000; i++) { tick(10, y, z); if (NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
     // (and down at the end point: at 100 m the grass and the lawn are faded out, so the check is made where every ring draws)
-    for (let i = 0; i < 3000; i++) { tick(10, 2.5, z); if (i > 2 && NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+    for (let i = 0; i < 9000; i++) { tick(10, 2.5, z); if (i > 2 && NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
     const TR = T.set(true, false); TR.eye(10, 2.5, z); TR.update(); TR.update();
-    return { held, gap, near: NAMES.map(n => W.R[n].get().near), plant: plant.map(p => p / frames), band, cell: NAMES.map(n => W.R[n].get().cell), q: NAMES.map(n => against(drawn(T, W, n), drawn(T, TR, n))), h: NAMES.map(n => W.R[n].cellHashes()) }; };
-  const OFF = takeoff(false, 0.02), ON = takeoff(true, 0.02);
+    return { held, gap, reach: NAMES.map(n => W.R[n].get().reach), near: NAMES.map(n => W.R[n].get().near), plant: plant.map(p => p / frames), band, cell: NAMES.map(n => W.R[n].get().cell), q: NAMES.map(n => against(drawn(T, W, n), drawn(T, TR, n))), h: NAMES.map(n => W.R[n].cellHashes()) }; };
+  // (the look 0.1 ms, WS-854 -2: with the grass and the lawn floored whole, the cover alone waits - at 0.02 its slices fit the room)
+  const OFF = takeoff(false, 0.1), ON = takeoff(true, 0.1);
   for (const [k, n] of NAMES.entries()) {
     for (const [arm, X] of [['without', OFF], ['with', ON]]) ok(X.q[k].tot > 0 && X.q[k].miss === 0 && X.q[k].extra === 0, '14b ' + n + ': after the take-off and the catch-up, ' + arm + ' it, what is drawn is what a fresh planting shows', 'shown ' + X.q[k].tot.toFixed(0) + ', missing ' + X.q[k].miss.toFixed(2) + ', extra ' + X.q[k].extra);
     const a = OFF.h[k], b = ON.h[k], com = Object.keys(a).filter(q => q in b), diff = com.filter(q => a[q] !== b[q]);
     ok(com.length > 0 && diff.length === 0, '14b ' + n + ': the whole cells the same with and without, on the squares both hold', com.length + ' squares, ' + diff.length + ' differ' + (diff.length ? ' (' + diff.slice(0, 4).join(' ') + ')' : ''));
     const lim = ON.near[k] + ON.cell[k];   // (the floor's own radius: past it the far edge may wait, that is the point)
+    // (14e, WS-854 -2: the grass field and the lawn are floored over their whole reach - the legs saw the grass's gap at 58 m with it, 115 m without)
+    if (n !== 'cover') { const R = ON.reach[k]; ok(Math.min(ON.gap[k], R) >= Math.min(OFF.gap[k], R) - ON.cell[k], '14e ' + n + ': over its whole reach (' + R + ' m) the nearest missing cell during the take-off no nearer with it than without (less one ' + ON.cell[k] + ' m cell)', 'nearest gap without ' + (isFinite(OFF.gap[k]) ? OFF.gap[k] + ' m' : 'none') + ', with ' + (isFinite(ON.gap[k]) ? ON.gap[k] + ' m' : 'none')); }
     ok(Math.min(ON.gap[k], lim) >= Math.min(OFF.gap[k], lim) - ON.cell[k], '14d ' + n + ': within its near + a cell (' + lim + ' m) the nearest missing cell during the take-off no nearer with it than without (less one ' + ON.cell[k] + ' m cell)', 'nearest gap without ' + (isFinite(OFF.gap[k]) ? OFF.gap[k] + ' m' : 'none') + ', with ' + (isFinite(ON.gap[k]) ? ON.gap[k] + ' m' : 'none'));
   }
   const sum = a => a.reduce((s, x) => s + x, 0);
