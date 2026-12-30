@@ -58,3 +58,5 @@ swirlnew-2 (WORKER-5) - ref claude/ready/swirlnew-2 = 9c4e1e40c0834d80d60b91f16f
       FAIL CASE 1 CONTRA 25 m/s (switched): the opposite pair's fin push within a quarter of the single's, torques cancelled (< 1 N.m) - push 142 vs single 455 N.m (same-hand pair 1228), torque sum 0.00 N.m
       FAIL CASE 5 THREE 5 m/s: the nose's wake on the fin - the push stays left and does not grow switched - 706 vs 564 N.m; fin side force 154 vs 123 N
       GATE ENGTORQUE: FAIL (4)
+20:48:34 step 6 ENGCONFIG start
+20:51:40    step 6 ENGCONFIG exit 0, wall 186 s: GATE ENGCONFIG: PASS   ENGCONFIG PASS 186.5 s
