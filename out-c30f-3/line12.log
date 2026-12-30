@@ -1,0 +1,280 @@
+[run_gates] 2/12 jobs done · running CARDCORPUS 8 s, ROCKS 3 s
+[run_gates] 3/12 jobs done · running CARDCORPUS 38 s, TUTORWALK 15 s
+[run_gates] 4/12 jobs done · running CARDCORPUS 68 s, ENGTORQUE 8 s
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== DRAG ===
+| card | CdS ours / real | band | body | cool+heads | screen | junct | exh | gear | brace | swet m2 | f | FF |
+| cub      | 0.84 / 0.75 (12 %) | +-15 % | 0.277 | 0.011 | 0.023 | 0.017 | 0.006 | 0.202 | 0.023 | 14.9 | 5.4 | 1.40 |
+  ok     cub: CdS 0.843 m2 within 15 % of 0.75 (J-3: 65 hp x 0.75 at 120 km/h)
+  ok     cub: the gear only adds
+  ok     cub: the build-up sums to the axial row
+| jodel    | 0.55 / 0.6 (-8 %) | +-25 % | 0.146 | 0.010 | 0.023 | 0.027 | 0.006 | 0.147 | 0.023 | 13.8 | 4.2 | 1.82 |
+  ok     jodel: CdS 0.555 m2 within 25 % of 0.6 (D.112: 65 hp x 0.75 x eta 0.75 at 150 km/h)
+  ok     jodel: the gear only adds
+  ok     jodel: the build-up sums to the axial row
+| c172     | 0.51 / 0.47 (9 %) | +-25 % | 0.163 | 0.018 | 0.022 | 0.017 | 0.006 | 0.093 | 0.000 | 20.8 | 5.0 | 1.49 |
+  ok     c172: CdS 0.515 m2 within 25 % of 0.47 (172R: 160 hp x 0.75 at 218 km/h)
+  ok     c172: the gear only adds
+  ok     c172: the build-up sums to the axial row
+| rv       | 0.33 / 0.2 (67 %) | +-100 % | 0.092 | 0.000 | 0.010 | 0.027 | 0.006 | 0.063 | 0.000 | 13.8 | 6.2 | 1.27 |
+  ok     rv: CdS 0.334 m2 within 100 % of 0.2 (RV-7: 180 hp x 0.75 at 310 km/h; the wing row's residual is declared)
+  ok     rv: the gear only adds
+  ok     rv: the build-up sums to the axial row
+| beaver   | 0.75 / 0.8 (-6 %) | +-35 % | 0.208 | 0.000 | 0.023 | 0.017 | 0.012 | 0.247 | 0.000 | 27.1 | 5.2 | 1.45 |
+         beaver: reported, not held (DHC-2: 450 hp x 0.75 at 222 km/h)
+| caravan  | 0.68 / 0.57 (19 %) | +-35 % | 0.221 | 0.011 | 0.023 | 0.017 | 0.006 | 0.161 | 0.000 | 34.6 | 6.4 | 1.24 |
+         caravan: reported, not held (208: 675 shp x 0.75 at 324 km/h)
+  ok     the stock body in alloy is cleaner than in fabric (0.207 -> 0.083 m2)
+  ok     a round section is cleaner than a box (0.228 -> 0.185 m2)
+  ok     cylinders outside a narrow cowl cost what a cowled engine does not (0.000 -> 0.094 m2)
+  ok     a bubble is cleaner than a flat screen (0.023 -> 0.010 m2)
+         the stock aeroplane's axial row: 0.475 m2 (the fiche read 0.574 with the gear inside it)
+GATE DRAG: PASS
+[run_gates] 7/12 jobs done · running ENGTORQUE 38 s, FRAMES 5 s
+=== FRAMES ===
+ok     IDENTITY 59 corpus items compared
+  ok     LOCALITY page: the base cage is a closed 2-manifold
+  ok     LOCALITY page: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY page: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY page: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY page: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW page: every frame row written at its resolved value = identical rings
+  ok     FOLLOW page: every frame row null, then at its default = identical rings
+  ok     FOLLOW page: 35 height/width rows follow (35)
+  ok     MIGRATION page: the lift drops every retired key
+  ok     MIGRATION page: the lift wrote 13 frame rows for 14 retired values (13 expected)
+  ok     MIGRATION page: a lifted file re-lifted is a fixed point
+  ok     MIGRATION page: lifted rings = the pre-chantier resolver's (12 rings; the run may re-lerp)
+  ok     LOCALITY taper3: the base cage is a closed 2-manifold
+  ok     LOCALITY taper3: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY taper3: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: pax frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: boom frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     FOLLOW taper3: every frame row written at its resolved value = identical rings
+  ok     FOLLOW taper3: every frame row null, then at its default = identical rings
+  ok     FOLLOW taper3: 35 height/width rows follow (35)
+  ok     MIGRATION taper3: the lift drops every retired key
+  ok     MIGRATION taper3: the lift wrote 16 frame rows for 14 retired values (16 expected)
+  ok     MIGRATION taper3: a lifted file re-lifted is a fixed point
+  ok     MIGRATION taper3: lifted rings = the pre-chantier resolver's (18 rings; the run may re-lerp)
+  ok     LOCALITY box: the base cage is a closed 2-manifold
+  ok     LOCALITY box: 104 row settings each move their own frame only, cage closed
+  ok     LOCALITY box: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY box: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY box: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW box: every frame row written at its resolved value = identical rings
+  ok     FOLLOW box: every frame row null, then at its default = identical rings
+  ok     FOLLOW box: 35 height/width rows follow (35)
+  ok     PROFILE page: straight ignores the curve rows (identity)
+  ok     PROFILE page {"frPaxEase":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":-1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeW":-0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":-0.2,"frPaxLoops":2}: bends 4 run rings only, cage closed
+  ok     PROFILE page: one bay — inert without loops, a former loop with them
+GATE FRAMES: PASS
+=== QSCUT ===
+GATE QSCUT - quickshot --cut side draws the Cub's pilot, seats, controls and dash whole
+  ok   quickshot exits 0 (0)
+  ok   the cut is reported: cut side: 117375 whole tris (the cabin: crew, seats, controls, panel, the sheet's dash), 107480 kept of 206702 clipped, 4534 section edges
+  ok   the pilot (edCrew) drawn whole: 1 meshes
+  ok   the seats (edSeat) drawn whole: 6 meshes
+  ok   the controls (edCtl) drawn whole: 61 meshes
+  ok   the panel (edPanel) drawn whole: 209 meshes
+  ok   the sheet's dash drawn whole: 1672 tris
+  ok   the rest clipped on the plane: 107480 kept of 206702
+  ok   the section line: 4534 edges
+  ok   the side picture written (7962 bytes)
+GATE QSCUT: PASS
+[run_gates] 9/12 jobs done · running ENGMESH 26 s, HOUSE 7 s
+=== ENGMESH ===
+ENGINE MESH — health, density, connections
+case                     verts   quads    tris  parts  lines  med/E  p95/E
+------------------------------------------------------------------------
+A-65 (anchor)            56769   53415  102855    147     23   0.46   1.60
+O-200-A                  54639   51391   98835    147     23   0.45   1.59
+IO-360 (injected)        53406   49972   95978    152     27   0.48   1.75
+Jabiru 2200A             62355   58837  113577    147     23   0.51   1.53
+VW 2180                  59074   55665  107609    139     23   0.53   1.56
+flat twin                39883   38457   73739    113     15   0.46   1.24
+flat six                 74501   69123  133459    181     31   0.50   1.85
+flat eight (IO-720-ish)   91069   83559  161436    226     47   0.50   2.09
+collector exhaust        57233   53895  103775    149     23   0.50   1.59
+bare (all dress off)     34324   30271   58984     60      0   0.61   2.32
+coarse q0.6              20146   19143   35256    147     23   0.16   0.99
+fine q1.8                51656   48507   93139    147     23   0.41   1.56
+liquid + geared          46091   45789   86975    167     27   0.50   1.04
+liquid, rad below        45416   45065   85657    164     27   0.50   1.04
+912 twin cones           59339   58947  113252    168     26   0.51   1.05
+flat six twin cones      57826   56842  108432    202     34   0.55   1.04
+ECU + injected           53806   50408   96754    154     27   0.48   1.81
+two-stroke               35426   34533   66269    101     13   0.44   1.09
+rotax 277-ish            40479   40540   78151     96     10   0.41   1.02
+rotax 582-ish            46531   46777   89998    121     16   0.42   1.03
+inline inverted (aim down)   46531   46777   89998    121     16   0.42   1.03
+inline on its side (aim left)   46451   45808   88535    106     13   0.44   1.06
+inline on its side (aim right)   40461   40522   78115     96     10   0.41   1.02
+mikron (4-stroke inline, inverted)   55333   52125  100526    142     22   0.44   1.50
+gipsy (4-stroke inline, upright)   49951   46854   89917    147     23   0.45   1.63
+R-1830-ish              132892  119143  230416    313     60   0.57   2.54
+radial 7 single-row      79484   72809  140754    185     32   0.50   2.25
+V8 60 upright            88004   80948  156409    217     39   0.56   1.91
+HM 508-ish (V8 60 inverted)   87760   80704  155921    217     39   0.56   1.91
+As 10-ish (V8 90 inverted)   82780   75790  146203    215     39   0.53   1.91
+V12 60 inverted         123070  112324  217557    285     55   0.57   1.98
+RC 2212 (electric)       25936   26470   51197     37      9   0.41   1.00
+liquid outrunner         27538   28214   54229     46     11   0.41   1.00
+geared pancake           10145   10614   19696     46      9   0.44   1.03
+FES outrunner             6827    7189   12971     37      9   0.41   1.12
+EMRAX pancake             9779   10222   18968     45      9   0.44   1.02
+E-811 housed liquid      11852   12457   22962     54     11   0.44   1.07
+E-811 in its nacelle (fwShape)    7840    8377   14950     54     11   0.44   1.09
+PT6A-114A (turboprop)    14325   14176   27078     41      4   0.50   1.04
+PT6A-34 (turboprop)      13804   13650   26036     41      4   0.50   1.04
+bare turboprop            8687    8268   16150      9      0   0.88   1.04
+LOD close                14699   14254   26020    147     23   0.19   0.98
+LOD mid                  10010    9793   17910    126     23   0.16   0.98
+LOD far                   5442    5608    9938    104     13   0.14   0.93
+
+GATE ENGMESH: PASS
+=== CREWSYM ===
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+  ok    metal Cessna as built: the knees mirror (within 1.6 cm) - knee 0.6 cm, feet 1.1 cm; L [0.1125,0.1476,0.3575] R [-0.1171,0.1481,0.3541]
+  ok    metal Cessna as built: the hips mirror (5 mm) - 2.5 mm
+  ok    metal Cessna turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1323,0.0582,0.3942] R [-0.1323,0.0575,0.3917]
+  ok    metal Cessna turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    metal Cessna: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.3 mm
+  ok    Cub as built: the knees mirror (within 1.5 cm) - knee 0.5 cm, feet 1.0 cm; L [0.1137,0.1532,0.3677] R [-0.1183,0.1514,0.3653]
+  ok    Cub as built: the hips mirror (5 mm) - 2.5 mm
+  ok    Cub turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1332,0.0759,0.4014] R [-0.1332,0.0759,0.3986]
+  ok    Cub turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    Cub: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.2 mm
+  ok    Chinook as built: the knees mirror (within 1.5 cm) - knee 0.7 cm, feet 1.0 cm; L [0.2015,0.1145,0.3686] R [-0.2066,0.1133,0.3647]
+  ok    Chinook as built: the hips mirror (5 mm) - 2.5 mm
+  ok    Chinook turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1818,0.0301,0.4028] R [-0.1814,0.0289,0.4005]
+  ok    Chinook turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    Chinook: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.1 mm
+  ok    solveGripJob turns its pole offsets by the fig's own quaternion (no world-axis pole offsets)
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+=== CARDCORPUS ===
+GATE CARDCORPUS - 134 frozen plane files, format v10
+  ok     every listed file is there with its bytes, every .card is listed, nothing of master’s manifest is gone
+  ok     a frozen file of every format version 5..10 (absent by record: v6; unversioned/flat files: 2)
+  ok     every file opens through the game’s file door (cardRead)
+  ok     the door changes no value of a real file (the cleaner is for hostile files)
+  ok     every file builds (genNormaliseSpec + buildGen) without a throw
+  ok     every built mass is a finite positive number
+  ok     every file has a pinned fingerprint
+  ok     every file keeps its fingerprint (version landed, planes, engines, gear, material, span, area, the migrated rows, unknown parts)
+  info   slowest file through door + build: 474 ms
+  chain  v10 birdman.card: loads, v10, 386 kg (6.5 s)
+  chain  v7 build_v7_twin_2026-09-04.card: loads, v10, 403 kg (5.5 s)
+  chain  v8 composite_jodel_2026-10-07.card: loads, v10, 490 kg (10.8 s)
+  chain  v5 build_v5_2026-08-30.card: loads, v10, 758 kg (9.3 s)
+  chain  vnull build_v8_drawn-tail_2026-09-08.card: loads, v10, 513 kg (8.3 s)
+  chain  v9 build_v9_stock_2026-09-15.card: loads, v10, 513 kg (7.9 s)
+  ok     the page’s own load chain (_load_build.js) opens one file of each stated version (6)
+  selftest the v5 -> v6 migrator removed (2 v5 files): red (ok)
+  selftest a listed file deleted: red (ok)
+  selftest a byte changed: red (ok)
+  selftest an unlisted file: red (ok)
+  selftest an entry master lists, dropped here: red (ok)
+GATE CARDCORPUS: PASS
+=== HOUSE ===
+signs: 12 on posts, 262 stands / spots; the nearest s74/i1 18.0 m from w20 apron:46:15
+GATE HOUSE: PASS
+=== ROCKS ===
+ok   the tree pack has its rocks (rocks, coast_land_rocks_02, coast_land_rocks_03, coast_land_rocks_04, coast_rocks_05, sand_rocks_small_01, coast_rocks_03)  (19 subjects)
+1 THE RECORD
+  ok   a record of placed rocks has no issue  ()
+  ok   a rock without sink or lean composes as before (sink 0, no tilt key)  ({"x":10,"z":5,"key":"coast_rocks_05|coast_rocks_05","size":1.2,"yaw":0.5,"sink":0,"h":12,"id":"o1","placed":true,"y":2.1})
+  ok   its sink reaches the composed record  (0.25)
+  ok   its lean reaches the composed record  ([0.2,-0.1])
+  ok   a tree record is untouched
+  ok   issues() refuses a wild lean and a negative sink  (tree o2: sink is 0 to 3 (x its size) / tree o3: tilt is [rx, rz] in radians, each within 0.6)
+  ok   the save round-trips every rock byte for byte (envelope -> unwrap)
+2 THE SCATTER
+  ok   PG.rockScatter exists
+  ok   twelve records, the same twice (seeded by the rock's id)
+  ok   every one within 10 m, the base's rock, 0.6-1.3 x its size  (farthest 9.61 m)
+  ok   a mixed scatter draws its pool's rocks  (7 kinds)
+  ok   the scattered record has no issue  ()
+3 THE DRAW
+  ok   PG.treeCellsOf exists (render_premises treeCells' grouping)
+  ok   25 boulders + a slab in one 64 m cell: ONE list a kind (one InstancedMesh a rung part each)  (1 cell(s), 2 kind(s))
+  ok   the leaning ones carry their lean into the instance list
+  ok   the page's cells ARE that grouping, the lean turned after the yaw
+4 THE HIT
+  ok   TREE_HITS.lyingTilt exists
+  ok   unleant: lying's chain to the bit
+  ok   leaning 0.3 rad: the same chain, its top lifted 0.89 m
+  ok   the chain holds the rock's middle, not the air over it nor the ground beside it  (footprint 6.01 m, top 1.78 m)
+  ok   without the rock the aeroplane taxies past its spot  (CG reaches x -60.0)
+  ok   with the rock it is stopped by it (or breaks on it): the solver meets a placed rock  (CG reaches x -43.1, 5 members broken, 25448 yielded)
+5 THE EDITOR
+  ok   the OBJECTS section has a rock tool, its keys (treeList('rock')) and its palette select
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== TUTORWALK ===
+ok   0 the run ended well  (8 beats)
+  ok   1 the eight beats, in order  (T0,T1,T2,T3,T4,T5,T6,T7)
+  ok   1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | open,checkpoint)
+  ok   1 the end is the checkpoint: 17 July, 12 000, the one seed  ({"day":{"date":"2026-07-17","utc":57600},"wallet":12000,"seed":"jolene"})
+  ok   1 ...the same state as "New career, no tutorial"
+  ok   1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([["Rufus"],["field.02"],1])
+  ok   2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+  ok   2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},{"safe":"warn","comm":"warn","commFail":[]}])
+  ok   2 the upgraded Cub is signed before the job: both certificates  ({"safe":true,"comm":true,"why":""})
+  ok   3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:ok | T7_floats:ok)
+  ok   3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+  ok   4 the tutorial is played with the story pack in use and adopted at the career's birth (the page since the switch-over)  ([{"id":"story","n":91,"held":0},["HOME: starts without metal, wood","w1: starts without metal, wood"]])
+  ok   4 after the tutorial: the board is the pack's, nothing drawn, projects open  ({"n":34,"drawn":0,"projectsOpen":7})
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+=== RPM ===
+GATE RPM: PASS
+=== ENGTORQUE ===
+PASS INERT: propFx off publishes nothing and the hands-off roll runs straight - published 0.000 swing -0.000 deg
+PASS SHAFT: the static rpm within 3 % of the J-3 tied down (2150) - 2116 rpm
+PASS SHAFT: the static torque is P/omega_rated at the prop shaft - 201.3 vs 201.3 N.m
+PASS SHAFT: H = I . Omega, I from the blades (0.2-2 kg.m2) - I 0.683 H 151.4 vs 151.4
+PASS SIGN torque: the Lycoming hand - (bank on the gear, + = right wing down) - -0.4390
+PASS SIGN torque: the other hand mirrors it (25 %) - 0.4390 vs 0.4390
+PASS SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - 323.2410
+PASS SIGN swirl: the other hand mirrors it (25 %) - -323.2410 vs -323.2410
+PASS SIGN gyro: the Lycoming hand + (yaw after a nose-down pitch rate, + = left) - 0.0237
+PASS SIGN gyro: the other hand mirrors it (25 %) - -0.0237 vs -0.0237
+PASS SIGN pfactor: the Lycoming hand + (yaw at alpha 5.9 deg, + = left) - 0.0743
+PASS SIGN pfactor: the other hand mirrors it (25 %) - -0.0743 vs -0.0743
+PASS SIGN pfactor: flown at a positive angle of attack (> 3 deg) - 5.9
+PASS COUPLES: every pass, the forces on a node set sum to nothing and make exactly the moment (1e-9 per N.m) - net 8.82e-13 /m, miss 8.37e-16
+PASS TWIN: same-hand torques add (> 300 N.m), counter-rotating cancel (< 1 N.m) - 369.5 / 0.000 N.m
+PASS TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it - -0.826 / 0.000 deg
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+17/17 checks
+GATE ENGTORQUE: PASS
+
+──────── summary ────────
+CLOCK     PASS    11.8 s
+DRAG      PASS    22.0 s
+FRAMES    PASS     9.3 s
+QSCUT     PASS    11.5 s
+ENGMESH   PASS    32.8 s
+CREWSYM   PASS    26.8 s
+CARDCORPUS PASS    69.5 s
+HOUSE     PASS    33.4 s
+ROCKS     PASS    18.6 s
+TUTORWALK PASS    36.6 s
+RPM       PASS    10.6 s
+ENGTORQUE PASS    60.8 s
+total            343.7 s
+wall             176.3 s  (jobs 2)
+
+BATTERY: PASS

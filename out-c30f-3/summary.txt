@@ -70,3 +70,32 @@ PETRELTRIM PASS    83.3 s
 FLOATSCLASSIC-WATER FAIL   240.0 s
 LOAD      PASS   495.5 s
 == line 12 start 16:05:56: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,ENGTORQUE,TUTORWALK,ENGMESH,HOUSE,CREWSYM,DRAG,ROCKS,QSCUT,CLOCK,RPM,FRAMES
+   line 12 exit 0 16:08:52
+GATE CLOCK: PASS
+GATE DRAG: PASS
+GATE FRAMES: PASS
+GATE QSCUT - quickshot --cut side draws the Cub's pilot, seats, controls and dash whole
+GATE QSCUT: PASS
+GATE ENGMESH: PASS
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+GATE CREWSYM: PASS
+GATE CARDCORPUS - 134 frozen plane files, format v10
+GATE CARDCORPUS: PASS
+GATE HOUSE: PASS
+GATE ROCKS: PASS
+GATE TUTORWALK: PASS
+GATE RPM: PASS
+GATE ENGTORQUE: PASS
+CLOCK     PASS    11.8 s
+DRAG      PASS    22.0 s
+FRAMES    PASS     9.3 s
+QSCUT     PASS    11.5 s
+ENGMESH   PASS    32.8 s
+CREWSYM   PASS    26.8 s
+CARDCORPUS PASS    69.5 s
+HOUSE     PASS    33.4 s
+ROCKS     PASS    18.6 s
+TUTORWALK PASS    36.6 s
+RPM       PASS    10.6 s
+ENGTORQUE PASS    60.8 s
+== line 13 start 16:08:52: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATER,TREE,AERO,PHONEBENCH,ROADLOD,ATMO,DRIVETRAFFIC,DEFAULT,MISSIONLIVE,SCENERY,NODUMMY,LIGHTKEY
