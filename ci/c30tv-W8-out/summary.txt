@@ -28,3 +28,8 @@ DMGGEAR   FAIL  1233.1 s
 GATE CLOUD: PASS
 CLOUD     PASS  1134.6 s
 == W8: PAUSED after line 6 at 02:51:32 for A0's stepcost-5 (Pilot, BRUTUS-5 row 6b); resumes with START=7 in this tree
+== line 7 start 04:29:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE
+   line 7 exit 0 04:38:34
+GATE SIMDIVERGE: PASS
+SIMDIVERGE PASS   527.8 s
+== line 8 start 04:38:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
