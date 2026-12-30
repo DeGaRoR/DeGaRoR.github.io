@@ -2,3 +2,6 @@ final-V-WN HEAD ae4a7c9b3d748c7bbefe82a5d395853a1fdad874 start 2026-12-30T16:15:
 == line 1 start 16:15:17: node --check src/viewer/trees.js && node --check src/viewer/render_world.js && node --check tools/_cover_check.js && node --check src/viewer/cover_ring.js && echo "CHECK ok trees.js render_world.js _c
    line 1 exit 0 16:15:27 wall 10 s, peak RSS one process 26 MB, all processes 26 MB (ps every 10 s)
 CHECK ok trees.js render_world.js _cover_check.js cover_ring.js
+== line 2 start 16:15:29: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # never committed
+   line 2 exit 0 16:15:39 wall 10 s, peak RSS one process 0 MB, all processes 0 MB (ps every 10 s)
+BUILD exit 0
