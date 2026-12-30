@@ -103,6 +103,7 @@
   // is THE TREES (tree + dead) as every caller before the biomes expects; treeList(kind) one
   // kind; treeList('all') everything with geometry.
   const isTree = c => !c.kind || c.kind === 'tree' || c.kind === 'dead';
+  const treeTop = c => { let n = 0, t = 0; for (const s of c.subjects || []) { const h = s.bb ? s.bb[4] : (s.h || 0); if (h > 0) { n++; t += h; } } return n ? t / n : 0; };   // (TREELIGHT: 0 = no foot)
   function treeList(kind) {
     if (!PACK) return [];
     const out = [];
@@ -643,6 +644,15 @@
   // uniform, the same programs (cache keys 'fade' / 'fade-leaf' / 'fade-rockcut'), no texture, no buffer: position.y is there.
   const U_ROOT_OFF = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4(0, 0.4, 1, 0) : { x: 0, y: 0.4, z: 1, w: 0 } };
   const ROOT_FS = 'diffuseColor.rgb *= min(vRoot, 1.0);';
+  // TREELIGHT (the user 30 Dec 15:16: "simply apply a dark gradient to the trees like we do with the grass, and this would emulate mutual
+  // shadow quite reasonably"): THE TREES' FOOT on the 3D rungs, the far cards' own law (render_world uIRoot): the albedo x (1 - x (1 -
+  // smoothstep(0, y, h))), h the point's height over its collection's mean top (the model's own units, before the instance's scale - a
+  // tree material is its collection's, trees.js treeBuild). ONE pair for both: render_world's uIRoot IS this object, so TREE_LOD.imp({ root,
+  // rootH }) moves the cards and the 3D trees at once. A material with no top (uTTop 0: every plant but the trees; ?treelight=old: the
+  // trees too) takes 1.0 exactly - today's picture to the bit. One varying, the same programs
+  let TREELIGHT_OLD = false; try { TREELIGHT_OLD = /[?&]treelight=old(?:&|$)/.test(location.search || ''); } catch (e) {}
+  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector2) ? new THREE.Vector2(0.6, 0.75) : { x: 0.6, y: 0.75 } }, U_TTOP_OFF = { value: 0 };
+  const TROOT_VS = 'vTH = uTTop > 0.0 ? position.y / uTTop : 1e4;', TROOT_FS = 'diffuseColor.rgb *= 1.0 - uTRoot.x * (1.0 - smoothstep(0.0, uTRoot.y, vTH));';
   // WS-064 THE ROOT'S FLOOR (the user 30 Nov ~11:05: "If it's too dark, then don't darken it anymore ... it could very well be the dead
   // grass ... or maybe a very dark green grass already. But really there's a point it shouldn't cross, and I think that should be the key.
   // Pay attention not to implement something heavy"): after the tuft's own colour (color_fragment), the root may darken a fragment's
@@ -849,10 +859,12 @@
       sh.uniforms.uCut = mat.userData.uCut; sh.uniforms.uSharp = U_SHARP; sh.uniforms.uSoft = U_SOFT; sh.uniforms.uCrownN = mat.userData.uCrownN || U_CROWN;   // (a bush's own, cover_ring.js: round by day too)
       sh.uniforms.uFlat = mat.userData.uFlat; sh.uniforms.uFlatMean = mat.userData.uFlatMean;
       sh.uniforms.uWind = windOf(mat);
-      { let vs = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAoV = aoV;');
+      sh.uniforms.uTRoot = U_TROOT; sh.uniforms.uTTop = mat.userData.uTTop || U_TTOP_OFF;   // (TREELIGHT: the trees' foot)
+      { let vs = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAoV = aoV;\n' + TROOT_VS);
         vs = swayOnce(vs);   // a tree sways on its foot's phase (the one law; it was gl_InstanceID's, which a rebuilt block re-sorts)
         vs = declOnce(vs, SWAY_DECL);
         vs = declOnce(vs, 'varying float vAoV;');
+        vs = declOnce(vs, 'uniform float uTTop; varying float vTH;');
         if (isLeaf) { vs = declOnce(vs, 'uniform float uCrownN;'); vs = vs.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + CROWN_VS).replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\n' + CROWN_V); vs = declOnce(vs, 'varying vec3 vCrownV;'); }
         sh.vertexShader = declOnce(vs, 'attribute float aoV;'); }
       if (mat.userData.fade) fadeInject(sh, mat.userData.fadeSet, mat);
@@ -865,10 +877,10 @@
       // chunk that reads it, is the material's own choice.
       sh.fragmentShader = '#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_PCF\n#endif\n' +
         'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb, uGround, uGSpec, uGBack, uGDay;\nuniform vec4 uGTone;\n' +
-        'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nuniform vec3 uBark;\nvarying float vAoV;\n' + (isLeaf ? 'varying vec3 vCrownV;\n' : '') +
+        'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nuniform vec3 uBark;\nvarying float vAoV;\nuniform vec2 uTRoot;\nvarying float vTH;\n' + (isLeaf ? 'varying vec3 vCrownV;\n' : '') +
         sh.fragmentShader
           .replace('#include <map_fragment>',
-            '#include <map_fragment>\n' + TINT_LIVE + (isLeaf ? '\n' + EDGE_GLSL : ''))
+            '#include <map_fragment>\n' + TINT_LIVE + '\n' + TROOT_FS + (isLeaf ? '\n' + EDGE_GLSL : ''))
           .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (isLeaf ? CROWN_FS + '\n' + GROUND_FS : ''))
           .replace('#include <lights_fragment_end>',
             '#include <lights_fragment_end>\n' + LEAF_GLSL)
@@ -907,6 +919,7 @@
     swayGlsl: SWAY_DECL,   // the one sway law (LOOK-1, 2 Dec): the impostor cards call treeSway with the same foot and height
     swayMark: SWAY_MARK,
     grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK, grassSSSK: U_GSSSK, grassTone: U_GTONE, grassFoot: U_GFOOT, grassDay: U_GDAYK, grassDayW: dayWeight, plant: PLANT, noSpec: NOSPEC,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
+    treeRoot: U_TROOT, treeLightOld: TREELIGHT_OLD,   // TREELIGHT: the trees' foot, the cards' uIRoot (render_world) the same object
     rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
     // the ring's fade (G454.13): the hook and the four dials, shared by every faded material
     wideMat: (THREE, base, n) => { const U = base.userData, url = ((typeof FLYDIY_ASSET_BASE !== 'undefined') ? FLYDIY_ASSET_BASE : '') + 'media/tex/trees/' + (GRASS_WIDE[n] || GRASS_WIDE[3]);
@@ -1018,7 +1031,8 @@
         transparent: false, roughness: 1, metalness: 0,
       };
       let mat = MATLIB.shared(THREE, cutout ? 'cut' : 'std', params, scope, 'forest / tree library / leaves and bark');
-      if (!mat.userData.uLeaf) { hookLeaf(mat, !!cutout, T, cut, found.col.kind || 'tree'); mat.name = d.mat; }
+      if (!mat.userData.uLeaf) { if (!TREELIGHT_OLD && isTree(found.col)) mat.userData.uTTop = { value: treeTop(found.col) };   // (TREELIGHT: the collection's mean top)
+        hookLeaf(mat, !!cutout, T, cut, found.col.kind || 'tree'); mat.name = d.mat; }
       parts.push({ geo: g, mat: mat, cutout: !!cutout });
     }
     if (isTree(found.col)) parts.rung = rung;   // IMP-SHARE: the record these parts were made from (a dead tree's stand and snag are its rungs)
