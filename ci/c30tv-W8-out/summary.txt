@@ -24,3 +24,7 @@ BOOTLIFT  PASS  2043.2 s
 GATE DMGGEAR: FAIL
 DMGGEAR   FAIL  1233.1 s
 == line 6 start 02:32:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+   line 6 exit (not read: W8 held run.sh at this line's end for A0's stepcost-5, then ended it; the rows below are the log's own) 02:51:32
+GATE CLOUD: PASS
+CLOUD     PASS  1134.6 s
+== W8: PAUSED after line 6 at 02:51:32 for A0's stepcost-5 (Pilot, BRUTUS-5 row 6b); resumes with START=7 in this tree

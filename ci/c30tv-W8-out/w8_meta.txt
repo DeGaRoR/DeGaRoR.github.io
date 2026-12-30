@@ -4,3 +4,4 @@ cmd (repo root, a fresh shell): bash ci/c30tv/run.sh 8 "$PWD/out-c30tv-8"; the l
 W8 screen: no gate of the list is on ci/c30tv/box_c30tv.txt; no gate file names a browser launcher (UILAYER only reads plane_shot.js as text); a watcher logs any Chrome process seen during the run in chrome_watch.txt
 W8 PAUSED after line 4 (BOOTLIFT) at 2026-12-30T00:38:31Z for A0's mirw-W8; resume: START=5 bash ci/c30tv/run.sh 8 <same OUT>
 W8 RESUMED 2026-12-30T02:12:01Z: START=5 bash ci/c30tv/run.sh 8 "$PWD/out-c30tv-8" (same tree, same OUT)
+W8 PAUSED after line 6 (CLOUD) at 2026-12-30T02:51:32Z for A0's stepcost-5; resume: START=7 bash ci/c30tv/run.sh 8 <same OUT>
