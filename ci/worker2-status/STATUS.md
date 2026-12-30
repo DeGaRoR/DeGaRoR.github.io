@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 01:13Z
+# WORKER-2 status, 2026-12-30 01:22Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1333,6 +1333,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 00:43 c30tv-W2 PAUSED after line 4 (lines 1-4 done: build 0, WAKELOCK PASS, DESTTO PASS); line 5 (GLARESEAT) stopped 1 s in, reruns whole at START=5. piececeil-1 STARTED 00:43 in /workspace/pc
 - 00:59 A0: piececeil-1 WITHDRAWN by its owner: stopping at line 7's start (line 6 GROUNDCEIL finishes); so far CHECK ok, build 0, COMMITHYGIENE PASS, PIECECEIL FAIL (2c near, 2b far, 2c far); then c30tv-W2 resumes at START=5
 - 01:13 STOPPED piececeil-1 (withdrawn): lines 1-6 run - CHECK ok, build 0, COMMITHYGIENE PASS, PIECECEIL FAIL, GROUNDCEIL PASS; stopped at line 7's start (DMGFALL, killed at once); lines 7-14 not run; worktree removed. c30tv-W2 RESUMED at START=5 (GLARESEAT) 01:13
+- 01:22 A0 asked: can W2 run Chrome page gates? YES, pushed on claude/ci-results-w2-chrome (ANSWER.txt, b49b9c6ec): headless Chromium; FRAMECOST gave real verdicts here; software GPU. So covr-W1 (191bebc9a, FRAMECOST alone) runs after c30tv's line 5 (GLARESEAT), then c30tv resumes at line 6
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
