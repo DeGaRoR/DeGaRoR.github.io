@@ -10,3 +10,11 @@ GATE TOW: PASS
 GATE TOW: PASS
 TOW       FAIL   317.2 s  [3 shards]
 == line 4 start 13:45:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TESTFIELD
+   line 4 exit 0 13:47:22
+GATE TESTFIELD: PASS
+TESTFIELD PASS   104.9 s
+== line 5 start 13:47:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SHEETWORKER
+   line 5 exit 0 13:47:43
+GATE SHEETWORKER: PASS
+SHEETWORKER PASS    20.9 s
+== line 6 start 13:47:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCUFF
