@@ -13,11 +13,13 @@
 //   sliced  the default: geoWait(true, 1e-6) before every step - the slice always spent, every guard yields: the MOST
 //           steps a slice can ask for
 // each run to its end (premises.geoPending() false), the ground sunk under it (WORLD.refreshGround), every step timed.
-// CHECKS: both children had the town owed and built it; the sliced child's clock asked (townSlice().yields > 0) and its
+// CHECKS: both children had the town owed and built it, with no page error but the no-GL bake verdicts ("impostor bake: X
+// sheet EMPTY" - the node page has no GL, every sheet reads back empty) and the SAME list of those in both; the sliced child's clock asked (townSlice().yields > 0) and its
 // ribbons yielded ('roads: its ribbon'); every patch, road, apron, rail, pole and far-terrain mesh hashes the same in both
 // (bytes, order-free); and THE LONGEST STEP: the sliced child's longest road step and longest patch step are at most half
 // today's (node ms, the two children on one machine one after the other). The control is live: ?townslice=0 on the sliced
-// side (TOWNSLICE_CONTROL=1) gives today's steps - the longest-step checks go red.
+// side (TOWNSLICE_CONTROL=1) gives today's steps - the longest-step checks go red; a page error that is no bake verdict
+// raised on the sliced side (TOWNSLICE_CONTROL=err) - row 1 goes red.
 // REPORT (node ms, never ratcheted): each child's steps, sum, longest, the ten longest with their labels - what is left.
 //   node tools/_townslice_check.js                       the two children, the verdict (~5 min)
 //   node tools/_townslice_check.js --child today|sliced <out.json>
@@ -38,13 +40,16 @@ async function child(side, out) {
   const hooks = { afterScript(n, P) { const W = P.win;
     if (!W.__tslHost && !W.FLYDIY_WORLD_BUDGET) { W.__tslHost = true; W.FLYDIY_WORLD_BUDGET = { left: () => 1e9 }; }
     if (typeof W.GPU_ONLY_GEO === 'function' && !W.GPU_ONLY_GEO.__keep) { W.GPU_ONLY_GEO = function () {}; W.GPU_ONLY_GEO.__keep = true; } } };   // the arrays kept for the digest
-  const control = side === 'sliced' && !!process.env.TOWNSLICE_CONTROL;
-  const query = 'town=1' + (side === 'today' || control ? '&townslice=0' : '');
+  // the controls (the sliced side only): TOWNSLICE_CONTROL=1 - ?townslice=0 (today's steps: the longest-step checks go red);
+  // TOWNSLICE_CONTROL=err - a page error that is no bake verdict, raised after the boot (row 1 goes red)
+  const CTL = side === 'sliced' ? (process.env.TOWNSLICE_CONTROL || '') : '', control = CTL === 'err' ? 'err' : !!CTL;
+  const query = 'town=1' + (side === 'today' || control === true ? '&townslice=0' : '');
   const P = await openPage({ quiet: true, hooks, query, workers: /house_worker\.js/, idb: fs.mkdtempSync(path.join(os.tmpdir(), 'tsl-idb-')), workerWaitMs: 900000 });
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 3600000);
   try { delete W.FLYDIY_WORLD_BUDGET; } catch (e) { W.FLYDIY_WORLD_BUDGET = null; }   // (the host gone, as app.js's end())
   await P.frames(2);
+  if (control === 'err') P.errors.push('TOWNSLICE control: a page error that is not a bake verdict');
   const R = W.WORLD && W.WORLD.premises, res = { side, query, control };
   res.owed = !!(R && R.geoPending && R.geoPending());
   if (!res.owed) { res.why = !R ? 'no premises renderer' : !R.geoPending ? 'no geoPending' : 'the town was not owed at the garage (?town=1 did not defer it)';
@@ -79,13 +84,16 @@ async function child(side, out) {
     e.parts.push(h.digest('hex').slice(0, 16)); });
   for (const k of Object.keys(census)) { const e = census[k]; e.digest = sha(e.parts.sort().join(',')); delete e.parts; e.tris = Math.round(e.tris); }
   res.census = census; res.steps = steps;
-  res.errors = (P.errors || []).slice(0, 6).map(String);
+  res.errors = (P.errors || []).map(String);   // (all of them: row 1 compares the two children's bake verdicts, every other error red)
   res.warns = (P.logs || []).filter(l => /premises: the town|town geometry|Cannot read|TypeError/i.test(String(l))).slice(0, 6).map(String);
   fs.writeFileSync(out, JSON.stringify(res));
   process.exit(0);
 }
 
 // a step's family by the label that opened it ('x: the y' - a setup, a swap, the far merges: the rest, reported, never checked)
+// THE NODE PAGE HAS NO GL: every impostor sheet it bakes reads back empty (render_world's verdict, console.error). Those are
+// not ignored - both children must raise the SAME list (names, verdicts, count, printed) - and any other page error is red
+const IMPV = /^impostor bake: (.+) sheet (EMPTY|BLACK) \(drawn [0-9.]+ %, mean byte [0-9.]+\)( - retry [0-9]+)?$/;
 const fam = l => /: the /.test(l) ? 'other' : /^roads/.test(l) ? 'road' : /^patch/.test(l) ? 'patch' : /^(paved|pavement)/.test(l) ? 'pave' : 'other';
 function summary(S) {
   const st = S.steps || [], sum = st.reduce((a, s) => a + s[0], 0), top = st.slice().sort((a, b) => b[0] - a[0]);
@@ -105,15 +113,19 @@ function summary(S) {
     R[side] = JSON.parse(fs.readFileSync(f, 'utf8')); R[side].wallS = Math.round((Date.now() - t0) / 1000);
   }
   const A = R.today, B = R.sliced;
-  console.log('GATE TOWNSLICE - the town\'s late part (G2063) stepped as today (' + A.query + ') and in the most steps a slice can ask for (' + B.query + ')' + (B.control ? ' - THE CONTROL: the sliced side with ?townslice=0 (TOWNSLICE_CONTROL)' : '') + '; children ' + A.wallS + ' s / ' + B.wallS + ' s');
+  console.log('GATE TOWNSLICE - the town\'s late part (G2063) stepped as today (' + A.query + ') and in the most steps a slice can ask for (' + B.query + ')' + (B.control === 'err' ? ' - THE CONTROL: a page error raised on the sliced side (TOWNSLICE_CONTROL=err)' : B.control ? ' - THE CONTROL: the sliced side with ?townslice=0 (TOWNSLICE_CONTROL)' : '') + '; children ' + A.wallS + ' s / ' + B.wallS + ' s');
   // ---- 1. the town was owed and built, both sides
   for (const S of [A, B]) {
     if (!S.owed) { bad.push(S.side + ': ' + S.why); continue; }
     console.log('1. ' + S.side + ': the town owed at the garage, built in ' + S.steps.length + ' steps - ' + (S.done ? 'done' : 'NOT DONE') + ' (blocks ' + (S.townGeo ? S.townGeo.blocks : '-') + ', ground box ' + JSON.stringify(S.bb) + ')');
     if (!S.done) bad.push(S.side + ': the late part ended with the town still owed');
-    if (S.errors && S.errors.length) bad.push(S.side + ': page errors: ' + S.errors.slice(0, 3).join(' | ').slice(0, 400));
+    const other = (S.errors || []).filter(e => !IMPV.test(e));
+    if (other.length) bad.push(S.side + ': page errors (not a bake verdict): ' + other.slice(0, 3).join(' | ').slice(0, 400));
     if (S.warns && S.warns.length) bad.push(S.side + ': the page warned: ' + S.warns.slice(0, 3).join(' | ').slice(0, 400));
   }
+  { const imp = S => (S.errors || []).filter(e => IMPV.test(e)).sort(), ia = imp(A), ib = imp(B);
+    console.log('1. the no-GL bake verdicts: today ' + ia.length + ', sliced ' + ib.length + (ia.join('|') === ib.join('|') ? ' - the same list' : ' - DIFFER') + ' (' + [...new Set(ib.map(e => e.replace(/^impostor bake: /, '').replace(/ \(drawn.*$/, '')))].join(', ') + ')');
+    if (ia.join('|') !== ib.join('|')) bad.push('the two children raised different bake verdicts: ' + ia.length + ' / ' + ib.length); }
   if (bad.length) { for (const b of bad) console.log('  FAIL ' + b); console.log('GATE TOWNSLICE: FAIL'); process.exit(1); }
   const SA = summary(A), SB = summary(B);
   // ---- 2. the sliced side's clock asked, its ribbons yielded
