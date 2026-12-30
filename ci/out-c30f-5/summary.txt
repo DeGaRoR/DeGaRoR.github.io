@@ -102,3 +102,8 @@ APSMOOTH  PASS   735.0 s
 GATE DMGSETTLE: PASS
 DMGSETTLE PASS    81.0 s
 == line 22 start 18:15:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEBACK
+   line 22 exit 0 18:16:40
+GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+GATE POSEBACK: PASS
+POSEBACK  PASS    63.0 s
+== line 23 start 18:16:40: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GAUGECULL,HITBOX,DRAGPAUSE,STORESPOT,PLAN,RECDIVERGE,TAILSKIN,SKIS,FLOATKIT,DMGPOD,COVER,LODS
