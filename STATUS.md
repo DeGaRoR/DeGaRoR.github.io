@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T13:26:44Z (UTC)
+- updated: 2026-12-30T15:13:50Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: c30f-W6 (Brutus-5 full count; line 8 HELD)
-- last progress: 2026-12-30T13:26:44Z c30f-W6 starts: the list as committed; line 8 HELD (TAKEOFF CPU-time row), see HELD.txt
+- running: none: HOLDING
+- last progress: 2026-12-30T15:13:50Z c30f-W6 ended; holding
 
 ## Queue (in order)
 RUNNING: c30f-W6 (17e83898, the Brutus-5 full count, ~4 h; list as committed, line 8 HELD - TAKEOFF CPU-time row) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT).
