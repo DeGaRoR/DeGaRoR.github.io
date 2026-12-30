@@ -2,3 +2,5 @@ RUNNING evenpres3-WT on WORKER-4 since 18:58Z, alone
 CHECK src/viewer/app.js (where app.js sits), src/viewer/render_world.js | exit 0
 BUILD | exit 0 (log build.log; never committed)
 3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)
+COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | peak RSS 232 MiB summed tree / 187 MiB largest process | wall 14.1 s | 19:01:11-19:01:25Z
+COMMITHYGIENE PASS    13.8 s
