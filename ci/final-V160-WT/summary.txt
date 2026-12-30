@@ -2,3 +2,5 @@ RUNNING final-V160-WT on WORKER-4 since 16:35Z, alone
 CHECK tools/_cover_check.js, src/viewer/cover_ring.js | exit 0
 BUILD | exit 0 (log build.log; never committed)
 3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)
+COVERBLOCKS | exit 0 | GATE COVERBLOCKS: PASS | peak RSS 4445 MiB summed tree / 4417 MiB largest process | wall 485.8 s | 16:36:05-16:44:10Z
+COVERBLOCKS PASS   485.6 s
