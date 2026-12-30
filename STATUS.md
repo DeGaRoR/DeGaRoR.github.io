@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-30T07:37:05Z (UTC)
+- state: RUNNING
+- updated: 2026-12-30T08:13:54Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 07:37Z: c30tv-W8 DONE @ 6794f75c3 (54 PASS / DMGGEAR FAIL / DERIVED 2/2 PASS); queue empty
-- queue: (empty: every job asked of W8 is done)
+- running job: - mrg2-WN RUNNING since 08:13Z (~20 min). Note: this container restarted at ~08:12Z with nothing running; nothing lost
+- last progress: 08:13Z: mrg2-WN STARTED 08:13Z
+- queue: 1. mrg2-WN (from * A0 REDS: the 14:00 candidate dry merge, needed by 10:15Z) [RUNNING since 08:13Z]: claude/ci/mrg2-1 7e92e6305, fresh tree, bash ci/mrg2/run.sh N (list ci/mrg2/mrg2-WN.txt exactly as committed: CHECK, BUILD, TERRAINMATCH, CONTACT, one at a time); out ci/mrg2-WN-out/ on claude/ci-results-mrg2-WN, pushed after every line (RUNNING @ 6d9332395)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
