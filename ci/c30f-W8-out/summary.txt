@@ -30,3 +30,8 @@ TAILWHEEL FAIL   904.2 s
 GATE GLIDE: PASS
 GLIDE     PASS   725.9 s
 == line 7 start 16:21:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
+   line 7 exit 0 16:29:41
+GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+GATE DMGHEAL: PASS
+DMGHEAL   PASS   519.0 s
+== line 8 start 16:29:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
