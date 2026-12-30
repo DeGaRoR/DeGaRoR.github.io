@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-30T00:42:41Z
+2026-12-30T00:42:44Z
 RUNNING: mirw2-W4 (A0 REDS, smoothness, cut-in) since 00:42Z
-QUEUE PLACES: 1 tv3def-W4 RUNNING since 23:59Z (A0 REDS, TV3 defaults, 7f1b2b9a8d, 19 lines; paused 00:01-00:11Z for evenpres-3, resumed at line 9) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 tv3def-W4 PAUSED between lines at 00:42Z (A0 REDS cut-in), line 14 PREMISES finishing / 2 mirw2-W4 (A0 REDS, f9118a2a41, MIRROWN, a few min) once line 14 ends, then tv3def-W4 resumes at line 15 / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
