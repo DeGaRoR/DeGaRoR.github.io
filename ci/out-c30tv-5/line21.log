@@ -1,0 +1,111 @@
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== NAV ===
+-- leg geometry --
+  ok     geom: a leg along +x has DTK 0
+  ok     geom: along-track and remaining add to the length
+  ok     geom: +z off a +x course is RIGHT of course (+xt)
+-- flight plan, sequencing by anticipation --
+  ok     plan: the corner is sequenced BEFORE the fix (turn anticipation)
+  ok     plan: the active waypoint moves on to the next
+  ok     plan: the new DTK is the next leg's (90 deg = +z)
+  ok     plan: the last waypoint is held and flagged arrived, never dropped
+-- direct-to and the readouts --
+  ok     readouts: 150 m right of course reads CDI -0.5 (fly left)
+  ok     readouts: BRG points at the waypoint
+  ok     readouts: DIS is the distance to the waypoint
+  ok     readouts: TRK and GS come from the velocity
+  ok     readouts: ETE = DIS / GS
+-- vnav --
+  ok     vnav: the VS that reaches the target at the fix
+-- units --
+  ok     units: 10 m/s = 19.44 kt
+  ok     units: 1 m/s = 196.85 fpm
+  ok     units: 100 m = 328.1 ft
+  ok     units: degrees wrap and difference
+GATE NAV: PASS
+=== HWCOV ===
+1 THE WATCHDOG: A {"liftAt":null,"atEnd":"landing","state":"gone","steps":30,"ready":true,"fail":null} | B {"liftAt":120000,"fail":"hard timeout"} | C {"liftAt":30000,"fail":"nothing landed for 30 s"} | D {"liftAt":600000,"fail":"hard timeout"}
+  ok   1A a chain landing a step every 6 s for 180 s is never lifted (all 30 steps ran; it lifts on its own landing frames)
+  ok   1B a step that stopped moving (keys still landing) is lifted on the hard timeout (120 s)
+  ok   1C nothing at all for 30 s: 'nothing landed for 30 s', as before
+  ok   1D a step whose count rises for ever is progress - lifted only at 5x the hard timeout (600 s)
+1 THE WATCHDOG (WS-525): E {"liftAt":null,"atEnd":"landing","state":"gone","held":4,"fail":null} | F {"liftAt":600000,"fail":"hard timeout"}
+  ok   1E four program links holding the page 52/48/45/34 s past the hard timeout are a busy page, not a hang: never lifted, four late ticks logged as held, the chain lands
+  ok   1F a program pending for ever with nothing else moving is still lifted at 5x the hard timeout (600 s)
+  a pick in a lifted chain: {"openFreeze":0,"underFreeze":0,"lifted":true,"up":true,"goneAt":54200,"ran":"first long later draws compile compile","holdRender":false,"running":true,"linked":true,"fail":1} | its step stuck: {"openFreeze":0,"underFreeze":0,"lifted":true,"up":true,"goneAt":58300,"ran":"first long later draws compile compile","holdRender":false,"running":true,"linked":true,"fail":1}
+  ok   1H WS-365: a graphics pick while a lifted chain still runs puts the settings screen up at once; its programs never link in a drawn frame
+  ok   1I ...the earlier chain's steps finish first, in order, then the pick's; the flight and the picture go on after
+  ok   1J ...a step that never ends is left behind after 15 s: the screen still lifts, the pick linked
+2 THE STEP-DOWN: {"table":{"retro4":"potato","potato6":"laptop","laptop3":null,"gamer14":"current","retro16":null,"fewFrames":null,"twice":null,"otherState":"laptop","explicit":null,"custom":null},"off":{"pages":"","localhost":"localhost (a rig or a dev server)","rig":"a rig (a driven or headless browser)","gfxq":"?gfx= chose the preset","off0":"?hwstep=0","forced":""},"explicit":{"welcomeSuggested":"","welcomePicked":"your pick on the welcome screen","own":"your pick in the menu"}}
+  ok   2a one rung down (retro -> potato, potato -> laptop, gamer -> current), never below laptop
+  ok   2b never over 15 fps, never on too few frames
+  ok   2c once per state (the ground again: no; the shed after the ground: yes)
+  ok   2d never an explicit choice, never a custom mix
+  ok   2e on on a player's page; off on localhost, a rig, ?gfx=, ?hwstep=0; ?hwstep=1 forces it
+  ok   2f explicit = the menu's pick (own) or a welcome pick other than its suggestion; the suggestion taken is not
+   loop {"preset":"potato","build":"potato","own":false,"hw":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-30T05:31:14.953Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"],"applied":"garage"},"hwclass":"{\"from\":\"retro\",\"to\":\"potato\",\"kind\":\"ground\",\"fps\":4,\"medMs\":250,\"gpuMs\":237.5,\"workMs\":30,\"gpu\":\"\",\"at\":\"2026-12-30T05:31:14.953Z\",\"t\":31000,\"reload\":[\"mipSkip\",\"townBoot\",\"parked\",\"forestK\",\"impTile\",\"aeroAtlas\",\"islandHalf\",\"islandColour\",\"patchTolPx\",\"cabinFar\",\"shedLamps\"],\"applied\":\"garage\"}","saved":"potato","events":1,"settles":["preset"],"state":{"on":true,"why":"","kind":"shed","stepped":["ground"],"last":{"from":"retro","to":"potato","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"gpu":"","at":"2026-12-30T05:31:14.953Z","t":31000,"reload":["mipSkip","townBoot","parked","forestK","impTile","aeroAtlas","islandHalf","islandColour","patchTolPx","cabinFar","shedLamps"],"applied":"garage"},"reading":{"verdict":"already stepped down once in the ground","frames":32,"fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"kind":"ground"},"ticks":33,"explicit":""},"after":"potato","pendingAfter":null}
+   flight {"preset":"retro","pending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-30T05:31:14.952Z"},"settles":[],"events":0,"pendingEvents":1,"savedPending":{"to":"potato","from":"retro","kind":"ground","fps":4,"medMs":250,"gpuMs":237.5,"workMs":30,"at":"2026-12-30T05:31:14.952Z"}}
+  ok   2g0 HW-FLIGHT (A0 14 Dec, the user's 1060 log): 4 fps on the ground IN FLIGHT opens no settings screen and keeps retro - the step is recorded (saved, one hwstep-pending event)
+  ok   2g ...and applied at the next garage: retro steps to potato there, saved, not marked as the player's pick, nothing left pending
+  ok   2h ...recorded (S.hw, flydiy.hwclass), logged (one hwstep event), under the settings screen
+  ok   2i ...and not again in the same state (still potato a minute on)
+  ok   2j a 30 fps frame, an explicit pick, the air, the self-test's hold: never a step
+  ok   2l the shed at 4 fps steps when idle, never while the player edits ({"idle":"potato","idleKind":"shed","editing":"retro"})
+  ok   2m one slow reading then a steady 30 fps: no step - the plateau needs two readings running (retro)
+  ok   2k localhost: no timer at all ({"preset":"retro","ticks":0})
+3 THE REVEAL: {"api":true,"events":1,"revealAt":1000,"second":2}
+  ok   3a reveal() marks it with no screen (one event, the header's revealAt); a second within 2 s is the same reveal
+  ok   3b a later roll-out is its own reveal
+  ok   3c app.js flRevealStart calls FLIGHT_REC.reveal (screen or none)
+  ok   3d analyze_log.js infers the reveal of a log that never marked one
+GATE HWCOV: PASS
+=== NAVAID ===
+DVOR-DME: 4392 tris at lod 0, 2224 at lod 1
+  DVOR-DME compact: 4316 tris at lod 0, 2176 at lod 1
+  hydro powerhouse: 1384 tris at lod 0, 1000 at lod 1
+  5 sites: hy_s_upper 0.0 m off its point
+  5 sites: hy_s_bayside 0.0 m off its point
+GATE NAVAID: PASS
+=== LIVERYTEXT ===
+72 checks
+GATE LIVERYTEXT: PASS
+=== HANGARVIEW ===
+PASS 1 THE FACES PAIR: the lookup's face and NDC are the capture camera's own (a turned shed)  [4000 directions, worst 5.88e-15, off-face 0]
+  PASS 2 THE DISTANCE: the resolve inverts three's reversed depth and the logarithmic buffer  [worst relative: reversed 2.22e-16, log 5.68e-16]
+  PASS 3a the boot captures after the warm draw and the stand's grass (under the screen)
+  PASS 3b the view's programs are linked before the reveal
+  PASS 3c a return's recapture is deferred, a face a shed frame
+  PASS 3d the capture keeps the craft's lights in the world (its meshes hidden)
+  PASS 3e hangar.js outdoorsShow: the outdoors' span off, the walls' polish stays; the live sky kept behind the view (HANGAR-VIEW C)
+  PASS 3f the build manifest carries hangar_view.js after hangar.js
+  PASS 3g the world hands its eased exposure (the capture is lit as the world shows it)
+  PASS 3h potato / laptop / retro at 768, none on a software renderer
+  PASS 3i the capture is drawn as the world frame is (the linear split: radiance, decoded in the room under the exposure ratio; else display-space)
+  PASS 3j the world is updated and drawn from the capture eye (hvC: the centre, or the doorway with ?hvc=door - the main camera there, put back after every face)
+  PASS 3k the shed frames never capture while the boot does (one set, six faces)
+  PASS 3l the capture target's mode is kept in the view (capLin), never on a target's userData (three r186 has none: the boot's first face threw)
+  PASS 3m the view is OFF by default, on only with ?hview=1 (HANGAR-OUTDOORS, 17 Nov: the user)
+  PASS 3n the room bakes the clouds' noise itself (the world's draw is its only other baker), and re-shoots its probe when done (GARAGE-CLOUDS)
+  PASS 3o no control byte in the view's sources, and ?hvc=door's test is a word boundary (HVC-DOOR: a backspace byte never matched)
+  PASS 3p the plot's ground pad goes with the room's outdoors while the world's view stands in (the Shed's brown band past the door)
+  PASS 3q a live-sky capture hides the world's sky dome too: the capture's sky stays transparent and the room's live clouds show through the door
+  PASS 4 NO READBACK in hangar_view.js (the distance reaches the mesh by a vertex fetch)
+  PASS 4b no control byte in the room's sources, and ?roompolish=0 / ?roomdirt=0 are word boundaries (HANGAR-BS: a backspace byte never matched)
+GATE HANGARVIEW: PASS
+=== WS156 ===
+WS156: 24 of 24 checks hold
+GATE WS156: PASS
+
+──────── summary ────────
+FLIGHTEVIDENCE PASS     0.1 s
+NAV       PASS     0.2 s
+HWCOV     PASS     0.1 s
+NAVAID    PASS     0.3 s
+LIVERYTEXT PASS     0.2 s
+HANGARVIEW PASS     0.1 s
+WS156     PASS     0.2 s
+total              1.2 s
+wall               0.6 s  (jobs 2)
+
+BATTERY: PASS

@@ -141,3 +141,47 @@ DRYHULL   PASS    14.4 s
 STORYPACK PASS    16.8 s  [1 row PARKED]
 HEADING   PASS    17.1 s
 == line 20 start 05:30:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SITE,PLANELISTS,MUDCOAT,SKIN,STRUT,PICADDR,GENPAIRS,WINGSPLIT,ENGINE,DEFAULT,BOOMBOX,PLAYER
+   line 20 exit 0 05:31:14
+GATE BOOMBOX: PASS
+GATE DEFAULT: PASS
+GATE SKIN: PASS
+GATE PLANELISTS - 124 rows: reproduction 15, story 3, original 21, wip 6, next 3, legacy 58, boatlab 8, archive 10
+GATE PLANELISTS: PASS
+GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen
+GATE PICADDR: PASS
+GATE WINGSPLIT: PASS
+GATE ENGINE: PASS
+GATE STRUT: PASS
+GATE SITE: PASS
+GATE MUDCOAT: PASS
+GATE PLAYER: PASS
+GATE GENPAIRS: PASS
+BOOMBOX   PASS     0.7 s
+DEFAULT   PASS     0.7 s
+SKIN      PASS     3.0 s
+PLANELISTS PASS     9.7 s
+PICADDR   PASS     1.9 s
+WINGSPLIT PASS     1.1 s
+ENGINE    PASS     0.7 s
+STRUT     PASS     3.3 s
+SITE      PASS     9.6 s
+MUDCOAT   PASS     5.0 s
+PLAYER    PASS     0.4 s
+GENPAIRS  PASS     1.4 s
+== line 21 start 05:31:14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAVAID,NAV,LIVERYTEXT,FLIGHTEVIDENCE,HWCOV,HANGARVIEW,WS156
+   line 21 exit 0 05:31:15
+GATE FLIGHTEVIDENCE: PASS
+GATE NAV: PASS
+GATE HWCOV: PASS
+GATE NAVAID: PASS
+GATE LIVERYTEXT: PASS
+GATE HANGARVIEW: PASS
+GATE WS156: PASS
+FLIGHTEVIDENCE PASS     0.1 s
+NAV       PASS     0.2 s
+HWCOV     PASS     0.1 s
+NAVAID    PASS     0.3 s
+LIVERYTEXT PASS     0.2 s
+HANGARVIEW PASS     0.1 s
+WS156     PASS     0.2 s
+== line 22 start 05:31:15: for n in 97 128 2 17 23; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
