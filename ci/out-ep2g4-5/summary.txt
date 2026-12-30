@@ -35,3 +35,16 @@ PACE PASS       1 PASS;
 PACECADENCE PASS       1 PASS;
 REDS EP2G4 W 5 DONE 03:14:27: PASS 3 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
 WORKER-5: no gate killed or without a GATE line: no lone rerun
+
+== WORKER-5 03:17:29: EVENPRES's FAIL rows start at column 0, so run.sh's grep misses them. Word for word from the line logs (whole logs pushed beside this file):
+line1.log:## check exit 0
+line4.log:GATE EVENPRES: PASS
+line4.log:## selftest exit 0
+line5.log:FAIL 1. switched on, work 20-38 ms: the hold ON, 1555 of 1671 pictures shown after exactly 3 refreshes, 70 sooner, 0 lost (time on the screen 74 / 1520 / 135 / 4, 327 split)
+line5.log:FAIL 2. work 10-30 ms: at most 2 refresh later than off, 0 of 0 pictures of 30 ms or more later (none of 30 ms or more at this load: the first clause alone)
+line5.log:GATE EVENPRES: FAIL (2)
+line5.log:## verdict exit 1
+line6.log:FAIL 1. switched on, work 20-38 ms: the hold ON, 1555 of 1671 pictures shown after exactly 3 refreshes, 70 sooner, 0 lost (time on the screen 74 / 1520 / 135 / 4, 327 split)
+line6.log:FAIL 2. work 10-30 ms: at most 2 refresh later than off, 0 of 0 pictures of 30 ms or more later (none of 30 ms or more at this load: the first clause alone)
+line6.log:GATE EVENPRES: FAIL (2)
+  COUNT by each gate's own GATE line: PASS 3 / FAIL 1 (EVENPRES: selftest PASS; the check and the gate FAIL (2)) / NO VERDICT 0. 9 lines as committed.
