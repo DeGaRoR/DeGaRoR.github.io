@@ -1,0 +1,1 @@
+job mrg-WT (* A0 REDS); ref 01b36729ec86e19cd501c5a9e047c1b806344937 (claude/ci/mrg-1); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/mrg/run.sh T "$PWD/out-mrg-T" (read first, node only); one lane; WORKER-7 start 2026-12-30T08:10:11Z
