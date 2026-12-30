@@ -37,3 +37,7 @@ GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.htm
 GATE DMGUPLOAD: PASS
 DMGUPLOAD PASS   904.2 s  [3 shards]
 == line 7 start 17:55:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGUNITS
+   line 7 exit 0 18:06:21
+GATE ENGUNITS: PASS
+ENGUNITS  PASS   680.1 s
+== line 8 start 18:06:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH
