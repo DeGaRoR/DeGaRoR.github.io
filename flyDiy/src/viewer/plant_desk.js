@@ -49,14 +49,25 @@
   const L = () => W.TREE_LEAF, T = () => W.TREE_LOD;
   const GROUPS = {
     grass: { label: 'GRASS', u: () => ({ spec: L().grassSpec, glow: L().grassSSSK, wrap: L().grassWrapK, ground: L().grassGround, tone: L().grassTone, foot: L().grassFoot, day: L().grassDay }) },
-    bushes: { label: 'BUSHES', u: () => { const P = L().plant.shrub; return { spec: P.spec, glow: P.sssK, wrap: P.wrapK, tone: P.tone }; } },
+    // WS-876 (the user 30 Dec 12:46: "the controls you gave me, but for all vegetation, including all bushes, flowers and ferns"): one group per kind,
+    // each with the dials its material has (trees.js VEG; the cards: brightness, saturation and hue - no shine, the user's own WS-127 took it off them; their light is the trees' wrap and glow)
+    reeds: { label: 'REEDS & FERNS', u: () => vegCov('reeds') },
+    redbush: { label: 'LOW RED BUSHES', u: () => vegCard('redbush') },
+    lowbush: { label: 'OTHER LOW BUSHES (vaccinium, elliottia, cassiope)', u: () => vegCard('lowbush') },
+    flowers: { label: 'FLOWERS', u: () => vegCard('flowers') },
+    bushes: { label: 'BIG BUSHES (birch, holly, raspberry, sapling)', u: () => { const P = L().plant.shrub; return { spec: P.spec, glow: P.sssK, wrap: P.wrapK, tone: P.tone }; } },
+    lawn: { label: 'LAWN (mown grass)', u: () => vegCov('lawn') },
     trees: { label: 'TREES (3D)', u: () => { const P = L().plant.tree; return { spec: P.spec, glow: P.sssK, wrap: P.wrapK, tone: P.tone }; } },
     distant: { label: 'DISTANT TREES', u: () => ({ spec: T().impSpec, glow: T().impWrapK, tone: T().impTone }) },
+    trunks: { label: 'TRUNKS (3D trees)', u: () => { const G = L().veg.trunks; return { spec: G.spec, tone: G.tone }; } },
   };
+  function vegCov(g) { const G = L().veg[g]; return { spec: G.spec, glow: G.sssK, wrap: G.wrapK, tone: G.tone }; }
+  function vegCard(g) { const G = L().veg[g]; return { bri: G.bri, sat: G.sat, hue: G.hue }; }
   // the sliders: [key, label, min, max, step]; 'glow' on the distant cards scales their wrap and glow together (one dial in their shader)
   const FIELDS = [['spec', 'shine', 0, 1, 0.01], ['glow', 'sun through leaves', 0, 1.5, 0.01], ['wrap', 'wrap (soft light)', 0, 1.5, 0.01],
     ['ground', 'ground light share', 0, 1, 0.01], ['foot', 'foot: ground colour + light', 0, 1, 0.01], ['footH', 'foot: up to (x height)', 0.05, 1, 0.01],
-    ['day', 'daylight match (high sun)', -0.3, 0.8, 0.01], ['bri', 'brightness', 0.3, 1.7, 0.01], ['warm', 'warmth', -1, 1, 0.01], ['sat', 'saturation', 0, 1.6, 0.01]];
+    ['day', 'daylight match (high sun)', -0.3, 0.8, 0.01], ['bri', 'brightness', 0.3, 1.7, 0.01], ['warm', 'warmth', -1, 1, 0.01], ['sat', 'saturation', 0, 1.6, 0.01],
+    ['hue', 'hue', -0.3, 0.3, 0.005]];   // (hue: the cards' kinds, WS-876)
   // THE GAME's values = the shaders' defaults (the user's look, 26 Dec 21:31: trees.js THE USER'S LOOK; GATE COVER 24 holds the two tables equal)
   const GAME = { grass: { spec: 0.05, glow: 1.05, wrap: 1.15, ground: 0.59, foot: 0, footH: 0.36, day: 0.8, bri: 1.09, warm: 0.51, sat: 1 }, bushes: { spec: 0.17, glow: 0.54, wrap: 1.22, bri: 1.37, warm: 0.59, sat: 0.85 },
     trees: { spec: 0, glow: 0.88, wrap: 1, bri: 1, warm: 0, sat: 1 }, distant: { spec: 0.21, glow: 1, bri: 1.08, warm: 0, sat: 1 } };
@@ -70,22 +81,37 @@
     'A little shine (0.1)': { grass: { spec: 0.1, glow: 0, wrap: 1, ground: 0 }, bushes: { spec: 0.1, glow: 0, wrap: 1 }, trees: { spec: 0.1, glow: 0, wrap: 1 }, distant: { spec: 0.1 } },
   };
   const clone = o => JSON.parse(JSON.stringify(o));
-  let mine = clone(GAME);
-  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) for (const g in GAME) Object.assign(mine[g], s[g] || {}); } catch (e) {}
+  let mine = clone(GAME), saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) for (const g in GAME) Object.assign(mine[g], saved[g] || {}); } catch (e) {}
+  // WS-876: the kinds' game values are what they read when the panel first sees them (trees.js VEG starts each at today's picture) - never a
+  // second copy of a number; 'The game' and the hold then return exactly that
+  const VEG_KEYS = { reeds: ['spec', 'glow', 'wrap', 'bri', 'warm', 'sat'], lawn: ['spec', 'glow', 'wrap', 'bri', 'warm', 'sat'], trunks: ['spec', 'bri', 'warm', 'sat'],
+    redbush: ['bri', 'sat', 'hue'], lowbush: ['bri', 'sat', 'hue'], flowers: ['bri', 'sat', 'hue'] };
+  let snapped = false;
+  function snap() {
+    if (snapped || !L() || !L().veg) return snapped;
+    for (const g in VEG_KEYS) { const u = GROUPS[g].u(), o = {};
+      for (const k of VEG_KEYS[g]) o[k] = k === 'bri' && u.tone ? u.tone.value.x : k === 'warm' ? u.tone.value.y : k === 'sat' && u.tone ? u.tone.value.z : u[k].value;
+      GAME[g] = o; mine[g] = Object.assign(clone(o), (saved && saved[g]) || {}); }
+    return (snapped = true);
+  }
   let holding = false;
-  const ready = () => !!(L() && L().plant && L().grassTone && L().grassFoot && T() && T().impTone);
+  const ready = () => !!(L() && L().plant && L().grassTone && L().grassFoot && T() && T().impTone && snap());
   function apply(vals) {
     if (!ready()) return false;
     for (const g in GROUPS) {
       const u = GROUPS[g].u(), v = vals[g];
-      if (u.spec) u.spec.value = v.spec;
-      if (u.glow) u.glow.value = v.glow;
+      if (!v) continue;
+      if (u.spec && v.spec !== undefined) u.spec.value = v.spec;
+      if (u.glow && v.glow !== undefined) u.glow.value = v.glow;
       if (u.wrap && v.wrap !== undefined) u.wrap.value = v.wrap;
       if (u.ground && v.ground !== undefined) u.ground.value = v.ground;
       if (u.tone) u.tone.value.set(v.bri, v.warm, v.sat, 0);
       if (u.foot && v.foot !== undefined) { u.foot.value.x = v.foot; u.foot.value.y = v.footH; }
       if (u.day && v.day !== undefined) u.day.value = v.day;
+      if (u.bri && v.bri !== undefined) u.bri.value = v.bri; if (u.sat && v.sat !== undefined) u.sat.value = v.sat; if (u.hue && v.hue !== undefined) u.hue.value = v.hue;   // (a card kind's own, WS-876)
     }
+    if (L().vegSync) L().vegSync();
     return true;
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {} };
@@ -229,8 +255,13 @@
     body.appendChild(el('div', {}, [hold]));
     body.appendChild(el('div', { className: 'lab', textContent: 'Starting points' }));
     const pr = el('div'); for (const n in PRESETS) pr.appendChild(B(n, () => api.set(PRESETS[n]))); body.appendChild(pr);
+    snap();
     for (const g in GROUPS) {
-      const h = el('h4', {}, [el('span', { textContent: GROUPS[g].label }), B('reset', () => api.reset(g))]); body.appendChild(h);
+      if (!GAME[g]) continue;
+      // WS-876: every group folded until its name is clicked (ten groups; the panel stays readable)
+      const sec = el('div'), nm = el('span', { textContent: '+ ' + GROUPS[g].label }); sec.style.display = 'none'; nm.style.cursor = 'pointer';
+      nm.onclick = () => { const open = sec.style.display === 'none'; sec.style.display = open ? '' : 'none'; nm.textContent = (open ? '– ' : '+ ') + GROUPS[g].label; };
+      const h = el('h4', {}, [nm, B('reset', () => api.reset(g))]); body.appendChild(h); body.appendChild(sec);
       const u = ready() ? GROUPS[g].u() : null;
       for (const [k, lab, mn, mx, st] of FIELDS) {
         if (!(k in GAME[g])) continue;
@@ -238,7 +269,7 @@
         r.oninput = () => { if (holding) setHold(false); mine[g][k] = +r.value; v.textContent = (+r.value).toFixed(2); apply(mine); save(); };
         r.ondblclick = () => api.reset(g, k);
         inputs[g + '.' + k] = [r, v];
-        body.appendChild(el('div', { className: 'row' }, [el('span', { textContent: lab }), r, v]));
+        sec.appendChild(el('div', { className: 'row' }, [el('span', { textContent: lab }), r, v]));
       }
       void u;
     }

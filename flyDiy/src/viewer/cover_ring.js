@@ -775,7 +775,8 @@ var COVER_RING = (() => {
       // DoubleSide card, which three flips to (0,-1,0) on the back face - half of every flower dark
       LEAF.fadeHook(m); const red = !!(c && c.name === 'alp_greyred'); m.userData.uRootFloor = red ? { value: PICK.red.floor } : PLANT_FLOOR;
       const lily = !!(c && shapedOf(c) && c.place.shape === 'float');   // VEG-LOOK: the water lilies' own light and colour
-      if (LEAF.flowerHook) LEAF.flowerHook(m, lily ? PICK.lily : red ? PICK.red : null);
+      const veg = lily ? null : red ? 'redbush' : c && shapedOf(c) ? 'lowbush' : 'flowers';   // WS-876: the plant desk's kind (the water lilies keep theirs)
+      if (LEAF.flowerHook) LEAF.flowerHook(m, lily ? PICK.lily : red ? PICK.red : null, veg);
       if (lily && m.userData.flowerU && !m.userData.flowerU.contrast()) (t.userData.onPic || (t.userData.onPic = [])).push(m.userData.flowerU.contrast);   // G2566: the flowers' colour (VEGETATION > the flowers' colour)
       {   // the cards' normals hold on both faces (see shapedCards; since 19 Dec the flowers' too): three's back-face flip undone, as a leaf's crown (trees.js uCrownN)
         const prev = m.onBeforeCompile;

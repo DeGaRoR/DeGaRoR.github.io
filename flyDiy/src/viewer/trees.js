@@ -415,7 +415,7 @@
   const FLOWER_OWN = [];   // (VEG-LOOK: a flower material with a pick of its own - the water lilies - and the red bushes - reads its own five, the flowers' dials under them)
   const flowerSync = () => { const K = KIND_MASTER.flower; U_FLOWER.uHue.value = K.hue; U_FLOWER.uSat.value = K.sat; U_FLOWER.uLight.value = K.light; flowerOwn(); };
   // (over what the flowers READ, not their master: flowerSync runs only when that master is moved, so the game's flowers are their pictures as they are)
-  const flowerOwn = () => { for (const o of FLOWER_OWN) { o.u.uHue.value = U_FLOWER.uHue.value + (o.p.hue || 0); o.u.uSat.value = U_FLOWER.uSat.value * (o.p.sat === undefined ? 1 : o.p.sat); o.u.uLight.value = U_FLOWER.uLight.value * o.p.light; } };
+  const flowerOwn = () => { for (const o of FLOWER_OWN) { const g = o.g; o.u.uHue.value = U_FLOWER.uHue.value + (o.p.hue || 0) + (g ? g.hue.value : 0); o.u.uSat.value = U_FLOWER.uSat.value * (o.p.sat === undefined ? 1 : o.p.sat) * (g ? g.sat.value : 1); o.u.uLight.value = U_FLOWER.uLight.value * o.p.light * (g ? g.bri.value : 1); } };   // (WS-876: x its kind's desk dials, 1 / + 0 = as before)
   // the kept texels' mean of a picture, linear luminance (a 64 px copy, alpha over a half); null while it is not there. Kept on the texture
   const pictureMean = map => { if (!map) return null; if (map.userData && map.userData.linMean) return map.userData.linMean;
     const im = map.image; if (!im || !im.width || typeof document === 'undefined') return null;
@@ -423,9 +423,10 @@
       const d = g.getImageData(0, 0, 64, 64).data, lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; let t = 0, n = 0;
       for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { t += 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]); n++; }
       if (!n) return null; (map.userData || (map.userData = {})).linMean = t / n; return t / n; } catch (e) { return null; } };
-  function flowerHook(mat, pick) {
-    let U = U_FLOWER;
-    if (pick) { const o = { p: pick, u: { uHue: { value: 0 }, uSat: { value: 1 }, uLight: { value: 1 }, uFlat: { value: 1 }, uFlatMean: { value: 0.5 } } }; U = mat.userData.flowerU = o.u; FLOWER_OWN.push(o);
+  function flowerHook(mat, pick, group) {
+    let U = U_FLOWER; const G = group ? VEG[group] : null;   // WS-876: a kind with desk dials of its own reads its own five too (a neutral pick: x 1, + 0)
+    const own = !!pick; if (!pick && G) pick = NEUTRAL_PICK;
+    if (pick) { const o = { p: pick, g: G, u: { uHue: { value: 0 }, uSat: { value: 1 }, uLight: { value: 1 }, uFlat: { value: 1 }, uFlatMean: { value: 0.5 } } }; U = o.u; if (own) mat.userData.flowerU = o.u; FLOWER_OWN.push(o);   // (flowerU: a pick of its own - the lilies, the red bushes - as before)
       o.u.contrast = () => { if (pick.flat === undefined) return true; const M = pictureMean(mat.map); if (M === null) return false; o.u.uFlatMean.value = M; o.u.uFlat.value = pick.flat; return true; }; o.u.contrast(); }   // (called again when its picture comes: cover_ring.js flowerMat)
     const prev = mat.onBeforeCompile;
     mat.onBeforeCompile = sh => { if (prev) prev(sh); for (const k of ['uHue', 'uSat', 'uLight', 'uFlat', 'uFlatMean']) sh.uniforms[k] = U[k];
@@ -798,6 +799,17 @@
   const dayWeight = () => { const t = performance.now(); if (t - dayAt > 250) { dayAt = t; let el = 0; try { el = window.DAY_CLOCK.day().sunEl; } catch (e) {}
     const x = Math.max(0, Math.min(1, (el - DAY_EL[0]) / (DAY_EL[1] - DAY_EL[0]))); dayW = x * x * (3 - 2 * x); } return dayW; };
   const U_GDAY = { get value() { return U_GDAYK.value !== 0 ? 1 + U_GDAYK.value * dayWeight() : 1; } };
+  // WS-876 THE DESK FOR ALL PLANTS (the user 30 Dec 12:46: "the controls you gave me, but for all vegetation, including all bushes, flowers and
+  // ferns"): a dial set of its own for each kind that so far read another's - the reeds and ferns and the lawn (the grass's shine, glow, wrap and
+  // tone), the low bushes, the red bushes and the flowers (their colour, so far the flowers' master), the trunks
+  // (none). Each STARTS AT WHAT ITS KIND READS TODAY - a copy of the shared number, or x 1 / + 0 over it - so untouched the picture is today's to
+  // the bit; the plant desk (?plantdesk=1) moves them. The ground share, the foot and the daylight match stay the grass's, for every grass
+  const vegCover = () => { const G = { spec: { value: U_GSPEC.value }, wrapK: { value: U_GWRAPK.value }, sssK: { value: U_GSSSK.value }, tone: { value: V4(U_GTONE.value.x, U_GTONE.value.y, U_GTONE.value.z, 0) } };
+    G.uWrap = { get value() { return U_WRAP.value * (G.wrapK.value >= 0 ? G.wrapK.value : 1 - U_GGROUND.value); } };   // (the grass's own law, U_WRAP_COVER / U_SSS_COVER)
+    G.uSSS = { get value() { return U_SSS.value * (G.sssK.value >= 0 ? G.sssK.value : G.wrapK.value >= 0 ? G.wrapK.value : 1 - U_GGROUND.value); } }; return G; };
+  const vegCard = () => ({ hue: { value: 0 }, sat: { value: 1 }, bri: { value: 1 } });   // (the cards' colour only: their light stays the trees' wrap and glow, GATE COVER 16e)
+  const VEG = { reeds: vegCover(), lawn: vegCover(), redbush: vegCard(), lowbush: vegCard(), flowers: vegCard(), trunks: { spec: { value: 1 }, tone: { value: V4(1, 0, 1, 0) } } };
+  const VEG_OF = { reed_marsh: 'reeds', grass_plates: 'lawn' }, NEUTRAL_PICK = { light: 1 };   // (the pack's collections: the fern is reed_marsh, the lawn's cards grass_plates)
   for (const k in PLANT) { const P = PLANT[k]; P.wrap = { get value() { return U_WRAP.value * P.wrapK.value; } }; P.sss = { get value() { return U_SSS.value * (P.sssK.value >= 0 ? P.sssK.value : P.wrapK.value); } }; }
   const GSPEC_FS = 'reflectedLight.directSpecular *= uGSpec; reflectedLight.indirectSpecular *= uGSpec;\n#if NUM_DIR_LIGHTS > 0\nif (uGBack > 0.0) { float _gb = max(0.0, dot(-geometryViewDir, normalize(directionalLights[0].direction))); reflectedLight.directDiffuse *= 1.0 - uGBack * _gb * _gb; }\n#endif\n' +
     '{ vec3 _tw = vec3(1.0 + 0.15 * uGTone.y, 1.0, 1.0 - 0.15 * uGTone.y) * (uGTone.x * uGDay); reflectedLight.directDiffuse *= _tw; reflectedLight.indirectDiffuse *= _tw;\n' +
@@ -840,8 +852,9 @@
       if (typeof ATMO !== 'undefined') ATMO.inject(sh);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
       { const cov = isLeaf && kind === 'cover';   // (GRASS-GROUND: a cover plant's own share of the ground's light)
         const PL = isLeaf && !cov ? PLANT[kind === 'shrub' ? 'shrub' : (kind || 'tree') === 'tree' ? 'tree' : ''] : null;   // (PLANT-SPEC)
-        sh.uniforms.uWrap = cov ? U_WRAP_COVER : PL ? PL.wrap : U_WRAP; sh.uniforms.uSSS = cov ? U_SSS_COVER : PL ? PL.sss : U_SSS; sh.uniforms.uGround = cov ? U_GGROUND : U_GZERO;
-        sh.uniforms.uGSpec = cov ? U_GSPEC : PL ? PL.spec : U_ONE; sh.uniforms.uGBack = cov ? U_GBACK : PL ? PL.back : U_GZERO; sh.uniforms.uGTone = cov ? U_GTONE : PL ? PL.tone : U_TONE1; sh.uniforms.uGDay = cov ? U_GDAY : U_ONE; }
+        const VG = cov ? VEG[mat.userData.veg] : null, TK = !isLeaf && (kind || 'tree') === 'tree' || !isLeaf && kind === 'dead' ? VEG.trunks : null;   // (WS-876: the reeds' and the lawn's own; the trunks')
+        sh.uniforms.uWrap = cov ? (VG ? VG.uWrap : U_WRAP_COVER) : PL ? PL.wrap : U_WRAP; sh.uniforms.uSSS = cov ? (VG ? VG.uSSS : U_SSS_COVER) : PL ? PL.sss : U_SSS; sh.uniforms.uGround = cov ? U_GGROUND : U_GZERO;
+        sh.uniforms.uGSpec = cov ? (VG ? VG.spec : U_GSPEC) : PL ? PL.spec : TK ? TK.spec : U_ONE; sh.uniforms.uGBack = cov ? U_GBACK : PL ? PL.back : U_GZERO; sh.uniforms.uGTone = cov ? (VG ? VG.tone : U_GTONE) : PL ? PL.tone : TK ? TK.tone : U_TONE1; sh.uniforms.uGDay = cov ? U_GDAY : U_ONE; }
       sh.uniforms.uSSSP = U_SSSP; sh.uniforms.uAoBake = U_AO; sh.uniforms.uBark = U_BARK;
       sh.uniforms.uBakeAlb = U_BAKEALB;
       sh.uniforms.uHue = mat.userData.uHue; sh.uniforms.uSat = mat.userData.uSat;
@@ -959,7 +972,7 @@
       for (const k of ['hue', 'sat', 'light']) if (o && o[k] !== undefined && isFinite(+o[k])) K[k] = +o[k];
       if (kind === 'flower') flowerSync();
       for (const m of HOOKED) if (m.userData.kind === kind) retint(m); return Object.assign({}, K); },
-    flowerHook,   // G2566: a flower material takes the flowers' kind master (cover_ring.js flowerMat)
+    flowerHook, veg: VEG, vegSync: () => flowerOwn(),   // (WS-876: the kinds' desk dials; vegSync after moving a card kind's)   // G2566: a flower material takes the flowers' kind master (cover_ring.js flowerMat)
     retint: mat => { if (mat && mat.userData && mat.userData.uLeaf) retint(mat); },
     sharp: v => { if (v !== undefined) U_SHARP.value = +v; return U_SHARP.value; },
     // LOOK-1: TREE_LEAF.soft({ from: 200, to: 800, leaf: 3, imp: 2 }) - the far edges' width (1, 1 = today)
@@ -1018,7 +1031,7 @@
         transparent: false, roughness: 1, metalness: 0,
       };
       let mat = MATLIB.shared(THREE, cutout ? 'cut' : 'std', params, scope, 'forest / tree library / leaves and bark');
-      if (!mat.userData.uLeaf) { hookLeaf(mat, !!cutout, T, cut, found.col.kind || 'tree'); mat.name = d.mat; }
+      if (!mat.userData.uLeaf) { if (VEG_OF[found.col.name]) mat.userData.veg = VEG_OF[found.col.name]; hookLeaf(mat, !!cutout, T, cut, found.col.kind || 'tree'); mat.name = d.mat; }   // (veg: WS-876's kind)
       parts.push({ geo: g, mat: mat, cutout: !!cutout });
     }
     if (isTree(found.col)) parts.rung = rung;   // IMP-SHARE: the record these parts were made from (a dead tree's stand and snag are its rungs)
