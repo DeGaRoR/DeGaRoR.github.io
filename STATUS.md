@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-30T08:08:31Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-30T08:26:44Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: mrg-WT HERE (needed by 10:00Z)
-- last progress: 08:08Z mrg-WT STARTED
-- queue: mrg-WT (A0 30 Dec, the 14:00 candidate dry merge; 01b36729ec; needed by 10:00Z): RUNNING HERE since 08:08Z
+- running job: nothing
+- last progress: 08:26Z mrg-WT DONE (needed by 10:00Z): all PASS; no stepcost work left to resume; FREE
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -236,6 +236,7 @@
 - stepcost-9 (* A0 REDS, Pilot WS-858; 3a609436fa; 04:11-05:06Z 30 Dec): DONE A PASS/PASS, B FAIL 3/3 (B2: no VPROFILE.stats in the old core); tracks SAME; out c75eb3760
 - stepcost-9b (* A0 REDS, Pilot WS-858; 67661632e9; 05:07-05:59Z 30 Dec): DONE A PASS/PASS, B FAIL 3/3 (B2 not measurable on the old core); tracks SAME; plan re-timed x9 medians A 8.88/8.27, B 6.07/8.45 ms; out 835787058
 - ig2-WT (* A0 REDS, World-rocks impguard-2; fa6aafe79a): CANCELLED by REDS before it started (read only, no worktree, no run, no results branch)
+- mrg-WT (* A0 REDS, A0 30 Dec 14:00 candidate dry merge; 01b36729ec; 08:10-08:26Z 30 Dec): DONE all PASS (REDS MRG W T DONE 08:26:18: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)); out 94fe110f2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
