@@ -44,3 +44,7 @@ IMPHOLD   PASS     0.1 s
    line 11 exit 0 12:08:08
 GATE ATMO: PASS
 ATMO      PASS     1.2 s
+== line 12 start 12:08:10: node tools/run_gates.js --no-build --jobs=1 --verbose --only=CLOUD
+   line 12 exit 0 12:24:26
+GATE CLOUD: PASS
+CLOUD     PASS   976.4 s
