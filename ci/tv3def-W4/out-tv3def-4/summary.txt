@@ -26,3 +26,7 @@ WORLDRENDER PASS     8.4 s
 GATE CABINFAR: PASS
 CABINFAR  PASS   664.4 s
 == line 9 start 00:11:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+   line 9 exit 0 00:26:35
+GATE CLOUD: PASS
+CLOUD     PASS   918.4 s
+== line 10 start 00:26:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
