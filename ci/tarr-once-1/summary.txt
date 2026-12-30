@@ -6,3 +6,4 @@ COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | wall 10.6 s | peak RSS 211 M
   COMMITHYGIENE PASS    10.2 s
 PACKINPUTS | exit 0 | GATE PACKINPUTS: PASS | wall 0.5 s | peak RSS 16 MiB / 39 MiB | 22:19:52-22:19:52Z
   PACKINPUTS PASS     0.1 s
+CONTROL | exit 1 | NO VERDICT (no GATE line; exit 1) | wall 0.5 s | peak RSS 12 MiB / 39 MiB | 22:19:55-22:19:56Z
