@@ -10,3 +10,6 @@ B: worktree /workspace/wt-cloudpin-B HEAD a94c29caeffcdd430ccfb348b88eff11185ca6
 B git status:  M flyDiy/tools/_cloud_check.js 
 B CLOUD  GATE CLOUD: FAIL (1 of 260)  | exit 1, wall 907 s
       FAIL ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows
+B the row: 126:  FAIL ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows
+B rows: 1 FAIL lines; the gate's count line: 260 checks, 1 failed GATE CLOUD: FAIL (1 of 260) 
+end 2026-12-30T22:51:05Z
