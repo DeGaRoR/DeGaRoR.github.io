@@ -1,0 +1,3 @@
+node --check src/viewer/render_world.js ok
+node --check src/viewer/stand_cards.js ok
+CHECK ok
