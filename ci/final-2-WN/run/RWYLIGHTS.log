@@ -1,0 +1,11 @@
+=== RWYLIGHTS ===
+jolene: 884 lights on 27 strips - 574 elevated, 310 flush, 82 left out (w2 32/0, xw_rough 18/2, HOME 17/0, w3 11/4, mn_strip 6/2, nv_strip 6/2, tw_ski 0/4, w5 10/9, w6 5/3, w7 10/7, w4 10/6, w8 0/8, w1 1/0, mt_strip 7/1, w11 13/2, w14 68/0, w15 0/2, w17 0/1, w18 14/6, w20 54/4, w21 25/6, w23 2/6, w24 1/7)
+  the procedural world: 274 lights on 8 strips - 274 elevated, 0 flush, 0 left out
+  165 checks
+GATE RWYLIGHTS: PASS
+
+──────── summary ────────
+RWYLIGHTS PASS     7.7 s
+total              7.7 s
+
+BATTERY: PASS
