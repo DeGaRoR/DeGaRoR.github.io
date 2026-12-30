@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-30T04:54:13Z
-RUNNING: cr4-WN (A0 REDS, TV3, needed by 05:20Z) since 04:53Z
+2026-12-30T05:06:02Z
+RUNNING: idle
 QUEUE PLACES: 1 cr4-WN RUNNING since 04:54Z (A0 REDS, TV3, 0d33e3cdf5, COMMITHYGIENE + COVERBLOCKS, ~15 min, needed by 05:20Z) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
