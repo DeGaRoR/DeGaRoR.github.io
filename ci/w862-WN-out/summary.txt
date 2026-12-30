@@ -14,3 +14,7 @@ COMMITHYGIENE PASS     4.0 s
 GATE SUNHZ: PASS
 SUNHZ     PASS     6.3 s
 == line 6 start 06:35:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GE
+   line 6 exit 0 06:41:42
+GATE GE: PASS
+GE        PASS   377.2 s
+== line 7 start 06:41:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GROUNDCEIL
