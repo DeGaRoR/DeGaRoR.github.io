@@ -5609,7 +5609,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'uniform float uNearB, uFadeW, uShadowR;\nvarying vec3 vImpDir;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
             (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nuniform float uImpMaxD;\nflat varying vec2 vImpP;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
           .replace('#include <project_vertex>', [
-            inst ? 'vec4 impP0 = texelFetch(uImpTbl, ivec2(int(max(aLayer, 0.0) + 0.5), 0), 0); uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpL = aLayer < 0.0 ? aLayer : texelFetch(uImpTbl, ivec2(int(aLayer + 0.5), 2), 0).z; if (!(impP0.z >= 1.0 && impP0.z <= 50.0) || !(impP0.w >= 0.0 && impP0.w <= 1.0) || !(impP0.y >= 0.0) || !(abs(impP0.x) < 1e4) || (uImpMaxD > 0.0 && impP0.y > uImpMaxD)) vImpL = -1.0;' : 'vImpL = uLayer;',   // (WS-850 ROW-GUARD: the same guard at the silhouette pass's read, below)   // row 2 .z: the row's sheet (IMP-SHARE)
+            inst ? 'vec4 impP0 = texelFetch(uImpTbl, ivec2(int(max(aLayer, 0.0) + 0.5), 0), 0); uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpL = aLayer < 0.0 ? aLayer : texelFetch(uImpTbl, ivec2(int(aLayer + 0.5), 2), 0).z; if (!(impP0.z >= 1.0 && impP0.z <= 50.0) || !(impP0.w >= 0.05 && impP0.w <= 1.0) || !(impP0.y >= 0.0) || !(abs(impP0.x) < 1e4) || (uImpMaxD > 0.0 && impP0.y > uImpMaxD)) vImpL = -1.0;' : 'vImpL = uLayer;',   // (WS-850 ROW-GUARD: the same guard at the silhouette pass's read, below)   // row 2 .z: the row's sheet (IMP-SHARE)
             'vec3 iPos = instanceMatrix[3].xyz;',
             'float sX = length(instanceMatrix[0].xyz), sY = length(instanceMatrix[1].xyz);',
             'vec3 ctr = iPos + vec3(0.0, uCy * sY, 0.0);',
@@ -5768,10 +5768,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             inst ? 'int impL = int(max(aLayer, 0.0) + 0.5); vec4 impP0 = texelFetch(uImpTbl, ivec2(impL, 0), 0), impP1 = texelFetch(uImpTbl, ivec2(impL, 1), 0), impP2 = texelFetch(uImpTbl, ivec2(impL, 2), 0);\n' +
                    'uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpT = impP1; vImpB = impP2.xy; vImpL = aLayer < 0.0 ? aLayer : impP2.z;' +
                    // WS-850 ROW-GUARD (A0 30 Dec, a tester's far trees as whole brown rectangles, some taller than the trees before them): a row
-                   // that reads back as nonsense - a gain outside 1-50 (the sheets' are 6-6.5), a cut outside 0-1, a size below 0, NaN or over
+                   // that reads back as nonsense - a gain outside 1-50 (the sheets' are 6-6.5), a cut outside 0.05-1 (-4: the real cuts are 0.10-0.40;
+                   // a LOST cut is not saved by the 0.1 floor far off, where the draw divides the gain - impfill-3's row0cut), a size below 0, NaN or over
                    // 3 x the largest written (uImpMaxD), a centre past 10 km - is not drawn (the far tree's existing cull, vImpL < 0); a good row
                    // passes untouched
-                   'if (!(impP0.z >= 1.0 && impP0.z <= 50.0) || !(impP0.w >= 0.0 && impP0.w <= 1.0) || !(impP0.y >= 0.0) || !(abs(impP0.x) < 1e4) || (uImpMaxD > 0.0 && impP0.y > uImpMaxD)) vImpL = -1.0;' : 'vImpL = uLayer;',
+                   'if (!(impP0.z >= 1.0 && impP0.z <= 50.0) || !(impP0.w >= 0.05 && impP0.w <= 1.0) || !(impP0.y >= 0.0) || !(abs(impP0.x) < 1e4) || (uImpMaxD > 0.0 && impP0.y > uImpMaxD)) vImpL = -1.0;' : 'vImpL = uLayer;',
             'vUvI = uv;',
             'vec3 iPos = instanceMatrix[3].xyz;',
             'float sX = length(instanceMatrix[0].xyz), sY = length(instanceMatrix[1].xyz);',
