@@ -24,7 +24,7 @@ node tools/run_gates.js --no-build --jobs=1 --verbose --only=ASSETS
 node tools/run_gates.js --no-build --jobs=1 --verbose --only=BOXCRAFT
 node tools/run_gates.js --no-build --jobs=1 --verbose --only=CITYHOST
 node tools/run_gates.js --no-build --jobs=1 --verbose --only=CLOCK
-node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMPSTEPS
+NODE_OPTIONS=--max-old-space-size=6144 node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMPSTEPS   # its 6 GB heap, as in pa1x-WN
 node tools/run_gates.js --no-build --jobs=1 --verbose --only=CONTACT
 node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVERBOOT
 node tools/run_gates.js --no-build --jobs=1 --verbose --only=FARSLOTS
