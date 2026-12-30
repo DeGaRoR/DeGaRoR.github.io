@@ -1,3 +1,7 @@
 HEADCHECK git rev-parse HEAD = 88d307dcae41f153277fd92b21fb4c595900f174 = the job's ref 88d307dcae41f153277fd92b21fb4c595900f174
 MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-30T06:24:01Z)
 === CMD 2026-12-30T06:24:01Z: W=$PWD; ID=cr6-WP; O=$W/ci/$ID; X=$W/out-cr6-P; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $X; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/cr6-1 88d307dca, bash ci/cr6/run.sh P \"$X\" as written from the repo root, list ci/cr6/cr6-WP.txt as committed, alone; out-cr6-P/ pushed in place after every list line" > $O/summary.txt; git add -f out-cr6-P; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/cr6/run.sh P "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(grep -c "^   line [0-9]* exit" $X/summary.txt 2>/dev/null); M=${M:-0}; if [ "$M" -gt "$N" ]; then N=$M; git add -f out-cr6-P; bash $FB $W $ID "after list line $M" > /dev/null 2>&1; fi; done; wait $P; tail -3 $X/summary.txt
+== per gate (cr6-WP, 06:29:12)
+FRAMECOST PASS       1 PASS;
+REDS CR6 W P DONE 06:29:12: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+=== CMD exit=0 2026-12-30T06:29:30Z

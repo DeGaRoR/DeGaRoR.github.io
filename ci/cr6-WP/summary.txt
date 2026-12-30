@@ -1,1 +1,1 @@
-RUNNING cr6-WP (started 06:24:01): claude/ci/cr6-1 88d307dca, bash ci/cr6/run.sh P "/workspace/wt-job-cr6-WP/out-cr6-P" as written from the repo root, list ci/cr6/cr6-WP.txt as committed, alone; out-cr6-P/ pushed in place after every list line
+=== CMD exit=0 2026-12-30T06:29:30Z
