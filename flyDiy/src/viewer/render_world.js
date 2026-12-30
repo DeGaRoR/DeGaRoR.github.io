@@ -1379,6 +1379,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // feeds the lights; absent (the headless gate) or refused (the TSL flag,
   // no WebGL target) the painted dome and the interim dimmer stand in.
   const ATMO_ON = (typeof ATMO !== 'undefined') && ATMO.init(renderer);
+  // WS-847 STEP 1 (Game 30 Dec, ?glmarks=1, off by default: nothing marked): performance marks round the world's own GL passes (the sky's
+  // atlases, the far cascade, the cover pass) - app.js marks the frame's others; the TRUE recording reads them as blink.user_timing
+  const GMW = typeof window !== 'undefined' && window.location && /[?&]glmarks=1(&|$)/.test(window.location.search || '') && typeof performance !== 'undefined' && performance.mark
+    ? { s: n => performance.mark('gl:' + n + ':s'), e: n => { try { performance.measure('gl:' + n, 'gl:' + n + ':s'); } catch (e) {} } } : null;
   // the card's anisotropy, asked of whichever renderer this is (the node
   // renderer answers on itself, after init)
   const MAX_ANISO = (renderer && renderer.capabilities && renderer.capabilities.getMaxAnisotropy) ? renderer.capabilities.getMaxAnisotropy()
@@ -2003,7 +2007,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     renderer.autoClear = pAC;
     FAR.vp.value.multiplyMatrices(FAR.cam.projectionMatrix, FAR.cam.matrixWorldInverse);
     FAR.on.value = 1;
-    coverRender(eye);
+    if (GMW) GMW.s('cover'); coverRender(eye); if (GMW) GMW.e('cover');
   };
   yield 'light';
   const hemiLight = () => {
@@ -10162,7 +10166,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     uShadowR.value = half;
     kitSockFrame(Math.max(half, shadowHalf));   // WS-138: which socks can reach the sun's map (plain meshes) and which are the pools' slots
     if (sunNear) { SHADOW_NEAR.follow(sunNear, cg, SUN, agl, snapToTexels, camera, groundAt, groundFloor); nearTag(SHADOW_NEAR.aimPoint ? SHADOW_NEAR.aimPoint(cg) : cg); }   // G1080: aimed at the drawn aeroplane (shadow_near.js aim)
-    farRender(uCam.value);
+    if (GMW) GMW.s('far'); farRender(uCam.value); if (GMW) GMW.e('far');   // (WS-847 step 1, ?glmarks=1: the far cascade + the cover pass, every 4th frame or on 20 m)
     let resized = false;
     if (Math.abs(half - shadowHalf) > shadowHalf * 0.12 + 4) {
       shadowHalf = half; resized = true;
@@ -10422,7 +10426,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // a bug report waiting to happen (the fog study caught it before it was
     // filed). So the weather runs first and the manual gate is where it always
     // meant to be: on the LIGHT.
-    if (ATMO_ON) { ATMO.update(renderer, day, camera.position.y, camera.position, world); ATMO.setAP(true); }   // the sky-view and AP atlases follow the sun and the eye every frame; the world's frames take the splice
+    if (GMW) GMW.s('atmo');
+    if (ATMO_ON) { ATMO.update(renderer, day, camera.position.y, camera.position, world); ATMO.setAP(true); }
+    if (GMW) GMW.e('atmo');   // the sky-view and AP atlases follow the sun and the eye every frame; the world's frames take the splice
     if (ATMO_ON && typeof FMIST !== 'undefined' && FMIST.ON) FMIST.update(day, camera.position, world, typeof SOIL_WET !== 'undefined' ? SOIL_WET.at(day) : null);   // FOREST-MIST (?fmist only)
     // THE CLOUDS every frame (C1/C4): the drift, the eye (the probe's and the in-cloud slab's), the shadow's scalars - not gated on the sun's move below
     if (ATMO_ON && typeof CLOUDS !== 'undefined' && CLOUDS.ready) { CLOUDS.S.inShed = false; CLOUDS.update(day, camera, world); }

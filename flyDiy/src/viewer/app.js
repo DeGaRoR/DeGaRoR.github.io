@@ -25543,6 +25543,51 @@
   // The cost: a quick picture is shown up to one refresh later. Never kept (evenMayKeep): no cap or 60, the rig's clock, the garage,
   // a pause or photo mode or a shot pending, a hold, a hidden page, the first pictures after any of those (a load included); a kept
   // picture older than EVEN_STALE_MS (the page was away) is dropped, never shown. FLYDIY_PRES counts the pictures as they reach the canvas.
+  // WS-847 STEP 1 (Game 30 Dec, A0): WHO CALLS GL, AND WHEN, round the lone pass. Two switches, both off by default (off: nothing
+  // is wrapped, nothing is marked - the page as before):
+  //  ?glmarks=1  - performance.mark / measure round each GL pass of the frame ('gl:<name>'), cheap: for the measured pair (the
+  //                TRUE recording's blink.user_timing rows show where our flushes land against viz's DrawAndSwap);
+  //  ?glcensus=1 - the WebGL context's calls wrapped: per caller (the first frame outside three.js), per task (the loop's own or
+  //                another task's: a worker's message, an onload, an idle compile) and per time after the last lone pass (evenpres=2)
+  //                or the last presented frame, for 0-10 ms, 10-20 and later; window.FLYDIY_GLCENSUS.read(). It slows every GL call:
+  //                its own short leg, its times never quoted.
+  const GLQ = typeof location !== 'undefined' ? location.search || '' : '';
+  const GLMARK = /[?&]glmarks=1(&|$)/.test(GLQ), GLCENSUS = /[?&]glcensus=1(&|$)/.test(GLQ);
+  const glMark = GLMARK && typeof performance !== 'undefined' && performance.mark ? {
+    s: n => performance.mark('gl:' + n + ':s'),
+    e: n => { try { performance.measure('gl:' + n, 'gl:' + n + ':s'); } catch (e) {} }
+  } : null;
+  if (typeof window !== 'undefined') window.FLYDIY_GLMARK = glMark;
+  const GLC = { inLoop: false, ref: 0, refKind: 'none', rows: new Map(), pictures: 0, cap: 0, on: false };
+  if (GLCENSUS && typeof window !== 'undefined' && renderer && renderer.getContext) {
+    const gl = renderer.getContext(), proto = Object.getPrototypeOf(gl), skip = /three(\.module)?(\.min)?\.js|\/three\//;
+    Error.stackTraceLimit = Math.max(Error.stackTraceLimit || 10, 40);   // (three's own depth before our frame: census only)
+    // the caller: on dev.html (a file a script) the first frame in src/ outside three; on the built page (one file) the frames'
+    // names, the innermost first, up to twelve - three's own are short minified names there, ours read plainly
+    const caller = () => { const L = (new Error().stack || '').split('\n').slice(2, 40).map(l => l.trim().replace(/^at /, ''));
+      for (const l of L) if (/\/src\/(viewer|core)\//.test(l) && !skip.test(l) && l.indexOf('glcensus') < 0) return l.replace(/\(?https?:\/\/[^/]+\//, '(').replace(/\?v=[0-9a-f]+/, '').slice(0, 140);
+      return L.slice(0, 12).map(l => l.replace(/ \(.*\)$/, '').replace(/^https?:.*$/, '?')).join(' < ').slice(0, 240); };   // (names only: ours are unminified)
+    const DRAW = /^(draw|clear|readPixels|texImage|texSubImage|bufferData|bufferSubData|copyTex|compressedTex|blitFramebuffer|getBufferSubData|fenceSync|clientWaitSync|flush|finish|linkProgram|compileShader|generateMipmap|bindFramebuffer)/;   // (no uniforms: thousands a frame, a stack each)
+    for (const k of Object.getOwnPropertyNames(proto)) {
+      let f; try { f = gl[k]; } catch (e) { continue; }
+      if (typeof f !== 'function' || !DRAW.test(k)) continue;
+      gl[k] = function () {
+        if (GLC.on && GLC.ref) {
+          const t = performance.now() - GLC.ref, bin = t < 10 ? '0-10' : t < 20 ? '10-20' : '20+', who = caller(), key = bin + ' | ' + (GLC.inLoop ? 'loop' : 'task') + ' | ' + k.replace(/[0-9].*$/, '') + ' | ' + who;
+          const r = GLC.rows.get(key) || { n: 0, first: Infinity, last: 0 }; r.n++; if (t < r.first) r.first = t; if (t > r.last) r.last = t; GLC.rows.set(key, r);
+        }
+        return f.apply(gl, arguments);
+      };
+    }
+    window.FLYDIY_GLCENSUS = {
+      start: (pictures = 30) => { GLC.rows.clear(); GLC.pictures = 0; GLC.cap = pictures; GLC.on = true; },
+      read: () => [...GLC.rows.entries()].map(([k, r]) => ({ k, n: r.n, first: +r.first.toFixed(1), last: +r.last.toFixed(1) })).sort((a, b) => a.k < b.k ? -1 : 1),
+      state: () => ({ on: GLC.on, pictures: GLC.pictures, cap: GLC.cap, refKind: GLC.refKind, rows: GLC.rows.size })
+    };
+  }
+  // the census' clock: the lone pass's commit (evenpres=2) or a presented frame's end; counted pictures stop it at its cap
+  const glcRef = kind => { if (!GLCENSUS) return; GLC.ref = performance.now(); GLC.refKind = kind; if (GLC.on && ++GLC.pictures > GLC.cap) GLC.on = false; };
+  const GM = glMark, glcOut = () => { GLC.inLoop = false; };   // (the loop's own GL: from its frame's start to the end of its task - a microtask)
   // WS-847 EVENPRES=2 (perf lead, 30 Dec 2026, A0's design on the trace of 1775 real pictures: a picture leaves for the screen 3.8 / 5.0 /
   // 6.8 ms after its script ends, so work under ~29.5 ms is shown after 2 refreshes, 30-46 ms after 3, never after 1 - the uneven gaps are
   // the 2 <-> 3 switches round 29.5 ms of work, not a 1 / 3 straddle of 16.7). =2 makes it a CONSTANT 3: a held picture's last pass goes
@@ -25558,6 +25603,9 @@
   // =1 (the refused-callback form) is left as it was - it does nothing on the real screen (the table above) and never flies.
   const EVENPRES = !!(typeof window !== 'undefined' && window.location && /[?&]evenpres=[12](&|$)/.test(window.location.search || ''));
   const EVEN2 = EVENPRES && /[?&]evenpres=2(&|$)/.test(window.location.search || '');
+  // WS-847 STEP 1 (A0 30 Dec): ?evenrest=N (ms, 0 = off, only under =2) - the frame's rest starts N ms after the lone pass instead of at
+  // once: if the present's 13 ms wait (EndActivateToSubmitCompositorFrame) drops to ~0.1 at N = 8, our early GL is the cause. Costs frame rate
+  const EVENREST = EVEN2 ? Math.max(0, Math.min(20, +((/[?&]evenrest=([0-9.]+)/.exec(window.location.search || '') || [])[1] || 0))) : 0;
   const EVEN_STALE_MS = 100, EVEN_LEAD = 3, EVEN_MARGIN_MS = 4;   // (the first 3 keepable frames of a run present at once)
   const EVEN2_ON_MS = 28.5, EVEN2_ON_N = 2, EVEN2_WIN = 60, EVEN2_OFF_MS = 27, EVEN2_OFF_RUN = 300;
   const EVEN2_PAST_MS = 4;   // =2 holds a picture whose scene pass ends up to 4 ms PAST the drawn refresh (A0 30 Dec): the edge is held whole - its callback comes right after the task, the last pass alone lands at +50; past it nothing reaches +33 any more and it goes out at once
@@ -25579,10 +25627,13 @@
   function evenRest2() { const q = EV2.q; EV2.q = null; if (q) { EV2.cont = q; loop(q.ts); } }   // =2: the frame's work, in its own task after the drawn callback
   function evenHead2(ts, timed) {   // =2, a picture held: true = this callback presented it ALONE and queued the frame's work as its own task
     if (ts < PACE.keepUntil(2)) { if (aa.keptAge() > EVEN_STALE_MS) { aa.dropKept(); PRES.dropped++; } return false; }   // a refused refresh: it waits for the drawn one
+    if (GM) GM.s('lone');
     evenPresent(false);   // the drawn refresh: the held last pass alone in this callback - the canvas leaves when this task ends
+    if (GM) GM.e('lone');
+    if (GLCENSUS) { GLC.inLoop = true; queueMicrotask(glcOut); glcRef('lone'); }   // (WS-847 step 1: the lone pass is the census' clock)
     if (!EV2.ch && typeof MessageChannel === 'function') { EV2.ch = new MessageChannel(); EV2.ch.port1.onmessage = evenRest2; }
     if (!EV2.ch) return false;   // (no channel - a test harness: the frame goes on in this callback)
-    EV2.q = { ts, timed }; EV2.ch.port2.postMessage(0); PRES.split++;
+    EV2.q = { ts, timed }; if (EVENREST > 0) setTimeout(evenRest2, EVENREST); else EV2.ch.port2.postMessage(0); PRES.split++;   // (WS-847 step 1, ?evenrest=N: the rest N ms after the lone pass - a probe, no cure)
     return true;
   }
   function presMark(kind) { PRES.n++; PRES.t = perfNow(); if (kind === 'late') { PRES.late++; PRES.shownKept++; } else if (kind === 'kept') PRES.shownKept++; }
@@ -25617,6 +25668,7 @@
     if (FR) FR.begin(ts, pc);          // G620: the flight recorder's row for this frame
     const fdt = pc.dt, tLoop0 = perfNow();
     matOnceRelease();   // (MATONCE: never a hold into the frame's writers, whatever the last frame did)
+    if (GLCENSUS && !GLC.inLoop) { GLC.inLoop = true; queueMicrotask(glcOut); }   // (WS-847 step 1: GL from here to this task's end is the loop's own)
     let physMs = 0, simDt = 0, ran = 0;
     simwRan = -1;                      // G820: -1 = no worker frame this frame (the page's own, or nothing flies)
     if (certJob) certPace();           // WS-453: the certificate held while the flight is behind real time
@@ -25821,6 +25873,7 @@
     // the cabin's point (null: no opening, the shed as always)
     const introAt = CAREER_DEV && STORY_PAGE && inGarage ? storyIntroFrame(fdt) : null;
     const inShed = inGarage && !introAt;
+    if (GM) GM.s('world');   // (WS-847 step 1, ?glmarks=1: the world's update - its own GL passes marked inside, render_world.js)
     if (introAt && WF) WF.worldUpdate(introAt);
     else if (!inGarage && WF) WF.worldUpdate((DEVCAM_ACTIVE || PREM.open)
       ? [camera.position.x, camera.position.y, camera.position.z] : cg);
@@ -25828,6 +25881,7 @@
       hangar.faceShafts(camera);
       if (hangar.polishFollow) hangar.polishFollow(camera, renderer, hangarScene, aa && aa.target ? aa.target() : null);   // G3534b: the polish's outside, only from outside (W6d: compiled for the room's target)
     }
+    if (GM) GM.e('world');
     if (FR) FR.lap(FR.S.world);        // G620: the world's update (its premises, cover ring and fill pushed apart)
     if (SCN.phase && !inGarage) sceneTick(fdt);   // WS-258: a ?scene= moors, dresses and walks
     if (CRW.M && !inGarage) crowdTick(rollHold || (typeof window !== 'undefined' && window.FLYDIY_HELD) ? 0 : sceneCrowdDt(fdt));   // G2970: the passengers
@@ -25972,7 +26026,8 @@
     // the fresh scene and compiled everything synchronously - 12 s in one
     // task. The `frames` step lifts the hold and waits for two real frames.
     if (holdRender || uiHold || (window.NEW_PLANE && window.NEW_PLANE.isOpen()) || (window.FLEET_SCREEN && window.FLEET_SCREEN.isOpen())) { if (FR) FR.end(false, cg); POSE_LERP.back(); PACE.end(perfNow() - tLoop0, physMs, pc.steps, typeof ts === 'number' ? ts : perfNow(), simwRan >= 0 ? 0 : ran, true); BOOT.frame(); return; }   // (REVEAL: the held frame told, not counted)   // (G1100: the newest step back)
-    if (window.WORLD_RIG && WORLD_RIG.interior) WORLD_RIG.interior(!inGarage && HEADCAM_ACTIVE);   // A6: the cabin's probe while the eye is in the cockpit
+    if (GM) GM.s('interior');     if (window.WORLD_RIG && WORLD_RIG.interior) WORLD_RIG.interior(!inGarage && HEADCAM_ACTIVE);   // A6: the cabin's probe while the eye is in the cockpit
+    if (GM) GM.e('interior');
     // THE WATER'S MIRROR (G460.11): the decor captured from the eye mirrored about the water when the eye is low
     // over it (the plane: the water under the eye, else under the CG - a shore eye looking at a lake); the sky
     // dome and the spray stay out of the capture (the probe's sky and clouds are the reflection's sky)
@@ -26012,6 +26067,7 @@
     }
     matOnceRelease();   // (MATONCE: a hold a throw left behind)
     if (!inGarage) matOnceHold(scene, true);   // MATONCE: the frame's ONE walk of the world, before the mirror's capture and the main pass
+    if (GM) GM.s('mirror');   // (WS-847 step 1: the interior probe, the mirror and the hull capture)
     if (window.WATER && WATER.mirrorRender && !inGarage && WF) {
       // THE MIRROR'S PLANE IS THE DRAWN SURFACE (G460.11.4), not the physics' waterH: a procedural lake can sit
       // 0.6 m over the DEM lake the renderer draws, and a plane mirror 0.6 m off stretches the reflection (the
@@ -26041,6 +26097,7 @@
         WATER.hullRender(THREE, renderer, scene, camera, Number.isFinite(hy) ? hy : null, craft, { overAt: WF.overWaterDraw || null, hideMaterials: wDrops, model: model && model.grp });
       }
     }
+    if (GM) GM.e('mirror');
     if (FR) FR.lap(FR.S.mirror);
     let framePresented = true;
     // G2070 (GARAGE-LAPTOP): the shed's shadow maps from their cached static depth + the casters that move (shed_shadow.js);
@@ -26067,6 +26124,7 @@
     solidSort.cabin(CABIN_FIRST && !inShed && !inGarage && cam.mode === 'cockpit' ? craft : null);   // CABIN-FIRST (top of the file): the main picture only
     seatCullApply(inShed);   // SEAT-CULL (above GAUGECULL): the main picture only
     // WS-847 EVENPRES: may this picture's last pass wait for the next callback (evenMayKeep, above the loop)
+    if (GM) GM.s('main');   // (WS-847 step 1, ?glmarks=1: the main pass - the scene into its target, its shadow maps, and the resolve unless kept)
     let evenKept = false;
     if (EVENPRES) {
       const may = evenMayKeep({ on: true, pace: PACE.mayKeep(), aa: !!(aa && aa.target && aa.target()), garage: inGarage || !!introAt || inShed,
@@ -26088,6 +26146,8 @@
       else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     } finally { seatCullRestore(); }
     if (EVENPRES) { if (evenKept) PRES.kept++; else if (framePresented) presMark(false); }   // (WS-847: a kept picture is counted when it goes out; off: nothing)
+    if (GM) GM.e('main');
+    if (GLCENSUS && framePresented && !evenKept) glcRef('frame');   // (WS-847 step 1: a picture that went out from this pass - the census' clock)
     solidSort.cabin(null);
     matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
@@ -26110,7 +26170,8 @@
     }
     if (shedSh) SHED_SHADOW.post();
     if (FR) FR.lap(FR.S.render);       // G620: the submit (the shadow passes and the shader links pushed apart)
-    if (drawGuard && !inShed) drawGuard.flush(camera);   // G1340: the held draws' programs, compiled after the frame
+    if (GM) GM.s('guard');     if (drawGuard && !inShed) drawGuard.flush(camera);   // G1340: the held draws' programs, compiled after the frame
+    if (GM) GM.e('guard');
     // F1: the contract comes OFF here, after the main render and the mirror capture it covers
     if (!inShed && WF && WF.vis) WF.vis.release();
     // THE SUN'S GLARE (SKY S7): additive quads over the resolved frame, gated on occlusion rays
@@ -26130,7 +26191,7 @@
         SKY_GLARE.update(camera, glareDir, { lum: (0.2126 * L.T[0] + 0.7152 * L.T[1] + 0.0722 * L.T[2]) * cT, seen: hE, isMoon: L.isMoon, phase: L.phase, seat: !inShed && cam.mode === 'cockpit',   // (GLARE-SEAT: no ray from the seat)
                                              aspect: renderer.domElement.width / Math.max(1, renderer.domElement.height), tint: [L.T[0] / mT, L.T[1] / mT, L.T[2] / mT] });
         if (evenKept) aa.keptAlso(() => SKY_GLARE.render(renderer));   // WS-847: the glare's quads go over the kept picture, with it
-        else SKY_GLARE.render(renderer);
+        else { if (GM) GM.s('glare'); SKY_GLARE.render(renderer); if (GM) GM.e('glare'); }   // (WS-847 step 1: the glare on the canvas)
         // NIGHT-SUN: the key light's disc over the WATER's horizon (the path's) - the moon's at night, as the terrain's share below
         const NS = window.ATMO && ATMO.discOver && !ATMO.NIGHTSUN_OFF ? ATMO : null, horW = NS ? NS.discOver(glareDir.y, 0, L.isMoon ? NS.P.moonRad : NS.P.sunRad) : null;
         if (!inShed && window.WATER && WATER.glint && typeof world.waterH === 'function' && typeof world.terrainH === 'function') WATER.glint.vis = glintVis(camera.position, glareDir, WATER.glint.vis, horW);   // LOOK-GLINT
