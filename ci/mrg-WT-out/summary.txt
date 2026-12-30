@@ -1,3 +1,7 @@
+DONE mrg-WT (A0 30 Dec, the 14:00 candidate DRY MERGE, not a ready; ref claude/ci/mrg-1 01b36729ec; WORKER-7, one lane, alone on the box; 08:10-08:26Z 30 Dec; run.sh exit 0; 0 OOM kills; the list run as committed; build never committed): every line exit 0 - REDS MRG W T DONE 08:26:18: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+  COMMITHYGIENE PASS (258 commits ahead of master 4d5ce1961a, behind 0); GDSLICE --no-page PASS ('(--no-page: the three starts not run)', its node part only); KEYHOLD, PROGRAMS, PREMISES, WATER, SUNHZ, COVERBLOCKS (14.5 min, the long one), IMPHOLD PASS.
+
+== run.sh's own summary (word for word):
 mrg-WT HEAD 01b36729ec86e19cd501c5a9e047c1b806344937 start 2026-12-30T08:10:13Z
 == line 1 start 08:10:13: echo "CHECK ok"
    line 1 exit 0 08:10:13
