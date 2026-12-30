@@ -1,1 +1,2 @@
 final-V160-WG: ref claude/ci/final-V160 = 19c27d9b65a9a5d0f4cd567114f5727712dc1014; started 2026-12-30T16:50:50Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone (c30f-W5 held)
+HEAD 19c27d9b65a9a5d0f4cd567114f5727712dc1014
