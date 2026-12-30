@@ -77,3 +77,8 @@ GATE STEERNEW: PASS
 STEERNEW  PASS   392.3 s  [4 shards]
 == WORKER-5 04:33:33: the list is HELD here, after line 15, for cr2-W5 (A0: ahead of the c30tv jobs, needed by 05:20Z). run.sh was frozen while line 15 ran, so it never started line 16; the 'line 15 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 15's process status). It resumes in this same tree with START=16 bash ci/c30tv/run.sh 5 <same OUT>.
 == line 16 start 05:01:08: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFALL
+   line 16 exit 0 05:03:06
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+GATE DMGFALL: PASS
+DMGFALL   PASS   117.7 s
+== line 17 start 05:03:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
