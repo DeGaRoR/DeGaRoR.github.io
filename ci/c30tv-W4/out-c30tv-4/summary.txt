@@ -17,3 +17,7 @@ RWYTREES  PASS  1679.1 s
 GATE PBLUR: PASS
 PBLUR     PASS   755.6 s
 == line 6 start 07:00:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UNIFY
+   line 6 exit 1 07:16:43
+GATE UNIFY: FAIL
+UNIFY     FAIL   966.7 s
+== line 7 start 07:16:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
