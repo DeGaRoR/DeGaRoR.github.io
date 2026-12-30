@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T15:00:51Z (UTC)
+- updated: 2026-12-30T15:26:10Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: treelight-2-WN (COVERBLOCKS), c30f-W9 paused after line 3. savecyc-1 shard 4 of 6 on hold.
@@ -66,7 +66,7 @@
 ## Running
 - treelight-2-WN (from * A0 REDS), alone, between c30f-W9 lines 3 and 4: claude/ready/treelight-2 = b945ee431b4f8f614bf4fb17e12e720e71f73731 -> claude/ci-results-treelight-2-WN.
     CHECK ok, BUILD 0; COMMITHYGIENE TREES IMPHOLD FADES PASS; COVER FAIL (1): '  FAIL 8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: full)'.
-    COVERBLOCKS: the first try under run_gates.js stopped by W9 at 14:59:40Z (A0's correction: the 1800 s cap); RUNNING since 15:00:06Z with the 3-hour copy + 13000 MB heap (wall + peak RSS beside the verdict). Then COVERGROW (same), GREENGRASS, LAWN.
+    COVERBLOCKS: the first try under run_gates.js stopped by W9 at 14:59:40Z (A0's correction: the 1800 s cap); with the 3-hour copy + 13000 MB heap: PASS, wall 1553 s (the gate's 1549.9 s), peak RSS 8828 MB (ps every 10 s). COVERGROW RUNNING since 15:26:01Z (same); then GREENGRASS, LAWN.
     Then W9's own baseline: COVER alone on cand-4 572b586bf7 (is 8o already there?), then c30f resumes.
 - c30f-W9: PAUSED 14:48:31Z after line 3 (TOUR PASS 4959 s); line 4 (GDSLICE) killed as it started, re-run on resume with START=4.
 
