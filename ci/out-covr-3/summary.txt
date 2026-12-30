@@ -10,3 +10,8 @@ covr-W3 HEAD 191bebc9a06d97901c0e7ee222086d05cf625388 start 2026-12-30T03:39:01Z
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     3.1 s
 == line 5 start 03:39:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 5 exit 0 03:54:04
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   893.6 s
+== WORKER-5 03:54:04: the list is HELD here, after line 5, for ws859-WT (A0: a 2-gate TV3 job, DEPOSITCOST + MUDCOAT timed). run.sh was frozen while line 5 ran, so it never started line 6; the 'line 5 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 5's process status). It resumes in this same tree with START=6 bash ci/covr/run.sh 3 <same OUT>.
