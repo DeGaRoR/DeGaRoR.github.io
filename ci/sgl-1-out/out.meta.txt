@@ -1,4 +1,4 @@
 JOB sgl-1 (* A0 REDS: sgl-1, after tsl-2; TERRAINMATCH CONTACT PAVEMENT PREMISES; alone); out claude/ci-results-sgl-1, ci/sgl-1-out/ (out.meta.txt is WORKER-5's)
 start 2026-12-30T07:21:55Z; RUNNING
 fresh detached worktree at 699d9dc4755463b53e2248fd3a18dc1269595769, HEAD 699d9dc4755463b53e2248fd3a18dc1269595769; from its root: bash ci/sgl-1/run.sh $PWD/ci/sgl-1-out; nothing committed by WORKER-5
-nproc 4; 15 GB, no swap; node v22.23.5; 1.52 1.34 1.37 load at start; alone (nothing beside it, as A0 asked: node pages up to 6 GB; TOWNSLICE times two children)
+nproc 4; 15 GB, no swap; node v22.23.5; 1.60 1.39 1.38 load at start; alone (nothing beside it, as A0 asked: node pages up to 6 GB; TOWNSLICE times two children)

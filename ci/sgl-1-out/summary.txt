@@ -1,13 +1,15 @@
-RUNNING sgl-1
+DONE (reds) sgl-1
 JOB sgl-1
 HEAD 699d9dc4755463b53e2248fd3a18dc1269595769
 node v22.23.5 nproc 4 start 2026-12-30T07:22:29Z
+end 2026-12-30T07:40:59Z
 == verdicts
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 TERRAINMATCH | exit 1 | 546 s | GATE TERRAINMATCH: FAIL;
 CONTACT | exit 1 | 412 s | GATE CONTACT: FAIL;
 PAVEMENT | exit 1 | 67 s | GATE PAVEMENT: FAIL;
+PREMISES | exit 0 | 78 s | GATE PREMISES: PASS;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
