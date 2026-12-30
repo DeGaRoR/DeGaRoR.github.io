@@ -16,3 +16,15 @@ FLIGHTREC | exit 0 | GATE FLIGHTREC: PASS | peak RSS 237 MiB summed tree / 157 M
   FLIGHTREC timing row: PASS 6 the recorder's own time: 1.92 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 0.49 us
   FLIGHTREC timing row: PASS WSLICE: a background build's task over 250 ms is logged with its step and the heap, from the world's, the town's and the forest's ticks (WS-380)
 FLIGHTREC PASS     1.1 s
+PAVEMENT | exit 0 | GATE PAVEMENT: PASS | peak RSS 1691 MiB summed tree / 908 MiB largest process | wall 54.3 s | 19:39:07-19:40:02Z
+  PAVEMENT timing row: PASS 2 samplers declared (the budget is 8 beside three's own)
+  PAVEMENT timing row: PASS PAV-FAST: the vertex text the same, 8 samplers (the budget is 8), the fbm table (2048 x 2048) on the fast material alone
+  PAVEMENT timing row: PASS 100 000 coverAt calls in 42 ms
+  PAVEMENT timing row: PASS and is no dearer a call (best of 5 interleaved: 31 ms against 33, within 10 %) - the tree fill runs it on every lattice point
+  PAVEMENT timing row: PASS a 25 km road: 737 poles, the last 18 m from its end (the budget 40 a km, no total)
+  PAVEMENT timing row: 19. THE BORDER'S ASK GATHERED (SIDEGATHER) - a slice of the roads a picture under its budget, the refine test the same booleans, the same list
+  PAVEMENT timing row: PASS (b) the gather: 138 roads in 2 slice(s), the worst 2.07 ms (budget 2 ms + the worst road 4.443 ms); the list = the one-frame list built with the old test, far first: true
+  PAVEMENT timing row: PASS (b2) the gather holds its budget on the OLD test's load too: 26 slices, the worst 20.17 ms (the worst road 19.606 ms)
+  PAVEMENT timing row: PASS CONTROL: the ask WITHOUT the gather (one frame, the old test) breaks the same law - 99.7 ms in 1 slice > 2 + 17.889 ms (the one-frame build: 103.8 ms)
+  PAVEMENT timing row: PASS the slicer stops at the first road past the budget: roads a slice 3 3 3 1, each once in order
+PAVEMENT  PASS    53.9 s
