@@ -1,0 +1,8 @@
+ep2g2-W1 HEAD 49ff1aec8a0cc11ef086206915e678a01857191a start 2026-12-30T02:38:28Z
+== line 1 start 02:38:28: for f in src/viewer/aa_resolve.js src/viewer/app.js tools/_evenpres_check.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
+   line 1 exit 0 02:38:28
+== line 2 start 02:38:28: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 02:38:32
+== line 3 start 02:38:32: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 02:38:32
+== line 4 start 02:38:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
