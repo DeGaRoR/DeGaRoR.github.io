@@ -14,3 +14,4 @@ GFX  GATE GFX: PASS  | exit 0, wall 1 s
 GROUNDBOX  GATE GROUNDBOX: PASS  | exit 0, wall 0 s
 HANGARVIEW  GATE HANGARVIEW: PASS  | exit 0, wall 1 s
 KTX2  GATE KTX2: PASS  | exit 0, wall 80 s
+LAKEBED  GATE LAKEBED: PASS  | exit 0, wall 11 s
