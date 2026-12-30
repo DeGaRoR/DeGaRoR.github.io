@@ -1,0 +1,7 @@
+id: smk-WN (from * A0 REDS)
+ref: 39231b46d1dfc0c67d606acfb91c2ab6d7f4db60 (claude/ci/smk-WN), fresh detached worktree, HEAD 39231b46d1dfc0c67d606acfb91c2ab6d7f4db60
+start UTC: 2026-12-30T04:58:13Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/smk/run.sh "$PWD/out-smk-N" 
+out: ci/smk-WN-out/ = out-smk-N/ copied after every step; ci/smk-WN/summary.txt = its summary.txt
