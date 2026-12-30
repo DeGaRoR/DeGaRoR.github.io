@@ -1,1 +1,58 @@
-RUNNING rudassist-1e 19:40:57
+rudassist-1e HEAD dfa0fa8394ee6b1516c9dfba9ea034a60d275140 node v22.23.5 nproc 4
+CHECK src/core/39d_rudder_assist.js | exit 0
+CHECK tools/_rudderassist_check.js | exit 0
+CHECK src/viewer/input.js | exit 0
+CHECK src/viewer/input_panel.js | exit 0
+CHECK src/viewer/sim_host.js | exit 0
+CHECK src/viewer/sim_link.js | exit 0
+CHECK src/viewer/app.js | exit 0
+CHECK tools/build.js | exit 0
+CHECK tools/run_gates.js | exit 0
+CHECK src/core/90_node_exports.js | exit 0
+BUILD | exit 0
+tools/flight_core.js (5495.7 KB), index.html (22564.6 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB) — syntax OK, build 6b9cb9614626 (576 named inputs), 3302 ms
+GATE | exit 124
+  1 OFF IS TODAY: no assist 6d6f7efd, step at OFF 6d6f7efd, DIR 50 ad5e69b8 - ok
+  2 Cub calm
+      OFF    : worst 21.9 m off the start's line, 21.9 m off the middle (start -0.0), heading 179.9 deg, ground yaw rate 112.4 deg/s, lift-off NONE
+      DIR 50 : worst 4.7 m off the start's line, 4.7 m off the middle (start -0.0), heading 6.9 deg, ground yaw rate 9.0 deg/s, lift-off t 10.9 s - FAIL: heading 6.9 deg > 5
+      DIR 100: worst 2.9 m off the start's line, 2.9 m off the middle (start -0.0), heading 4.0 deg, ground yaw rate 7.9 deg/s, lift-off t 10.9 s - ok
+      POS 100: worst 2.0 m off the start's line, 2.0 m off the middle (start -0.0), heading 3.8 deg, ground yaw rate 8.2 deg/s, lift-off t 10.9 s - ok
+  2 Cub 3 m/s across
+      OFF    : worst 16.6 m off the start's line, 16.6 m off the middle (start -0.0), heading 179.9 deg, ground yaw rate 119.0 deg/s, lift-off NONE
+      DIR 50 : worst 19.3 m off the start's line, 19.3 m off the middle (start -0.0), heading 16.0 deg, ground yaw rate 8.8 deg/s, lift-off t 10.8 s - FAIL: off the line 19.3 m > 6
+      DIR 100: worst 4.8 m off the start's line, 4.8 m off the middle (start -0.0), heading 6.3 deg, ground yaw rate 9.8 deg/s, lift-off t 10.8 s - FAIL: off the line 4.8 m > 3
+      POS 100: worst 3.3 m off the start's line, 3.3 m off the middle (start -0.0), heading 5.1 deg, ground yaw rate 10.2 deg/s, lift-off t 10.8 s - FAIL: off the middle 3.3 m > 3 + the start's 0.0
+  2 Jodel calm
+      OFF    : worst 36.9 m off the start's line, 36.9 m off the middle (start -0.0), heading 179.9 deg, ground yaw rate 125.6 deg/s, lift-off NONE
+      DIR 50 : worst 2.1 m off the start's line, 2.1 m off the middle (start -0.0), heading 9.4 deg, ground yaw rate 10.4 deg/s, lift-off t 15.2 s - FAIL: heading 9.4 deg > 5
+      DIR 100: worst 2.7 m off the start's line, 2.7 m off the middle (start -0.0), heading 6.6 deg, ground yaw rate 13.5 deg/s, lift-off t 15.1 s - FAIL: heading 6.6 deg > 5
+      POS 100: worst 1.6 m off the start's line, 1.7 m off the middle (start -0.0), heading 6.1 deg, ground yaw rate 13.4 deg/s, lift-off t 15.1 s - FAIL: heading 6.1 deg > 5
+  2 Jodel 3 m/s across
+      OFF    : worst 26.8 m off the start's line, 26.8 m off the middle (start -0.0), heading 180.0 deg, ground yaw rate 129.8 deg/s, lift-off NONE
+      DIR 50 : worst 5.3 m off the start's line, 5.3 m off the middle (start -0.0), heading 4.3 deg, ground yaw rate 20.0 deg/s, lift-off t 14.8 s - ok
+      DIR 100: worst 4.1 m off the start's line, 4.1 m off the middle (start -0.0), heading 5.6 deg, ground yaw rate 17.0 deg/s, lift-off t 14.7 s - FAIL: off the line 4.1 m > 3
+      POS 100: worst 2.6 m off the start's line, 2.6 m off the middle (start -0.0), heading 3.1 deg, ground yaw rate 17.0 deg/s, lift-off t 14.7 s - ok
+  2 C172 calm
+      OFF    : worst 48.9 m off the start's line, 48.9 m off the middle (start -0.0), heading 179.8 deg, ground yaw rate 52.0 deg/s, lift-off NONE
+      DIR 50 : worst 5.4 m off the start's line, 5.4 m off the middle (start -0.0), heading 5.6 deg, ground yaw rate 4.5 deg/s, lift-off t 19.0 s - FAIL: heading 5.6 deg > 5
+      DIR 100: worst 5.1 m off the start's line, 5.1 m off the middle (start -0.0), heading 3.6 deg, ground yaw rate 3.1 deg/s, lift-off t 19.0 s - FAIL: off the line 5.1 m > 3
+      POS 100: worst 2.2 m off the start's line, 2.2 m off the middle (start -0.0), heading 3.6 deg, ground yaw rate 3.1 deg/s, lift-off t 19.0 s - ok
+  2 C172 3 m/s across
+      OFF    : worst 176.8 m off the start's line, 176.8 m off the middle (start -0.0), heading 179.9 deg, ground yaw rate 26.8 deg/s, lift-off t 35.5 s
+      DIR 50 : worst 65.1 m off the start's line, 65.1 m off the middle (start -0.0), heading 20.5 deg, ground yaw rate 16.9 deg/s, lift-off t 19.3 s - FAIL: off the line 65.1 m > 6
+      DIR 100: worst 7.7 m off the start's line, 7.7 m off the middle (start -0.0), heading 5.0 deg, ground yaw rate 3.8 deg/s, lift-off t 19.1 s - FAIL: off the line 7.7 m > 3
+      POS 100: worst 3.4 m off the start's line, 3.4 m off the middle (start -0.0), heading 6.3 deg, ground yaw rate 3.8 deg/s, lift-off t 19.0 s - FAIL: off the middle 3.4 m > 3 + the start's 0.0
+  2b Cub HOME the other way
+      OFF    : worst 21.7 m off the start's line, 21.7 m off the middle (start -0.0), heading 179.9 deg, ground yaw rate 112.7 deg/s, lift-off NONE
+      DIR 50 : worst 4.5 m off the start's line, 4.5 m off the middle (start -0.0), heading 6.7 deg, ground yaw rate 9.0 deg/s, lift-off t 11.3 s - FAIL: heading 6.7 deg > 5
+      POS 100: worst 1.9 m off the start's line, 1.9 m off the middle (start -0.0), heading 3.7 deg, ground yaw rate 8.2 deg/s, lift-off t 11.3 s - ok
+  2b Cub HOME 8 deg off
+      OFF    : worst 18.8 m off the start's line, 18.9 m off the middle (start -0.1), heading 180.0 deg from 6 s, - at lift-off, ground yaw rate 112.4 deg/s, lift-off NONE
+      DIR 50 : worst 14.7 m off the start's line, 14.8 m off the middle (start -0.1), heading 13.0 deg from 6 s, 8.1 at lift-off, ground yaw rate 10.5 deg/s, lift-off t 10.9 s - FAIL: off the line 14.7 m > 6
+      POS 100: worst 2.9 m off the start's line, 3.1 m off the middle (start -0.1), heading 3.2 deg from 6 s, 0.8 at lift-off, ground yaw rate 10.0 deg/s, lift-off t 10.9 s - ok
+  2b Cub HOME -8 deg off the other way
+      OFF    : worst 24.4 m off the start's line, 24.3 m off the middle (start 0.1), heading 180.0 deg from 6 s, - at lift-off, ground yaw rate 113.1 deg/s, lift-off NONE
+      DIR 50 : worst 1.8 m off the start's line, 1.7 m off the middle (start 0.1), heading 3.4 deg from 6 s, 1.8 at lift-off, ground yaw rate 5.4 deg/s, lift-off t 11.3 s - ok
+      POS 100: worst 1.2 m off the start's line, 1.1 m off the middle (start 0.1), heading 1.8 deg from 6 s, 0.9 at lift-off, ground yaw rate 5.9 deg/s, lift-off t 11.3 s - ok
+DONE rudassist-1e
