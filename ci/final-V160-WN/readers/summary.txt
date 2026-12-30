@@ -10,3 +10,4 @@ FARSLOTS  GATE FARSLOTS: PASS  | exit 0, wall 7 s
 FLIGHTREC  GATE FLIGHTREC: PASS  | exit 0, wall 1 s
 GAMEPREM  GATE GAMEPREM: PASS  | exit 0, wall 14 s
 GARAGEVIEW  GATE GARAGEVIEW: PASS  | exit 0, wall 7 s
+GFX  GATE GFX: PASS  | exit 0, wall 1 s
