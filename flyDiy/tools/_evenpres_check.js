@@ -351,7 +351,7 @@ const neg = [
   [3, 'kept with the switch off', plant('site', [['    let evenKept = false;\n', '    let evenKept = !EVENPRES;\n']])],
   [4, 'the states not consulted (garage, pause, photo, screenshot, hold, hidden)', plant('head', [['&& !s.garage && !s.paused && !s.photo && !s.hold && !s.hidden', '']])],
   [4, 'a held picture shown after a return, however old', plant('head', [['aa.keptAge() > EVEN_STALE_MS', 'false'], ['document.hidden && aa && aa.dropKept && aa.dropKept()', 'false']])],
-  [6, 'the frame\'s work left in the drawn callback (no split: the held picture leaves only with that work)', plant('head', [['else if (evenHead2(ts, pc, timed)) return;', 'else if (pc) evenPresent(true);']])],
+  [6, 'the frame\'s work left in the drawn callback (no split: the held picture leaves only with that work)', (plant('head', [['else if (evenHead2(ts, pc, timed)) return;', 'else if (pc) evenPresent(true);']]) || plant('head', [['&& evenHead2(ts, timed)) return;', '&& !(ts < PACE.keepUntil(2))) evenPresent(true);']]))],
   [6, 'the hold switching eagerly (off after 3 light pictures)', plant('head', [['EVEN2_OFF_RUN = 300', 'EVEN2_OFF_RUN = 3']])],
   [2, 'a heavy picture held a callback longer (one kept right before its late callback waits for the next: an off-after-3 picture later, clause 2)', plant('head', [['    evenPresent(false);   // the drawn refresh', '    if (aa.keptAge() < 2) return false;\n    evenPresent(false);   // the drawn refresh']])],
   [2, 'a held picture let out at a 4th refresh (it waits past its first drawn callback)', plant('head', [['    evenPresent(false);   // the drawn refresh', '    if (aa.keptAge() < 40) return false;\n    evenPresent(false);   // the drawn refresh']])],
