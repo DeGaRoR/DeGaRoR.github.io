@@ -21,3 +21,5 @@
 19:54:28 final2 BORDER dsf 1.5: PASS (0 of 36 sheets over 0.02; the largest border share 0.0038) [884 s] (exit 0)
 19:54:31 final2 dsf 1 start
 20:08:28 final2 BORDER dsf 1: PASS (0 of 36 sheets over 0.02; the largest border share 0.0038) [837 s] (exit 0)
+20:08:34 final-2 git status at the end (tracked, built aside): 
+20:08:39 worktrees removed
