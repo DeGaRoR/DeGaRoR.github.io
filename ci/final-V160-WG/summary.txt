@@ -3,3 +3,7 @@ final-V160-WG (WORKER-5) - ref claude/ci/final-V160 = 19c27d9b65a9a5d0f4cd567114
 16:51:29 CHECK ok (2 files)
 16:51:33 BUILD exit 0
 16:51:33 3-hour copy: 1 line(s)
+16:51:36 == COVERGROW start
+16:55:13    COVERGROW exit 0: GATE COVERGROW: PASS
+16:55:13    wall 216.8 s; peak RSS (1 s samples) whole tree 1151 MB, largest single process 1112 MB; COVERGROW PASS   215.9 s
+16:55:13 DONE PASS 1 / FAIL 0
