@@ -1,7 +1,14 @@
-RUNNING tgp-1
+DONE ALL PASS tgp-1
 JOB tgp-1
 HEAD 43b0926ef1516ab2ad6a41097b15edca779924ae
 node v22.24.0 nproc 4 start 2026-12-30T00:24:17Z
+end 2026-12-30T05:19:11Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+== side B (9559 s)
+== side A (8129 s)
+TGP NO VERDICT: no result line

@@ -3,3 +3,4 @@ ref claude/ci/tgp-1 43b0926ef1516ab2ad6a41097b15edca779924ae, HEAD 43b0926ef1516
 start 2026-12-30T00:24:15Z; nproc 4; node v22.24.0
 command (repo root): bash ci/tgp-1/run.sh "$PWD/ci/tgp-1-out"
 node only, alone (a timing probe of the town steps: the ms for information; no helper beside it)
+end 2026-12-30T05:19:15Z; run.sh exit 0

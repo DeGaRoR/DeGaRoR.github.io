@@ -3,3 +3,11 @@
  "side": "B",
  "error": "Error: no town geometry waiting (?town=1 did not defer it)\n    at side (/workspace/wt/tgp/ci/tgp-1/probe.js:31:49)"
 }
+== side A (8129 s)
+{
+ "side": "A",
+ "error": "no result line",
+ "exit": null,
+ "tail": "premises dress site:s67/i1 Cannot read properties of null (reading '0')\n"
+}
+TGP NO VERDICT: no result line
