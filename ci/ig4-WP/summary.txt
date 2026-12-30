@@ -1,1 +1,1 @@
-RUNNING ig4-WP (started 09:57:51): claude/ci/ig4-1 45cd708cd, bash ci/ig4/run.sh P "/workspace/wt-job-ig4-WP/out-ig4-P" as written from the repo root, list ci/ig4/ig4-WP.txt as committed, alone; out-ig4-P/ pushed in place after every list line
+=== CMD exit=0 2026-12-30T10:25:25Z

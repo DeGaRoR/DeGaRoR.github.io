@@ -1,0 +1,17 @@
+ig4-WP HEAD 7bf35e70feb5c9a43cb15577139ce788d074a566 start 2026-12-30T09:57:55Z
+== line 1 start 09:57:55: node --check src/viewer/render_world.js && echo "CHECK ok"
+   line 1 exit 0 09:57:55
+== line 2 start 09:57:55: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 09:57:59
+== line 3 start 09:57:59: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 09:57:59
+== line 4 start 09:57:59: node tools/perf/impfill_probe.js ../ci/impfill-5-out --q gfx=potato --cases control,row0cut; echo "## impfill-5 exit $?"
+   line 4 exit 0 10:25:11
+== line 5 start 10:25:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS
+   line 5 exit 0 10:25:16
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+PROGRAMS  PASS     4.8 s
+== per gate (ig4-WP, 10:25:16)
+PROGRAMS PASS       1 PASS;
+REDS IG4 W P DONE 10:25:16: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

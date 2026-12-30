@@ -1,3 +1,7 @@
 HEADCHECK git rev-parse HEAD = 45cd708cdf3fdf27d8b552df22129193eb6487a6 = the job's ref 45cd708cdf3fdf27d8b552df22129193eb6487a6
 MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-30T09:57:51Z)
 === CMD 2026-12-30T09:57:51Z: W=$PWD; ID=ig4-WP; O=$W/ci/$ID; X=$W/out-ig4-P; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $X; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/ig4-1 45cd708cd, bash ci/ig4/run.sh P \"$X\" as written from the repo root, list ci/ig4/ig4-WP.txt as committed, alone; out-ig4-P/ pushed in place after every list line" > $O/summary.txt; git add -f out-ig4-P ci/impfill-5-out 2>/dev/null; git add -f out-ig4-P; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/ig4/run.sh P "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(grep -c "^   line [0-9]* exit" $X/summary.txt 2>/dev/null); M=${M:-0}; if [ "$M" -gt "$N" ]; then N=$M; git add -f out-ig4-P ci/impfill-5-out 2>/dev/null; git add -f out-ig4-P; bash $FB $W $ID "after list line $M" > /dev/null 2>&1; fi; done; wait $P; tail -3 $X/summary.txt
+== per gate (ig4-WP, 10:25:16)
+PROGRAMS PASS       1 PASS;
+REDS IG4 W P DONE 10:25:16: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+=== CMD exit=0 2026-12-30T10:25:25Z
