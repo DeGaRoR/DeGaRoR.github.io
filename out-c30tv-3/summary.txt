@@ -64,3 +64,8 @@ WATERDAMP PASS   117.0 s
 GATE PILOTACT: PASS
 PILOTACT  PASS    84.1 s
 == line 16 start 03:21:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEBACK
+   line 16 exit 0 03:22:50
+GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+GATE POSEBACK: PASS
+POSEBACK  PASS    56.9 s
+== line 17 start 03:22:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
