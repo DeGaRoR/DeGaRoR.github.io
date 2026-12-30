@@ -88,3 +88,7 @@ GATE STRIPWORKER
 GATE STRIPWORKER: PASS
 STRIPWORKER PASS   519.5 s
 == line 21 start 15:30:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+   line 21 exit 0 15:37:11
+GATE PILOTMATRIX: PASS
+PILOTMATRIX PASS   401.5 s
+== line 22 start 15:37:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFALL
