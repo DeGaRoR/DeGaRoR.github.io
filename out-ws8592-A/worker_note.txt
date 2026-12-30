@@ -1,0 +1,2 @@
+WORKER-10 05:10:56Z: correction to wA_meta.txt: the tgp-1 probe could NOT be protected from the OOM killer (writing a negative oom_score_adj was refused here); ws8592-WA runs beside tgp-1 side A as A0 asked (NOW); GDSLICE's page children run one at a time (6 GB heap each), memory watched.
+WORKER-10: and a typo in wA_meta.txt: the list is ci/ws8592/ws8592-WA.txt (run.sh and the list exactly as committed).
