@@ -1,0 +1,2 @@
+job pilot-rudassist-1g (* A0 REDS): claude/pilot-rudassist-1g-job = 35f73a0d464f2220658eb6d7f17cec12779eb55d (parent ff643991ee), ancestor 19c27d9b65 required; cmd from the repo root: bash ci/rudassist-1g/run.sh "$PWD/out-rudassist-1g" (the job's committed script, as committed); WORKER-4, nproc 4, alone; start 2026-12-30T22:28:34Z
+note: the committed script runs 'run_gates.js --jobs=1 --only=X' (no --no-build, no --verbose), so run_gates builds again itself; A0's message listed --no-build --verbose: the committed script was followed, as the message said.
