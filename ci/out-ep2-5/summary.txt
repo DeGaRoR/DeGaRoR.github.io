@@ -48,3 +48,4 @@ PACECADENCE PASS       1 PASS;
 POSTFX PASS       1 PASS;
 BOOT PASS       1 PASS;
 REDS EP2 W 5 DONE 02:24:03: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
