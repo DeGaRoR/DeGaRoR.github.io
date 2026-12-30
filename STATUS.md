@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-30T02:03:57Z (UTC)
+- updated: 2026-12-30T02:35:05Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: c30tv-W7 HERE (since 01:59Z)
-- last progress: 02:03Z aas2-W7 PUSHED: PASS 9 / FAIL 0 / NO VERDICT 0; c30tv-W7 STARTED 01:59Z
-- queue: c30tv-W7 (A0 30 Dec catch-up count on TV2b; 9fa6d83302; 22 gates + DERIVED 2; ~1.9 h): RUNNING HERE since 01:59Z
+- running job: stepcost-6 HERE (cut-in); c30tv-W7 resumes at START=8 after
+- last progress: 02:35Z c30tv-W7 paused: lines 1-7 done; my stop fired during line 8 (DERIVED), so line 8 reruns whole at START=8. stepcost-6 STARTED
+- queue: stepcost-6 (Pilot WS-858, SMOOTHNESS cut-in for the 05:00Z TV3 path; 5c174566e9; ~35 min): RUNNING HERE since 02:35Z
+c30tv-W7 (9fa6d83302): PAUSED after line 7 (line 8 cut by my stop, see the branch); resumes at START=8 after stepcost-6
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
