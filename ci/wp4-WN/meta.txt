@@ -1,0 +1,9 @@
+job wp4-WN
+ref 992500ff511c7f097b0c7b8643b4b0ed014cee65 -> 992500ff511c7f097b0c7b8643b4b0ed014cee65
+start 2026-12-30T06:17:20Z
+nproc 4
+build 0
+cwd /workspace/wt-job-wp4-WN
+cmd:
+W=$PWD; ID=wp4-WN; O=$W/ci/$ID; X=$W/out-wp4-N; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $X; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/wp4-1 992500ff5, bash ci/wp4/run.sh N \"$X\" as written from the repo root, list ci/wp4/wp4-WN.txt as committed, alone; out-wp4-N/ pushed in place after every list line" > $O/summary.txt; git add -f out-wp4-N; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/wp4/run.sh N "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(grep -c "^   line [0-9]* exit" $X/summary.txt 2>/dev/null); M=${M:-0}; if [ "$M" -gt "$N" ]; then N=$M; git add -f out-wp4-N; bash $FB $W $ID "after list line $M" > /dev/null 2>&1; fi; done; wait $P; tail -3 $X/summary.txt
+HEADCHECK git rev-parse HEAD = 992500ff511c7f097b0c7b8643b4b0ed014cee65 = the job's ref 992500ff511c7f097b0c7b8643b4b0ed014cee65

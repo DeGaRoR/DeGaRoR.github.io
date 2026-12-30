@@ -1,0 +1,1 @@
+RUNNING wp4-WN (started 06:17:21): claude/ci/wp4-1 992500ff5, bash ci/wp4/run.sh N "/workspace/wt-job-wp4-WN/out-wp4-N" as written from the repo root, list ci/wp4/wp4-WN.txt as committed, alone; out-wp4-N/ pushed in place after every list line
