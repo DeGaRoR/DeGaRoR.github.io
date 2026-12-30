@@ -27,3 +27,4 @@ the 3-hour copy made
   FAIL etrainer moved, its build file changed (926f174a3 -> e19d39a04): empty 419.626 -> 411.015; min mass 489.626 -> 481.015; typ mass 499.626 -> 491.015
   FAIL stearman moved, its build file changed (4a5a43859 -> b21f80c09): empty 881.988 -> 888.244; min mass 983.308 -> 989.564; min cgMAC 26.1379 -> 27.1395; min sm 7.66782 -> 6.6944; typ mass 1024.63 -> 1030.88; typ cgMAC 26.6979 -> 27.656; typ sm 7.10158 -> 6.16887; mtow cgMAC 31.1692 -> 32.065; mt
   FAIL ls4 moved, its build file changed (7a39b2efe -> aa7ec7bfa): empty 237.774 -> 258.277; min mass 477.774 -> 498.277; min Vs 76.5164 -> 78.6123; min LD 34.719 -> 49.4985; min cgMAC 29.0637 -> 30.3683; min sm 31.7607 -> 30.0234; typ mass 487.774 -> 508.277; typ Vs 77.3233 -> 79.3972; typ LD 34.71
+DONE PASS 6 / FAIL 4 11:40:00

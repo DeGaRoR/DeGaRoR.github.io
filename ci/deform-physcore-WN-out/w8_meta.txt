@@ -1,3 +1,4 @@
 job deform-physcore-WN (from * A0 REDS); W8 start 2026-12-30T11:00:29Z; HEAD 46c25b648884d8dc0376a0f20ef7b0fa76adcd53; nproc 4; node v22.24.0
 out: ci/deform-physcore-WN-out/ on claude/ci-results-deform-physcore-WN (commands.txt, summary.txt, build.log, <GATE>.log each whole), pushed after every gate; nothing under flyDiy/ committed
 W8 screen: no gate file names a browser launcher; DMGINTEGRITY reads process.hrtime for a REPORT line only (no limit); SIZING runs as its row's --check (no --write)
+W8 end 2026-12-30T11:40:00Z
