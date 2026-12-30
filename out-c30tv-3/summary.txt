@@ -39,3 +39,8 @@ CABINFAR  PASS   819.9 s
 GATE GLIDE: PASS
 GLIDE     PASS   565.9 s
 == line 10 start 02:55:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
+   line 10 exit 0 03:04:25
+GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+GATE DMGHEAL: PASS
+DMGHEAL   PASS   549.9 s
+== line 11 start 03:04:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
