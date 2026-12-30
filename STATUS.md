@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T06:33:38Z (UTC)
+- updated: 2026-12-30T07:10:32Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: w862-WN (Engines WS-862, by 10:30Z)
-- last progress: 2026-12-30T06:33:37Z w862-WN starts: 8 node gates one at a time, the list as committed, no line held
+- running: none: HOLDING
+- last progress: 2026-12-30T07:10:32Z w862-WN ended; holding
 
 ## Queue (in order)
 RUNNING: w862-WN (a9ef1f22d, Engines WS-862, needed by 10:30Z; no line held) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT).
