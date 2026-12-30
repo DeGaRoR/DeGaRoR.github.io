@@ -6,3 +6,16 @@ ws8593-WA HEAD 54f1e8ecf510f6b25cb09ba09174d5c07d806cf5 start 2026-12-30T06:04:4
 == line 3 start 06:04:48: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 3 exit 0 06:04:48
 == line 4 start 06:04:48: free -m | head -2; node tools/run_gates.js --no-build --jobs=1 --verbose --only=GDSLICE
+   line 4 exit 1 06:20:12
+  FAIL home: the sliced grid = the one-shot grid of the SAME moment (?gdcheck=1), to the byte (298 cells differ; occupied 13117 / 13126; origin [[-5.469,-3.621,-1.307],[-5.469,-3.621,-1.307]])
+  FAIL w14: the sliced grid = the one-shot grid of the SAME moment (?gdcheck=1), to the byte (18 cells differ; occupied 13309 / 13323; origin [[-5.469,-3.621,-1.307],[-5.469,-3.621,-1.307]])
+GATE GDSLICE: FAIL (2)
+GDSLICE   FAIL   923.4 s
+== line 5 start 06:20:12: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 5 exit 0 06:20:15
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     3.2 s
+== per gate (ws8593-WA, 06:20:15)
+GDSLICE FAIL       1 FAIL (2);
+COMMITHYGIENE PASS       1 PASS;
+REDS WS8593 W A DONE 06:20:15: PASS 1 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
