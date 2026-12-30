@@ -35,7 +35,7 @@
 //   8. the loop never dies between the callback and its task: a hidden tab while the rest is queued, lost messages, a lost context
 //      with a picture held - the loop still draws to the end (the watchdog counted).
 //   9. DELAY IS NOT SLOWNESS: pictures on the screen per second with the switch on no fewer than off less 1 % (20-38, 24-30 ms, a ramp in,
-//      work jumping 10 / 45 ms).
+//      work jumping 10 / 45 ms); its negative: the rest posted late (the frame's work a refresh behind its drawn callback).
 //   5. A NEGATIVE for each: a fault planted in the switch's own text turns its row red (keep never asked, the work left in the
 //      callback, the hold switching eagerly, the next frame asked only by the rest, the states not consulted, a stale picture shown,
 //      kept with the switch off, the drop cut from the resize path; the tail set to 0).
@@ -352,6 +352,7 @@ const neg = [
   [6, 'the frame\'s work left in the drawn callback (no split: the held picture leaves only with that work)', plant('head', [['else if (evenHead2(ts, pc, timed)) return;', 'else if (pc) evenPresent(true);']])],
   [6, 'the hold switching eagerly (off after 3 light pictures)', plant('head', [['EVEN2_OFF_RUN = 300', 'EVEN2_OFF_RUN = 3']])],
   [2, 'a held picture let out at a 4th refresh (it waits past its first drawn callback)', plant('head', [['    evenPresent(false);   // the drawn refresh', '    if (aa.keptAge() < 40) return false;\n    evenPresent(false);   // the drawn refresh']])],
+  [9, 'the rest posted late (the frame\'s work one refresh behind its drawn callback)', plant('head', [['EV2.ch.port2.postMessage(0);', 'setTimeout(evenRest2, 17);']])],
   [8, 'the next animation frame asked only by the rest', plant('head', [['if (!timed && !cont) requestAnimationFrame(loop);', 'if (!timed && (cont || !EV2.hold)) requestAnimationFrame(loop);']])],
 ];
 for (const [row, nm, c] of neg) {
