@@ -6,3 +6,12 @@ pushed (check): 27944041dd
 === CMD exit=0 2026-12-30T18:55:33Z
 === CMD 2026-12-30T18:55:33Z: [ -f ci/final-2-WP/CHECK_OK ] && ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/final-2-WP/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/final-2-WP/build.txt ); [ -f ci/final-2-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD final-2-WP build
 BUILD exit 0
+pushed (build): 40d4be5665
+=== CMD exit=0 2026-12-30T18:55:40Z
+=== CMD 2026-12-30T18:55:40Z: [ -f ci/final-2-WP/CHECK_OK ] && ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" | tee ../ci/final-2-WP/long_copy.txt )
+3-hour copy: 1 line(s) changed
+=== CMD exit=0 2026-12-30T18:55:40Z
+=== CMD 2026-12-30T18:55:40Z: [ -f ci/final-2-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/f2_list.sh
+TREESHEETS exit 0, wall 1149 s
+GATE TREESHEETS: PASS
+TREESHEETS PASS  1148.7 s
