@@ -28,3 +28,7 @@ WS109     PASS  1387.4 s
 GATE ALTIPORT: FAIL (4)
 ALTIPORT  FAIL   979.0 s
 == line 8 start 14:40:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RADIALDIV
+   line 8 exit 0 14:50:39
+GATE RADIALDIV: PASS
+RADIALDIV PASS   635.2 s
+== line 9 start 14:50:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN

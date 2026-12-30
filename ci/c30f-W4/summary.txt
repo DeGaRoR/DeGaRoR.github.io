@@ -1,2 +1,2 @@
-RUNNING c30f-W4 on WORKER-4, 14:40Z; run.sh's summary so far is ci/c30f-W4/out-c30f-4/summary.txt; its last line:
-== line 8 start 14:40:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RADIALDIV
+RUNNING c30f-W4 on WORKER-4, 14:50Z; run.sh's summary so far is ci/c30f-W4/out-c30f-4/summary.txt; its last line:
+== line 9 start 14:50:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
