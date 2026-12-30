@@ -1,0 +1,33 @@
+  Cub HOME > w7, then w6: 54000 steps, track bbbf0c18, median 0.137 ms, drawn trees at the end 0 sets / 0 trunks (--fill=0 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+    first air t 116.0 s, air steps 47042
+    said t 116 vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+    said t 176 new-destination: the destination is now Old Community Runway - re-planning the arrival from here
+    slowest: t 174.8 CLIMB>ENROUTE 27.97 ms, 20071 world questions, 0 trunks walked [terrainH 6823, waterH 3727, canopyH 3325, canopyAt 6196, near 0], VPROFILE.plan x1 10.4 ms (11216 of the questions) at (1188, 1515) 202 m up
+    most questions: t 174.8 CLIMB>ENROUTE 27.97 ms, 20071 world questions, 0 trunks walked [terrainH 6823, waterH 3727, canopyH 3325, canopyAt 6196, near 0], VPROFILE.plan x1 10.4 ms (11216 of the questions) at (1188, 1515) 202 m up
+      slow t 174.8 CLIMB>ENROUTE 27.97 ms, 20071 world questions, 0 trunks walked [terrainH 6823, waterH 3727, canopyH 3325, canopyAt 6196, near 0], VPROFILE.plan x1 10.4 ms (11216 of the questions) at (1188, 1515) 202 m up
+      slow t 0 DEPART>TAXI 25.02 ms, 7101 world questions, 0 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+      slow t 175.97 ENROUTE 16.27 ms, 19479 world questions, 0 trunks walked [terrainH 6640, waterH 3604, canopyH 3308, canopyAt 5927, near 0], VPROFILE.plan x1 7.3 ms (10707 of the questions) at (1210, 1534) 205 m up
+      slow t 0.12 TAXI 2.98 ms, 9 world questions, 0 trunks walked [terrainH 6, waterH 3, canopyH 0, canopyAt 0, near 0] at (-152, 618) 1 m up
+      slow t 174.82 ENROUTE 2.84 ms, 203 world questions, 0 trunks walked [terrainH 78, waterH 75, canopyH 50, canopyAt 0, near 0] at (1188, 1515) 202 m up
+      slow t 254.67 ENROUTE 1.90 ms, 189 world questions, 0 trunks walked at (876, -372) 394 m up
+      slow t 174.93 ENROUTE 1.71 ms, 203 world questions, 0 trunks walked at (1190, 1517) 202 m up
+      slow t 276.02 ENROUTE 1.68 ms, 189 world questions, 0 trunks walked at (707, -983) 449 m up
+      slow t 389.33 ENROUTE 1.61 ms, 69 world questions, 0 trunks walked at (-178, -4189) 783 m up
+      slow t 546.92 ENROUTE 1.61 ms, 69 world questions, 0 trunks walked at (-1541, -9124) 781 m up
+      slow t 546.23 ENROUTE 1.55 ms, 69 world questions, 0 trunks walked at (-1535, -9103) 781 m up
+      slow t 320.42 ENROUTE 1.52 ms, 189 world questions, 0 trunks walked at (359, -2244) 584 m up
+      slow t 628.8 ENROUTE 1.52 ms, 69 world questions, 0 trunks walked at (-2250, -11689) 777 m up
+      slow t 645.37 ENROUTE 1.52 ms, 69 world questions, 0 trunks walked at (-2393, -12208) 687 m up
+      slow t 255.57 ENROUTE 1.49 ms, 189 world questions, 0 trunks walked at (869, -398) 396 m up
+      phase t 0 DEPART>TAXI 25.02 ms, 7101 world questions, 0 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+      phase t 94.27 TAXI>STOP 0.11 ms, 9 world questions, 0 trunks walked at (-112, 385) 1 m up
+      phase t 94.68 STOP>HOLD 0.09 ms, 9 world questions, 0 trunks walked at (-112, 386) 1 m up
+      phase t 96.7 HOLD>ROLL 0.20 ms, 13 world questions, 0 trunks walked at (-112, 386) 1 m up
+      phase t 107.02 ROLL>LIFTOFF 0.22 ms, 12 world questions, 0 trunks walked at (-37, 450) 1 m up
+      phase t 115.97 LIFTOFF>CLIMB 0.16 ms, 9 world questions, 0 trunks walked at (100, 569) 15 m up
+      phase t 174.8 CLIMB>ENROUTE 27.97 ms, 20071 world questions, 0 trunks walked [terrainH 6823, waterH 3727, canopyH 3325, canopyAt 6196, near 0], VPROFILE.plan x1 10.4 ms (11216 of the questions) at (1188, 1515) 202 m up
+    most trunks walked: t 0 DEPART>TAXI 25.02 ms, 7101 world questions, 0 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  ok   Cub HOME > w7, then w6: A. no pilot step over 30 ms (28.0 ms, machine median 0.137 ms)
+  FAIL Cub HOME > w7, then w6: B1. no pilot step asks the world over 2000 questions (20071)
+  ok   Cub HOME > w7, then w6: B2. no pilot step walks over 50000 drawn trunks (0)
+  ok   Cub HOME > w7, then w6: C. the flight reaches the air (first CLIMB off the ground: t 116.0 s)
