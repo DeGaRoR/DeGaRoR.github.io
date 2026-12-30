@@ -48,3 +48,8 @@ ATMO      PASS     1.2 s
    line 12 exit 0 12:24:26
 GATE CLOUD: PASS
 CLOUD     PASS   976.4 s
+== line 13 start 12:24:29: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVERGROW
+   line 13 exit 0 12:31:57
+GATE COVERGROW
+GATE COVERGROW: PASS
+COVERGROW PASS   448.3 s
