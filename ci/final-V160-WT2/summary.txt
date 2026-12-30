@@ -7,3 +7,4 @@ SCENERYED | exit 0 | GATE SCENERYED: PASS | peak RSS 2341 MiB summed tree / 2302
 SCENERYED PASS    44.6 s
 PREMISES | exit 0 | GATE PREMISES: PASS | peak RSS 1731 MiB summed tree / 1693 MiB largest process | wall 72.4 s | 16:50:06-16:51:19Z
 PREMISES  PASS    72.1 s
+DONE final-V160-WT2 16:51:25Z
