@@ -10,3 +10,4 @@ TRAILER   PASS   232.8 s
 == per gate (c30tv-WTR, 08:12:26)
 TRAILER PASS       1 PASS;
 REDS C30TV W TR DONE 08:12:26: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
