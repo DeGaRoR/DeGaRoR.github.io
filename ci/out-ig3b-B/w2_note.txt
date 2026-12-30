@@ -1,0 +1,1 @@
+-- WORKER-2: HEAD fe28f9c109b3cc0171082ede61bb311402308263 (checked = fe28f9c109b3cc0171082ede61bb311402308263); run from the repo root in fresh env -i shells; passes: 1; end 2026-12-30T08:32:27Z; OOM kills: 0
