@@ -69,7 +69,17 @@ function makeRudderAssist(sim, def, world) {
   const fsim = Object.create(sim);
   Object.defineProperty(fsim, 'ctl', { value: sc });
   let t = 0;
-  const SV = makeServos(fsim, def, { pilot: 'pilot', now: () => t, trike, rotateTD, TW,
+  // THE BAND THE TRIM WINDS IN, AT THE STRENGTH (the second cloud run, 30 Dec: Direction 50 % left the C172 65 m off in 3 m/s
+  // across, its heading 20 deg off - groundSteer winds its standing rudder only within steerIBand (0.10 rad) of the line, and
+  // a loop half as firm stands twice as far off, so it never wound). The servos read their gains through def.params.ap first
+  // (39b g()): here a copy whose steerIBand is the plane's over the strength - at 100 % the autopilot's own, to the bit
+  let kNow = 1;
+  const A0 = (def && def.params && def.params.ap) || {};
+  const apS = Object.create(A0);
+  Object.defineProperty(apS, 'steerIBand', { get: () => (A0.steerIBand ?? SERVO_GAINS.steerIBand) / kNow });
+  const defS = Object.create(def);
+  defS.params = Object.create(def.params || {}); defS.params.ap = apS;
+  const SV = makeServos(fsim, defS, { pilot: 'pilot', now: () => t, trike, rotateTD, TW,
     features: { trimCalm: true, groundP1D: true, xwBank: true, water: true } });
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const wrap = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
@@ -99,6 +109,7 @@ function makeRudderAssist(sim, def, world) {
   R.step = (dt, ctl, ped, mode, strength, lim) => {
     if (!RA_MODES.includes(mode)) { R.share = 0; R.brakeD = 0; return 0; }
     const k = Math.max(0.1, Math.min(1, Number.isFinite(strength) ? strength : 1)), pos = mode === 'pos';
+    kNow = k;
     t += dt;
     const [xA, yU, zR] = sim.axes();
     const vcg = sim.cgVel(), cg = sim.cgPos(), o = sim.out || {}, onG = sim.wheelsOnGround();
