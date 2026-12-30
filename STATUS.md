@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T16:47:17Z (UTC)
+- updated: 2026-12-30T17:46:32Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: final-V160-WN readers (41 gates)
-- last progress: 2026-12-30T16:47:17Z final-V160 readers start: 41 node gates each alone; 6 left for a timing/Chrome worker (readers.txt)
+- running: none: HOLDING
+- last progress: 2026-12-30T17:46:32Z final-V160 readers ended; holding
 
 ## Queue (in order)
 RUNNING: final-V160-WN readers (19c27d9b65, 41 node gates each alone) -> then HOLDING. HELD for a decision: ws846u-1n.
