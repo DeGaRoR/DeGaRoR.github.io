@@ -1,0 +1,7 @@
+id: w8663-WN (from * A0 REDS)
+ref: 1d1955671ad51055936f13348a0bed64ffc36be8 (claude/ci/w8663-WN), fresh detached worktree, HEAD 1d1955671ad51055936f13348a0bed64ffc36be8
+start UTC: 2026-12-30T10:27:08Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/w8663/run.sh "$PWD/out-w8663-N" 
+out: ci/w8663-WN-out/ = out-w8663-N/ copied after every step; ci/w8663-WN/summary.txt = its summary.txt
