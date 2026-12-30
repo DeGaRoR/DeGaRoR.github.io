@@ -113,3 +113,4 @@ APHONEST  PASS   250.4 s
 PARKED    PASS   547.7 s
 PETRELTRIM PASS    73.4 s
 == WORKER-5 05:25:33: the list is HELD here, after line 18, for ws8592-WB (A0: a job NOW, needed by 05:45Z). run.sh was frozen while line 18 ran, so it never started line 19; the 'line 18 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 18's process status). It resumes in this same tree with START=19 bash ci/c30tv/run.sh 5 <same OUT>.
+== line 19 start 05:27:58: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NEWPLANE,METKIT,MAPBAKE,PANELGEAR,MIXLEAD,TOWNKIT,FITMANUAL,HEADING,STORYPACK,GRASSSIDES,DRYHULL,JOIN
