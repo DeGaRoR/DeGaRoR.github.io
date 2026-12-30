@@ -4,3 +4,8 @@ smk-WP HEAD b5f467ef6e55146d45eefc376311023e7c123d6f start 2026-12-30T04:58:21Z
 == line 2 start 04:58:24: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 2 exit 0 04:58:24
 == line 3 start 04:58:24: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=FRAMECOST
+   line 3 exit 0 05:03:32
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   308.3 s
+== line 4 start 05:03:32: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SIMWORKER-PAGE
