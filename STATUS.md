@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T10:55:50Z (UTC)
+- updated: 2026-12-30T11:05:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: deform-physfig-1 (Deform, alone, hard stop 13:45Z)
-- last progress: 2026-12-30T10:55:50Z deform-physfig-1 starts: job.sh as written (both trees built, real_check --quick)
+- running: none: HOLDING
+- last progress: 2026-12-30T11:05:27Z deform-physfig-1 ended; holding
 
 ## Queue (in order)
 RUNNING: deform-physfig-1 (9e5073fdf, Deform physics figures, alone, hard stop 13:45Z) -> then HOLDING. HELD for a decision: ws846u-1n (PREMISES, PAVEMENT).
