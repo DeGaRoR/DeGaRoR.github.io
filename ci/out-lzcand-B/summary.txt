@@ -1,1 +1,8 @@
-RUNNING lzcand-WB: started 10:59 UTC on 34fd4412b70f7ef2ee90bf76312f45f7ad73b6ec (HEAD checked)
+lzcand-WB HEAD 34fd4412b70f7ef2ee90bf76312f45f7ad73b6ec start 2026-12-30T10:59:29Z
+== line 1 start 10:59:29: echo "CHECK ok"
+   line 1 exit 0 10:59:29
+== line 2 start 10:59:29: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 10:59:32
+== line 3 start 10:59:32: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 10:59:32
+== line 4 start 10:59:32: env -i PATH="$PATH" HOME="$HOME" PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/run_gates.js --no-build --jobs=1 --verbose --only=LAZY
