@@ -25134,6 +25134,9 @@
       // says NaN (its clock never ran) - it read 1.000 there, taken for 100 % physics
       get dilation() { const w = wk(); if (w) return Number.isNaN(w.dil) ? null : w.dil; if (P.legacy) return null; return P.wallW > 0.2 ? P.simW / P.wallW : 1; },   // the sim's seconds over the wall's, the last second (G612)
       budgetMs: () => 1000 / (capOf() || 60),
+      // WS-847 EVENPRES: may the loop keep a picture's last pass for the next callback? Only under a cap of 30 or less (STEADY-20's
+      // 20 included) on the pacer's own clock: at 60, or with no cap (off), or on the rig's legacy clock, no picture is ever delayed
+      mayKeep: () => { if (P.legacy || P.mode === 'off') return false; const c = (ST.cap && P.mode === 30) ? ST.cap : capOf(); return c > 0 && c <= 30; },
       state: () => ({ mode: P.mode, cap: capOf(), legacy: P.legacy, steps: P.steps, dt: P.dt, stats: Object.assign({}, P.stats), holdUpS: Math.max(0, (P.holdUp - performance.now()) / 1000) | 0,
                       dilation: api.dilation, stepMs: wk() ? wk().stepMs : P.stepMs, otherMs: P.otherMs, droppedS: wk() ? wk().droppedS : P.droppedS, workMs: P.lastWork, rateFps: P.lastRate || 0, trials: P.trials,
                       simw: !!wk(), steady: { on: ST.on, cap: ST.cap || null, trial: !!ST.trial, tries: ST.tries, holdUpS: Math.max(0, (ST.holdUp - performance.now()) / 1000) | 0, stats: Object.assign({}, ST.stats) } }) };
@@ -25411,9 +25414,33 @@
     };
   }
   let evenT = 0, evenRun = false;   // EVEN-WAIT: the timer a refused refresh left (PACE.waitMs); this frame is the timer's
+  // WS-847 EVENPRES (perf lead, 30 Dec 2026; ?evenpres=1, off by default): THE LAST PASS GOES OUT IN THE NEXT CALLBACK. Under the cap
+  // of 30 a picture's work of about one refresh straddles the refresh edge: one picture reaches the screen after 1 refresh, the next
+  // after 3 (the 1/3 pairs, WS-847 plan). Kept back, the last pass (the resolve onto the canvas, the post hook, the tap, the sun's
+  // glare) goes out at the pacer's next callback - the refused refresh in between, or the head of the next frame when the work ran
+  // past it - so a picture's commit lands on a refresh after its work, whatever its length under two refreshes. The cost: a quick
+  // picture is shown up to one refresh later. Never kept (evenMayKeep): no cap or 60, the rig's clock, the garage, a pause or photo
+  // mode or a shot pending, a hold, a hidden page, the first pictures after any of those (a load included); a kept picture older
+  // than EVEN_STALE_MS (the page was away) is dropped, never shown. FLYDIY_PRES counts the pictures as they reach the canvas.
+  const EVENPRES = !!(typeof window !== 'undefined' && window.location && /[?&]evenpres=1(&|$)/.test(window.location.search || ''));
+  const EVEN_STALE_MS = 100, EVEN_LEAD = 3;   // (the first 3 keepable frames of a run present at once)
+  const EVK = { run: 0 };
+  function evenMayKeep(s) { return !!(s.on && s.pace && s.aa && !s.garage && !s.paused && !s.photo && !s.hold && !s.hidden); }
+  const PRES = (typeof window !== 'undefined') ? (window.FLYDIY_PRES = { on: EVENPRES, n: 0, t: 0, kept: 0, late: 0, dropped: 0 }) : { n: 0 };
+  function presMark(late) { PRES.n++; PRES.t = perfNow(); if (late) PRES.late++; }
+  function evenPresent() {   // the kept picture out now - or dropped when the page was away (a stale picture is never shown)
+    if (aa.keptAge() > EVEN_STALE_MS) { aa.dropKept(); PRES.dropped++; return; }
+    if (aa.presentKept()) presMark(true);
+  }
+  if (EVENPRES && typeof document !== 'undefined' && document.addEventListener)
+    document.addEventListener('visibilitychange', () => { if (document.hidden && aa && aa.dropKept && aa.dropKept()) PRES.dropped++; });
+  if (EVENPRES && renderer && renderer.domElement && renderer.domElement.addEventListener)
+    renderer.domElement.addEventListener('webglcontextlost', () => { if (aa && aa.dropKept && aa.dropKept()) PRES.dropped++; });
   function loop(ts) {
     const timed = evenRun; evenRun = false;
     if (!timed) requestAnimationFrame(loop);   // (a timed frame: the refresh asked for at the refused one is still pending)
+    // WS-847: a kept picture goes out first, before anything of this callback can move the camera, the scene or the target
+    if (EVENPRES && aa && aa.kept && aa.kept()) evenPresent();
     POSE_LERP.back();                  // G1100: a frame that threw between the swap and its restore leaves nothing drawn behind
     const pc = PACE.frame(ts);
     if (!pc) {                         // the cap: this refresh is not ours
@@ -25875,11 +25902,21 @@
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
     solidSort.cabin(CABIN_FIRST && !inShed && !inGarage && cam.mode === 'cockpit' ? craft : null);   // CABIN-FIRST (top of the file): the main picture only
     seatCullApply(inShed);   // SEAT-CULL (above GAUGECULL): the main picture only
+    // WS-847 EVENPRES: may this picture's last pass wait for the next callback (evenMayKeep, above the loop)
+    let evenKept = false;
+    if (EVENPRES) {
+      const may = evenMayKeep({ on: true, pace: PACE.mayKeep(), aa: !!(aa && aa.target && aa.target()), garage: inGarage || !!introAt || inShed,
+                                paused: !!(userPaused || photoOn), photo: !!photoGrab, hold: !!(holdRender || relHold),
+                                hidden: !!(typeof document !== 'undefined' && document.hidden) });
+      EVK.run = may ? EVK.run + 1 : 0;
+      evenKept = may && EVK.run > EVEN_LEAD;
+    }
     try {
       if (relHold) framePresented = false;
-      else if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
+      else if (aa) { const r = aa.render(inGarage && !introAt ? garageScene() : scene, camera, evenKept); framePresented = r !== 'held'; evenKept = r === 'kept'; }
       else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     } finally { seatCullRestore(); }
+    if (EVENPRES) { if (evenKept) PRES.kept++; else if (framePresented) presMark(false); }   // (WS-847: a kept picture is counted when it goes out; off: nothing)
     solidSort.cabin(null);
     matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
@@ -25921,7 +25958,8 @@
         const hE = window.ATMO && ATMO.seen && !ATMO.NIGHTSUN_OFF ? (L.isMoon ? ATMO.seen().moon.hor : ATMO.seen().sun.hor) : 1;
         SKY_GLARE.update(camera, glareDir, { lum: (0.2126 * L.T[0] + 0.7152 * L.T[1] + 0.0722 * L.T[2]) * cT, seen: hE, isMoon: L.isMoon, phase: L.phase, seat: !inShed && cam.mode === 'cockpit',   // (GLARE-SEAT: no ray from the seat)
                                              aspect: renderer.domElement.width / Math.max(1, renderer.domElement.height), tint: [L.T[0] / mT, L.T[1] / mT, L.T[2] / mT] });
-        SKY_GLARE.render(renderer);
+        if (evenKept) aa.keptAlso(() => SKY_GLARE.render(renderer));   // WS-847: the glare's quads go over the kept picture, with it
+        else SKY_GLARE.render(renderer);
         // NIGHT-SUN: the key light's disc over the WATER's horizon (the path's) - the moon's at night, as the terrain's share below
         const NS = window.ATMO && ATMO.discOver && !ATMO.NIGHTSUN_OFF ? ATMO : null, horW = NS ? NS.discOver(glareDir.y, 0, L.isMoon ? NS.P.moonRad : NS.P.sunRad) : null;
         if (!inShed && window.WATER && WATER.glint && typeof world.waterH === 'function' && typeof world.terrainH === 'function') WATER.glint.vis = glintVis(camera.position, glareDir, WATER.glint.vis, horW);   // LOOK-GLINT

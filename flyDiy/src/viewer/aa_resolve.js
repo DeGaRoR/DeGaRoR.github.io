@@ -358,6 +358,9 @@
       tier: 'off', w: 1, h: 1, rt: null, mat: null, mats: {}, u: null, dither: 1, scale: 1,   // scale: the render scale (0.5-1, PERF 2026-09-23), times the tier's ss
       floor: 0,   // the scale's floor (MOBILE-LOOP 5, 30 Nov: the phone's garage draws at 1 whatever the scale - app.js setFloor); drawn: max(scale, floor)
       fsScene: null, fsCam: null, ss: 1, samples: 0, able: false, maxSamples: 0,
+      // WS-847 EVENPRES (app.js ?evenpres=1): a picture KEPT back - its scene pass done into the target, its last pass (the resolve, the
+      // post hook, the tap) still to go out in the next animation frame; null when none. ks: kept / shown / dropped / overwritten
+      kept: null, kCam: null, ks: { kept: 0, shown: 0, dropped: 0, over: 0 },
       // CLOUDS C1: a pass that draws OVER the scene into this target before the resolve (the cloud
       // march composites there, reading the scene's depth) - it asks for the target even at tier
       // `off` (a 0-sample target, the blit resolve) and for a depth texture on it
@@ -383,11 +386,13 @@
     } catch (e) { S.able = false; }
 
     function disposeRT() {
+      if (S.kept) { S.kept = null; S.ks.dropped++; }   // WS-847: a kept picture dies with its target (a resize, a tier change)
       if (S.rt) { S.rt.dispose(); S.rt = null; }
     }
 
     const drawScale = () => Math.max(S.scale, S.floor);   // the scale the frame is drawn at (the floor over the render scale)
     function buildRT() {
+      if (S.kept) { S.kept = null; S.ks.dropped++; }   // WS-847 (as disposeRT)
       disposeRT();
       if (!S.able || (S.tier === 'off' && !S.needRT && !S.rz && drawScale() >= 0.999)) return;
       const R = S.ss * drawScale();   // the target over the canvas: the tier's supersample times the drawn scale
@@ -556,7 +561,11 @@
     // THE ONE CALL app.js MAKES. It stands exactly where `renderer.render` did,
     // and when the tier is `off` it IS `renderer.render` — so the old path is
     // never emulated, only stepped around.
-    function render(scene, camera) {
+    // WS-847 EVENPRES: render(scene, camera, keep) with keep true stops after the held-frame test and returns 'kept': the last
+    // pass waits for presentKept() (app.js: the pacer's next callback, the refused refresh or the next frame's head). Without keep
+    // (every caller but the loop's, and the loop's when evenpres is off or may not keep) this function is today's, call for call.
+    function render(scene, camera, keep) {
+      if (S.kept) { S.kept = null; S.ks.over++; }   // (a render while one is kept - a caller outside the loop: the new picture replaces it)
       if (!S.rt) { renderer.render(scene, camera); return false; }
       // TONE MAPPING AND EXPOSURE ARE NOT TOUCHED. The materials do both, into
       // an encoded target, exactly as they do onto the canvas — so the hangar's
@@ -592,6 +601,22 @@
       // program still linking), the resolve and the post hook are skipped - nothing reaches the canvas this frame, so the
       // page keeps showing the last whole frame (never a partial one: a ground missing for a frame is the sky's colour)
       if (S.hold && S.hold()) { S.held = (S.held || 0) + 1; return 'held'; }   // (23 Nov, PERF-TRACE: S has no `held` to start with - `S.held++` made it NaN and held() read 0 for ever)
+      if (keep) {
+        // the camera as this picture saw it: the post hook (the clouds' composite) and the tap read its matrices in the next callback,
+        // whatever an input handler does to the live camera between. A parentless copy whose local matrix IS the world one.
+        if (!S.kCam || S.kCam.constructor !== camera.constructor) S.kCam = camera.clone(false);
+        S.kCam.copy(camera, false); S.kCam.matrix.copy(camera.matrixWorld); S.kCam.matrixWorld.copy(camera.matrixWorld);
+        S.kCam.matrixAutoUpdate = false; if ('matrixWorldAutoUpdate' in S.kCam) S.kCam.matrixWorldAutoUpdate = false;
+        S.kept = { cam: S.kCam, to: prevTarget, t: performance.now(), also: null }; S.ks.kept++;
+        // the card starts on the scene pass now, not when the last pass is sent (else the wait loses a refresh instead of evening one)
+        const gl = renderer.getContext(); if (gl && gl.flush) gl.flush();
+        return 'kept';
+      }
+      lastPass(camera, GM);
+      return true;
+    }
+    // the last pass: the resolve onto the canvas (or the caller's target), the post hook, the tap - today's code, moved, not changed
+    function lastPass(camera, GM) {
       if (GM) GM('aa resolve');
       renderer.render(S.fsScene, S.fsCam);
       // THE POST HOOK (CLOUDS C2): the clouds composite onto the RESOLVED frame, not into the
@@ -604,8 +629,22 @@
       // copy into its own target, read back asynchronously - nothing here waits on it)
       if (GM && S.tap) GM('frame tap');
       if (S.tap) S.tap(renderer, camera, S.rt);
+    }
+    // WS-847: the kept picture's last pass, now (its own camera copy, into the target that was bound when it was drawn), then what the
+    // loop hung on it (keptAlso: the sun's glare quads); false when none was kept. No GPU timer marks: this runs outside the frame's row.
+    function presentKept() {
+      const k = S.kept; if (!k) return false;
+      S.kept = null;
+      if (!S.rt) { S.ks.dropped++; return false; }
+      const cur = renderer.getRenderTarget ? renderer.getRenderTarget() : null;
+      if (cur !== k.to) renderer.setRenderTarget(k.to);
+      lastPass(k.cam, null);
+      if (k.also) { try { k.also(); } catch (e) { console.warn('flyDiy (evenpres): the kept picture\'s late draw -', e && e.message); } }
+      if (cur !== k.to) renderer.setRenderTarget(cur);
+      S.ks.shown++;
       return true;
     }
+    function dropKept() { if (!S.kept) return false; S.kept = null; S.ks.dropped++; return true; }
     // needRT(on): a pass wants the target and its depth even at tier `off`
     function needRT(on) { on = !!on; if (on === S.needRT) return; S.needRT = on; buildRT(); }
 
@@ -649,6 +688,9 @@
       // carries the canvas's tone mapping and colour space, which is what the
       // first frame will ask for - null at tier 'off', where the canvas is the target
       target: () => S.rt || null,
+      // WS-847 EVENPRES: the kept picture (render's third argument)
+      presentKept, dropKept, kept: () => !!S.kept, keptAge: () => (S.kept ? performance.now() - S.kept.t : -1),
+      keptAlso: fn => { if (S.kept) S.kept.also = fn || null; return !!S.kept; }, keptStats: () => Object.assign({}, S.ks),
       hold: fn => { S.hold = fn || null; }, held: () => S.held || 0,   // G1340: the draw guard's whole-frame hold
       // G1524: the budget's sample cap (null = none); a change rebuilds the target
       setMsaaCap: n => { n = n == null ? null : Math.max(0, n | 0); if (n === (S.msaaCap == null ? null : S.msaaCap)) return n; S.msaaCap = n; if (S.rt) buildRT(); return S.msaaCap; },
