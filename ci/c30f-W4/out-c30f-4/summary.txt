@@ -32,3 +32,7 @@ ALTIPORT  FAIL   979.0 s
 GATE RADIALDIV: PASS
 RADIALDIV PASS   635.2 s
 == line 9 start 14:50:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+   line 9 exit 0 14:59:44
+GATE POSEHIDDEN: PASS
+POSEHIDDEN PASS   545.3 s
+== line 10 start 14:59:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ULTRALIGHT
