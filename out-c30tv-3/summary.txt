@@ -48,3 +48,7 @@ DMGHEAL   PASS   549.9 s
 GATE DMGWALL: PASS
 DMGWALL   PASS   457.9 s
 == line 12 start 03:12:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   line 12 exit 0 03:15:57
+GATE COVERBOOT: PASS
+COVERBOOT PASS   234.1 s
+== line 13 start 03:15:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
