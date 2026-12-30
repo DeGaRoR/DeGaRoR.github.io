@@ -1,3 +1,4 @@
+STOPPED piececeil-W2 (withdrawn by its owner, A0 REDS): lines 1-6 run, the stop at line 7's start (killed at once, no verdict); lines 7-14 not run
 piececeil-W2 HEAD 2346a60baabb6b586e80be044eeadca86c3e6a60 start 2026-12-30T00:43:19Z
 == line 1 start 00:43:19: for f in src/core/30_solver.js tools/_piececeil_check.js tools/run_gates.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
    line 1 exit 0 00:43:20

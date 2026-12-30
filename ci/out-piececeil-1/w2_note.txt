@@ -1,0 +1,1 @@
+-- WORKER-2: STOPPED at line 7's start 01:12:59 at A0's word (the job withdrawn); lines 1-6 finished; HEAD 2346a60baabb6b586e80be044eeadca86c3e6a60 (checked = 2346a60baabb6b586e80be044eeadca86c3e6a60); OOM kills: 0
