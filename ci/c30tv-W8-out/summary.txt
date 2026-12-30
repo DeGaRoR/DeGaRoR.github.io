@@ -55,4 +55,32 @@ DMGSKIN   PASS    81.7 s
 GATE DMGFABRIC: PASS
 DMGFABRIC PASS    80.7 s
 == line 13 start 06:16:00: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,LOAD,WETFX-PAGE,TANKMOUNT,TAKEOFF,SHEDSHADOW,RECDIVERGE,STICKERFIT,SNOWFLY,PILLAR,NEWPLANE-BUILDS,KTX2
-   line 13 STOPPED by W8 06:18:39 at A0's word (06:2xZ: 'where a line holds 2+ heavy gates, run them --jobs=1'): its --jobs=2 run, 11 min in, killed (log kept as line13_jobs2_stopped.log, no verdict read from it); lines 13-16 run again with --jobs=1 from START=13
+   line 13 STOPPED by W8 06:18:39 at A0's word (06:1xZ: 'where a line holds 2+ heavy gates, run them --jobs=1'): its --jobs=2 run, 2.5 min in (started 06:16:00), killed (log kept as line13_jobs2_stopped.log, no verdict read from it); lines 13-16 run again with --jobs=1 from START=13
+== line 13 start 06:18:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW,LOAD,WETFX-PAGE,TANKMOUNT,TAKEOFF,SHEDSHADOW,RECDIVERGE,STICKERFIT,SNOWFLY,PILLAR,NEWPLANE-BUILDS,KTX2
+   line 13 exit 0 07:11:46
+GATE RECDIVERGE: PASS
+GATE TAKEOFF: PASS
+GATE COVERGROW
+GATE COVERGROW: PASS
+GATE KTX2: PASS
+GATE STICKERFIT: PASS
+GATE PILLAR: PASS
+GATE SHEDSHADOW: PASS
+GATE NEWPLANE-BUILDS: PASS
+GATE SNOWFLY: PASS
+GATE WETFX-PAGE: PASS
+GATE TANKMOUNT: PASS
+GATE LOAD: PASS
+RECDIVERGE PASS   254.1 s
+TAKEOFF   PASS   280.4 s
+COVERGROW PASS   521.6 s
+KTX2      PASS    91.4 s
+STICKERFIT PASS   210.6 s
+PILLAR    PASS   146.2 s
+SHEDSHADOW PASS   211.1 s
+NEWPLANE-BUILDS PASS    88.2 s
+SNOWFLY   PASS   223.9 s
+WETFX-PAGE PASS   346.2 s
+TANKMOUNT PASS   321.1 s
+LOAD      PASS   476.6 s
+== line 14 start 07:11:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COCKPITCTL,COVER,CREWSEATS,HINGE,BRAKEDRAW,GEOPARITY,SAILPLANE,CLIP,WINGROWS,DESIGN,PRICE,FIN
