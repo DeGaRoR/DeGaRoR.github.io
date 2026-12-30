@@ -73,3 +73,4 @@ SHOW A 60000 | exit 0 | GATE PILOTSTEP: PASS
   A 60000   ok   Cub HOME circuit: C. the flight reaches the air (first CLIMB off the ground: t 116.0 s)
 BUILD B2 | exit 0
 STOPPED by WORKER-4 at 04:20:02Z after SHOW A 60000, as A0 REDS asked: BUILD B2, SHOW B 60000 and TRACKS 60000 were SKIPPED (a known gate bug crashes leg B): no verdict for them.
+CORRECTION by WORKER-4: BUILD B2 was NOT skipped: it ran and finished (BUILD B2 | exit 0, above) before the stop landed. Only SHOW B 60000 and TRACKS 60000 were skipped: no verdict for them.
