@@ -1,3 +1,12 @@
 -- WORKER-2: pass from line 1 stopped at 'line 8' (it started after 3800 s of the pass); it reruns whole from its start next pass
 -- WORKER-2: pass from line 8 stopped at 'line 14' (it started after 3800 s of the pass); it reruns whole from its start next pass
 -- WORKER-2: HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 (checked = 17e83898244be244ee27c31dee75b2468a9d37f0); run from the repo root in fresh env -i shells; passes: 3; end 2026-12-30T17:14:48Z; OOM kills: 0
+-- WORKER-2 reading (c30f-W2, the Brutus-5 full count, cand-4 572b586bf via job 17e838982): every line run in order, none changed, skipped or reordered;
+   3 passes (from lines 1, 8, 14), each stopped only at a line's START (lines 8, 14 reran whole), one built tree throughout, alone on the box.
+   FAIL rows, word for word:
+   LAZY (1): "FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it" = row :345 ONLY (accepted by name, WS-871).
+   DMGTYRE (3): "FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)"
+                "FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)"
+                "FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)"
+   LINEUP (1): "FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - ..." (the same row as c30tv-W2 on 9fa6d8330).
+   No NO VERDICT, no SKIP, no OOM kill (dmesg 0).
