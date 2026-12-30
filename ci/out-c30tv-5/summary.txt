@@ -28,3 +28,7 @@ DEPOSITCOST PASS     5.1 s
 GATE IDLELAYOUT: PASS
 IDLELAYOUT PASS    90.1 s
 == line 9 start 23:56:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+   line 9 exit 0 00:25:16
+GATE SIMWORKER-EDGES: PASS
+SIMWORKER-EDGES PASS  1717.8 s
+== WORKER-5 00:25:16: the list is HELD here, after line 9, for evsw-W5 (A0: the SMOOTHNESS job WS-847 cuts in). run.sh was frozen while line 9 ran, so it never started line 10; the 'line 9 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 9's process status). It resumes in this same tree with START=10 bash ci/c30tv/run.sh 5 <same OUT>.

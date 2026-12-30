@@ -3,3 +3,4 @@ start 2026-12-29T23:43:24Z; RUNNING
 the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/c30tv fetched by name; fresh detached worktree at 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50, HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50; from its root: bash ci/c30tv/run.sh 5 $PWD/out-c30tv-5 (its line 1 builds the sources; never committed; the list unedited, no line skipped)
 afterwards (A0's default, ADDED after the list, never in its place): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+HELD 2026-12-30T00:25:16Z after line 9 (rc 0) for evsw-W5; resumes with START=10 in the same worktree /tmp/claude-0/s/667929134728/scratchpad/w_c30tv
