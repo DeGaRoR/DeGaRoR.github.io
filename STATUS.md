@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 08:35Z
+# WORKER-2 status, 2026-12-30 08:42Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1362,6 +1362,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 08:20 DONE w8622-WT (f56832f60): PASS 13 / FAIL 1 - LAZY's fail is ENV (env -i dropped PLAYWRIGHT_BROWSERS_PATH; Playwright looked in ~/.cache); LAZY rerun with the path after ig3b. ig3b-WB starting (runner now passes PLAYWRIGHT_BROWSERS_PATH)
 - 08:32 DONE ig3b-WB (fe28f9c10): TREESHEETS FAIL, IMPSHARE FAIL - both the page stuck on 'patch ground: its fields' past page_rig's 150 s per-call limit (SwiftShader); cannot tell env vs code here, a GPU box run settles it; pushed on claude/ci-results-ig3b-WB. LAZY rerun (w8622) running
 - 08:35 w8622-WT LAZY rerun (browser path kept): FAIL (1), a real row - 'the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it'; 86 ok. Pushed as ci/out-w8622-T-lazy on claude/ci-results-w8622-WT. W2 IDLE
+- 08:42 A0: w2pg-WB (358a54afa, TREESHEETS IMPSHARE on TV3 tip, the browser check) STARTED alone. Chrome here: /usr/bin/google-chrome -> sh wrapper (adds --no-sandbox as root) -> /opt/pw-browsers/chromium-1243/chrome-linux64/chrome = Google Chrome for Testing 158.0.8127.88, FULL Chrome (not headless-shell), launched by page_rig with --headless=new; GPU = SwiftShader (no GPU)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
