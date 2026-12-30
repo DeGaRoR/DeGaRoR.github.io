@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T19:44:31Z
+2026-12-30T19:44:45Z
 RUNNING: idle
-QUEUE PLACES: 1 b5-final2-WT RUNNING since 19:38Z (A0 REDS, the Brutus-5 RC's built commit cd3d1f5c6d, NO build: FLIGHTREC PAVEMENT FRAMECOST alone, due 07:00Z) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-liftoff-13s-b DONE 20:39Z (A0 REDS, LIFTOFF shards 6-11 of 24): FAIL in all 6 (4/6/3/2/3/1 = 19 rows), build 0
 liftoff-13p DONE 20:50Z (A0 REDS): build 0, PLATEAU exit 0, GATE LIFTOFF (plateau): DONE (ab3c8d5021)
 drawcensus-1b DONE 20:51Z (A0 REDS): CHECK 0; tree1 and tree1-nomirror exit 1 (3959b95e17 still not on origin): NO CENSUS
 rwycone-1 DONE 20:52Z (A0 REDS): build 0; RWYCONE exit 1 - the census crashed: ENOENT flyDiy/builds/dc3_2026-10.json; MATTERS 0 (769906ed4c)
@@ -56,3 +55,4 @@ final-V-WT DONE 16:18Z (A0 REDS, ae4a7c9b3d): COVERBLOCKS PASS, 603 s, peak RSS 
 final-V160-WT DONE 16:44Z (A0 REDS, 19c27d9b65): COVERBLOCKS PASS, 486 s, peak RSS 4445 MiB tree / 4417 MiB largest (b27563afda)
 final-V160-WT2 DONE 16:51Z (A0 REDS, brutus5-final-1 19c27d9b65): LOOKS PASS 7.6 s, SCENERYED PASS 44.8 s, PREMISES PASS 72.4 s (238247e452)
 evenpres3-WT DONE 19:03Z (A0 REDS, claude/game-evenpres3 f9da9efe6e): checks 0, build 0, COMMITHYGIENE FLIGHTREC AA INTROSCENE UISMOKE all PASS (0cabcb80b1)
+b5-final2-WT DONE 19:44Z (A0 REDS, Brutus-5 RC built commit cd3d1f5c6d, no build): FLIGHTREC PASS 1.5 s, PAVEMENT PASS 54.3 s, FRAMECOST PASS 259.0 s (peak 10.7 GB tree) (1fd34c5f46)
