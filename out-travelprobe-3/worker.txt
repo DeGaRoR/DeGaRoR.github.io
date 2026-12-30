@@ -7,3 +7,6 @@ BATTERY: PASS
 == every FAIL row, word for word (gate.txt, RUDDERASSIST):
 == every FAIL row, word for word (FLIGHTREC):
 == probe.txt: 44 lines, its last: DONE probe
+== CORRECTION by WORKER-10 (22:27Z): the FAIL-row lists above came out empty because the gate writes its failing rows as '... - FAIL: ...' mid-line, not at the line's start; every row of gate.txt holding FAIL (the trace lines and the GATE line aside), word for word:
+14:      DIR 50 : worst 2.1 m off the start's line, 2.1 m off the middle (start -0.0), heading 9.4 deg, ground yaw rate 10.4 deg/s, lift-off t 15.2 s - FAIL: heading 9.4 deg > 8
+  (1 rows)
