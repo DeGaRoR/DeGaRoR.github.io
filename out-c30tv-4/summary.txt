@@ -8,3 +8,8 @@ c30tv-W4 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 start 2026-12-30T08:19:30
 GATE ROCKMAP: PASS
 ROCKMAP   PASS   226.3 s
 == line 4 start 08:23:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+   line 4 exit 0 08:50:38
+GATE RWYTREES - the trees by the runways (core + full)
+GATE RWYTREES: PASS
+RWYTREES  PASS  1640.1 s
+== line 5 start 08:50:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PBLUR
