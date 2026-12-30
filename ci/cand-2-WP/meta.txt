@@ -11,3 +11,4 @@ cp /tmp/claude-0/s/347597138356/scratchpad/q/pq_cand-2-WP ci/cand-2-WP/commands.
 ( cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS > ../ci/cand-2-WP/PROGRAMS.log 2>&1; echo "PROGRAMS exit $?" | tee -a ../ci/cand-2-WP/PROGRAMS.log; grep -E "^GATE PROGRAMS:|^PROGRAMS +(PASS|FAIL)" ../ci/cand-2-WP/PROGRAMS.log ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD cand-2-WP "after PROGRAMS"
 ( cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE > ../ci/cand-2-WP/TOWNSLICE.log 2>&1; echo "TOWNSLICE exit $?" | tee -a ../ci/cand-2-WP/TOWNSLICE.log; grep -E "^GATE TOWNSLICE:|^TOWNSLICE +(PASS|FAIL)" ../ci/cand-2-WP/TOWNSLICE.log )
 HEADCHECK git rev-parse HEAD = 32c9ee64fa32e94939b58116d2e6f5ed0acae132 = the job's ref 32c9ee64fa32e94939b58116d2e6f5ed0acae132
+end 2026-12-30T11:31:51Z

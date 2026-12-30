@@ -17,3 +17,10 @@ pushed (after TREESHEETS): 1a9652d1d1
 PROGRAMS exit 0
 GATE PROGRAMS: PASS
 PROGRAMS  PASS     4.6 s
+pushed (after PROGRAMS): 6b531a9819
+=== CMD exit=0 2026-12-30T11:23:58Z
+=== CMD 2026-12-30T11:23:58Z: ( cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE > ../ci/cand-2-WP/TOWNSLICE.log 2>&1; echo "TOWNSLICE exit $?" | tee -a ../ci/cand-2-WP/TOWNSLICE.log; grep -E "^GATE TOWNSLICE:|^TOWNSLICE +(PASS|FAIL)" ../ci/cand-2-WP/TOWNSLICE.log )
+TOWNSLICE exit 0
+GATE TOWNSLICE: PASS
+TOWNSLICE PASS   472.5 s
+=== CMD exit=0 2026-12-30T11:31:51Z
