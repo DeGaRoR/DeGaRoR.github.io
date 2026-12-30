@@ -1,3 +1,18 @@
 RUNNING b5-final2-WT on WORKER-4 since 19:38Z, alone
 NO BUILD (as asked: the built commit is used as committed; built files untouched)
 3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)
+FLIGHTREC | exit 0 | GATE FLIGHTREC: PASS | peak RSS 237 MiB summed tree / 157 MiB largest process | wall 1.5 s | 19:39:03-19:39:05Z
+  FLIGHTREC timing row: PASS   the split sums to the work (10.150 = 10.150 ms)
+  FLIGHTREC timing row: PASS   the wall interval 33.3 ms, steps owed 2 / taken 2
+  FLIGHTREC timing row: PASS   a link in the frame: shader 5.00 ms (link 2 + the status wait 3), render still 3.00, events link 2, linkwait 3
+  FLIGHTREC timing row: PASS   the GPU time of the frame: 8 of 12 frames timed so far (3 in 4 are the recorder's; read in batches every 4th frame), 5 ms each, never nested
+  FLIGHTREC timing row: PASS 2 a 400 ms interval is KEPT: dt 400, flagged freeze, an event (1), counted (1)
+  FLIGHTREC timing row: PASS   the meter counts it: max 400 ms, 6.9 fps over the window
+  FLIGHTREC timing row: PASS   ...and the meter leaves it out (max 16.7 ms)
+  FLIGHTREC timing row: PASS   a frame abandoned mid-loop is closed by the next begin (its world 4 ms kept)
+  FLIGHTREC timing row: PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+  FLIGHTREC timing row: PASS   the worst frame: 150 ms at the stand, with the long task and the link in its interval and the frame before's split
+  FLIGHTREC timing row: PASS   the frame-length distribution: <20 67 % · 20-40 28 % · 40-60 5.6 % · 60-100 0 % · 100-250 1 fr · 250-1000 0 % · >1000 0 % | p50 16.7 p90 25 p99 50 p99.9 50 ms | >1.5x cap 5.6 %, >3x 0.070 % | >100 ms 1, >1 s 0 (1439 fr)
+  FLIGHTREC timing row: PASS 6 the recorder's own time: 1.92 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 0.49 us
+  FLIGHTREC timing row: PASS WSLICE: a background build's task over 250 ms is logged with its step and the heap, from the world's, the town's and the forest's ticks (WS-380)
+FLIGHTREC PASS     1.1 s
