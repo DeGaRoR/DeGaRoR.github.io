@@ -1,0 +1,1 @@
+QUEUED stepcost-4 (* A0 REDS, smoothness, Pilot row 6b, timing, ~1.5-2 h, alone) on WORKER-4 since 02:01:47Z: right after stepcost-3 stops (its running step finishing).
