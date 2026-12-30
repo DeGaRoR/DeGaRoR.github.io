@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-30T23:43:45Z
+2026-12-30T23:43:48Z
 RUNNING: ws889-1 (A0 REDS, ws889-1 cover_ring: COVER, COVERBLOCKS, COVERGROW alone) since 23:43Z
-QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected / 4 pilotreds-6-all (* Pilot; a31137fd6, build + the whole battery --all, 500 gates: many hours; arrival order)
+QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
