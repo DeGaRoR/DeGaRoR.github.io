@@ -1,2 +1,4 @@
 == W8 ALONE RERUN STRIPINC (in the list: no GATE line - its process was killed, OOM 05:1xZ in line 4) ended 05:51:16:
 GATE STRIPINC: PASS
+== W8 ALONE RERUN PAVEXACT (in the list its GATE FAIL came from a killed child: 'child: exit null', the OOM kill of 05:3xZ in line 5) exit 0 05:58:55:
+GATE PAVEXACT: PASS
