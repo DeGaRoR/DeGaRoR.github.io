@@ -24,3 +24,7 @@ BENCHTIME PASS    55.9 s
 GATE TRAILER: PASS
 TRAILER   PASS   217.5 s
 == line 8 start 13:48:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLSND
+   line 8 exit 0 13:50:13
+GATE ROLLSND: PASS
+ROLLSND   PASS    90.0 s
+== line 9 start 13:50:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
