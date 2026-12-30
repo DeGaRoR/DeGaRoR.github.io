@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 21:01Z
+# WORKER-2 status, 2026-12-30 21:07Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -39,7 +39,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pullprobe-1**, started 20:06Z: pullprobe-1 HEAD 36d3243aa6bf94d0dc169c39e52ecfb5e64dc290 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; tools/flight_core.js (5495.7 KB), index.html (22564.6 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB)
 - **rudassist-1e-long**, started 20:20Z: rudassist-1e-long HEAD dfa0fa8394ee6b1516c9dfba9ea034a60d275140 start 2026-12-30T20:20:42Z; BUILD | exit 0; GATE | exit 1 | wall 2417 s; GATE RUDDERASSIST: FAIL (19) 2 Cub calm DIR 50, 2 Cub 3 m/s across DIR 50, 2 Cub 3 m/s across DIR 100, 2 Cub 3 m/s across POS 100, 2 Jodel calm DIR 50, 2 Jodel cal
 - **tyreprobe-1**, started 20:19Z: tyreprobe-1 HEAD ab88a86b5f0ed49bf13bb793c5cfef24637ca3ee node v22.23.5 nproc 4; CHECK src/core/30_solver.js | exit 0; CHECK ../ci/tyreprobe-1/probe.js | exit 0; BUILD | exit 0; tools/flight_core.js (5483.5 KB), index.html (22545.6 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_
-- **washpair-1**, started 21:01Z: RUNNING washpair-1 21:01:24
+- **washpair-1**, started 21:01Z: washpair-1 HEAD 511c8a5bbde01daca8fa07cdbad696dd172bcad5 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; tools/flight_core.js (5505.0 KB), index.html (22578.4 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB) 
+- **washpair-2**, started 21:05Z: washpair-2 HEAD 332e28dc13130feaec1f617ad2946bbda6cb90de node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; tools/flight_core.js (5505.0 KB), index.html (22578.4 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB) 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1415,6 +1416,26 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:20 DONE Pilot tyreprobe-1 (ab88a86b5): CHECK 2/2, build 0, PROBE exit 0 ('DONE probe'), wall 41 s; probe.txt (4 C172 rolls at 2/5/10/20 m/s, couple 68.2 N x 6.74 m, per-wheel Fn/slip/Fside/C tan a/ratio/cap every 0.25 s; 1 rows with a CAP) + summary pushed on claude/ci-results-pilot-tyreprobe-1. Extra rudassist-1e-long (3600 s) restarted 20:20
 - 20:37 queued after the extra: Pilot washpair-1 (511c8a5bb) then washpair-2 (332e28dc1), both on 8c23bbe1d, d66dfa1eb9 + 19c27d9b65 ancestors checked
 - 21:01 EXTRA rudassist-1e-long (dfa0fa839, the gate with 3600 s): ran whole in 2417 s: GATE RUDDERASSIST: FAIL (19); row 3 THE FEET WIN (Cub, DIR 50) ok ('after the release the assist's rudder at most 0.23 /s'); row 2c STRENGTH IN BETWEEN ok; trace rows + FAIL rows in the note; pushed as ci/out-rudassist-1e-long on claude/ci-results-pilot-rudassist-1e. washpair-1 STARTED 21:01
+- 21:07 DONE Pilot washpair-1 (511c8a5bb): CHECK 0, build 0, PROBE exit 0, wall 254 s; washpair-2 (332e28dc1): CHECK 0, build 0, PROBE exit 0, wall 91 s. probe.txt + summary pushed on claude/ci-results-pilot-washpair-1 / -2. The SUMMARY rows, word for word:
+  washpair-1:
+    Twin Otter (user card, both hands +1) | swirl live: lift-off at 15.9 s, 50.0 m/s, heading 1.1 deg, peak yaw rate 0.2 deg/s, lateral 6.7 m
+    Twin Otter (user card, both hands +1) | swirl new: lift-off at 15.9 s, 50.0 m/s, heading 1.1 deg, peak yaw rate 0.2 deg/s, lateral 6.7 m
+    Skymaster push-pull, counter-rotating as built | swirl live: lift-off at 9.5 s, 33.9 m/s, heading -0.2 deg, peak yaw rate 0.1 deg/s, lateral -0.3 m
+    Skymaster push-pull, counter-rotating as built | swirl new: lift-off at 9.5 s, 33.9 m/s, heading -0.1 deg, peak yaw rate 0.1 deg/s, lateral -0.1 m
+    Skymaster push-pull, rear forced to the front hand | swirl live: lift-off at 9.5 s, 33.9 m/s, heading 3.2 deg, peak yaw rate 0.7 deg/s, lateral 6.6 m
+    Skymaster push-pull, rear forced to the front hand | swirl new: lift-off at 9.5 s, 33.8 m/s, heading 2.7 deg, peak yaw rate 0.6 deg/s, lateral 5.8 m
+    C172 as built (hand +1) | swirl live: GROUND LOOP at 8.5 s, 12.1 m/s, heading 131.1 deg, peak yaw rate 26.7 deg/s, lateral 37.0 m
+    C172 as built (hand +1) | swirl new: GROUND LOOP at 9.5 s, 13.0 m/s, heading 128.6 deg, peak yaw rate 24.0 deg/s, lateral 45.2 m
+    C172 mirrored (hand -1) | swirl live: GROUND LOOP at 8.5 s, 12.1 m/s, heading -131.2 deg, peak yaw rate 26.7 deg/s, lateral -37.0 m
+    C172 mirrored (hand -1) | swirl new: GROUND LOOP at 9.5 s, 13.0 m/s, heading -128.7 deg, peak yaw rate 23.8 deg/s, lateral -45.2 m
+  washpair-2:
+    Stock single (GEN_DEFAULT, one disc) | swirl live: lift-off at 11.4 s, 1.5 m/s, heading -15.9 deg, peak yaw rate 57.0 deg/s, lateral 49.5 m
+    Stock single (GEN_DEFAULT, one disc) | swirl new: GROUND LOOP at 9.0 s, 11.2 m/s, heading 129.5 deg, peak yaw rate 40.6 deg/s, lateral 31.3 m
+    Plain push-pull, counter-rotating as built (centreline fin) | swirl live: GROUND LOOP at 15.0 s, 27.4 m/s, heading -128.3 deg, peak yaw rate 26.1 deg/s, lateral -223.5 m
+    Plain push-pull, counter-rotating as built (centreline fin) | swirl new: lift-off at 10.3 s, 28.6 m/s, heading 60.9 deg, peak yaw rate 14.7 deg/s, lateral 68.8 m
+    Plain push-pull, rear forced to the front hand (centreline fin) | swirl live: GROUND LOOP at 6.0 s, 10.4 m/s, heading 135.3 deg, peak yaw rate 60.1 deg/s, lateral 19.4 m
+    Plain push-pull, rear forced to the front hand (centreline fin) | swirl new: GROUND LOOP at 6.0 s, 9.4 m/s, heading 145.9 deg, peak yaw rate 64.9 deg/s, lateral 18.3 m
+  W2 IDLE
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
