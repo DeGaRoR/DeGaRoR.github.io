@@ -39,3 +39,8 @@ SKIP-AMPHIB PASS   978.7 s
 GATE DMGDRIVE: PASS
 DMGDRIVE  PASS   906.7 s
 == line 11 start 15:36:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+   line 11 exit 0 15:45:09
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+GATE PROFILE: PASS
+PROFILE   PASS   497.1 s
+== line 12 start 15:45:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
