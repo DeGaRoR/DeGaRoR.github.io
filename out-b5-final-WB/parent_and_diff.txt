@@ -1,0 +1,22 @@
+$ git rev-parse a94c29caef^@
+19c27d9b65a9a5d0f4cd567114f5727712dc1014
+$ git diff --stat 19c27d9b65 a94c29caef
+ flyDiy/dev.html                                    |   92 +-
+ .../{handbook.d79f29c5.js => handbook.8a526809.js} |   16 +-
+ flyDiy/index.html                                  | 2905 ++++++++++++++++++--
+ flyDiy/lab/index.html                              | 2905 ++++++++++++++++++--
+ flyDiy/lab/sw.js                                   |    8 +-
+ flyDiy/sw.js                                       |    8 +-
+ flyDiy/tools/flight_core.js                        |  377 ++-
+ flyDiy/version.json                                |    2 +-
+ 8 files changed, 5602 insertions(+), 711 deletions(-)
+$ git diff --name-status -M 19c27d9b65 a94c29caef
+M	flyDiy/dev.html
+R098	flyDiy/handbook.d79f29c5.js	flyDiy/handbook.8a526809.js
+M	flyDiy/index.html
+M	flyDiy/lab/index.html
+M	flyDiy/lab/sw.js
+M	flyDiy/sw.js
+M	flyDiy/tools/flight_core.js
+M	flyDiy/version.json
+WORKER-10: one parent, 19c27d9b65a9a5d0f4cd567114f5727712dc1014; every path is a built file (index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/index.html, lab/sw.js, the handbook chunk handbook.d79f29c5.js -> handbook.8a526809.js); no other path.

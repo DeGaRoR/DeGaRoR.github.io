@@ -1,0 +1,4 @@
+b5-final-WB (A0 REDS), WORKER-10, its own container, ALONE; NO build (the committed built files are checked against the sources)
+HEAD a94c29caeffcdd430ccfb348b88eff11185ca67a (want a94c29caeffcdd430ccfb348b88eff11185ca67a)
+UTC start 2026-12-30T16:57:42Z; nproc 4; node v22.24.0
+commands, from flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT ; node tools/run_gates.js --no-build --jobs=1 --verbose --only=DERIVED
