@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: RUNNING
-- updated: 2026-12-30T19:38:39Z (UTC)
+- state: IDLE
+- updated: 2026-12-30T19:41:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - b5-final2-WB RUNNING (3 short gates). Note: this container restarted at ~19:38Z with nothing running
-- last progress: 19:38Z: b5-final2-WB STARTED
-- queue: 1. b5-final2-WB (from * A0 REDS: the new Brutus-5 release candidate's built commit) [RUNNING since 19:4xZ]: claude/ci-input-b5-final2 cd3d1f5c6 (read only); one parent da78e1c30 (checked); diff --stat = 8 paths, all built-only; fresh tree, NO build; BUILT, COMMITHYGIENE, MEDIA each alone; out claude/ci-results-b5-final2-WB after each gate
+- running job: - none (idle, waiting for jobs)
+- last progress: 19:41Z: b5-final2-WB DONE @ 6f06899e8 (BUILT, COMMITHYGIENE, MEDIA PASS); queue empty
+- queue: (empty: every job asked of W8 is done)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -190,6 +190,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - treelight-4-WN DONE 16:08Z @ c1dd8ab7c (ci/treelight-4-WN-out/ on claude/ci-results-treelight-4-WN), claude/ready/treelight-4 61660b763 (read only), fresh tree, after treelight-2b, still between c30f's lines 5 and 6: 5941004a8e an ancestor (ok); diff.txt = 2 lines (U_TROOT and uIRoot's fallback y0 0.15 -> 0); CHECK 0; BUILD 0; COMMITHYGIENE PASS; readers: A0's grep -ln -E 'U_TROOT|uIRoot|treeRoot' tools/_*_check.js finds NO file, so the readers are IMPHOLD alone (A0's) - IMPHOLD PASS (0.1 s, its source rows). DONE readers PASS 1 / FAIL 0
 - c30f-W8 (THE BRUTUS-5 FULL COUNT on cand-4 572b586bf) DONE 17:35Z @ a055e85e7 (last subject 'ci c30f-W8: REDS C30F W 8 DONE 17:35:46: PASS 43 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)'; ci/c30f-W8-out/ on claude/ci-results-c30f-W8), on 17e838982, one built tree, every line exactly as committed (its 4 jobs=2 lines as jobs=2: no OOM kill), no alone rerun needed; DERIVED list:103 131 2 22 85 54 all PASS. The 3 reds: FLOATBITS (2 of 4 shards: 'list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)', 'list:58 edited ... (2 objects differ)', 'list:27 as loaded ... (300 objects differ)'), TAILWHEEL (1: '  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)'), MISSIONFEAS (2: '3d the last flight taxis in after its roll-out (TAXI-HOME)' and '3d ...and stops on the stand (920 m)'). Paused once, after line 5 (15:17:47Z), for treelight-2b-WN + treelight-4-WN; resumed 16:08:56Z with START=6
 - chinookknown-2-WN DONE 19:04Z @ 038200c00 (ci/chinookknown-2-WN-out/ on claude/ci-results-chinookknown-2-WN), claude/ready/planes-chinookknown-2 64bde48b7 (read only), fresh tree: parent ef0180cd8e (ok); diffstat '_wingflex_check.js | 4 +++-, fixtures/wingflex_baseline.json | 1 +, 2 files changed, 4 insertions(+), 1 deletion(-)'; CHECK 0; BUILD 0; COMMITHYGIENE PASS; WINGFLEX PASS (3-hour copy, 6 min), no FAIL row; the chinook row 'KNOWN arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [baseline 1.120]' - so the 1.12 % is now a KNOWN row, not red
+- b5-final2-WB DONE 19:39Z @ 6f06899e8 (ci/b5-final2-WB-out/ on claude/ci-results-b5-final2-WB), claude/ci-input-b5-final2 cd3d1f5c6 (read only), fresh tree, NO build: one parent da78e1c307345784934b4c22e4148cd2ed1f371d (ok); diff --stat da78e1c307 cd3d1f5c6d = 8 paths, every one built-only (dev.html, handbook.d79f29c5.js -> handbook.8a526809.js, index.html, lab/index.html, lab/sw.js, sw.js, tools/flight_core.js, version.json; 5661+ / 748-); BUILT PASS, COMMITHYGIENE PASS, MEDIA PASS - PASS 3 / FAIL 0 / NO VERDICT 0, no FAIL row
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
