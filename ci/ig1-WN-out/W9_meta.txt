@@ -4,3 +4,5 @@ start UTC: 2026-12-30T07:42:29Z
 nproc: 4
 runner: [CLOUD] WORKER-9, own container, alone
 command: the lines of ci/ig1/ig1-WN.txt as bash ci/ig1/run.sh N "$PWD/out-ig1-N" runs them, but lines 7 (TREESHEETS) and 8 (IMPSHARE) HELD (HELD.txt: browser gates); then START=13 bash ci/ig1/run.sh N "$PWD/out-ig1-N" for the per-gate table (its START path skips every line)
+per-gate table: run.sh START=13 exit 0
+end UTC: 2026-12-30T07:48:46Z
