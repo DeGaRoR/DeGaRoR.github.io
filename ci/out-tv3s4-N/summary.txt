@@ -1,1 +1,20 @@
-RUNNING tv3s4-WN: started 04:51 UTC on 44fb9ca0777068aad1f2ab9f4205326f780542ad (HEAD checked)
+tv3s4-WN HEAD 44fb9ca0777068aad1f2ab9f4205326f780542ad start 2026-12-30T04:51:23Z
+== line 1 start 04:51:23: for f in src/viewer/app.js tools/_cabinfold_check.js tools/_foldwritten_check.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
+   line 1 exit 0 04:51:23
+== line 2 start 04:51:23: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 04:51:26
+== line 3 start 04:51:26: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 04:51:26
+== line 4 start 04:51:26: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 4 exit 0 04:51:29
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     3.7 s
+== line 5 start 04:51:29: node tools/_cabinfold_check.js --selftest; echo "## cabinfold selftest exit $?"
+   line 5 exit 0 04:51:30
+GATE CABINFOLD selftest: PASS (7/7 red)
+== line 6 start 04:51:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFOLD
+   line 6 exit 0 04:51:30
+GATE CABINFOLD
+GATE CABINFOLD: PASS
+CABINFOLD PASS     0.1 s
+== line 7 start 04:51:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD

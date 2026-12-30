@@ -1,0 +1,9 @@
+  ok   red: the cabin not last (no prefix to draw)
+  ok   red: only the live objects themselves, not what is under them
+  ok   red: the dial ignored
+  ok   red: the prefix one member short
+  ok   red: the prefix its own buffers (a copy, not the fold's)
+  ok   red: the fold drawn outside too
+  ok   red: the cabin made after the fold
+GATE CABINFOLD selftest: PASS (7/7 red)
+## cabinfold selftest exit 0
