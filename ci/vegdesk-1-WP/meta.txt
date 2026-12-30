@@ -1,0 +1,1 @@
+vegdesk-1-WP: ref claude/ready/vegdesk-1 = d5c3b03f12be11c6134609105305b252555e4fd3; started 2026-12-30T12:35:34Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone
