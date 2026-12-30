@@ -36,3 +36,11 @@ PREMISES  PASS    76.6 s
 GATE BIOME: PASS
 BIOME     PASS     4.6 s
 == line 11 start 13:51:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDDEPOSIT
+   line 11 exit 0 13:52:13
+GATE MUDDEPOSIT: PASS
+MUDDEPOSIT PASS    38.6 s
+== line 12 start 13:52:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DEPOSITCOST
+   line 12 exit 0 13:52:18
+GATE DEPOSITCOST: PASS
+DEPOSITCOST PASS     4.7 s
+== line 13 start 13:52:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS
