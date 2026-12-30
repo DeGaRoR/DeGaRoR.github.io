@@ -1,3 +1,4 @@
 10:48:31 fresh detached worktree /workspace/wt-tsl6-WN HEAD 7c5f54c502b5cda867af77953492d61f43e6579a; from the root: bash ci/tsl6/run.sh N "$PWD/out-tsl6-N" (run.sh + list read first; the list as committed; nothing committed under flyDiy/; built files never pushed)
 10:48:48 run.sh exit 0; git status at the end (tracked, built aside): 
 10:48:55 worktree removed
+10:48:58 FINAL: job done; out-tsl6-N/summary.txt is the full result
