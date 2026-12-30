@@ -96,7 +96,7 @@ function makeRudderAssist(sim, def, world) {
 
   // one step, after the hand wrote ctl (dr = pedal + trim, brake, brakeD, thr, da): `ped` the pedal alone (ctl units, the
   // trim not in it), `mode` 'off' | 'dir' | 'pos', `strength` 0.1..1 (absent: 1). Returns the share added to ctl.dr
-  R.step = (dt, ctl, ped, mode, strength) => {
+  R.step = (dt, ctl, ped, mode, strength, lim) => {
     if (!RA_MODES.includes(mode)) { R.share = 0; R.brakeD = 0; return 0; }
     const k = Math.max(0.1, Math.min(1, Number.isFinite(strength) ? strength : 1)), pos = mode === 'pos';
     t += dt;
@@ -174,7 +174,8 @@ function makeRudderAssist(sim, def, world) {
     // law less its trim, groundSteer's -gI): 100 % the autopilot's feet to the bit, 50 % half as firm, ending as straight
     R.share = R.fade * (k * (R.law - R.lawI) + R.lawI);
     R.brakeD = pos ? k * R.fade * R.lawBD : 0;
-    ctl.dr = clamp((ctl.dr || 0) + R.share, -1, 1);
+    const L = Number.isFinite(lim) && lim > 0 && lim < 1 ? lim : 1;   // (TRAVEL-TRY: the hand's own stop under ?travel=real)
+    ctl.dr = clamp((ctl.dr || 0) + R.share, -L, L);
     if (R.brakeD) ctl.brakeD = clamp((ctl.brakeD || 0) + R.brakeD, -1, 1);
     return R.share;
   };

@@ -871,7 +871,7 @@ function makeSimHost(CORE, init, keptWorld) {
       // box, never at OFF (the hand's packet then carries 'off' or nothing: today's step to the bit)
       if (H.hand && (H.hand.ra === 'dir' || H.hand.ra === 'pos') && !(ap.box && ap.box.on) && CORE.makeRudderAssist) {
         if (!H.ra) H.ra = CORE.makeRudderAssist(sim, def, world);
-        H.ra.step(dt, sim.ctl, H.hand.ped, H.hand.ra, H.hand.rs);
+        H.ra.step(dt, sim.ctl, H.hand.ped, H.hand.ra, H.hand.rs, H.hand.dl);
       }
       if (ap.box && ap.box.on) ap.update(dt); else ap.t += dt;
       manualEnding(dt);

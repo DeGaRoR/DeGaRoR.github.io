@@ -1061,12 +1061,26 @@
       return { axes, fired: firedNow.slice(), active: t - touchedAt < ACTIVE_FOR, pads: anyPad };
     }
 
+    // TRAVEL-TRY (WS-899, A0 30 Dec): under ?travel=real (app.js: window.FLYDIY_TRAVEL) full stick / pedal moves a surface its
+    // REAL travel, not one radian: the solver turns the strip by tau x ctl (30_solver: ailTau da, elevTau de, rudTau dr), so ctl
+    // = the travel in radians is tau x travel. The travel is GEN_TRAVEL's (60_gen_spec: the cockpit's stops, one table for every
+    // aeroplane, today the drawing's only). The trims stay in today's units and shift the middle; stick + trim stops at the
+    // travel. The hand only: the autopilot writes ctl itself (bit-identical), the rudder assist stops at the same travel
+    // (travelLim, its step's last argument). No parameter: today's, to the bit
+    const TRAVEL_DEG = { de: 28, da: 25, dr: 27 };   // (GEN_TRAVEL's elevator / aileron / rudder, read live when the core is here)
+    function travelLim(k) {
+      if (typeof window === 'undefined' || window.FLYDIY_TRAVEL !== 'real') return 1;
+      const G = typeof GEN_TRAVEL !== 'undefined' ? GEN_TRAVEL : null;
+      const d = G ? (k === 'de' ? G.elevator : k === 'da' ? G.aileron : G.rudder) : TRAVEL_DEG[k];
+      return Math.min(1, (Number.isFinite(d) && d > 0 ? d : TRAVEL_DEG[k]) / 57.29577951308232);
+    }
     // ---- write: the one door into the aeroplane -----------------------------
     function write(ctl) {
       if (!ctl) return;
-      ctl.de = clamp(fin(S.pitch.out, 0) + trim, -1, 1);          // (HOTAS-3: the action's curve is on the value)
-      ctl.da = clamp(fin(S.roll.out, 0) + trimA, -1, 1);
-      ctl.dr = clamp((fin(S.yaw.out, 0) + trimR) * BY_ID.yaw.scale, -1, 1);
+      const kE = travelLim('de'), kA = travelLim('da'), kR = travelLim('dr');
+      ctl.de = clamp(fin(S.pitch.out, 0) * kE + trim, -kE, kE);          // (HOTAS-3: the action's curve is on the value)
+      ctl.da = clamp(fin(S.roll.out, 0) * kA + trimA, -kA, kA);
+      ctl.dr = clamp((fin(S.yaw.out, 0) * kR + trimR) * BY_ID.yaw.scale, -kR, kR);
       ctl.thr = clamp(fin(S.throttle.out, 0), 0, 1);
       // G2480: THE BRAKES, PER MAIN. The pair's brake on both (with the brake-steer option the pedal takes the
       // outside main off: full right pedal leaves the right main alone), each toe brake on its own main, the parking
@@ -1180,6 +1194,7 @@
       opt: k => profile.opts ? profile.opts[k] : undefined,
       // WS-291: the pedal alone in ctl units (dr > 0 nose left; no trim), and the assist's level ('auto' resolved)
       pedal: () => clamp(fin(S.yaw.out, 0) * BY_ID.yaw.scale, -1, 1),
+      travelLim,
       pedalsFound,
       rudderAssist: () => { const v = profile.opts && profile.opts.rudderAssist; return RA_LEVELS.includes(v) ? v : (pedalsFound() ? 'off' : 'dir'); },
       rudderStrength: () => { const v = profile.opts ? +profile.opts.rudderStrength : 50; return Math.max(10, Math.min(100, Math.round((Number.isFinite(v) ? v : 50) / 10) * 10)); },

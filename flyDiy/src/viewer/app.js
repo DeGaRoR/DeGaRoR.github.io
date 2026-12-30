@@ -11412,7 +11412,7 @@
       const raL = typeof INP.rudderAssist === 'function' ? INP.rudderAssist() : 'off';
       if ((raL === 'dir' || raL === 'pos') && !(ap.box && ap.box.on) && typeof makeRudderAssist === 'function') {
         if (!raInline || raInline.sim !== sim || raInline.ap !== ap) raInline = { sim, ap, ra: makeRudderAssist(sim, def, world) };
-        raInline.ra.step(dt, sim.ctl, INP.pedal(), raL, INP.rudderStrength() / 100);
+        raInline.ra.step(dt, sim.ctl, INP.pedal(), raL, INP.rudderStrength() / 100, INP.travelLim ? INP.travelLim('dr') : 1);
       }
       // G202.1: the AP box flies the axes it holds over your hand; the rest
       // of the pilot stays out of it
@@ -25477,6 +25477,9 @@
   // steerMax), the yaw's small dead band, the garage's steering row; live (the default, no parameter) is today's to the bit.
   // The page's sims read it at their making, the worker's through its init (sim_link)
   try { const m = /[?&]steer=(new|live)(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_STEER = m[1]; } catch (e) {}
+  // TRAVEL-TRY (WS-899, A0 30 Dec: a try for the user, the hand only): ?travel=real - full stick / pedal moves the surface its
+  // real travel (GEN_TRAVEL, the cockpit's stops) instead of one radian; input.js write() reads it. No parameter: today's
+  try { if (/[?&]travel=real(&|$)/.test(location.search || '')) window.FLYDIY_TRAVEL = 'real'; } catch (e) {}
   // (the garage row's follow: the computed angle of the aeroplane on the stand, degrees)
   window.FLYDIY_STEER_AUTO = () => (def && def.nodes && typeof steerAutoDeg === 'function' ? Math.round(steerAutoDeg(def) * 2) / 2 : null);
   // AEROSTEP (dev, the user's test 22 Dec: the old stepping and the new on the same build): ?aerostep=1 the air every substep, 3 the shipped

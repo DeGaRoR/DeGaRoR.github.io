@@ -642,7 +642,7 @@ const SIM_LINK = (() => {
         // WS-291 (RUDDER ASSIST): the level and the pedal alone (the trim not in it) ride with the hand; the worker's writeHand
         // copies only the controls' keys, so these never reach the aeroplane's ctl (sim_host.js H.step reads them)
         const ra = typeof S.INP.rudderAssist === 'function' ? S.INP.rudderAssist() : 'off';
-        if (ra !== 'off') { h.ra = ra; h.rs = S.INP.rudderStrength() / 100; h.ped = S.INP.pedal(); }
+        if (ra !== 'off') { h.ra = ra; h.rs = S.INP.rudderStrength() / 100; h.ped = S.INP.pedal(); h.dl = S.INP.travelLim ? S.INP.travelLim('dr') : 1; }
         cmd({ cmd: 'hand', ctl: Object.assign({}, h, { eng: h.eng ? h.eng.map(e => (e.thr != null ? e.thr : null)) : null }) });
       }
       if (patch.set || patch.eng.length) { const c = { cmd: 'ctl', set: patch.set || {} }; if (patch.eng.length) c.eng = patch.eng; cmd(c); patch.set = null; patch.eng = []; }
