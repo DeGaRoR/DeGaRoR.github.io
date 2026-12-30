@@ -6,3 +6,7 @@ A COMMITHYGIENE  GATE COMMITHYGIENE: PASS  | exit 0, wall 4 s
 A CLOUD  GATE CLOUD: PASS  | exit 0, wall 1021 s
 A the row: 126:  ok   ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows
 A rows: 260 ok/PASS lines, 0 FAIL lines; the gate's own count line: 260 checks, 0 failed 
+B: worktree /workspace/wt-cloudpin-B HEAD a94c29caeffcdd430ccfb348b88eff11185ca67a (final-1); tools/_cloud_check.js replaced by e7faf15733's (blob d20fae048461bbd007a06e900999728750a73eb2 = e7faf15733's d20fae048461bbd007a06e900999728750a73eb2; the first hash-object had a wrong path, re-read during the run); NOT built here (A0: it's built - the committed built files of final-1)
+B git status:  M flyDiy/tools/_cloud_check.js 
+B CLOUD  GATE CLOUD: FAIL (1 of 260)  | exit 1, wall 907 s
+      FAIL ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows
