@@ -16,3 +16,7 @@ TOW       FAIL   332.1 s  [3 shards]
 GATE DMGSCUFF: PASS
 DMGSCUFF  PASS    73.9 s
 == line 5 start 01:53:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLIMATE
+   line 5 exit 0 01:54:10
+GATE CLIMATE: PASS
+CLIMATE   PASS    23.9 s
+== line 6 start 01:54:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HYDRODYN
