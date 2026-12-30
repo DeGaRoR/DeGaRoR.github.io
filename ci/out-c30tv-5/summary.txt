@@ -53,3 +53,4 @@ ALTIPORT  FAIL  1075.0 s
 GATE ROUTE: PASS
 ROUTE     PASS   944.7 s
 == WORKER-5 02:59:38: the list is HELD here, after line 12, for ep2g-3 (A0: a short cut-in, WS-847, the 05:00Z TV3 cut-off). run.sh was frozen while line 12 ran, so it never started line 13; the 'line 12 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 12's process status). It resumes in this same tree with START=13 bash ci/c30tv/run.sh 5 <same OUT>.
+== line 13 start 03:00:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGUNITS
