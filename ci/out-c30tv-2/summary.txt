@@ -8,3 +8,7 @@ c30tv-W2 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 start 2026-12-29T23:44:57
 GATE WAKELOCK: PASS
 WAKELOCK  PASS   427.9 s
 == line 4 start 23:52:08: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DESTTO
+   line 4 exit 0 00:42:53
+GATE DESTTO: PASS
+DESTTO    PASS  3044.8 s
+== line 5 start 00:42:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT
