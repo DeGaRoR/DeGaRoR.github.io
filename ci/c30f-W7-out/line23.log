@@ -1,0 +1,36 @@
+[run_gates] 0/12 jobs done · running FLYPOSE 30 s, FLATPOST 30 s
+[run_gates] 0/12 jobs done · running FLYPOSE 60 s, FLATPOST 60 s
+[run_gates] 1/12 jobs done · running FLATPOST 90 s, SOAR 10 s
+[run_gates] 1/12 jobs done · running FLATPOST 120 s, SOAR 40 s
+[run_gates] 1/12 jobs done · running FLATPOST 150 s, SOAR 70 s
+=== FLATPOST ===
+ok   Cub, crash + 30 s on the ground: the flat loop after the break 8087ece669531784, the old rule 8087ece669531784; the damage the same (30 breaks, 4189 yields, 25 floors)
+  ok   Cub, crash: the post passes live after the impact (floors + ties + tethers 50) - the case the rule is for
+         (ms a step over the 30 s: 1.91 new, 5.31 old - one run each, not a measurement)
+  ok   Cub, drop + 30 s on the ground: the flat loop after the break 03cf54ef873980c6, the old rule 03cf54ef873980c6; the damage the same (0 breaks, 152 yields, 0 floors)
+         (Cub, drop: floors + ties + tethers 0 after the impact)
+         (ms a step over the 30 s: 2.49 new, 5.89 old - one run each, not a measurement)
+  ok   Cessna 172, crash + 30 s on the ground: the flat loop after the break b503c4bc41ef5b96, the old rule b503c4bc41ef5b96; the damage the same (54 breaks, 15315 yields, 16 floors)
+  ok   Cessna 172, crash: the post passes live after the impact (floors + ties + tethers 36) - the case the rule is for
+         (ms a step over the 30 s: 4.88 new, 11.82 old - one run each, not a measurement)
+  ok   Cessna 172, drop + 30 s on the ground: the flat loop after the break 69957dcb586da229, the old rule 69957dcb586da229; the damage the same (10 breaks, 288 yields, 0 floors)
+         (Cessna 172, drop: floors + ties + tethers 0 after the impact)
+         (ms a step over the 30 s: 6.33 new, 14.12 old - one run each, not a measurement)
+  ok   beamBreak hands the rest of its frame back to the old loop (bmFlat = false)
+  ok   the flat loop runs under the post passes; params.flatPost false is the old rule
+GATE FLATPOST: PASS
+[run_gates] 2/12 jobs done · running SOAR 100 s, SOFTGROUND 17 s
+[run_gates] 2/12 jobs done · running SOAR 130 s, SOFTGROUND 47 s
+[run_gates] 2/12 jobs done · running SOAR 160 s, SOFTGROUND 77 s
+[run_gates] 3/12 jobs done · running SOAR 190 s, WILGAGEAR 4 s
+[run_gates] 3/12 jobs done · running SOAR 220 s, WILGAGEAR 34 s
+[run_gates] 3/12 jobs done · running SOAR 250 s, WILGAGEAR 64 s
+[run_gates] 3/12 jobs done · running SOAR 280 s, WILGAGEAR 94 s
+[run_gates] 3/12 jobs done · running SOAR 310 s, WILGAGEAR 124 s
+[run_gates] 3/12 jobs done · running SOAR 340 s, WILGAGEAR 154 s
+[run_gates] 3/12 jobs done · running SOAR 370 s, WILGAGEAR 184 s
+[run_gates] 4/12 jobs done · running SOAR 400 s, HULL 23 s
+[run_gates] 5/12 jobs done · running SOAR 430 s, PHYSPAGES 4 s
+[run_gates] 5/12 jobs done · running SOAR 460 s, PHYSPAGES 34 s
+[run_gates] 7/12 jobs done · running PHYSPAGES 64 s, GE 14 s
+[run_gates] 7/12 jobs done · running PHYSPAGES 94 s, GE 44 s
