@@ -1,1 +1,50 @@
-RUNNING since 2026-12-30T02:23:22Z (WORKER-5)
+ep2-W5 HEAD 5ab17b4785a91da213382a321a7dc2e238d5f49d start 2026-12-30T02:23:55Z
+== line 1 start 02:23:55: for f in src/viewer/aa_resolve.js src/viewer/app.js tools/_evenpres_check.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
+   line 1 exit 0 02:23:55
+== line 2 start 02:23:55: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 02:23:58
+== line 3 start 02:23:58: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 02:23:58
+== line 4 start 02:23:58: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 4 exit 0 02:24:01
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     3.2 s
+== line 5 start 02:24:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INTROSCENE
+   line 5 exit 0 02:24:01
+GATE INTROSCENE: PASS
+INTROSCENE PASS     0.0 s
+== line 6 start 02:24:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=AA
+   line 6 exit 0 02:24:02
+GATE AA: PASS
+AA        PASS     0.0 s
+== line 7 start 02:24:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STEADY20
+   line 7 exit 0 02:24:02
+GATE STEADY20
+GATE STEADY20: PASS
+STEADY20  PASS     0.1 s
+== line 8 start 02:24:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PACE
+   line 8 exit 0 02:24:02
+GATE PACE: PASS
+PACE      PASS     0.1 s
+== line 9 start 02:24:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PACECADENCE
+   line 9 exit 0 02:24:02
+GATE PACECADENCE: PASS
+PACECADENCE PASS     0.3 s
+== line 10 start 02:24:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSTFX
+   line 10 exit 0 02:24:02
+GATE POSTFX: PASS
+POSTFX    PASS     0.2 s
+== line 11 start 02:24:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   line 11 exit 0 02:24:03
+GATE BOOT: PASS
+BOOT      PASS     0.1 s
+== per gate (ep2-W5, 02:24:03)
+COMMITHYGIENE PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+AA PASS       1 PASS;
+STEADY20 PASS       1 PASS;
+PACE PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+POSTFX PASS       1 PASS;
+BOOT PASS       1 PASS;
+REDS EP2 W 5 DONE 02:24:03: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

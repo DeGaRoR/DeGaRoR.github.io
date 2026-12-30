@@ -1,0 +1,10 @@
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":50}
+
+──────── summary ────────
+POSTFX    PASS     0.2 s
+total              0.2 s
+
+BATTERY: PASS
