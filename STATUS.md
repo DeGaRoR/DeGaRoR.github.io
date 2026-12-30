@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T13:28:21Z (UTC)
+- updated: 2026-12-30T15:06:49Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c30f-W8 RUNNING, alone (~4.1 h, so ~17:3xZ). Its 4 --jobs=2 lines run as committed (A0: no line changed); smk-WA's jobs=2 lines lost 3 gates to OOM on this box, so watch for NO VERDICTs. Note: this container restarted at ~13:24Z with nothing running
-- last progress: 13:28Z: c30f-W8 STARTED
-- queue: 1. c30f-W8 (from * A0 REDS: THE BRUTUS-5 FULL COUNT on cand-4 572b586bf, ALONE) [RUNNING since 13:2xZ]: claude/ci/c30f-1 17e838982, fresh tree, bash ci/c30f/run.sh 8, list ci/c30f/c30f-W8.txt EXACTLY as committed (46 gates + DERIVED 6 lists; ~4.1 h); out ci/c30f-W8-out/ on claude/ci-results-c30f-W8, pushed after every line, last subject = run.sh's 'REDS C30F W 8 DONE ...' line. A killed gate stays NO VERDICT in the count; its alone rerun after the list is reported apart
+- running job: - c30f-W8 line 5 (TAILWHEEL) running; then treelight-2b-WN cuts in, then c30f from line 6
+- last progress: 15:06Z: treelight-2b-WN accepted, slotted after c30f line 5
+- queue: 1. c30f-W8 (from * A0 REDS: THE BRUTUS-5 FULL COUNT, alone) [line 5 TAILWHEEL running]: started 13:27:58Z on 17e838982; lines 1-4 done (BUILD 0, FLOATBITS FAIL (2 of 4 shards: list:58, list:27 not the same bits), DMGCRASHUI PASS); its run.sh is held, so it PAUSES after line 5 for treelight-2b-WN, then resumes START=6 in its own tree (same OUT)
+2. treelight-2b-WN (from * A0 REDS, a small Brutus-5 job between two c30f lines): claude/ready/treelight-2b 417cef12b (read only), fresh tree; b945ee431b is its ancestor (checked); diff.txt (2 default numbers: 0.6/0.75 -> 0.84/1.0); node --check x2; build; COMMITHYGIENE; readers of the change's own identifiers (uIRoot TREE_LEAF treeRoot U_TROOT U_TTOP_OFF) in tools/_*_check.js -> readers.txt, each alone (COVERBLOCKS/COVERGROW via the 3-hour copy with NODE_OPTIONS=--max-old-space-size=13000, wall time and peak RSS); out claude/ci-results-treelight-2b-WN after each step
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
