@@ -1,2 +1,5 @@
-RUNNING cr4-WN on WORKER-4, 04:54Z; run.sh's summary so far is ci/cr4-WN/out-cr4-N/summary.txt; its last line:
-== line 5 start 04:54:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+run.sh exit 0; its per-gate rows word for word (whole summary: ci/cr4-WN/out-cr4-N/summary.txt):
+== per gate (cr4-WN, 05:05:56)
+COMMITHYGIENE PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+REDS CR4 W N DONE 05:05:56: PASS 2 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

@@ -10,3 +10,11 @@ cr4-WN HEAD 0d33e3cdf5a7f5540621cbd04a8f68fe893c2af2 start 2026-12-30T04:54:11Z
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     2.8 s
 == line 5 start 04:54:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 5 exit 0 05:05:56
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   699.1 s
+== per gate (cr4-WN, 05:05:56)
+COMMITHYGIENE PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+REDS CR4 W N DONE 05:05:56: PASS 2 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
