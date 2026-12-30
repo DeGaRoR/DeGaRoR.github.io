@@ -447,10 +447,13 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // node, as before GROUND-CEIL: its skip only ever lets go of nodes the ground pass would let go, so the same flight). A burst
   // airframe's parts 1-2.6 km apart cost the premises' lattice walk below 10-250 ms a frame (the island's part < 3.5 ms); an
   // aeroplane's own box, its margin and a tow rope stay far under it (a 200 m box: < 1 ms)
+  // WS-862 (30 Dec, REDS: GATE SUNHZ red on TV2b): THE WHOLE WORLD is the one box past the span that still answers - the glare's
+  // horizon cap (sky_glare hzCap: once per ground version) asks the ceiling over the world's bounds; a box that covers them whole
+  // takes the walk as it was before the cap (the 26-28 Dec number). No aeroplane's box covers the world: the flight's bits stand
   const GM_SPAN = 300;
   function groundMaxRect(ax, az, bx, bz) {
     if (!ISL || !ISL.hMaxRect) return Infinity;
-    if (bx - ax > GM_SPAN || bz - az > GM_SPAN) return Infinity;
+    if ((bx - ax > GM_SPAN || bz - az > GM_SPAN) && !(ax <= BOUNDS.x0 && az <= BOUNDS.z0 && bx >= BOUNDS.x1 && bz >= BOUNDS.z1)) return Infinity;
     let B = ISL.hMaxRect(ax, az, bx, bz);
     if (ISL_CUT) B = Math.max(B, PADH);
     for (const m of meadows) {
