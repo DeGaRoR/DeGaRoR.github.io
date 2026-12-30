@@ -2,3 +2,4 @@ treelight-3-WN HEAD 19c27d9b65a9a5d0f4cd567114f5727712dc1014 start 2026-12-30T16
 CHECK exit 0
 BUILD exit 0
 COMMITHYGIENE  GATE COMMITHYGIENE: PASS  | exit 0, wall 6 s, peak RSS tree 160 MB, biggest process 103 MB
+COVER  GATE COVER: PASS  | exit 0, wall 63 s, peak RSS tree 1238 MB, biggest process 1199 MB
