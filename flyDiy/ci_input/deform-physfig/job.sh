@@ -4,7 +4,7 @@
 #   bash job.sh <repo root> <out dir> [after SHA]
 # Deletes nothing; exits 1 when a step fails (a build, a worktree, a plane not measured on both trees).
 set -u
-REPO=${1:?repo root}; OUT=${2:?out dir}; AFTER=${3:-9f1f53670e6a35b97dc6971ce0846f0104b8c8de}
+REPO=${1:?repo root}; OUT=${2:?out dir}; AFTER=${3:-46c25b648884d8dc0376a0f20ef7b0fa76adcd53}
 BEFORE=d8d08413790b0d6229ce9345083a61b263a01e17
 HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$OUT"
