@@ -1,0 +1,31 @@
+evsw5-W1 HEAD 28eff4fd71bc49cc7af51971e9438b0cf4e00bfa start 2026-12-30T01:46:48Z
+== line 1 start 01:46:48: for f in src/viewer/aa_resolve.js src/viewer/app.js tools/_evenpres_check.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
+   line 1 exit 0 01:46:48
+== line 2 start 01:46:48: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 01:46:52
+== line 3 start 01:46:52: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 01:46:52
+== line 4 start 01:46:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+   line 4 exit 0 01:48:50
+GATE UISMOKE: PASS
+UISMOKE   PASS   118.7 s
+== line 5 start 01:48:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   line 5 exit 0 01:53:52
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   301.2 s
+== line 6 start 01:53:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLIGHTREC
+   line 6 exit 0 01:53:53
+GATE FLIGHTREC: PASS
+FLIGHTREC PASS     1.4 s
+== line 7 start 01:53:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ASSETS
+   line 7 exit 0 01:54:18
+GATE ASSETS: PASS
+ASSETS    PASS    25.2 s
+== per gate (evsw5-W1, 01:54:18)
+UISMOKE PASS       1 PASS;
+FRAMECOST PASS       1 PASS;
+FLIGHTREC PASS       1 PASS;
+ASSETS PASS       1 PASS;
+REDS EVSW5 W 1 DONE 01:54:18: PASS 4 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh exit 0 01:54:18

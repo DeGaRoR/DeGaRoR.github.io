@@ -19,3 +19,12 @@ FRAMECOST PASS   301.2 s
 GATE FLIGHTREC: PASS
 FLIGHTREC PASS     1.4 s
 == line 7 start 01:53:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ASSETS
+   line 7 exit 0 01:54:18
+GATE ASSETS: PASS
+ASSETS    PASS    25.2 s
+== per gate (evsw5-W1, 01:54:18)
+UISMOKE PASS       1 PASS;
+FRAMECOST PASS       1 PASS;
+FLIGHTREC PASS       1 PASS;
+ASSETS PASS       1 PASS;
+REDS EVSW5 W 1 DONE 01:54:18: PASS 4 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
