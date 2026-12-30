@@ -1,0 +1,4 @@
+pilot-swirltry-6 (WORKER-5): claude/pilot-swirltry-6-job = 9b872459cc356fe7270fe5ecc300acb8ea8ec814, on claude/pilot-swirltry-6 = 21e7c16afb (rudassist-1g ff643991ee and swirlnew-6 7e1a23bc62 both its ancestors - checked before the run)
+started 2026-12-30T23:46:20Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone
+command, from the root of a fresh detached worktree: bash ci/swirltry-6/run.sh "$PWD/out-swirltry-6"  (exactly as committed: its own timeouts 4000 s a gate, 2400 s a probe, not capped; its own run_gates_long copy and cmp check); the out folder is pushed whole, as ci/pilot-swirltry-6/
+HEAD 9b872459cc356fe7270fe5ecc300acb8ea8ec814
