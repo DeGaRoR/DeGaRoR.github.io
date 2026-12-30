@@ -37,3 +37,4 @@ PROGRAMS  GATE PROGRAMS: PASS  | exit 0, wall 4 s
 RAIN  GATE RAIN: PASS  | exit 0, wall 0 s
 ROADLOD  GATE ROADLOD: PASS  | exit 0, wall 2 s
 ROCKDARK  GATE ROCKDARK: PASS  | exit 0, wall 4 s
+RWYKIT  GATE RWYKIT: PASS  | exit 0, wall 13 s
