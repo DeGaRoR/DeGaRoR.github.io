@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 07:56Z
+# WORKER-2 status, 2026-12-30 08:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1357,6 +1357,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:14 DONE c30tv-W2 (9fa6d8330): PASS 45 / FAIL 3 (LINEUP, TRAILER perf row, SUNHZ) / NO VERDICT 1 (TERRAINMATCH THROW); DERIVED 6/6 PASS; no gate printed SKIP; pushed on claude/ci-results-c30tv-W2. W2 IDLE, lane free
 - 07:16 A0 'NOW' (by 10:30Z): w8622-WT (f56832f60, Engines WS-862b: 14 gates one at a time, PREMISES/TESTFIELD timed, UISMOKE page) STARTED, alone on the box; pushes after every line
 - 07:56 w8622-WT: COMMITHYGIENE SUNHZ GE GROUNDCEIL MICRO MUDLADDER PASS; PREMCOOK on
+- 08:11 w8622-WT: PREMCOOK PREMRASTER ASSETBUDGET PASS, LAZY FAIL (1); PREMISES on. ig3b-WB (fe28f9c10, TREESHEETS IMPSHARE) queued after, alone
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
