@@ -48,3 +48,7 @@ GATE BOXCRAFT
 GATE BOXCRAFT: PASS
 BOXCRAFT  PASS     0.1 s
 == line 14 start 00:41:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
+   line 14 exit 0 00:43:18
+GATE PREMISES: PASS
+PREMISES  PASS    64.8 s
+== line 15 start 00:43:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
