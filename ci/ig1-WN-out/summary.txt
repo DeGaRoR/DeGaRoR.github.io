@@ -32,3 +32,7 @@ FARSLOTS  PASS     6.8 s
 GATE SMALLFAR
 GATE SMALLFAR: PASS
 SMALLFAR  PASS     0.1 s
+== line 12 start 07:48:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHFAR
+   line 12 exit 0 07:48:44
+GATE PATCHFAR: PASS
+PATCHFAR  PASS     0.1 s
