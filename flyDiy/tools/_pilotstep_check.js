@@ -23,19 +23,46 @@ const fs = require('fs'), path = require('path');
 const T = __dirname, FD = path.join(T, '..');
 const C = require(path.join(T, 'flight_core.js')), IN = require(path.join(T, 'island_node.js')), LB = require(path.join(T, '_load_build.js'));
 const SHOW = process.argv.includes('--show');
+// --prof=K (STEPCOST-4c, A0: "which function takes it"): each flight is flown again (the same flight to the bit: its track is
+// compared) and its K slowest steps are profiled alone (node's inspector, 50 us samples) - the functions by their own time and by
+// their time with what they call (flight_core.js lines: the built core's)
+const PROF = (() => { const a = process.argv.find(q => q.startsWith('--prof=')); return a ? +a.slice(7) : 0; })();
+let SESS = null, profSync = null;
+function profStart() {
+  if (!SESS) { const I = require('inspector'); SESS = new I.Session(); SESS.connect(); SESS.post('Profiler.enable'); SESS.post('Profiler.setSamplingInterval', { interval: 50 }); }
+  let done = false; SESS.post('Profiler.start', () => { done = true; }); if (profSync == null) profSync = done;
+}
+function profStop(cb) { SESS.post('Profiler.stop', (err, res) => cb(err ? null : res.profile)); }
+function profSum(p, k) {
+  const byId = new Map(p.nodes.map(n => [n.id, n])), dt = new Map();
+  for (let i = 0; i < p.samples.length; i++) dt.set(p.samples[i], (dt.get(p.samples[i]) || 0) + (p.timeDeltas[i] || 0));
+  const key = n => (n.callFrame.functionName || '(anonymous)') + ' ' + path.basename(n.callFrame.url || '') + ':' + (n.callFrame.lineNumber + 1);
+  const self = new Map(), incl = new Map(), skip = /^\((root|program|idle)\)/;
+  const walk = (id, on) => {
+    const n = byId.get(id), kk = key(n); let tot = dt.get(id) || 0;
+    self.set(kk, (self.get(kk) || 0) + tot);
+    const on2 = on.has(kk) ? on : new Set(on).add(kk);
+    for (const c of n.children || []) tot += walk(c, on2);
+    if (!on.has(kk)) incl.set(kk, (incl.get(kk) || 0) + tot);
+    return tot;
+  };
+  const all = walk(p.nodes[0].id, new Set());
+  const top = m => Array.from(m).filter(([kk]) => !skip.test(kk) && !/_pilotstep_check/.test(kk)).sort((x, y) => y[1] - x[1]).slice(0, k).map(([kk, v]) => (v / 1000).toFixed(2) + ' ms ' + kk);
+  return { all: all / 1000, self: top(self), incl: top(incl) };
+}
 const STEP_MS = 5, PROBE_MAX = 2000;
 const t0 = Date.now();
 
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
 // THE COUNTERS: every world question the pilot's step asks (the instance's own methods, wrapped once)
-const N = { terrainH: 0, waterH: 0, canopyH: 0, canopyAt: 0, near: 0, plan: 0, planMs: 0 };
+const N = { terrainH: 0, waterH: 0, canopyH: 0, canopyAt: 0, near: 0, plan: 0, planMs: 0, planQ: 0 };
 const wrap = (obj, k, key) => { if (!obj || typeof obj[k] !== 'function') return; const f = obj[k].bind(obj); obj[k] = function () { N[key || k]++; return f.apply(null, arguments); }; };
 wrap(W, 'terrainH'); wrap(W, 'waterH'); wrap(W, 'canopyH');
 if (W.island) wrap(W.island, 'canopyAt');
 if (W.obstacles) wrap(W.obstacles, 'near');
 if (C.VPROFILE && typeof C.VPROFILE.plan === 'function') {
   const P0 = C.VPROFILE.plan;
-  C.VPROFILE.plan = function () { const a = process.hrtime.bigint(); try { return P0.apply(this, arguments); } finally { N.plan++; N.planMs += Number(process.hrtime.bigint() - a) / 1e6; } };
+  C.VPROFILE.plan = function () { const a = process.hrtime.bigint(), q0 = probes(); try { return P0.apply(this, arguments); } finally { N.plan++; N.planMs += Number(process.hrtime.bigint() - a) / 1e6; N.planQ += probes() - q0; } };
 }
 const probes = () => N.terrainH + N.waterH + N.canopyH + N.canopyAt + N.near;
 
@@ -92,7 +119,8 @@ const defOf = f => defs[f] || (defs[f] = C.buildGen(C.genMigrateSpec(LB.loadBuil
 const aero = id => W.aerodromes.find(q => q.id === id);
 
 // one flight: from the stand (departFrom as the game plans it), every ap.update timed; `events` [{ at: phase | t, do(ap) }]
-function fly(name, card, fromId, toId, capS, events) {
+function fly(name, card, fromId, toId, capS, events, prof) {
+  const profs = [];
   const a = aero(fromId), b = toId === 'CIRCUIT' ? a : aero(toId);
   if (!a || !b) return { name, err: 'no aerodrome ' + (a ? toId : fromId) };
   W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } });
@@ -112,14 +140,16 @@ function fly(name, card, fromId, toId, capS, events) {
     const t = s / 60;
     for (const e of ev) if (!e.done && (e.t != null ? t >= e.t : (e.phase === ap.phase && (e.after == null || (firstAir != null && t - firstAir >= e.after))))) { e.done = true; e.said = e.do(ap); }
     if (s % 30 === 0) fillPass(sim.cgPos());
-    const p0 = probes(), pl0 = N.plan, pm0 = N.planMs, n0 = [N.terrainH, N.waterH, N.canopyH, N.canopyAt, N.near], h0 = process.hrtime.bigint();
+    const pf = prof && prof.has(s); if (pf) profStart();
+    const p0 = probes(), pl0 = N.plan, pm0 = N.planMs, pq0 = N.planQ, n0 = [N.terrainH, N.waterH, N.canopyH, N.canopyAt, N.near], h0 = process.hrtime.bigint();
     ap.update(1 / 60);
     const ms = Number(process.hrtime.bigint() - h0) / 1e6;
+    if (pf) { const s_ = s; profStop(P => profs.push({ s: s_, p: P })); }
     const c = sim.cgPos();
     const q_ = probes() - p0;
     // a heavy step keeps WHICH questions it asked (terrainH / waterH / canopyH / canopyAt / obstacles.near)
     const by = (q_ > 500 || ms > 2) ? [N.terrainH - n0[0], N.waterH - n0[1], N.canopyH - n0[2], N.canopyAt - n0[3], N.near - n0[4]] : null;
-    steps.push({ t: +t.toFixed(2), ph: ph0, to: ap.phase, ms, q: q_, by, plan: N.plan - pl0, planMs: N.planMs - pm0, x: Math.round(c[0]), z: Math.round(c[2]), agl: Math.round(c[1] - W.terrainH(c[0], c[2])) });
+    steps.push({ t: +t.toFixed(2), ph: ph0, to: ap.phase, ms, q: q_, by, plan: N.plan - pl0, planMs: N.planMs - pm0, planQ: N.planQ - pq0, x: Math.round(c[0]), z: Math.round(c[2]), agl: Math.round(c[1] - W.terrainH(c[0], c[2])) });
     ph0 = ap.phase;
     mix(c[0]); mix(c[1]); mix(c[2]);
     if (ap.legs) for (const L of ap.legs) { if (L.hPlan != null) mix(L.hPlan); if (L.hPlanA != null) mix(L.hPlanA); if (L.hCruiseLeg != null) mix(L.hCruiseLeg); }
@@ -130,23 +160,24 @@ function fly(name, card, fromId, toId, capS, events) {
   }
   const ms = steps.map(q => q.ms).sort((x, y) => x - y), med = ms[ms.length >> 1] || 0;
   const TH = W.treeHits;
-  return { name, track: hash.toString(16), steps, med, firstAir, said: (ap.report.verdicts || []).slice(-4), sets: TH ? TH.sets : 0, trunks: TH ? TH.count : 0, end: ap.phase, outcome: ap.report.outcome, events: ev.map(e => (e.label || '') + ': ' + (e.done ? (e.said || 'done') : 'not reached')) };
+  return { name, track: hash.toString(16), profs, steps, med, firstAir, said: (ap.report.verdicts || []).slice(-4), sets: TH ? TH.sets : 0, trunks: TH ? TH.count : 0, end: ap.phase, outcome: ap.report.outcome, events: ev.map(e => (e.label || '') + ': ' + (e.done ? (e.said || 'done') : 'not reached')) };
 }
 
 const FLIGHTS = [
   // the main journey (tools/flight_scripts/perf/main_journey.json): the Cub HOME > w7, the destination changed to w6 en route
-  () => fly('Cub HOME > w7, then w6', CUB, 'HOME', 'w7', 900, [{ label: 'setDest w6 60 s into the climb', phase: 'ENROUTE', after: 60, do: ap => ap.setDest(aero('w6')) }]),
+  pf => fly('Cub HOME > w7, then w6', CUB, 'HOME', 'w7', 900, [{ label: 'setDest w6 60 s into the climb', phase: 'ENROUTE', after: 60, do: ap => ap.setDest(aero('w6')) }], pf),
   // the airstrip test's circuit at Forest Air Club (the crosswind turn at 66 m), and HOME's
-  () => fly('Cub w14 circuit', CUB, 'w14', 'CIRCUIT', 600),
-  () => fly('Cub HOME circuit', CUB, 'HOME', 'CIRCUIT', 600),
+  pf => fly('Cub w14 circuit', CUB, 'w14', 'CIRCUIT', 600, null, pf),
+  pf => fly('Cub HOME circuit', CUB, 'HOME', 'CIRCUIT', 600, null, pf),
 ];
 
 const fails = [];
+(async () => {
 for (const F of FLIGHTS) {
-  const r = F();
+  const r = F(null);
   if (r.err) { fails.push(r.name + ': ' + r.err); console.log('  FAIL ' + r.name + ': ' + r.err); continue; }
   const worst = r.steps.reduce((m, q) => q.ms > m.ms ? q : m, { ms: -1 }), most = r.steps.reduce((m, q) => q.q > m.q ? q : m, { q: -1 });
-  const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions' + (q.by ? ' [terrainH ' + q.by[0] + ', waterH ' + q.by[1] + ', canopyH ' + q.by[2] + ', canopyAt ' + q.by[3] + ', near ' + q.by[4] + ']' : '') + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
+  const line = q => 't ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' ' + q.ms.toFixed(2) + ' ms, ' + q.q + ' world questions' + (q.by ? ' [terrainH ' + q.by[0] + ', waterH ' + q.by[1] + ', canopyH ' + q.by[2] + ', canopyAt ' + q.by[3] + ', near ' + q.by[4] + ']' : '') + (q.plan ? ', VPROFILE.plan x' + q.plan + ' ' + q.planMs.toFixed(1) + ' ms (' + q.planQ + ' of the questions)' : '') + ' at (' + q.x + ', ' + q.z + ') ' + q.agl + ' m up';
   console.log('  ' + r.name + ': ' + r.steps.length + ' steps, track ' + r.track + ', median ' + r.med.toFixed(3) + ' ms, drawn trees at the end ' + r.sets + ' sets / ' + r.trunks + ' trunks (--fill=' + FILL + ' a km2), end ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.events.length ? ' | ' + r.events.join(' / ') : ''));
   console.log('    first air ' + (r.firstAir == null ? 'NEVER' : 't ' + r.firstAir.toFixed(1) + ' s') + ', air steps ' + (r.firstAir == null ? 0 : r.steps.filter(q => q.t >= r.firstAir).length));
   for (const v of r.said) console.log('    said t ' + v.t + ' ' + v.code + ': ' + String(v.note || '').slice(0, 200));
@@ -163,8 +194,22 @@ for (const F of FLIGHTS) {
   // loop at the stand passed nothing it claimed to look at)
   const okC = r.firstAir != null;
   console.log('  ' + (okC ? 'ok  ' : 'FAIL') + ' ' + r.name + ': C. the flight reaches the air (first CLIMB off the ground: ' + (okC ? 't ' + r.firstAir.toFixed(1) + ' s' : 'never, end ' + r.end) + ')');
+  if (PROF && !r.err) {
+    const idx = r.steps.map((q, i) => [q.ms, i]).sort((x, y) => y[0] - x[0]).slice(0, PROF).map(q => q[1]);
+    const r2 = F(new Set(idx));
+    await new Promise(res => setImmediate(res));
+    console.log('    PROFILE (the flight flown again: track ' + r2.track + (r2.track === r.track ? ', the same' : ', DIFFERS from ' + r.track) + (profSync === false ? '; the profiler answered late - the samples may miss the step' : '') + ')');
+    for (const { s: si, p: P } of r2.profs.sort((x, y) => r.steps[y.s].ms - r.steps[x.s].ms)) {
+      if (!P) { console.log('      step ' + si + ': no profile'); continue; }
+      const S_ = profSum(P, 10), q = r.steps[si];
+      console.log('      step t ' + q.t + ' ' + q.ph + (q.to !== q.ph ? '>' + q.to : '') + ' (' + q.ms.toFixed(2) + ' ms when timed; ' + S_.all.toFixed(2) + ' ms sampled)');
+      console.log('        own time:  ' + S_.self.join(' | '));
+      console.log('        with calls: ' + S_.incl.join(' | '));
+    }
+  }
   if (!okA) fails.push(r.name + ' A'); if (!okB) fails.push(r.name + ' B'); if (!okC) fails.push(r.name + ' C');
 }
 console.log('(' + Math.round((Date.now() - t0) / 1000) + ' s)');
 console.log('GATE PILOTSTEP: ' + (fails.length ? 'FAIL (' + fails.length + ')' : 'PASS'));
 process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.log('  FAIL the check itself: ' + (e && e.stack || e)); console.log('GATE PILOTSTEP: FAIL (error)'); process.exit(1); });
