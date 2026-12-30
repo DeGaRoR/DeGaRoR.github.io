@@ -1,14 +1,13 @@
-2026-12-30T08:05:34Z
-RUNNING: sgp-WT since 08:05Z 30 Dec (d4aebf1cec; PAVEMENT alone twice; claude/ci-results-sgp-WT) | next: c30tv-TR (513b58e7af; TRAILER alone; QUEUED), c30tv-WW LAST (QUEUED; A0 may drop it) | DONE: tsl-3 36cea326d PUSHED 08:04Z (COMMITHYGIENE PASS, build 0, TOWNSLICE PASS 420 s; extra.sh: CONTROL LIVE yes (steps) - the control gave 3 FAILs (yields 0, no ribbon yielded, longest road step 130.3 -> 126.0 ms not halved); CONTROL LIVE yes (errors) - 'FAIL sliced: page errors (not a bake verdict)'), w8622p-WT 81cd9666c (probe exit 0 x2), sgl-1 acbf8e04c (TERRAINMATCH CONTACT PAVEMENT FAIL, PREMISES PASS), tsl-2 eada01821 (TOWNSLICE FAIL, CONTROL LIVE NO), tsl-1 0d37cbe49 (TOWNSLICE FAIL; TERRAINMATCH NO VERDICT; CONTROL LIVE NO), w862p-WT 77bbcd17c, c30tv-WT2 (ALL PASS 3), wp4-WT 2c036bd40, ws8593-WA 279c2bab4 (GDSLICE FAIL (2)), c30tv-W5 d8e6c8fd8 (PASS 56 / FAIL 2), ws8592-WB 5b4e2d3c9, cr2-W5 130a5f972, ep2g-9, covr, ep2g-8, ws859-WT, ep2g-6, ep2g-5, ep2t-1, ep2g-4, ep2g-3, ep2g-2, ep2-1, c30tv-WT, evsw-5, evsw-4, evsw-3 (STOPPED), and earlier | DROPPED: ep2g-7, evsw, evsw-2 and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 sgp-WT (here) / 2 c30tv-TR / 3 c30tv-WW
+2026-12-30T08:08:41Z
+RUNNING: c30tv-TR since 08:08Z 30 Dec (513b58e7af; build + TRAILER alone, timed; claude/ci-results-c30tv-WTR, ci/out-c30tv-TR/) | next: c30tv-WW LAST (b4aa511062; build + WINCH; QUEUED, never started; A0 may drop it) | DONE: sgp-WT 0dfff2c0f PUSHED 08:07Z (ALL PASS: PAVEMENT 69.3 s, PAVEMENT 70.3 s), tsl-3 36cea326d (TOWNSLICE PASS; CONTROL LIVE yes (steps), yes (errors)), w8622p-WT 81cd9666c (probe exit 0 x2), sgl-1 acbf8e04c (TERRAINMATCH CONTACT PAVEMENT FAIL, PREMISES PASS), tsl-2 eada01821 (TOWNSLICE FAIL, CONTROL LIVE NO), tsl-1 0d37cbe49 (TOWNSLICE FAIL; TERRAINMATCH NO VERDICT; CONTROL LIVE NO), w862p-WT 77bbcd17c, c30tv-WT2 (ALL PASS 3), wp4-WT 2c036bd40, ws8593-WA 279c2bab4 (GDSLICE FAIL (2)), c30tv-W5 d8e6c8fd8 (PASS 56 / FAIL 2), ws8592-WB 5b4e2d3c9, cr2-W5 130a5f972, ep2g-9, covr, ep2g-8, ws859-WT, ep2g-6, ep2g-5, ep2t-1, ep2g-4, ep2g-3, ep2g-2, ep2-1, c30tv-WT, evsw-5, evsw-4, evsw-3 (STOPPED), and earlier | DROPPED: ep2g-7, evsw, evsw-2 and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 c30tv-TR (here) / 2 c30tv-WW
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 306; every result is on its claude/ci-results-<id> branch)
-standprobe-4
+(last 36 of 307; every result is on its claude/ci-results-<id> branch)
 ws785-2c
 spbar-a1
 poselist-5b
@@ -44,3 +43,4 @@ tsl-2
 sgl-1
 w8622p-T
 tsl-3
+sgp-T
