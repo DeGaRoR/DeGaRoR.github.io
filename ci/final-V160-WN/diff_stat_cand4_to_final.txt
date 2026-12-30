@@ -1,0 +1,5 @@
+ flyDiy/src/viewer/cover_ring.js   | 10 +++---
+ flyDiy/src/viewer/render_world.js | 22 ++++++++-----
+ flyDiy/src/viewer/trees.js        | 66 ++++++++++++++++++++++++++++++++++++---
+ flyDiy/tools/_cover_check.js      | 12 ++++---
+ 4 files changed, 90 insertions(+), 20 deletions(-)

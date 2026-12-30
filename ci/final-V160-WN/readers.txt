@@ -1,0 +1,149 @@
+READERS of the files changed cand-4 572b586bf7 -> final 19c27d9b65 (flyDiy/src/viewer/cover_ring.js, render_world.js, trees.js, flyDiy/tools/_cover_check.js), on final 19c27d9b65
+Rule (the narrowest reading, noted): a tools/_*_check.js that names one of the four files as a path in a string ('trees.js', 'src/viewer/render_world.js', path.join(..., 'viewer', 'cover_ring.js')), or requires a tools helper that does. Gate id from run_gates.js by text (grep "id: 'X', file:"). Two routes LEFT OUT and listed below: build.js (names every source) and _page_node.js (runs dev.html's whole script list, so every page-in-node gate executes the three viewer files).
+
+== A. direct readers (and via a helper) - gate id, file, how
+ASSETS	_asset_check.js	direct: render_world.js
+ATMO	_atmo_check.js	direct: trees.js, render_world.js
+BOXCRAFT	_boxcraft_check.js	direct: render_world.js
+CITYHOST	_cityhost_check.js	direct: render_world.js
+CLOUD	_cloud_check.js	direct: trees.js, render_world.js
+CONTACT	_contact_check.js	direct: render_world.js; via ground_drawn.js (render_world.js)
+COVER	_cover_check.js	direct: trees.js, render_world.js, cover_ring.js
+COVERBLOCKS	_coverblocks_check.js	direct: trees.js, cover_ring.js
+COVERGROW	_covergrow_check.js	direct: trees.js, render_world.js, cover_ring.js
+DMGSCAR	_dmg_scar_check.js	direct: trees.js, cover_ring.js
+FADES	_fades_check.js	direct: trees.js, cover_ring.js
+FARSLOTS	_farslots_check.js	direct: render_world.js
+FLIGHTREC	_flightrec_check.js	direct: render_world.js, cover_ring.js
+FRAMECOST	_framecost_check.js	direct: render_world.js
+GAMEPREM	_gameprem_check.js	direct: render_world.js
+GARAGEVIEW	_garageview_check.js	direct: render_world.js
+GFX	_gfx_check.js	direct: render_world.js
+GREENGRASS	_greengrass_check.js	direct: trees.js, render_world.js, cover_ring.js
+GROUNDBOX	_groundbox_check.js	direct: render_world.js
+HANGARVIEW	_hangarview_check.js	direct: render_world.js
+IMPHOLD	_imphold_check.js	direct: render_world.js
+KTX2	_ktx2_check.js	via ktx2_twins.js (trees.js)
+LAKEBED	_lakebed_check.js	direct: render_world.js
+LAWN	_lawn_check.js	direct: trees.js, render_world.js, cover_ring.js
+LIFE	_life_check.js	direct: render_world.js
+LIGHT	_light_check.js	direct: render_world.js
+LOOKS	_looks_check.js	direct: render_world.js
+MATLIB	_matlib_check.js	direct: trees.js, render_world.js
+MEDIA	_media_check.js	direct: trees.js
+MIRROWN	_mirrown_check.js	direct: render_world.js
+MUDLADDER	_mudladder_check.js	direct: render_world.js
+NIGHTEXPOSURE	_nightexposure_check.js	direct: render_world.js
+NIGHTVISIBILITY	_nightvisibility_check.js	direct: render_world.js
+NOCONES	_nocones_check.js	direct: render_world.js
+PATCHBOUNDS	_patchbounds_check.js	direct: render_world.js
+PATCHFAR	_patchfar_check.js	direct: render_world.js
+PAVEMENT	_pavement_check.js	direct: render_world.js, cover_ring.js
+PREMISES	_premises_check.js	direct: render_world.js
+ROADLOD	_roadlod_check.js	direct: render_world.js
+ROCKDARK	_rockdark_check.js	direct: trees.js, render_world.js
+RWYKIT	_rwykit_check.js	direct: render_world.js
+RWYLIGHTS	_rwylights_check.js	direct: render_world.js
+SCENERYED	_scenery_ed_check.js	direct: render_world.js
+SHADOWSKY	_shadowsky_check.js	direct: render_world.js
+SHMOVE	_shmove_check.js	direct: render_world.js
+SITE	_site_check.js	direct: render_world.js
+SPLAT	_splat_check.js	direct: render_world.js
+STAND	_stand_check.js	direct: render_world.js, cover_ring.js
+SWAY	_sway_check.js	direct: trees.js, render_world.js
+TERRAINMATCH	_terrainmatch_check.js	direct: render_world.js; via ground_drawn.js (render_world.js)
+TREES	_tree_check.js	direct: trees.js
+TREEROOM	_treeroom_check.js	direct: render_world.js
+TREESHEETS	_treesheets_check.js	direct: render_world.js
+UILAYER	_ui_layer_check.js	direct: render_world.js
+WATER	_water_check.js	direct: render_world.js
+
+== B. named by A0, not readers by rule A
+TREEWALK	_treewalk_check.js	loads the page through _page_node.js (openPage): runs trees.js / render_world.js inside dev.html's scripts
+SMALLFAR	_smallfar_check.js	reads src/viewer/render_premises.js and src/viewer/guardrail.js, none of the four (run all the same, as A0 named it)
+
+== C. page-in-node loaders (require _page_node.js: dev.html's scripts, the three viewer files among them) - NOT run, for A0 to place:
+APHONEST	_aphonest_check.js
+BOOTLIFT	_bootlift_check.js
+CABINFAR	_cabinfar_check.js
+CABINFIRST	_cabinfirst_check.js
+CLOCKBAKE	_clockbake_check.js
+COMPSTEPS	_compsteps_check.js
+COVERBOOT	_coverboot_check.js
+CTXRESTORE	_ctxrestore_check.js
+DERIVED	_derived_check.js
+DMGCRASHUI	_dmg_crash_ui_check.js
+DMGHEAL	_dmg_heal_check.js
+DMGOCCUPANT	_dmg_occupant_check.js
+DMGPAGEW	_dmg_page_worker_check.js
+DMGUPLOAD	_dmg_upload_check.js
+(no gate id)	_dmg_wallpath_check.js
+DRAGPAUSE	_dragpause_check.js
+EDITFASTEQ	_editfast_eq_check.js
+ENGHEADS,ENGHEADS-PAGE	_engheads_check.js
+FETCHQUIET	_fetchquiet_check.js
+FLOATBITS	_floatbits_check.js
+FLOATCG	_floatcg_check.js
+FLYPOSE	_flypose_check.js
+FLYTANK	_flytank_check.js
+FRAMECOST	_framecost_check.js
+GARAGEIDS	_garageids_check.js
+GARAGERES	_garageres_check.js
+GAUGECULL	_gaugecull_check.js
+GDSLICE	_gdslice_check.js
+GLARESEAT	_glareseat_check.js
+HITBOX	_hitbox_check.js
+HOUSEWORKER	_houseworker_check.js
+HUDQUIET	_hudquiet_check.js
+IDLELAYOUT	_idlelayout_check.js
+INSTANT	_instant_check.js
+LINKFLEX	_linkflex_check.js
+NACLAG	_naclag_check.js
+NOSELEG	_noseleg_check.js
+OPENORDER	_openorder_check.js
+PARKED	_parked_check.js
+PATCHWORKER	_patchworker_check.js
+PAVEXACT	_pavexact_check.js
+PBLUR	_pblur_check.js
+PHONEFX	_phonefx_check.js
+PHONETRIP	_phonetrip_check.js
+POSEHIDDEN	_posehidden_check.js
+POSETOL	_posetol_check.js
+RECDIVERGE	_recdiverge_check.js
+ROCKMAP	_rockmap_check.js
+ROLLANIM	_rollanim_check.js
+ROOMMERGE	_roommerge_check.js
+ROUNDTRIP	_roundtrip_check.js
+RWYTREES	_rwytrees_check.js
+SEATCULL	_seatcull_check.js
+SHEDSHADOW	_shedshadow_check.js
+SIMDIVERGE	_simdiverge_check.js
+SIMWORKER-EDGES	_simworker_edges_check.js
+SIMWORKER-FLOAT	_simworker_float_check.js
+SIMWORKER-PAGE	_simworker_page_check.js
+SIMWORKER-PLACE	_simworker_place_check.js
+SKIP-AMPHIB	_skipamphib_check.js
+SKISEL	_skisel_check.js
+STRIPINC	_stripinc_check.js
+STRIPWORKER	_stripworker_check.js
+TOWNSLICE	_townslice_check.js
+TREEHIT	_treehit_check.js
+TREEWALK	_treewalk_check.js
+WAKELOCK	_wakelock_check.js
+WALKSKIP	_walkskip_check.js
+WETFX-PAGE	_wetfx_page_check.js
+WS087	_ws087_check.js
+
+== D. left out as read already on V160 or final-V (A0): COMMITHYGIENE COVER GREENGRASS LAWN TREES IMPHOLD FADES PROGRAMS TREESHEETS COVERBLOCKS COVERGROW FRAMECOST
+
+== E. for a timing/Chrome worker (not run here):
+ASSETS	_asset_check.js	BROWSER: asset_census.js > rollout_perf.js (headless Chrome)
+NOCONES	_nocones_check.js	BROWSER: requires page_rig.js (line 108; 'the battery's own headless Chrome via page_rig')
+LOOKS	_looks_check.js	TIMING: line 86 ok(ms < 1500, '2 the field is made in the scene's build time')
+SCENERYED	_scenery_ed_check.js	TIMING: lines 336-337 (tW > tG * 4; tC/tD/tG under LONG_BUDGET), 621 (tFast < 50 && tKeys < 500 ms)
+PAVEMENT	_pavement_check.js	TIMING: line 452 verdict(ms < 2000, '100 000 coverAt calls in ms')
+PREMISES	_premises_check.js	TIMING: wall-clock rows (ms < 500; Date.now()-t0 < 8000)
+
+== F. run here, each alone (run_gates --no-build --jobs=1 --verbose --only=X), 41 gates:
+ATMO BOXCRAFT CITYHOST CLOUD CONTACT DMGSCAR FARSLOTS FLIGHTREC GAMEPREM GARAGEVIEW GFX GROUNDBOX HANGARVIEW KTX2 LAKEBED LIFE LIGHT MATLIB MEDIA MIRROWN MUDLADDER NIGHTEXPOSURE NIGHTVISIBILITY PATCHBOUNDS PATCHFAR ROADLOD ROCKDARK RWYKIT RWYLIGHTS SHADOWSKY SHMOVE SITE SPLAT STAND SWAY TERRAINMATCH TREEROOM UILAYER WATER TREEWALK SMALLFAR 
+   judged by hand as node and untimed: CLOUD (cloud_shot.js only checked to exist), UILAYER (plane_shot.js read as text), CITYHOST / FLIGHTREC (rollout_perf.js read as text; FLIGHTREC's clocks are FR.make({ now }) stand-ins), SPLAT (Chrome only with --gpu, not passed), MATLIB (Chromium in a comment), ROADLOD (counts performance.now calls), WATER / KTX2 / DMGSCAR / MUDLADDER / BOXCRAFT / PATCHBOUNDS (clock read for a print or a cache stamp, no verdict on it)
