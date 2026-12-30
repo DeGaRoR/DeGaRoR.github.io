@@ -6,3 +6,4 @@ W8 PAUSED after line 4 (BOOTLIFT) at 2026-12-30T00:38:31Z for A0's mirw-W8; resu
 W8 RESUMED 2026-12-30T02:12:01Z: START=5 bash ci/c30tv/run.sh 8 "$PWD/out-c30tv-8" (same tree, same OUT)
 W8 PAUSED after line 6 (CLOUD) at 2026-12-30T02:51:32Z for A0's stepcost-5; resume: START=7 bash ci/c30tv/run.sh 8 <same OUT>
 W8 RESUMED 2026-12-30T04:29:46Z: START=7 bash ci/c30tv/run.sh 8 "$PWD/out-c30tv-8" (same tree, same OUT; after stepcost-5 and stepcost-8)
+W8 PAUSED after line 9 (COVERBLOCKS) at 2026-12-30T05:05:02Z for A0's smk-WA; resume: START=10

@@ -37,3 +37,8 @@ SIMDIVERGE PASS   527.8 s
 GATE SKIP-AMPHIB: PASS
 SKIP-AMPHIB PASS   752.5 s
 == line 9 start 04:51:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 9 exit (not read: W8 held run.sh at this line's end for A0's smk-WA, then ended it; the rows below are the log's own) 05:05:02
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   832.4 s
+== W8: PAUSED after line 9 at 05:05:02 for A0's smk-WA (TV3 smoke); resumes with START=10 in this tree
