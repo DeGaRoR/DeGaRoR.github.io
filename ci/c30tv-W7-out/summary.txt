@@ -1,3 +1,10 @@
+DONE c30tv-W7 (A0 30 Dec catch-up count on TV2b d8d0841379; ref claude/ci/c30tv 9fa6d83302; the list run as committed, no edit, no line skipped; WORKER-7, one lane, nothing beside it; 0 OOM kills; build never committed): PASS 20 / FAIL 1 / NO VERDICT 1; DERIVED list:56 PASS, list:53 PASS.
+  Run in two parts: lines 1-7 01:59-02:24Z; line 8 (DERIVED) began 02:24Z and was cut at 02:34Z by my stop for the stepcost cut-in (my stop fired a line late - see the correction line in the summary), then rerun WHOLE with START=8, 03:47-03:58Z, on the same worktree and build. The killed attempt is kept as line8_killed.log (list:56 had already printed GATE DERIVED: PASS); because run.sh's table globs line*.log, it reads that file too, which is why 'list:56 PASS' shows twice in its DERIVED table - one aeroplane list, not two runs of the rerun.
+  FAIL: MISSIONFEAS FAIL (2) - '3d ...and stops on the stand (920 m)' (line6.log).
+  NO VERDICT: CONTACT - it threw before its GATE line: 'ReferenceError: o is not defined' at nearRunway (code eval'd by tools/_patch_law.js:42, via sink0Of / vertex, in the child 'tools/ground_surface.js --grid'); run_gates' own row: 'CONTACT FAIL 33.2 s'. A code error, not OOM/timeout/kill, so not rerun.
+  Line 6 exit 1 is MISSIONFEAS and CONTACT; every other line exit 0.
+
+== run.sh's own summary (word for word, both parts):
 c30tv-W7 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 start 2026-12-30T01:59:11Z
 == line 1 start 01:59:11: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
    line 1 exit 0 01:59:14
