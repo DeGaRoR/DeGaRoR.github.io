@@ -6,3 +6,8 @@ tv3def-W1 HEAD 69d2d74bc9a968202b560e2b0f80cd8ff85cb3b6 start 2026-12-30T00:07:2
 == line 3 start 00:07:24: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 3 exit 0 00:07:24
 == line 4 start 00:07:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+   line 4 exit 0 00:42:54
+GATE RWYTREES - the trees by the runways (core + full)
+GATE RWYTREES: PASS
+RWYTREES  PASS  2130.4 s
+== line 5 start 00:42:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
