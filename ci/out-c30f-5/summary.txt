@@ -31,3 +31,12 @@ WATERDAMP PASS   156.8 s
 GATE HYDRODYN: PASS
 HYDRODYN  PASS   122.5 s
 == line 9 start 13:58:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CREWSEATS
+   line 9 exit 0 13:59:26
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+GATE CREWSEATS: PASS
+CREWSEATS PASS    59.1 s
+== line 10 start 13:59:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SNOWMUDFX
+   line 10 exit 0 13:59:26
+GATE SNOWMUDFX: PASS
+SNOWMUDFX PASS     0.7 s
+== line 11 start 13:59:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORLD
