@@ -236,7 +236,7 @@ for (const F of FLIGHTS) {
     for (const q of r.steps) if (q.to !== q.ph) console.log('      phase ' + line(q));
   }
   const mostT = r.steps.reduce((m, q) => q.tr > m.tr ? q : m, { tr: -1 });
-  console.log('    most trunks walked: ' + line(mostT));
+  console.log('    most trunks walked: ' + (mostT.t != null ? line(mostT) : 'no trunk count (a core without VPROFILE.stats)'));
   const okA = worst.ms <= STEP_MS, okB = most.q <= PROBE_MAX, okB2 = !!VS && mostT.tr <= TRUNK_MAX;
   console.log('  ' + (okA ? 'ok  ' : 'FAIL') + ' ' + r.name + ': A. no pilot step over ' + STEP_MS + ' ms (' + worst.ms.toFixed(1) + ' ms, machine median ' + r.med.toFixed(3) + ' ms)');
   console.log('  ' + (okB ? 'ok  ' : 'FAIL') + ' ' + r.name + ': B1. no pilot step asks the world over ' + PROBE_MAX + ' questions (' + most.q + ')');
