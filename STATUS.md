@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T00:39:34Z (UTC)
+- updated: 2026-12-30T02:16:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - mirw-W8 (from * A0 REDS, wanted by 06:00Z): RUNNING since 00:38Z in its own tree (~1.5 h, so ~02:1xZ); c30tv-W8 PAUSED after line 4, resumes at line 5 after it
-- last progress: 00:39Z: c30tv-W8 PAUSED after line 4 (BOOTLIFT PASS) @ 7d0da9ef4; mirw-W8 STARTED 00:38Z
-- queue: 1. c30tv-W8 (from * A0 REDS): STARTED 23:42Z on 9fa6d8330; PAUSED after line 4 at 00:38Z (lines 1-4 done: BUILD 0, CABINFIRST PASS, BOOTLIFT PASS; pushed as PAUSED); resumes with START=5 in its own tree after mirw-W8
-2. mirw-W8 [RUNNING since 00:38Z] (from * A0 REDS: World water, MIRROR WARM, wanted by 06:00Z): claude/ci/mirw 8fb0f8668 in a separate fresh tree; bash ci/mirw/run.sh 8 (17 lines, exactly as committed; ~1.5 h); out claude/ci-results-mirw-W8; starts the moment c30tv's line 4 ends
+- running job: - c30tv-W8: RESUMED 02:12Z at line 5 (DMGGEAR), START=5, same tree and OUT; pushes on claude/ci-results-c30tv-W8 (@ c1a603f4f); ~3.3 h left, so ~05:3xZ
+- last progress: 02:16Z: mirw-W8 DONE @ a9d7a207d (12 PASS / MIRROWN FAIL 2); c30tv-W8 resumed at line 5
+- queue: 1. c30tv-W8 (from * A0 REDS, the 30 Dec catch-up count on TV2b) [RUNNING]: started 23:42Z on 9fa6d8330; lines 1-4 done (BUILD 0, CABINFIRST PASS, BOOTLIFT PASS), paused 00:38Z for mirw-W8, RESUMED 02:12Z with START=5 in its own tree (same OUT); ~3.3 h left
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -180,6 +179,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - samebits-1 retries ALONE (A0's default for a timeout) DONE 21:53Z @ bcffeb63f (ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1), each shard alone and uncut, its own GATE line: SAMEBITS 0/36 (PA-28 Cherokee 109) FAIL at ANCHOR ('the save a fresh open's': tail.vSweep 27.259940552103952 -> ...906, stabH, vHeight, vChord move in the last digits); 1/36 (Cessna STOL 113) PASS; 2/36 (Cessna 172 50) PASS; SAMEBITSSELF 0/4 FAIL ('selftest plain: FAIL on ANCHOR (must pass)', the same Cherokee rows); 3/4 PASS. With the job's own verdicts: SAMEBITS = FAIL (only the Cherokee red), SAMEBITSSELF = FAIL (0/4; 1/4, 2/4, 3/4 PASS)
 - ws546-1 DESTTO retry ALONE (A0's default for a timeout) DONE 22:37Z @ 2368e0009 (ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2), on 677d8477c, the per-job limit lifted in a scratch runner copy (no gate file changed): GATE DESTTO FAIL, 2576 s (so the first run's 1800 s cut explains its NO VERDICT); one red row: 'store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF'; every ltd/air row ok. The base's DESTTO (e1957d192, also cut) is retried alone the same way, next
 - ws546-1 base DESTTO retry ALONE DONE 23:18Z @ 816507d79 (ci/ws546-1/base_destto_retry.log on claude/ci-results-ws546-1-r2), on the base e1957d192, uncut: GATE DESTTO FAIL, 2333 s - the SAME one row as the candidate ('store:cub outside: took off (30 m up), no crash - t 300 s, ...ROLL>LIFTOFF'); so DESTTO's red is not new with ws546-1 (known on its base)
+- mirw-W8 DONE 02:11Z @ a9d7a207d (ci/mirw-W8-out/ on claude/ci-results-mirw-W8), on claude/ci/mirw 8fb0f8668, its own fresh tree, the list exactly as committed: CHECK ok 3 files, BUILD 0; PASS 12 / FAIL 1 / NO VERDICT 0 - MIRROWN FAIL (2): 'mirror warm: the ask -> one capture drawn (true) and never shown (weight 0), warmed 1, captures counted 0 ...' and 'no ask: nothing of it (warmed 0; every capture drawn is counted: 2 of 2)'; COMMITHYGIENE WATER LAKEBED SHMOVE BOOT GARAGEFIRST COVERBOOT CABINFIRST SKIP-AMPHIB INTROSCENE SIMWORKER-PAGE BOOTLIFT PASS
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
