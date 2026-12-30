@@ -6,3 +6,7 @@ ep2g2-W1 HEAD 49ff1aec8a0cc11ef086206915e678a01857191a start 2026-12-30T02:38:28
 == line 3 start 02:38:32: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 3 exit 0 02:38:32
 == line 4 start 02:38:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+   line 4 exit 0 02:40:31
+GATE UISMOKE: PASS
+UISMOKE   PASS   118.8 s
+== line 5 start 02:40:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
