@@ -25921,9 +25921,11 @@
     try {
       if (relHold) framePresented = false;
       else if (aa) {
-        // WS-847: keep is a deadline - aa_resolve.js keeps the picture only if its scene pass ended before it, else presents at once
+        // WS-847: keep is a deadline - aa_resolve.js keeps the picture only if its scene pass ended before it, else presents at once.
+        // Handed by aa.keepNext (the next render() alone takes it), so the call below stays GATE AA's one default-framebuffer render
         const keepBy = evenKept ? PACE.keepUntil(EVEN_MARGIN_MS) : 0;
-        const r = aa.render(inGarage && !introAt ? garageScene() : scene, camera, keepBy);
+        if (keepBy) aa.keepNext(keepBy);
+        const r = aa.render(inGarage && !introAt ? garageScene() : scene, camera);
         framePresented = r !== 'held'; if (evenKept && r !== 'kept' && r !== 'held') PRES.now++; evenKept = r === 'kept';
       }
       else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);

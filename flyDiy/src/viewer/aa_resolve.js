@@ -360,7 +360,7 @@
       fsScene: null, fsCam: null, ss: 1, samples: 0, able: false, maxSamples: 0,
       // WS-847 EVENPRES (app.js ?evenpres=1): a picture KEPT back - its scene pass done into the target, its last pass (the resolve, the
       // post hook, the tap) still to go out in the next animation frame; null when none. ks: kept / shown / dropped / overwritten
-      kept: null, kCam: null, ks: { kept: 0, shown: 0, dropped: 0, over: 0 },
+      kept: null, kCam: null, keepNext: 0, ks: { kept: 0, shown: 0, dropped: 0, over: 0 },
       // CLOUDS C1: a pass that draws OVER the scene into this target before the resolve (the cloud
       // march composites there, reading the scene's depth) - it asks for the target even at tier
       // `off` (a 0-sample target, the blit resolve) and for a depth texture on it
@@ -564,7 +564,10 @@
     // WS-847 EVENPRES: render(scene, camera, keep) with keep true (or a deadline not yet past) stops after the held-frame test and returns 'kept': the last
     // pass waits for presentKept() (app.js: the pacer's next callback, the refused refresh or the next frame's head). Without keep
     // (every caller but the loop's, and the loop's when evenpres is off or may not keep) this function is today's, call for call.
-    function render(scene, camera, keep) {
+    // (keep comes as the third argument or from keepNext(t) just before the call - app.js's loop, so its call reads as GATE AA wants;
+    // either way only this one call takes it)
+    function render(scene, camera, keepArg) {
+      const keep = keepArg || S.keepNext; S.keepNext = 0;
       if (S.kept) { S.kept = null; S.ks.over++; }   // (a render while one is kept - a caller outside the loop: the new picture replaces it)
       if (!S.rt) { renderer.render(scene, camera); return false; }
       // TONE MAPPING AND EXPOSURE ARE NOT TOUCHED. The materials do both, into
@@ -691,7 +694,7 @@
       // first frame will ask for - null at tier 'off', where the canvas is the target
       target: () => S.rt || null,
       // WS-847 EVENPRES: the kept picture (render's third argument)
-      presentKept, dropKept, kept: () => !!S.kept, keptAge: () => (S.kept ? performance.now() - S.kept.t : -1),
+      presentKept, dropKept, keepNext: t => { S.keepNext = t || 0; }, kept: () => !!S.kept, keptAge: () => (S.kept ? performance.now() - S.kept.t : -1),
       keptAlso: fn => { if (S.kept) S.kept.also = fn || null; return !!S.kept; }, keptStats: () => Object.assign({}, S.ks),
       hold: fn => { S.hold = fn || null; }, held: () => S.held || 0,   // G1340: the draw guard's whole-frame hold
       // G1524: the budget's sample cap (null = none); a change rebuilds the target
