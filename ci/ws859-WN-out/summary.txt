@@ -19,3 +19,13 @@ COMMITHYGIENE PASS     3.0 s
 == line 7 start 03:38:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DEPOSITCOST
    line 7 exit 137 03:38:16
 == line 8 start 03:38:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDDEPOSIT
+   line 8 exit 0 03:39:10
+GATE MUDDEPOSIT: PASS
+MUDDEPOSIT PASS    53.8 s
+== line 9 start 03:39:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDCOAT
+   line 9 exit 137 03:39:10
+== line 10 start 03:39:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   line 10 exit 0 03:39:10
+GATE BOOT: PASS
+BOOT      PASS     0.0 s
+== line 11 start 03:39:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORLDRENDER

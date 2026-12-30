@@ -1,1 +1,1 @@
-RUNNING 03:38Z: line 7 exit 137 03:38:16 (lines 7 and 9 HELD, see HELD.txt)
+RUNNING 03:39Z: line 10 exit 0 03:39:10 (lines 7 and 9 HELD, see HELD.txt)
