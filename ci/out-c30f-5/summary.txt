@@ -65,3 +65,7 @@ RWYTREES  PASS  2322.4 s
 GATE GARAGEIDS: PASS
 GARAGEIDS PASS  1900.1 s
 == WORKER-5 16:04:11: the list is HELD here, after line 16, for TAKEOFF (A0: moved from W6 line 8, timed; run alone in this tree as an extra line). run.sh was frozen while line 16 ran, so it never started line 17; the 'line 16 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 16's process status). It resumes in this same tree with START=17 bash ci/c30f/run.sh 5 (same tree, same OUT).
+== extra line (WORKER-5) start 16:04:21: TAKEOFF moved from W6 line 8 (timed): node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAKEOFF   (A0; alone, this same tree at 17e8389824 on cand-4 572b586bf7, already built; log line16x-TAKEOFF.log)
+   extra line TAKEOFF exit 0 16:09:38
+GATE TAKEOFF: PASS
+   TAKEOFF   PASS   317.0 s
