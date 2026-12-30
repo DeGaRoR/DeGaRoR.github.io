@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-30 13:27Z
+# WORKER-2 status, 2026-12-30 14:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1377,6 +1377,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   DEBUG345 (lzbase-WB/ci/out-lzbase-B2): "  DEBUG345 rhit2 [{"url":"http://127.0.0.1:42847/flyDiy/route_draw.551be74d.js","sw":false},{"url":"http://127.0.0.1:42847/flyDiy/route_draw.551be74d.js","sw":true}] dem {"loaded":true,"ran":"route_draw.551be74d.js"}"
   = fetched twice (page + service worker), loaded and ran once. W2 IDLE
 - 13:27 A0 'NOW, alone': c30f-W2, the Brutus-5 full count (job 17e838982 on cand-4 572b586bf; 19 lines, 51 gates + DERIVED list:106 113 6, ~4 h) STARTED, in passes of <2 h (a pass stops at a line's start after 3800 s; that line reruns whole next pass)
+- 14:08 c30f-W2: build 0; LAZY FAIL (1) = row :345 only (accepted by name, WS-871); CABINFIRST PASS; RESTCAREFUL PASS
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
