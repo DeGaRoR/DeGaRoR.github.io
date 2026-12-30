@@ -1,0 +1,35 @@
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1&townslice=0) - THE CONTROL: the sliced side with ?townslice=0 (TOWNSLICE_CONTROL); children 222 s / 236 s
+1. today: the town owed at the garage, built in 924 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. sliced: the town owed at the garage, built in 924 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. the no-GL bake verdicts: today 38, sliced 38 - the same list (ash|AshTree_1 rungs sheet EMPTY, ash|AshTree_1 snag sheet EMPTY, birch|Birch1_20 rungs sheet EMPTY, birch|Birch1_20 snag sheet EMPTY, birch|Birch2_21 rungs sheet EMPTY, birch|Birch2_21 snag sheet EMPTY, birch|Birch3_26 rungs sheet EMPTY, birch|Birch3_26 snag sheet EMPTY, cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY, cedar_tree.glb|Ced
+2. the slice's clock: today 0 yields asked, sliced 0 (switch off); sliced steps after a ribbon's yield 0, patch levels 51
+3. the families: far terrain 16 meshes, 582417 v | pave 17 meshes, 540573 v | pavement 57 meshes, 1966962 v | poles 312 meshes, 557408 v | premises:patch 1474 meshes, 7996369 v | rail 143 meshes, 3426054 v | road 53 meshes, 3188364 v | town:far 13 meshes, 12240 v | townkit 2 meshes, 1232338 v - the same bytes
+4. the longest step (node ms): road 127.9 -> 149.7, patch 199.1 -> 387.8, aprons 37.9 -> 53.2, the rest 30.7 -> 34.8; overall 199.1 -> 387.8
+5. the guard (sliced side): the slice off at 37 m/s 3239.6 m, 75 m/s 3997.5 m, 123 m/s 4958.2 m, 250 m/s 6933.3 m, 0 m/s never, -60 m/s never
+  FAIL the sliced side's clock never asked (townSlice().yields 0): nothing was cut
+  FAIL no ribbon yielded ('roads: its ribbon'): the roads were not cut
+  FAIL the longest road step was not halved: 127.9 -> 149.7 ms
+  FAIL the longest patch step was not halved: 199.1 -> 387.8 ms
+GATE TOWNSLICE: FAIL
+CONTROL LIVE yes (steps)
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1) - THE CONTROL: a page error raised on the sliced side (TOWNSLICE_CONTROL=err); children 227 s / 222 s
+1. today: the town owed at the garage, built in 924 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. sliced: the town owed at the garage, built in 34419 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. the no-GL bake verdicts: today 38, sliced 38 - the same list (ash|AshTree_1 rungs sheet EMPTY, ash|AshTree_1 snag sheet EMPTY, birch|Birch1_20 rungs sheet EMPTY, birch|Birch1_20 snag sheet EMPTY, birch|Birch2_21 rungs sheet EMPTY, birch|Birch2_21 snag sheet EMPTY, birch|Birch3_26 rungs sheet EMPTY, birch|Birch3_26 snag sheet EMPTY, cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY, cedar_tree.glb|Ced
+  FAIL sliced: page errors (not a bake verdict): TOWNSLICE control: a page error that is not a bake verdict
+GATE TOWNSLICE: FAIL
+CONTROL LIVE yes (errors)
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1&townguard=0) - THE CONTROL: the sliced side with ?townslice=0 (TOWNSLICE_CONTROL); children 223 s / 228 s
+1. today: the town owed at the garage, built in 924 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. sliced: the town owed at the garage, built in 34419 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. the no-GL bake verdicts: today 38, sliced 38 - the same list (ash|AshTree_1 rungs sheet EMPTY, ash|AshTree_1 snag sheet EMPTY, birch|Birch1_20 rungs sheet EMPTY, birch|Birch1_20 snag sheet EMPTY, birch|Birch2_21 rungs sheet EMPTY, birch|Birch2_21 snag sheet EMPTY, birch|Birch3_26 rungs sheet EMPTY, birch|Birch3_26 snag sheet EMPTY, cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY, cedar_tree.glb|Ced
+2. the slice's clock: today 0 yields asked, sliced 33375 (switch on); sliced steps after a ribbon's yield 7556, patch levels 4559
+3. the families: far terrain 16 meshes, 582417 v | pave 17 meshes, 540573 v | pavement 57 meshes, 1966962 v | poles 312 meshes, 557408 v | premises:patch 1474 meshes, 7996369 v | rail 143 meshes, 3426054 v | road 53 meshes, 3188364 v | town:far 13 meshes, 12240 v | townkit 2 meshes, 1232338 v - the same bytes
+4. the longest step (node ms): road 135.5 -> 43.6, patch 302.8 -> 24.8, aprons 60.1 -> 76.6, the rest 35.2 -> 14.2; overall 302.8 -> 76.6
+5. the guard (sliced side, ?townguard=0): the slice off at 37 m/s never, 75 m/s never, 123 m/s never, 250 m/s never, 0 m/s never, -60 m/s never
+  FAIL the guard never cut at 37 m/s straight in: the rest would come at 2500 m at once
+  FAIL the guard never cut at 75 m/s straight in: the rest would come at 2500 m at once
+  FAIL the guard never cut at 123 m/s straight in: the rest would come at 2500 m at once
+  FAIL the guard never cut at 250 m/s straight in: the rest would come at 2500 m at once
+GATE TOWNSLICE: FAIL
+CONTROL LIVE yes (guard)

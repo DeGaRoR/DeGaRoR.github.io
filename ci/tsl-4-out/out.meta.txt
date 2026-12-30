@@ -1,4 +1,4 @@
 JOB tsl-4 (* A0 REDS: tsl-4, NOW, alone, hard stop 10:50Z; COMMITHYGIENE, build, TOWNSLICE PREMISES PROGRAMS, then extra.sh with three controls); out claude/ci-results-tsl-4, ci/tsl-4-out/ (out.meta.txt is WORKER-5's)
 start 2026-12-30T10:13:04Z; RUNNING
 fresh detached worktree at 3940d8ec506bac85e305925f463d2d56d23ca7c5, HEAD 3940d8ec506bac85e305925f463d2d56d23ca7c5; from its root: bash ci/tsl-4/run.sh $PWD/ci/tsl-4-out; nothing committed by WORKER-5
-nproc 4; 15 GB, no swap; node v22.23.5; 1.29 1.62 1.66 load at start; alone (nothing beside it, as A0 asked: node pages up to 6 GB; TOWNSLICE times two children)
+nproc 4; 15 GB, no swap; node v22.23.5; 1.54 1.62 1.67 load at start; alone (nothing beside it, as A0 asked: node pages up to 6 GB; TOWNSLICE times two children)
