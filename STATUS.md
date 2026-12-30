@@ -1,13 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-30T00:32:39Z (UTC)
+- updated: 2026-12-30T00:39:34Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c30tv-W8: line 4 (BOOTLIFT) running (lines 1-3 done: BUILD 0, CABINFIRST PASS); its runner is held so line 5 cannot start; then mirw-W8, then c30tv from line 5
-- last progress: 00:32Z: A0's mirw-W8 cuts in after c30tv line 4 (the line running); c30tv resumes with START=5
-- queue: 1. c30tv-W8 (from * A0 REDS, the 30 Dec catch-up count on TV2b): STARTED 23:42Z on 9fa6d8330; line 4 (BOOTLIFT) running; PAUSED after line 4 for mirw-W8 (A0 00:3xZ), then resumed in its own tree with START=5 (same OUT)
-2. mirw-W8 (from * A0 REDS: World water, MIRROR WARM, wanted by 06:00Z): claude/ci/mirw 8fb0f8668 in a separate fresh tree; bash ci/mirw/run.sh 8 (17 lines, exactly as committed; ~1.5 h); out claude/ci-results-mirw-W8; starts the moment c30tv's line 4 ends
+- running job: - mirw-W8 (from * A0 REDS, wanted by 06:00Z): RUNNING since 00:38Z in its own tree (~1.5 h, so ~02:1xZ); c30tv-W8 PAUSED after line 4, resumes at line 5 after it
+- last progress: 00:39Z: c30tv-W8 PAUSED after line 4 (BOOTLIFT PASS) @ 7d0da9ef4; mirw-W8 STARTED 00:38Z
+- queue: 1. c30tv-W8 (from * A0 REDS): STARTED 23:42Z on 9fa6d8330; PAUSED after line 4 at 00:38Z (lines 1-4 done: BUILD 0, CABINFIRST PASS, BOOTLIFT PASS; pushed as PAUSED); resumes with START=5 in its own tree after mirw-W8
+2. mirw-W8 [RUNNING since 00:38Z] (from * A0 REDS: World water, MIRROR WARM, wanted by 06:00Z): claude/ci/mirw 8fb0f8668 in a separate fresh tree; bash ci/mirw/run.sh 8 (17 lines, exactly as committed; ~1.5 h); out claude/ci-results-mirw-W8; starts the moment c30tv's line 4 ends
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
