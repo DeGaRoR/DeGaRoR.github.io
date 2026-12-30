@@ -1,1 +1,2 @@
-RUNNING smr-WN (* A0 REDS) on WORKER-4 since 05:40Z, alone; its summary and line logs land in ci/smr-WN/out-smr-N/
+RUNNING smr-WN on WORKER-4, 05:41Z; run.sh's summary so far is ci/smr-WN/out-smr-N/summary.txt; its last line:
+== line 3 start 05:41:02: free -m | head -2; NODE_OPTIONS=--max-old-space-size=6144 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
