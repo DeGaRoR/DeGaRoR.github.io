@@ -37,3 +37,14 @@ RESTCAREFUL PASS   169.5 s
 GATE SIMWORKER-PLACE: PASS
 SIMWORKER-PLACE PASS   801.1 s
 == line 10 start 06:11:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+   line 10 exit 0 06:51:23
+GATE OPENORDER [shard 0/4]: 40 rows
+GATE OPENORDER: PASS
+GATE OPENORDER [shard 1/4]: 40 rows
+GATE OPENORDER: PASS
+GATE OPENORDER [shard 2/4]: 40 rows
+GATE OPENORDER: PASS
+GATE OPENORDER [shard 3/4]: 40 rows
+GATE OPENORDER: PASS
+OPENORDER PASS   634.8 s  [4 shards]
+== line 11 start 06:51:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
