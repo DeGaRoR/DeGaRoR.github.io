@@ -9,3 +9,8 @@ BUILD exit 0
    line 3 exit 0 16:20:22 wall 10 s, peak RSS one process 0 MB, all processes 0 MB (ps every 10 s)
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     3.6 s
+== line 4 start 16:20:24: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVER
+   line 4 exit 0 16:21:34 wall 70 s, peak RSS one process 1339 MB, all processes 1339 MB (ps every 10 s)
+GATE COVER
+GATE COVER: PASS
+COVER     PASS    63.8 s
