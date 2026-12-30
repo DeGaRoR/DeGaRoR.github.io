@@ -33,3 +33,4 @@ GATE PROFILE - the climb on speed, the planned vertical profile, the rough perce
 GATE PROFILE: PASS
 PROFILE   PASS   436.6 s
 == line 9 start 02:54:19: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,LIGHTWING,TREEHIT,AFB0220,LINEUP,TRAILER,BOATLAB,VILLAGE,PHYSPAGES,ONEWAYLAND,HYDROTRIM,LIVERYSET
+== line 9 start 04:42:02: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,LIGHTWING,TREEHIT,AFB0220,LINEUP,TRAILER,BOATLAB,VILLAGE,PHYSPAGES,ONEWAYLAND,HYDROTRIM,LIVERYSET
