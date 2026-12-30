@@ -26199,7 +26199,11 @@
   // G1340 THE DRAW GUARD (shader_warm.js PROG_WARM.guard): in the world, a draw of a material with no program yet is held
   // a frame or a few while its program links on the driver's threads, never compiled and waited for inside the frame
   drawGuard = (typeof PROG_WARM !== 'undefined' && PROG_WARM.guard && typeof renderer.compileAsync === 'function' && !(typeof location !== 'undefined' && /[?&]guard=0(&|$)/.test(location.search)))
-    ? PROG_WARM.guard(THREE, renderer, { on: () => !inGarage && !holdRender && !!WF && !!(aa && aa.target && aa.target()), scenes: () => [scene], pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
+    ? PROG_WARM.guard(THREE, renderer, { on: () => !inGarage && !holdRender && !!WF && !!(aa && aa.target && aa.target()), scenes: () => [scene],
+        // WS-855: the key holds (a material whose key changed, the shadow pass) once the world is up - the loading screen gone, out of the
+        // shed; they hold an object, not the frame, so they need no AA target (?guardkey=0: off)
+        key: !(typeof location !== 'undefined' && /[?&]guardkey=0(&|$)/.test(location.search)), onKey: () => !inGarage && !holdRender && !!WF && !(typeof window !== 'undefined' && window.BOOT && window.BOOT.state !== 'gone'),
+        pace: () => PACE_N ? PACE_N - linkingNow() : Infinity, firstUse: LAB.firstUse }) : null;
   // (the guard holds only behind the AA target: the scene pass draws there and a held frame is not resolved - aa.hold -
   // so the canvas keeps the last whole frame; with no target the scene draws onto the canvas and nothing is held)
   { // PERF-LEAD (?holdframe=ground | all | 0; rows 14 and 15): which held draws may hold the WHOLE frame.

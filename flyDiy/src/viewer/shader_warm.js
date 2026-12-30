@@ -170,6 +170,80 @@ var PROG_WARM = (() => {
     const newNow = [];   // PERF-TRACE 7: the materials first held in this frame (the 'guardhold' event)
     const G = { stats: { held: 0, compiles: 0, ready: 0, timedOut: 0, what: [] }, pend, heldNow: 0, heldGround: 0 };   // what: [object/material, frames held, ms] (the first 40)
     if (!props || typeof orig !== 'function' || typeof renderer.compileAsync !== 'function') { G.flush = () => 0; return G; }
+    // WS-855 (A0 30 Dec, the take-off read: "no program is ever waited for once the world is up, on any strip or plane")
+    // THE GUARD'S TWO HOLES, CLOSED WHERE THREE WAITS. The hold above catches a material three has NO program map for. Two
+    // more draws linked and waited inside the frame: (a) a material drawn before whose KEY changed (a light count, fog,
+    // shadow on, instancing, a define: three's setProgram finds needsProgramChange and makes a new program), (b) the shadow
+    // pass (scene null): a caster's depth variant made the first time it casts. Forest Air Club, 28 Dec: 721-760 ms at
+    // 17 m and 943-1326 ms at 141 m in the recorder's 'shader' column, 3 flights of 3. Three's wait is ONE call: the new
+    // program's first getUniforms() (onFirstUse: the info logs and LINK_STATUS - the driver holds the page until the link
+    // is done). In r186 setProgram makes the program (the link is submitted, KHR_parallel_shader_compile links it on the
+    // driver's threads), sets the material's state for it, and calls getUniforms() BEFORE useProgram and before any draw;
+    // setProgram is the first thing renderBufferDirect does (GATE KEYHOLD reads both in vendor/three.min.js). So each
+    // program's getUniforms is wrapped once: inside a guarded draw, a program whose link is not done throws a token that
+    // the draw's wrapper below catches - the object is not drawn this picture (its shadow comes a few pictures later), no
+    // GL state was touched, and next picture three finds the same program (the key is unchanged) and asks again; once
+    // isReady() answers true the wrapper steps aside (the original getUniforms put back: nothing per draw afterwards).
+    // A ground-family material held this way holds the whole frame, as the hold above does (?holdframe=ground: no hole
+    // in the ground). Outside a guarded draw (compile paths, full-screen passes) getUniforms is three's own.
+    // Counted: G.stats.keyHeld (draws), keyPrograms, keyShadow, keyReady; events 'guardkey' (a program first held: its
+    // name, material, owner, pass) and 'guardkeyready' (pictures held, ms). ?guardkey=0: off (the way back).
+    const KEYON = opt.key !== false, HOLD = { guardKeyHold: true }, keyHeld = new Map();
+    let drawing = 0, inShadow = 0, frameNo = 0, keyFresh = 0;
+    Object.assign(G.stats, { keyHeld: 0, keyPrograms: 0, keyShadow: 0, keyReady: 0, keyWhat: [] });
+    G.keyWaitNow = 0; G.keyWaitGround = 0;
+    const FR = () => (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
+    let curMat = null, curObj = null;
+    const wrapProg = p => {
+      if (!KEYON || !p || p.__gk || typeof p.getUniforms !== 'function' || typeof p.isReady !== 'function') return;
+      p.__gk = 1; const gu = p.getUniforms;
+      p.getUniforms = function () {
+        if (drawing > 0) {
+          let e = keyHeld.get(p); const now = performance.now();
+          if (e && now - e.t > 20000) { p.getUniforms = gu; keyHeld.delete(p); G.stats.keyTimedOut = (G.stats.keyTimedOut || 0) + 1; return gu.apply(this, arguments); }   // (a link that never reports: drawn, and waited for, rather than gone - the hold above's rule)
+          if (!(e && e.f === frameNo && now - e.p < 50) && p.isReady()) {   // (one status poll a picture while it links - three's own poll, COMPLETION_STATUS)
+            p.getUniforms = gu;
+            if (e) { keyHeld.delete(p); G.stats.keyReady++; const F = FR(), ms = Math.round(performance.now() - e.t);
+              if (e.w) { e.w[3] = e.frames; e.w[4] = ms; }
+              if (F && F.event) F.event('guardkeyready', ms, { prog: p.name, frames: e.frames, shadow: e.shadow }); }
+            return gu.apply(this, arguments);
+          }
+          if (!e) {
+            const m = curMat, o = curObj, own = m && m.userData && m.userData.progOwner ? [].concat(m.userData.progOwner)[0] : null;
+            e = { t: now, p: 0, f: -1, frames: 0, shadow: inShadow > 0, w: null };
+            keyHeld.set(p, e); G.stats.keyPrograms++; if (e.shadow) G.stats.keyShadow++;
+            const d = { prog: p.name, mat: m ? (m.name || m.type) : null, obj: o ? (o.name || o.type) : null, owner: own, pass: e.shadow ? 'shadow' : 'scene' };
+            if (G.stats.keyWhat.length < 40) G.stats.keyWhat.push(e.w = [d.obj + '/' + d.mat + (own ? ' <' + own + '>' : ''), d.prog, d.pass, 0, 0]);
+            const F = FR(); if (F && F.event) F.event('guardkey', null, d);
+          }
+          e.p = now;
+          if (e.f !== frameNo) { e.f = frameNo; e.frames++; }
+          throw HOLD;
+        }
+        const r = gu.apply(this, arguments); p.getUniforms = gu; return r;   // (three's own wait, outside a guarded draw: it is linked now)
+      };
+    };
+    if (KEYON) {
+      const A = renderer.info && renderer.info.programs;
+      if (A && typeof A.push === 'function') {
+        for (const p of A) if (p && !p.__gk && p.isReady && !p.isReady()) wrapProg(p);   // (the linked ones are three's already: nothing to wrap)
+        const push = A.push; A.push = function (p) { const r = push.apply(this, arguments); try { wrapProg(p); } catch (x) {} return r; };
+      }
+      const sm = renderer.shadowMap;
+      if (sm && typeof sm.render === 'function') { const sr = sm.render; sm.render = function () { inShadow++; try { return sr.apply(this, arguments); } finally { inShadow--; } }; }
+    }
+    const keyGuarded = scene => KEYON && (opt.onKey ? opt.onKey() : opt.on()) && (scene ? opt.scenes().indexOf(scene) >= 0 : inShadow > 0);
+    const drawKeyed = (self, args, scene, material, object) => {
+      const pm = curMat, po = curObj; curMat = material; curObj = object; drawing++;
+      try { return orig.apply(self, args); }
+      catch (x) {
+        if (x !== HOLD) throw x;
+        G.stats.keyHeld++;
+        if (scene) { G.heldNow++; G.keyWaitNow++; const g = !!(material && (material.groundFamily || material.heavyLink)); if (g) { G.heldGround++; G.keyWaitGround++; }
+          if (keyFresh < 12) { keyFresh++; if (newNow.length < 12) newNow.push((object.name || object.type) + '/' + (material.name || material.type) + ' (key)'); } }
+        return;
+      } finally { drawing--; curMat = pm; curObj = po; }
+    };
     renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
       if (scene && material && opt.on() && opt.scenes().indexOf(scene) >= 0) {
         const e = pend.get(material);
@@ -184,6 +258,7 @@ var PROG_WARM = (() => {
           return;
         }
       }
+      if (material && keyGuarded(scene)) return drawKeyed(this, arguments, scene, material, object);   // WS-855
       return orig.apply(this, arguments);
     };
     // opt.firstUse (?firstuse=1, PERF-LEAD 22 Nov): the held material's linked programs pay three's FIRST USE here
@@ -231,6 +306,7 @@ var PROG_WARM = (() => {
       if (!G.heldNow) return G;
       start(camera, (typeof performance !== 'undefined' ? performance.now() : Date.now()));
       for (const e of pend.values()) if (!e.done && e.now) { G.waitNow += e.now; if (e.g) G.waitGround += e.now; }
+      G.waitNow += G.keyWaitNow; G.waitGround += G.keyWaitGround;   // WS-855: the key holds of this frame (ground family: the frame is held, as above)
       return G;
     };
     G.flush = camera => {
@@ -241,6 +317,8 @@ var PROG_WARM = (() => {
       // (PERF-LEAD, the merge of 23 Nov: + ground, the ground family's share of them - what ?holdframe=ground still holds a frame for)
       if (G.heldNow > 0) { const FRg = (typeof window !== 'undefined' && window.FLIGHT_REC) || null; if (FRg && FRg.event) FRg.event('guardhold', null, { held: G.heldNow, ground: G.heldGround, hit: G.hitNow, new: newNow.slice() }); }   // (hit: the held draws whose program existed - settle())
       newNow.length = 0;
+      G.keyWaitNow = 0; G.keyWaitGround = 0; keyFresh = 0; frameNo++;   // WS-855: a new picture (a held program polls once a picture)
+      if (keyHeld.size) for (const [p, e] of keyHeld) if (now - e.t > 60000) keyHeld.delete(p);   // (a program gone before it linked: its material dropped)
       G.heldNow = 0; G.heldGround = 0; G.hitNow = 0;   // (heldGround: the ground family's held draws - ?holdframe=ground)
       return start(camera, now);   // (what settle() did not start: no hold callback set, or the pace's queue)
     };
