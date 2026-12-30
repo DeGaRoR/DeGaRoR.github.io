@@ -11,3 +11,11 @@ pushed (build): d11837e8c7
 PROGRAMS exit 0
 GATE PROGRAMS: PASS
 PROGRAMS  PASS     4.5 s
+pushed (after PROGRAMS): 448d75fad6
+=== CMD exit=0 2026-12-30T11:51:51Z
+=== CMD 2026-12-30T11:51:51Z: bash /tmp/claude-0/s/347597138356/scratchpad/cand3_list.sh
+=== CMD exit=143 2026-12-30T11:52:26Z
+=== CMD 2026-12-30T11:52:26Z: bash /tmp/claude-0/s/347597138356/scratchpad/cand3_list2.sh
+DRIVE-TRIP exit 0
+GATE DRIVE-TRIP: PASS
+DRIVE-TRIP PASS   114.5 s
