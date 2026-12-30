@@ -377,7 +377,7 @@ if (want('14')) {
   { const src = path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), G = 'Math, Map, Set, Array, Object, Number, Float32Array, Uint32Array, Uint8Array, Int32Array, isFinite';
     const onFor = q => { const { ctx } = boot(); ctx.location = { search: q }; vm.runInContext('var COVER_RING = (function (' + G + ') {' + fs.readFileSync(src, 'utf8').replace(/^'use strict';/m, '') + '\nreturn COVER_RING; })(' + G + ');', ctx, { filename: src }); return ctx.COVER_RING.ROOM.on; };
     const a = onFor(''), b = onFor('?coverroom=0'), c = onFor('?coverroom=1'), d = onFor('?x=1&coverroom=1');
-    ok(a === false && b === false && c === true && d === true, '14a COVER-ROOM is off by default; ?coverroom=1 turns it on', 'no query ' + a + ', ?coverroom=0 ' + b + ', ?coverroom=1 ' + c + ', ?x=1&coverroom=1 ' + d); }
+    ok(a === true && b === false && c === true && d === true, '14a COVER-ROOM is on by default (WS-854 -3); ?coverroom=0 turns it off, ?coverroom=1 keeps it on', 'no query ' + a + ', ?coverroom=0 ' + b + ', ?coverroom=1 ' + c + ', ?x=1&coverroom=1 ' + d); }
   console.log('14. COVER-ROOM: a take-off with no room in the picture - the far edge waits, the near cells do not, the same plants at the end');
   const BANDS = [['stand..20 m/s', 0, 20], ['20..28 m/s', 20, 28], ['28..35 m/s', 28, 35.01], ['climb', 99, 99]];
   const takeoff = (on, look) => { const T = stage(null, true); T.K.ROOM.on = on; const P = { work: 5 }; T.ctx.FLYDIY_PACE = { workAvg: () => P.work, frameMs: () => 1000 / 30, dt: 1 / 30 };
