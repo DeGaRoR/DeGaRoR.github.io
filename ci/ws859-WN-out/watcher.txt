@@ -1,0 +1,2 @@
+2026-12-30T03:38:16.494Z DEPOSITCOST line started: pid 10351 (tree: 10351 10359 10363 10364 10365 10366 10367 10353 10354 10355 10356 10357 10358 ) - node tools/run_gates_long.js --no-build --jobs=1 --verbose -|/opt/node22/bin/node _depositcost_check.js|
+2026-12-30T03:38:16.503Z DEPOSITCOST line stopped (HELD)

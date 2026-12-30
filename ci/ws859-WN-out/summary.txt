@@ -1,0 +1,21 @@
+ws859-WN HEAD 5b056e0bf0264b6d976d303d82201a5f8e871526 start 2026-12-30T03:38:10Z
+== line 1 start 03:38:10: for f in src/viewer/app.js tools/_gdpre_check.js tools/run_gates.js; do node --check $f || { echo "CHECK FAIL $f"; exit 1; }; done; echo "CHECK ok 3 files"
+   line 1 exit 0 03:38:11
+== line 2 start 03:38:11: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 2 exit 0 03:38:13
+== line 3 start 03:38:13: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 3 exit 0 03:38:13
+== line 4 start 03:38:13: node tools/run_gates.js --no-build --jobs=1 --verbose --only=GDPRE
+   line 4 exit 0 03:38:13
+GATE GDPRE: PASS
+GDPRE     PASS     0.1 s
+== line 5 start 03:38:13: node tools/_gdpre_check.js; echo "## plain exit $?"
+   line 5 exit 0 03:38:13
+GATE GDPRE: PASS
+== line 6 start 03:38:13: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 6 exit 0 03:38:16
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     3.0 s
+== line 7 start 03:38:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DEPOSITCOST
+   line 7 exit 137 03:38:16
+== line 8 start 03:38:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDDEPOSIT

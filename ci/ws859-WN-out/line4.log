@@ -1,0 +1,26 @@
+=== GDPRE ===
+PASS 1 gdPrebuild found in app.js
+PASS 1 the key line as gdFrame's
+PASS 1 the park clocks spent (-1e9) before gdBuild, as gdFrame
+PASS 1 both textures sent under the screen (initTexture)
+PASS 1 a 'gdpre' event (the after-flight's row)
+PASS 2 refuses a made grid, the garage, no model / sim / def / cell
+PASS 2 ?gdpre=0: the old moment
+PASS 3 the 'frames' step found
+PASS 3 gdPrebuild called once in 'frames' (1)
+PASS 3 in the flight branch, after framesRendered(2)
+PASS 3 not in a garage branch
+PASS 3 nowhere else (definition + one call)
+PASS 4 gdFrame's own build kept
+PASS selftest: no initTexture caught by 1 check(s)
+PASS selftest: clocks after the build caught by 1 check(s)
+PASS selftest: called before the frames caught by 1 check(s)
+PASS selftest: no garage refusal caught by 1 check(s)
+PASS selftest: gdFrame build gone caught by 1 check(s)
+GATE GDPRE: PASS
+
+──────── summary ────────
+GDPRE     PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
