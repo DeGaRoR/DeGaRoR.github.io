@@ -1,0 +1,4 @@
+HEADCHECK git rev-parse HEAD = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a = the job's ref 7e43db8a235633d950ceeb3c7fdb45187ce8e61a
+MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-30T11:51:36Z)
+=== CMD 2026-12-30T11:51:36Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/pr_cand-3-WP ci/cand-3-WP/commands.txt; cp /tmp/claude-0/s/347597138356/scratchpad/cand3_list.sh ci/cand-3-WP/cand3_list.sh; ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/cand-3-WP/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/cand-3-WP/build.txt ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD cand-3-WP "build"
+BUILD exit 0
