@@ -1,0 +1,568 @@
+[run_gates] 0/12 jobs done · running FLYPOSE 30 s, PARKED 30 s
+[run_gates] 0/12 jobs done · running FLYPOSE 60 s, PARKED 60 s
+[run_gates] 1/12 jobs done · running PARKED 90 s, LABEND 14 s
+[run_gates] 1/12 jobs done · running PARKED 120 s, LABEND 44 s
+[run_gates] 1/12 jobs done · running PARKED 150 s, LABEND 74 s
+[run_gates] 2/12 jobs done · running PARKED 180 s, COOL 15 s
+[run_gates] 2/12 jobs done · running PARKED 210 s, COOL 45 s
+[run_gates] 2/12 jobs done · running PARKED 240 s, COOL 75 s
+[run_gates] 2/12 jobs done · running PARKED 270 s, COOL 105 s
+[run_gates] 3/12 jobs done · running PARKED 300 s, RODROW 20 s
+[run_gates] 3/12 jobs done · running PARKED 330 s, RODROW 50 s
+[run_gates] 3/12 jobs done · running PARKED 360 s, RODROW 80 s
+[run_gates] 3/12 jobs done · running PARKED 390 s, RODROW 110 s
+[run_gates] 3/12 jobs done · running PARKED 420 s, RODROW 140 s
+[run_gates] 3/12 jobs done · running PARKED 450 s, RODROW 170 s
+[run_gates] 3/12 jobs done · running PARKED 480 s, RODROW 200 s
+[run_gates] 3/12 jobs done · running PARKED 510 s, RODROW 230 s
+[run_gates] 3/12 jobs done · running PARKED 540 s, RODROW 260 s
+[run_gates] 4/12 jobs done · running RODROW 290 s, SKIS 23 s
+[run_gates] 4/12 jobs done · running RODROW 320 s, SKIS 53 s
+[run_gates] 4/12 jobs done · running RODROW 350 s, SKIS 83 s
+[run_gates] 5/12 jobs done · running SKIS 113 s, DMGINST 17 s
+[run_gates] 6/12 jobs done · running DMGINST 47 s, BENCHTORN 26 s
+[run_gates] 6/12 jobs done · running DMGINST 77 s, BENCHTORN 56 s
+[run_gates] 6/12 jobs done · running DMGINST 107 s, BENCHTORN 86 s
+[run_gates] 8/12 jobs done · running WILGAGEAR 28 s, CLOCKBAKE 20 s
+[run_gates] 8/12 jobs done · running WILGAGEAR 58 s, CLOCKBAKE 50 s
+[run_gates] 8/12 jobs done · running WILGAGEAR 88 s, CLOCKBAKE 80 s
+[run_gates] 8/12 jobs done · running WILGAGEAR 118 s, CLOCKBAKE 110 s
+[run_gates] 8/12 jobs done · running WILGAGEAR 148 s, CLOCKBAKE 140 s
+[run_gates] 9/12 jobs done · running CLOCKBAKE 170 s, PETRELTRIM 13 s
+[run_gates] 9/12 jobs done · running CLOCKBAKE 201 s, PETRELTRIM 43 s
+=== CLOCKBAKE ===
+ok   the Cub boots into the garage
+  ok   the garage at rest draws  (824 draws a frame)
+  WAIT dusk (sliced): {"out":"wait:dusk","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5433,"worstBy":{"main":788,"shadow":4247,"other":398},"other":"14 398 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4247 1140 1140 1140 1140 1140 233 233 3156 206 206 206 206 206 206"}
+  WAIT night (sliced): {"out":"wait:night","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5433,"worstBy":{"main":788,"shadow":4247,"other":398},"other":"14 398 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4247 1140 1140 1140 1140 1140 233 233 3156 206 206 206 206 206 206"}
+  WAIT noon (sliced): {"out":"wait:noon","jobs":1,"slices":8,"oneShot":0,"requests":2,"swaps":[7],"worst":5433,"worstBy":{"main":788,"shadow":4247,"other":398},"other":"14 398 104 74 56 181 168 35 49 14 14 14 14 14 14 14","shadow":"22 4247 1140 1140 1140 1140 1140 233 233 3156 206 206 206 206 206 206"}
+  WAIT dusk (the old one-shot path): {"out":"wait:dusk","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16691,"worstBy":{"main":788,"shadow":14224,"other":1679},"other":"14 1679 14 14 14 14 14 14 14 14 14 14 273 14 14 145","shadow":"22 14224 233 233 233 233 233 233 233 3156 206 206 206 206 206 206"}
+  WAIT night (the old one-shot path): {"out":"wait:night","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16691,"worstBy":{"main":788,"shadow":14224,"other":1679},"other":"273 1679 145 273 145 273 145 273 145 273 145 273 145 273 145 273","shadow":"22 14224 233 233 233 233 233 233 233 3156 206 206 206 206 206 206"}
+  WAIT noon (the old one-shot path): {"out":"wait:noon","jobs":0,"slices":0,"oneShot":2,"requests":2,"swaps":[1],"worst":16691,"worstBy":{"main":788,"shadow":14224,"other":1679},"other":"273 1679 14 14 14 14 14 14 14 14 14 14 14 14 14 14","shadow":"22 14224 233 233 233 233 233 233 233 3156 206 206 206 206 206 206"}
+  ok   CONTROL: the old path counts two one-shots per mood-crossing wait (the rebake and the mood) and no job  (2/0 2/0 2/0)
+  ok   WAIT dusk (sliced): the wait is a jump on the ground  (wait:dusk)
+  ok   WAIT dusk (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT dusk (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT dusk (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT dusk (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT dusk (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1679 vs fixed 398, one face 104)
+  ok   WAIT night (sliced): the wait is a jump on the ground  (wait:night)
+  ok   WAIT night (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT night (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT night (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT night (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT night (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1679 vs fixed 398, one face 104)
+  ok   WAIT noon (sliced): the wait is a jump on the ground  (wait:noon)
+  ok   WAIT noon (sliced): ONE sliced job, no one-shot bake from the clock  (jobs 1, one-shots 0, requests 2)
+  ok   WAIT noon (sliced): eight slices (six faces, the room, the outdoors)  (8)
+  ok   WAIT noon (sliced): the room's environment replaced ONCE, after its six faces (the old probe on screen until then)  (swapped at frame 7)
+  ok   WAIT noon (sliced): the job ran over its eight frames and was done within eleven  (done at frame 8)
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1679 vs fixed 398, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+=== RODROW ===
+A. LATENT
+  ok   A the 6 rod cards carry no rod keys and build the same at the row's default; a lofted boom (the Cub) drops them
+B. THE ROW WRITES
+  ok   B carbon at 0.8 mm -> fuselage.rodMat 'carbon', rodWall 0.0008
+C. THE SECTION GOVERNS
+  ok   C the pusher pod's rod: EI x0.42 at 0.5 mm (t), x0.66 in carbon (E); empty 318.63 -> 311.34 kg (0.5 mm), 308.62 kg (carbon)
+D. THE ARCHAEOPTERYX HOLDS
+  ok   D the Archaeopteryx on carbon 0.8 mm: first break tail/kink at 6.23 g (1.2 mm: tail/kink at 6.22 g) - not the rod; empty 81.14 -> 80.89 kg
+E. A LIGHT ROD ON A HEAVIER AEROPLANE PARTS
+  ok   E the pusher pod (W0 657.90 kg) on a 0.5 mm rod cracks at its root at 0.81 g (fus/root-bend) against the standard's 2.37 g (fus/root-bend)
+F. THE MINIMUM WALL
+  ok   F at the row's least (0.3 mm) the pusher pod breaks cleanly: fus/root-bend at 0.38 g, BROKE UP; the build's substeps 95 (1.2 mm: 83)
+GATE RODROW: PASS
+=== LABEND ===
+GATE LABEND: the Lab test field, the take-off way from the stand
+  cub:calm: wind 0.0 m/s -> toward -x (near end), roll from x -79, taxi 152 m (turn 0 m in), lift-off at 53 s, CLIMB [calm 0.0 m/s, taxi 152 m] (8 s wall)
+  ok   cub:calm a: the take-off toward -x, from the end beside the parking
+  ok   cub:calm b: the roll starts at the end beside the parking  (109 m from the +x end)
+  ok   cub:calm c: it climbs away  (CLIMB)
+  cub:1.0: wind 1.0 m/s -> toward -x (near end), roll from x -79, taxi 152 m (turn 0 m in), lift-off at 54 s, CLIMB [calm 1.0 m/s, taxi 152 m] (8 s wall)
+  ok   cub:1.0 a: the take-off toward -x, from the end beside the parking
+  ok   cub:1.0 b: the roll starts at the end beside the parking  (109 m from the +x end)
+  ok   cub:1.0 c: it climbs away  (CLIMB)
+  cub:1.4d: wind 1.4 m/s -> toward -x (near end), roll from x -79, taxi 152 m (turn 0 m in), lift-off at 54 s, CLIMB [calm 1.4 m/s, taxi 152 m] (7 s wall)
+  ok   cub:1.4d a: the take-off toward -x, from the end beside the parking
+  ok   cub:1.4d b: the roll starts at the end beside the parking  (109 m from the +x end)
+  ok   cub:1.4d c: it climbs away  (CLIMB)
+  cub:3.0: wind 3.0 m/s -> toward +x (far end), roll from x -771, taxi 1033 m (turn 1415 m in), lift-off at 178 s, CLIMB [wind 3.0, taxi 1035 m] (23 s wall)
+  ok   cub:3.0 a: the take-off toward +x, into the wind from the far end
+  ok   cub:3.0 b: the roll starts short of the far end, the run ahead to spare  (1524 m from the far end, 801 m ahead, turn 1415 m in)
+  ok   cub:3.0 c: it climbs away  (CLIMB)
+  cub:1.6: wind 1.6 m/s -> toward +x (far end), roll from x -771, taxi 1033 m (turn 1415 m in), lift-off at 179 s, CLIMB [wind 1.6, taxi 1035 m] (23 s wall)
+  ok   cub:1.6 a: the take-off toward +x, into the wind from the far end
+  ok   cub:1.6 b: the roll starts short of the far end, the run ahead to spare  (1524 m from the far end, 801 m ahead, turn 1415 m in)
+  ok   cub:1.6 c: it climbs away  (CLIMB)
+  c172:1.0: wind 1.0 m/s -> toward -x (near end), roll from x -79, taxi 149 m (turn 0 m in), lift-off at 60 s, CLIMB [calm 1.0 m/s, taxi 153 m] (20 s wall)
+  ok   c172:1.0 a: the take-off toward -x, from the end beside the parking
+  ok   c172:1.0 b: the roll starts at the end beside the parking  (109 m from the +x end)
+  ok   c172:1.0 c: it climbs away  (CLIMB)
+GATE LABEND: PASS
+=== WILGAGEAR ===
+1. the geometry as researched (GEN_RULES.lever: the Wilga 80 off the Aerofly FS4 model, held to the TCDS)
+  ok    the arm 0.400 m, extended 62 deg below level, full stroke 12 deg (the study §2.2-§3)
+  ok    the wheel travels 270.0 mm on 115.0 mm of strut (the study: 270 / 115 mm)
+  ok    the stroke rises through the whole travel and the linkage toggles 91.5 deg into the swing, 41.5 deg past full stroke (30 at least)
+  ok    the motion ratio falls 0.69 -> 0.29 (the strut sees the wheel's load over it)
+  ok    the host's frame stands the pivot, the horn and the strut's eye on the reference's points (7.9e-17 m)
+  ok    the host stands on the Wilga's 2.83 m track and 500 mm tyres
+2. the static deflection at gross
+  ok    L: at 1011 kg the wheel stands 69.3 mm up from full extension (the study: 70.0 mm +-10), the strut 49.0 mm in
+  ok    R: at 1011 kg the wheel stands 69.8 mm up from full extension (the study: 70.0 mm +-10), the strut 49.3 mm in
+  ok    the charge: 17.3 bar extended, 53.9 bar static on its 45 mm piston (a light oleo's 40-120), stage 2 at 120 bar
+  ok    it stands on its three wheels
+3. a FAR 23.725-style limit drop (the 23.473(d) limit sink 2.53 m/s on this host - the Wilga's own 2.73), no wing lift
+  ok    absorbed without bottoming: the strut 109.2 mm of its 115.0 mm (95 %), its force 38.8 kN at most
+  ok    the reserve drop (1.2 x, 23.727): it bottoms on the steel stop (634 / 651 substeps held) and stands again on its gear, the strut back to 49.0 mm, the arm whole
+4. no pogo after a firm landing (1.5 m/s at 0.8 Vs)
+  ok    the wheels stay on the ground (the longest lift 0 ms, 150 at most)
+  ok    no pogo: after one compression and one rebound the strut turns round 0 times past 1 s (2 at most) and in the last 1.5 s it follows the wing's unloading to 0.2 mm (under 1)
+5. the wheel's path is the trailing arc
+  ok    the axle stays on its circle about the pivot: the arm 0.481 m to 0.0 mm
+  ok    as it rises it moves AFT (trailing: 24 of 24 rising samples)
+  ok    the axle stands where the kinematics put it for the strut's stroke (58 samples, 0.6 mm at worst)
+6. a broken leg drops (damage on, the certificate stamped)
+  ok    each leg is one breakable part (gearL:gear 9, gearR:gear 9, tw:gear 6), no group issue
+  ok    rolling at 15 m/s nothing breaks
+  ok    one joint member let go (AXLEPIL-S0BL): the leg's part comes off, "the landing gear broke"
+  ok    and DROPS: the left tip 2.329 -> -0.002 m (on the ground), the leg 1.748 m away from its fitting
+7. the drawn leg = the physics leg (the game's load chain: the garage draws, the join measures)
+  ok    the Cub with the mains' leg set to the trailing link: the join writes suspension 'lever' and the drawn leg (0 layer errors)
+  ok    the frame stands its pivot, horn and strut eye on the drawn points (6.1e-17 m)
+  ok    the garage turns the drop red when the tyre meets the body at full stroke (a 0.35 m half track: "at full stroke the tyre meets the body (a longer leg, or less swing)") and not on the Cub's own track
+  ok    through a limit drop (72 frames, the strut to 252.8 mm) the drawn arm and horn sit on the physics nodes to 0.4 mm
+7b. the fairing (the user: "an elegant fairing ... that hides a bit of this huge mechanics"; "only a fairing for the leg, not the wheel"; "the little proper cuts so the wheel articulation can move freely")
+  ok    the Cub, tapered: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 0, 232 cut edges, 65 screws, chord 0.219 -> 0.661 m; plain root)
+  ok    the Cub, tapered: through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 9.0 mm (the arm at 1.00 of the stroke)
+  ok    the Cub, trailing (the default): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 214 cut edges, 80 screws, tube r 0.114 m; plain root)
+  ok    the Cub, trailing (the default): through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.9 mm (the arm at 1.00 of the stroke)
+  ok    the Wilga-class host, tapered: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 0, 248 cut edges, 67 screws, chord 0.214 -> 0.657 m; plain root)
+  ok    the Wilga-class host, tapered: through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the Wilga-class host, tapered: and the boot still hides the strut's cylinder at rest, above its floor, from either side, ahead and behind (100 % of 122 points; below the floor - its foot and gaiter, bare as on the Wilga - 0 of 338 show)
+  ok    the host, flared: the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 1, 184 cut edges, 91 screws, chord 0.990 -> 0.215 m; plain root)
+  ok    the host, flared: through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 10.4 mm (the arm at 0.25 of the stroke)
+  ok    the host, trailing (the default): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 200 cut edges, 79 screws, tube r 0.101 m; plain root)
+  ok    the host, trailing (the default): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, fitting low (50 deg): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 220 cut edges, 66 screws, tube r 0.103 m; plain root)
+  ok    the host, trailing, fitting low (50 deg): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 7.4 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, fitting high (110 deg): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 202 cut edges, 85 screws, tube r 0.101 m; plain root)
+  ok    the host, trailing, fitting high (110 deg): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.5 mm (the arm at 1.00 of the stroke)
+  ok    the host, trailing, the short strut (v1: mount 0.13): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 160 cut edges, 86 screws, tube r 0.109 m; plain root)
+  ok    the host, trailing, the short strut (v1: mount 0.13): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.1 mm (the arm at 0.00 of the stroke)
+  ok    the host, trailing, the mount half-way (0.40): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 200 cut edges, 85 screws, tube r 0.108 m; plain root)
+  ok    the host, trailing, the mount half-way (0.40): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 7.7 mm (the arm at 0.00 of the stroke)
+  ok    the host, trailing, root fitted to the body (lvJoint 1): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 194 cut edges, 86 screws, tube r 0.101 m; root fitted to the skin on 36/36 columns, strip 39 columns, 50 rivets)
+  ok    the host, trailing, root fitted to the body (lvJoint 1): through the whole stroke (13 poses a side, 170144 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.2 mm (the arm at 1.00 of the stroke)
+  ok    the Cub, trailing, root fitted to the body (lvJoint 1): the spat row asks for a spat and the trailing link draws none - both legs wear the boot, cut and detailed (style 2, 204 cut edges, 105 screws, tube r 0.114 m; root fitted to the skin on 36/36 columns, strip 39 columns, 76 rivets)
+  ok    the Cub, trailing, root fitted to the body (lvJoint 1): through the whole stroke (13 poses a side, 158704 points of the arm, wheel, cylinder and rod) nothing comes within 3 mm of the boot - the closest 8.9 mm (the arm at 1.00 of the stroke)
+  ok    the ground: at full stroke on a tyre flat to 0.6 R, level or 10 deg nose-down, every boot stays 78.9 mm or more above it (the least: the host, trailing, fitting low (50 deg))
+  ok    the boot is cached on its inputs and replayed: a second build draws the same 2233 vertices, to the bit
+  ok    clampSpec: a trailing link asking for a spat flies with none, its leg fairing kept (none / fair)
+7c. the strut's mount up the leg (lvTop, a share of the leg - the user: "how far on the leg does the shock mount ... definitely V2"): the default 0.72, the photographs' long strut, and the slider's range
+  ok    the default (0.72): 1.250 m eye to eye, 268.7 mm of stroke, 7.4 / 24.2 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 90 % of its stroke, no bottoming, 3.19 g at the CG
+  ok    mount 0.13: 0.501 m eye to eye, 123.1 mm of stroke, 16.9 / 52.9 bar; stands 68.1 mm deflected (70 +-10); the limit drop (2.53 m/s) on 91 % of its stroke, no bottoming, 4.63 g at the CG
+  ok    mount 0.40: 0.820 m eye to eye, 237.5 mm of stroke, 8.5 / 27.6 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 89 % of its stroke, no bottoming, 3.22 g at the CG
+  ok    mount 0.85: 1.430 m eye to eye, 273.6 mm of stroke, 7.2 / 23.7 bar; stands 67.8 mm deflected (70 +-10); the limit drop (2.53 m/s) on 90 % of its stroke, no bottoming, 3.18 g at the CG
+  ok    the long strut lands softer: 3.19 g against the short strut's 4.63 (its leverage near constant over the stroke; the wheel's 270 mm stays the energy budget)
+  ok    the default: a firm landing (1.5 m/s at 0.8 Vs) does not bounce - 0.00 s off the ground at most
+8. nothing else moved
+  ok    a build without the leg carries no lever key, node or member (its bit-identity: GATE BUILD / JOINPARITY and the study's §8)
+  ok    and its solver runs no oleo pass
+59 ok, 0 failed
+GATE WILGAGEAR: PASS
+=== SKIS ===
+1 ABSENT IS AS TODAY (the core before the skis, to the bit)
+  ok   the def's digest leaves out only the advisory air model's keys (band, gillsPlate, ring; the core: ring, band, gillsPlate), on the cowl and each unit
+  ok   NEG: the face added to the core's list turns the row above red (and would have hidden a real inlet change from the def); restored
+  ok   builds/cub_2026-09-20_corrected.json: def 9b4e6f9ae124, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 9b4e6f9ae124 / 92c4c3242a44 / 4ca749961afd)
+  ok   builds/cub_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   builds/jodel_2026-09-20_corrected.json: def ae2a9653fa8f, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base ae2a9653fa8f / c9f7b25e9ea7 / d2c30578b0e1)
+  ok   builds/jodel_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: def f85bae2422f1, sheet c33d8615ccd9, 300 steps b3eee10f3a7a (base f85bae2422f1 / c33d8615ccd9 / b3eee10f3a7a)
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: no ski key, no parts.ski
+  ok   bugReports/cessnaFloatsWOrks.json: def 1231ff1689fe, sheet 244a6e8a1bfb, 300 steps 7ce539e0067b (base 1231ff1689fe / 244a6e8a1bfb / 7ce539e0067b)
+  ok   bugReports/cessnaFloatsWOrks.json: no ski key, no parts.ski
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: def 9a67892f120b, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 9a67892f120b / 388c961209c3 / d3aee65b3f44)
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: def b4cfb007c969, sheet 92c375c98868, 300 steps c23f52c66f3b (base b4cfb007c969 / 92c375c98868 / c23f52c66f3b)
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: no ski key, no parts.ski
+  ok   builds/candidates/carbon_cub_ss.json: def 2d7f501008ab, sheet 924834f2cdda, 300 steps fb7e5546378d (base 2d7f501008ab / 924834f2cdda / fb7e5546378d)
+  ok   builds/candidates/carbon_cub_ss.json: no ski key, no parts.ski
+2 THE SPEC: where a ski can be, its bounds, the latent rows
+  ok   a taildragger keeps its plain ski
+  ok   floats: the ski key dropped
+  ok   a merge's null: no key
+  ok   an unknown kind is plain, the bounds hold (L 6 / W 0.08 / ped kept, prot and drop are not a plain ski's): {"kind":"plain","L":6,"W":0.08,"ped":0.3,"third":{"L":0.2}}
+  ok   a wheel-ski: drop and cycle bounded, prot kept, no pedestal row
+  ok   normalising a normalised ski changes nothing
+  ok   the join's nulls drop: {"kind":"plain","L":1.7,"W":0.3}
+  ok   a ski wears no spat (the drawn skis have none)
+  ok   genStolCageOff: the ski rows at "no skis" and the preview are absent (s1R)
+  ok   a ski build keeps its rows, never its preview (gearSki,skiL,s1R)
+  ok   the cage saves no ski row at its default (CAGE_DEFAULT_ABSENT) and never the preview (cageToSpec)
+3 MASS, PRICE AND DRAG PAID
+  ok   plain < penetration < wheel-ski: 13.9 / 18.9 / 29.1 kg, $3890 / 7598 / 17851, CdA 0.114 / 0.131 / 0.173 m2
+  ok   a plain ski replaces its wheel: gear 40.0 kg -> 34.2 (two 9.3 kg tundras off, two 5.6 kg skis on, the tail ski)
+  ok   a wheel-through ski adds to its wheel: gear 59.4 kg
+  ok   the price paid: gear $3848 -> plain $4952, wheel-ski $21732
+  ok   the flown CdA: 0.7814 -> plain 0.6603 (the tundras' drag off) / penetration 0.9120 / wheel-ski 0.9546 m2
+  ok   the aeroplane: 562.1 kg -> plain 555.7, wheel-ski 595.2
+  ok   the PC-6's wheel-ski kit: 146.0 kg (the references: 100-150 kg), $56736
+  ok   an unsized ski is the SS2300 scaled to bear its share at 8000 Pa: 1.21 x 0.275 m, 0.312 m2 bearing, for ~553 kg
+4 WHAT IS DRAWN FLIES (the game's load door: the editor draws, the join measures)
+  ok   the Carbon Cub: the SS2300 as drawn, a wheel-ski - its tyre through the cutout ({"kind":"retract","L":2.007,"W":0.457,"tip":0.09,"at":0.585,"inc":3,"skin":0.051,"skinL":0.025,"beam":0.57,"notchAt":0.49,"mat":null,"ped":null,"prot":0.03,"drop":0.06,"time":null,"third":{"L":0.6,"W":0.17,"tip":0.027,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the Carbon Cub: the tyre (0.74 x 0.34 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 39 % of the length, the tyre 0.266 m off the shell's centreline)
+  ok   the PC-6: the tyre (0.69 x 0.29 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 44 % of the length, the tyre 0.275 m off the shell's centreline)
+  ok   the SS2300 weighs its 27 lb with rigging on its own outline (0.930 m2 of skins, fixed beside its wheel); as the Cub's wheel-ski (its slide and jack, the cutout grown for the 31" tyre: 0.889 m2) 15.43 kg a ski
+  ok   the PC-6: a wheel-ski as drawn, its tail ski through its wheel ({"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","ped":null,"prot":0.03,"drop":0.06,"time":null,"third":{"L":0.95,"W":0.28,"tip":0.043,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the flown ski is the drawn one (length, toe)
+  ok   the drawn ski is a flown part (the join's edSki parts, app.js's ski rigs on the solver's pitch and selector)
+5 THE AREA SETS THE PRESSURE (a powder layer over HOME)
+  ok   the sinkage falls as the ski grows: 0.6 x 0.12 m 29.6 cm, 1.1 x 0.2 m 18.7 cm, 1.7 x 0.305 m 11.9 cm
+  ok   a well-sized ski sinks 11.9 cm (< 12), the 0.6 x 0.12 m ski 29.6 (the layer: 30 cm)
+  ok   the Carbon Cub on its drawn skis lifts off in 82 m (9.7 s)
+  ok   ...on 0.6 x 0.12 m skis it never leaves (ABORT at 8.0 s, 1.3 m moved)
+6 NO WHEEL BRAKES ON STRAIGHT SKIS
+  ok   a straight-ski slide-out on packed snow: 60.6 m with the brake held as without - to the bit
+  ok   a wheel-ski with its skis up keeps its wheel brakes: 59.1 m rolled free, 7.1 braked
+7 THE WHEEL-SKI'S SELECTOR
+  ok   unset, the selector follows the surface: skis up on grass, down on powder
+  ok   the drawn ski rides it: -0.090 m up on grass, 0.000 down
+  ok   the pilot lowers them on the grass: down in 15.02 s (the kit's 15 s cycle)
+  ok   ...and the axles rise onto them: +6.0 cm (the ski's 6 cm below the tyre)
+8 THE BELLY POD ON THE CARBON CUB, END TO END (the garage's ventral cargo pod: spec.pod)
+  ok   the pod survives the game's load door and resolves: 2.10 m, 116 L, rated 65 kg, from 1.07 to 3.17 m aft of the firewall
+  ok   mass and balance: the shell 9.77 kg ($2912), 562.1 -> 574.4 kg, CG 20.0 -> 21.7 % MAC, static margin 0.232
+  ok   the pod full (65 kg): CG 30.5 % MAC, static margin 0.147
+  ok   the drag: axial CdA 0.7814 -> 0.8037 m2 (the pod 0.0220), the range -0.0 %
+  ok   the garage's readout: no red, clearances [["level",0.67],["threePoint",0.29]]
+  ok   the freight: without the pod 6 of 8 placed, with it 7 (flat0, flat1 in the pod, 24 of 65 kg)
+  ok   ...strapped onto the pod's own four nodes (2: a pod torn off takes its freight with it)
+  ok   the pod and the skis together: no red ([["level",0.67],["threePoint",0.29]])
+9 ONE SOFT GROUND - SNOW-MUD'S (its SURFACE codes, GROUND_SOFT, GROUND_SKI_MU; no second version)
+  ok   no second soft ground: world.soft and SOFT_GROUND are gone, the skis call SNOW-MUD's groundSinkPlate / groundSinkWheel
+  ok   with no fresh layer the rut is SNOW-MUD's plate law: 7.86 cm, between groundSinkPlate's 7.09 at rest (2.49 kN on 0.86 m2) and 9.10 at the settle's peak (3.72 kN)
+  ok   SNOW-MUD's row drives it: its powder 4 x softer, the ski 24.27 cm deep (n 1.6: x 2.38 expected)
+  ok   the skis write SNOW-MUD's readouts: out.softZ 10.1 cm = the deepest ski's 10.1 (the frame's substeps against its end; the dust's plough reads it)
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+10 THE WHEEL-SKIS ANSWER THE PLAYER (the cycle by the kit's size, the cell that says it, the air clean)
+  ok   the cycle by the kit's size: the Carbon Cub's wheel-skis in 4.13 s (3.5-6), the PC-6's 15 s (unchanged)
+  ok   the join writes no fixed 15 s cycle into gear.ski (the kit's own, 29c_ski cycle)
+  ok   in the air the skis carry nothing: skiLoad [0,0,0], skiSink [0,0,0]
+  ok   ...and the main skis hang at the rigged incidence (3.0 deg): 3.0, 3.0 deg
+  ok   the PFD's wheel-skis cell: amber while they move, green down, the line "skis coming down 40 %" (app.js hudSki, body.html r-ski)
+  ok   a press flips from the aeroplane's selector (ctl.ski: the hand's or the autopilot's), not the hand's stale last value
+GATE SKIS: PASS
+=== DMGINST ===
+1. G1800: sim-diverged (the numbers) vs broke-up (the structure)
+  ok    the page's watchdog ends a NaN / guarded flight 'sim-diverged' (the message "SIM DIVERGED — RESET" stays); 'broke-up' only when the structure's refs part (DMG.brokeUp)
+  ok    the load test's NaN verdict is 'SIM DIVERGED' (65_gen_loadtest.js); 'BROKE UP' only on the damage layer's breaks (1)
+  ok    the crosswind probe's NaN ending is 'sim-diverged' (42_crosswind.js)
+  ok    no code writes 'broke-up' but the structure's ending (DMG.brokeUp): none of the 11 readers / writers
+  ok    the Cub's load test with a 1e300 kick in its ramp: 'SIM DIVERGED'
+  ok    the bench card: SIM DIVERGED - "the simulation diverged before the ultimate load (a numerical fault, not a member)"
+  ok    a BROKE UP (the structure, D1b / D2) still reads as a member that let go: "A part let go before the 5.7 g it must hold"
+2. G1801: the velocity guard (150 m/s off the CG)
+  ok    every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame 1, tripped at frame 1 (the same, within 3) as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+  ok    reset() clears it
+  ok    damage OFF, every k x 5: no speed fault, the guard not run (G1898.10: the layer off runs the master path)
+  ok    a 1e300 kick (GATE SIMWORKER-EDGES' divergence): tripped the first frame ('nan')
+  ok    the whole aeroplane at 194.81 m/s (200 m/s true at 20 km): not tripped - the fastest node 4.21 m/s off the CG
+  ok    the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame 1, within 3) on the blown lattice with p still finite
+        Cub: a flown 3.8 g pull: the fastest node 10.00 m/s off the CG
+        Cub: a 10 ft/s drop: the fastest node 2.99 m/s off the CG
+        Jodel: a flown 3.8 g pull: the fastest node 12.69 m/s off the CG
+        Jodel: a 10 ft/s drop: the fastest node 3.36 m/s off the CG
+        metal Cessna: a flown 3.8 g pull: the fastest node 21.03 m/s off the CG
+        metal Cessna: a 10 ft/s drop: the fastest node 3.00 m/s off the CG
+        Cessna floats: a flown 3.8 g pull: the fastest node 8.65 m/s off the CG
+        Cessna floats: a 10 ft/s drop: the fastest node 2.33 m/s off the CG
+        twin floatplane: a flown 3.8 g pull: the fastest node 9.85 m/s off the CG
+        twin floatplane: a 10 ft/s drop: the fastest node 2.00 m/s off the CG
+        Super Petrel: a flown 3.8 g pull: the fastest node 7.21 m/s off the CG
+        Super Petrel: a 10 ft/s drop: the fastest node 2.29 m/s off the CG
+        the Cub: a circuit with the pilot: the fastest node 1.81 m/s off the CG
+        the Cub: 30 m/s into a trunk (crash): the fastest node 17.97 m/s off the CG
+        the metal Cessna: 30 m/s into a trunk (crash): the fastest node 37.92 m/s off the CG
+        the Cub: 30 m/s, the wing 2.5 m out (crash): the fastest node 23.72 m/s off the CG
+        the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water: the fastest node 76.95 m/s off the CG
+        the twin: SEVERE 150 km/h, 10 m/s, 60 deg float nose-in: the fastest node 34.99 m/s off the CG
+  ok    the census: 18 runs, never tripped; the worst 76.95 m/s (the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water), under 3/4 of the guard
+3. G1802: the plastic work per beam
+  ok    DMG.wB: a Float64Array, one per beam (404), on sim.damage()
+  ok    the Cub at 30 m/s into a trunk: the beams' work sums to the total (62364.506 J against 62364.506 J)
+  ok    109 beams carry work, every one of them yielded or bent; none negative
+        by section: fuselage 31.9 kJ, wings 15.7 kJ, engines 8.0 kJ, gear 3.7 kJ, vessel 3.1 kJ
+  ok    the metal Cessna's: 72435.201 J against 72435.201 J
+  ok    reset() after a crash zeroes every beam's work
+4. G1803: every beam carries its ledger section
+  ok    Cub: 404 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 52, wing > bracing 12, tail > tail 180, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    Jodel: 502 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 68, wing > bracing 118, tail > tail 156, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    metal Cessna: 495 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, fus > wings 9, wing > bracing 74, tail > tail 199, wire > tail 4, gear > gear 15
+  ok    Cessna floats: 543 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, wing > bracing 74, tail > tail 156, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    twin floatplane: 500 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 52, wing > bracing 12, fus > engines 28, tail > tail 180, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    Super Petrel: 845 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 118, cabane > wings 35, wing > bracing 218, interplane > bracing 6, fus > engines 15, tail > tail 189, wire > tail 4, gear > gear 151
+5. G1804: the damage view's colours (src/viewer/dmg_overlay.js)
+  ok    calm: |F| / limit up to 0.25 draws the frame's neutral [0.34,0.49,0.69]
+  ok    stress: ramps to amber [1,0.78,0.12] at the limit, held past it; between the ends in between
+  ok    set: from 0.01 % (orange stretched, cyan crushed), full at 3 %; under it no set
+  ok    the precedence: broken > set > stress > calm
+  ok    the Cub's 30 m/s crash drawn: {"calm":291,"stress":0,"set":24,"broken":89} - every broken member red, every set member orange / cyan
+  ok    a member stretched to its yield reads 1.000000, crushed to its crush load 1.000000
+  ok    the layer off (params.damage false): all 3289 members of the five builds calm
+  ok    under the probe (sim.damagePeak()) the ratio is the member's peak, tension or compression
+  ok    app.js: the view is off unless ?dmgview=1 or the overlays pill; off, sync() is the strain colouring; dmg_overlay.js is in the page (build.js) before app.js
+        the legend:
+          calm   |F| / limit <= 0.25    rgb 0.340 0.490 0.690  #577db0
+          stress |F| / limit = 0.625    rgb 0.670 0.635 0.405  #aba267
+          stress |F| / limit >= 1       rgb 1.000 0.780 0.120  #ffc71f
+          set    stretched 0.01 %       rgb 0.737 0.556 0.419  #bc8e6b
+          set    stretched >= 3 %       rgb 1.000 0.600 0.240  #ff993d
+          set    crushed 0.01 %         rgb 0.322 0.706 0.822  #52b4d2
+          set    crushed >= 3 %         rgb 0.310 0.850 0.910  #4fd9e8
+          broken k = 0                  rgb 0.890 0.180 0.170  #e32e2b
+  34/34 checks
+GATE DMGINST: PASS
+=== FLYPOSE ===
+the still pair (people from the left, the clip at 0.8 s vs the dressed pose): {"nIdle":4,"nRest":4,"diff":39594,"diffPax":24978,"diffPilot":14616,"px":"1000x507"}
+  fly-pose on: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures 549bfe313a7dc401b0ba / 549bfe313a7dc401b0ba, crew matrices b84dad9be0f95f15f810 / b84dad9be0f95f15f810, people 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6, posed 4 / 4
+  fly-pose off: the two captures differ at ["v.groups.cffffffIHch01.0.pos[936] -1.2202332019805908/-1.2117822170257568","v.groups.cffffffIHch01.0.nrm[936] 0.19311650097370148/0.189824178814888","v.groups.cffffffIHch01.1.pos[0] -1.079105019569397/-1.0530827045440674","v.groups.cffffffIHch01.1.nrm[0] -0.792208194732666/-0.8213111758232117","v.groups.cffffffIHch42.0.pos[0] -1.055914282798767/-1.03117835521698","v.groups.cffffffIHch42.0.nrm[0] -0.7678351402282715/-0.7906624674797058","v.groups.cffffffIHch42.1.pos[5058] -1.1836313009262085/-1.181857705116272","v.groups.cffffffIHch42.1.nrm[5058] -0.11081025004386902/-0.11934694647789001"]
+  fly-pose off: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures 12c61f68185cc1ffe992 / 89757a58d9cbfe720905, crew matrices edf5ee70bb0561e59286 / f60d70f8d394322d85fe, people 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6, posed 0 / 0
+PASS 1 two captures 1.3 s apart with the clip mid-play are byte-identical, and the crew layer's every world matrix too (549bfe313a7dc401b0ba / 549bfe313a7dc401b0ba; crew b84dad9be0f95f15f810 / b84dad9be0f95f15f810)
+PASS 2 the off switch: the same two captures DIFFER - the clip moves the capture, the row has teeth (12c61f68185cc1ffe992 / 89757a58d9cbfe720905; crew edf5ee70bb0561e59286 / f60d70f8d394322d85fe)
+PASS 3 THE LIVE PILOT IS UNCHANGED: the people record the flight poses it from is the same on and off, at both moments (8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6); its 7 skinned meshes are live, never baked
+PASS 4 baked passengers are aboard (11 baked skinned meshes, bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42) and the capture put 4 crew on their dressed pose
+GATE FLYPOSE: PASS
+=== BENCHTORN ===
+builds/cub_2026-09-20_corrected.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/jodel_2026-09-20_corrected.json               HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/cessna172r_2026-11-08.json                    HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  bugReports/cessnaFloatsWOrks.json                    HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/build_v7_ultralight_2026-09-05.json   HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/superpetrel_V4_1.json     BROKE UP at 5.5 g, #280 wing compression; at 5.7 g 1 members past their limits (elastic)
+  builds/candidates/electric_trainer.json              BROKE UP at 4.5 g, #319 wing tension; at 5.7 g 5 members past their limits (elastic)
+  builds/candidates/pc6_drafting_2026-11-11.json       HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pc6_floats_2026-11-13.json         HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/cub_chord160.json                  HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/jodel_geo.json                     HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pa18_floats_chord160.json          HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/pa18_floats_2026-10-23.json                   HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/chinook_2026-09-21_corrected.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_std_2026-11-09.json         HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_2026-11-09.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/dc3_2026-10.json                   HELD — over yield; at 5.7 g 4 members past their limits (elastic)
+  builds/candidates/tigermoth_2026-10.json             BROKE UP at 5.5 g, #475 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/camel_2026-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stearman_2026-10.json              BROKE UP at 4.1 g, #477 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/ls4_2026-11.json: no static answer (the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)), not judged
+  tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/archaeopteryx_2026-11-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/superpetrel_V4_2.json              BROKE UP at 5.7 g, #348 wing bond compression; at 5.7 g 1 members past their limits (elastic)
+  tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/carbon_cub_ss.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stol_cub_showcase.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/cessna172r_2026-12-26.json                    HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g, #0 planted fitting tension; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g; at 5.7 g 0 members past their limits (elastic)
+  selftest: the planted tear and collapse at 1 g caught
+  THREAD builds/cub_2026-09-20_corrected.json             HELD
+  THREAD builds/jodel_2026-09-20_corrected.json           HELD
+  THREAD builds/cessna172r_2026-11-08.json                HELD — over yield
+  THREAD bugReports/cessnaFloatsWOrks.json                HELD
+  THREAD tools/fixtures/build_v7_ultralight_2026-09-05.json HELD
+  THREAD tools/fixtures/test_copies/superpetrel_V4_1.json BROKE UP at 5.5 g
+  THREAD tools/fixtures/test_copies/superpetrel_V4_1.json BROKE UP at 5.5 g
+  41 checks, 29 cards, 88 s
+GATE BENCHTORN: PASS
+=== COOL ===
+FACING (genCoolOpen on a hand-made resolved spec)
+  ok     a tractor: the face and the scoop in (0.06), the cone, the exit and the gills out (0.06 / 0.054)
+  ok     a pusher (its cowl turned round): the cone, the lowered bottom and the gills face the flight, the face and the scoop are its way out (0.054 / 0.06)
+  ok     a pusher with its scoop turned round: the scoop faces the flight (0.064)
+  ok     a push-pull: the nose as a tractor (0.06), the rear engine through its own turned scoop and the turned shell, at its unit's size (0.033)
+  ok     an engine with its own cowl: its own openings (0.04 in, 0.03 out), the other engine's as they were
+  ok     an engine whose own choice is no cowl: bare, all its heads in the wind, the other cowled
+  ok     a tractor with its scoop turned round: it faces aft (0.05)
+  ok     no cowl: bare
+  ok     no measurement: legacy
+  ok     no outlet drawn: the outlet is sized for you
+  ok     a tractor's gills alone: still sized for you (they add, 0.004 m2 out), they never become the only way out
+CALIBRATION (the reference-fitted cowls, the hot-day climb)
+  ok     list:1 Cub: 2.08 x the air at 38 C (band 1.5-3), in 0.063 m2 (needs 0.023, 0.027 to the pass line), the row pass
+  ok     list:50 V2-172: 1.99 x the air at 38 C (band 1.5-3), in 0.093 m2 (needs 0.037, 0.044 to the pass line), the row pass
+  ok     list:2 Jodel: 2.85 x the air at 38 C (band 1.5-3.2), in 0.18 m2 (needs 0.021, 0.024 to the pass line), the row pass
+  ok     list:41 Super Petrel: its nacelle inlet faces the air and is counted (0.038 m2, 1.47 x)
+  ok     list:41 Super Petrel as the user drew it (its inlet 0.42 of the nacelle): the hot climb passes (1.51)
+THE SERIES (the inlet, the engine's passages, the outlet)
+  ok     a tiny inlet runs at its best velocity ratio (0.8 of 0.8)
+  ok     a huge inlet stops at the engine's passages (3 x, limit engine)
+  ok     more inlet, more air, never less (0.7 < 1.3 < 2.08 < 2.66 < 2.9)
+THE HEADS (measured against the drawn cowl; a bare engine's figure)
+  ok     the old Client Cub (fixture cool_heads_out_cub): its heads poke through the drawn skin (0.046 m2), counted, the row passes (2.79)
+  ok     list:1 Cub: its cowl covers its heads (0 of 0.157 m2 out)
+  ok     list:7 Rufus (no cowl): its own figure, 2.36 x on 0.097 m2 of cylinders in the wind
+  ok     list:10 Tiger Moth-alike: its cylinders inside its drawn cowl (0 out; the generator's loft said 0.099) - 0.17 x
+THE SUCTION (a pusher's prop on its outlet, in flight)
+  ok     list:41 Super Petrel: the air through its nacelle at 1.19 x the climb speed
+  ok     suck 0: the flight speed exactly, and the ground's own inflow law either way
+  ok     a tractor: untouched
+THE PUSHER (list:6 Twin busher floats 4b, from its old drawing by the remedy's own steps)
+         the old drawing    0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.01) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the old drawing: the margin does not fall (0)
+         the scoop turned   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the scoop turned: the margin does not fall (0)
+         + sized (buried)   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + sized (buried): the margin does not fall (0)
+         + out of the skin  0.08 x  → the inlet is big enough but the air cannot leave: give it about 0.086 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + out of the skin: the margin does not fall (0.08)
+         + a way out (the face) 1.19 x  
+  ok     + a way out (the face): the margin does not fall (1.19)
+  ok     the old drawing: it fails, and says why and what to draw
+  ok     the remedy followed: the hot climb passes (1.19)
+THE BURIED SCOOP
+  ok     a turned, sized scoop drawn inside the deep cowl measures nothing open (0) and the row says why
+  ok     list:6 as saved now is the last step: it passes (1.19)
+DRAG (the momentum figure)
+  ok     Cub: 0.011 m2 by momentum against 0.009 per kW
+  ok     V2-172: 0.018 m2 by momentum against 0.021 per kW
+  ok     Jodel: 0.01 m2 by momentum against 0.009 per kW
+  ok     a starved engine pays the drag of the air it needs (0.017 m2), not none
+  ok     a Merlin-class engine: per kW 0.323 m2 against 0.047 by momentum (the law it replaces, x6.95)
+CERTIFICATE (the ruled rows, the proposed door, the fingerprint)
+  ok     a proposed fail: a warning on both certificates (warn / warn)
+  ok     a ruled commercial fail still fails the commercial one
+  ok     the measured block does not move the major fingerprint (R3)
+  ok     the bench's old f2 body leaves it out too
+  ok     the tiers: climb safe, ground commercial
+  ok     both rows are ruled (the user, 12 Nov): no longer proposed
+  ok     the Twin busher's old drawing: the hot climb now withholds the airworthiness certificate (fail)
+THE BIRTH (_cage_design designCoolBirth: an archetype born with the openings its engine needs)
+  ok     cub: its front already holds it - left as its card draws it (the rule never shrinks, never adds)
+  ok     floatplane (wing nacelles): a chin scoop into the air on each nacelle (0.182 x 0.148)
+  ok     an inlet, not a disc: 0.432 m long for 0.148 high, its section held over 0.33 of it
+  ok     tigermoth (a narrow inline): a proper front opening, a tall slot (0.121 x 0.266), no scoop added
+  ok     skymaster (push-pull): the nose's front opened, the rear engine's own scoop turned into the air
+  ok     spitfire (liquid, wing radiators): the radiators take the air (0.524 x 0.3)
+  ok     caravan (turbine): the oil cooler's scoop stands out of the skin
+THE PUSH-PULL (every engine on the body judged; the rear one through its own turned scoop)
+  ok     two engines judged, the rear one a pusher (2.71 / 2.43)
+  ok     the rear cowl is the nose cowl turned round, its scoop turned on its own
+  ok     the rear engine's scoop faces the flight (the cowl's front openings aft, the scoop fwd)
+  ok     the row: the worst engine passes (2.23)
+THE WING RADIATORS (ENGINE-COOLING 5: the user 3 Dec, the Spitfire - "huge already and still short")
+  ok     genRadMouth is the drawn mouth: 0.058 m2 against the mesh's 0.057 (radW 0.42 x radH 0.24 m)
+  ok     a pair, in the wing's metres - no planeScale (0.116 m2; the old law counted 0.09)
+  ok     a light aeroplane's Vy is its autopilot's climb (the Cub: 22.81 against 22.5 m/s)
+  ok     the Spitfire WIP climbs for its cooling at 59.56 m/s, not the autopilot's 37.4
+  ok     the Merlin cools at its climb rating (0.8 of take-off: 431 kW) to its coolant's 125 C (dT 47.85)
+  ok     the Spitfire WIP on its drawn 0.42 x 0.24 m radiators: the hot climb passes (1.27)
+  ok     shrunk to 0.2 x 0.12 m it fails, and the remedy names the radiators in their rows: grow the wing radiators: each main mouth about 0.049 m2 (now 0.015) - the duct about 0.38 m wide x 0.23 m deep (radW x radH, now 0.2 x 0.12); or open their exit flaps
+THE SCOOP (turned round)
+  ok     the mouth moves to the firewall end (0.715 → 0.449)
+  ok     the skin faces out both ways (1 / 0.98)
+  ok     absent = 0: the scoop as it always was, bit for bit
+  ok     on top: above the spine (0.459 against the chin's -0.243, spine 0.148)
+  ok     on top: the skin faces out (0.98)
+  ok     on top: its mouth is measured open (0.017 m2; the chin 0.017)
+  ok     scoopTop absent = 0: the chin scoop, bit for bit
+THE NEEDLE (the oil temperature now, display only)
+  ok     list:1 Cub: cruise 55 C, a 38 C climb 90 C, under the red line 118
+  ok     list:6 Twin busher's old drawing, a 38 C climb: 168 C, at or over the red line
+  ok     list:6 as saved now, the same climb: 102 C, under it
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+THE LOAD DOOR (WS-563: a card baked after another engine's card measures its own cowl)
+  ok     list:12 DC-3-alike baked after the C172-alike: its NACA cowl's face 0.47201 m2 = baked again 0.47201 = its open annulus 0.472 (aperture 0.4007, its own 14 lobes and lid 0.17, not the R-1830 preset's)
+  ok     the old door (no load, the C172-alike then the DC-3-alike as slider drags) still gives another cowl: face 0.02348 m2 against its own 0.47201 - the row above tells them apart
+  ok     the load door after the old one: the DC-3-alike reads 0.47201 again (nothing is left behind)
+GATE COOL: PASS
+[run_gates] 10/12 jobs done · running PETRELTRIM 73 s
+[run_gates] 11/12 jobs done · running APHONEST 30 s
+[run_gates] 11/12 jobs done · running APHONEST 60 s
+[run_gates] 11/12 jobs done · running APHONEST 90 s
+[run_gates] 11/12 jobs done · running APHONEST 120 s
+[run_gates] 11/12 jobs done · running APHONEST 150 s
+[run_gates] 11/12 jobs done · running APHONEST 180 s
+[run_gates] 11/12 jobs done · running APHONEST 210 s
+[run_gates] 11/12 jobs done · running APHONEST 240 s
+=== APHONEST ===
+1 THE WORDS (src/viewer/ap_why.js against 43_pilot.js's own reasons)
+  high on the slope                    -> too high on the approach
+  off the centreline by                -> not lined up with the runway (14 m to the side)
+  terrain under the approach           -> the ground under the approach is too close
+  past the aim at                      -> still 9 m up over the touchdown point
+  final took                           -> the final approach took too long (241 s)
+  fast on the short final:             -> too fast for the short strip (112 km/h, it wants 99)
+  unstabilised approach at             -> the approach was not steady at 85 m: too fast (112 km/h, it wants 97)
+  under the strip                      -> too low, 420 m short of the strip
+  floating with                        -> it floated too long: only 95 m of strip left
+  floating on the short field with     -> it floated too long: 80 m of strip left, 120 m needed to stop
+  flown off the flare:                 -> it flew off the end of the strip in the flare (47 m up)
+  bounced                              -> it bounced 2.4 m back up off the touchdown (87 km/h)
+  divert: Diverting to Strip 13 | Jumbo Mine Street is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are left
+2 THE PAGE UNDER THE PHYSICS WORKER (dev.html?simw=1, the default build)
+  start: {"from":"HOME","to":"HOME"} in TAXI, plan CIRCUIT by boot; T1 Jolene AFB 02/20, T2 Jolene AFB 02R/20L
+  A route after the worker's To: {"from":"HOME","to":"w2"} (copies 1), rows ["New destination: Jolene AFB 02/20"]
+  B manual on true, off true; plan {"to":"CIRCUIT","by":"boot","live":{"from":"HOME","to":"w2"}} -> {"to":"CIRCUIT","by":"boot","live":{"from":"HOME","to":"w2"}}; rows ["Autopilot on: flying to Jolene AFB 02/20, as planned"]
+  C go-around rows ["Going around at Jolene AFB 02/20: too high on the approach"]
+  C divert rows ["Diverting to Jolene AFB 02R/20L: Jolene AFB 02/20 is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are left"]; route {"from":"w2","to":"xw_rough"}; trip "Jolene AFB 13/31 → Jolene AFB 02R/20L · diverted"
+  C #apWhy {"hidden":false,"text":"Diverting to Jolene AFB 02R/20LJolene AFB 02/20 is too short today: landing at 84 km/h needs 231 m to stop, only 180 m are leftGoing around at Jolene AFB 02/20too high on the approachAutopilot onflying to Jolene AFB 02/20, as planned","inTop":true,"fl2":true,"fold":true,"dot":true}
+  C map layer {"err":null,"ring":true,"cross":false,"line":true}
+  (250 s, 7776 MB)
+GATE APHONEST: PASS
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (68b6fb176e93): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (42 s)
+  11 list:50: 334720 tris under the Cub, 334720 under the metal Cessna; geometry 35b1908575e4ac70 / 35b1908575e4ac70, atlas 08f0d5335cfe842c / 08f0d5335cfe842c (37 s)
+  11b list:50: 1 inside-only buckets, 6666 triangles; in the cut 0; silhouette x 10426 / 10426, y 57984 / 57984, z 20940 / 20940; doctored 6666
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas a831b317c9521434 / 967d4bffe2fffe82
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+=== PETRELTRIM ===
+card builds/candidates/superpetrel_V4_2.json  599.4 kg  gear tricycle
+  CG x 1.391 y 0.605; the hull step keel x 1.624 y 0.003, stern x 3.05: the step 21.2 deg aft of the CG (the seaplane rule 10-15)
+  the thrust line 0.841 m over the CG; the tail 47 nodes, its underside 0.590 m over the step keel; the boom upsweep 15.4 deg (node 16 -> 28)
+PASS (a) REST: the tail 0.17 m over the water at rest (>= 0.10)
+PASS (b) RUN: the fin, the rudder (over the root) and the tailplane lowest on the run 0.26 m over the water (> 0: never touch)
+PASS (b3) FOOT: the fin's root and the tail post (on the boom) lowest on the run -0.09 m over the water (>= -0.15: a brief dip over the hump allowed, A0 13 Nov)
+PASS (b2) BOOM ROOT: the boom's lowest on the run -0.20 m over the water (>= -0.4: the hump's squat, a coarse bound)
+PASS (c) LEVEL: the highest pitch on the water 7.2 deg <= the boom's upsweep 15.4 deg (at most parallel)
+PASS (d) AWAY: 30 kt at 17.8 s, lift-off at 25.8 s (inside 90 s)
+PASS (e) STABLE MIN: 458.1 kg, CG 37.5 % MAC, static margin 0.96 % (>= 0.15)
+PASS (e) STABLE TYP: 485.2 kg, CG 36.6 % MAC, static margin 2.03 % (>= 1.25)
+PASS (e) STABLE MTOW: 649.0 kg, CG 27.1 % MAC, static margin 13.06 % (>= 12.15)
+PASS (g) FINITE HOME: 300 steps from rest all finite
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+
+──────── summary ────────
+CLOCKBAKE PASS   229.3 s
+RODROW    PASS   363.6 s
+LABEND    PASS    89.4 s
+WILGAGEAR PASS   165.2 s
+SKIS      PASS   116.6 s
+DMGINST   PASS   116.3 s
+FLYPOSE   PASS    76.2 s
+BENCHTORN PASS    88.4 s
+COOL      PASS   114.9 s
+APHONEST  PASS   250.4 s
+PARKED    PASS   547.7 s
+PETRELTRIM PASS    73.4 s
+total           2231.4 s
+wall            1241.7 s  (jobs 2)
+
+BATTERY: PASS
