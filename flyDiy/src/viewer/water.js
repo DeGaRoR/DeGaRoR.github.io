@@ -1313,6 +1313,12 @@ const WATER = (() => {
     // index. Built again when anything is added or taken away (Object3D add / remove, the scene's own count) and every keepEvery captures; past keepThrash
     // builds in 32 captures the walk comes back for 300. keepCheck: the walk run after the list, the culled set and the entries compared (keepBad).
     // ON BY DEFAULT (no look change: the same culled set and the same draws); ?mirkeep=0 = before
+    // MIRROR WARM (A0 30 Dec, the take-off read: at (219, 658) in every home flight and every build ONE picture had 68-76 ms in the mirror - the pond's
+    // first reflection: the capture's target made, the clouds' march for the mirrored eye, the sky's scene, the cull's first walk, all in that one picture).
+    // The boot's 'frames' step asks for it (WATER.mirrorWarmNext(), app.js, before its two frames under the screen): the next call of mirrorRender
+    // (one of those frames) makes one whole capture that is never shown - a lake's plane 2 m under the eye, the full weight, the lake's target - and puts every field of MIR back as it was, the made things
+    // kept (the target, the camera, the sky's and the clouds' scenes). warmed / warmMs say it ran. ?mirwarm=0 = before
+    warm: true, warmNext: false, warmed: 0, warmMs: null, warming: false,
     reach: true, reachM: 300,   // WS-731 THE MIRROR'S LEVEL WITHIN REACH (render_world waterLevelFor, app.js; ?mirreach=0 = before)
     plainG: false, plainN: 0, plainSw: 0,   // THE MIRROR'S PLAIN GROUND (A0 27-28 Dec; render_world mirTwin; OFF until the user has seen the pictures, A0 28 Dec - ?mirplain=1 = on): a ground mesh wears its plain twin for the capture
     keep: true, keepEvery: 120, keepThrash: 8, keepB: 0, keepN: 0, keepOff: 0, keepCheck: false, keepBad: 0, keepLast: null,
@@ -1344,6 +1350,7 @@ const WATER = (() => {
     MIR.craftWalk = /[?&]mirwalk=1(?:&|$)/.test(S);   // HULL-WALK (mirrorRender): the aeroplane's own walk only when the scene is not already held; ?mirwalk=1 = before
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     MIR.plainG = /[?&]mirplain=1(?:&|$)/.test(S);
+    MIR.warm = !/[?&]mirwarm=0(?:&|$)/.test(S);   // MIRROR WARM (the boot's ask, mirrorRender)
     MIR.reach = !/[?&]mirreach=0(?:&|$)/.test(S);   // WS-731   // THE MIRROR'S PLAIN GROUND (mirrorCull's visit, mirrorUncull)
     MIR.keep = !/[?&]mirkeep=0(?:&|$)/.test(S); MIR.keepCheck = /[?&]mirkeep=check(?:&|$)/.test(S);   // THE KEPT LIST (cut (a), mirrorCull)
     // PLANE EVERY FRAME (A0 26 Dec; the user: "the reflection in the water keeps feeling choppy at times", and the rule: the mirror every frame at full
@@ -1586,6 +1593,8 @@ const WATER = (() => {
     // fading; OFF the sky. ?wrefl=legacy brings master's old AUTO back for a rig's A/B
     const RING = PROTO.ring && MIR.mode === 'auto';
     if (MIR.mode === 'off') { if (MIR.on && U) { MIR.on = false; U.uWMirror4.value.x = 0; } MIR.w = 0; return false; }
+    // MIRROR WARM (above): the call after the boot's ask makes one capture that is never shown, then everything as it was
+    if (MIR.warmNext) { MIR.warmNext = false; if (MIR.warm && !MIR.warming && !MIR.last && U && camera && camera.position) return mirrorWarm(THREE, renderer, scene, camera, opts); }
     const auto = MIR.mode === 'auto', hasUnder = under !== null && under !== undefined && Number.isFinite(under);
     // MIR-OVER (PERF-LEAD 16 Dec 2026): 'under' is the mirror's plane, and it answers for a lake's whole bounding box. At The Pass (w15, dry, in the
     // box of a lake 175 m below and out of sight) that read as "over the water": a few dots had no say, and the scene was drawn again every fifth
@@ -1630,12 +1639,13 @@ const WATER = (() => {
       const inland = 1 - sstep(0, lake ? MIR.lakeIn : MIR.ringIn, MIR.waterD);
       const sea = (1 - sstep(MIR.ringH0, MIR.ringH1, eyeAgl)) * (1 - sstep(MIR.ringD0, MIR.ringD1, ld));
       ringW = lake ? inland : (bay > 0 ? sea + (1 - sea) * bay : sea) * inland; MIR.ringW = ringW; }   // (round 2: x the inland fade)
+    if (MIR.warming) ringW = 1;   // (MIRROR WARM: the whole capture, wherever the stand is)
     MIR.w = mirW * ringW;
     if (!U || MIR.w <= 0.001) { if (MIR.on && U) { MIR.on = false; U.uWMirror4.value.x = 0; } return false; }
     if (RG && MIR.nth > 1 && MIR.last && (++MIR.frameN % MIR.nth) !== 0) { U.uWMirror4.value.x = MIR.w; return false; }   // (the guard: every nth frame - the weight still follows every frame)
     // (G2830) no water in the newest answered frame: no capture (the last one stays bound, its texture and its matrix together)
     const pos = camera.position, q = camera.quaternion;
-    if (live && MIR.own) { if (!ownFrame(pos, q, waterY)) { if (MIR.ownOff) U.uWMirror4.value.x = 0; return false; } }   // (?mirown=1)
+    if (live && MIR.own && !MIR.warming) { if (!ownFrame(pos, q, waterY)) { if (MIR.ownOff) U.uWMirror4.value.x = 0; return false; } }   // (?mirown=1)
     else { MIR.ownK = 1; const vis = live ? waterSeen() : true; if (live && MIR.last && !vis) { MIR.skipped++; return false; } }
     const wK = MIR.w * MIR.ownK;
     let due = live || !MIR.last;
@@ -1850,6 +1860,25 @@ const WATER = (() => {
     return true;
   }
   const size0 = renderer => renderer.getDrawingBufferSize ? renderer.getDrawingBufferSize(mirrorTmp.v2 || (mirrorTmp.v2 = U.uWRes.value.clone())) : { x: 1920, y: 1080 };
+  // mirrorWarm(...): MIRROR WARM's one capture (the call after WATER.mirrorWarmNext(): the boot's frames under the screen). A lake's plane 2 m under the eye (the sea's + 0.6 if that
+  // would be the sea's own), so the capture takes a lake's path: its target's size and samples are the pond's. Every field of MIR that was a value or null
+  // is put back after it (the plane, the counters, last / shown, the weight: nothing is shown and the first real capture is still a first); the things it
+  // made stay (WARM_KEEP). The water's weight back at 0. Returns false (the frame draws its water as before)
+  const WARM_KEEP = { rt: 1, rtB: 1, cam: 1, skyScene: 1, cloudScene: 1, vp: 1 };
+  function mirrorWarm(THREE, renderer, scene, camera, opts) {
+    const snap = {}, had = new Set(Object.keys(MIR)); for (const k in MIR) { const v = MIR[k]; if (v === null || typeof v !== 'object') snap[k] = v; }
+    let wy = camera.position.y - 2; if (Math.abs(wy - MIR.seaY) <= 0.5) wy = MIR.seaY + 0.6;
+    const t0 = performance.now(); let ok = false, err = null;
+    if (camera.position.y - wy > 0.1) { MIR.warming = true;
+      try { ok = mirrorRender(THREE, renderer, scene, camera, wy, Object.assign({}, opts, { over: true })) === true; } catch (e) { err = String(e && e.message || e); }
+      finally { MIR.warming = false; } }
+    const ms = performance.now() - t0;
+    for (const k in snap) if (!WARM_KEEP[k]) MIR[k] = snap[k];
+    for (const k of Object.keys(MIR)) if (!had.has(k) && !WARM_KEEP[k]) delete MIR[k];   // (what the capture added: the eye's step, the rows, ...)
+    MIR.warmed = ok ? 1 : -1; MIR.warmMs = +ms.toFixed(1); if (err) MIR.warmErr = err;
+    if (U) U.uWMirror4.value.x = 0;
+    return false;
+  }
   // mirrorBusy(): is this picture a busy one (THE YIELD)? Perf's FRAME_BUSY.any (tree 2: set by the jobs themselves before the mirror's turn) where it
   // exists; until then the big sun map, which worldUpdate (before the mirror) flagged for this picture's main render - PLANT-CALM's own signal
   function mirrorBusy() {
@@ -2669,7 +2698,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds, lakesRect, mirrorCull, mirrorUncull, mirrorEveryKeep, mirrorFlatList, mirrorUnflat, keepList, keepWalk, keepState: KEEP, keepVer: KEEP_V, hullClip,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirrorWarmNext: () => { MIR.warmNext = true; }, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds, lakesRect, mirrorCull, mirrorUncull, mirrorEveryKeep, mirrorFlatList, mirrorUnflat, keepList, keepWalk, keepState: KEEP, keepVer: KEEP_V, hullClip,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;
