@@ -1,0 +1,15 @@
+== line 8 minus TAKEOFF (timed, moved to W5): exit 1, end 16:15:43
+PARKED GATE PARKED: PASS
+SKISARDENT GATE SKISARDENT: FAIL (1)
+RODROW GATE RODROW: PASS
+LINKFLEX GATE LINKFLEX: PASS
+PHONETRIP GATE PHONETRIP: PASS
+BENCHTORN GATE BENCHTORN: PASS
+STICKERFIT GATE STICKERFIT: PASS
+SNOWFLY GATE SNOWFLY: PASS
+COOL GATE COOL: PASS
+WXMENU GATE WXMENU: PASS
+PILLAR GATE PILLAR: PASS
+FAIL rows:
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 8825 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+BATTERY: FAIL — never deliver red.
