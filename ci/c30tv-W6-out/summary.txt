@@ -29,3 +29,7 @@ GATE DMGSCAR (230 s, 3 builds, the certificate stamped)
 GATE DMGSCAR: FAIL (2 of 111)
 DMGSCAR   FAIL   559.2 s
 == line 8 start 02:26:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH
+   line 8 exit 0 02:36:14
+GATE APSMOOTH: PASS
+APSMOOTH  PASS   597.0 s
+== line 9 start 02:36:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
