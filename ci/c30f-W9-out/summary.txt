@@ -71,3 +71,51 @@ DMGFABRIC PASS    75.5 s
 GATE DMGMEMBERS: PASS
 DMGMEMBERS PASS    37.6 s
 == line 14 start 18:40:26: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,CONTACT,TANKMOUNT,TURNPAD,MONOWHEEL,APHONEST,HANDLE,CABINLAMP,OBSTACLE,PICKHOVER,FINALCLEAR,AIDS
+   line 14 exit 1 19:05:20
+GATE MONOWHEEL: PASS
+GATE FINALCLEAR: PASS
+GATE PICKHOVER: PASS
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202338 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110530 <= 1977)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+  FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+GATE CONTACT: FAIL
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3584838 (patch 473936, pavement 3102710, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3811346 (patch 456000, pavement 3347154, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4362998 (patch 1252096, pavement 3102710, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4643938 (patch 1288592, pavement 3347154, tier 8192))
+GATE TERRAINMATCH: FAIL
+  FAIL BEFORE m_turn_nw: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+  FAIL BEFORE m_turn_nw: level with its runway end (the wheels' ground within 0.10 m)  (end 36.88 m, the pad -4.04 .. +0 m)
+  FAIL BEFORE m_turn_se: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+  FAIL BEFORE m_turn_se: level with its runway end (the wheels' ground within 0.10 m)  (end 26.58 m, the pad -3.14 .. +1.08 m)
+GATE TURNPAD: PASS
+GATE CABINLAMP: PASS
+GATE HANDLE: PASS
+GATE AIDS: PASS
+GATE APHONEST: PASS
+GATE OBSTACLE: PASS
+GATE TANKMOUNT: PASS
+MONOWHEEL PASS   235.2 s
+FINALCLEAR PASS    85.6 s
+PICKHOVER PASS     0.6 s
+CONTACT   FAIL   406.6 s
+TERRAINMATCH FAIL   534.9 s
+TURNPAD   PASS   164.2 s
+CABINLAMP PASS    82.6 s
+HANDLE    PASS   109.6 s
+AIDS      PASS    44.1 s
+APHONEST  PASS   233.6 s
+OBSTACLE  PASS    96.5 s
+TANKMOUNT PASS   295.6 s
+== line 15 start 19:05:20: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CTXRESTORE,LIVERY,SIMWORKER-START,BATTPLACE,DESIGN,RWYKIT,STRIPSURF,TREES,PARKING,RWYLIGHTS,DERELICT
