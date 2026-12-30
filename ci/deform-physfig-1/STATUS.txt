@@ -1,1 +1,1 @@
-RUNNING 10:57Z 30 Dec
+RUNNING 11:00Z: build_after.log build_before.log phys_table.log 
