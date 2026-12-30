@@ -21,3 +21,7 @@ PBLUR     PASS   779.4 s
 GATE UNIFY: FAIL
 UNIFY     FAIL   923.6 s
 == line 7 start 09:19:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+   line 7 exit 0 09:32:13
+GATE SKISEL: PASS
+SKISEL    PASS   791.8 s
+== line 8 start 09:32:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
