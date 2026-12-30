@@ -46,3 +46,8 @@ COVER     FAIL    55.3 s
 GATE COVERBLOCKS
 GATE COVERBLOCKS: PASS
 COVERBLOCKS PASS  1549.9 s
+== line 10 start 15:26:01: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+   line 10 exit 0 15:40:53 wall 892 s, peak RSS one process 3310 MB, all processes 3310 MB (ps every 10 s)
+GATE COVERGROW
+GATE COVERGROW: PASS
+COVERGROW PASS   885.7 s
