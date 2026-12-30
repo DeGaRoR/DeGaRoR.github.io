@@ -23,3 +23,5 @@ M	flyDiy/version.json
 W8 built-only check: every path above is a build output - the 7 of build.js's GENERATED set (tools/flight_core.js index.html dev.html sw.js version.json lab/index.html lab/sw.js) and handbook.<h8>.js (writeHandbook; the rename d79f29c5 -> 8a526809 is its content hash); no source path
 == BUILT start 19:39:03 (no build: the committed built files)
    BUILT exit 0 19:39:07: PASS;
+== COMMITHYGIENE start 19:39:09 (no build: the committed built files)
+   COMMITHYGIENE exit 0 19:39:15: PASS;
