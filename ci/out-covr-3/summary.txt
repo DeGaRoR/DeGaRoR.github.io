@@ -35,3 +35,4 @@ GRASSSIDES PASS    13.5 s
 GREENGRASS PASS    35.8 s
 LAWN      PASS    42.1 s
 == WORKER-5 04:03:43: the list is HELD here, after line 6, for ep2g-8 (A0: FIRST at the next line boundary, needed by 04:25Z). run.sh was frozen while line 6 ran, so it never started line 7; the 'line 6 exit' line and the rows under it were written by WORKER-5 with run.sh's own echo and grep (the exit code read from line 6's process status). It resumes in this same tree with START=7 bash ci/covr/run.sh 3 <same OUT>.
+== line 7 start 04:05:02: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FADES,ROCKS,COVERBOOT,TREEWALK
