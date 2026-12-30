@@ -407,3 +407,29 @@ GATE GROUNDBOX: PASS
 === PLAYER ===
 54 checks
 GATE PLAYER: PASS
+[run_gates] 11/12 jobs done · running PROCURE 30 s
+[run_gates] 11/12 jobs done · running PROCURE 60 s
+[run_gates] 11/12 jobs done · running PROCURE 90 s
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+=== PANEL ===
+GATE PANEL: PASS
+
+──────── summary ────────
+PACECADENCE PASS     0.3 s
+STEADY20  PASS     0.1 s
+ATMOS     PASS     1.2 s
+ANIMALS   PASS     1.9 s
+REALREFS  PASS     2.0 s
+FADES     PASS     0.8 s
+QUADWIN   PASS     1.1 s
+ENGID     PASS     0.1 s
+GROUNDBOX PASS     0.2 s
+PLAYER    PASS     0.4 s
+PROCURE   PASS   105.7 s
+PANEL     PASS     1.1 s
+total            114.9 s
+wall             105.7 s  (jobs 2)
+
+BATTERY: PASS

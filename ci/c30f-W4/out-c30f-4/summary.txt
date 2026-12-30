@@ -112,3 +112,37 @@ WINGSTRUCT PASS    17.9 s
 MISSIONS  PASS     8.0 s
 CERTGATES PASS    21.9 s
 == line 17 start 15:39:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE,REALREFS,ANIMALS,ATMOS,QUADWIN,FADES,PANEL,PLAYER,PACECADENCE,GROUNDBOX,ENGID,STEADY20
+   line 17 exit 0 15:41:09
+GATE PACECADENCE: PASS
+GATE STEADY20
+GATE STEADY20: PASS
+GATE ATMOS: PASS
+GATE ANIMALS: PASS
+GATE REALREFS: PASS
+GATE FADES
+GATE FADES: PASS
+GATE QUADWIN: PASS
+GATE ENGID: PASS
+GATE GROUNDBOX: PASS
+GATE PLAYER: PASS
+GATE PROCURE: PASS
+GATE PANEL: PASS
+PACECADENCE PASS     0.3 s
+STEADY20  PASS     0.1 s
+ATMOS     PASS     1.2 s
+ANIMALS   PASS     1.9 s
+REALREFS  PASS     2.0 s
+FADES     PASS     0.8 s
+QUADWIN   PASS     1.1 s
+ENGID     PASS     0.1 s
+GROUNDBOX PASS     0.2 s
+PLAYER    PASS     0.4 s
+PROCURE   PASS   105.7 s
+PANEL     PASS     1.1 s
+== line 18 start 15:41:09: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WORKSHOP,BENCHREPORT
+   line 18 exit 0 15:41:09
+GATE WORKSHOP: PASS
+GATE BENCHREPORT: PASS
+WORKSHOP  PASS     0.1 s
+BENCHREPORT PASS     0.1 s
+== line 19 start 15:41:09: for n in 129 58 18 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
