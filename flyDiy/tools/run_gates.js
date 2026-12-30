@@ -54,6 +54,7 @@ const GATES = [
   { id: 'INTROSCENE', file: '_introscene_check.js', tier: 'core' },
   { id: 'INTROSTATE', file: '_introstate_check.js', tier: 'core' },
   { id: 'PACKINPUTS', file: '_packinputs_check.js', tier: 'core' },
+  { id: 'TARRPACE', file: '_tarrpace_check.js', tier: 'core' },   // Game 30 Dec, WS-866: the town pack's page draws one a frame while the flight is seen (live control: today's all-at-once fails)
   { id: 'HULLWARM', file: '_hullwarm_check.js', tier: 'core' },
   { id: 'COOKWAIT', file: '_cookwait_check.js', tier: 'core' },   // CDP deadlines are cancelled after settled cook requests
   { id: 'FLIGHTEVIDENCE', file: '_flightevidence_check.js', tier: 'core' },
