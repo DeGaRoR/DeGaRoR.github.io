@@ -753,7 +753,7 @@
   // into it; 1.8 x from the side), alike in the cabin and outside. ONE DIAL, the share of the ground's light a cover plant takes: its lit normal
   // goes that share toward the ground's (up), its wrap and its glow keep (1 - share) of theirs. 0.95: within 12 % of its ground at every sun
   // (8 deg into the sun 1.12, 20 deg 1.05, past 45 deg 1.01), a 5 % glow kept. 0 = before. The trees, the bushes and the cards keep theirs
-  const U_GGROUND = { value: 0 };   // (PLANT-DESK 26 Dec: the user's tuned look keeps the grass's own normals - 0; the dial stays)
+  const U_GGROUND = { value: 0.59 };   // (PLANT-DESK 26 Dec: 0, the grass's own normals; GRASSVALS 30 Dec: the user's 0.59 - the plant desk's copy of 11:39)
   const U_WRAP_COVER = { get value() { return U_WRAP.value * (U_GWRAPK.value >= 0 ? U_GWRAPK.value : 1 - U_GGROUND.value); } }, U_SSS_COVER = { get value() { return U_SSS.value * (U_GSSSK.value >= 0 ? U_GSSSK.value : U_GWRAPK.value >= 0 ? U_GWRAPK.value : 1 - U_GGROUND.value); } };
   const U_GZERO = { value: 0 };
   // GRASS-SPEC (the user 26 Dec, on the grass sheet: "still not happy ... this enormous brightening in all scenarios when the sun is right in front ... like we
@@ -768,7 +768,7 @@
   // PLANT-SPEC (the user 26 Dec, on the grass run: "we need similar tests for the bushes and the trees too"): the same three dials for the bushes'
   // and the 3D trees' LEAF parts - spec (direct + environment), wrapK (x their wrap and sun-through-leaf), back (the low-sun shade); a trunk keeps its
   // own (isLeaf false: U_ONE / U_GZERO). 1 / 1 / 0 = as before. TREE_LEAF.plant.shrub / .tree
-  const PLANT = { shrub: { spec: { value: 0.17 }, wrapK: { value: 1.24 }, sssK: { value: 0.69 }, back: { value: 0 } }, tree: { spec: { value: 0 }, wrapK: { value: 1 }, sssK: { value: 0.88 }, back: { value: 0 } } };   // (sssK < 0: follows wrapK)
+  const PLANT = { shrub: { spec: { value: 0.17 }, wrapK: { value: 1.22 }, sssK: { value: 0.54 }, back: { value: 0 } }, tree: { spec: { value: 0 }, wrapK: { value: 1 }, sssK: { value: 0.88 }, back: { value: 0 } } };   // (sssK < 0: follows wrapK)
   // PLANT-DESK tone (the user 26 Dec: "tune the shine ... and the individual darkness" live): x brightness, warmth (+ warmer, - cooler), saturation on the
   // leaf parts' diffuse light; (1, 0, 1, 0) = as before, bit for bit. TREE_LEAF.grassTone, plant.shrub.tone, plant.tree.tone (x y z = brightness, warmth, saturation)
   // PLANT-NOSPEC (A0 26 Dec, the user: "does shine off save anything?"): ONLY with ?plantspec=off the leaf parts' program has NO specular at all -
@@ -785,16 +785,16 @@
   // (THREE may be absent when this file loads, e.g. GATE TREES' node load: the file's guarded Vector4, with a set() of its own)
   const V4 = (x, y, z, w) => (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4(x, y, z, w)
     : { x, y, z, w, set(a, b, c, d) { this.x = a; this.y = b; this.z = c; this.w = d; return this; } };
-  const U_TONE1 = { value: V4(1, 0, 1, 0) }, U_GTONE = { value: V4(0.99, 0.01, 1, 0) };
+  const U_TONE1 = { value: V4(1, 0, 1, 0) }, U_GTONE = { value: V4(1.09, 0.51, 1, 0) };
   for (const k in PLANT) PLANT[k].tone = { value: V4(1, 0, 1, 0) };
-  PLANT.shrub.tone.value.set(1.06, 0, 1, 0);   // (the user's look, above)
+  PLANT.shrub.tone.value.set(1.37, 0.59, 0.85, 0);   // (the user's look, above)
   PLANT.tree.tone.value.set(1, 0, 1, 0);   // (the 3D trees' tone, its own line for the plant desk's values - neutral = as before, bit for bit; GATE COVER 24 reads it)
   // WS-798 (above FOOT_VS): the foot - x the share of the ground's colour and light at the root (0 = today), y up to which share of the tuft's top
-  const U_GFOOT = { value: V4(0, 0.35, 0, 0) };
+  const U_GFOOT = { value: V4(0, 0.36, 0, 0) };
   // WS-798 THE DAYLIGHT MATCH: the grass's diffuse light x (1 + U_GDAYK x w), w = smoothstep over the sun's elevation from DAY_EL[0] (nothing at or
   // under it: the low-sun look the user tuned, 26 Dec, untouched) to DAY_EL[1] (all of it) - the sun read from DAY_CLOCK four times a second.
   // 0 = today to the byte (x 1.0). Live: TREE_LEAF.grassDay (the plant desk's daylight dial); TREE_LEAF.grassDayW() the weight now
-  const U_GDAYK = { value: 0 }, DAY_EL = [20, 50]; let dayAt = -1e9, dayW = 0;
+  const U_GDAYK = { value: 0.8 }, DAY_EL = [20, 50]; let dayAt = -1e9, dayW = 0;
   const dayWeight = () => { const t = performance.now(); if (t - dayAt > 250) { dayAt = t; let el = 0; try { el = window.DAY_CLOCK.day().sunEl; } catch (e) {}
     const x = Math.max(0, Math.min(1, (el - DAY_EL[0]) / (DAY_EL[1] - DAY_EL[0]))); dayW = x * x * (3 - 2 * x); } return dayW; };
   const U_GDAY = { get value() { return U_GDAYK.value !== 0 ? 1 + U_GDAYK.value * dayWeight() : 1; } };

@@ -58,8 +58,8 @@
     ['ground', 'ground light share', 0, 1, 0.01], ['foot', 'foot: ground colour + light', 0, 1, 0.01], ['footH', 'foot: up to (x height)', 0.05, 1, 0.01],
     ['day', 'daylight match (high sun)', -0.3, 0.8, 0.01], ['bri', 'brightness', 0.3, 1.7, 0.01], ['warm', 'warmth', -1, 1, 0.01], ['sat', 'saturation', 0, 1.6, 0.01]];
   // THE GAME's values = the shaders' defaults (the user's look, 26 Dec 21:31: trees.js THE USER'S LOOK; GATE COVER 24 holds the two tables equal)
-  const GAME = { grass: { spec: 0.05, glow: 1.05, wrap: 1.15, ground: 0, foot: 0, footH: 0.35, day: 0, bri: 0.99, warm: 0.01, sat: 1 }, bushes: { spec: 0.17, glow: 0.69, wrap: 1.24, bri: 1.06, warm: 0, sat: 1 },
-    trees: { spec: 0, glow: 0.88, wrap: 1, bri: 1, warm: 0, sat: 1 }, distant: { spec: 0.21, glow: 0.68, bri: 0.98, warm: 0, sat: 1 } };
+  const GAME = { grass: { spec: 0.05, glow: 1.05, wrap: 1.15, ground: 0.59, foot: 0, footH: 0.36, day: 0.8, bri: 1.09, warm: 0.51, sat: 1 }, bushes: { spec: 0.17, glow: 0.54, wrap: 1.22, bri: 1.37, warm: 0.59, sat: 0.85 },
+    trees: { spec: 0, glow: 0.88, wrap: 1, bri: 1, warm: 0, sat: 1 }, distant: { spec: 0.21, glow: 1, bri: 1.08, warm: 0, sat: 1 } };
   // the look before it (master up to 26 Dec): everything at 1, the grass at its own light
   const BEFORE = { grass: { spec: 1, glow: 1, wrap: 1, ground: 0, foot: 0, footH: 0.35, day: 0, bri: 1, warm: 0, sat: 1 }, bushes: { spec: 1, glow: 1, wrap: 1, bri: 1, warm: 0, sat: 1 },
     trees: { spec: 1, glow: 1, wrap: 1, bri: 1, warm: 0, sat: 1 }, distant: { spec: 1, glow: 1, bri: 1, warm: 0, sat: 1 } };
