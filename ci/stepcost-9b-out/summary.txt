@@ -1,3 +1,10 @@
+DONE stepcost-9b (Pilot WS-858, A/B tracks + the plan re-timed x9, at 20000 and the page load; 67661632e9 on 1a6a8695c6; WORKER-7, alone on the box; 05:07-05:59Z 30 Dec; run.sh exit 0; 0 OOM kills; build never committed): CHECK 0, BUILD A 0, BUILD B 0.
+  A (this tree): SHOW 20000 PASS, SHOW page PASS. B (29_obstacles.js + 44_vprofile.js from bcf4fd1604): SHOW 20000 FAIL (3), SHOW page FAIL (3) - as in stepcost-9, all three are row B2 'no pilot step walks over 30000 drawn trunks (no VPROFILE.stats in this core)': not measurable on the old core.
+  TRACKS 20000 SAME (fa2de31c, 59ec5b87, 8594cda1); TRACKS page SAME (2cae057e, 9b07a99b, dc46f4cc) - the same hashes as stepcost-9.
+  The slowest step, HOME>w7>w6 CLIMB>ENROUTE t 242.78: step ms / VPROFILE.plan x1 ms / plan re-timed x9 median ms -
+    A 20000: 31.04 / 16.7 / 8.88;  A page: 31.60 / 15.7 / 8.27;  B 20000: 28.66 / 15.7 / 6.07;  B page: 30.87 / 17.3 / 8.45.
+
+== run.sh's own summary (word for word):
 stepcost-9b HEAD 67661632e9ff0fd963dfe2f91c1ba8007a49ae9e node v22.24.0 nproc 4
 CHECK | exit 0
 BUILD A | exit 0
