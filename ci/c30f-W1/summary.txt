@@ -1,0 +1,1 @@
+RUNNING c30f-W1 (started 13:25:18): claude/ci/c30f-1 17e838982, bash ci/c30f/run.sh 1 "/workspace/wt-job-c30f-W1/out-c30f-1" as written from the repo root, list ci/c30f/c30f-W1.txt as committed, alone; out-c30f-1/ pushed in place after every list line
