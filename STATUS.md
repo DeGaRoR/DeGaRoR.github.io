@@ -1,15 +1,13 @@
-2026-12-30T03:01:50Z
-RUNNING: c30tv-W5 line 13 (ENGUNITS) since 03:00:53Z 30 Dec - then HELD for ep2g-4 and ep2t-1 (A0: short cut-ins on the TV3 path). c30tv-WT is DONE (01:57Z) and ep2g-3 is DONE (03:00Z), so W5 is what resumes | next: ep2g-4 (123f38dae8; 9 lines; claude/ci-results-ep2g4-W5), ep2t-1 (a94592c903; 2 lines; claude/ci-results-ep2t-W5), then c30tv-W5 lines 14-23 (START=14, same tree), then c30tv-WW LAST (b4aa511062; build + WINCH alone) | DONE: ep2g-3 89c3f15ed PUSHED 03:01Z (6 lines: EVENPRES FAIL - selftest PASS, the check and the gate 'GATE EVENPRES: FAIL (3)', three 'FAIL 2. work ...' rows in its summary), ep2g-2 d91497646 (PASS 5 / FAIL 1 EVENPRES), ep2-1 86d2f8512 (ALL PASS), c30tv-WT b4ca6f7f8 (PASS 5 / FAIL 1 TOW), evsw-5 3fde4612e (ALL PASS), evsw-4 a959885a9 (NO VERDICT 1 INTROSCENE), evsw-3 e2f32aa33 (STOPPED), pav36off-2n 6e8c6e2aa, planes-chinookknown-1 16836fb3c, ws828-3 126dbc818, ws828-2 aaa008a21, c1delta-a 1e12006c3, poselist-5b 94c94b805, t29b-9 ab8857fa3 | DROPPED: evsw, evsw-2 (A0: replaced, never started); out of this release: poselist-11-surf, insidetol-6-surf, keptlag-2-surf; also poselist-7b, insidetol-2-b, bootlift-hard-4, rwysrc-5b, poselist-2b, standprobe-3, bootlift-hard-3, poselist-1b, ws784-1-master's lone rerun, reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 c30tv-W5 line 13 (here) / 2 ep2g-4 / 3 ep2t-1 / 4 c30tv-W5 lines 14-23 / 5 c30tv-WW
+2026-12-30T03:17:46Z
+RUNNING: c30tv-W5 line 14 (TREECRASH) since 03:16:05Z 30 Dec - then HELD for covr (A0: a TV3 job before c30tv; the 05:00Z cut-off waits on it) | next: covr (191bebc9a0; ci/covr/covr-W3.txt, 7 lines as committed; claude/ci-results-covr-W3-w5, ci/out-covr-3/, pushed after each GATE line), then c30tv-W5 lines 15-23 (START=15, same tree), then c30tv-WW LAST (b4aa511062; build + WINCH alone) | DONE: ep2t-1 1f1025d29 PUSHED (check 0; EVENPRES_TRACE=1 -> GATE EVENPRES: FAIL (3), the trace in line2.log), ep2g-4 623d969e9 PUSHED (PASS 3 / FAIL 1 EVENPRES FAIL (2): 'FAIL 1. switched on, work 20-38 ms: the hold ON, 1555 of 1671 ...', 'FAIL 2. work 10-30 ms ...'), ep2g-3 89c3f15ed (EVENPRES FAIL (3)), ep2g-2 d91497646 (EVENPRES FAIL), ep2-1 86d2f8512 (ALL PASS), c30tv-WT b4ca6f7f8 (FAIL 1 TOW), evsw-5 3fde4612e (ALL PASS), evsw-4 a959885a9 (NO VERDICT 1 INTROSCENE), evsw-3 e2f32aa33 (STOPPED), pav36off-2n, planes-chinookknown-1, ws828-3, ws828-2, c1delta-a, poselist-5b, t29b-9 | DROPPED: evsw, evsw-2 (A0: replaced, never started); out of this release: poselist-11-surf, insidetol-6-surf, keptlag-2-surf; also poselist-7b, insidetol-2-b, bootlift-hard-4, rwysrc-5b, poselist-2b, standprobe-3, bootlift-hard-3, poselist-1b, ws784-1-master's lone rerun, reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 c30tv-W5 line 14 (here) / 2 covr / 3 c30tv-W5 lines 15-23 / 4 c30tv-WW
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 286; every result is on its claude/ci-results-<id> branch)
-glare2-c
-eyeseat-1
+(last 36 of 288; every result is on its claude/ci-results-<id> branch)
 seatcull-d5
 seatcull-1j
 polefar-2n
@@ -44,3 +42,5 @@ c30tv-T
 ep2-5
 ep2g2-5
 ep2g3-5
+ep2g4-5
+ep2t-5
