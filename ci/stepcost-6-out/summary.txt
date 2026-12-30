@@ -1,1 +1,4 @@
-RUNNING stepcost-6 on WORKER-7 since 02:35:18
+stepcost-6 HEAD 5c174566e9ea5b768b8469598980583dbcb4a2a9 node v22.24.0 nproc 4
+CHECK tools/_pilotstep_check.js | exit 0
+CHECK src/core/44_vprofile.js | exit 0
+BUILD | exit 0
