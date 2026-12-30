@@ -1,0 +1,9 @@
+run.sh exit 0, wall 1273 s, UTC end 2026-12-30T22:23:38Z
+== the GATE lines, word for word:
+GATE RUDDERASSIST: FAIL (1) 2 Jodel calm DIR 50
+GATE FLIGHTREC: PASS
+FLIGHTREC PASS     1.0 s
+BATTERY: PASS
+== every FAIL row, word for word (gate.txt, RUDDERASSIST):
+== every FAIL row, word for word (FLIGHTREC):
+== probe.txt: 44 lines, its last: DONE probe
