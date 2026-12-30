@@ -55,3 +55,4 @@ DMGSKIN   PASS    81.7 s
 GATE DMGFABRIC: PASS
 DMGFABRIC PASS    80.7 s
 == line 13 start 06:16:00: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,LOAD,WETFX-PAGE,TANKMOUNT,TAKEOFF,SHEDSHADOW,RECDIVERGE,STICKERFIT,SNOWFLY,PILLAR,NEWPLANE-BUILDS,KTX2
+   line 13 STOPPED by W8 06:18:39 at A0's word (06:2xZ: 'where a line holds 2+ heavy gates, run them --jobs=1'): its --jobs=2 run, 11 min in, killed (log kept as line13_jobs2_stopped.log, no verdict read from it); lines 13-16 run again with --jobs=1 from START=13
