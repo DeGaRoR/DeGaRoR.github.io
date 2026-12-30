@@ -4,3 +4,4 @@
    NOT in that tally (the selftests are not --only lines): line 5 "GATE FOLDWRITTEN selftest: PASS (10/10 red)"; line 6 "GATE CABINFOLD selftest: FAIL (6/7 red)",
    "## cabinfold selftest exit 1" - one of its seven planted faults was not caught (line6.log). Two passes: CABINFAR (line 12) started after 3800 s of the
    first pass, was stopped at its start and ran whole in the second.
+   CORRECTION: the CABINFOLD selftest's red row says "FAIL the cabin not last (no prefix to draw): the sabotage did not apply" - that planted fault could not be applied (rather than the gate missing it).
