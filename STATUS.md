@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-30T16:51:41Z
-RUNNING: idle
+2026-12-30T18:58:54Z
+RUNNING: evenpres3-WT (A0 REDS, evenpres3 for Perf's pair, needed by 21:00Z) since 18:58Z
 QUEUE PLACES: 1 FREE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
