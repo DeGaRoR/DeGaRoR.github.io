@@ -8,3 +8,7 @@ c30tv-W6 HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 start 2026-12-30T00:25:12
 GATE TOUR: PASS
 TOUR      PASS  4131.2 s
 == line 4 start 01:34:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CESSNAVREF
+   line 4 exit 0 01:45:26
+GATE CESSNAVREF: PASS
+CESSNAVREF PASS   681.2 s
+== line 5 start 01:45:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
