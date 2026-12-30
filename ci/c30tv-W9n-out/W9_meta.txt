@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, alone
 command: the lines of ci/c30tv/c30tv-W9n.txt as bash ci/c30tv/run.sh 9n "$PWD/out-c30tv-9n" runs them, but lines 12, 13, 14 HELD (HELD.txt); then START=17 bash ci/c30tv/run.sh 9n "$PWD/out-c30tv-9n" for the per-gate table (its START path skips every line)
 RESUME at line 4 2026-12-30T01:20:31Z (keyh-W9 ran between, in its own tree; the stop came after line 3)
+RESUME at line 10 2026-12-30T03:09:01Z (a REDS cut-in ran between, in its own tree: keyh-W9 after line 3, inst-W9 and w860b-W9 after line 9)
