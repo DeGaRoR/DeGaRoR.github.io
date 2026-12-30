@@ -2,3 +2,8 @@ RUNNING ws889-1 on WORKER-4 since 23:43Z, alone
 CHECK src/viewer/cover_ring.js | exit 0
 BUILD | exit 0 (log build.log; never committed)
 3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)
+COVER | exit 0 | GATE COVER: PASS | peak RSS 1322 MiB summed tree / 1295 MiB largest process | wall 104.7 s | 23:44:19-23:46:04Z
+  COVER count row:   ok   8o GRASS-TRIO: the mown ground keeps today's count of today's tufts, as tall (never a tenth of a tenth)  (mown 1027 -> 1028, width x1.000, height x1.003)
+  COVER count row:   ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  COVER count row:   ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock 0.9 as bright as undarkened  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+COVER     PASS   104.4 s
