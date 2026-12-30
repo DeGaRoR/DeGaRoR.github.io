@@ -8,3 +8,16 @@ c30tv-WT2 HEAD cc9d827a8f4fbaae02c0501e266ce52813b0795c start 2026-12-30T06:25:0
 GATE AUDIOENG: PASS
 AUDIOENG  PASS   161.7 s
 == line 4 start 06:27:48: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM
+   line 4 exit 0 06:28:32
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: PASS
+ROLLANIM  PASS    43.6 s
+== line 5 start 06:28:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HYDRO
+   line 5 exit 0 06:28:36
+GATE HYDRO: PASS
+HYDRO     PASS     4.2 s
+== per gate (c30tv-WT2, 06:28:36)
+AUDIOENG PASS       1 PASS;
+ROLLANIM PASS       1 32 archetypes, the club shed; the eye planned in the works and field sheds too;      1 PASS;
+HYDRO PASS       1 PASS;
+REDS C30TV W T2 DONE 06:28:36: PASS 3 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
