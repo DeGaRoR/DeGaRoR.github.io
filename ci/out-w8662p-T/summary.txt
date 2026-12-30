@@ -19,3 +19,4 @@ FRAMECOST PASS   336.3 s
 HOUSEWORKER PASS       1 PASS;
 FRAMECOST PASS       1 PASS;
 REDS W8662P W T DONE 10:10:59: PASS 2 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
