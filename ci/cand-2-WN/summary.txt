@@ -9,3 +9,7 @@ COMMITHYGIENE PASS     3.3 s
    line 3 exit 0 10:56:42
 GATE IMPHOLD: PASS
 IMPHOLD   PASS     0.1 s
+== line 4 start 10:56:44: node tools/_gdslice_check.js --no-page; echo "## gdslice --no-page exit $?"
+   line 4 exit 0 10:56:45
+GATE GDSLICE: PASS
+## gdslice --no-page exit 0
