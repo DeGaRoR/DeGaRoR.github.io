@@ -1,0 +1,9 @@
+=== FARSLOTS ===
+ok   7 checks
+GATE FARSLOTS: PASS
+
+──────── summary ────────
+FARSLOTS  PASS     8.4 s
+total              8.4 s
+
+BATTERY: PASS
