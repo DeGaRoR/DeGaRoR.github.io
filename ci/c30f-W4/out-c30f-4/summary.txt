@@ -8,3 +8,7 @@ c30f-W4 HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 start 2026-12-30T13:29:40Z
 GATE ROCKMAP: PASS
 ROCKMAP   PASS   244.0 s
 == line 4 start 13:33:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IDLELAYOUT
+   line 4 exit 0 13:35:10
+GATE IDLELAYOUT: PASS
+IDLELAYOUT PASS    83.4 s
+== line 5 start 13:35:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES

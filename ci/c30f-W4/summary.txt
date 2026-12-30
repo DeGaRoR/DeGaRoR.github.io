@@ -1,2 +1,2 @@
-RUNNING c30f-W4 on WORKER-4, 13:33Z; run.sh's summary so far is ci/c30f-W4/out-c30f-4/summary.txt; its last line:
-== line 4 start 13:33:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IDLELAYOUT
+RUNNING c30f-W4 on WORKER-4, 13:35Z; run.sh's summary so far is ci/c30f-W4/out-c30f-4/summary.txt; its last line:
+== line 5 start 13:35:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
