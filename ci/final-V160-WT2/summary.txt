@@ -5,3 +5,5 @@ LOOKS | exit 0 | GATE LOOKS: PASS | peak RSS 692 MiB summed tree / 658 MiB large
 LOOKS     PASS     7.5 s
 SCENERYED | exit 0 | GATE SCENERYED: PASS | peak RSS 2341 MiB summed tree / 2302 MiB largest process | wall 44.8 s | 16:49:19-16:50:04Z
 SCENERYED PASS    44.6 s
+PREMISES | exit 0 | GATE PREMISES: PASS | peak RSS 1731 MiB summed tree / 1693 MiB largest process | wall 72.4 s | 16:50:06-16:51:19Z
+PREMISES  PASS    72.1 s
