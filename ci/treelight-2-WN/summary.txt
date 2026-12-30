@@ -22,3 +22,17 @@ IMPHOLD   PASS     0.1 s
 GATE FADES
 GATE FADES: PASS
 FADES     PASS     0.9 s
+== line 7 start 14:50:03: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COVER
+   line 7 exit 1 14:51:03 wall 60 s, peak RSS one process 1144 MB, all processes 1144 MB (ps every 10 s)
+GATE COVER
+  FAIL 8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: full)
+GATE COVER: FAIL (1)
+COVER     FAIL    55.3 s
+   rows naming the far cascade / tree shadow / mean brightness:
+  ok   21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003  (1 1.05 2.5043 1 1.4 0.003)
+  ok   21d each tuft is planted over the picked look (its ground / the picture's mean at contrast 1.05, brightness x0.86)  (80569 tufts, 1 materials, divisor 0.277 0.234 0.193, planted / expected 0.950..1.050 0.950..1.050 0.950..1.050)
+  ok   21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072  (0.8 1 0.1464 1.3746; 0.8450 1.1830 0.0072)
+  ok   21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture's own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158  (0.76 2.21 0.11 0.3577 1.08; bark light 0.4927)
+  ok   21l the trees' brightness x0.70, living and dead, leaves and bark; the stones, logs, cliffs and bushes keep theirs  (trees 0.3449 0.3449 0.3449 0.3449, the others 0.4927 0.4927 0.4927 0.4927)
+  ok   21i the water lilies: contrast 1.60 round their own mean, brightness x0.28, colour x0.55, hue -0.04, on uniforms of their own - the flowers' stay as they were  (uLight 0.28, uSat 0.55, uFlat 1.6, uFlatMean 0.2, uHue -0.04)
+  ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
