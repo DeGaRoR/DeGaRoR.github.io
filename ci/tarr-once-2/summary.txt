@@ -1,3 +1,4 @@
 RUNNING tarr-once-2 on WORKER-4 since 22:53Z, alone
 CHECK src/viewer/house_tarr.js | exit 0
 CHECK tools/_packinputs_check.js | exit 0
+BUILD | exit 0 (log build.log; never committed)
