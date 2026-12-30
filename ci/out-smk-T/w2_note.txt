@@ -1,1 +1,4 @@
 -- WORKER-2: HEAD 39231b46d1dfc0c67d606acfb91c2ab6d7f4db60 (checked = 39231b46d1dfc0c67d606acfb91c2ab6d7f4db60); run from the repo root in fresh env -i shells; passes: 1; end 2026-12-30T05:38:39Z; OOM kills: 0
+-- WORKER-2 reading (smk-WT): build 0, AA PASS (34/34 checks, 0.0 s), MATONCE PASS (0.1 s) - both real GATE lines (fast source checks).
+   EVENPRES: ENV / not run - "run_gates: unknown gate id(s) in --only: EVENPRES" (exit 2): no such id in this ref's run_gates.js.
+   The nearest id there is EVENWAIT (_evenwait_check.js); NOT run in its place (not asked). Say if EVENWAIT was meant.
