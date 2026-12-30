@@ -10,3 +10,12 @@ evsw5-W1 HEAD 28eff4fd71bc49cc7af51971e9438b0cf4e00bfa start 2026-12-30T01:46:48
 GATE UISMOKE: PASS
 UISMOKE   PASS   118.7 s
 == line 5 start 01:48:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   line 5 exit 0 01:53:52
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   301.2 s
+== line 6 start 01:53:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLIGHTREC
+   line 6 exit 0 01:53:53
+GATE FLIGHTREC: PASS
+FLIGHTREC PASS     1.4 s
+== line 7 start 01:53:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ASSETS
