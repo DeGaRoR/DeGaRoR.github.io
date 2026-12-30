@@ -2,3 +2,4 @@ job tarr-once-1 (* A0 REDS): claude/tarr-once-1 = b335d814a1ac90dff926ad47aa254d
 wall = rsswall.py's own clock; peak RSS = the summed RSS of the process tree polled every 0.5 s / the largest single process
 claude/tarr-once-1 = b335d814a1ac90dff926ad47aa254dec292c4206
 HEAD b335d814a1ac90dff926ad47aa254dec292c4206 (fresh detached worktree)
+kernel kills during the job: 0; end 2026-12-30T22:20:09Z

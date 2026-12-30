@@ -13,3 +13,5 @@ TARRPACE | exit 0 | GATE TARRPACE: PASS | wall 0.5 s | peak RSS 16 MiB / 41 MiB 
 TARR | exit 1 | GATE TARR: FAIL | wall 2.0 s | peak RSS 152 MiB / 121 MiB | 22:20:04-22:20:06Z
   TARR FAIL row:   FAIL 6g the host: build() packs through packOff - the worker (its source the two functions' text) when the page has Worker + OffscreenCanvas + createImageBitmap; a map at most the layer's size as its file, one the layer shrinks (or a canvas, or a failed fetch) drawn on the page a task each; the page on ?tarrw=0, without them or on any failure; ?tarrcheck=1; one getImageData in the file
   TARR      FAIL     1.6 s
+DONE tarr-once-1 22:20:09Z
+  CONTROL, WORKER-4's reading (my automatic line above looked only for a FAIL row): the control DID fail on 2b, by an assertion throw, not a FAIL row: exit 1, 'AssertionError [ERR_ASSERTION]: 2b. the second pack draws 0 here (kept)' / '2 !== 1' (actual 2, expected 1) at tools/_packinputs_check.js:51:24; it printed no GATE line, so as a gate run it is NO VERDICT; as the control, it fails where it should.
