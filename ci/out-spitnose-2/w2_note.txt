@@ -1,2 +1,3 @@
 -- WORKER-2: HEAD 265fab396383796991d9cdf550a210a7e0a2ad49 checked; 19c27d9b65 an ancestor (checked); its ci/spitnose-2/run.sh run as committed from the repo root of a fresh worktree, in a fresh env -i shell (node only)
    run.sh wall 49 s; PROBE | exit 0
+-- WORKER-2 reading: PROBE exit 0 ('DONE probe'), wall 49 s. As in spitnose-1, section (1) prints 'thrust on the brakes 0 N' (T h 0, ratio 0.00) while the tail rises 68.84 deg on the brakes, and now 'PROP STRIKE (ground at 5.00 s)' there. In (2)a every row's damage column reads 'PROP STRIKE (ground at 4.00 s)' from t 0.1 on, and the prop rpm stays 1317 on every row of a/b/c (no fall after the strike); d/e climb 463 -> 897 rpm by 1.2 s; b-e show damage '-'.
