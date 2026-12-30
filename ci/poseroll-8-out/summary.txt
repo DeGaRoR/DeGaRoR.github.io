@@ -1,3 +1,9 @@
+DONE poseroll-8 (Garage pose_roll_probe --by ap + hand, NEW tree 110887c7b1 and LIVE leg master 4d5ce1961a; WORKER-7, one lane, nothing beside it; 23:34Z 29 Dec - 01:42Z 30 Dec; run.sh exit 0; 0 OOM kills; nothing committed; run.sh removed its LIVE worktree itself): every line exit 0 - NEW check/build, LIVE worktree/check/build, and all 6 STEPs (new+live n12-w7-ap, new+live n12-w7-hand, new n12-home, new n50-n128).
+  Both legs ran the same card and probe (same sha1s; the card identical on live, not copied).
+  NEW vs LIVE, n12-w7-ap and n12-w7-hand: all 9 segment rows per step are IDENTICAL except columns 13 and 14 (picture ms med, deform ms med/mean - timings); the TRACK lines (first damage, end) are identical too.
+  e.g. apRoll first damage on both legs: ROLL t 38.93 s, v 10.37 m/s, along 26.09 m; picture ms med apRoll 79.5 (new) / 92.0 (live).
+
+== run.sh's own summary (word for word):
 JOB poseroll-8 HEAD 110887c7b1706a539ff18d3708fa7b7bce5beed0 node v22.24.0 nproc 4 start 2026-12-29T23:34:27Z
 NEW CHECK | exit 0
 NEW BUILD | exit 0

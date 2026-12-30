@@ -1,0 +1,153 @@
+JOB poseroll-8 HEAD 110887c7b1706a539ff18d3708fa7b7bce5beed0 node v22.24.0 nproc 4 start 2026-12-29T23:34:27Z
+NEW CHECK | exit 0
+NEW BUILD | exit 0
+LIVE WORKTREE | exit 0
+LIVE CHECK | exit 0
+LIVE BUILD | exit 0
+leg NEW tree HEAD 110887c7b1706a539ff18d3708fa7b7bce5beed0
+version.json after its own build: {"build":"f24c47152ea4","date":"2026-12-28T12:31:56.073Z"}
+card builds/candidates/dc3_2026-10.json sha1 14fa34d9f02beef45548aca6e10bceb9f9a7d9c8
+probe sha1 fa2d174d1aa79c4221cc8022aa08882ea116c9ed
+leg LIVE tree HEAD 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (want 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d)
+version.json after its own build: {"build":"f24c47152ea4","date":"2026-12-28T12:31:56.073Z"}
+card identical on live (not copied)
+card sha1 14fa34d9f02beef45548aca6e10bceb9f9a7d9c8
+probe sha1 fa2d174d1aa79c4221cc8022aa08882ea116c9ed
+files changed vs its HEAD (overlay + build):
+?? flyDiy/tools/perf/pose_roll_probe.js
+STEP new n12-w7-ap | exit 0 23:43:08
+---- new n12-w7-ap
+   n12-w7-ap: park0 120 pics, flag 11838 KB mean, body 3.816 / flex 2.772 mm; park30 120 pics, flag 306 KB mean, body 0.082 / flex 0.053 mm; park60 120 pics, flag 163 KB mean, body 0.012 / flex 0.005 mm; stand 40 pics, flag 486 KB mean, body 0.107 / flex 0.049 mm; slow 0 pics, flag 0 KB mean, body - / flex - mm; moving 0 pics, flag 0 KB mean, body - / flex - mm; apTaxi 682 pics, flag 209 KB mean, body 7.763 / flex 6.208 mm; apRoll 398 pics, flag 5863 KB mean, body 3.224 / flex 2.845 mm; apAir 0 pics, flag 0 KB mean, body - / flex - mm
+   exit 0, 503 s
+n12-w7-ap park0 | 120 | 17277.3/11838.3 | 11892.1/8182.5 (94) | 120/26/0 | 3.00 | 3.816/12.048/14.942 | 2.772/8.607/9.930 | 1.969/6.350/7.536 | 0.000/1.770 | 0.966/4.168 | 75.46/51.30/28.68 | 77.6 | 5.27/3.74 (42.5) | 0.00/0.00
+n12-w7-ap park30 | 120 | 14.8/306.5 | 14.8/215.9 (17) | 120/118/0 | 3.00 | 0.082/0.109/0.115 | 0.053/0.079/0.083 | 0.059/0.080/0.083 | 0.000/0.170 | 0.015/0.022 | 1.59/1.13/1.20 | 66.1 | 0.00/0.10 (1.0) | 0.00/0.00
+n12-w7-ap park60 | 120 | 14.7/162.5 | 14.7/116.9 (17) | 120/119/0 | 3.00 | 0.012/0.018/0.019 | 0.005/0.007/0.008 | 0.011/0.017/0.018 | 0.006/0.052 | 0.003/0.004 | 0.38/0.13/0.35 | 62.3 | 0.00/0.04 (0.5) | 0.00/0.00
+n12-w7-ap stand | 40 | 14.7/485.5 | 14.7/349.7 (17) | 40/38/0 | 3.00 | 0.107/0.187/0.190 | 0.049/0.060/0.060 | 0.092/0.159/0.163 | 0.031/0.043 | 0.016/0.030 | 3.35/1.06/2.86 | 66.0 | 0.00/0.15 (1.8) | 0.00/0.00
+n12-w7-ap slow | 0
+n12-w7-ap moving | 0
+n12-w7-ap apTaxi | 682 | 151.8/208.7 | 94.8/138.2 (36) | 0/23/0 | 0.30 | 7.763/72.045/124.127 | 6.208/68.090/124.123 | 2.772/23.236/79.992 | 0.144/5.747 | 1.573/25.872 | 2360.25/2066.15/347.44 | 91.7 | 0.00/0.00 (0.0) | 0.00/1.00
+n12-w7-ap apRoll | 398 | 1464.8/5863.2 | 1408.4/4153.9 (56) | 322/1/108 | 3.00 | 3.224/217.452/331.618 | 2.845/211.689/287.226 | 1.308/84.492/143.850 | 0.350/9.327 | 0.502/82.006 | 3046.91/3463.36/595.55 | 79.5 | 0.45/1.65 (23.2) | 1.00/0.00
+n12-w7-ap apAir | 0
+n12-w7-ap notes: 3840698 drawn verts, 140 nodes, 6 reference nodes, R 15.1 m, why {"eye":659,"net":38,"dmg":25}, deform hooked true, engines 2 ["before park: run/both,run/both thr 0.00 brake 0.00","end of park: stop/off,stop/off thr 0.00 brake 0.00","stand: run/both,run/both thr 0.00 brake 0.00","end of roll: run/both,run/both v 0.0 m/s thr 0.00 brake 1.00 the flight ended (an ending card)"], at w7 ("w7")
+== TRACK n12-w7-ap (by ap): 1080 pictures. First damage: ROLL t 38.93 s, v 10.37 m/s (vy -0.02), along 26.09 m, across 0.06 m, heading 0.3 deg, wheels 3, breaks/yields/dents 0/226/224. End: STOPPED t 51.93 s, v 0 m/s (vy 0), along 37.38 m, across -20.56 m, heading -147.5 deg, wheels 3, breaks/yields/dents 19/18176/4445
+-- n12-w7-ap apTaxi (682 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+-- n12-w7-ap apRoll (398 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+STEP live n12-w7-ap | exit 0 23:52:22
+---- live n12-w7-ap
+   n12-w7-ap: park0 120 pics, flag 11838 KB mean, body 3.816 / flex 2.772 mm; park30 120 pics, flag 306 KB mean, body 0.082 / flex 0.053 mm; park60 120 pics, flag 163 KB mean, body 0.012 / flex 0.005 mm; stand 40 pics, flag 486 KB mean, body 0.107 / flex 0.049 mm; slow 0 pics, flag 0 KB mean, body - / flex - mm; moving 0 pics, flag 0 KB mean, body - / flex - mm; apTaxi 682 pics, flag 209 KB mean, body 7.763 / flex 6.208 mm; apRoll 398 pics, flag 5863 KB mean, body 3.224 / flex 2.845 mm; apAir 0 pics, flag 0 KB mean, body - / flex - mm
+   exit 0, 554 s
+n12-w7-ap park0 | 120 | 17277.3/11838.3 | 11892.1/8182.5 (94) | 120/26/0 | 3.00 | 3.816/12.048/14.942 | 2.772/8.607/9.930 | 1.969/6.350/7.536 | 0.000/1.770 | 0.966/4.168 | 75.46/51.30/28.68 | 92.8 | 5.29/4.73 (42.5) | 0.00/0.00
+n12-w7-ap park30 | 120 | 14.8/306.5 | 14.8/215.9 (17) | 120/118/0 | 3.00 | 0.082/0.109/0.115 | 0.053/0.079/0.083 | 0.059/0.080/0.083 | 0.000/0.170 | 0.015/0.022 | 1.59/1.13/1.20 | 72.8 | 0.00/0.10 (1.0) | 0.00/0.00
+n12-w7-ap park60 | 120 | 14.7/162.5 | 14.7/116.9 (17) | 120/119/0 | 3.00 | 0.012/0.018/0.019 | 0.005/0.007/0.008 | 0.011/0.017/0.018 | 0.006/0.052 | 0.003/0.004 | 0.38/0.13/0.35 | 71.2 | 0.00/0.04 (0.5) | 0.00/0.00
+n12-w7-ap stand | 40 | 14.7/485.5 | 14.7/349.7 (17) | 40/38/0 | 3.00 | 0.107/0.187/0.190 | 0.049/0.060/0.060 | 0.092/0.159/0.163 | 0.031/0.043 | 0.016/0.030 | 3.35/1.06/2.86 | 86.7 | 0.00/0.21 (1.8) | 0.00/0.00
+n12-w7-ap slow | 0
+n12-w7-ap moving | 0
+n12-w7-ap apTaxi | 682 | 151.8/208.7 | 94.8/138.2 (36) | 0/23/0 | 0.30 | 7.763/72.045/124.127 | 6.208/68.090/124.123 | 2.772/23.236/79.992 | 0.144/5.747 | 1.573/25.872 | 2360.25/2066.15/347.44 | 102.0 | 0.00/0.00 (0.0) | 0.00/1.00
+n12-w7-ap apRoll | 398 | 1464.8/5863.2 | 1408.4/4153.9 (56) | 322/1/108 | 3.00 | 3.224/217.452/331.618 | 2.845/211.689/287.226 | 1.308/84.492/143.850 | 0.350/9.327 | 0.502/82.006 | 3046.91/3463.36/595.55 | 92.0 | 0.47/1.82 (23.2) | 1.00/0.00
+n12-w7-ap apAir | 0
+n12-w7-ap notes: 3840698 drawn verts, 140 nodes, 6 reference nodes, R 15.1 m, why {"eye":659,"net":38,"dmg":25}, deform hooked true, engines 2 ["before park: run/both,run/both thr 0.00 brake 0.00","end of park: stop/off,stop/off thr 0.00 brake 0.00","stand: run/both,run/both thr 0.00 brake 0.00","end of roll: run/both,run/both v 0.0 m/s thr 0.00 brake 1.00 the flight ended (an ending card)"], at w7 ("w7")
+== TRACK n12-w7-ap (by ap): 1080 pictures. First damage: ROLL t 38.93 s, v 10.37 m/s (vy -0.02), along 26.09 m, across 0.06 m, heading 0.3 deg, wheels 3, breaks/yields/dents 0/226/224. End: STOPPED t 51.93 s, v 0 m/s (vy 0), along 37.38 m, across -20.56 m, heading -147.5 deg, wheels 3, breaks/yields/dents 19/18176/4445
+-- n12-w7-ap apTaxi (682 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+-- n12-w7-ap apRoll (398 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+STEP new n12-w7-hand | exit 0 00:00:48
+---- new n12-w7-hand
+   n12-w7: park0 120 pics, flag 11838 KB mean, body 3.816 / flex 2.772 mm; park30 120 pics, flag 306 KB mean, body 0.082 / flex 0.053 mm; park60 120 pics, flag 163 KB mean, body 0.012 / flex 0.005 mm; stand 40 pics, flag 486 KB mean, body 0.107 / flex 0.049 mm; slow 52 pics, flag 9819 KB mean, body 4.634 / flex 3.052 mm; moving 248 pics, flag 4872 KB mean, body 2.621 / flex 2.401 mm; apTaxi 0 pics, flag 0 KB mean, body - / flex - mm; apRoll 0 pics, flag 0 KB mean, body - / flex - mm; apAir 0 pics, flag 0 KB mean, body - / flex - mm
+   exit 0, 506 s
+n12-w7 park0 | 120 | 17277.3/11838.3 | 11892.1/8182.5 (94) | 120/26/0 | 3.00 | 3.816/12.048/14.942 | 2.772/8.607/9.930 | 1.969/6.350/7.536 | 0.000/1.770 | 0.966/4.168 | 75.46/51.30/28.68 | 82.6 | 5.31/3.79 (42.5) | 0.00/0.00
+n12-w7 park30 | 120 | 14.8/306.5 | 14.8/215.9 (17) | 120/118/0 | 3.00 | 0.082/0.109/0.115 | 0.053/0.079/0.083 | 0.059/0.080/0.083 | 0.000/0.170 | 0.015/0.022 | 1.59/1.13/1.20 | 72.8 | 0.00/0.09 (1.0) | 0.00/0.00
+n12-w7 park60 | 120 | 14.7/162.5 | 14.7/116.9 (17) | 120/119/0 | 3.00 | 0.012/0.018/0.019 | 0.005/0.007/0.008 | 0.011/0.017/0.018 | 0.006/0.052 | 0.003/0.004 | 0.38/0.13/0.35 | 66.9 | 0.00/0.05 (0.5) | 0.00/0.00
+n12-w7 stand | 40 | 14.7/485.5 | 14.7/349.7 (17) | 40/38/0 | 3.00 | 0.107/0.187/0.190 | 0.049/0.060/0.060 | 0.092/0.159/0.163 | 0.031/0.043 | 0.016/0.030 | 3.35/1.06/2.86 | 72.4 | 0.00/0.16 (1.8) | 0.00/0.00
+n12-w7 slow | 52 | 17349.9/9819.5 | 11904.3/6862.4 (99) | 52/7/0 | 3.00 | 4.634/7.733/8.982 | 3.052/5.186/6.122 | 2.803/4.542/5.142 | 0.414/1.802 | 0.875/2.013 | 82.03/61.99/40.18 | 78.8 | 5.22/3.16 (36.8) | 1.00/0.00
+n12-w7 moving | 248 | 1417.4/4872.4 | 1361.6/3485.5 (56) | 248/96/0 | 3.00 | 2.621/90.735/161.864 | 2.401/74.324/138.679 | 0.797/24.094/48.920 | 0.196/4.688 | 0.417/42.880 | 1347.45/1150.05/228.00 | 82.4 | 0.41/1.52 (19.4) | 1.00/0.00
+n12-w7 apTaxi | 0
+n12-w7 apRoll | 0
+n12-w7 apAir | 0
+n12-w7 notes: 3840698 drawn verts, 140 nodes, 6 reference nodes, R 15.1 m, why {"eye":647,"net":38,"dmg":15}, deform hooked true, engines 2 ["before park: run/both,run/both thr 0.00 brake 0.00","end of park: stop/off,stop/off thr 0.00 brake 0.00","stand: run/both,run/both thr 0.00 brake 0.00","end of roll: run/both,run/both v 9.5 m/s thr 1.00 brake 0.00"], at w7 ("w7")
+== TRACK n12-w7 (by hand): 300 pictures. First damage: t 38.77 s, v 10.86 m/s (vy -0.01), along 26.05 m, across 0.06 m, heading 0.4 deg, wheels 3, breaks/yields/dents 0/156/156. End: t 39.02 s, v 9.45 m/s (vy -0.15), along 28.55 m, across 0.14 m, heading -6.5 deg, wheels 3, breaks/yields/dents 0/5013/2755
+STEP live n12-w7-hand | exit 0 00:08:57
+---- live n12-w7-hand
+   n12-w7: park0 120 pics, flag 11838 KB mean, body 3.816 / flex 2.772 mm; park30 120 pics, flag 306 KB mean, body 0.082 / flex 0.053 mm; park60 120 pics, flag 163 KB mean, body 0.012 / flex 0.005 mm; stand 40 pics, flag 486 KB mean, body 0.107 / flex 0.049 mm; slow 52 pics, flag 9819 KB mean, body 4.634 / flex 3.052 mm; moving 248 pics, flag 4872 KB mean, body 2.621 / flex 2.401 mm; apTaxi 0 pics, flag 0 KB mean, body - / flex - mm; apRoll 0 pics, flag 0 KB mean, body - / flex - mm; apAir 0 pics, flag 0 KB mean, body - / flex - mm
+   exit 0, 488 s
+n12-w7 park0 | 120 | 17277.3/11838.3 | 11892.1/8182.5 (94) | 120/26/0 | 3.00 | 3.816/12.048/14.942 | 2.772/8.607/9.930 | 1.969/6.350/7.536 | 0.000/1.770 | 0.966/4.168 | 75.46/51.30/28.68 | 80.7 | 5.33/3.97 (42.5) | 0.00/0.00
+n12-w7 park30 | 120 | 14.8/306.5 | 14.8/215.9 (17) | 120/118/0 | 3.00 | 0.082/0.109/0.115 | 0.053/0.079/0.083 | 0.059/0.080/0.083 | 0.000/0.170 | 0.015/0.022 | 1.59/1.13/1.20 | 75.5 | 0.00/0.13 (1.0) | 0.00/0.00
+n12-w7 park60 | 120 | 14.7/162.5 | 14.7/116.9 (17) | 120/119/0 | 3.00 | 0.012/0.018/0.019 | 0.005/0.007/0.008 | 0.011/0.017/0.018 | 0.006/0.052 | 0.003/0.004 | 0.38/0.13/0.35 | 69.3 | 0.00/0.05 (0.5) | 0.00/0.00
+n12-w7 stand | 40 | 14.7/485.5 | 14.7/349.7 (17) | 40/38/0 | 3.00 | 0.107/0.187/0.190 | 0.049/0.060/0.060 | 0.092/0.159/0.163 | 0.031/0.043 | 0.016/0.030 | 3.35/1.06/2.86 | 73.7 | 0.00/0.14 (1.8) | 0.00/0.00
+n12-w7 slow | 52 | 17349.9/9819.5 | 11904.3/6862.4 (99) | 52/7/0 | 3.00 | 4.634/7.733/8.982 | 3.052/5.186/6.122 | 2.803/4.542/5.142 | 0.414/1.802 | 0.875/2.013 | 82.03/61.99/40.18 | 84.0 | 5.39/3.30 (36.8) | 1.00/0.00
+n12-w7 moving | 248 | 1417.4/4872.4 | 1361.6/3485.5 (56) | 248/96/0 | 3.00 | 2.621/90.735/161.864 | 2.401/74.324/138.679 | 0.797/24.094/48.920 | 0.196/4.688 | 0.417/42.880 | 1347.45/1150.05/228.00 | 78.2 | 0.41/1.56 (19.4) | 1.00/0.00
+n12-w7 apTaxi | 0
+n12-w7 apRoll | 0
+n12-w7 apAir | 0
+n12-w7 notes: 3840698 drawn verts, 140 nodes, 6 reference nodes, R 15.1 m, why {"eye":647,"net":38,"dmg":15}, deform hooked true, engines 2 ["before park: run/both,run/both thr 0.00 brake 0.00","end of park: stop/off,stop/off thr 0.00 brake 0.00","stand: run/both,run/both thr 0.00 brake 0.00","end of roll: run/both,run/both v 9.5 m/s thr 1.00 brake 0.00"], at w7 ("w7")
+== TRACK n12-w7 (by hand): 300 pictures. First damage: t 38.77 s, v 10.86 m/s (vy -0.01), along 26.05 m, across 0.06 m, heading 0.4 deg, wheels 3, breaks/yields/dents 0/156/156. End: t 39.02 s, v 9.45 m/s (vy -0.15), along 28.55 m, across 0.14 m, heading -6.5 deg, wheels 3, breaks/yields/dents 0/5013/2755
+STEP new n12-home | exit 0 00:33:06
+---- new n12-home
+   n12: park0 120 pics, flag 13934 KB mean, body 4.020 / flex 2.805 mm; park30 120 pics, flag 452 KB mean, body 0.193 / flex 0.095 mm; park60 120 pics, flag 164 KB mean, body 0.021 / flex 0.010 mm; stand 40 pics, flag 451 KB mean, body 0.084 / flex 0.057 mm; slow 47 pics, flag 9385 KB mean, body 4.002 / flex 3.096 mm; moving 253 pics, flag 3141 KB mean, body 1.508 / flex 1.263 mm; apTaxi 0 pics, flag 0 KB mean, body - / flex - mm; apRoll 0 pics, flag 0 KB mean, body - / flex - mm; apAir 0 pics, flag 0 KB mean, body - / flex - mm
+   exit 0, 425 s
+   n12-ap: park0 120 pics, flag 13934 KB mean, body 4.020 / flex 2.805 mm; park30 120 pics, flag 452 KB mean, body 0.193 / flex 0.095 mm; park60 120 pics, flag 164 KB mean, body 0.021 / flex 0.010 mm; stand 40 pics, flag 451 KB mean, body 0.084 / flex 0.057 mm; slow 0 pics, flag 0 KB mean, body - / flex - mm; moving 0 pics, flag 0 KB mean, body - / flex - mm; apTaxi 9000 pics, flag 5502 KB mean, body 1.697 / flex 1.401 mm; apRoll 0 pics, flag 0 KB mean, body - / flex - mm; apAir 0 pics, flag 0 KB mean, body - / flex - mm
+   exit 0, 1024 s
+n12 park0 | 120 | 17277.5/13934.2 | 11892.3/9624.4 (90) | 120/15/0 | 3.00 | 4.020/9.463/11.601 | 2.805/6.568/7.855 | 1.973/4.954/6.992 | 0.149/1.435 | 0.812/3.225 | 95.80/50.55/52.07 | 69.2 | 5.20/4.30 (49.7) | 0.00/0.00
+n12 park30 | 120 | 14.9/451.8 | 14.9/316.6 (13) | 120/117/0 | 3.00 | 0.193/0.283/0.291 | 0.095/0.137/0.142 | 0.167/0.244/0.255 | 0.012/0.030 | 0.038/0.059 | 5.80/2.81/5.03 | 56.2 | 0.00/0.13 (1.5) | 0.00/0.00
+n12 park60 | 120 | 14.9/164.1 | 14.9/118.7 (13) | 120/119/0 | 3.00 | 0.021/0.033/0.034 | 0.010/0.016/0.017 | 0.019/0.029/0.030 | 0.001/0.004 | 0.004/0.007 | 0.52/0.22/0.45 | 67.7 | 0.00/0.04 (0.5) | 0.00/0.00
+n12 stand | 40 | 14.9/450.7 | 14.9/315.8 (13) | 40/39/0 | 3.00 | 0.084/0.147/0.151 | 0.057/0.073/0.074 | 0.073/0.128/0.131 | 0.009/0.013 | 0.016/0.028 | 2.56/1.40/2.21 | 61.1 | 0.00/0.13 (1.5) | 0.00/0.00
+n12 slow | 47 | 17350.1/9385.2 | 11892.2/6574.1 (90) | 47/6/0 | 3.00 | 4.002/6.772/8.384 | 3.096/4.905/6.055 | 2.068/3.722/5.186 | 0.307/1.637 | 0.846/1.897 | 70.60/55.72/36.82 | 71.1 | 5.11/2.96 (35.5) | 1.00/0.00
+n12 moving | 253 | 107.2/3140.9 | 41.4/2223.5 (42) | 253/155/0 | 3.00 | 1.508/3.107/4.188 | 1.263/2.852/3.428 | 0.404/1.653/2.365 | 0.092/1.021 | 0.192/0.989 | 70.98/56.57/28.22 | 68.6 | 0.00/0.94 (12.4) | 1.00/0.00
+n12 apTaxi | 0
+n12 apRoll | 0
+n12 apAir | 0
+n12 notes: 3816938 drawn verts, 140 nodes, 6 reference nodes, R 15.1 m, why {"eye":663,"net":37}, deform hooked true, engines 2 ["before park: run/both,run/both thr 0.25 brake 0.00","end of park: stop/off,stop/off thr 0.00 brake 0.00","stand: run/both,run/both thr 0.00 brake 0.00","end of roll: run/both,run/both v 12.6 m/s thr 1.00 brake 0.00"], at home
+n12-ap park0 | 120 | 17277.5/13934.2 | 11892.3/9624.4 (90) | 120/15/0 | 3.00 | 4.020/9.463/11.601 | 2.805/6.568/7.855 | 1.973/4.954/6.992 | 0.149/1.435 | 0.812/3.225 | 95.80/50.55/52.07 | 69.1 | 5.18/4.27 (49.7) | 0.00/0.00
+n12-ap park30 | 120 | 14.9/451.8 | 14.9/316.6 (13) | 120/117/0 | 3.00 | 0.193/0.283/0.291 | 0.095/0.137/0.142 | 0.167/0.244/0.255 | 0.012/0.030 | 0.038/0.059 | 5.80/2.81/5.03 | 65.7 | 0.00/0.14 (1.5) | 0.00/0.00
+n12-ap park60 | 120 | 14.9/164.1 | 14.9/118.7 (13) | 120/119/0 | 3.00 | 0.021/0.033/0.034 | 0.010/0.016/0.017 | 0.019/0.029/0.030 | 0.001/0.004 | 0.004/0.007 | 0.52/0.22/0.45 | 57.1 | 0.00/0.04 (0.5) | 0.00/0.00
+n12-ap stand | 40 | 14.9/450.7 | 14.9/315.8 (13) | 40/39/0 | 3.00 | 0.084/0.147/0.151 | 0.057/0.073/0.074 | 0.073/0.128/0.131 | 0.009/0.013 | 0.016/0.028 | 2.56/1.40/2.21 | 65.8 | 0.00/0.13 (1.5) | 0.00/0.00
+n12-ap slow | 0
+n12-ap moving | 0
+n12-ap apTaxi | 9000 | 1350.0/5502.5 | 1350.0/4084.8 (47) | 9000/16/4544 | 3.00 | 1.697/6.256/14.625 | 1.401/5.449/13.764 | 0.798/3.101/9.777 | 0.000/2.371 | 0.279/2.752 | 108.69/110.22/59.60 | 66.4 | 0.44/1.70 (24.7) | 0.46/0.00
+n12-ap apRoll | 0
+n12-ap apAir | 0
+n12-ap notes: 3816938 drawn verts, 140 nodes, 6 reference nodes, R 15.1 m, why {"eye":9363,"net":37}, deform hooked true, engines 2 ["before park: run/both,run/both thr 0.25 brake 0.00","end of park: stop/off,stop/off thr 0.00 brake 0.00","stand: run/both,run/both thr 0.00 brake 0.00","end of roll: run/both,run/both v 1.0 m/s thr 0.27 brake 0.00 cap 9000 pictures, airborne only 0"], at home
+== TRACK n12 (by hand): 300 pictures. First damage: none. End: t 39.02 s, v 12.6 m/s (vy 0), along 31.63 m, across -0.57 m, heading -2.4 deg, wheels 3, breaks/yields/dents 0/0/0
+== TRACK n12-ap (by ap): 9000 pictures. First damage: none. End: TAXI t 184.05 s, v 1.03 m/s (vy 0), along -69 m, across -193.62 m, heading -90.8 deg, wheels 3, breaks/yields/dents 0/0/0
+-- n12-ap apTaxi (9000 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+STEP new n50-n128 | exit 0 01:42:42
+---- new n50-n128
+n128-ap apTaxi | 9000 | 1258.1/1756.0 | 1258.1/1741.9 (47) | 9000/144/5789 | 3.00 | 1.015/13.360/27.758 | 0.910/12.518/23.938 | 0.338/4.468/13.680 | 0.140/8.114 | 0.168/5.708 | 49.08/45.39/21.54 | 56.4 | 0.41/0.56 (15.1) | 0.01/0.00
+n128-ap apRoll | 0
+n128-ap apAir | 0
+n128-ap notes: 4099489 drawn verts, 114 nodes, 6 reference nodes, R 9.9 m, why {"eye":9201,"net":199}, deform hooked true, engines 2 ["before park: run/both,run/both thr 0.31 brake 0.00","end of park: stop/off,stop/off thr 0.00 brake 0.00","stand: run/both,run/both thr 0.00 brake 0.00","end of roll: run/both,run/both v 2.4 m/s thr 0.00 brake 0.04 cap 9000 pictures, airborne only 0"], at home
+n128-w7 park0 | 120 | 1501.9/1546.2 | 1501.9/1542.5 (56) | 120/14/0 | 3.00 | 7.837/13.015/15.224 | 7.018/11.829/14.110 | 1.123/1.927/2.172 | 0.429/2.135 | 0.922/1.736 | 102.98/91.93/14.76 | 55.4 | 0.40/0.44 (12.3) | 0.00/0.00
+n128-w7 park30 | 120 | 14.5/89.4 | 14.5/88.6 (17) | 120/118/0 | 3.00 | 0.089/0.156/0.171 | 0.079/0.137/0.151 | 0.013/0.024/0.026 | 0.000/0.133 | 0.012/0.022 | 1.42/1.25/0.22 | 51.3 | 0.00/0.02 (0.6) | 0.00/0.00
+n128-w7 park60 | 120 | 14.4/18.4 | 14.4/17.7 (17) | 120/120/0 | 0.30 | 0.001/0.002/0.002 | 0.001/0.001/0.001 | 0.000/0.000/0.000 | 0.000/0.012 | 0.000/0.000 | 0.01/0.01/0.00 | 53.2 | 0.00/0.00 (0.0) | 0.00/0.00
+n128-w7 stand | 40 | 14.4/123.8 | 14.4/123.2 (17) | 40/39/0 | 3.00 | 0.031/0.050/0.050 | 0.027/0.047/0.047 | 0.010/0.017/0.018 | 0.011/0.025 | 0.004/0.012 | 0.35/0.32/0.11 | 55.0 | 0.00/0.03 (0.8) | 0.00/0.00
+n128-w7 slow | 29 | 1574.5/2596.4 | 1511.7/2534.5 (61) | 29/4/1 | 3.00 | 3.649/6.964/7.411 | 2.998/6.669/7.322 | 1.767/4.968/6.319 | 1.709/6.137 | 0.699/1.833 | 22.46/20.48/13.13 | 61.0 | 0.42/0.83 (20.2) | 1.00/0.00
+n128-w7 moving | 271 | 1758.0/2732.4 | 1674.7/2663.3 (80) | 271/36/0 | 3.00 | 4.972/11.152/15.225 | 4.445/9.306/14.541 | 2.299/5.809/10.742 | 0.000/6.764 | 0.919/3.613 | 61.11/60.15/28.49 | 63.7 | 0.46/0.88 (20.9) | 1.00/0.00
+n128-w7 apTaxi | 0
+n128-w7 apRoll | 0
+n128-w7 apAir | 0
+n128-w7 notes: 4123249 drawn verts, 114 nodes, 6 reference nodes, R 9.9 m, why {"eye":575,"net":125}, deform hooked true, engines 2 ["before park: run/both,run/both thr 0.00 brake 0.00","end of park: stop/off,stop/off thr 0.00 brake 0.00","stand: run/both,run/both thr 0.00 brake 0.00","end of roll: run/both,run/both v 20.1 m/s thr 1.00 brake 0.00"], at w7 ("w7")
+n128-w7-ap park0 | 120 | 1501.9/1546.2 | 1501.9/1542.5 (56) | 120/14/0 | 3.00 | 7.837/13.015/15.224 | 7.018/11.829/14.110 | 1.123/1.927/2.172 | 0.429/2.135 | 0.922/1.736 | 102.98/91.93/14.76 | 60.3 | 0.41/0.45 (12.3) | 0.00/0.00
+n128-w7-ap park30 | 120 | 14.5/89.4 | 14.5/88.6 (17) | 120/118/0 | 3.00 | 0.089/0.156/0.171 | 0.079/0.137/0.151 | 0.013/0.024/0.026 | 0.000/0.133 | 0.012/0.022 | 1.42/1.25/0.22 | 52.9 | 0.00/0.02 (0.6) | 0.00/0.00
+n128-w7-ap park60 | 120 | 14.4/18.4 | 14.4/17.7 (17) | 120/120/0 | 0.30 | 0.001/0.002/0.002 | 0.001/0.001/0.001 | 0.000/0.000/0.000 | 0.000/0.012 | 0.000/0.000 | 0.01/0.01/0.00 | 55.7 | 0.00/0.00 (0.0) | 0.00/0.00
+n128-w7-ap stand | 40 | 14.4/123.8 | 14.4/123.2 (17) | 40/39/0 | 3.00 | 0.031/0.050/0.050 | 0.027/0.047/0.047 | 0.010/0.017/0.018 | 0.011/0.025 | 0.004/0.012 | 0.35/0.32/0.11 | 57.8 | 0.00/0.04 (0.8) | 0.00/0.00
+n128-w7-ap slow | 0
+n128-w7-ap moving | 0
+n128-w7-ap apTaxi | 0
+n128-w7-ap apRoll | 672 | 4340.4/3233.2 | 4282.3/3124.6 (83) | 672/13/31 | 3.00 | 6.586/13.528/18.795 | 5.433/11.406/17.127 | 3.390/9.100/15.466 | 0.000/7.933 | 1.212/5.089 | 107.26/93.79/37.75 | 69.9 | 1.47/1.05 (23.9) | 1.00/0.00
+n128-w7-ap apAir | 168 | 1695.2/1976.0 | 1520.0/1764.8 (72) | 168/0/84 | 3.00 | 2.086/4.172/4.835 | 2.006/3.973/4.520 | 0.301/1.639/2.513 | 0.000/3.139 | 0.174/0.855 | 24.33/24.87/8.42 | 62.9 | 0.41/0.51 (14.1) | 1.00/0.00
+n128-w7-ap notes: 4123249 drawn verts, 114 nodes, 6 reference nodes, R 9.9 m, why {"eye":1115,"net":125}, deform hooked true, engines 2 ["before park: run/both,run/both thr 0.00 brake 0.00","end of park: stop/off,stop/off thr 0.00 brake 0.00","stand: run/both,run/both thr 0.00 brake 0.00","end of roll: run/both,run/both v 42.0 m/s thr 1.00 brake 0.00 airborne 168 pictures"], at w7 ("w7")
+== TRACK n50 (by hand): 300 pictures. First damage: none. End: t 39.02 s, v 8.96 m/s (vy 0), along 16.27 m, across 13.77 m, heading 79.3 deg, wheels 3, breaks/yields/dents 0/0/0
+== TRACK n50-ap (by ap): 8490 pictures. First damage: none. End: LIFTOFF t 175.55 s, v 29.78 m/s (vy 1.09), along 230.35 m, across -21.79 m, heading 56.1 deg, wheels 0, breaks/yields/dents 0/0/0
+== TRACK n50-w7 (by hand): 300 pictures. First damage: none. End: t 39.02 s, v 7.42 m/s (vy 0.41), along 15.16 m, across 11.03 m, heading 71.3 deg, wheels 3, breaks/yields/dents 0/0/0
+== TRACK n50-w7-ap (by ap): 1320 pictures. First damage: none. End: LIFTOFF t 56.05 s, v 29.74 m/s (vy 0.94), along 366.53 m, across -0.33 m, heading 1 deg, wheels 0, breaks/yields/dents 0/0/0
+== TRACK n128 (by hand): 300 pictures. First damage: none. End: t 39.02 s, v 21.1 m/s (vy 0), along 53 m, across 0.26 m, heading 0.6 deg, wheels 3, breaks/yields/dents 0/0/0
+== TRACK n128-ap (by ap): 9000 pictures. First damage: none. End: TAXI t 184.05 s, v 2.42 m/s (vy 0), along -16.37 m, across -373.71 m, heading -62.2 deg, wheels 3, breaks/yields/dents 0/0/0
+== TRACK n128-w7 (by hand): 300 pictures. First damage: none. End: t 39.02 s, v 20.06 m/s (vy 0.04), along 50.35 m, across -0.73 m, heading -1.5 deg, wheels 3, breaks/yields/dents 0/0/0
+== TRACK n128-w7-ap (by ap): 840 pictures. First damage: none. End: LIFTOFF t 48.05 s, v 40.42 m/s (vy 11.45), along 356.69 m, across 0.92 m, heading 0.6 deg, wheels 0, breaks/yields/dents 0/0/0
+-- n50-ap apTaxi (7254 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+-- n50-ap apRoll (1082 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+-- n50-ap apAir (154 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+-- n50-w7-ap apRoll (1162 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+-- n50-w7-ap apAir (158 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+-- n128-ap apTaxi (9000 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+-- n128-w7-ap apRoll (672 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+-- n128-w7-ap apAir (168 pictures): the biggest owners: flags/picture, KB/picture, verts, twice-in-a-picture
+DONE poseroll-8 2026-12-30T01:42:45Z
