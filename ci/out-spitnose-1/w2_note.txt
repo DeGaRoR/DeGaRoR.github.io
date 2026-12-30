@@ -1,1 +1,2 @@
 -- WORKER-2: HEAD 52b5b125825809d8ce0714ded548d394a7a826c8 checked; 19c27d9b65 an ancestor (checked); its ci/spitnose-1/run.sh run as committed from the repo root of a fresh worktree, in a fresh env -i shell (node only)
+   run.sh wall 49 s; PROBE | exit 0
