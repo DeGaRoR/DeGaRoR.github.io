@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T22:20:15Z
+2026-12-30T22:20:27Z
 RUNNING: idle
-QUEUE PLACES: 1 tarr-once-1 RUNNING since 22:17Z (A0 REDS, Airfields, b335d814a1: checks, build, COMMITHYGIENE, PACKINPUTS, CONTROL, TARRPACE, TARR alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-liftoff-13p DONE 20:50Z (A0 REDS): build 0, PLATEAU exit 0, GATE LIFTOFF (plateau): DONE (ab3c8d5021)
 drawcensus-1b DONE 20:51Z (A0 REDS): CHECK 0; tree1 and tree1-nomirror exit 1 (3959b95e17 still not on origin): NO CENSUS
 rwycone-1 DONE 20:52Z (A0 REDS): build 0; RWYCONE exit 1 - the census crashed: ENOENT flyDiy/builds/dc3_2026-10.json; MATTERS 0 (769906ed4c)
 obstarm-1 DONE 21:59Z (A0 REDS): run.sh 0; all 12 pages exit 0; C vs A and B vs A SAME (20 ticks) at tw_ski, HOME, w20, w8 (ef80e7b52d)
@@ -56,3 +55,4 @@ final-V160-WT DONE 16:44Z (A0 REDS, 19c27d9b65): COVERBLOCKS PASS, 486 s, peak R
 final-V160-WT2 DONE 16:51Z (A0 REDS, brutus5-final-1 19c27d9b65): LOOKS PASS 7.6 s, SCENERYED PASS 44.8 s, PREMISES PASS 72.4 s (238247e452)
 evenpres3-WT DONE 19:03Z (A0 REDS, claude/game-evenpres3 f9da9efe6e): checks 0, build 0, COMMITHYGIENE FLIGHTREC AA INTROSCENE UISMOKE all PASS (0cabcb80b1)
 b5-final2-WT DONE 19:44Z (A0 REDS, Brutus-5 RC built commit cd3d1f5c6d, no build): FLIGHTREC PASS 1.5 s, PAVEMENT PASS 54.3 s, FRAMECOST PASS 259.0 s (peak 10.7 GB tree) (1fd34c5f46)
+tarr-once-1 DONE 22:20Z (A0 REDS, Airfields, b335d814a1): checks 0/0, build 0; COMMITHYGIENE PASS, PACKINPUTS PASS, CONTROL fails on 2b by an assertion (no GATE line), TARRPACE PASS, TARR FAIL (row 6g; 85/86) (ac169ef53b)
