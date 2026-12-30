@@ -1,4 +1,4 @@
-c30f-W9 at [CLOUD] WORKER-9, HEAD 17e83898244be244ee27c31dee75b2468a9d37f0. Paused after line 3 for treelight-2, after line 4 for treelight-4t / treelight-6 (A0); resumed START=5.
+c30f-W9 at [CLOUD] WORKER-9, HEAD 17e83898244be244ee27c31dee75b2468a9d37f0. PAUSED (3rd) mid-line 5 for final-V / final-A (A0); line 5 re-runs.
 
 c30f-W9 HEAD 17e83898244be244ee27c31dee75b2468a9d37f0 start 2026-12-30T13:25:46Z
 == line 1 start 13:25:46: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
@@ -20,3 +20,4 @@ GDSLICE   PASS   939.7 s
 == PAUSED 15:59:28 by [CLOUD] WORKER-9 after line 4 (A0 REDS: treelight-4t and treelight-6 slotted between two lines); line 5 had only just started: killed, no verdict, re-run on resume (START=5)
 == RESUMED 16:04:13 by [CLOUD] WORKER-9: START=5 (after treelight-4t-WN, treelight-6-WN)
 == line 5 start 16:04:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+   line 5 STOPPED 16:14:24 by [CLOUD] WORKER-9, by pid (A0 REDS: final-V and final-A before A0's ~16:35Z pick): EDITFASTEQ cut mid-run, NO VERDICT from this try; re-run from its start with START=5 (its partial log: line5_stopped.log)

@@ -18,3 +18,4 @@ GDSLICE   PASS   939.7 s
 == PAUSED 15:59:28 by [CLOUD] WORKER-9 after line 4 (A0 REDS: treelight-4t and treelight-6 slotted between two lines); line 5 had only just started: killed, no verdict, re-run on resume (START=5)
 == RESUMED 16:04:13 by [CLOUD] WORKER-9: START=5 (after treelight-4t-WN, treelight-6-WN)
 == line 5 start 16:04:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+   line 5 STOPPED 16:14:24 by [CLOUD] WORKER-9, by pid (A0 REDS: final-V and final-A before A0's ~16:35Z pick): EDITFASTEQ cut mid-run, NO VERDICT from this try; re-run from its start with START=5 (its partial log: line5_stopped.log)
