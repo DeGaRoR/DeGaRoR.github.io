@@ -1,0 +1,284 @@
+@@EVENPRES pace@@
+  const PACE = (() => {
+    const W = window, nav = W.navigator || {};
+    const RIG = !!(nav.webdriver || /HeadlessChrome/.test(nav.userAgent || ''));
+    const STALL_MS = 250;   // G1365: a frame this late is a stall, not a hitch (the physics worker's SIM_HOST_STALL_MS)
+    const FORCE = !!(W.location && /[?&]pace=1/.test(W.location.search || ''));
+    const P = {
+      mode: 'auto', cap: 60, legacy: RIG && !FORCE,
+      acc: 0, lastT: 0, due: 0, dt: 1 / 60, steps: 1, t0: 0,
+      iv: [], work: [], hist: [], strikes: 0, goods: 0, trial: null, holdUp: 0, trials: 0, upT: -1e9, lastWork: 0,
+      stats: { down: 0, up: 0, trialsFailed: 0, guarded: 0, cut: 0, stalls: 0, even: 0 },
+      even: !!(W.location && /[?&]evenwait=1(&|$)/.test(W.location.search || '')), tick: 0, refT: 0,   // EVEN-WAIT (below)
+      hiddenT: -1, frz: { n: 0, maxMs: 0, lastT: 0, away: 0 },   // G620: the freezes the readout keeps; the page's last hidden moment
+      // the guard's readings (G612): a solver step (ms), the frame less its solver (ms), the last frame's solver;
+      // the dilation's window (sim s and wall s, decaying over a second) and the sim time the guard let go
+      stepMs: 0, otherMs: 0, lastPhys: 0, simW: 0, wallW: 0, droppedS: 0,
+    };
+    // G620: a gap the page spent HIDDEN (a tab away) is not a freeze - the moment it was hidden, on rAF's clock
+    if (W.document && W.document.addEventListener) W.document.addEventListener('visibilitychange', () => { if (W.document.hidden) P.hiddenT = performance.now(); });
+    // G1295 (EVEN-30): until gfx_settings applies its own (the preset's: 30 but on ultra), a hard 30 - 'auto' only stored
+    try { const g = JSON.parse(W.localStorage.getItem('flydiy.gfx') || 'null'); P.mode = g && g.fps != null && (g.pv >= 7 || g.fps !== 'auto') ? g.fps : (g && g.preset === 'ultra' ? 'auto' : 30); if (P.mode === 30) P.cap = 30; } catch (e) {}
+    const capOf = () => (P.mode === 'auto' ? P.cap : P.mode === 'off' ? 0 : +P.mode || 0);
+    const med = a => { const s = a.slice().sort((x, y) => x - y); return s[s.length >> 1]; };
+    const tellScale = () => { const AA = W.FLYDIY_AA; if (AA && AA.autoTarget) AA.autoTarget(1000 / (capOf() || 60)); };
+    // G1295 (EVEN-30): THE BACKOFF RUNS TO 5 MIN (it stopped at 30 s): the user's 1.5 h on auto failed 127 trials of 60 -
+    // one every ~34 s, each a second of juddering 60 - on a scene that never held it. 5, 10, 20 .. 300 s: ~7 trials, then one
+    // every 5 min; 60 held 20 s past a trial still forgets the backoff (G990)
+    const HOLD_MAX = 300000;
+    function setCap(c, now) { if (c === P.cap) return; P.cap = c; P.iv = []; P.work = []; P.strikes = P.goods = 0; P.t0 = now; tellScale(); }
+    // STEADY-20 (the user, 14 Dec, via A0 - the 1660 Ti log's mark 5: "feels choppy even though fps says 22"): at the 30 cap a frame
+    // that misses its refresh waits for the next one, so a machine that cannot hold 33 ms delivers 33 / 50 / 33 / 50 ms - 22-24 on
+    // the meter, a judder in the motion. Where 70 % of the rendered frames of the last 10 s missed (an interval over 1.25 x 33.3 ms),
+    // the cap goes to an EVEN 20: every frame 50 ms, three solver steps each (the game's time unchanged). Back to 30 by a trial: 60
+    // frames at 30 past a 0.3 s settle, kept where under 30 % miss; the first after 10 s at 20, a missed one holds 20 s, doubling to 5 min (G1295's
+    // law), and 30 held 30 s past its trial forgets the doubling. Only under the player's 30 (mode 30: every preset but ultra); never
+    // a screen, never the picture's size (the render scale is not told: tellScale reads the 30); the menu's 'steady 20' row turns it off
+    // ONLY WHERE A 20 HOLDS (GATE PACE's runaway: 15 ms + 16 ms solver steps, capped at 30 - a third step at 20 makes a 63 ms frame that
+    // misses 20 too, 15 fps): the frame's work (an EMA, end()) plus one solver step must fit 46 ms; and at 20, frames that land past
+    // 62.5 ms (30 % of a 40-frame batch) leave it at once, the next try held 10 s doubling - a 20 that judders is no steady 20
+    const ST = { on: !(W.location && /[?&]steady=0(&|$)/.test(W.location.search || '')), cap: 0, win: [], holdUp: 0, tries: 0, trial: null, upT: -1e9,
+                 work: 0, noUntil: 0, at: { n: 0, over: 0 }, stats: { down: 0, up: 0, failed: 0, cantHold: 0 } };
+    const stWork = w => { if (w > 0 && w < 250) ST.work = ST.work ? ST.work + 0.1 * (w - ST.work) : w; };
+    const ST_FIT = 46, ST_OVER = 1.25 * 1000 / 20;
+    const ST_MISS = 1.25 * 1000 / 30, ST_WIN = 10000, ST_SHARE = 0.7, ST_TRIAL = 60, ST_KEEP = 0.3, ST_HOLD = 10000;
+    const stEvent = (kind, d) => { try { if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('pace', null, Object.assign({ to: kind }, d)); } catch (e) {} };
+    function steadyTick(ts, dms) {
+      if (!ST.on || P.mode !== 30) { if (ST.cap) { ST.cap = 0; P.due = 0; } ST.win = []; ST.trial = null; return; }
+      if (dms >= 250 || P.hiddenT >= ts - dms) return;              // a stall, a tab away: no reading
+      if (ST.cap === 20) {
+        ST.at.n++; if (dms > ST_OVER) ST.at.over++;
+        if (ST.at.n >= 40) { const bad = ST.at.over / ST.at.n >= 0.3; ST.at.n = ST.at.over = 0;
+          if (bad) { ST.stats.cantHold++; ST.cap = 0; P.due = 0; ST.win = []; ST.noUntil = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries)); ST.tries++;
+            stEvent(30, { cantHold: true, holdS: Math.round((ST.noUntil - ts) / 1000) }); return; } }
+        if (ts < ST.holdUp) return;
+        ST.cap = 0; ST.trial = { t: ts, n: 0, miss: 0 }; P.due = 0; return;   // a trial of 30
+      }
+      const miss = dms > ST_MISS;
+      if (ST.trial) {
+        if (ts - ST.trial.t > 300) { ST.trial.n++; if (miss) ST.trial.miss++; }
+        if (ST.trial.n < ST_TRIAL) return;
+        const share = ST.trial.miss / ST.trial.n; ST.trial = null;
+        if (share < ST_KEEP) { ST.stats.up++; ST.upT = ts; ST.win = []; stEvent(30, { missed: +share.toFixed(2), tries: ST.tries }); return; }
+        ST.stats.failed++; ST.tries++; ST.cap = 20; P.due = 0; ST.at.n = ST.at.over = 0; ST.holdUp = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries));
+        stEvent(20, { missed: +share.toFixed(2), trial: true, holdS: Math.round((ST.holdUp - ts) / 1000) }); return;
+      }
+      if (ST.tries && ts - ST.upT > 30000) ST.tries = 0;           // 30 held 30 s past its trial: the doubling starts over
+      ST.win.push(ts, miss ? 1 : 0); while (ST.win.length && ts - ST.win[0] > ST_WIN) ST.win.splice(0, 2);
+      const n = ST.win.length / 2;
+      if (n < 100 || ts - ST.win[0] < ST_WIN - 1000) return;         // a full window first (100 frames at least)
+      let m = 0; for (let i = 1; i < ST.win.length; i += 2) m += ST.win[i];
+      if (m / n >= ST_SHARE && ts >= ST.noUntil && ST.work > 0 && ST.work + (P.stepMs || 0) <= ST_FIT) {   // missed - and a 20 would hold (above)
+        ST.stats.down++; ST.cap = 20; P.due = 0; ST.win = []; ST.at.n = ST.at.over = 0; ST.holdUp = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries));
+        stEvent(20, { missed: +(m / n).toFixed(2), frames: n, holdS: Math.round((ST.holdUp - ts) / 1000) });
+      }
+    }
+    // the frame at time ts (ms, rAF's own): null when the cap says this refresh is not ours, else P with
+    // P.dt (s, the real time since the last rendered frame, 0.25 at most) and P.steps (solver steps owed)
+    function frame(ts) {
+      if (P.legacy || typeof ts !== 'number') { P.dt = 1 / 60; P.steps = 1; return P; }
+      const cap = (ST.cap && P.mode === 30) ? ST.cap : capOf(), iv = cap ? 1000 / cap : 0;   // STEADY-20: the even 20 under the 30 (above)
+      if (P.even && P.refT) { const g = ts - P.refT; P.refT = 0; if (g > 3 && g < 40) P.tick = P.tick ? P.tick + 0.1 * (g - P.tick) : g; }
+      if (iv && P.lastT && ts < P.due - 2) { P.refT = ts; return null; }
+      const dms = P.lastT ? ts - P.lastT : 1000 / 60;
+      if (iv) P.due = (P.due && ts - P.due < iv) ? P.due + iv : ts + iv;
+      const hadT = P.lastT > 0;
+      P.lastT = ts;
+      const nom = cap ? Math.max(1, Math.round(60 / cap)) : 1;
+      let n;
+      if (hadT && dms >= STALL_MS) {
+        // G1365 (SIM-STALL): THE PAGE STALLED (a freeze, a tab away): the flight HOLDS - this frame is an ordinary one (the
+        // cap's own steps, the cap's own dt), the wall time lost is not owed (the 4 steps a stall owed are gone too)
+        P.dt = nom / 60; P.acc = 0; n = nom; P.stats.stalls++;
+      } else {
+        P.dt = Math.min(0.25, Math.max(0, dms / 1000));
+        P.acc += P.dt;
+        n = Math.floor(P.acc * 60 + 0.25);
+        if (n > 4) { n = 4; P.acc = 0; } else P.acc -= n / 60;
+      }
+      if (hadT && dms < 250) { const o = Math.max(0, dms - P.lastPhys); P.otherMs = P.otherMs ? P.otherMs + 0.1 * (o - P.otherMs) : o; }
+      // the guard (above): only past the point where real time cannot be held
+      if (n > nom && P.stepMs > 0) {
+        const room = 1000 / 60 - P.stepMs, need = room > 0 ? P.otherMs / room : Infinity;
+        if (need > 4) {
+          const fit = Math.max(nom, Math.floor(Math.max(1000 / (cap || 60), P.otherMs) / P.stepMs));
+          if (fit < n) { P.droppedS += (n - fit) / 60; P.stats.guarded++; n = fit; }
+        }
+      }
+      P.steps = n;
+      P.lastPhys = 0;
+      // Nearly matching display/cap clocks must not drift into short/long pairs.
+      // Align that cadence within 0.3% (at most 0.1 ms); real dt and solver debt
+      // above stay unchanged. Non-matching refresh rates keep the old deadline.
+      if (iv && Math.abs(P.dt * 1000 - iv) < Math.min(0.1, iv * 0.003)) P.due = ts + iv;
+      // A FREEZE IS KEPT (G620): the readout's history holds every rendered interval, a stall of 250 ms or more
+      // FLAGGED (frz) rather than dropped - a freeze is what the readout is for. Auto's readings still skip it (a
+      // stall is not a frame rate; G615: nor is a hitch), and a gap the page spent hidden (a tab away) is neither a frame nor a freeze.
+      const away = P.hiddenT >= ts - dms;
+      if (dms < 250 && !(iv && dms > 3 * iv)) P.iv.push(dms);   // a hitch is not a reading (G615)
+      // G1160: a trial's first 30 frames past a 0.3 s settle, and the refreshes they missed (end() cuts a missing trial short)
+      if (P.trial && ts - P.t0 > 300 && P.trial.n < 30 && dms < 250) { P.trial.n++; if (iv && dms > 1.5 * iv) P.trial.miss++; }
+      if (dms < 250) { const k = Math.exp(-P.dt); P.simW = P.simW * k + n / 60; P.wallW = P.wallW * k + P.dt; }   // the dilation over the last second of frames (G612)
+      if (away) P.frz.away++;
+      else {
+        P.hist.push(dms); if (P.hist.length > 120) P.hist.shift();
+        if (dms >= 250) { P.frz.n++; P.frz.lastT = ts; if (dms > P.frz.maxMs) P.frz.maxMs = dms; }
+      }
+      if (hadT) steadyTick(ts, dms);
+      return P;
+    }
+    // EVEN-WAIT (perf lead, 16 Dec 2026; ?evenwait=1, off by default): THE LIMITER'S OWN LATE FRAMES. A frame whose work takes 17-31 ms
+    // has the browser's next refresh the moment it ends, off the screen's grid (+25 ms, say); frame() refuses it (33.3 not reached) and
+    // the one after comes a whole refresh later, at +42: late, with the page idle between (9 late gaps in 10 of the 16 Dec logs, Gamer
+    // low over the forest and from the seat; a short gap pays it back, so the mean says 30). After a refused refresh, the ms to wait by a
+    // timer instead, or -1: the next refresh is in time (a screen whose refreshes fit the cap is never touched), or the cap is 60. The
+    // refresh's length is learned from a refused one to the next (P.tick), where the page did nothing between
+    function waitMs(now) {
+      if (!P.even || P.legacy || !P.lastT) return -1;
+      const cap = (ST.cap && P.mode === 30) ? ST.cap : capOf(), left = P.due - now;
+      if (!(cap && cap <= 30 && left > 0 && P.refT && P.tick && P.refT + P.tick - P.due > 5)) return -1;
+      P.refT = 0; return left;   // (a timed frame follows: the gap to the next refresh is its work, not the screen's)
+    }
+    // the sim is not running (the shed, a pause): nothing is owed across the gap
+    function hold() { P.acc = 0; }
+    // the loop's own work this frame (ms) and what its solver steps took, for auto's reading; `ran` the solver
+    // steps actually run (0 when the sim is still - the shed, a pause; 2x runs twice the steps owed)
+    // (REVEAL, A0 22 Oct: `held` - a frame the loop ran and did not draw (holdRender) reports itself too, so a reader of the
+    // frames sees each one; it is no reading of the pace: nothing here counts it)
+    function end(workMs, physMs, steps, now, ran, held) {
+      if (P.legacy || held) return;
+      stWork(workMs);   // STEADY-20: would a 20 hold
+      if (ran == null) ran = steps;
+      if (ran > 0 && physMs > 0) { const s = physMs / ran; P.stepMs = P.stepMs ? P.stepMs + 0.1 * (s - P.stepMs) : s; P.lastPhys = physMs; }
+      if (P.mode !== 'auto') return;
+      P.work.push(workMs - (steps > 1 ? physMs * (steps - 1) / steps : 0));   // the frame's work with ONE step
+      // G1160: A TRIAL THAT MISSES IS CUT SHORT. A trial's reading came after 1.5 s of settling and 60 frames: ~2.5 s of a
+      // 60 that judders each time one failed - the cockpit's first seconds (trials at 46-53 fps, the hold doubling between
+      // them). Three missed refreshes in its first 30 frames (10 %, where 60 needs 3 % or less) end it there, ~0.8 s.
+      if (P.trial && P.cap === 60 && P.trial.n >= 30 && P.trial.miss >= 3) {
+        P.trial = null; P.stats.trialsFailed++; P.trials++; P.stats.cut = (P.stats.cut || 0) + 1;
+        P.holdUp = now + Math.min(HOLD_MAX, 5000 * Math.pow(2, P.trials - 1)); P.stats.down++; setCap(30, now); return;
+      }
+      if (P.iv.length < 60) return;
+      const w = med(P.work), r = 1000 * P.iv.length / P.iv.reduce((a, b) => a + b, 0);   // G994: the reading's DELIVERED rate (fps)
+      P.iv = []; P.work = [];
+      if (now - P.t0 < 1500) return;                      // the first readings after a change are the change's
+      P.lastWork = w; P.lastRate = r;
+      const failed = () => { P.stats.trialsFailed++; P.trials++; P.holdUp = now + Math.min(HOLD_MAX, 5000 * Math.pow(2, P.trials - 1)); };   // G615: 5 s, doubling (G1295: to 5 min)
+      if (P.cap === 60) {
+        if (P.trial) {                                    // a trial of 60 from 30: did it hold?
+          const ok = r >= 58; P.trial = null;                 // G994 + G1160: 60 only where it is even (<= 3 % missed refreshes)
+          if (ok) return;                                 // G990: the backoff forgets only once 60 has HELD (below)
+          failed(); P.stats.down++; setCap(30, now); return;
+        }
+        if (P.trials && now - P.upT > 20000) P.trials = 0;   // G990: 60 held 20 s past its trial - the backoff starts over
+        P.strikes = r < 56.5 ? P.strikes + 1 : 0;         // G1160: over 6 % of the refreshes missed - a 60 that judders
+        const AA = W.FLYDIY_AA, A = AA && AA.autoState ? AA.autoState() : null;
+        if (P.strikes >= 3 && !(A && A.on && A.probing)) {   // G615: three readings running
+          if (now - P.upT < 20000) failed();              // G990: a drop within 20 s of an up is a trial that missed - no flapping
+          P.stats.down++; setCap(30, now);
+        }
+      } else {
+        P.goods++;                                        // G990: a reading at 30 (the first after the change skipped, above)
+        if (P.goods >= 2 && now > P.holdUp) { P.stats.up++; P.trial = { t: now, n: 0, miss: 0 }; P.upT = now; setCap(60, now); }
+      }
+    }
+    function set(mode) {
+      P.mode = (mode === 'auto' || mode === 'off') ? mode : (+mode === 30 ? 30 : 60);
+      P.cap = P.mode === 'auto' ? 60 : (P.mode === 'off' ? 60 : P.mode);
+      P.iv = []; P.work = []; P.strikes = P.goods = 0; P.trial = null; P.holdUp = 0; P.trials = 0; P.upT = -1e9; P.due = 0;
+      ST.cap = 0; ST.win = []; ST.trial = null; ST.tries = 0; ST.holdUp = 0; ST.noUntil = 0;   // STEADY-20: a new cap starts clean
+      tellScale();
+      return P.mode;
+    }
+    // G820 (C1c): under the physics worker (app.js PACE.worker = SIMW.perf) the clock's readings are the WORKER'S: it
+    // owns the sim's time, its step's cost and its dilation (ARCH §2.3) - the page's own are what its frames owed
+    const wk = () => { const f = api.worker; const w = f ? f() : null; return w && w.live ? w : null; };
+    const api = { frame, waitMs, evenWait: on => { if (on != null) { P.even = !!on; P.refT = 0; P.tick = 0; } return P.even; }, evened: () => { P.stats.even++; }, hold, end, set, tellScale, worker: null,
+      // WS-836 (ROOM, Perf Lead 29 Dec): the frame's work as STEADY-20 averages it (ms, 0 before the first frame) and the picture's length at the cap of the moment (ms) - render_world's fill reads the room left
+      workAvg: () => ST.work, frameMs: () => { const c = (ST.cap && P.mode === 30) ? ST.cap : capOf(); return c ? 1000 / c : 1000 / 60; },
+      steady: on => { ST.on = !!on; if (!ST.on) { ST.cap = 0; ST.win = []; ST.trial = null; ST.tries = 0; P.due = 0; } return ST.on; },   // STEADY-20: the menu's row
+      recent: () => (P.legacy ? null : P.hist.slice()),   // the RENDERED frames' intervals (ms), for the menu's readout - freezes included (G620)
+      freezes: () => ({ n: P.frz.n, maxMs: P.frz.maxMs, agoS: P.frz.n ? (performance.now() - P.frz.lastT) / 1000 : null, away: P.frz.away }),   // G620: the stalls of 250 ms or more, kept
+      get dt() { return P.dt; }, get steps() { return P.steps; },
+      // G1100 (POSE-SMOOTH): where between the last two solver steps this frame's real time falls. The frame owes
+      // floor(acc x 60 + 0.25) steps, so the leftover acc x 60 sits in [-0.25, 0.75): the drawn pose is the newest step's
+      // less (0.75 - acc x 60) of a step - 0.75 of a step behind the wall clock, every frame alike. 1 (the newest step,
+      // nothing drawn between) under the old clock: a rig, the harness
+      get alpha() { return P.legacy ? 1 : Math.max(0, Math.min(1, P.acc * 60 + 0.25)); },
+      // WS-821 (A0 29 Dec): NULL on the rig's legacy clock (one step a frame, nothing measured against the wall) and for a worker that
+      // says NaN (its clock never ran) - it read 1.000 there, taken for 100 % physics
+      get dilation() { const w = wk(); if (w) return Number.isNaN(w.dil) ? null : w.dil; if (P.legacy) return null; return P.wallW > 0.2 ? P.simW / P.wallW : 1; },   // the sim's seconds over the wall's, the last second (G612)
+      budgetMs: () => 1000 / (capOf() || 60),
+      state: () => ({ mode: P.mode, cap: capOf(), legacy: P.legacy, steps: P.steps, dt: P.dt, stats: Object.assign({}, P.stats), holdUpS: Math.max(0, (P.holdUp - performance.now()) / 1000) | 0,
+                      dilation: api.dilation, stepMs: wk() ? wk().stepMs : P.stepMs, otherMs: P.otherMs, droppedS: wk() ? wk().droppedS : P.droppedS, workMs: P.lastWork, rateFps: P.lastRate || 0, trials: P.trials,
+                      simw: !!wk(), steady: { on: ST.on, cap: ST.cap || null, trial: !!ST.trial, tries: ST.tries, holdUpS: Math.max(0, (ST.holdUp - performance.now()) / 1000) | 0, stats: Object.assign({}, ST.stats) } }) };
+    W.FLYDIY_PACE = api;
+    return api;
+  })();
+@@EVENPRES head@@
+  let evenT = 0, evenRun = false;   // EVEN-WAIT: the timer a refused refresh left (PACE.waitMs); this frame is the timer's
+  function loop(ts) {
+    const timed = evenRun; evenRun = false;
+    if (!timed) requestAnimationFrame(loop);   // (a timed frame: the refresh asked for at the refused one is still pending)
+    POSE_LERP.back();                  // G1100: a frame that threw between the swap and its restore leaves nothing drawn behind
+    const pc = PACE.frame(ts);
+    if (!pc) {                         // the cap: this refresh is not ours
+      const left = evenT ? -1 : PACE.waitMs(perfNow());
+      if (left >= 0) evenT = setTimeout(() => { evenT = 0; if (!document.hidden) { evenRun = true; loop(perfNow()); } }, Math.max(0, left - 1));
+      return;
+    }
+    if (evenT) { clearTimeout(evenT); evenT = 0; }   // (a refresh came in time after all)
+    if (timed) PACE.evened();
+@@EVENPRES render@@
+    function render(scene, camera) {
+      if (!S.rt) { renderer.render(scene, camera); return false; }
+      // TONE MAPPING AND EXPOSURE ARE NOT TOUCHED. The materials do both, into
+      // an encoded target, exactly as they do onto the canvas — so the hangar's
+      // moods reach the frame without this pass knowing they exist.
+      const autoLive = AUTO.on && S.floor < 1e-3;   // (a floored frame - the garage: the auto scale sits out, setFloor)
+      if (autoLive) autoTick();
+      const prevTarget = renderer.getRenderTarget ? renderer.getRenderTarget() : null;
+      // THE PRE HOOK (A6): the clouds march BEFORE the scene, off the previous frame's resolved depth
+      // (their integration's end - a frame stale at a ridge, invisible), and composite INSIDE the pass
+      // as a quad at their own depth (the silhouettes per MSAA sample) - see clouds.js COMP_FRAG
+      // G650 THE CLOUDS KEEP UP WITH AN ORBIT (A2-SHADOW-SKY; the user: "Synchronizing the movement of the clouds and
+      // the rest of the world on camera orbiting is really important"): the march reads camera.matrixWorld, and at this
+      // point the frame's lookAt has only set the quaternion - Object3D.lookAt refreshes the world matrix BEFORE it
+      // turns, not after, and renderer.render (which would) comes next. So the clouds were marched with this frame's
+      // eye position and LAST frame's rotation: they slid against the world while orbiting, more as the fps fell, and
+      // snapped back on a mirror-capture frame (the mirror refreshes the camera). The matrix is made current first.
+      // PERF-TRACE 9 (?recgpu=pass): the passes of this function, each its own GPU timer segment (FLIGHT_REC.gpuMark returns at once without the switch)
+      const GM = (typeof FLIGHT_REC !== 'undefined' && FLIGHT_REC.gpuMark) || null;
+      if (GM && S.pre) GM('clouds march');
+      if (S.pre) { if (camera.updateWorldMatrix) camera.updateWorldMatrix(true, false); S.pre(renderer, camera, S.rt, scene); }
+      if (GM) GM('scene pass');
+      renderer.setRenderTarget(S.rt);
+      // the auto scale's GPU reading: the scene pass alone (the clouds' and the post passes' own timers are outside it)
+      let aq = null;
+      if (autoLive && AUTO.ext && AUTO.q.length < 6 && (typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) {   // (PERF-1 P1: the recorder's arbitration)
+        const gl = renderer.getContext(); aq = gl.createQuery(); gl.beginQuery(AUTO.ext.TIME_ELAPSED_EXT, aq); }
+      renderer.render(scene, camera);
+      if (aq) { renderer.getContext().endQuery(AUTO.ext.TIME_ELAPSED_EXT); AUTO.q.push(aq); }
+      if (GM && S.overlay) GM('clouds overlay');
+      if (S.overlay) S.overlay(renderer, camera, S.rt);     // the clouds' march (reads the target's depth)
+      renderer.setRenderTarget(prevTarget);
+      // G1340 (SHADER-GUARD) A HELD FRAME IS NEVER PRESENTED: when the draw guard held a draw in this scene pass (its
+      // program still linking), the resolve and the post hook are skipped - nothing reaches the canvas this frame, so the
+      // page keeps showing the last whole frame (never a partial one: a ground missing for a frame is the sky's colour)
+      if (S.hold && S.hold()) { S.held = (S.held || 0) + 1; return 'held'; }   // (23 Nov, PERF-TRACE: S has no `held` to start with - `S.held++` made it NaN and held() read 0 for ever)
+      if (GM) GM('aa resolve');
+      renderer.render(S.fsScene, S.fsCam);
+      // THE POST HOOK (CLOUDS C2): the clouds composite onto the RESOLVED frame, not into the
+      // multisampled target - three resolves the whole 8x target at the end of every render()
+      // into it, and one more fullscreen draw there cost a second resolve (7 ms on a 3080 under
+      // ANGLE, measured with the GPU timer; the march itself is 0.3 ms)
+      if (GM && S.post) GM('post');
+      if (S.post) S.post(renderer, camera, S.rt);
+      // THE TAP (G1357): the flight recorder's frame catcher sees the frame's target once the post chain is done (a small
+      // copy into its own target, read back asynchronously - nothing here waits on it)
+      if (GM && S.tap) GM('frame tap');
+      if (S.tap) S.tap(renderer, camera, S.rt);
+      return true;
+    }
+@@EVENPRES end@@
