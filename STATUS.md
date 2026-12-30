@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T12:08:33Z (UTC)
+- updated: 2026-12-30T12:45:42Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: cand-3-WN (cand-3 7e43db8a235633d950ceeb3c7fdb45187ce8e61a PUSHED). savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE. BUSY: a DMGSCAR baseline on cand-2 (W9's own, ~9 min). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,13 +64,20 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- cand-3-WN (from * A0 REDS, by 12:45Z). A) cand-3 = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a PUSHED 11:49Z -> claude/ci/cand-3 (cand-2 32c9ee64fa + grassvals-3 7f5b5c1af2; merge-tree rc 0, tree ced80dbe90 = A0's, 4 files). B) PUSHED before any run on claude/ci-results-cand-3-WN: files.txt, readers.txt (72 gates), for-w1.txt (WORKER-1: 7 timed DRIVE-TRIP FLIGHTREC LOOKS PAVEMENT PREMISES PROGRAMS TOWNSLICE + 4 page IMPSHARE NOCONES SPLAT TREESHEETS), commands.txt. C) FLOOR DONE PASS 8 / FAIL 0 at 12:08Z (CHECK ok, BUILD 0; COMMITHYGIENE COVER GREENGRASS COVERBLOCKS FADES LAWN TREES IMPHOLD PASS; floor.txt). COVER row 24: 'ok   24 the plants' look is the user's (shine / glow per group = the panel's table), the trees' leaves without specular, the panel only behind its flag  (grass 0.05/1.05, bushes 0.17/0.54, trees 0/0.88, distant 0.21/1)'. The other 53 node gates RUNNING one by one (FRAMECOST, MATLIB, MEDIA open no browser here: node page / fake GL / git); hard stop 12:45Z, the rest left to the 15:00 count.
+- DMGSCAR alone on cand-2 32c9ee64fa (W9's own baseline for the cand-3 FAIL below; not a REDS job): is the FAIL new with grassvals-3? -> claude/ci-results-cand-3-WN, ci/cand-3-WN/dmgscar-cand-2/.
 
 ## Queue (in order)
 - tv3g-WN (from * A0 REDS, TV3 guard set, deadline 06:20Z, node) 2c5968bd40, fresh tree, bash ci/tv3g/run.sh N (the list is tv3g-WN.txt) -> claude/ci-results-tv3g-WN, a push after each line; starts when c30tv-W9n's last line (16, DERIVED) ends - nothing to resume after it. No line held (WATER: its ms printed only, its poll test moves pollT back 5 s to stage a gap; MIRROWN a fake clock; INTROSCENE, BOOT as on keyh).
 - savecyc-1 shard 4 of 6: on hold until REDS says so.
 
 ## Finished
+- cand-3-WN (from * A0 REDS) -> claude/ci-results-cand-3-WN (a77638d30, 'DONE PASS 11 / FAIL 1 (hard stop 12:45Z; NO VERDICT 1, NOT REACHED 48)').
+    A) cand-3 = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a -> claude/ci/cand-3 (cand-2 + grassvals-3; tree ced80dbe90, 4 files).
+    B) files.txt, readers.txt (72), for-w1.txt (7 timed + 4 page), commands.txt - pushed before any run.
+    C) FLOOR DONE PASS 8 / FAIL 0 (12:08Z; floor.txt; COVER row 24 ok). Then ATMO CLOUD COVERGROW PASS; DMGSCAR FAIL (2 of 111) - the rows, word for word (fail_rows.txt):
+        FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+        FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+    FRAMECOST CUT at the 12:45Z hard stop (NO VERDICT); 48 not reached (the 15:00 count).
 - cand-2-WN (from * A0 REDS) -> claude/ci-results-cand-2-WN (5c6c929c0).
     A) MERGES pushed 10:55Z, every merge-tree rc 0 (no conflict):
        cand-2   = 32c9ee64fa32e94939b58116d2e6f5ed0acae132 -> claude/ci/cand-2
