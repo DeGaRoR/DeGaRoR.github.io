@@ -1,6 +1,6 @@
-2026-12-30T15:50:48Z
-RUNNING: c30f-W5 since 13:25Z 30 Dec (THE BRUTUS-5 FULL COUNT; 17e8389824 on cand-4; ALONE; claude/ci-results-c30f-W5) - lines 1-15 done (build 0; TOWNSLICE run 1 FAIL, run 2 PASS; 12 more PASS incl. STANDYIELD, RWYTREES); line 16 GARAGEIDS running, then HELD for TAKEOFF (A0: moved from W6 line 8, timed) as an extra line in this same tree, then lines 17-27 (START=17) | then: IDLE (kept free) | DONE: vegdesk-1-WP 7f5c5f256 (PASS 1), cand-4-WP 15c15f6d4 (PASS 2), tsl-4 ad8de10eb, w8662p-WT 098a3a048, w8662-WT b2cb2ff87, w866-WT dadbdf800, c30tv-WW, c30tv-WTR, sgp-WT, tsl-3, w8622p-WT, sgl-1, tsl-2, tsl-1, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 c30f-W5 line 16 (here) / 2 TAKEOFF (extra line) / 3 c30f-W5 lines 17-27
+2026-12-30T16:10:52Z
+RUNNING: c30f-W5 since 13:25Z 30 Dec (THE BRUTUS-5 FULL COUNT; 17e8389824 on cand-4; ALONE; claude/ci-results-c30f-W5) - lines 1-16 done + the extra line TAKEOFF PASS 317.0 s (A0: moved from W6 line 8); line 17 DESTTO running since 16:09:45, then HELD for final-V-WG (ae4a7c9b3d, ancestor treelight-7 ok: COVERGROW alone with peak RSS and wall time -> claude/ci-results-final-V-WG), then lines 18-27 (START=18) | then: IDLE (kept free) | DONE: vegdesk-1-WP 7f5c5f256 (PASS 1), cand-4-WP 15c15f6d4 (PASS 2), tsl-4 ad8de10eb, w8662p-WT 098a3a048, w8662-WT b2cb2ff87, w866-WT dadbdf800, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 c30f-W5 line 17 (here) / 2 final-V-WG / 3 c30f-W5 lines 18-27
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
