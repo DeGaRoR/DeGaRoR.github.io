@@ -39,3 +39,5 @@ WORLDRENDER PASS       1 PASS;
 BOOT PASS       1 PASS;
 REDS W866 W T DONE 09:38:40: PASS 4 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
 WORKER-5: no gate killed or without a GATE line: no lone rerun
+
+== WORKER-5 09:39:07: TARRPACE's GATE line is 'GATE TARRPACE: FAIL (threw)' (line5.log): it threw before any row - 'TypeError: Cannot read properties of undefined (reading 'flush')' at run (tools/_tarrpace_check.js:48:163), from checks (:69:15) and (:80:17). TARR: 85/86 checks, its one FAIL row is above (6g). Line 1 (node --check on the 5 files) printed 'CHECK ok' with exit 0. The gates' own times: COMMITHYGIENE 5.4 s, TARRPACE 0.0 s, PACKINPUTS 0.0 s, TARR 1.1 s, WORLDRENDER and BOOT as in line8.log/line9.log. Run alone on the machine.
