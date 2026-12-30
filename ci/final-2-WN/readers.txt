@@ -1,0 +1,79 @@
+READERS of the files changed V160 19c27d9b65 -> final-2 da78e1c307 (flyDiy/src/viewer/atmo.js, clouds.js, render_world.js, rock_map.js, trees.js), on da78e1c307
+Rule (the narrow one, as for V160): a tools/_*_check.js that names one of the five as a path in a string ('trees.js', 'src/viewer/clouds.js', path.join(..., 'viewer', 'atmo.js')), or requires a tools helper that does. Gate id by text from run_gates.js. Routes listed apart: build.js (names every source), _page_node.js (runs dev.html's whole script list). The tools did not change V160 -> final-2 (the diff is sources only), so V160's hand reads of each gate stand.
+
+== A. readers (gate id, file, how)
+ASSETS	_asset_check.js	direct: atmo.js, clouds.js, render_world.js, rock_map.js
+ATMO	_atmo_check.js	direct: atmo.js, clouds.js, render_world.js, trees.js
+BOXCRAFT	_boxcraft_check.js	direct: render_world.js
+CITYHOST	_cityhost_check.js	direct: render_world.js
+CLOUD	_cloud_check.js	direct: atmo.js, clouds.js, render_world.js, trees.js
+CLOUDGHOST	_cloudghost_check.js	direct: clouds.js
+CLOUDSOFT	_cloudsoft_check.js	direct: clouds.js
+CONTACT	_contact_check.js	direct: render_world.js; via ground_drawn.js (render_world.js)
+COVER	_cover_check.js	direct: render_world.js, trees.js
+COVERBLOCKS	_coverblocks_check.js	direct: trees.js
+COVERGROW	_covergrow_check.js	direct: render_world.js, trees.js
+CUTFOLD	_cutfold_check.js	direct: atmo.js
+DMGSCAR	_dmg_scar_check.js	direct: trees.js
+FADES	_fades_check.js	direct: trees.js
+FARSLOTS	_farslots_check.js	direct: render_world.js
+FLIGHTREC	_flightrec_check.js	direct: render_world.js
+FMIST	_fmist_check.js	direct: atmo.js, clouds.js
+FRAMECOST	_framecost_check.js	direct: render_world.js
+GAMEPREM	_gameprem_check.js	direct: render_world.js
+GARAGEVIEW	_garageview_check.js	direct: render_world.js
+GFX	_gfx_check.js	direct: render_world.js
+GREENGRASS	_greengrass_check.js	direct: render_world.js, trees.js
+GROUNDBOX	_groundbox_check.js	direct: render_world.js
+HANGARVIEW	_hangarview_check.js	direct: clouds.js, render_world.js
+IMPHOLD	_imphold_check.js	direct: render_world.js
+KTX2	_ktx2_check.js	via ktx2_twins.js (trees.js)
+LAKEBED	_lakebed_check.js	direct: render_world.js
+LAWN	_lawn_check.js	direct: render_world.js, trees.js
+LIFE	_life_check.js	direct: render_world.js
+LIGHT	_light_check.js	direct: atmo.js, render_world.js, rock_map.js
+LOOKS	_looks_check.js	direct: render_world.js
+MATLIB	_matlib_check.js	direct: render_world.js, trees.js
+MEDIA	_media_check.js	direct: trees.js
+MIRROWN	_mirrown_check.js	direct: render_world.js
+(no gate id)	_mist_scope_check.js	direct: atmo.js
+MUDLADDER	_mudladder_check.js	direct: render_world.js
+NIGHTEXPOSURE	_nightexposure_check.js	direct: render_world.js
+NIGHTVISIBILITY	_nightvisibility_check.js	direct: render_world.js
+NOCONES	_nocones_check.js	direct: render_world.js
+PATCHBOUNDS	_patchbounds_check.js	direct: render_world.js
+PATCHFAR	_patchfar_check.js	direct: render_world.js
+PAVEMENT	_pavement_check.js	direct: render_world.js
+PREMISES	_premises_check.js	direct: render_world.js
+PROGRAMS	_program_check.js	direct: clouds.js, rock_map.js
+RAIN	_rain_check.js	direct: clouds.js
+ROADLOD	_roadlod_check.js	direct: render_world.js
+ROCKDARK	_rockdark_check.js	direct: render_world.js, rock_map.js, trees.js
+RWYKIT	_rwykit_check.js	direct: render_world.js
+RWYLIGHTS	_rwylights_check.js	direct: render_world.js
+SCENERYED	_scenery_ed_check.js	direct: render_world.js
+SHADOWSKY	_shadowsky_check.js	direct: atmo.js, clouds.js, render_world.js
+SHMOVE	_shmove_check.js	direct: render_world.js
+SITE	_site_check.js	direct: render_world.js
+SPLAT	_splat_check.js	direct: render_world.js
+STAND	_stand_check.js	direct: render_world.js
+SWAY	_sway_check.js	direct: render_world.js, trees.js
+TERRAINMATCH	_terrainmatch_check.js	direct: render_world.js; via ground_drawn.js (render_world.js)
+TREES	_tree_check.js	direct: trees.js
+TREEROOM	_treeroom_check.js	direct: render_world.js
+TREESHEETS	_treesheets_check.js	direct: render_world.js
+UILAYER	_ui_layer_check.js	direct: render_world.js
+WATER	_water_check.js	direct: render_world.js
+  (helpers naming a changed file (build.js, flight_core.js, _page_node.js left out): _rwykit_digest.js (render_world.js), ground_drawn.js (render_world.js), ktx2_twins.js (trees.js), lake_holes_still.js (render_world.js), make_probe.js (render_world.js), rwylights_shots.js (render_world.js), terrain_match.js (render_world.js), test_climate.js (atmo.js,clouds.js,render_world.js,trees.js), test_fog.js (atmo.js,render_world.js), test_world_render.js (render_world.js))
+
+== B. FOR OTHER WORKERS (not run here):
+  CHROME: ASSETS (asset_census.js > rollout_perf.js), CLOUDSOFT (page_rig.js), NOCONES (page_rig.js), TREESHEETS (page_rig.js)
+  TIMING: LOOKS (86: ms < 1500), SCENERYED (336-337 budgets; 621 tFast < 50 && tKeys < 500), PAVEMENT (452: ms < 2000), PREMISES (ms < 500; Date.now()-t0 < 8000), COVERGROW (166-169: real-ms planting budgets, slow: 2), COVERBLOCKS (278-281: the same)
+  PAGE-IN-NODE readers: FRAMECOST (_framecost_check.js, direct: render_world.js; the page's harness), TREEWALK (_treewalk_check.js: through _page_node.js openPage)
+  not a gate: _mist_scope_check.js (direct: atmo.js) has no run_gates id
+
+== C. the _page_node.js route (every page-in-node gate runs dev.html's scripts, the five among them) - listed, not run:
+APHONEST BOOTLIFT CABINFAR CABINFIRST CLOCKBAKE COMPSTEPS COVERBOOT CTXRESTORE DERIVED DMGCRASHUI DMGHEAL DMGOCCUPANT DMGPAGEW DMGUPLOAD (_dmg_wallpath_check.js) DRAGPAUSE EDITFASTEQ ENGHEADS,ENGHEADS-PAGE FETCHQUIET FLOATBITS FLOATCG FLYPOSE FLYTANK FRAMECOST GARAGEIDS GARAGERES GAUGECULL GDSLICE GLARESEAT HITBOX HOUSEWORKER HUDQUIET IDLELAYOUT INSTANT LINKFLEX NACLAG NOSELEG OPENORDER PARKED PATCHWORKER PAVEXACT PBLUR PHONEFX PHONETRIP POSEHIDDEN POSETOL RECDIVERGE ROCKMAP ROLLANIM ROOMMERGE ROUNDTRIP RWYTREES SEATCULL SHEDSHADOW SIMDIVERGE SIMWORKER-EDGES SIMWORKER-FLOAT SIMWORKER-PAGE SIMWORKER-PLACE SKIP-AMPHIB SKISEL STRIPINC STRIPWORKER TOWNSLICE TREEHIT TREEWALK WAKELOCK WALKSKIP WETFX-PAGE WS087 
+
+== D. run here, each alone (run_gates --no-build --jobs=1 --verbose --only=X), 51 gates, long ones last:
+COMMITHYGIENE ATMO BOXCRAFT CITYHOST CLOUDGHOST COVER CUTFOLD FADES FARSLOTS FLIGHTREC FMIST GAMEPREM GARAGEVIEW GFX GREENGRASS GROUNDBOX HANGARVIEW IMPHOLD KTX2 LAKEBED LAWN LIFE LIGHT MATLIB MEDIA MIRROWN MUDLADDER NIGHTEXPOSURE NIGHTVISIBILITY PATCHBOUNDS PATCHFAR PROGRAMS RAIN ROADLOD ROCKDARK RWYKIT RWYLIGHTS SHADOWSKY SHMOVE SITE SPLAT STAND SWAY TREES TREEROOM UILAYER WATER DMGSCAR TERRAINMATCH CLOUD CONTACT 

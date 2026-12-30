@@ -1,0 +1,6 @@
+ flyDiy/src/viewer/atmo.js         |  7 ++++---
+ flyDiy/src/viewer/clouds.js       |  2 +-
+ flyDiy/src/viewer/render_world.js | 14 +++++++++-----
+ flyDiy/src/viewer/rock_map.js     |  3 ++-
+ flyDiy/src/viewer/trees.js        | 19 ++++++++++++-------
+ 5 files changed, 28 insertions(+), 17 deletions(-)
