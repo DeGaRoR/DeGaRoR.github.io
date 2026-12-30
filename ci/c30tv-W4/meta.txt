@@ -1,0 +1,3 @@
+job c30tv-W4 (* A0 REDS, tonight catch-up count on TV2b, A0 30 Dec: list ci/c30tv/c30tv-W4.txt as committed, 51 gates (1 timing, alone) + DERIVED 7 planes, ~3.9 h); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-30T06:15:40Z
+claude/ci/c30tv = 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 (its parent d8d0841379 = the list header's ref)
+HEAD 9fa6d833023a72f389c3fa04ab2e92cd7e3bfe50 (fresh detached worktree); cmd from the repo root: bash ci/c30tv/run.sh 4 "$PWD/out-c30tv-4"; summary.txt + line*.log pushed to ci/c30tv-W4/out-c30tv-4/ whenever the summary changes; nothing built is pushed

@@ -1,1 +1,1 @@
-DROPPED 23:51:57Z by A0 REDS's change (the user's order via A0: a smooth Brutus-5 first): c30tv-W4 moved to another worker. It NEVER STARTED on WORKER-4 (it was waiting for evenpres-1): no line run, last line done 0.
+RUNNING c30tv-W4 (* A0 REDS) on WORKER-4 since 06:15Z, alone; its summary and line logs land in ci/c30tv-W4/out-c30tv-4/
