@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T19:03:40Z
+2026-12-30T19:03:55Z
 RUNNING: idle
-QUEUE PLACES: 1 evenpres3-WT RUNNING since 18:59Z (A0 REDS, claude/game-evenpres3 f9da9efe6e for Perf's pair, needed by 21:00Z: COMMITHYGIENE FLIGHTREC AA INTROSCENE UISMOKE alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-liftoff-9s-b DROPPED 19:50Z (A0 REDS: superseded by liftoff-13s; never started) (8ee9aac2f7)
 liftoff-13s-b DONE 20:39Z (A0 REDS, LIFTOFF shards 6-11 of 24): FAIL in all 6 (4/6/3/2/3/1 = 19 rows), build 0
 liftoff-13p DONE 20:50Z (A0 REDS): build 0, PLATEAU exit 0, GATE LIFTOFF (plateau): DONE (ab3c8d5021)
 drawcensus-1b DONE 20:51Z (A0 REDS): CHECK 0; tree1 and tree1-nomirror exit 1 (3959b95e17 still not on origin): NO CENSUS
@@ -56,3 +55,4 @@ treelight-4-WT STOPPED 16:05Z (A0 REDS's change: the grass row changes): attempt
 final-V-WT DONE 16:18Z (A0 REDS, ae4a7c9b3d): COVERBLOCKS PASS, 603 s, peak RSS 5988 MiB tree / 5948 MiB largest process (ebb64ad1b3)
 final-V160-WT DONE 16:44Z (A0 REDS, 19c27d9b65): COVERBLOCKS PASS, 486 s, peak RSS 4445 MiB tree / 4417 MiB largest (b27563afda)
 final-V160-WT2 DONE 16:51Z (A0 REDS, brutus5-final-1 19c27d9b65): LOOKS PASS 7.6 s, SCENERYED PASS 44.8 s, PREMISES PASS 72.4 s (238247e452)
+evenpres3-WT DONE 19:03Z (A0 REDS, claude/game-evenpres3 f9da9efe6e): checks 0, build 0, COMMITHYGIENE FLIGHTREC AA INTROSCENE UISMOKE all PASS (0cabcb80b1)
