@@ -1,0 +1,3 @@
+# JOB ep2t-W5 (trace): Perf b560a8b8c2 x Garage a6cfa027f6 - EVENPRES row 2 failing pictures frame by frame
+node --check tools/_evenpres_check.js; e=$?; echo "## check exit $e"; exit $e
+EVENPRES_TRACE=1 node tools/_evenpres_check.js; echo "## trace exit $?"
