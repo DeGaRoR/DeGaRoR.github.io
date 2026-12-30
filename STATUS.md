@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-30T02:11:39Z
+2026-12-30T02:11:45Z
 RUNNING: stepcost-4 (A0 REDS) since 02:11Z
-QUEUE PLACES: 1 stepcost-3 STOPPING (A0 REDS: withdrawn by its owner): finishing its running step SHOW A 60000 / 2 stepcost-4 (A0 REDS, smoothness, Pilot row 6b, d1774e4222, ~1.5-2 h, ALONE: it times things) right after; stopped at SHOW A 0 if first air says NEVER / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 stepcost-4 RUNNING since 02:11Z (A0 REDS, smoothness, Pilot row 6b, d1774e4222, ~1.5-2 h, ALONE: it times things); stopped at SHOW A 0 if first air says NEVER / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-fseed2 DONE 14:27Z (A0 REDS): DONE ALL PASS (COMMITHYGIENE, build, UPDATE, PLANETHUMB, CANDIDATES, WEARTAB) (2844c5cfdc)
 fseed2-rc DONE 14:31Z (A0 REDS, control on the RC tree): DONE ALL PASS, same 6 as fseed2 (a148cc98a9)
 stolprobe-1 DONE 14:33Z (A0 REDS, Pilot's STOL probe): build 0, both probes exit 0 (C172 rejected-takeoff at 9 s; STOL Cub liftoff 8 s) (3e89cf7fed)
 deform-perfrest-a DONE 14:47Z (A0 REDS, Deform): DONE; build 0, 4 gates PASS, probe PASS with 1 PERFS line (4f9ff4a0bd)
@@ -56,3 +55,4 @@ evenpres-2 DONE 23:59Z (A0 REDS, WS-847 row-2 fix): node --check 0; SELFTEST sti
 evenpres-3 DONE 00:11Z (A0 REDS, WS-847, cut into tv3def-W4): node --check 0; SELFTEST PASS (33 rows); gate + run_gates FAIL as expected (ac39ff4672)
 mirw2-W4 DONE 00:43Z (A0 REDS, cut into tv3def-W4): PASS 2 / FAIL 0 / NO VERDICT 0 (COMMITHYGIENE, MIRROWN) (13d012ad24)
 tv3def-W4 DONE 01:05Z (A0 REDS, TV3 defaults): PASS 18 / FAIL 0 / NO VERDICT 0, all 18 command lines exit 0 (a7f459043c)
+stepcost-3 STOPPED 02:12Z (A0 REDS: withdrawn by its owner): leg A build 0; SHOW A 20000 and A 60000 PILOTSTEP FAIL; leg B, tracks, run_gates not run (74dc9eb170)
