@@ -1,1 +1,4 @@
 treelight-6-WN HEAD ebbd68afd39bdd756fcd62246fdd96fef5f2d7b4 start 2026-12-30T16:01:50Z
+== line 1 start 16:01:53: node --check src/viewer/render_world.js && node --check tools/_cover_check.js && echo "CHECK ok render_world.js _cover_check.js"
+   line 1 exit 0 16:02:03 wall 10 s, peak RSS one process 22 MB, all processes 22 MB (ps every 10 s)
+CHECK ok render_world.js _cover_check.js
