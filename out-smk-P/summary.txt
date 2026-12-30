@@ -9,3 +9,11 @@ GATE FRAMECOST
 GATE FRAMECOST: PASS
 FRAMECOST PASS   308.3 s
 == line 4 start 05:03:32: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=SIMWORKER-PAGE
+   line 4 exit 0 05:23:23
+GATE SIMWORKER-PAGE: PASS
+SIMWORKER-PAGE PASS  1190.4 s
+== line 5 start 05:23:23: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=FLIGHTREC
+   line 5 exit 0 05:23:24
+GATE FLIGHTREC: PASS
+FLIGHTREC PASS     1.4 s
+== line 6 start 05:23:24: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=ASSETS
