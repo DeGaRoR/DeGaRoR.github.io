@@ -4,3 +4,5 @@ A node --check tools/_cloud_check.js exit 0
 A BUILD exit 0
 A COMMITHYGIENE  GATE COMMITHYGIENE: PASS  | exit 0, wall 4 s
 A CLOUD  GATE CLOUD: PASS  | exit 0, wall 1021 s
+A the row: 126:  ok   ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows
+A rows: 260 ok/PASS lines, 0 FAIL lines; the gate's own count line: 260 checks, 0 failed 
