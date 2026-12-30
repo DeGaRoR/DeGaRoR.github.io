@@ -410,6 +410,7 @@ if (want('14')) {
   // (14c, -4: the room MOVES the planting to pictures with room, it removes none - with the grass and the lawn floored the cover catches up
   //  inside the take-off and the totals are the same; what it saves is the peak in a picture with no room (the legs' on-time read), so the
   //  row holds that it waited only with the switch and planted NO MORE in all than without - never extra work)
+  // A0 30 Dec: 14c holds no added work; the saving is the legs' read
   ok(ON.held > 0 && OFF.held === 0 && sum(ON.plant) <= sum(OFF.plant) * 1.001, '14c with it the rings waited on pictures with no room (and only with it), and planted no more in all on the take-off than without (the work moved, none added)', 'pictures cut ' + ON.held + ' (without ' + OFF.held + '); planting a picture ' + sum(OFF.plant).toFixed(3) + ' -> ' + sum(ON.plant).toFixed(3) + ' look-ms (' + NAMES.map((n, k) => n + ' ' + OFF.plant[k].toFixed(3) + ' -> ' + ON.plant[k].toFixed(3)).join(', ') + ')');
   // the real clock, by speed band (no verdict): which ring grows where, and what the room leaves
   const R0 = takeoff(false, null), R1 = takeoff(true, null);
