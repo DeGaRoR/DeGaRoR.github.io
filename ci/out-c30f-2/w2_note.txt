@@ -1,1 +1,2 @@
 -- WORKER-2: pass from line 1 stopped at 'line 8' (it started after 3800 s of the pass); it reruns whole from its start next pass
+-- WORKER-2: pass from line 8 stopped at 'line 14' (it started after 3800 s of the pass); it reruns whole from its start next pass
