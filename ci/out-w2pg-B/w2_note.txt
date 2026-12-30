@@ -9,3 +9,4 @@
    page_rig's 150 s per-call limit (console: nothing else printed at the hang; no page error lines). So the stall follows ig3b's tree, not this box.
    LAZY (w8622): its first "no headless shell" was my runner's env -i dropping PLAYWRIGHT_BROWSERS_PATH; the rerun with it kept found Chromium and
    gave a real verdict, FAIL (1) on one route_draw row - see ci/out-w8622-T-lazy on claude/ci-results-w8622-WT.
+   CORRECTION: IMPSHARE's page here was still on "patch ground: its fields" at 32 s too, then got through (TREESHEETS: through it by 32 s). So that step's length varies on this box; ig3b's two runs stayed on it past 150 s. That points at ig3b's tree, but it is not proof: a GPU-box run of ig3b settles it.
