@@ -22,3 +22,20 @@ SHEETWORKER PASS    20.9 s
 GATE DMGSCUFF: PASS
 DMGSCUFF  PASS    52.6 s
 == line 7 start 13:48:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WINCH
+   line 7 exit 0 13:51:33
+GATE WINCH: PASS
+WINCH     PASS   178.0 s
+== line 8 start 13:51:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLIMATE
+   line 8 exit 0 13:51:55
+GATE CLIMATE: PASS
+CLIMATE   PASS    21.5 s
+== line 9 start 13:51:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LOOKS
+   line 9 exit 0 13:52:02
+GATE LOOKS
+GATE LOOKS: PASS
+LOOKS     PASS     6.5 s
+== line 10 start 13:52:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DUST
+   line 10 exit 0 13:52:06
+GATE DUST: PASS
+DUST      PASS     4.4 s
+== line 11 start 13:52:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DRIVE-TRIP
