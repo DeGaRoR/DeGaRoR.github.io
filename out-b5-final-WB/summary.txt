@@ -9,3 +9,4 @@ DERIVED | exit 1 | 14956 s | GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED:
 DERIVED   FAIL  1800.1 s  [18 shards]
 BATTERY: FAIL — never deliver red.
   tree after: ?? out-b5-final-WB/
+end 2026-12-30T21:07:26Z
