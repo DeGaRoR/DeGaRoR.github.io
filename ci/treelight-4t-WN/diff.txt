@@ -1,0 +1,15 @@
+diff --git a/flyDiy/tools/_cover_check.js b/flyDiy/tools/_cover_check.js
+index e454955f6e..28bba09a24 100644
+--- a/flyDiy/tools/_cover_check.js
++++ b/flyDiy/tools/_cover_check.js
+@@ -338,7 +338,9 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
+     ok(JSON.stringify(C) === JSON.stringify(A), '8o GRASS-TRIO: back at 1, today\'s planting to the tuft', A.length + ' / ' + C.length);
+     const gs = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), gm = /k: 'fieldSparse'[^\n]*? def: ([0-9.]+),/.exec(gs), md = gm ? +gm[1] : NaN, mc = +(/k: 'fieldClumps'[^\n]*? def: (\d+),/.exec(gs) || [])[1], DN = M.ctx.COVER_RING.DENSITY, KN = M.ctx.COVER_RING.KINDS;
+     // (VEG-FAR: a sparse field was never thinned again far off; on the full rung it is, by half - the user judged the two together, 20 Dec)
+-    const bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = KN(r, { wide: 0.35, sparse: md }).field, G1 = KN(r, { wide: 0.35, sparse: 1 }).field, D = DN[r].field, G7 = KN(r, { wide: 0.35, sparse: md, clumps: 7 }).field, G3 = KN(r, { wide: 0.35, sparse: md, clumps: mc }).field; return F.sparse !== md || F.clumps !== 3 || G3.clumps !== 3 || G7.clumps !== 7 || F.wideK !== (r === 'full' ? 0.5 : 1) || G1.sparse !== 1 || G1.wideK !== 0.35 || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
++    // (the full rung's wide tufts at 1, as every other rung's: the user's GRASS-PANEL row of 30 Dec 14:54, wideSparse 0.5 -> 1 - their own
++    // panel's number; was 0.5 there. Everything else here is checked as before: the menu default 0.1, three clumps, seven a pick, lean)
++    const bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = KN(r, { wide: 0.35, sparse: md }).field, G1 = KN(r, { wide: 0.35, sparse: 1 }).field, D = DN[r].field, G7 = KN(r, { wide: 0.35, sparse: md, clumps: 7 }).field, G3 = KN(r, { wide: 0.35, sparse: md, clumps: mc }).field; return F.sparse !== md || F.clumps !== 3 || G3.clumps !== 3 || G7.clumps !== 7 || F.wideK !== 1 || G1.sparse !== 1 || G1.wideK !== 0.35 || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
+     const WT = M.ctx.COVER_RING.wideTufts(M.THREE, [104, 103, 100, 110]); let sk = 0, sLo = 1e9, sHi = 0, up = 0, inStrip = 0, nT = 0;
+     for (const t of WT) { const g = t.geo, P = g.attributes.position, U = g.attributes.uv, N = g.attributes.normal, ix = g.index.array, v = (A, i, n) => Array.from({ length: n }, (_, q) => A.array[i * n + q]);
+       for (let i = 0; i < P.count; i += 12) { const du = Math.abs(U.array[(i + 3) * 2] - U.array[i * 2]) * 2048, dv = (U.array[(i + 8) * 2 + 1] - U.array[i * 2 + 1]) * 1024, p0 = v(P, i, 3), p3 = v(P, i + 3, 3), p4 = v(P, i + 4, 3), p8 = v(P, i + 8, 3), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
