@@ -1,0 +1,18 @@
+=== FLOATCG ===
+STILL - the PC-6 on Wiplines, six plain builds
+    1: 0.8726044344156869 (one-step (moving 1.57e-2 m)) | 2: 0.8697810231185263 (one-step (moving 2.82e-3 m)) | 3: 0.8691623345819046 (fixpoint g 0.1797) | 4: 0.8691623345819046 (settled) | 5: 0.8691623345819046 (not published again) | 6: 0.8691623345819046 (not published again)
+  ok    the station is identical to the bit from the third build on (x 0.8691623345819046, y -1.7518621957212164)
+RELOAD - saved and opened again
+  ok    the save writes the station that stands (0.8691623345819046 against 0.8691623345819046)
+    1: 0.8691623345819046 (held) | 2: 0.8691623345819046 (held) | 3: 0.8691623345819046 (held)
+  ok    opened again it stands where it stood, three builds
+HELD - a saved floatplane with its own station
+    1: 0.9909368913883547 (held) | 2: 0.9909368913883547 (held) | 3: 0.9909368913883547 (held)
+  ok    the PA-18 on floats keeps its file's station 0.9909368913883547, three builds
+GATE FLOATCG: PASS
+
+──────── summary ────────
+FLOATCG   PASS   929.7 s
+total            929.7 s
+
+BATTERY: PASS
