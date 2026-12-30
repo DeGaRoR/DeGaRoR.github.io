@@ -1,0 +1,7 @@
+id: keyh-W9 (from * A0 REDS)
+ref: 3aac382f044a5971d70774cd1ab73599e9aff849 (claude/ci/keyh-W9), fresh detached worktree, HEAD 3aac382f044a5971d70774cd1ab73599e9aff849
+start UTC: 2026-12-30T01:02:03Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/keyh/run.sh "$PWD/out-keyh-9" 
+out: ci/keyh-W9-out/ = out-keyh-9/ copied after every step; ci/keyh-W9/summary.txt = its summary.txt
