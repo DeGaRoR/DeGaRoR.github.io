@@ -1,0 +1,6 @@
+# JOB c30tv-W9x (W9, NODE ONLY): the 32 node gates of c30tv-W9n's held lines 13-15, less AUDIOENG ROLLANIM HYDRO (timed -> c30tv-WT2); ref=d8d0841379; one command a line from flyDiy/
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PREMCOOK,STORESPOT,PHONETRIP,MUDFLY,BEAMSIMD,WXMENU,POD,SNAPSAME,SOFTGROUND,DMGPOD,FOLDWRITTEN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,HULL,NAMES,HOUSE,LIVERY,FLOATS,LIVERYFRAME,SPAWNSEAT,LAKEBED,STRESS,MISSIONS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHT,RWYLIGHTS,TREE,GROUNDQUERY,ENGUNITS-SELFTEST,OBSTFRAME,CARDNAME,FLEET,MISSIONLIVE,CARDESC
