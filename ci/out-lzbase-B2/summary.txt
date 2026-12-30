@@ -1,0 +1,8 @@
+lzbase-B2 HEAD 0c5865650acb573424219d23d0b17502cac6c90e start 2026-12-30T11:05:10Z
+BUILD exit 0
+DEBUG345 count 1
+ 9 files changed, 4695 insertions(+), 1943 deletions(-)
+LAZY run_gates exit 1
+GATE LAZY: FAIL (1)
+  DEBUG345 rhit2 [{"url":"http://127.0.0.1:42847/flyDiy/route_draw.551be74d.js","sw":false},{"url":"http://127.0.0.1:42847/flyDiy/route_draw.551be74d.js","sw":true}] dem {"loaded":true,"ran":"route_draw.551be74d.js"}
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it

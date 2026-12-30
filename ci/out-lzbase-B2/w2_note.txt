@@ -1,0 +1,1 @@
+-- WORKER-2: A0's step 4. Fresh tree at 0c5865650acb573424219d23d0b17502cac6c90e, fresh build, then A0's sed adding ONE console.log (DEBUG345) after line 344 of tools/_lazy_check.js in this tree only (debug.diff), never committed; LAZY run from flyDiy/ as the list lines (env -i PATH HOME PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers)
