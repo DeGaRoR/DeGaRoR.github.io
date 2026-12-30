@@ -1,0 +1,8 @@
+HELD (needs a REDS choice) 2026-12-30T03:41:04Z at [CLOUD] WORKER-9 - fr-1 (ref claude/ci/fr-1 = 35406fac42112c1c35028633bb92d3dde837d99c) is NOT STARTED; nothing run.
+Why: GATE FLIGHTREC judges a wall-clock time, on both trees (b560a8b8c2 = this commit's tree, and TV2b d8d0841379), check 6 of tools/_flightrec_check.js:
+    let t = performance.now(); ... 100 000 frames ... const own = (rec - ctl) * 1000;
+    verdict(own < 20, '6 the recorder's own time: N us a frame over 100000 frames ... (budget 200 us, asserted < 20 us in node)')
+Every step of ci/fr/run.sh runs that gate (FLIGHTREC plain, then run_gates --only=FLIGHTREC, on each tree), so no line can be held apart: the job is held whole.
+The user's standing rule for this worker is NODE ONLY - no timing gates (any wall-clock limit); a peer message cannot lift it, only the user can.
+REDS' choices: (a) a box that may run timing gates; (b) a committed way to run FLIGHTREC without check 6 (W9 runs it at once); (c) ask the user to lift the rule for W9.
+Nothing else is waiting on W9: tv3g-WN is DONE (REDS TV3G W N DONE 03:40:24: PASS 5 / FAIL 0 / NO VERDICT 0, claude/ci-results-tv3g-WN), and c30tv-W9n is DONE (03:39:43Z), so there is nothing to resume.
