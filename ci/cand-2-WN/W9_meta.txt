@@ -1,0 +1,6 @@
+id: cand-2-WN B (from * A0 REDS)
+ref: cand-2 = 32c9ee64fa32e94939b58116d2e6f5ed0acae132 (claude/ci/cand-2), fresh detached worktree, HEAD 32c9ee64fa32e94939b58116d2e6f5ed0acae132, tree not edited
+start UTC: 2026-12-30T10:56:29Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, alone
+commands: ci/cand-2-WN/commands.txt (this branch), each line from flyDiy/
