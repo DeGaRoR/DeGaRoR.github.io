@@ -54,6 +54,7 @@ const GATES = [
   { id: 'INTROSCENE', file: '_introscene_check.js', tier: 'core' },
   { id: 'INTROSTATE', file: '_introstate_check.js', tier: 'core' },
   { id: 'PACKINPUTS', file: '_packinputs_check.js', tier: 'core' },
+  { id: 'TARRPACE', file: '_tarrpace_check.js', tier: 'core' },   // Game 30 Dec, WS-866: the town pack's page draws one a frame while the flight is seen (live control: today's all-at-once fails)
   { id: 'HULLWARM', file: '_hullwarm_check.js', tier: 'core' },
   { id: 'COOKWAIT', file: '_cookwait_check.js', tier: 'core' },   // CDP deadlines are cancelled after settled cook requests
   { id: 'FLIGHTEVIDENCE', file: '_flightevidence_check.js', tier: 'core' },
@@ -756,6 +757,10 @@ const GATES = [
   // task - the overlay's records, the world's aerodromes and every family built from them, byte for byte; the standing
   // premises in force until the swap. Two page processes in node, ~4 min.
   { id: 'COMPSTEPS', file: '_compsteps_check.js', tier: 'core', wall: 300 },
+  // GATE TOWNSLICE (WS-857, SMOOTH-BRUTUS-5 row 6, 30 Dec): the town's late part (G2063) cut finer in flight (the slice's clock
+  // asked inside a road's ribbon, a chunk's rows, a level's chunks) is the town's late part - every family byte for byte - and
+  // its longest road and patch steps are half today's or less (?townslice=0). Two page processes in node, ~5 min.
+  { id: 'TOWNSLICE', file: '_townslice_check.js', tier: 'core', wall: 600 },
   // PERF-LEAD (23 Nov): ?boot=garagefirst - the page without it boots as before; the background run's own logic on fakes
   { id: 'GARAGEFIRST', file: '_garagefirst_check.js', tier: 'core' },
   { id: 'XRAYLATE', file: '_xraylate_check.js', argv: ['--selftest'], tier: 'full', timeout: 3600_000, weight: 2, wall: 1500 },   // WS-774 c (the user 28 Dec via A0: "chopping off the 100 seconds"): potato and laptop link the see-through twins at the switch's first use, under a note, the garage live
@@ -1467,6 +1472,7 @@ const GATES = [
   // C172's legs and fairings hold mud, the wing tops, windscreen, cowl and fuselage tops none, a leg's lee under a third of its
   // front; rain and water wash it; seeded (~12 s; --selftest, --show)
   { id: 'DEPOSITCOST', file: '_depositcost_check.js', tier: 'core', wall: 10 },   // PERF-LEAD 10 Dec: the mud and dust blurred only where there can be any (22 ms every 0.25 s of a roll) - the old function's numbers to the bit
+  { id: 'GDSLICE', file: '_gdslice_check.js', tier: 'core', weight: 2, wall: 900, timeout: 3600_000 },   // Game 30 Dec, WS-859: the dirt grid made in slices (0.5-4 ms a picture, PACE's room), the same bytes as the one-shot; RUNS three starts on the node page (home, w14, the ?gdslice=0 negative) + six breaks in every run
   { id: 'TREEROOM', file: '_treeroom_check.js', tier: 'core', wall: 5 },   // WS-836 Perf Lead 29 Dec: the forest fill's 'room' mode (?treepace=room) takes the room left in the picture - at least 1 ms, at most 4 moving, never more for a slower picture; the flat 4 ms stays the default
   { id: 'SHMOVE', file: '_shmove_check.js', tier: 'core', wall: 5 },   // WS-384 Perf Lead 29 Dec: ?shmove=1 redraws the big sun map when the aeroplane moved 6 m, the sun turned, a near animal moved or 30 frames passed - never more often than today; off = today's count
   { id: 'MIRROWN', file: '_mirrown_check.js', tier: 'core', wall: 20 },   // PERF-LEAD 10 Dec: the water's mirror captured only for the water that can read it (?mirown=1, off)

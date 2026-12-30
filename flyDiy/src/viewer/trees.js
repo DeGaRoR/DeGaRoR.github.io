@@ -103,6 +103,41 @@
   // is THE TREES (tree + dead) as every caller before the biomes expects; treeList(kind) one
   // kind; treeList('all') everything with geometry.
   const isTree = c => !c.kind || c.kind === 'tree' || c.kind === 'dead';
+  // WS-878 THE WHITE TRUNKS (the user 30 Dec 15:34: "we have a lot of white trunks still, the straight ones"): tools/tree_prep.py stick_for
+  // makes the far rungs' stand-in stem (a 7-sided open cylinder, 16 vertices, 14 triangles) with u = i/7, v 0..1 - the WHOLE bark picture
+  // round it, its pale patches (cut ends, the light twigs' corner) included, where the real trunk reads only its own patch. At load, a part
+  // of that exact shape on a far rung is put on the UV box of the specimen's own largest part in the same material (L0's record: uvMin,
+  // uvScl): the same texels as the trunk it stands for. No pack change, no hand number; a box of the whole picture changes nothing; the
+  // sheets bake from these rungs, so the far cards' trunks follow. ?treelight=old = as before
+  const stickBark = (d, p, sub) => {
+    if (!d || d.pos.length !== 48 || d.idx.length !== 42 || !p.uvMin || !p.uvScl || p.uvMin[0] !== 0 || p.uvMin[1] !== 0 || p.uvScl[0] !== 1 || p.uvScl[1] !== 1) return false;
+    const L0 = sub && sub.rungs && sub.rungs[0]; let src = null;
+    for (const q of (L0 && L0.parts) || []) if (q !== p && q.mat === p.mat && q.uvMin && q.uvScl && (!src || (q.len || 0) > (src.len || 0))) src = q;
+    if (!src) return false;
+    const [u0, v0] = src.uvMin, [us, vs] = src.uvScl; if (u0 === 0 && v0 === 0 && us === 1 && vs === 1) return false;
+    for (let i = 0; i < d.uv.length; i += 2) { d.uv[i] = u0 + d.uv[i] * us; d.uv[i + 1] = v0 + d.uv[i + 1] * vs; }
+    return true;
+  };
+  // WS-878 THE INSIDE-OUT STICK (the user 30 Dec 16:5x: "It's lod1 and lod2 screwing up, between the full tree and its impostor"): stick_for
+  // winds every triangle of the generated stem INWARD (idx a,c,d / a,d,b round i/7 - measured on the pack: 14 of 14 against their own
+  // normals on every species' L1, the L0 trunks all agree). The bark is FrontSide, so the eye saw the stem's FAR wall from inside, its
+  // normals pointing away: lit from behind - pale against a low sun, dark with the sun at the back - on L1 / L2 / the stands, and on the
+  // cards' trunks, whose normal sheet bakes from the last rung. A small part (the stick: 14 triangles) whose triangles mostly face against
+  // their normals is turned the right way out: computed, every species, a part already right is left alone. ?treelight=old = as before
+  const stickWind = d => {
+    const I = d && d.idx, P = d && d.pos, N = d && d.nrm; if (!I || I.length > 192) return false;
+    let s = 0;
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
+      const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+      const fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx;
+      s += Math.sign(fx * (N[a] + N[b] + N[c]) + fy * (N[a + 1] + N[b + 1] + N[c + 1]) + fz * (N[a + 2] + N[b + 2] + N[c + 2]));
+    }
+    if (s >= 0) return false;
+    for (let t = 0; t < I.length; t += 3) { const k = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = k; }
+    return true;
+  };
+  const treeTop = c => { let n = 0, t = 0; for (const s of c.subjects || []) { const h = s.bb ? s.bb[4] : (s.h || 0); if (h > 0) { n++; t += h; } } return n ? t / n : 0; };   // (TREELIGHT: 0 = no foot)
   function treeList(kind) {
     if (!PACK) return [];
     const out = [];
@@ -643,6 +678,24 @@
   // uniform, the same programs (cache keys 'fade' / 'fade-leaf' / 'fade-rockcut'), no texture, no buffer: position.y is there.
   const U_ROOT_OFF = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4(0, 0.4, 1, 0) : { x: 0, y: 0.4, z: 1, w: 0 } };
   const ROOT_FS = 'diffuseColor.rgb *= min(vRoot, 1.0);';
+  // TREELIGHT (the user 30 Dec 15:16: "simply apply a dark gradient to the trees like we do with the grass, and this would emulate mutual
+  // shadow quite reasonably"): THE TREES' FOOT on the 3D rungs, the far cards' own law (render_world uIRoot): the albedo x (1 - x (1 -
+  // smoothstep(0, y, h))), h the point's height over its collection's mean top (the model's own units, before the instance's scale - a
+  // tree material is its collection's, trees.js treeBuild). ONE pair for both: render_world's uIRoot IS this object, so TREE_LOD.imp({ root,
+  // rootH }) moves the cards and the 3D trees at once. A material with no top (uTTop 0: every plant but the trees; ?treelight=old: the
+  // trees too) takes 1.0 exactly - today's picture to the bit. One varying, the same programs
+  let TREELIGHT_OLD = false; try { TREELIGHT_OLD = /[?&]treelight=old(?:&|$)/.test(location.search || ''); } catch (e) {}
+  // TREELIGHT-3 (the user 30 Dec 15:28 "84 and 100%"; 15:31 "the bottom of the gradient should be set too, or the middle point. In the forest,
+  // trees are shaded high up. Could we have random variation per tree, just a little?"): FOUR values, x how dark, y0 dark up to here, y1 full
+  // light from here, w the variation - each tree shifts y0 and y1 by +-w and x by +-w/2, from a hash of ITS FOOT in the world (treeSwayPh, the
+  // sway's own: the card and its 3D tree read the same foot, so nothing jumps). factor = 1 - x' (1 - smoothstep(y0', y1', h)). ?treelight=old:
+  // the cards' law of before (0.6, 0 .. 0.75, no variation) and no 3D foot. treeRootK: the 3D side's share of x (1 = the cards')
+  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? (TREELIGHT_OLD ? new THREE.Vector4(0.6, 0, 0.75, 0) : new THREE.Vector4(0.84, 0, 1.0, 0.08)) : { x: 0.84, y: 0, z: 1.0, w: 0.08 } }, U_TTOP_OFF = { value: 0 }, U_TROOTK = { value: 1 };
+  const TROOT_RND = rnd => '(vec2(treeSwayPh(' + rnd + ' + vec2(37.0, 11.0)), treeSwayPh(' + rnd + ' + vec2(-53.0, 71.0))) * 0.15915494)';   // (two numbers 0..1 from a foot; the cards' too, render_world)
+  const TROOT_LAW = (U, h, r, k) => '{ vec2 _tr = ' + r + ' * 2.0 - 1.0; float _tx = clamp(' + U + '.x' + k + ' + 0.5 * ' + U + '.w * _tr.y, 0.0, 1.0), _t0 = ' + U + '.y + ' + U + '.w * _tr.x;\n'
+    + '  diffuseColor.rgb *= 1.0 - _tx * (1.0 - smoothstep(_t0, max(' + U + '.z + ' + U + '.w * _tr.x, _t0 + 1e-3), ' + h + ')); }';   // (a material with no top: h 1e4, the factor 1.0 exactly)
+  const TROOT_VS = 'vTH = uTTop > 0.0 ? position.y / uTTop : 1e4;\n{ mat4 _trM = modelMatrix;\n#ifdef USE_INSTANCING\n  _trM = _trM * instanceMatrix;\n#elif defined( USE_BATCHING )\n  _trM = _trM * batchingMatrix;\n#endif\n  vTR = ' + TROOT_RND('_trM[3].xz') + '; }';
+  const TROOT_FS = 'if (uBakeAlb < 0.5) ' + TROOT_LAW('uTRoot', 'vTH', 'vTR', ' * uTRootK');   // (never in the sheets' bake: the card takes its own uIRoot - A0's catch, treelight-2)
   // WS-064 THE ROOT'S FLOOR (the user 30 Nov ~11:05: "If it's too dark, then don't darken it anymore ... it could very well be the dead
   // grass ... or maybe a very dark green grass already. But really there's a point it shouldn't cross, and I think that should be the key.
   // Pay attention not to implement something heavy"): after the tuft's own colour (color_fragment), the root may darken a fragment's
@@ -656,13 +709,25 @@
   // where it is. Only a material with userData.uGH compiles it (the field's two), a program of its own ('-gh')
   const GRASS_HOLD_FS = '{ float _gl = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); vec3 _gt = mix(vec3(0.60, 1.0, 0.24), vec3(1.12, 1.0, 0.28), uGH.y); _gt *= _gl / dot(_gt, vec3(0.2126, 0.7152, 0.0722));\n' +
     '  float _gn = smoothstep(0.65, 1.0, max(diffuseColor.r, diffuseColor.b) / max(diffuseColor.g, 1e-4)); diffuseColor.rgb = mix(diffuseColor.rgb, _gt, uGH.x * mix(0.35, 1.0, _gn)); }';
+  // WS-798 THE FOOT (the user 28 Dec: "The grass now seems a lot darker than the ground it stands on, especially during the day ... That should
+  // somehow fade into the ground"): the field's grass (the materials with uGH) takes, at its root, uGFoot.x of the ground's own colour and light,
+  // fading linearly to nothing at uGFoot.y of the tuft's top (uRoot.z). Its colour: the dark root (VEG-ROOT) and the hold toward green / yellow
+  // (VEG-LOOK) are undone by that share - the tuft's albedo there is the texel x the ground's colour, the field's own match (cover_ring tintMean);
+  // its light: the normal goes that share toward up, as the ground's. Above y, and everywhere at x 0 (the default), the picture is today's to
+  // the byte (mix(a, b, 0) = a; x 1 = x). One varying, no texture, no pass. Live: TREE_LEAF.grassFoot (the plant desk's two foot dials)
+  const FOOT_VS = 'vFoot = clamp(1.0 - position.y / max(uRoot.z * uGFoot.y, 1e-4), 0.0, 1.0) * uGFoot.x;';
+  const FOOT_ROOT_FS = 'diffuseColor.rgb *= mix(min(vRoot, 1.0), 1.0, vFoot);';
+  // the hold kept as it ships (GATE COVER 21b/21c read its own text), the foot taken back around it: mix(mix(c, t, k), c, f) = c + (t - c) k (1 - f),
+  // the hold's share times 1 - the foot's, and f 0 returns the hold's own bytes (grassfoot-1 COVER 21b red, W6 28 Dec: the hold's text had been rewritten)
+  const FOOT_HOLD_FS = '{ vec3 _preH = diffuseColor.rgb;\n' + GRASS_HOLD_FS + '\n  diffuseColor.rgb = mix(diffuseColor.rgb, _preH, vFoot); }';
+  const FOOT_LIGHT_FS = 'if (vFoot > 0.0) { normal = normalize(mix(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), vFoot)); nonPerturbedNormal = normal; }';
   const fadeInject = (sh, set, mat) => {
     const F = set || FADE_GLOBAL;
     sh.uniforms.uRoot = (mat && mat.userData.uRoot) || U_ROOT_OFF;
     sh.uniforms.uRootFloor = (mat && mat.userData.uRootFloor) || U_ROOT_FLOOR;
-    const gh = mat && mat.userData.uGH; if (gh) sh.uniforms.uGH = gh;
-    { let fs = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + ROOT_FS).replace('#include <color_fragment>', '#include <color_fragment>\n' + (gh ? GRASS_HOLD_FS + '\n' : '') + ROOT_FLOOR_FS);
-      if (gh) fs = declOnce(fs, 'uniform vec2 uGH;');
+    const gh = mat && mat.userData.uGH; if (gh) { sh.uniforms.uGH = gh; sh.uniforms.uGFoot = U_GFOOT; }
+    { let fs = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + (gh ? FOOT_ROOT_FS : ROOT_FS)).replace('#include <color_fragment>', '#include <color_fragment>\n' + (gh ? FOOT_HOLD_FS + '\n' : '') + ROOT_FLOOR_FS);
+      if (gh) { fs = fs.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + FOOT_LIGHT_FS); fs = declOnce(fs, 'uniform vec2 uGH;'); fs = declOnce(fs, 'uniform vec4 uGFoot; varying float vFoot;'); }
       fs = declOnce(fs, 'uniform float uRootFloor;');
       sh.fragmentShader = declOnce(fs, 'varying float vRoot;'); }
     sh.uniforms.uFadeNear = F.near; sh.uniforms.uFadeReach = F.reach; sh.uniforms.uFadeTaper = F.taper; sh.uniforms.uFadeAgl = F.agl;
@@ -680,6 +745,7 @@
     vs = swayOnce(vs);
     vs = declOnce(vs, SWAY_DECL);
     vs = declOnce(vs, 'uniform vec4 uRoot; varying float vRoot;');
+    if (gh) { vs = vs.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + FOOT_VS); vs = declOnce(vs, 'uniform vec4 uGFoot; varying float vFoot;'); }   // (WS-798 the foot)
     vs = declOnce(vs, 'uniform float uFadeNear, uFadeReach, uFadeTaper, uFadeAgl, uUp, uFadeBand, uFadeNow, uFadeGrow, uFadeSize, uFadeHRef, uFadeSizeMax;');
     vs = declOnce(vs, 'uniform vec3 uFadeWide;');
     vs = declOnce(vs, '#ifdef USE_INSTANCING\nattribute float aBorn;\n#endif');
@@ -740,7 +806,7 @@
   // into it; 1.8 x from the side), alike in the cabin and outside. ONE DIAL, the share of the ground's light a cover plant takes: its lit normal
   // goes that share toward the ground's (up), its wrap and its glow keep (1 - share) of theirs. 0.95: within 12 % of its ground at every sun
   // (8 deg into the sun 1.12, 20 deg 1.05, past 45 deg 1.01), a 5 % glow kept. 0 = before. The trees, the bushes and the cards keep theirs
-  const U_GGROUND = { value: 0 };   // (PLANT-DESK 26 Dec: the user's tuned look keeps the grass's own normals - 0; the dial stays)
+  const U_GGROUND = { value: 0.59 };   // (PLANT-DESK 26 Dec: 0, the grass's own normals; GRASSVALS 30 Dec: the user's 0.59 - the plant desk's copy of 11:39)
   const U_WRAP_COVER = { get value() { return U_WRAP.value * (U_GWRAPK.value >= 0 ? U_GWRAPK.value : 1 - U_GGROUND.value); } }, U_SSS_COVER = { get value() { return U_SSS.value * (U_GSSSK.value >= 0 ? U_GSSSK.value : U_GWRAPK.value >= 0 ? U_GWRAPK.value : 1 - U_GGROUND.value); } };
   const U_GZERO = { value: 0 };
   // GRASS-SPEC (the user 26 Dec, on the grass sheet: "still not happy ... this enormous brightening in all scenarios when the sun is right in front ... like we
@@ -755,7 +821,7 @@
   // PLANT-SPEC (the user 26 Dec, on the grass run: "we need similar tests for the bushes and the trees too"): the same three dials for the bushes'
   // and the 3D trees' LEAF parts - spec (direct + environment), wrapK (x their wrap and sun-through-leaf), back (the low-sun shade); a trunk keeps its
   // own (isLeaf false: U_ONE / U_GZERO). 1 / 1 / 0 = as before. TREE_LEAF.plant.shrub / .tree
-  const PLANT = { shrub: { spec: { value: 0.17 }, wrapK: { value: 1.24 }, sssK: { value: 0.69 }, back: { value: 0 } }, tree: { spec: { value: 0 }, wrapK: { value: 1 }, sssK: { value: 0.88 }, back: { value: 0 } } };   // (sssK < 0: follows wrapK)
+  const PLANT = { shrub: { spec: { value: 0.17 }, wrapK: { value: 1.22 }, sssK: { value: 0.54 }, back: { value: 0 } }, tree: { spec: { value: 0 }, wrapK: { value: 1 }, sssK: { value: 0.88 }, back: { value: 0 } } };   // (sssK < 0: follows wrapK)
   // PLANT-DESK tone (the user 26 Dec: "tune the shine ... and the individual darkness" live): x brightness, warmth (+ warmer, - cooler), saturation on the
   // leaf parts' diffuse light; (1, 0, 1, 0) = as before, bit for bit. TREE_LEAF.grassTone, plant.shrub.tone, plant.tree.tone (x y z = brightness, warmth, saturation)
   // PLANT-NOSPEC (A0 26 Dec, the user: "does shine off save anything?"): ONLY with ?plantspec=off the leaf parts' program has NO specular at all -
@@ -772,12 +838,22 @@
   // (THREE may be absent when this file loads, e.g. GATE TREES' node load: the file's guarded Vector4, with a set() of its own)
   const V4 = (x, y, z, w) => (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4(x, y, z, w)
     : { x, y, z, w, set(a, b, c, d) { this.x = a; this.y = b; this.z = c; this.w = d; return this; } };
-  const U_TONE1 = { value: V4(1, 0, 1, 0) }, U_GTONE = { value: V4(0.99, 0.01, 1, 0) };
+  const U_TONE1 = { value: V4(1, 0, 1, 0) }, U_GTONE = { value: V4(1.09, 0.51, 1, 0) };
   for (const k in PLANT) PLANT[k].tone = { value: V4(1, 0, 1, 0) };
-  PLANT.shrub.tone.value.set(1.06, 0, 1, 0);   // (the user's look, above)
+  PLANT.shrub.tone.value.set(1.37, 0.59, 0.85, 0);   // (the user's look, above)
+  PLANT.tree.tone.value.set(1, 0, 1, 0);   // (the 3D trees' tone, its own line for the plant desk's values - neutral = as before, bit for bit; GATE COVER 24 reads it)
+  // WS-798 (above FOOT_VS): the foot - x the share of the ground's colour and light at the root (0 = today), y up to which share of the tuft's top
+  const U_GFOOT = { value: V4(0, 0.36, 0, 0) };
+  // WS-798 THE DAYLIGHT MATCH: the grass's diffuse light x (1 + U_GDAYK x w), w = smoothstep over the sun's elevation from DAY_EL[0] (nothing at or
+  // under it: the low-sun look the user tuned, 26 Dec, untouched) to DAY_EL[1] (all of it) - the sun read from DAY_CLOCK four times a second.
+  // 0 = today to the byte (x 1.0). Live: TREE_LEAF.grassDay (the plant desk's daylight dial); TREE_LEAF.grassDayW() the weight now
+  const U_GDAYK = { value: 0.8 }, DAY_EL = [20, 50]; let dayAt = -1e9, dayW = 0;
+  const dayWeight = () => { const t = performance.now(); if (t - dayAt > 250) { dayAt = t; let el = 0; try { el = window.DAY_CLOCK.day().sunEl; } catch (e) {}
+    const x = Math.max(0, Math.min(1, (el - DAY_EL[0]) / (DAY_EL[1] - DAY_EL[0]))); dayW = x * x * (3 - 2 * x); } return dayW; };
+  const U_GDAY = { get value() { return U_GDAYK.value !== 0 ? 1 + U_GDAYK.value * dayWeight() : 1; } };
   for (const k in PLANT) { const P = PLANT[k]; P.wrap = { get value() { return U_WRAP.value * P.wrapK.value; } }; P.sss = { get value() { return U_SSS.value * (P.sssK.value >= 0 ? P.sssK.value : P.wrapK.value); } }; }
   const GSPEC_FS = 'reflectedLight.directSpecular *= uGSpec; reflectedLight.indirectSpecular *= uGSpec;\n#if NUM_DIR_LIGHTS > 0\nif (uGBack > 0.0) { float _gb = max(0.0, dot(-geometryViewDir, normalize(directionalLights[0].direction))); reflectedLight.directDiffuse *= 1.0 - uGBack * _gb * _gb; }\n#endif\n' +
-    '{ vec3 _tw = vec3(1.0 + 0.15 * uGTone.y, 1.0, 1.0 - 0.15 * uGTone.y) * uGTone.x; reflectedLight.directDiffuse *= _tw; reflectedLight.indirectDiffuse *= _tw;\n' +
+    '{ vec3 _tw = vec3(1.0 + 0.15 * uGTone.y, 1.0, 1.0 - 0.15 * uGTone.y) * (uGTone.x * uGDay); reflectedLight.directDiffuse *= _tw; reflectedLight.indirectDiffuse *= _tw;\n' +
     '  if (uGTone.z != 1.0) { const vec3 _lw = vec3(0.2126, 0.7152, 0.0722); reflectedLight.directDiffuse = mix(vec3(dot(reflectedLight.directDiffuse, _lw)), reflectedLight.directDiffuse, uGTone.z);\n' +
     '    reflectedLight.indirectDiffuse = mix(vec3(dot(reflectedLight.indirectDiffuse, _lw)), reflectedLight.indirectDiffuse, uGTone.z); } }';   // (PLANT-DESK tone)
   const GROUND_FS = 'if (uGround > 0.0) { normal = normalize(mix(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), uGround)); nonPerturbedNormal = normal; }';
@@ -818,7 +894,7 @@
       { const cov = isLeaf && kind === 'cover';   // (GRASS-GROUND: a cover plant's own share of the ground's light)
         const PL = isLeaf && !cov ? PLANT[kind === 'shrub' ? 'shrub' : (kind || 'tree') === 'tree' ? 'tree' : ''] : null;   // (PLANT-SPEC)
         sh.uniforms.uWrap = cov ? U_WRAP_COVER : PL ? PL.wrap : U_WRAP; sh.uniforms.uSSS = cov ? U_SSS_COVER : PL ? PL.sss : U_SSS; sh.uniforms.uGround = cov ? U_GGROUND : U_GZERO;
-        sh.uniforms.uGSpec = cov ? U_GSPEC : PL ? PL.spec : U_ONE; sh.uniforms.uGBack = cov ? U_GBACK : PL ? PL.back : U_GZERO; sh.uniforms.uGTone = cov ? U_GTONE : PL ? PL.tone : U_TONE1; }
+        sh.uniforms.uGSpec = cov ? U_GSPEC : PL ? PL.spec : U_ONE; sh.uniforms.uGBack = cov ? U_GBACK : PL ? PL.back : U_GZERO; sh.uniforms.uGTone = cov ? U_GTONE : PL ? PL.tone : U_TONE1; sh.uniforms.uGDay = cov ? U_GDAY : U_ONE; }
       sh.uniforms.uSSSP = U_SSSP; sh.uniforms.uAoBake = U_AO; sh.uniforms.uBark = U_BARK;
       sh.uniforms.uBakeAlb = U_BAKEALB;
       sh.uniforms.uHue = mat.userData.uHue; sh.uniforms.uSat = mat.userData.uSat;
@@ -826,10 +902,12 @@
       sh.uniforms.uCut = mat.userData.uCut; sh.uniforms.uSharp = U_SHARP; sh.uniforms.uSoft = U_SOFT; sh.uniforms.uCrownN = mat.userData.uCrownN || U_CROWN;   // (a bush's own, cover_ring.js: round by day too)
       sh.uniforms.uFlat = mat.userData.uFlat; sh.uniforms.uFlatMean = mat.userData.uFlatMean;
       sh.uniforms.uWind = windOf(mat);
-      { let vs = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAoV = aoV;');
+      sh.uniforms.uTRoot = U_TROOT; sh.uniforms.uTRootK = U_TROOTK; sh.uniforms.uTTop = mat.userData.uTTop || U_TTOP_OFF;   // (TREELIGHT: the trees' foot)
+      { let vs = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAoV = aoV;\n' + TROOT_VS);
         vs = swayOnce(vs);   // a tree sways on its foot's phase (the one law; it was gl_InstanceID's, which a rebuilt block re-sorts)
         vs = declOnce(vs, SWAY_DECL);
         vs = declOnce(vs, 'varying float vAoV;');
+        vs = declOnce(vs, 'uniform float uTTop; varying float vTH; varying vec2 vTR;');
         if (isLeaf) { vs = declOnce(vs, 'uniform float uCrownN;'); vs = vs.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + CROWN_VS).replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\n' + CROWN_V); vs = declOnce(vs, 'varying vec3 vCrownV;'); }
         sh.vertexShader = declOnce(vs, 'attribute float aoV;'); }
       if (mat.userData.fade) fadeInject(sh, mat.userData.fadeSet, mat);
@@ -841,11 +919,11 @@
       // comes from the renderer's prefix; undefining it here, before the
       // chunk that reads it, is the material's own choice.
       sh.fragmentShader = '#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_PCF\n#endif\n' +
-        'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb, uGround, uGSpec, uGBack;\nuniform vec4 uGTone;\n' +
-        'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nuniform vec3 uBark;\nvarying float vAoV;\n' + (isLeaf ? 'varying vec3 vCrownV;\n' : '') +
+        'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb, uGround, uGSpec, uGBack, uGDay;\nuniform vec4 uGTone;\n' +
+        'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nuniform vec3 uBark;\nvarying float vAoV;\nuniform vec4 uTRoot;\nuniform float uTRootK;\nvarying float vTH;\nvarying vec2 vTR;\n' + (isLeaf ? 'varying vec3 vCrownV;\n' : '') +
         sh.fragmentShader
           .replace('#include <map_fragment>',
-            '#include <map_fragment>\n' + TINT_LIVE + (isLeaf ? '\n' + EDGE_GLSL : ''))
+            '#include <map_fragment>\n' + TINT_LIVE + '\n' + TROOT_FS + (isLeaf ? '\n' + EDGE_GLSL : ''))
           .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (isLeaf ? CROWN_FS + '\n' + GROUND_FS : ''))
           .replace('#include <lights_fragment_end>',
             '#include <lights_fragment_end>\n' + LEAF_GLSL)
@@ -883,7 +961,8 @@
     rigidKinds: RIGID_KINDS,   // the kinds that never sway (GATE SWAY 5)
     swayGlsl: SWAY_DECL,   // the one sway law (LOOK-1, 2 Dec): the impostor cards call treeSway with the same foot and height
     swayMark: SWAY_MARK,
-    grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK, grassSSSK: U_GSSSK, grassTone: U_GTONE, plant: PLANT, noSpec: NOSPEC,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
+    grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK, grassSSSK: U_GSSSK, grassTone: U_GTONE, grassFoot: U_GFOOT, grassDay: U_GDAYK, grassDayW: dayWeight, plant: PLANT, noSpec: NOSPEC,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
+    treeRoot: U_TROOT, treeRootK: U_TROOTK, treeLightOld: TREELIGHT_OLD, trootRnd: TROOT_RND, trootLaw: TROOT_LAW,   // TREELIGHT: the trees' foot, the cards' uIRoot (render_world) the same object
     rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
     // the ring's fade (G454.13): the hook and the four dials, shared by every faded material
     wideMat: (THREE, base, n) => { const U = base.userData, url = ((typeof FLYDIY_ASSET_BASE !== 'undefined') ? FLYDIY_ASSET_BASE : '') + 'media/tex/trees/' + (GRASS_WIDE[n] || GRASS_WIDE[3]);
@@ -966,6 +1045,7 @@
     const parts = [];
     for (const p of rung.parts) {
       const d = decodeTreePart(found.sub.bb, p, bin);
+      if (!TREELIGHT_OLD) { stickBark(d, p, found.sub); if (d.mode !== 'MASK' && d.mode !== 'BLEND') stickWind(d); }   // WS-878: a generated stem (a far rung's, a stand's) wears its real trunk's patch of the bark
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(d.pos, 3));
       g.setAttribute('normal', new THREE.BufferAttribute(d.nrm, 3));
@@ -995,7 +1075,8 @@
         transparent: false, roughness: 1, metalness: 0,
       };
       let mat = MATLIB.shared(THREE, cutout ? 'cut' : 'std', params, scope, 'forest / tree library / leaves and bark');
-      if (!mat.userData.uLeaf) { hookLeaf(mat, !!cutout, T, cut, found.col.kind || 'tree'); mat.name = d.mat; }
+      if (!mat.userData.uLeaf) { if (!TREELIGHT_OLD && isTree(found.col)) mat.userData.uTTop = { value: treeTop(found.col) };   // (TREELIGHT: the collection's mean top)
+        hookLeaf(mat, !!cutout, T, cut, found.col.kind || 'tree'); mat.name = d.mat; }
       parts.push({ geo: g, mat: mat, cutout: !!cutout });
     }
     if (isTree(found.col)) parts.rung = rung;   // IMP-SHARE: the record these parts were made from (a dead tree's stand and snag are its rungs)

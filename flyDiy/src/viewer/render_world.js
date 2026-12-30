@@ -832,7 +832,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // THE FAR TREES' FOOT (the user 19 Dec: "a slight dark to transparent gradient to the impostors, like we do for the bushes and flowers,
   // and grass ... simulate better the look of forests"): x = how much darker the foot is (0 = none), y = where it ends, as a share of the
   // tree's height. By the height over the foot, not the picture's: seen from above a crown keeps its colour. TREE_LOD.imp({ root, rootH })
-  const uIRoot = { value: new THREE.Vector2(0.6, 0.75) };
+  // TREELIGHT (30 Dec): the 3D trees take the same foot, on the same pair - this object is TREE_LEAF.treeRoot when trees.js is there (one slider for both)
+  const uIRoot = (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRoot) ? TREE_LEAF.treeRoot : { value: new THREE.Vector4(0.84, 0, 1.0, 0.08) };   // (TREELIGHT-3: x, y0, y1, the per-tree variation)
   // THE FAR TREES' ROUND LIGHT (the user 19 Dec: "the same sort of shading as for the bushes and flowers ... they too look odd when hard
   // shaded"): how far the baked normal leans to the crown's own (trees.js CROWN_VS: out from the trunk, up at the middle). TREE_LOD.imp({ crown })
   // A QUARTER on the far trees, HALF on the 3D ones (the user, 19 Dec evening, from the pictures; LEAFK below, trees.js CROWN_FS turns the backs
@@ -849,7 +850,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // geometry's sub-pixel twigs do at the hand-over. THE LEVEL: a bare snag barely shades itself, so its geometry's
   // match is uILit 0.9 on every preset (the leafy one is 1.242 without tree shadows) - barkLit is that ABSOLUTE 0.9 (it
   // replaces uILit on a bark sheet, so the shadowed presets' uILit 0.9 + shade x1.38 keep it matched too)
-  const IMPK = { flat: 1.30, mean: 0.05, vary: 0.10, barkWrap: 1, barkSSS: 0, barkFlat: 1, barkSolid: 0, barkCut: 0.4, barkLit: 0.9, far: 1, soft: 1 };
+  let TREELIGHT_OLD = false; try { TREELIGHT_OLD = /[?&]treelight=old(?:&|$)/.test(location.search || ''); } catch (e) {}
+  const IMPK = { flat: 1.30, mean: 0.05, vary: 0.10, barkWrap: 1, barkSSS: 0, barkFlat: 1, barkSolid: 0, barkCut: 0.4, barkLit: 0.9, far: TREELIGHT_OLD ? 1 : 0, soft: 1 };   // far 0 (TREELIGHT, the user 30 Dec 15:13: the cards "cast on ground, but not on each other"): no tree shadow on the cards, the ground keeps it; ?treelight=old = 1
   const uBarkW = { value: IMPK.barkWrap }, uBarkS = { value: IMPK.barkSSS }, uBarkF = { value: IMPK.barkFlat },
         uBarkSol = { value: IMPK.barkSolid }, uBarkCut = { value: IMPK.barkCut },   // and its alpha: the 3-tap union's share, a floor on its cut
         uBarkL = { value: IMPK.barkLit };   // and its own tier gain (in place of uILit)
@@ -863,6 +865,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // and the far band of the fill was black. Measured by reading the albedo
   // target back: 0 texels covered where the normal pass had 40 514.
   const uNoBand = { value: 0 };
+  // WS-877 TREE-FADE (the user 30 Dec 12:42: "the transition full 3D to LOD 1 also uses a dithering transition; it should not ... the dithering can
+  // go for the impostor to LOD1 transition. And even there ... the first one disappears, then the 2nd one appears"): the complementary stipple
+  // covers a pixel once only where BOTH rungs have a leaf there - cut-out leaves do not line up, so mid-window both were half there. Now a mesh
+  // rung hands over to the next mesh rung at a HARD edge (as the shadow already did; both are still dealt across the window, so a late
+  // partition leaves no gap), and the last mesh rung and the impostor OVERLAP: each whole for the half of the window nearest its own side,
+  // s = 0..1 across it - the mesh kept where n < clamp(2(1 - s)), the card where n >= 1 - clamp(2 s). ?treefade=old = the stipple as before
+  let TREEFADE_OLD = false; try { TREEFADE_OLD = /[?&]treefade=old(?:&|$)/.test(location.search || ''); } catch (e) {}
   // the sky dome, held so the switchboard further down can reach it: it is
   // parented to the CAMERA, so it is not findable by walking the scene
   let worldSky = null;
@@ -5061,7 +5070,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // IMPA.tbl in the vertex shader). The bytes on the card are the sheets' own, not doubled.
     const IMPA_MAX = 128;
     const IMPA = { cap: 0, used: 0, col: null, nrm: null, tbl: null, tintU: [], dirtyMips: false,
-                   U: { col: { value: null }, nrm: { value: null }, tbl: { value: null } } };
+                   U: { col: { value: null }, nrm: { value: null }, tbl: { value: null }, maxD: { value: 0 } } };   // maxD: WS-850 ROW-GUARD's ceiling (3 x the largest diameter written; 0 = none yet)
     const impaArr = (cap, srgb) => {
       const N = IMP_G * IMP_TILE;
       const t = new THREE.DataArrayTexture(null, N, N, cap);
@@ -5172,6 +5181,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (!IMPA.tbl || !(layer >= 0)) return;
       const d = IMPA.tbl.image.data, o = layer * 4;
       d[o] = cy; d[o + 1] = IMPA.H.diamOf(layer, diam); d[o + 2] = gain; d[o + 3] = cut;   // WS-171: 0 while the layer is held
+      if (diam > 0 && diam < 1e4 && 3 * diam > IMPA.U.maxD.value) IMPA.U.maxD.value = 3 * diam;   // (WS-850 ROW-GUARD: the shader's ceiling on a row's size)
       IMPA.tintU[layer] = tintU || null;
       const o2 = (IMPA_MAX + layer) * 4;
       d[o2] = tintU ? tintU.uHue.value : 0; d[o2 + 1] = tintU ? tintU.uSat.value : 1; d[o2 + 2] = tintU ? tintU.uLight.value : 1;
@@ -5345,12 +5355,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const shout = c => { if (c) c.floor = IMPA.H.floorOf(tag);   // the per-series EMPTY floor (imp_hold.js: a snag / dead_* sheet is thin)
         atlas.check = c; verdict = c || null; if (c && IMPA.H.bad(c))
         console.error('impostor bake: ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' sheet ' +
-          (IMPA.H.empty(c) ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
+          (IMPA.H.empty(c) ? 'EMPTY' : IMPA.H.full && IMPA.H.full(c) ? 'FULL' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
         if (atlas.layer >= 0) judge(atlas.layer);
         if (verdictDue) logVerdict(c); };
       let tRead0 = 0;
       const logVerdict = c => {
-        const v = !c ? 'UNJUDGED' : IMPA.H.bad(c) ? (IMPA.H.empty(c) ? 'EMPTY' : 'BLACK') : 'GOOD';
+        const v = !c ? 'UNJUDGED' : IMPA.H.bad(c) ? (IMPA.H.empty(c) ? 'EMPTY' : IMPA.H.full && IMPA.H.full(c) ? 'FULL' : 'BLACK') : 'GOOD';
         BAKE_EV.judged++;
         bakeEvent('impostor sheet L' + atlas.layer + ' ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' ' + v +
           (c ? ' cover ' + (c.cover * 100).toFixed(3) + ' % mean ' + c.mean.toFixed(1) : '') +
@@ -5550,7 +5560,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // the tuning); uIGainK is the panel's dial over all of them
     // IMP-SPEC (the user 26 Dec: the impostors' rim light "is the same thing" as the grass's shine into a low sun): live dials, the card's specular
     // (direct and environment) x uISpec and its leaf wrap / sun-through-leaf x uIWrapK; 1 = as before. TREE_LOD.impSpec / impWrapK
-    const uISpec = { value: 0.21 }, uIWrapK = { value: 0.68 }, uITone = { value: new THREE.Vector4(0.98, 0, 1, 0) };   // (the user's look, PLANT-DESK 26 Dec 21:31: trees.js THE USER'S LOOK)   // (PLANT-DESK tone: x brightness, warmth, saturation; 1 0 1 = as before)
+    const uISpec = { value: 0.21 }, uIWrapK = { value: 1 }, uITone = { value: new THREE.Vector4(1.08, 0, 1, 0) };   // (the user's look, PLANT-DESK 26 Dec 21:31: trees.js THE USER'S LOOK)   // (PLANT-DESK tone: x brightness, warmth, saturation; 1 0 1 = as before)
     const uIGainK = { value: 1 }, uISolid = { value: 1 }, uIFar = { value: L1_OFF ? 0 : IMPK.far }, uISoft = { value: 0 };
     TREE_SOFT_U = uISoft;
     const uSoftT0 = { value: new THREE.Vector4(150, 600, 5, 4) };   // (LOOK-1: only when trees.js is absent - its TREE_SOFT is the dial)
@@ -5599,16 +5609,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.uniforms.uShadowR = farPass ? U_FARR : uShadowR;
         if (!inst) { sh.uniforms.uCy = { value: atlas.cy }; sh.uniforms.uDiam = { value: atlas.diam }; sh.uniforms.uLayer = atlas.layer >= 0 ? IMPA.H.layerU(atlas.layer) : { value: atlas.layer };   // WS-171: the layer's shared uniform (-1 while held)
           sh.uniforms.uIGain = { value: gain || 6 }; sh.uniforms.uICut = { value: IMP_CUT[si || 0] }; }
-        else sh.uniforms.uImpTbl = IMPA.U.tbl;
+        else { sh.uniforms.uImpTbl = IMPA.U.tbl; sh.uniforms.uImpMaxD = IMPA.U.maxD; }
         sh.uniforms.uG = { value: IMP_G }; sh.uniforms.uTile = { value: IMP_TILE };
         sh.uniforms.uImpC = IMPA.U.col;
         sh.uniforms.uIGainK = uIGainK; sh.uniforms.uISolid = uISolid;
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', '#include <common>\nuniform vec3 uCam, uSunDir;\n' +
             'uniform float uNearB, uFadeW, uShadowR;\nvarying vec3 vImpDir;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
-            (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nflat varying vec2 vImpP;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
+            (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nuniform float uImpMaxD;\nflat varying vec2 vImpP;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
           .replace('#include <project_vertex>', [
-            inst ? 'vec4 impP0 = texelFetch(uImpTbl, ivec2(int(max(aLayer, 0.0) + 0.5), 0), 0); uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpL = aLayer < 0.0 ? aLayer : texelFetch(uImpTbl, ivec2(int(aLayer + 0.5), 2), 0).z;' : 'vImpL = uLayer;',   // row 2 .z: the row's sheet (IMP-SHARE)
+            inst ? 'vec4 impP0 = texelFetch(uImpTbl, ivec2(int(max(aLayer, 0.0) + 0.5), 0), 0); uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpL = aLayer < 0.0 ? aLayer : texelFetch(uImpTbl, ivec2(int(aLayer + 0.5), 2), 0).z; if (!(impP0.z >= 1.0 && impP0.z <= 50.0) || !(impP0.w >= 0.05 && impP0.w <= 1.0) || !(impP0.y >= 0.0) || !(abs(impP0.x) < 1e4) || (uImpMaxD > 0.0 && impP0.y > uImpMaxD)) vImpL = -1.0;' : 'vImpL = uLayer;',   // (WS-850 ROW-GUARD: the same guard at the silhouette pass's read, below)   // row 2 .z: the row's sheet (IMP-SHARE)
             'vec3 iPos = instanceMatrix[3].xyz;',
             'float sX = length(instanceMatrix[0].xyz), sY = length(instanceMatrix[1].xyz);',
             'vec3 ctr = iPos + vec3(0.0, uCy * sY, 0.0);',
@@ -5631,7 +5641,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           .replace('#include <common>', '#include <common>\nuniform highp sampler2DArray uImpC;\n' +
             'uniform float uG, uTile, uIGainK, uISolid;\nvarying vec3 vImpDir;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
             (inst ? 'flat varying vec2 vImpP;\nfloat uIGain, uICut;\n' : 'uniform float uIGain, uICut;\n'))
-          .replace('#include <map_fragment>', (inst ? 'uIGain = vImpP.x; uICut = vImpP.y;\n' : '') + IMP_FOLD_GLSL);
+          .replace('#include <map_fragment>', (inst ? 'uIGain = vImpP.x; uICut = max(vImpP.y, 0.1);\n' : '') + IMP_FOLD_GLSL);
         // the canopy map is a mask: white where the crown is, after the cut
         if (cover) sh.fragmentShader = sh.fragmentShader.replace('packDepthToRGBA( fragCoordZ )', 'vec4( 1.0 )');
       };
@@ -5691,7 +5701,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           sh.uniforms.uBark = { value: tintU && tintU.bark ? 1 : 0 };
           sh.uniforms.uLightB = tintU ? (tintU.uLightB || tintU.uLight) : { value: 1 };   // G2590: the bark's light (live)
           sh.uniforms.uLayerK = impLevelU(atlas.key ? atlas.key + '|' + atlas.series : null);   // G2591: the sheet's level
-        } else sh.uniforms.uImpTbl = IMPA.U.tbl;
+        } else { sh.uniforms.uImpTbl = IMPA.U.tbl; sh.uniforms.uImpMaxD = IMPA.U.maxD; }
         sh.uniforms.uImpC = IMPA.U.col; sh.uniforms.uImpN = IMPA.U.nrm;
         sh.uniforms.uG = { value: IMP_G };
         sh.uniforms.uILit = uILit; sh.uniforms.uIRoot = uIRoot; sh.uniforms.uICrown = uICrown; sh.uniforms.uTrunkOn = uTrunkOn;
@@ -5753,9 +5763,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', '#include <common>\n' +
             'uniform vec3 uCam;\nuniform float uNearB, uFarB, uFadeB, uFadeW;\nuniform vec2 uThin;\n' + SWAY_GLSL + '\nuniform vec3 uKeyD;\nvarying vec3 vFarP;\n' +
-            'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH;\n' +
+            'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH; varying vec2 vImpR;\n' +
             (rdy ? 'uniform highp sampler2D uRdy;\nuniform vec4 uRdyG;\n' : '') +
-            (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nflat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
+            (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nuniform float uImpMaxD;\nflat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
           // The quad is built around the instance's own axes, NOT the screen's.
           // Instances carry a random yaw for the 3D tier; impostors ignore it
           // and read only position and scale out of the instance matrix. Scale
@@ -5765,7 +5775,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           .replace('#include <project_vertex>', [
             // the layer: the instance's (merged) or the material's; its numbers from the table (merged)
             inst ? 'int impL = int(max(aLayer, 0.0) + 0.5); vec4 impP0 = texelFetch(uImpTbl, ivec2(impL, 0), 0), impP1 = texelFetch(uImpTbl, ivec2(impL, 1), 0), impP2 = texelFetch(uImpTbl, ivec2(impL, 2), 0);\n' +
-                   'uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpT = impP1; vImpB = impP2.xy; vImpL = aLayer < 0.0 ? aLayer : impP2.z;' : 'vImpL = uLayer;',
+                   'uCy = impP0.x; uDiam = impP0.y; vImpP = impP0.zw; vImpT = impP1; vImpB = impP2.xy; vImpL = aLayer < 0.0 ? aLayer : impP2.z;' +
+                   // WS-850 ROW-GUARD (A0 30 Dec, a tester's far trees as whole brown rectangles, some taller than the trees before them): a row
+                   // that reads back as nonsense - a gain outside 1-50 (the sheets' are 6-6.5), a cut outside 0.05-1 (-4: the real cuts are 0.10-0.40;
+                   // a LOST cut is not saved by the 0.1 floor far off, where the draw divides the gain - impfill-3's row0cut), a size below 0, NaN or over
+                   // 3 x the largest written (uImpMaxD), a centre past 10 km - is not drawn (the far tree's existing cull, vImpL < 0); a good row
+                   // passes untouched
+                   'if (!(impP0.z >= 1.0 && impP0.z <= 50.0) || !(impP0.w >= 0.05 && impP0.w <= 1.0) || !(impP0.y >= 0.0) || !(abs(impP0.x) < 1e4) || (uImpMaxD > 0.0 && impP0.y > uImpMaxD)) vImpL = -1.0;' : 'vImpL = uLayer;',
             'vUvI = uv;',
             'vec3 iPos = instanceMatrix[3].xyz;',
             'float sX = length(instanceMatrix[0].xyz), sY = length(instanceMatrix[1].xyz);',
@@ -5803,7 +5819,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // inside the near band the 3D tier draws these trees for real;
             // the window before it is shared with the last rung (dithered)
             'vImpD = dCam;',
-            'vImpH = 0.5 + 0.5 * upv.y * position.y * uDiam / max(uCy, 0.01);',   // the point's height, a share of the tree's (its centre stands at half): uIRoot
+            'vImpH = 0.5 + 0.5 * upv.y * position.y * uDiam / max(uCy, 0.01);',
+            'vImpR = ' + (LEAF && LEAF.trootRnd && LEAF.swayGlsl ? LEAF.trootRnd('(iPos.xz + modelMatrix[3].xz)') : 'vec2(0.5)') + ';',   // TREELIGHT-3: the foot's variation, the 3D tree's own number (trees.js TROOT_RND)   // the point's height, a share of the tree's (its centre stands at half): uIRoot
             // G2930 (TREE-STREAM, the user: "far away everything is OK, then a transition with nothing"): A STAND CARD
             // STANDS IN for the fill inside the ring's edge until the fill's chunk under it is BUILT. The cell's readiness
             // (0 nothing built .. 1 built, rising over FILL.rdyS) against the card's own hash: a built chunk dissolves its
@@ -5821,7 +5838,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'uniform float uG, uILit, uLeaf, uWrapK, uSSSK, uSSSP, uISpec, uNearB, uFadeW, uIGainK, uISolid, uTile;\nuniform vec4 uITone;\n' +
             (inst ? 'flat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uIGain, uICut, uHue, uSat, uLight, uLightB, uLayerK;\n' : 'uniform float uIGain, uICut, uHue, uSat, uLight, uBark, uLightB, uLayerK;\n') +
             '#include <packing>\nuniform float uTrunkOn, uIFar, uFarOn, uISoft;\nuniform vec4 uSoftT;\nuniform sampler2D uFarMap;\nuniform mat4 uFarVP;\nvarying vec3 vFarP;\n' +
-            'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit;\nuniform highp sampler2DArray uImpC, uImpN;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH;\nuniform vec2 uIRoot;\nuniform float uICrown;\n' +
+            'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit;\nuniform highp sampler2DArray uImpC, uImpN;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH; varying vec2 vImpR;\nuniform vec4 uIRoot;\nuniform float uICrown;\n' +
             // (impSRGB is kept for the bench's dials; the sheet itself is decoded by
             // the sampler since r186 - see the map_fragment replacement)
             'vec3 impSRGB(vec3 c) { return mix(pow((c + 0.055) / 1.055, vec3(2.4)), c / 12.92, step(c, vec3(0.04045))); }')
@@ -5830,7 +5847,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // regular grid of tiles is a near-uniform spread of view directions
             // with the horizon ring on the square's edge (where a plane spends
             // most of its life) and straight-down at the centre.
-            inst ? 'uIGain = vImpP.x; uICut = vImpP.y; uHue = vImpT.x; uSat = vImpT.y; uLight = vImpT.z; uLightB = vImpB.x; uLayerK = vImpB.y;' : '',
+            inst ? 'uIGain = vImpP.x; uICut = max(vImpP.y, 0.1); uHue = vImpT.x; uSat = vImpT.y; uLight = vImpT.z; uLightB = vImpB.x; uLayerK = vImpB.y;' : '',
             // a bark-only sheet takes its own share of the leaf terms and its own contrast (G1975)
             '{ bool _bk = ' + (inst ? 'vImpT.w' : 'uBark') + ' > 0.5; uWrap = _bk ? uWrapK * uBarkW : uWrapK; uSSS = _bk ? uSSSK * uBarkS : uSSSK; uFlat = _bk ? uBarkF : uFlatK; _iSol = _bk ? uBarkSol : uISolid; _iCut = _bk ? max(uICut, uBarkCut) : uICut; _iLit = (_bk ? uBarkL : uILit) * uLayerK; }',
             'vec3 dI = vImpDir;',
@@ -5856,6 +5873,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // (sharpened: the trunk is 2-3 texels of a tile, so once mip-filtered a trunk pixel reads 0.6-0.8 leaf - measured, the
             // linear blend darkened the trunk 7-16 % of the 40-50 % the tints differ by; mostly bark takes the bark's)
             'float _lf = mix(1.0, smoothstep(0.3, 0.8, clamp(dot(wB, vec3(n0.a, n1.a, n2.a)) / max(_cov, 1e-4), 0.0, 1.0)), uTrunkOn);',
+            // TREELIGHT-5 (WS-878, the user 30 Dec: "Look at the 3d tree, it's bark is definitely not that white. You gotta match it"): A LEAFY
+            // SHEET'S TRUNK TEXELS ARE LIT AS BARK. The card is uLeaf 1 whole, so its trunk took the LEAVES' wrap and sun-through-leaf glow (LEAF.terms),
+            // which the 3D bark never gets (trees.js: uLeaf 0 on bark): against a low sun a far trunk glowed cream. The bark's share of the texel now
+            // takes the bark-only sheet's own terms (IMPK.barkWrap / barkSSS / barkLit, G1975) - one rule, every species; ?treelight=old = as before
+            (TREELIGHT_OLD ? '' : 'uWrap = mix(uWrapK * uBarkW, uWrap, _lf); uSSS = mix(uSSSK * uBarkS, uSSS, _lf); _iLit = mix(uBarkL * uLayerK, _iLit, _lf);'),
             // NO HAND DECODE ANY MORE (W0.5a): the sheet is an sRGB8 target on r186 and
             // the sampler decodes it in hardware; impSRGB on top of that darkened every
             // impostor (the user saw it in the first forest shot)
@@ -5869,7 +5891,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'texelColor.a = mix(clamp((_ta - _iCut) * uIGain * uIGainK / mix(1.0, uSoftT.w, smoothstep(uSoftT.x, uSoftT.y, vImpD)) + 0.5, 0.0, 1.0), _ta, uISoft * smoothstep(1.0, 2.5, _tp));',
             // the incoming half of the last rung's window: keep n >= 1 - t
             '{ float _n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));',
-            '  float _fi = clamp((vImpD - (uNearB - uFadeW * 0.5)) / uFadeW, 0.0, 1.0);',
+            '  float _fi = clamp((vImpD - (uNearB - uFadeW * 0.5)) / uFadeW, 0.0, 1.0);' + (TREEFADE_OLD ? '' : ' _fi = clamp(2.0 * _fi, 0.0, 1.0);'),   // (WS-877: whole by mid-window)
             '  if (_n < 1.0 - _fi) discard; }',
             'diffuseColor *= texelColor;',
             'vec3 _raw = diffuseColor.rgb;',
@@ -5880,7 +5902,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // the realistic fir 1.30 against 0.64), its hue and saturation and the foliage contrast - on the trunk too. The
             // bark geometry is hue 0, sat 1, contrast 1 at its own light (trees.js retint): so is its texel here
             'diffuseColor.rgb = mix(clamp(_raw * uLightB, 0.0, 1.0), diffuseColor.rgb, _lf);',
-            'diffuseColor.rgb *= 1.0 - uIRoot.x * (1.0 - smoothstep(0.0, uIRoot.y, vImpH));',   // the foot in the forest's own shade (uIRoot)
+            (LEAF && LEAF.trootLaw ? LEAF.trootLaw('uIRoot', 'vImpH', 'vImpR', '') : 'diffuseColor.rgb *= 1.0 - uIRoot.x * (1.0 - smoothstep(uIRoot.y, max(uIRoot.z, uIRoot.y + 1e-3), vImpH));'),   // the foot in the forest's own shade (uIRoot)
             // the other half of the G-buffer, un-premultiplied by the albedo's coverage (G2590; sampled above)
             'float nW = _cov;',   // (G2590: the normal's alpha is the leaf fraction now; the mask is the albedo's)
             'vec3 nBake = (n0.rgb * wB.x + n1.rgb * wB.y + n2.rgb * wB.z) / max(nW, 1e-4) * 2.0 - 1.0;',
@@ -5976,7 +5998,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // and the card share the instance colour), so a crown that is dark up close is dark as a card too.
     const treeVary = (x, z) => { const v = IMPK.vary; if (!(v > 0)) return 1;
       const h = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return 1 + (2 * (h - Math.floor(h)) - 1) * v; };
-    treeLod.imp = o => { if (o) { if (o.gain !== undefined) uIGainK.value = +o.gain; if (o.solid !== undefined) uISolid.value = +o.solid; if (o.far !== undefined) uIFar.value = +o.far; if (o.soft !== undefined) IMPK.soft = +o.soft; if (o.root !== undefined) uIRoot.value.x = +o.root; if (o.crown !== undefined) uICrown.value = +o.crown; if (o.leaf !== undefined) LEAFK.crown = +o.leaf; if (o.rootH !== undefined) uIRoot.value.y = +o.rootH; if (o.lit !== undefined) uILit.value = +o.lit;
+    treeLod.imp = o => { if (o) { if (o.gain !== undefined) uIGainK.value = +o.gain; if (o.solid !== undefined) uISolid.value = +o.solid; if (o.far !== undefined) uIFar.value = +o.far; if (o.soft !== undefined) IMPK.soft = +o.soft; if (o.root !== undefined) uIRoot.value.x = +o.root; if (o.crown !== undefined) uICrown.value = +o.crown; if (o.leaf !== undefined) LEAFK.crown = +o.leaf; if (o.rootH !== undefined) uIRoot.value.z = +o.rootH; if (o.rootLo !== undefined) uIRoot.value.y = +o.rootLo; if (o.rootVar !== undefined) uIRoot.value.w = +o.rootVar; if (o.root3d !== undefined && typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRootK) TREE_LEAF.treeRootK.value = +o.root3d; if (o.lit !== undefined) uILit.value = +o.lit;
         if (o.trunk !== undefined) uTrunkOn.value = +o.trunk ? 1 : 0;   // G2590
         for (const k of ['flat', 'mean', 'vary', 'barkWrap', 'barkSSS', 'barkFlat', 'barkSolid', 'barkCut', 'barkLit']) if (o[k] !== undefined) IMPK[k] = +o[k];
         uIFlat.value = IMPK.flat; uIFlatMean.value = IMPK.mean;
@@ -6251,13 +6273,18 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       world ? '  float _n = fract(52.9829189 * fract(dot(floor(vBandW.xz * 4.0) + floor(vBandW.y * 4.0), vec2(0.06711056, 0.00583715))));'
             : '  float _n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));',
       '  float _hw = uFadeW * 0.5;',
+      ...(TREEFADE_OLD || world ? [
       '  float _fo = 1.0 - clamp((vBandD - (uFarB - _hw)) / uFadeW, 0.0, 1.0);',
       '  float _fi = uNearB > 0.5 ? clamp((vBandD - (uNearB - _hw)) / uFadeW, 0.0, 1.0) : 1.0;',
-      '  if (_n >= _fo || _n < 1.0 - _fi) discard;',
+      '  if (_n >= _fo || _n < 1.0 - _fi) discard;'] : [
+      // WS-877: a near edge is always mesh to mesh (hard); the far edge is hard to the next mesh rung, an overlap to the impostor (uFarImp)
+      '  if (uNearB > 0.5 && vBandD < uNearB) discard;',
+      '  if (uFarImp < 0.5) { if (vBandD >= uFarB) discard; }',
+      '  else if (_n >= clamp(2.0 * (1.0 - clamp((vBandD - (uFarB - _hw)) / uFadeW, 0.0, 1.0)), 0.0, 1.0)) discard;']),
       '}',
     ].join('\n');
     const BAND_DECL_V = '#include <common>\nuniform float uNearB, uFarB, uNoBand, uFadeW;\nvarying float vBandD;\nvarying vec3 vBandW;';
-    const BAND_DECL_F = '#include <common>\nuniform float uNearB, uFarB, uNoBand, uFadeW;\nvarying float vBandD;\nvarying vec3 vBandW;';
+    const BAND_DECL_F = '#include <common>\nuniform float uNearB, uFarB, uNoBand, uFadeW, uFarImp;\nvarying float vBandD;\nvarying vec3 vBandW;';   // (uFarImp: WS-877, 1 = this rung's far edge is the impostor's)
     // the draw material: chained onto whatever the part already carries
     // (trees.js's AO hook), never overwriting it
     // A CLONE, NOT THE CACHED MATERIAL. treeBuild hands out ONE material per
@@ -6272,7 +6299,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const bandMat = (mat, r, n) => {
       const m = mat.clone();
       m.userData = mat.userData;
-      const prev = mat.onBeforeCompile, E = bandEdges(r, n);
+      const prev = mat.onBeforeCompile, E = bandEdges(r, n), FAR_IMP = { value: r === n - 1 ? 1 : 0 };   // (WS-877: the last rung hands over to the impostor)
       m.onBeforeCompile = sh => {
         if (prev) prev(sh);
         if (typeof ATMO !== 'undefined') ATMO.inject(sh);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
@@ -6280,6 +6307,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.uniforms.uFarB = E.far;
         sh.uniforms.uNoBand = uNoBand;
         sh.uniforms.uFadeW = uFadeW;
+        sh.uniforms.uFarImp = FAR_IMP;
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', BAND_DECL_V)
           .replace('#include <project_vertex>', '#include <project_vertex>\n' +
@@ -10001,10 +10029,25 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   }
   var geoGen = null, geoRefresh = null, GEO_REACH = 0;
   const GEO_MS = 3;
+  // WS-857 GUARD (A0 30 Dec): THE SLICE OFF WHEN THE EDGE IS NEAR IN TIME. The cut-finer town (geoDue) takes more frames; a
+  // fast plane flown straight at it could reach the 2500 m edge (the rest at once, one picture) with work left. The eye's
+  // closing speed (its distance now and >= 250 ms ago); when (d - 2500) / speed < 20 s the slice's clock is off (geoWait ms 0):
+  // today's step sizes, which finish in time - a C172 never meets it (the town is in at ~5.6 km), a 250 m/s jet gets today's
+  // steps from the start. ?townguard=0: the guard off (TOWNSLICE's control). A guard of its own per caller (the gate's rows)
+  const GEO_EDGE = 2500, GEO_LEAD = 20;
+  function geoGuardNew() { return { on: !(typeof location !== 'undefined' && /[?&]townguard=0(?:&|$)/.test(location.search || '')), d: NaN, t: 0, v: 0, cut: false, cuts: 0 }; }
+  function geoGuard(G, d, t) {
+    if (!G.on || !(d < Infinity)) { G.d = NaN; G.v = 0; return (G.cut = false); }
+    if (!(G.d === G.d)) { G.d = d; G.t = t; } else if (t - G.t >= 250) { G.v = (G.d - d) / ((t - G.t) / 1000); G.d = d; G.t = t; }
+    const cut = G.v > 0 && (d - GEO_EDGE) / G.v < GEO_LEAD;
+    if (cut && !G.cut) G.cuts++;
+    return (G.cut = cut);
+  }
+  var GEOG = null;
   // one slice's worth (or everything, `all`): the town's build, then the ground under it; true when nothing is left
-  function geoStep(ms, all) {
+  function geoStep(ms, all, cut) {
     if (!premisesR) return true;
-    if (premisesR.geoWait) premisesR.geoWait(!all);   // WS-632 (3): sliced, the town's geometry may wait on the house worker; all at once, never
+    if (premisesR.geoWait) premisesR.geoWait(!all, cut ? 0 : ms);   // WS-632 (3): sliced, the town's geometry may wait on the house worker; all at once, never (WS-857: ms starts the slice's clock - its long steps yield inside when it is spent)
     const t0 = performance.now();
     while (all || performance.now() - t0 < ms) {
       if (geoRefresh) { if (geoRefresh.next().done) { geoRefresh = null; if (premisesR.geoPending && premisesR.geoPending()) continue; return true; } continue; }
@@ -10019,11 +10062,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (!premisesR || !(geoGen || geoRefresh || (premisesR.geoPending && premisesR.geoPending()))) return;
     if (!GEO_REACH) GEO_REACH = geoQ('reach');
     const dEye = premisesR.geoPending && premisesR.geoPending() ? premisesR.geoDist(camera.position.x, camera.position.z) : Infinity;
+    const cut = geoGuard(GEOG || (GEOG = geoGuardNew()), dEye, performance.now());   // (WS-857 guard: sampled out of reach too, the speed known on arrival)
     if (!geoGen && !geoRefresh && !(dEye < GEO_REACH)) return;
     const FRw = (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
     if (FRw) FRw.push(FRw.S.prem);
     // (the eye ARRIVED near it - a location switch, a placement: the rest at once, under the trip's screen when there is one)
-    try { geoStep(GEO_MS, dEye < 2500); } catch (e) { console.warn('premises: the town geometry', e); geoGen = geoRefresh = null; }
+    try { geoStep(GEO_MS, dEye < GEO_EDGE, cut); } catch (e) { console.warn('premises: the town geometry', e); geoGen = geoRefresh = null; }
     finally { if (FRw) FRw.pop(); }
   }
   let premTramLast = 0, premStreamTick = 0, lotsNearTick = 0;
@@ -10681,7 +10725,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       night: () => { const o = []; for (const [id, L] of KSTAT.night) for (const q of L) o.push(Object.assign({ strip: id }, q)); return o; }, beacons: () => [...KSTAT.beacon.entries()],
       kitStats: () => Object.assign({ parts: KSTAT.parts.size, near: [...KSTAT.near], meshN: !!KSTAT.meshN, meshF: !!KSTAT.meshF, aidsLevel: KSTAT.U.lvl.value, aidsShown: !!(KSTAT.aidsPts && KSTAT.aidsPts.visible) }, KSTAT.stats),
       socks: () => socks.map(s => ({ key: s.key, strip: s.stripId || null, pole: s.pole.slice(), foot: s.foot.slice(), far: !!s.far, yaw: s.st.yaw, V: s.st.V })),
-      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, overWaterDraw, waterLevelFor, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
+      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, overWaterDraw, waterLevelFor, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => { if (typeof window !== 'undefined' && window.__tarrPace && window.__tarrPace.flush) window.__tarrPace.flush(); return geoStep(0, true); }   /* (WS-866: the town needed now - the paced page draws go at once) */, townGuard: () => { const G = geoGuardNew(); return Object.assign((d, t) => geoGuard(G, d, t), { state: G }); }, townGuardLive: () => GEOG && Object.assign({}, GEOG), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
     // THE ROLL-OUT SCREEN'S HANDLES (LOADING S3): the ring grown under the
     // overlay, and the payload's settle to wait on (a rejected settle = cones)
     prewarm: (cg, o) => fillApi ? fillApi.prewarm(cg, o) : { phase: 'done', done: true, trees: 'fallback' },

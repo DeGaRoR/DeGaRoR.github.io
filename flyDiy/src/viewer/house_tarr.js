@@ -423,7 +423,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
       // sets), a canvas, or a failed fetch is drawn HERE, a task each (a few ms): Chrome decodes an <img> it draws
       // smaller at the smaller size, and no bitmap draw in a worker gives those bytes (measured, every resize quality)
       const pd = packDrawer(px, document), mk = stats.marks = {};
-      const here = x => new Promise(r => setTimeout(() => { const t = now(); r(pd(x)); const d = now() - t; mk.hereMs = (mk.hereMs || 0) + d; mk.hereMax = Math.max(mk.hereMax || 0, d); mk.here = (mk.here || 0) + 1; }, 0));
+      const here = x => new Promise(r => tarrPace(() => { const t = now(); r(pd(x)); const d = now() - t; mk.hereMs = (mk.hereMs || 0) + d; mk.hereMax = Math.max(mk.hereMax || 0, d); mk.here = (mk.here || 0) + 1; }, mk));
       const file = x => typeof x.src === 'string' && x.src && x.naturalWidth > 0 && x.naturalWidth <= px && x.naturalHeight <= px && typeof fetch === 'function';
       // A normal/rough map may feed several layer pairs. Prepare each input once
       // per pack, preserving the page's exact resize bytes without retaining a cache.
@@ -462,6 +462,34 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
         }
         return D;
       }, err => { console.warn('house_tarr: the worker pass failed (' + (err && err.message) + ') - drawn here'); stats.workerErr = String(err && err.message); return local(); });
+    }
+    // WS-866 (Game 30 Dec, the off-page hitch: the 3080 trace at a town's edge - every "here" draw above was a setTimeout(0) queued
+    // AT ONCE, 6-15 ms each, run back to back: no picture got in until Chrome's own ~100 ms starvation guard, three pictures of
+    // 117-134 ms in a row, with the frame's work at 25 ms). WHILE THE PLAYER SEES THE FLIGHT (window.FLYDIY_FLIGHT_SEEN === true,
+    // app.js's flRevealStart; the page visible; requestAnimationFrame there) the draws go ONE PER FRAME: queued in their order,
+    // each run in a task just after a frame (rAF, then setTimeout 0). Anything else - a loading or trip screen, the garage, a
+    // hidden page, no rAF - is today's: each its own setTimeout(0), all at once; a queue that stops being paced (the screen comes
+    // up, the page hides, PACE.flush() from a caller that needs the town now) hands what is left to setTimeout(0) in the same
+    // order, so nothing is stranded and the promises resolve in the order they were asked. The same function's bytes (pd), the
+    // same order: only the time between the draws changes. One queue for the page (window.__tarrPace): every packer shares it.
+    // GATE TARRPACE (paced: one draw a frame, the order; unpaced and flushed: today's, nothing left) - GATE PACKINPUTS (bytes).
+    function tarrPace(fn, mk) {
+      const W = typeof window !== 'undefined' ? window : {};
+      const P = W.__tarrPace || (W.__tarrPace = { q: [], armed: 0, frames: 0, paced: 0, flushed: 0, maxQ: 0, flush: null });
+      const on = () => W.FLYDIY_FLIGHT_SEEN === true && typeof requestAnimationFrame === 'function' && !(typeof document !== 'undefined' && document.hidden);
+      if (!P.flush) P.flush = () => { const L = P.q.splice(0); P.armed++; P.armedNow = false; clearTimeout(P.wd); if (L.length) P.flushed += L.length; for (const f of L) setTimeout(f, 0); };
+      const arm = () => {
+        if (P.armedNow || !P.q.length) return;
+        if (!on()) { P.flush(); return; }
+        const tok = ++P.armed; P.armedNow = true;
+        const go = viaFrame => { if (tok !== P.armed) return; P.armed++; P.armedNow = false; clearTimeout(P.wd);
+          const step = () => { if (!P.q.length) return; if (!on()) { P.flush(); return; } const f = P.q.shift(); P.frames++; f(); arm(); };
+          if (viaFrame) setTimeout(step, 0); else step(); };
+        requestAnimationFrame(() => go(true)); P.wd = setTimeout(() => go(false), 500);   // (a frame that never comes - the page hid meanwhile: the watchdog)
+      };
+      if (!P.q.length && !on()) { setTimeout(fn, 0); return; }   // (today's)
+      P.q.push(fn); P.paced++; if (mk) mk.paced = (mk.paced || 0) + 1; if (P.q.length > P.maxQ) P.maxQ = P.q.length;
+      arm();
     }
 
     // ---- the materials -------------------------------------------------------------------------------------

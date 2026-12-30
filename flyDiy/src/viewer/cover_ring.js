@@ -365,15 +365,17 @@ var COVER_RING = (() => {
   // VEG-FAR (WS-393, the user 20 Dec 2026, judged live on Gamer at midday; the full rung alone, the one Gamer and Ultra take): the grass to 100 m with no
   // thinning (taper 0; was 90 m, 1) and half its tufts beyond 45 m, each wider (wideSparse: the field is already sparse x0.1 there - judged together); the
   // bigger rocks' own ring to 800 m, whole to 200 (was 300 / 100), and higher up. The lean rung's are the numbers as they were, said out loud so a change
-  // of rung puts them back
+  // of rung puts them back. GRASS-PANEL (the user 30 Dec 14:54, their own panel live at the Plateau: "easier on the graphics card, looks denser IMHO and
+  // much farther"): the full rung's field is their row - fewer (20 a m2), bigger (x2.2), even (sigmaK 0) tufts to 310 m on 96 m blocks, no far thinning;
+  // the lean rung says hK, sigmaK, minH, block, maxCells and wideD out loud (the field's defaults) so a change of rung puts them back
   const ROCKS_AS = { reach: 300, near: 100, cell: 32, maxCells: 1000, aglFull: 200, aglOff: 450, aglPre: 520 };
   const DENSITY = {
     full: { ring: Object.assign({ on: true, reach: 220, density: 2, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0 }, CUT),
-            rocks: { reach: 800, near: 200, cell: 64, maxCells: 3000, aglFull: 536, aglOff: 1064, aglPre: 1144 }, wideSparse: 0.5,
-            field: { off: false, near: 15, reach: 100, taper: 0, aglFull: 27, aglOff: 100, aglPre: 160, tufts: Math.round(70 * CUT.grass), plainGreen: 0 } },
+            rocks: { reach: 800, near: 200, cell: 64, maxCells: 3000, aglFull: 536, aglOff: 1064, aglPre: 1144 }, wideSparse: 1,   // (GRASS-PANEL 30 Dec: the user's wideK 1 - no far thinning; was 0.5)
+            field: { off: false, near: 5, reach: 160, taper: 1.1, aglFull: 27, aglOff: 100, aglPre: 160, tufts: 20, hK: 2.2, sigmaK: 0, minH: 0.8, block: 4, maxCells: 4000, wideD: [15, 110], plainGreen: 0 } },   // GRASS-PANEL (the user's panel, 30 Dec 14:54; reach 310 -> 220 -> 160 and block 6 -> 4 after the flights: +1.6 ms work at the take-off with 310 / 6, +1.5 ms at home with 220 - the user: "reduce the length until it's not possible anymore"; was near 15, reach 100, taper 0, tufts 49, hK 1, sigmaK 1, minH 0.3, block 2, cells 1400, wideD 20-45)
     lean: { ring: Object.assign({ on: true, reach: 120, density: 1, castMinH: 1, castMinDebris: 1.0, castMinShrub: 1.2 }, CUT),
             rocks: ROCKS_AS,
-            field: { off: false, near: 8, reach: 50, taper: 1, aglFull: 15, aglOff: 50, aglPre: 110, tufts: Math.round(42 * CUT.grass), plainGreen: 1 } },   // plainGreen: GRASS ON GREEN by the imagery on the plain ground (below, at the nodes)
+            field: { off: false, near: 8, reach: 50, taper: 1, aglFull: 15, aglOff: 50, aglPre: 110, tufts: Math.round(42 * CUT.grass), hK: 1, sigmaK: 1, minH: 0.3, block: 2, maxCells: 1400, wideD: [20, 45], plainGreen: 1 } },   // plainGreen: GRASS ON GREEN by the imagery on the plain ground (below, at the nodes)
     off:  { ring: { on: false }, rocks: ROCKS_AS, field: { off: true } } };
   // COVER-SLIDERS (the user 9 Dec, via A0: "give me ample options for finding the best settings, maybe even SLIDERS PER TYPE"): one
   // factor per kind over the rung's own planting above (1 = the rung as the table says; 0 = none of that kind): grass (the ring's
