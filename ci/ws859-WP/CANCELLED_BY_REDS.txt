@@ -1,0 +1,1 @@
+CANCELLED BY REDS (2026-12-30T04:18:30Z): the WS-859 ready is withdrawn. NOTE: the cancel came after the job had already ENDED (04:05:12Z) and was pushed whole (3fa4b58e3): REDS WS859 W P DONE 04:04:55: PASS 3 / FAIL 0 / NO VERDICT 0 (FRAMECOST, FLIGHTREC, CABINFIRST). Nothing was cut; these results are for a withdrawn ready.
