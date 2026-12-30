@@ -69,3 +69,7 @@ DMGSKIN   PASS    87.7 s
 GATE DMGFABRIC: PASS
 DMGFABRIC PASS    75.5 s
 == line 13 start 18:39:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGMEMBERS
+   line 13 exit 0 18:40:26
+GATE DMGMEMBERS: PASS
+DMGMEMBERS PASS    37.6 s
+== line 14 start 18:40:26: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,CONTACT,TANKMOUNT,TURNPAD,MONOWHEEL,APHONEST,HANDLE,CABINLAMP,OBSTACLE,PICKHOVER,FINALCLEAR,AIDS
