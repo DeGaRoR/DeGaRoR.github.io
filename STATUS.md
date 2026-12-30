@@ -1,5 +1,5 @@
-2026-12-30T13:26:17Z
-RUNNING: c30f-W5 since 13:25Z 30 Dec - THE BRUTUS-5 FULL COUNT (* A0 REDS; claude/ci/c30f-1 = 17e8389824, the job commit on cand-4 572b586bf7; 27 lines of ci/c30f/c30f-W5.txt, run exactly as committed; ALONE - nothing else, no second tree, ~4 h; claude/ci-results-c30f-W5, ci/out-c30f-5/, pushed after every line) | then: IDLE (kept free) | DONE: vegdesk-1-WP 7f5c5f256 (DONE PASS 1 / FAIL 0, counts = cand-4-WP's; it had ended 12:36Z, before this job came), cand-4-WP 15c15f6d4 (DONE PASS 2 / FAIL 0), tsl-4 ad8de10eb, w8662p-WT 098a3a048, w8662-WT b2cb2ff87, w866-WT dadbdf800, c30tv-WW, c30tv-WTR, sgp-WT, tsl-3, w8622p-WT, sgl-1, tsl-2, tsl-1, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+2026-12-30T13:52:47Z
+RUNNING: c30f-W5 since 13:25Z 30 Dec (THE BRUTUS-5 FULL COUNT; 17e8389824 on cand-4; ALONE; claude/ci-results-c30f-W5) - lines 1-5 done: build 0, TOWNSLICE run 1 FAIL ('FAIL the longest road step was not halved: 155.1 -> 84.1 ms'), TOWNSLICE run 2 PASS, AFB0220 PASS; line 6 AUDIO running (27 lines) | then: IDLE (kept free) | DONE: vegdesk-1-WP 7f5c5f256 (PASS 1), cand-4-WP 15c15f6d4 (PASS 2), tsl-4 ad8de10eb, w8662p-WT 098a3a048, w8662-WT b2cb2ff87, w866-WT dadbdf800, c30tv-WW, c30tv-WTR, sgp-WT, tsl-3, w8622p-WT, sgl-1, tsl-2, tsl-1, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
 QUEUE PLACES: 1 c30f-W5 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
