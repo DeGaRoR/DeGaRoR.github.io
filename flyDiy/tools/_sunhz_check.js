@@ -98,4 +98,24 @@ ok(med(reads) <= 600 && p95(reads) <= 2500, '4 a walk reads the ground a few hun
   const o = { x: 0, y: 2, z: 0 }, s = (150 - 2) / 1500;   // a 12 m wide wall 1.5 km north, 150 m high - between the old x1.7 points 965 and 1641
   const hid = G.sunClear(o, dirOf(0, s - 0.01), Wa, 0.006);   // (the old x1.7 walk's points at 965 / 1641 m straddle the wall)
   ok(hid < 0.02, '5 no ceiling: the dense walk sees a thin wall the old walk stepped over (share ' + hid.toFixed(3) + ')'); }
+
+// ---- 6 the world-wide ceiling KEPT (WS-862, A0 30 Dec: the walk over the whole world cost 137 ms cold, 67-71 warm - never in a
+// flight frame): the island's part walked once for the world's life, the premises' part once per record (inside the set), every
+// other ask from the kept answer; the page works it out while the world loads; a true bound still; only the world's own bounds
+{ const K = W.groundMaxRect.world, WB = fs.readFileSync(path.join(SRC, 'world_boot.js'), 'utf8');
+  ok(/world\.groundMaxRect\(b\.x0, b\.z0, b\.x1, b\.z1\)/.test(WB), '6 the page asks the world-wide ceiling while the world loads (world_boot.js)');
+  if (ok(K && typeof K.walks === 'number' && typeof K.asks === 'number', '6 the world-wide ceiling is kept and counted (groundMaxRect.world)')) {
+    const w0 = K.walks, a0 = K.asks;
+    ok(w0 === 2, '6 since the world was made: the island walked once and the premises once (' + w0 + ' walks over ' + a0 + ' asks, rows 2-4 among them)');
+    let same = 0; for (let i = 0; i < 50; i++) if (W.groundMaxRect(B.x0, B.z0, B.x1, B.z1) === CAP) same++;
+    ok(K.walks === w0 && K.asks === a0 + 50 && same === 50, '6 fifty more asks: no walk, the same answer (' + (K.walks - w0) + ' walks, ' + same + ' of 50 the same)');
+    let top = -Infinity, cells = 0;
+    for (let x = B.x0; x + 256 <= B.x1; x += 1024) for (let z = B.z0; z + 256 <= B.z1; z += 1024) { const m = W.groundMaxRect(x, z, x + 256, z + 256); cells++; if (m < Infinity && m > top) top = m; }
+    ok(cells > 1000 && top <= CAP, '6 a true bound: over every one of ' + cells + ' cells of 256 m on a 1 km lattice (their highest ' + top.toFixed(1) + ' m, the kept ' + CAP.toFixed(1) + ' m)');
+    ok(W.groundMaxRect(B.x0 - 1, B.z0 - 1, B.x1 + 1, B.z1 + 1) === Infinity && W.groundMaxRect(B.x0, B.z0, B.x0 + 301, B.z0 + 301) === Infinity, '6 only the world\'s own bounds answer past the span (a box 1 m wider, a 301 m box: Infinity)');
+    W.premises.set(txt);
+    const w1 = K.walks; W.groundMaxRect(B.x0, B.z0, B.x1, B.z1);
+    ok(w1 === w0 + 1 && K.walks === w1, '6 a new premises record: its part walked once inside the set, the island not again, the next ask from the kept answer (' + (w1 - w0) + ' in the set, ' + (K.walks - w1) + ' after)');
+  }
+}
 end();
