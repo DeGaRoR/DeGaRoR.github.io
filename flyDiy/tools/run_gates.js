@@ -180,6 +180,7 @@ const GATES = [
   // = the aerodrome record; a normal-approach person refuses at least the expert's; the wind only on a one-way strip,
   // never a headwind's credit; the boundary; the card's words; pure. Then the roster's table (information)
   { id: 'PILOTCANFLY', file: '_canfly_check.js', tier: 'core' },
+  { id: 'PILOTSTEP', file: '_pilotstep_check.js', tier: 'core', wall: 600 },   // SMOOTH BRUTUS-5 (A0 30 Dec): no pilot step stalls the worker (row 6b)
   // THE NAV (G202.1): the navigator and the units, pure and fast
   { id: 'NAV', file: 'test_nav.js', tier: 'core' },
   // G1375 STRIP-SURFACE: every aerodrome of both worlds says its surface, the gear rule (wheels / floats / amphibian /
