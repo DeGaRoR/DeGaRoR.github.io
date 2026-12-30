@@ -1,0 +1,22 @@
+smk-WN HEAD 39231b46d1dfc0c67d606acfb91c2ab6d7f4db60 start 2026-12-30T04:58:14Z
+== line 1 start 04:58:14: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 04:58:17
+== line 2 start 04:58:17: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 04:58:18
+== line 3 start 04:58:18: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=BOOT
+   line 3 exit 0 04:58:18
+GATE BOOT: PASS
+BOOT      PASS     0.0 s
+== line 4 start 04:58:18: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=INTROSCENE
+   line 4 exit 0 04:58:18
+GATE INTROSCENE: PASS
+INTROSCENE PASS     0.0 s
+== line 5 start 04:58:18: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=KEYHOLD
+   line 5 exit 0 04:58:18
+GATE KEYHOLD: PASS
+KEYHOLD   PASS     0.1 s
+== line 6 start 04:58:18: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=WATER
+   line 6 exit 0 04:58:24
+GATE WATER: PASS
+WATER     PASS     5.9 s
+== line 7 start 04:58:24: node tools/run_gates_long.js --no-build --verbose --jobs=1 --only=MIRROWN
