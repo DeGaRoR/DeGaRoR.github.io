@@ -1,6 +1,16 @@
-RUNNING stepcost-3 on WORKER-4, 01:35Z; run.sh's summary so far (ci/stepcost-3/out-stepcost-3/summary.txt):
+RUNNING stepcost-3 on WORKER-4, 01:57Z; run.sh's summary so far (ci/stepcost-3/out-stepcost-3/summary.txt):
 stepcost-3 HEAD f2a7fc6d8d9a916a513e08355bc05fa61366ebcd node v22.23.5 nproc 4
 CHECK tools/_pilotstep_check.js | exit 0
 CHECK src/core/29_obstacles.js | exit 0
 CHECK src/core/44_vprofile.js | exit 0
 BUILD A | exit 0
+SHOW A 20000 | exit 1 | GATE PILOTSTEP: FAIL (6)
+  A 20000   Cub HOME > w7, then w6: 54000 steps, track ad1d2465, median 0.033 ms, drawn trees at the end 101 sets / 211330 trunks (--fill=20000 a km2), end TAXI | setDest w6 60 s into the climb: not reached
+  A 20000     slowest: t 0 DEPART>TAXI 22.79 ms, 7101 world questions at (-152, 618) 1 m up
+  A 20000     most questions: t 0 DEPART>TAXI 22.79 ms, 7101 world questions at (-152, 618) 1 m up
+  A 20000   Cub w14 circuit: 36000 steps, track 8ac9162c, median 0.126 ms, drawn trees at the end 101 sets / 211330 trunks (--fill=20000 a km2), end TAXI
+  A 20000     slowest: t 0 DEPART>TAXI 7.33 ms, 7101 world questions at (-4804, -13487) 1 m up
+  A 20000     most questions: t 0 DEPART>TAXI 7.33 ms, 7101 world questions at (-4804, -13487) 1 m up
+  A 20000   Cub HOME circuit: 36000 steps, track 47436e51, median 0.040 ms, drawn trees at the end 101 sets / 211330 trunks (--fill=20000 a km2), end TAXI
+  A 20000     slowest: t 0 DEPART>TAXI 6.03 ms, 7101 world questions at (-152, 618) 1 m up
+  A 20000     most questions: t 0 DEPART>TAXI 6.03 ms, 7101 world questions at (-152, 618) 1 m up
