@@ -19,3 +19,4 @@ GDSLICE   PASS   939.7 s
 == line 5 start 15:59:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
 == PAUSED 15:59:28 by [CLOUD] WORKER-9 after line 4 (A0 REDS: treelight-4t and treelight-6 slotted between two lines); line 5 had only just started: killed, no verdict, re-run on resume (START=5)
 == RESUMED 16:04:13 by [CLOUD] WORKER-9: START=5 (after treelight-4t-WN, treelight-6-WN)
+== line 5 start 16:04:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
