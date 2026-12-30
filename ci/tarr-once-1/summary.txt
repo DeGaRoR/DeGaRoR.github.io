@@ -1,1 +1,3 @@
 RUNNING tarr-once-1 on WORKER-4 since 22:17Z, alone
+CHECK src/viewer/house_tarr.js | exit 0
+CHECK tools/_packinputs_check.js | exit 0
