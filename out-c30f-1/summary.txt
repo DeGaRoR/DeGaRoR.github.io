@@ -30,3 +30,7 @@ GATE GLLOSS
 GATE GLLOSS: PASS
 GLLOSS    PASS     0.1 s
 == line 9 start 15:44:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUTE
+   line 9 exit 0 16:29:09
+GATE ROUTE: PASS
+ROUTE     PASS  1097.3 s
+== line 10 start 16:29:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWIND

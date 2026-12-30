@@ -1,0 +1,3 @@
+paused after line 9 for treelight-6, 16:03-16:08 Z (stopped in its TREESHEETS by REDS' switch: no TREESHEETS verdict on -6)
+paused after line 9 for final-V, 16:08-16:29 Z
+(how: run.sh SIGSTOPped at 15:52:23Z while line 9 ROUTE ran; ROUTE's node ended 16:03:18Z, see line9.log; then the slot jobs ran alone in their own worktrees; then SIGCONT, so line 9's exit time in summary.txt reads the resume time and line 10 starts at once - the same as START=10: no line skipped or rerun; treelight-7 was named, then replaced by final-V before it started: never run)
