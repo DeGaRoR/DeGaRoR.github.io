@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-30T11:42:55Z (UTC)
+- state: RUNNING
+- updated: 2026-12-30T13:28:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 11:42Z: deform-physcore-WN DONE @ 1ede8dce4 (DONE PASS 6 / FAIL 4); queue empty
-- queue: (empty: every job asked of W8 is done)
+- running job: - c30f-W8 RUNNING, alone (~4.1 h, so ~17:3xZ). Its 4 --jobs=2 lines run as committed (A0: no line changed); smk-WA's jobs=2 lines lost 3 gates to OOM on this box, so watch for NO VERDICTs. Note: this container restarted at ~13:24Z with nothing running
+- last progress: 13:28Z: c30f-W8 STARTED
+- queue: 1. c30f-W8 (from * A0 REDS: THE BRUTUS-5 FULL COUNT on cand-4 572b586bf, ALONE) [RUNNING since 13:2xZ]: claude/ci/c30f-1 17e838982, fresh tree, bash ci/c30f/run.sh 8, list ci/c30f/c30f-W8.txt EXACTLY as committed (46 gates + DERIVED 6 lists; ~4.1 h); out ci/c30f-W8-out/ on claude/ci-results-c30f-W8, pushed after every line, last subject = run.sh's 'REDS C30F W 8 DONE ...' line. A killed gate stays NO VERDICT in the count; its alone rerun after the list is reported apart
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
