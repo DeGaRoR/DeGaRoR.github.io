@@ -6,3 +6,4 @@ W8 run.sh ended at 2026-12-30T05:44:39Z (rc not caught: supervisor replaced to a
 W8 ALONE RERUN STRIPINC start 05:44:42
 W8 ALONE RERUN PAVEXACT start 05:51:18
 W8 ALONE RERUN COMPSTEPS start 05:58:57
+W8 end 2026-12-30T06:06:59Z; alone reruns: STRIPINC PAVEXACT COMPSTEPS
