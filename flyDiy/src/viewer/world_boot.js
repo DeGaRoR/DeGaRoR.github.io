@@ -146,6 +146,9 @@ window.FLYDIY_WORLD_COMPOSE = function () {
   // the core and the viewer for the session. The physics worker fetches its own boot (sim_host.js simHostFetchBoot).
   if (islandAtBoot) { const B = window.ISLAND_BOOT; B.topo = B.payload = null; if (B.far) B.far.topo = B.far.payload = null; B.premFixture = null; }
   const world = makeWorld(0, { premises: premisesPlaced, island: islandAtBoot, flat: window.FLYDIY_WORLD === 'testfield' });
+  // WS-862: the ground's ceiling over the whole world (the glare's horizon cap) worked out HERE, while the world loads, and kept
+  // (20_world groundMaxWorld: the island's part once, the premises' part in each later set) - never a 70-140 ms flight frame
+  try { const b = world.bounds; if (world.island && b && typeof world.groundMaxRect === 'function') world.groundMaxRect(b.x0, b.z0, b.x1, b.z1); } catch (e) {}
   // THE HOUSES' OWN THREAD (G830, src/viewer/house_worker.js): it makes this same world from the same premises text and
   // the island's own files - its ~5 s beside the garage's boot - so the town step finds it ready to generate
   try { if (window.HOUSE_WORKER && premisesPlaced && window.ISLAND_BOOT) window.HOUSE_WORKER.start({ premises: premisesPlaced, island: window.ISLAND_BOOT.id, hydro: window.ISLAND_BOOT.hydro }); } catch (e) { console.warn('house worker:', e && e.message); }
