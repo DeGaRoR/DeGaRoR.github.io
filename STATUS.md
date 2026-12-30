@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-30T17:46:32Z (UTC)
+- updated: 2026-12-30T17:54:38Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-30T17:46:32Z final-V160 readers ended; holding
+- last progress: 2026-12-30T17:54:38Z final-V160 readers DONE: PASS 37 / FAIL 4 / NV 0 of 41; 6 for a timing/Chrome worker; holding
 
 ## Queue (in order)
-RUNNING: final-V160-WN readers (19c27d9b65, 41 node gates each alone) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 17:56Z 30 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -197,6 +197,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - treelight-3-WN (* A0 REDS, Brutus-5, claude/ready/treelight-3 = 5941004a8, after c30f's last line, no pause): DONE 15:21Z 30 Dec: PASS 6 (COMMITHYGIENE TREES IMPHOLD FADES GREENGRASS LAWN) / FAIL 1 (COVER row 8o GRASS-TRIO: 'rungs wrong: full') / NO VERDICT 0 / HELD 2 (COVERGROW, COVERBLOCKS: real-ms budget rows) -> claude/ci-results-treelight-3-WN (wall + peak RSS per gate; IMPHOLD mean rows)
 - c30f-W6 extra 'line 8 minus TAKEOFF (timed, moved to W5)' (A0): DONE 16:15Z 30 Dec on 17e83898 (worktree made again, built again): PASS 10 / FAIL 1 (SKISARDENT: PACKED, LANDING - 'run null m, null m left') / NO VERDICT 0 -> claude/ci-results-c30f-W6 extra-line8-minus-TAKEOFF/; treelight-3 COVER 8o row added word for word
 - final-V160-WN (* A0 REDS, Brutus-5): DONE 16:39Z 30 Dec on 19c27d9b65 (final-V ae4a7c9b3d an ancestor; both --check ok): PASS 4 / FAIL 0 (COMMITHYGIENE COVER GREENGRASS LAWN) -> claude/ci-results-final-V160-WN (diff_stat.txt, diff_cover_check.txt)
+- final-V160-WN readers (* A0 REDS): DONE 17:46Z 30 Dec on 19c27d9b65: 41 node readers each alone: PASS 37 / FAIL 4 (DMGSCAR 2 rows known; MEDIA: handbook chunk untracked; TERRAINMATCH 11 rows; CONTACT = master's 7) / NV 0; 6 for a timing/Chrome worker (ASSETS NOCONES LOOKS SCENERYED PAVEMENT PREMISES); 72 page-in-node loaders listed, not run -> readers.txt on claude/ci-results-final-V160-WN
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
