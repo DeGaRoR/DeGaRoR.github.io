@@ -25,3 +25,5 @@ GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice
   FAIL sliced: page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
 GATE TOWNSLICE: FAIL
 CONTROL LIVE NO (exit 1)
+
+== WORKER-5 07:06:31: TERRAINMATCH had no GATE line (exit 1 after 9 s: 'ReferenceError: o is not defined' at nearRunway, tools/ground_drawn.js:112, required from tools/terrain_match.js:35). Its lone rerun, alone in a fresh tree at the same SHA with a fresh build (rerun_TERRAINMATCH.log), crashed the same way with no GATE line. TERRAINMATCH: NO VERDICT. The other verdicts stand as above: COMMITHYGIENE PREMISES PAVEMENT ROADLOD COMPSTEPS PATCHWORKER PASS, TOWNSLICE FAIL, extra.sh CONTROL LIVE NO.

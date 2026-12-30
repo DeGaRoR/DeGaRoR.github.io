@@ -1,0 +1,109 @@
+== WORKER-5 lone rerun of TERRAINMATCH, 2026-12-30T07:06:02Z, fresh tree at 98e665b96f5d5316ace67e4ff5503c12bfee9632, HEAD 98e665b96f5d5316ace67e4ff5503c12bfee9632, alone
+BUILD exit 0
+=== TERRAINMATCH ===
+ok   the bounds: East Point's over-runs as they were are red, and 40 mm on another strip is red
+[stderr]
+<anonymous_script>:12
+    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }
+           ^
+
+ReferenceError: o is not defined
+    at nearRunway (eval at <anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/ground_drawn.js:77:36), <anonymous>:12:12)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/ground_drawn.js:112:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at /tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/terrain_match.js:35:76
+
+Node.js v22.23.5
+node:child_process:955
+    throw err;
+    ^
+
+Error: Command failed: /opt/node22/bin/node /tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/terrain_match.js --preset gamer --brief --json /tmp/terrainmatch-xFWKyx/tm_gamer.json
+<anonymous_script>:12
+    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }
+           ^
+
+ReferenceError: o is not defined
+    at nearRunway (eval at <anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/ground_drawn.js:77:36), <anonymous>:12:12)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/ground_drawn.js:112:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at /tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/terrain_match.js:35:76
+
+Node.js v22.23.5
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at node (/tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/_terrainmatch_check.js:35:28)
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/_terrainmatch_check.js:77:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    '<anonymous_script>:12\n' +
+      '    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }\n' +
+      '           ^\n' +
+      '\n' +
+      'ReferenceError: o is not defined\n' +
+      '    at nearRunway (eval at <anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/ground_drawn.js:77:36), <anonymous>:12:12)\n' +
+      '    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/ground_drawn.js:112:77)\n' +
+      '    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n' +
+      '    at Object..js (node:internal/modules/cjs/loader:1913:10)\n' +
+      '    at Module.load (node:internal/modules/cjs/loader:1505:32)\n' +
+      '    at Function._load (node:internal/modules/cjs/loader:1309:12)\n' +
+      '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n' +
+      '    at Module.require (node:internal/modules/cjs/loader:1527:12)\n' +
+      '    at require (node:internal/modules/helpers:147:16)\n' +
+      '    at /tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/terrain_match.js:35:76\n' +
+      '\n' +
+      'Node.js v22.23.5\n'
+  ],
+  pid: 30500,
+  stdout: '',
+  stderr: '<anonymous_script>:12\n' +
+    '    let B; if (o.game && !(o.editing && o.editing())) { if (SIDEG.k !== O.runways) { SIDEG.k = O.runways; SIDEG.B = refineBoxes(O.runways, PG, REFINE_NEAR); } B = SIDEG.B; }\n' +
+    '           ^\n' +
+    '\n' +
+    'ReferenceError: o is not defined\n' +
+    '    at nearRunway (eval at <anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/ground_drawn.js:77:36), <anonymous>:12:12)\n' +
+    '    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/ground_drawn.js:112:77)\n' +
+    '    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n' +
+    '    at Object..js (node:internal/modules/cjs/loader:1913:10)\n' +
+    '    at Module.load (node:internal/modules/cjs/loader:1505:32)\n' +
+    '    at Function._load (node:internal/modules/cjs/loader:1309:12)\n' +
+    '    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n' +
+    '    at Module.require (node:internal/modules/cjs/loader:1527:12)\n' +
+    '    at require (node:internal/modules/helpers:147:16)\n' +
+    '    at /tmp/claude-0/s/667929134728/scratchpad/w_tmrr/flyDiy/tools/terrain_match.js:35:76\n' +
+    '\n' +
+    'Node.js v22.23.5\n'
+}
+
+Node.js v22.23.5
+(exit code 1)
+
+──────── summary ────────
+TERRAINMATCH FAIL     8.9 s
+total              8.9 s
+
+BATTERY: FAIL — never deliver red.
+## exit 1
+== end 07:06:15
