@@ -32,3 +32,14 @@ COVER     PASS    67.5 s
   ok   21i the water lilies: contrast 1.60 round their own mean, brightness x0.28, colour x0.55, hue -0.04, on uniforms of their own - the flowers' stay as they were  (uLight 0.28, uSat 0.55, uFlat 1.6, uFlatMean 0.2, uHue -0.04)
   ok   22a the full rung: the user's GRASS-PANEL row (30 Dec 14:54: "Look at that, easier on the graphics card, looks denser IMHO and much farther") - 20 tufts a m2 x2.2 tall, even, from 5 to 220 m, taper 1.1, no far thinning, 64 m blocks (the user's row of 30 Dec, reach and block cut after the flights: +1.6 ms work at the take-off with 310 / 6), cut grass floored at 0.8 m; the bigger rocks to 800 m  (220 1.1 1 27 100 160 5 20 2.2 4 15,110 0 0.8 4000; 800 200 64 3000 536 1064 1144)
   ok   22c Gamer's trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs  (retro off mid, current lean mid, gamer full mid80, ultra full far)
+== line 5 start 16:17:06: node tools/run_gates.js --no-build --jobs=1 --verbose --only=GREENGRASS
+   line 5 exit 0 16:17:46 wall 40 s, peak RSS one process 581 MB, all processes 581 MB (ps every 10 s)
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GREENGRASS PASS    38.4 s
+   rows naming /index|winding|triangle|mean|card|trunk/ (any result; FAIL rows above):
+  ok   6 a bare type grows the meadow row (h 0.3); 60753 instances, mean scale 0.0032
+  ok   10a the weeds band: denser and taller (x weedsD 1.3, weedsH 1.8)  (515 -> 616 tufts (x1.20), mean scale x1.66)
+  ok   12a groundMeanAt is found in render_world.js  (493 characters)
+  ok   12d on a textured step, the sets' mean as before  (76078 tufts, green / red 0.83)
+  ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (76078 tufts, green / red 0.83)
