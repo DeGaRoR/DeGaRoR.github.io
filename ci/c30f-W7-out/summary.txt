@@ -70,3 +70,10 @@ ARMLOAD   PASS   611.3 s
 GATE OBSTARM: PASS
 OBSTARM   PASS   198.3 s
 == line 19 start 14:56:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
+   line 19 exit 0 15:26:48
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+TAXICLEAR PASS   684.6 s  [4 shards]
+== line 20 start 15:26:48: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
