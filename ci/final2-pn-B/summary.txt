@@ -22,3 +22,7 @@ PHONEFX   PASS    74.7 s
    line 6 exit 0 22:48:15 wall 220 s, peak RSS one process 6118 MB, all processes 6118 MB (ps every 10 s)
 GATE PHONETRIP: PASS
 PHONETRIP PASS   217.5 s
+== line 7 start 22:48:17: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+   line 7 exit 0 22:56:08 wall 471 s, peak RSS one process 5389 MB, all processes 5389 MB (ps every 10 s)
+GATE POSEHIDDEN: PASS
+POSEHIDDEN PASS   465.9 s
