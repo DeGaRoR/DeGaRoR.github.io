@@ -10,3 +10,4 @@ cp /tmp/claude-0/s/347597138356/scratchpad/q/pr_cand-3-WP ci/cand-3-WP/commands.
 ( cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS > ../ci/cand-3-WP/PROGRAMS.log 2>&1; echo "PROGRAMS exit $?" | tee -a ../ci/cand-3-WP/PROGRAMS.log; grep -E "^GATE PROGRAMS:|^PROGRAMS +(PASS|FAIL)" ../ci/cand-3-WP/PROGRAMS.log ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD cand-3-WP "after PROGRAMS"
 bash /tmp/claude-0/s/347597138356/scratchpad/cand3_list.sh
 HEADCHECK git rev-parse HEAD = 7e43db8a235633d950ceeb3c7fdb45187ce8e61a = the job's ref 7e43db8a235633d950ceeb3c7fdb45187ce8e61a
+end 2026-12-30T12:43:07Z
