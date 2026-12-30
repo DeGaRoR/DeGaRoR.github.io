@@ -3,3 +3,7 @@ cand-3-WN HEAD 7e43db8a235633d950ceeb3c7fdb45187ce8e61a start 2026-12-30T11:51:5
    line 1 exit 0 11:51:56
 == line 2 start 11:51:58: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build, never committed
    line 2 exit 0 11:52:01
+== line 3 start 11:52:03: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   line 3 exit 0 11:52:06
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     3.0 s
