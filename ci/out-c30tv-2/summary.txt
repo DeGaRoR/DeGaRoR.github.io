@@ -28,3 +28,8 @@ GEN       PASS  1134.6 s
 GATE DMGDRIVE: PASS
 DMGDRIVE  PASS   662.4 s
 == line 8 start 02:47:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+   line 8 exit 0 02:54:19
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+GATE PROFILE: PASS
+PROFILE   PASS   436.6 s
+== line 9 start 02:54:19: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,LIGHTWING,TREEHIT,AFB0220,LINEUP,TRAILER,BOATLAB,VILLAGE,PHYSPAGES,ONEWAYLAND,HYDROTRIM,LIVERYSET
