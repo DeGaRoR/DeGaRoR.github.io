@@ -1,4 +1,4 @@
-RUNNING stepcost-7 on WORKER-4, 03:50Z; run.sh's summary so far (ci/stepcost-7/out-stepcost-7/summary.txt):
+RUNNING stepcost-7 on WORKER-4, 04:02Z; run.sh's summary so far (ci/stepcost-7/out-stepcost-7/summary.txt):
 stepcost-7 HEAD bce30afbf6356fc0ffd1cc6c5d6e2b5135ab22f0 node v22.23.5 nproc 4
 CHECK tools/_pilotstep_check.js | exit 0
 CHECK src/core/29_obstacles.js | exit 0
@@ -6,3 +6,32 @@ CHECK src/core/44_vprofile.js | exit 0
 CHECK tools/run_gates.js | exit 0
 BUILD A | exit 0
 RUNGATES | exit 0 | GATE PILOTSTEP: PASS
+SHOW A 20000 | exit 0 | GATE PILOTSTEP: PASS
+  A 20000   Cub HOME > w7, then w6: 54000 steps, track fa2de31c, median 0.092 ms, drawn trees at the end 115 sets / 235021 trunks (--fill=20000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+  A 20000     first air t 146.2 s, air steps 45227
+  A 20000     slowest: t 242.78 CLIMB>ENROUTE 27.62 ms, 18415 world questions, 1445 trunks walked [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 14.0 ms (9608 of the questions) at (-1848, -1124) 303 m up
+  A 20000     most questions: t 242.78 CLIMB>ENROUTE 27.62 ms, 18415 world questions, 1445 trunks walked [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5288, near 0], VPROFILE.plan x1 14.0 ms (9608 of the questions) at (-1848, -1124) 303 m up
+  A 20000     most trunks walked: t 0 DEPART>TAXI 22.36 ms, 7101 world questions, 10005 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  A 20000   ok   Cub HOME > w7, then w6: A. no pilot step over 40 ms (27.6 ms, machine median 0.092 ms)
+  A 20000   ok   Cub HOME > w7, then w6: B1. no pilot step asks the world over 25000 questions (18415)
+  A 20000   ok   Cub HOME > w7, then w6: B2. no pilot step walks over 30000 drawn trunks (10005)
+  A 20000   ok   Cub HOME > w7, then w6: C. the flight reaches the air (first CLIMB off the ground: t 146.2 s)
+  A 20000   Cub w14 circuit from the line-up: 14553 steps, track 59ec5b87, median 0.076 ms, drawn trees at the end 106 sets / 108646 trunks (--fill=20000 a km2), end STOPPED (completed)
+  A 20000     first air t 21.9 s, air steps 13241
+  A 20000     slowest: t 80.33 CLIMB>CROSSWIND 7.40 ms, 8682 world questions, 3609 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-6461, -13014) 219 m up
+  A 20000     most questions: t 80.33 CLIMB>CROSSWIND 7.40 ms, 8682 world questions, 3609 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-6461, -13014) 219 m up
+  A 20000     most trunks walked: t 80.33 CLIMB>CROSSWIND 7.40 ms, 8682 world questions, 3609 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-6461, -13014) 219 m up
+  A 20000   ok   Cub w14 circuit from the line-up: A. no pilot step over 40 ms (7.4 ms, machine median 0.076 ms)
+  A 20000   ok   Cub w14 circuit from the line-up: B1. no pilot step asks the world over 25000 questions (8682)
+  A 20000   ok   Cub w14 circuit from the line-up: B2. no pilot step walks over 30000 drawn trunks (3609)
+  A 20000   ok   Cub w14 circuit from the line-up: C. the flight reaches the air (first CLIMB off the ground: t 21.9 s)
+  A 20000   Cub HOME circuit: 29643 steps, track 8594cda1, median 0.060 ms, drawn trees at the end 123 sets / 176520 trunks (--fill=20000 a km2), end STOPPED (completed)
+  A 20000     first air t 146.2 s, air steps 20870
+  A 20000     slowest: t 0 DEPART>TAXI 8.24 ms, 7101 world questions, 10005 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  A 20000     most questions: t 0 DEPART>TAXI 8.24 ms, 7101 world questions, 10005 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  A 20000     most trunks walked: t 0 DEPART>TAXI 8.24 ms, 7101 world questions, 10005 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  A 20000   ok   Cub HOME circuit: A. no pilot step over 40 ms (8.2 ms, machine median 0.060 ms)
+  A 20000   ok   Cub HOME circuit: B1. no pilot step asks the world over 25000 questions (7101)
+  A 20000   ok   Cub HOME circuit: B2. no pilot step walks over 30000 drawn trunks (10005)
+  A 20000   ok   Cub HOME circuit: C. the flight reaches the air (first CLIMB off the ground: t 146.2 s)
+BUILD B | exit 0
