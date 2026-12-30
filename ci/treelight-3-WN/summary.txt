@@ -15,3 +15,6 @@ LAWN  GATE LAWN: PASS  | exit 0, wall 41 s, peak RSS tree 2655 MB, biggest proce
 COVERGROW  HELD (not run: real-ms budget verdict, HELD.txt)
 COVERBLOCKS  HELD (not run: real-ms budget verdict, HELD.txt)
 treelight-3-WN DONE 15:21Z: PASS 6 / FAIL 1 / NO VERDICT 0 / HELD 2 (COVERGROW, COVERBLOCKS)
+
+== COVER row 8o on treelight-3 (5941004a8), word for word from COVER.log line 30, whole row:
+  FAIL 8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: full)
