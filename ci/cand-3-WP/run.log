@@ -35,3 +35,7 @@ pushed (after NOCONES): 4481c0ce48
 SPLAT exit 0
 GATE SPLAT: PASS
 SPLAT     PASS     5.4 s
+pushed (after SPLAT): fea3f2f72a
+TOWNSLICE exit 0
+GATE TOWNSLICE: PASS
+TOWNSLICE PASS   456.5 s
