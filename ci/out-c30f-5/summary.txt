@@ -15,3 +15,7 @@ GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice
 GATE TOWNSLICE: PASS
 TOWNSLICE PASS   547.3 s
 == line 5 start 13:44:40: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=AFB0220
+   line 5 exit 0 13:49:58
+GATE AFB0220: PASS
+AFB0220   PASS   317.7 s
+== line 6 start 13:49:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=AUDIO
