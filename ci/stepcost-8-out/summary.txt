@@ -1,3 +1,43 @@
 stepcost-8 HEAD 20537564f5ef1437b6328f62722606f700356a78 node v22.24.0 nproc 4
 CHECK | exit 0
 BUILD A | exit 0
+SHOW A 12000+wood | exit 1 | GATE PILOTSTEP: FAIL (1)
+  A   Cub HOME > w7, then w6: 54000 steps, track 2cae057e, median 0.168 ms, drawn trees at the end 116 sets / 239734 trunks (--fill=12000 a km2), end ENROUTE | setDest w6 60 s into the climb: replan
+  A     first air t 146.2 s, air steps 45227
+  A     slowest: t 242.78 CLIMB>ENROUTE 46.80 ms, 18418 world questions, 6992 trunks walked [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5291, near 0], VPROFILE.plan x1 27.9 ms (9611 of the questions) at (-1848, -1124) 303 m up
+  A     most questions: t 242.78 CLIMB>ENROUTE 46.80 ms, 18418 world questions, 6992 trunks walked [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5291, near 0], VPROFILE.plan x1 27.9 ms (9611 of the questions) at (-1848, -1124) 303 m up
+  A       phase t 242.78 CLIMB>ENROUTE 46.80 ms, 18418 world questions, 6992 trunks walked [terrainH 6449, waterH 3528, canopyH 3150, canopyAt 5291, near 0], VPROFILE.plan x1 27.9 ms (9611 of the questions) at (-1848, -1124) 303 m up
+  A     most trunks walked: t 0 DEPART>TAXI 31.92 ms, 7101 world questions, 11618 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  A   FAIL Cub HOME > w7, then w6: A. no pilot step over 40 ms (46.8 ms, machine median 0.168 ms)
+  A   ok   Cub HOME > w7, then w6: B1. no pilot step asks the world over 25000 questions (18418)
+  A   ok   Cub HOME > w7, then w6: B2. no pilot step walks over 30000 drawn trunks (11618)
+  A   ok   Cub HOME > w7, then w6: C. the flight reaches the air (first CLIMB off the ground: t 146.2 s)
+  A   Cub w14 circuit from the line-up: 26861 steps, track 9b07a99b, median 0.139 ms, drawn trees at the end 108 sets / 163500 trunks (--fill=12000 a km2), end STOPPED (completed)
+  A     first air t 21.8 s, air steps 25552
+  A     slowest: t 80.27 CLIMB>CROSSWIND 10.81 ms, 8682 world questions, 12049 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-3366, -13818) 107 m up
+  A     most questions: t 80.27 CLIMB>CROSSWIND 10.81 ms, 8682 world questions, 12049 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-3366, -13818) 107 m up
+  A       phase t 80.27 CLIMB>CROSSWIND 10.81 ms, 8682 world questions, 12049 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-3366, -13818) 107 m up
+  A       phase t 171.67 CROSSWIND>DOWNWIND 0.24 ms, 69 world questions, 0 trunks walked at (-3310, -14393) 235 m up
+  A       phase t 320.02 DOWNWIND>BASE 0.12 ms, 25 world questions, 0 trunks walked at (-6834, -13492) 228 m up
+  A       phase t 343.92 BASE>FINAL 0.23 ms, 25 world questions, 0 trunks walked at (-6878, -13035) 188 m up
+  A       phase t 425.48 FINAL>FLARE 0.63 ms, 93 world questions, 0 trunks walked at (-5446, -13277) 8 m up
+  A     most trunks walked: t 80.27 CLIMB>CROSSWIND 10.81 ms, 8682 world questions, 12049 trunks walked [terrainH 4231, waterH 2390, canopyH 2061, canopyAt 0, near 0] at (-3366, -13818) 107 m up
+  A   ok   Cub w14 circuit from the line-up: A. no pilot step over 40 ms (10.8 ms, machine median 0.139 ms)
+  A   ok   Cub w14 circuit from the line-up: B1. no pilot step asks the world over 25000 questions (8682)
+  A   ok   Cub w14 circuit from the line-up: B2. no pilot step walks over 30000 drawn trunks (12049)
+  A   ok   Cub w14 circuit from the line-up: C. the flight reaches the air (first CLIMB off the ground: t 21.8 s)
+  A   Cub HOME circuit: 29644 steps, track dc46f4cc, median 0.122 ms, drawn trees at the end 124 sets / 204361 trunks (--fill=12000 a km2), end STOPPED (completed)
+  A     first air t 146.2 s, air steps 20871
+  A     slowest: t 0 DEPART>TAXI 7.52 ms, 7101 world questions, 11618 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  A     most questions: t 0 DEPART>TAXI 7.52 ms, 7101 world questions, 11618 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  A       phase t 204.67 CLIMB>CROSSWIND 2.86 ms, 1809 world questions, 338 trunks walked [terrainH 793, waterH 722, canopyH 294, canopyAt 0, near 0] at (-1132, -502) 178 m up
+  A       phase t 226.83 CROSSWIND>DOWNWIND 0.20 ms, 69 world questions, 0 trunks walked at (-1542, -329) 261 m up
+  A       phase t 366.83 DOWNWIND>BASE 0.12 ms, 25 world questions, 0 trunks walked at (858, 1966) 213 m up
+  A       phase t 390.77 BASE>FINAL 0.12 ms, 25 world questions, 0 trunks walked at (1260, 1744) 170 m up
+  A       phase t 473.4 FINAL>FLARE 0.37 ms, 129 world questions, 0 trunks walked at (235, 687) 8 m up
+  A     most trunks walked: t 0 DEPART>TAXI 7.52 ms, 7101 world questions, 11618 trunks walked [terrainH 3552, waterH 1779, canopyH 1770, canopyAt 0, near 0] at (-152, 618) 1 m up
+  A   ok   Cub HOME circuit: A. no pilot step over 40 ms (7.5 ms, machine median 0.122 ms)
+  A   ok   Cub HOME circuit: B1. no pilot step asks the world over 25000 questions (7101)
+  A   ok   Cub HOME circuit: B2. no pilot step walks over 30000 drawn trunks (11618)
+  A   ok   Cub HOME circuit: C. the flight reaches the air (first CLIMB off the ground: t 146.2 s)
+BUILD B | exit 0
