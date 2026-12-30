@@ -1,0 +1,7 @@
+HELD at [CLOUD] WORKER-9 - ig1-WN (ref claude/ci/ig1-1 = 6329bb9884f59451c55f388da54a3d428ec2cd1a). The hold is per line; every other line runs as committed; the list is not edited.
+line 7  TREESHEETS (tools/_treesheets_check.js): OPENS A BROWSER - start() (line 94) calls require('./page_rig.js').start({ soft: true, ... }), and page_rig.js:226 spawns Chrome
+        ('--headless=new', '--remote-debugging-port=...'); the gate runs its page part (rows P0...) whenever run_gates runs it. W9 is NODE ONLY (the user's rule): no browser gates.
+line 8  IMPSHARE (tools/_impshare_check.js): OPENS A BROWSER - its node rows run first, then (line 44) require('./page_rig.js').start({ needGpu: false, q: 'gfx=potato', ... }) launches Chrome;
+        only '--no-browser' skips it, and run_gates passes no such flag. Same rule.
+Neither is timed by W9's read (TREESHEETS' and IMPSHARE's Date.now only prints seconds). A box that may open Chrome can run lines 7 and 8 alone.
+The other gates, by W9's read at this ref: IMPHOLD (fixed ms constants), TREES, TREEWALK (times printed only), FARSLOTS, SMALLFAR, PATCHFAR (no clock) - not timed, no browser.
