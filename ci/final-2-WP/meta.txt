@@ -10,3 +10,4 @@ cp /tmp/claude-0/s/347597138356/scratchpad/q/qb_final-2-WP ci/final-2-WP/command
 [ -f ci/final-2-WP/CHECK_OK ] && ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" | tee ../ci/final-2-WP/long_copy.txt )
 [ -f ci/final-2-WP/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/f2_list.sh
 HEADCHECK git rev-parse HEAD = da78e1c307345784934b4c22e4148cd2ed1f371d = the job's ref da78e1c307345784934b4c22e4148cd2ed1f371d
+end 2026-12-30T19:40:13Z
