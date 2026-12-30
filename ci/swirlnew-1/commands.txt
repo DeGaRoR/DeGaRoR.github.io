@@ -1,0 +1,8 @@
+# swirlnew-1 (WORKER-5), A0 for Engines; claude/ready/swirlnew-1 = d66dfa1eb92e730fd71926013a37951b39ad4939; fresh detached tree; from flyDiy; alone
+1  node --check src/core/30_solver.js && node --check src/viewer/app.js && node --check src/viewer/sim_link.js && node --check src/viewer/sim_host.js && node --check tools/_engtorque_check.js   (stop on failure)
+2  rm -rf tools/.joincache && node tools/build.js   (not committed); sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js
+3  node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+4  node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGTORQUE   (A0 wrote --no-build --jobs=1 --only=ENGTORQUE; --verbose added because run_gates prints a PASSING gate's output - the INFO lines asked for - only with it)
+5  node tools/_engtorque_check.js --selftest
+6  node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGCONFIG / HEADING / RPM / UISMOKE / FLIGHTREC, each alone
+7  FLYDIY_SWIRL=new node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGCONFIG   (a read, not a verdict)

@@ -1,0 +1,1 @@
+swirlnew-1 (WORKER-5) - ref claude/ready/swirlnew-1 = d66dfa1eb92e730fd71926013a37951b39ad4939
