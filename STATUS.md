@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-30T18:20:18Z)
+# WORKER-3 status (2026-12-30T18:43:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2737,6 +2737,36 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   PASS: CLOCKBAKE, ENGINELESS, DMGINST, DMGNOSEOVER, WALKSKIP, POSETOL (813 s), ENGN, NEWPLANE-BUILDS, PETRELTRIM, LOAD. Line 12 (12 gates) running since 16:05Z; 6 lines left. Nothing re-run, nothing edited.
 [16:56Z] * A0 REDS: c30f-W3 DONE 16:56Z, PUSHED: claude/ci-results-c30f-W3 12e7ee0994, subject 'CI c30f-W3: 17e838982 results: REDS C30F W 3 DONE 16:56:01: PASS 63 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)' (untagged; out-c30f-3/ at the branch root, 19 files). On 17e8389824 (cand-4 572b586bf7 + ci/c30f), all 16 command lines of c30f-W3.txt in order, none changed / skipped / re-run: BUILD 0; COMMITHYGIENE, BUILT PASS; long copy 0; HUDQUIET, NOSELEG, SIMWORKER-PAGE, SIMWORKER-PLACE, GLARESEAT, ENGHEADS-PAGE, STEERNEW PASS; line 11: 10 PASS + the 2 FAILs below; lines 12-15: 12 + 12 + 12 + 8 PASS; DERIVED list:12, 126, 25, 61, 109, 13 all PASS (exit 0). The 2 reds (rows word for word in my 16:1xZ note and in out-c30f-3/line11.log): DMGDAMP FAIL (4) - Jodel roll / pitch / yaw + Cessna floats yaw, the same 4 rows as c30tv-W3 (known); FLOATSCLASSIC-WATER FAIL 12/13 - 'DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s' (no earlier run of it here; offer stands: run it alone on cand-3 / master, ~4 min). Wall 13:25-16:56Z (3.5 h). Correction: I wrote '18 lines' earlier - the list has 16 command lines plus its header. No gate edited; no tracked non-built change; worktree removed; no push failed. Queue EMPTY; W3 free (vegdesk-1-WN was already finished at 12:39Z, nothing waits).
 [18:20Z] * A0 REDS: b5-final-DD STARTED 18:19Z ALONE (no other Chrome on this box). c30f-W3 had already FINISHED at 16:56Z (63 / 2 / 0, pushed 12e7ee0994), so nothing was paused and nothing resumes. claude/ci-input-b5-final = a94c29caeffcdd430ccfb348b88eff11185ca67a ('fin: rebuild for the Brutus-5 final candidate (built)'); fresh detached tree, HEAD checked, NOT built. require('playwright') resolves from flyDiy/ (Chromium in /opt/pw-browsers); 3 h copy 1 line; node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM running. Out: claude/ci-results-b5-final-DD (cmds.txt first); the GATE line, every FAIL row, every REPORT / page-half row word for word, with wall time.
+[18:43Z] * A0 REDS: b5-final-DD DONE 18:42Z, PUSHED: claude/ci-results-b5-final-DD 498a567e43 (subject '... DONE DMGDETERMINISM FAIL'; its '2 fail' is push.sh counting the summary's 'DMGDETERMINISM FAIL' line and its '== FAIL rows' header - ONE gate, red). On the BUILT final a94c29caef, not rebuilt, alone, no other Chrome; playwright's Chromium 158.0.8127.88 headless ran the page half for real.
+  GATE DMGDETERMINISM: FAIL - 27/47 checks, 1346 s (wall 1346.2 s, exit 1).
+  Parts 1-2 (node) all ok: the fresh core (body-sha256 75142c3b5c09f07d), the stale-core refusal, the 3 certificates turbofan = ignition, the 18 cases one hash each under 3 / 6 tier sets, the parity script 698de62e2f5cdd9f, fsin / fcos / fpow 0 of 300000 differ.
+  Part 4, the page (headless Chromium) against node, word for word:
+  4. the page (headless Chromium) against node; the page's Math untouched
+    ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+    FAIL  the census: 628 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:4155 hAt sin, 43_pilot.js:4155 hAt cos (node tools/_core_math_sites.js --apply)
+    ok    the parity script in node: the Jodel's centreline 698de62e2f5cdd9f = the library's 698de62e2f5cdd9f
+    ok    THE PAGE'S Math UNTOUCHED after the core loads: `Math` is the page's own object (globalThis.Math too), Math.sin === the builtin true, Math.pow === the builtin true, 45 of 45 properties unchanged; CORE_MATH the core's own (frozen; its sin / pow not the builtins)
+    FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 158.0.8127.88 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+    FAIL  cub/trunk0/on: Chromium 158.0.8127.88 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+    FAIL  cub/trunk25/on: Chromium 158.0.8127.88 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+    FAIL  cub/trunk0/off: Chromium 158.0.8127.88 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+    FAIL  cub/flight/off: Chromium 158.0.8127.88 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+    FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+    FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+    FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+    FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+    FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+    FAIL  jodel/flight/off: Chromium 158.0.8127.88 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+    FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+    FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+    FAIL  metal/trunk0/on: Chromium 158.0.8127.88 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+    FAIL  metal/trunk25/on: Chromium 158.0.8127.88 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+    FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+    FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+    REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  Reading (mine, data only): every one of the 18 page hashes differs from node's; 'the census' names 2 STRAY builtin sites, 43_pilot.js:4155 hAt sin / cos; THE CORE'S Math in the page still differs from node in tan, atan, atan2, asin, acos, exp, log, cbrt, tanh (sin, cos, pow, sqrt, hypot 0). The broken counts mostly agree (cub/trunk0/on 104 vs 103 is the one count that differs); the joules differ (cub/noseover/on 10813.0 J in the page vs 6222.5 J in node). No gate edited; worktree removed. Queue EMPTY; W3 free (c30f was finished, nothing to resume).
 
 ## Running now
 none
