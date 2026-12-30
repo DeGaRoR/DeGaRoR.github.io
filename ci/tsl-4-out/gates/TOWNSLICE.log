@@ -1,0 +1,22 @@
+=== TOWNSLICE ===
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1); children 223 s / 221 s
+1. today: the town owed at the garage, built in 924 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. sliced: the town owed at the garage, built in 34419 steps - done (blocks 17, ground box {"x0":-4544,"z0":-9280,"x1":-1472,"z1":-7616})
+1. the no-GL bake verdicts: today 38, sliced 38 - the same list (ash|AshTree_1 rungs sheet EMPTY, ash|AshTree_1 snag sheet EMPTY, birch|Birch1_20 rungs sheet EMPTY, birch|Birch1_20 snag sheet EMPTY, birch|Birch2_21 rungs sheet EMPTY, birch|Birch2_21 snag sheet EMPTY, birch|Birch3_26 rungs sheet EMPTY, birch|Birch3_26 snag sheet EMPTY, cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY, cedar_tree.glb|Cedar_LOD0 snag sheet EMPTY, dead_conifer|Coniferous Dead Tree 2_14 rungs sheet EMPTY, dead_conifer|Coniferous Dead Tree_13 rungs sheet EMPTY, dead_deciduous|DeciduousDead1_29 rungs sheet EMPTY, dead_deciduous|DeciduousDead2_28 rungs sheet EMPTY, fir_tree_georgeous.glb|Fir01_LOD0 rungs sheet EMPTY, fir_tree_georgeous.glb|Fir01_LOD0 snag sheet EMPTY, larch_tree.glb|Larch_LOD0 rungs sheet EMPTY, larch_tree.glb|Larch_LOD0 snag sheet EMPTY, maple|Maple_24 rungs sheet EMPTY, maple|Maple_24 snag sheet EMPTY, oak|Oak_25 rungs sheet EMPTY, oak|Oak_25 snag sheet EMPTY, pine_evolveduk.glb|Tree_0 rungs sheet EMPTY, pine_evolveduk.glb|Tree_0 snag sheet EMPTY, pine_georgeous.glb|Pine01_LOD0 rungs sheet EMPTY, pine_georgeous.glb|Pine01_LOD0 snag sheet EMPTY, pine_lampi.glb|bark04_0 rungs sheet EMPTY, pine_lampi.glb|bark04_0 snag sheet EMPTY, realistic_fir_trees_pack_lods_gameready.glb|Christmas tree rungs sheet EMPTY, realistic_fir_trees_pack_lods_gameready.glb|Christmas tree snag sheet EMPTY, realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 rungs sheet EMPTY, realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 snag sheet EMPTY, spruce_tree.glb|Spruce_LOD0 rungs sheet EMPTY, spruce_tree.glb|Spruce_LOD0 snag sheet EMPTY)
+2. the slice's clock: today 0 yields asked, sliced 33375 (switch on); sliced steps after a ribbon's yield 7556, patch levels 4559
+3. the families: far terrain 16 meshes, 582417 v | pave 17 meshes, 540573 v | pavement 57 meshes, 1966962 v | poles 312 meshes, 557408 v | premises:patch 1474 meshes, 7996369 v | rail 143 meshes, 3426054 v | road 53 meshes, 3188364 v | town:far 13 meshes, 12240 v | townkit 2 meshes, 1232338 v - the same bytes
+4. the longest step (node ms): road 140.2 -> 70.4, patch 111.0 -> 30.1, aprons 45.1 -> 63.5, the rest 35.7 -> 19.4; overall 140.2 -> 70.4
+5. the guard (sliced side): the slice off at 37 m/s 3239.6 m, 75 m/s 3997.5 m, 123 m/s 4958.2 m, 250 m/s 6933.3 m, 0 m/s never, -60 m/s never
+REPORT today: 924 steps, 8343 ms in all, over 4 / 8 / 16 / 33 ms: 488 / 281 / 112 / 55; the ten longest: 140.2 roads | 125.0 roads | 111.0 patch level | 103.5 roads | 98.6 roads | 97.1 roads | 94.5 patch ground | 90.3 roads | 89.7 roads | 85.0 roads
+   by label (n, sum, longest): roads 60 / 2613 / 140.2 | patch level 51 / 587 / 111.0 | patch ground 644 / 4321 / 94.5 | patch block 17 / 438 / 59.0 | paved 4 / 83 / 45.1 | roads: the setup 1 / 36 / 35.7 | start 1 / 20 / 20.1 | pavement:cells 2 / 31 / 19.7 | town chunks 1 / 13 / 12.5 | town freeze 1 / 10 / 9.9 | pavement:boxes 64 / 85 / 8.5 | pavement:copy 64 / 89 / 7.1 | patch: the swap 1 / 4 / 3.8 | pavement:merge 2 / 7 / 3.5
+REPORT sliced: 34419 steps, 8411 ms in all, over 4 / 8 / 16 / 33 ms: 242 / 62 / 25 / 6; the ten longest: 70.4 roads | 63.5 paved | 52.9 pavement:cells | 45.6 paved | 42.2 paved | 33.8 roads: its border | 31.4 roads: its border | 30.8 roads: its border | 30.1 patch ground | 26.9 roads: its ribbon
+   by label (n, sum, longest): roads 60 / 136 / 70.4 | paved 4 / 153 / 63.5 | pavement:cells 2 / 61 / 52.9 | roads: its border 60 / 537 / 33.8 | patch ground 21895 / 4471 / 30.1 | roads: its ribbon 7556 / 1657 / 26.9 | start 1 / 19 / 19.4 | town chunks 1 / 17 / 17.1 | roads: its line 60 / 223 / 14.2 | patch level 4559 / 859 / 12.6 | pavement:boxes 64 / 131 / 10.7 | pavement:copy 64 / 95 / 7.6 | pavement:merge 2 / 11 / 7.4 | town freeze 1 / 7 / 7.4
+  FAIL the longest road step was not halved: 140.2 -> 70.4 ms
+GATE TOWNSLICE: FAIL
+(exit code 1)
+
+──────── summary ────────
+TOWNSLICE FAIL   443.6 s
+total            443.6 s
+
+BATTERY: FAIL — never deliver red.

@@ -4,4 +4,7 @@ HEAD 3940d8ec506bac85e305925f463d2d56d23ca7c5
 node v22.23.5 nproc 4 start 2026-12-30T10:13:40Z
 == verdicts
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+TOWNSLICE | exit 1 | 443 s | GATE TOWNSLICE: FAIL;
 == FAIL rows, word for word
+TOWNSLICE |   FAIL the longest road step was not halved: 140.2 -> 70.4 ms
