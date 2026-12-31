@@ -12,3 +12,7 @@ TABBACK   PASS   121.5 s
 GATE PAGEPIN: PASS
 PAGEPIN   PASS    82.5 s
 == line 5 start 11:24:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+   line 5 exit 0 11:32:12
+GATE SOFTGPU: PASS
+SOFTGPU   PASS   481.3 s
+== line 6 start 11:32:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SPLAT
