@@ -1,0 +1,4 @@
+pilot-rwysrc-7 (A0 REDS), WORKER-10, its own container, ALONE (nothing else on the worker: TAKEOFF and TOUR carry timed rows)
+HEAD 5488b7dad4955afacbb98a00e4ea2b8506bca972 (want 5488b7dad4955afacbb98a00e4ea2b8506bca972); parent ab62348a7fc08b45adf88f6a0edcbe0ccbf5c5e5; brutus5-final-3 e7faf15733 an ancestor: yes
+UTC start 2026-12-31T02:21:37Z; nproc 4; node v22.24.0
+command, from the repo root: bash ci/rwysrc-7/run.sh "$PWD/out-rwysrc-7" (exactly as committed; its long copy lifts the spawn cap to 10800 s a job - TOUR's 4 shards get 3 h each; no cap shorter than that is added)
