@@ -10,3 +10,5 @@ COVER     PASS   104.4 s
 COVERBLOCKS | exit 1 | GATE COVERBLOCKS: FAIL (1) | peak RSS 4391 MiB summed tree / 4360 MiB largest process | wall 811.3 s | 23:46:06-23:59:38Z
   COVERBLOCKS FAIL row:   FAIL 13b cover: after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor  (past the reach (9.7 cells): along the old nose 0 before the turn, 0 after; along the new 104; planted ahead 153)
 COVERBLOCKS FAIL   811.2 s
+COVERGROW | exit 0 | GATE COVERGROW: PASS | peak RSS 1164 MiB summed tree / 1139 MiB largest process | wall 271.2 s | 23:59:41-00:04:12Z
+COVERGROW PASS   270.8 s
