@@ -154,3 +154,5 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
 08:05:24 B BOOT start
 08:05:25    B BOOT exit 0, wall 1.0 s, peak RSS whole tree 21 MB / largest process 21 MB: GATE BOOT: PASS   BOOT PASS 0.1 s
       BOOT count |   ok: 67 cards well-formed (now 6, island 10, game 10, fly 18, garage 23)
+08:05:28 B FRAMECOST start
+08:14:01    B FRAMECOST exit 0, wall 512.9 s, peak RSS whole tree 10542 MB / largest process 5341 MB: GATE FRAMECOST: PASS   FRAMECOST PASS 512.7 s
