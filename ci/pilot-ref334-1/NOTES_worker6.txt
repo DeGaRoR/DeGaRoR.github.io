@@ -1,0 +1,9 @@
+NOTES (WORKER-6, read by hand) on ref334-1:
+- CHECK ref334.js exit 0, BUILD exit 0, PROBE exit 0 (well inside its own timeout 2400); run.sh exit 0. Times in meta.txt.
+- (A) take-off, all three variants (LIVE, NEW finCap 0 (-1), NEW (-3 = -6)): lift-off at 21.5-21.6 s, 53.6 m/s (120 mph),
+  the rudder at most 57.3 deg right (205 % of 28), against L-334 fig. 23's lift-off at 11.1 s, ~76 mph, rudder <= 19-20 deg.
+- After lift-off none climbed: "climbed to 6 m in 120 s" (LIVE), "climbed to 1 m in 120 s" (both NEW).
+- So EVERY (B) row, take-off condition and climb, in all three variants, reads "0.0 (0 %) | 0.00 ... | (cut: under 60 m)":
+  the probe holds no (B) measurement at all. The zeros are cuts, not readings.
+- The 'sign' check differs: LIVE "dr +0.2 for 1 s turns the bearing 26.77 deg", the NEW pair -41.29 / -42.10 deg
+  (dr > 0 = nose left by the solver).
