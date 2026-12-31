@@ -83,3 +83,7 @@ LOOKS     PASS     7.5 s
 GATE BOOT: PASS
 BOOT      PASS     0.1 s
 == line 20 start 11:02:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+   line 20 exit 0 11:04:58
+GATE UISMOKE: PASS
+UISMOKE   PASS   152.9 s
+== line 21 start 11:04:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAKEOFF
