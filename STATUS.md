@@ -1,14 +1,13 @@
-2026-12-31T19:02:17Z
-RUNNING: WAITING since 19:02Z 31 Dec for f2-built (A0, urgent: Brutus-6's publish candidate 7218b43b3f on 647762c6a9): 7218b43b3f is on NO remote ref (git ls-remote, all 8467 refs; a full fetch doesn't have it) - its parent 647762c6a9 is (claude/ci/brutus6-final-2-built). Checking the remote every minute; it starts the moment the commit is pushed (BUILT, COMMITHYGIENE, sha256s -> claude/ci-results-f2-built) | DONE: b6s-5 c6ff2910c (stopped after line 8 on A0's order; lines 3-8 PASS 6 / FAIL 0), b6t-5 ea6079d27+ (PASS 46 / FAIL 1: FLIGHTQ Birdman row), gs-rows13 a77a5db4f, groundstore-1 edc5c43de, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 f2-built (waiting for 7218b43b3f to be pushed)
+2026-12-31T19:12:23Z
+RUNNING: IDLE since 19:13Z 31 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: f2-built e24e2dfd0 PUSHED 19:12Z (Brutus-6 publish candidate claude/ci/brutus6-publish-cand = 7218b43b3f, parent 647762c6a9 ok, NOT rebuilt: GATE BUILT: PASS (exit 0, 4.4 s), GATE COMMITHYGIENE: PASS (exit 0, 1.8 s), no FAIL row; sha256 index.html d947d0df.. dev.html b8e807b5.. sw.js cfeab6d3.. version.json cac55a4d.. tools/flight_core.js da319c6d.. - full on the branch, the same after the gates), b6s-5 c6ff2910c (stopped after line 8 on A0's order; PASS 6 / FAIL 0), b6t-5 ea6079d27+ (PASS 46 / FAIL 1: FLIGHTQ), gs-rows13 a77a5db4f, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 331; every result is on its claude/ci-results-<id> branch)
-ws8592-B
+(last 36 of 332; every result is on its claude/ci-results-<id> branch)
 c30tv-5
 ws8593-A
 wp4-T
@@ -44,3 +43,4 @@ groundstore-1-3d72
 gs-rows13
 b6t-5
 b6s-5
+f2-built
