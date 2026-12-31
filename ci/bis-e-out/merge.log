@@ -1,0 +1,7 @@
+Merge made by the 'ort' strategy.
+ flyDiy/src/viewer/cover_ring.js   | 107 +++++++++++++++++++++++++++-----------
+ flyDiy/src/viewer/render_world.js |  26 +++++++--
+ flyDiy/tools/_cover_check.js      |  37 +++++++++++--
+ flyDiy/tools/_greengrass_check.js |  12 +++++
+ flyDiy/tools/_matlib_check.js     |   4 +-
+ 5 files changed, 148 insertions(+), 38 deletions(-)

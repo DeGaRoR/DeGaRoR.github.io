@@ -1,0 +1,34 @@
+diff --git a/flyDiy/tools/_dmg_upload_check.js b/flyDiy/tools/_dmg_upload_check.js
+index 68d1a56f0a..9821f62c52 100644
+--- a/flyDiy/tools/_dmg_upload_check.js
++++ b/flyDiy/tools/_dmg_upload_check.js
+@@ -174,12 +174,12 @@ async function child() {
+   // the scene, the wreck's wing structure (wingStructWreck*), and the meshes drawn under the model by name against the fresh
+   // aeroplane's (a wreck object a later build adds is caught by its name's count)
+   const wreckCensus = () => { const m = W.FLIGHT_PROBE.model(); if (!m || !m.grp) return null; let root = m.grp; while (root.parent) root = root.parent;
+-    let twins = 0, ws = 0; const names = {};
++    let twins = 0, ws = 0; const names = {}, desc = {};
+     root.traverse(o => { if (o.userData && o.userData.cutTwin) twins++; if (/^wingStructWreck/.test(o.name || '')) ws++; });
+     m.grp.traverse(o => { if (!o.isMesh || !o.visible) return; let vis = true; for (let q = o.parent; q && q !== m.grp; q = q.parent) if (!q.visible) { vis = false; break; } if (!vis) return;
+-      const k = o.name || o.type; names[k] = (names[k] || 0) + 1; });
+-    return { twins, ws, names }; };
+-  const wreckExtra = (A, B) => { if (!A || !B) return ['no census']; const d = []; for (const k in B.names) if ((B.names[k] || 0) > (A.names[k] || 0)) d.push(k + ' ' + (A.names[k] || 0) + ' -> ' + B.names[k]); return d; };
++      const k = o.name || o.type; names[k] = (names[k] || 0) + 1; const dk = nameOf(o) + ' | mat ' + (o.material ? (o.material.name || '') + ':' + o.material.type : '-') + ' | verts ' + (o.geometry && o.geometry.attributes && o.geometry.attributes.position ? o.geometry.attributes.position.count : '?'); desc[dk] = (desc[dk] || 0) + 1; });
++    return { twins, ws, names, desc }; };
++  const wreckExtra = (A, B) => { if (!A || !B) return ['no census']; const d = []; for (const k in B.names) if ((B.names[k] || 0) > (A.names[k] || 0)) d.push(k + ' ' + (A.names[k] || 0) + ' -> ' + B.names[k]); if (d.length && A.desc && B.desc) for (const q in B.desc) if ((B.desc[q] || 0) > (A.desc[q] || 0)) d.push('DIAG ' + q + ' ' + (A.desc[q] || 0) + ' -> ' + B.desc[q]); return d; };
+   const hid0 = hiddenNow(); R.hidden0 = hid0 ? hid0.length : null; R.idx0 = idxCensus(); R.vis0 = visMis(); R.wk0 = wreckCensus();
+   // ---- the crash (DMGWALLPATH's): 4 m up, 30 m/s, a trunk 40 m ahead, through the worker
+   const FP = W.FLIGHT_PROBE; W.FLYDIY_SKINBREAK = true; W.FLYDIY_WRECK = true; FP.setManual(true);
+diff --git a/flyDiy/tools/_posetol_check.js b/flyDiy/tools/_posetol_check.js
+index dadfa103fb..ba3e5ec07f 100644
+--- a/flyDiy/tools/_posetol_check.js
++++ b/flyDiy/tools/_posetol_check.js
+@@ -74,7 +74,7 @@ async function open(tag, query, pre) {
+   const row = (ph, a) => { const R = T.rows[ph] || (T.rows[ph] = { n: 0, maxM: 0, maxPx: 0, over: 0, overW: null, forced: 0, forcedMaxM: 0, forcedOver: 0, negOver: 0, negMaxPx: 0, why: {} }); return R; };
+   const V = { x: 0, y: 0, z: 0 };
+   function frame() {
+-    T.frames++;
++    T.frames++; if (T.frames >= 144 && T.frames <= 146) { try { for (const n of names) { const s = FP(n).sim(), c = s.cgPos(); console.log('  DIAG f' + T.frames + ' ' + n + ' ' + T.phase + ' cg ' + c.map(x => x.toFixed(4)).join(',') + ' t ' + (s.t != null ? s.t.toFixed(4) : '?')); } } catch (e) { console.log('  DIAG err ' + e.message); } }
+     const sg = FP('game').sim(), sr = FP('ref').sim(); if (sg && sr && sg.p && sr.p) { let g = 0; for (let i = 0; i < sg.p.length; i++) g = Math.max(g, Math.abs(sg.p[i] - sr.p[i])); T.nodeGap = Math.max(T.nodeGap, g); }
+     const S = W('game').POSE_TOL.S, asked = S.frames !== T.lastF; T.lastF = S.frames; const why = asked ? String(S.why || '?') : 'not asked', forced = /^(dmg|held|net|off|garage|not asked)$/.test(why);
+     const cam = FP('game').camera(), h = FP('game').renderer().domElement.height || 0, rad = cam.fov * Math.PI / 180;

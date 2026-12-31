@@ -1,0 +1,29 @@
+bis-e start 2026-12-31T17:47:25Z HEAD 6758e30af59175d5cf6f466f64d63c3ee72989ca
+== git log --oneline 6758e30af5..d591a1485b441fd0518a1407a6fd6262208ad3ef
+d591a1485b PLANTCUTS-10: COVER 15f, the fern shares nest - 0.025 inside 0.05 inside 0.1, on the same spots
+0f8d6cff72 PLANTCUTS-9: the grass length's cap back at 1.2 m, the lakeshore's own 1.4 m in its row (the user 31 Dec 13:0x)
+791e87d39e PLANTCUTS-8: every bed stands, a tenth of the fern and a quarter of the flowers inside (the user 31 Dec 12:54)
+f7fb9fa52d PLANTCUTS-7: the grass length's cap goes (the lakeshore stands at its 1.87 m again), the density's cap stays; FERN-IN as a dial at 1 for the user's ladder
+57521a2908 PLANTCUTS-6: a bed's plant that goes costs its draws only - the size's and the vary's, then gone: no walk, height, colour, matrix or write (A0 31 Dec)
+89f02bce0c PLANTCUTS-5: a plant of a bed WS-908 dropped goes after its draws - the cell's stream is today's, the kept ferns stand on today's spots (REDS 31 Dec, COVER 15e 74.2 %)
+07d1b78259 PLANTCUTS-4: a quarter of TODAY'S beds - the lattice stays, a bed is dropped by a hash of its own (A0 31 Dec)
+8117fb1d9a PLANTCUTS-3: the guard of what the player gets (COVER 15e, GREENGRASS 10e) and the bushes' far tier on WS-908's beds
+093bc4223a PLANTCUTS-2: COVER 15's fixture plants the beds as before WS-908 (flowerBeds / fernBeds 1); MATLIB's stone sandbox gains grassField = null
+a72048e5cb STONE-GRASS: a strip's stones under 1 m go where the grass field goes - its live reach x its height fade, one number, thinned one by one over the last 30 % (the user 26 Dec: the pebbles/rocks round the runway go much further than the grass); bigger stones keep theirs, hit boxes unchanged; ?stonegrass=0 = before
+e46e27162b WS-907 + WS-908 PLANT CUTS: no grass type plants denser than the user's row, nor taller than 1.2 m; ferns and flowers at a quarter of their beds
+== merge exit 0:  flyDiy/tools/_matlib_check.js     |   4 +-  5 files changed, 148 insertions(+), 38 deletions(-) 
+HEAD 7f4e7c9f00bda667e8d5c5e270cf3e2eb897d48d (local merge, never pushed)
+== git diff --stat 6758e30af5 HEAD -- flyDiy/src
+ flyDiy/src/viewer/cover_ring.js   | 107 +++++++++++++++++++++++++++-----------
+ flyDiy/src/viewer/render_world.js |  26 +++++++--
+ 2 files changed, 100 insertions(+), 33 deletions(-)
+BUILD exit 0
+DIAG-EDIT tools/_posetol_check.js: count of '    T.frames++;' = 1 (1 expected)
+DIAG-EDIT tools/_dmg_upload_check.js: count of 'let twins = 0, ws = 0; const names = {};' = 1 (1 expected)
+DIAG-EDIT tools/_dmg_upload_check.js: count of 'const k = o.name || o.type; names[k] = (names[k] || 0) + 1; });' = 1 (1 expected)
+DIAG-EDIT tools/_dmg_upload_check.js: count of 'return { twins, ws, names }; };' = 1 (1 expected)
+DIAG-EDIT tools/_dmg_upload_check.js: count of "d.push(k + ' ' + (A.names[k] || 0) + ' -> ' + B.names[k]); return d; }" = 1 (1 expected)
+DIAG-EDITS APPLIED
+ flyDiy/tools/_dmg_upload_check.js | 8 ++++----
+ flyDiy/tools/_posetol_check.js    | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
