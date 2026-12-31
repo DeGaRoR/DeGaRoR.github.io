@@ -16,3 +16,5 @@ A COVER | exit 0 | GATE COVER: PASS | peak RSS 1373 MiB summed tree / 1345 MiB l
   A COVER     PASS    66.5 s
 A COVERGROW | exit 0 | GATE COVERGROW: PASS | peak RSS 1148 MiB summed tree / 1136 MiB largest process | wall 173.2 s | 07:15:58-07:18:51Z
   A COVERGROW PASS   173.1 s
+A COVERBLOCKS | exit 0 | GATE COVERBLOCKS: PASS | peak RSS 4134 MiB summed tree / 4123 MiB largest process | wall 506.2 s | 07:18:54-07:27:20Z
+  A COVERBLOCKS PASS   505.8 s
