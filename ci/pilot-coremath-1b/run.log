@@ -3,3 +3,5 @@
 07:04:07 Chromium 158.0.8127.88 | playwright 1.63.0 | /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
 07:04:10 START COMMITHYGIENE
 07:04:17 COMMITHYGIENE PASS (5 s, exit 0)
+07:04:20 START DMGDETERMINISM
+07:23:09 DMGDETERMINISM FAIL (1127 s, exit 1)
