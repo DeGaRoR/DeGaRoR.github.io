@@ -54,3 +54,33 @@ GATE PREMCOOK: PASS
 COMPSTEPS PASS   475.0 s
 PREMCOOK  PASS   545.7 s  [1 row PARKED]
 == line 12 start 14:55:30: for n in 97 107 27 47; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 12 exit 0 15:20:34
+## DERIVED list:97
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:107
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:27
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:47
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W10, 15:20:34)
+TOW FAIL       1 FAIL;      2 PASS;
+ARCHETYPES FAIL       1 FAIL (1);
+PBLUR PASS       1 PASS;
+DMGGEAR FAIL       1 FAIL;
+UNIFY FAIL       1 FAIL;
+SKISEL PASS       1 PASS;
+STRIPWORKER PASS       1 PASS;
+PILOTMATRIX PASS       1 PASS;
+PREMCOOK PASS       1 PASS;
+COMPSTEPS PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:97 PASS
+list:107 PASS
+list:27 PASS
+list:47 PASS
+REDS C30F W 10 DONE 15:20:34: PASS 6 / FAIL 4 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
