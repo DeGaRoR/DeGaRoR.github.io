@@ -117,3 +117,17 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
       GRASSSIDES count |   ok   3 'sides': a soft (gravel) strip's torn edge lets the grass in past 0.3 m (wild since GRASS TO THE EDGE, 7)  (w3 +1 m kill 0 cut 1)
       GRASSSIDES count |   ok   3 'sides' with stripGrass 0: the grass strip's surface bare again (G665's answer)
       GRASSSIDES count |   ok   4 the dials: an unknown law and key refused, a negative clamped to 0, a number read
+07:52:12 B LAWN start
+07:53:11    B LAWN exit 0, wall 58.9 s, peak RSS whole tree 2838 MB / largest process 2799 MB: GATE LAWN: PASS   LAWN PASS 58.1 s
+      LAWN count |   ok   0 the default: the lawn ON, D (10 cm, 300 / m2 to 20 m: the user 17 Nov "d is best looking"), the tall band 40 cm  ({"on":true,"dens":300,"cutH":0.1,"reach":20,"tallH":0.4})
+      LAWN count |   ok   1a the lawn plants grass_plates alone  ({"grass_plates":747464})
+      LAWN count |   ok   1b none on the wild meadow, none on the runway's kill past its 1 m ramp  (wild 0, kill 0)
+      LAWN count |   ok   1c the pavement's edge: the last metre before the kill thins (bilinear, never the nearest node)  (10765 vs 33600 in the next metre)
+      LAWN count |   ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
+      LAWN count |   ok   2b the band's soft edge is thinner (cut 0.25-0.75)  (146.4 / m2)
+      LAWN count |   ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
+      LAWN count |   ok   4a with the lawn on, no reed tuft on the fully cut ground  (0)
+      LAWN count |   ok   4b the wild meadow's tufts are the same point for point, lawn on or off  (78212 vs 78212)
+      LAWN count |   ok   5 the lawn off: no tuft and no card on the cut ground by default; with mownK 0.1 the field's tufts are there, the wild meadow the same  (0 tufts, 0 cards; mownK 0.1: 4101 tufts)
+      LAWN count |   ok   7 lawnAt: dens on the mown strip, 0 on the wild and the kill  ({"mown":300,"wild":0,"kill":0})
+      LAWN count |   ok   3b the tall band beside a soft strip stays the field's tufts (tallCards 0: 40 cm cards read as dark blocks, 17 Nov)  (0 cards in the band, 37342 tufts)
