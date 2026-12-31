@@ -85,3 +85,7 @@ SKISEL    PASS   581.1 s
 GATE STRIPINC - build 2d2107ee4ebb; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
 GATE STRIPINC: PASS
 STRIPINC  PASS   282.3 s
+== line 22 start 01:32:01: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEHIT
+   line 22 exit 0 01:36:01 wall 240 s, peak RSS one process 5530 MB, all processes 6295 MB (ps every 10 s)
+GATE TREEHIT: PASS
+TREEHIT   PASS   233.1 s
