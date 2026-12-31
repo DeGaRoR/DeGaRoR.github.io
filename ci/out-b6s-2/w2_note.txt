@@ -1,3 +1,6 @@
 -- WORKER-2: pass from line 1 stopped at 'line 8' (it started after 3800 s of the pass); it reruns whole from its start next pass
 -- WORKER-2: pass 1 paused at line 8 (SKIP-AMPHIB started after 3800 s); the stop killed its gate (line 8 exit 143 after 10 s) and the job's run.sh began line 9 before it was stopped too, so pass 2 reruns from line 8 whole (START=8); the 'line 8 exit 143' and 'line 9 start' rows of pass 1 in summary.txt are that stop, not results
 -- WORKER-2: HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e (checked = 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e); run from the repo root in fresh env -i shells; passes: 2; end 2026-12-31T15:00:26Z; OOM kills: 0
+-- WORKER-2 reading: REDS C30F W 2 DONE 15:00:19: PASS 13 / FAIL 1 / NO VERDICT 0, DERIVED list:106 / 113 / 6 PASS; 2 passes. The one FAIL is LINEUP (1); its row starts in column 0, so the runner's '^\s+FAIL' grep missed it. Word for word from line11.log:
+   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>@lbl0a>@lbl0b>@lbl0c>@lbd0>@lbhold0 | calm 0.0 m/s, taxi 404 m
+   (the same row as c30tv-W2 and c30f-W2.) OOM kills: 0.
