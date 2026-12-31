@@ -1,0 +1,4 @@
+job b6t-8 (from * A0 REDS: the Brutus-6 TRIAL fast half on claude/ci/b6-trial-1 05d1a4a4db + ci/b6t/; WORKER-8, node only, one lane, ALONE)
+W8 start 2026-12-31T10:17:48Z; ref claude/ci/b6t-1 0638c566c5845d4b862716392ceecba3e4866325; HEAD 0638c566c5845d4b862716392ceecba3e4866325; parent 05d1a4a4db45c3c3551f7eddd5128e26fe92124b; nproc 4; node v22.24.0
+cmd (repo root, a fresh shell): NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 8 "$PWD/out-b6t-8"; the list ci/b6t/b6t-W8.txt exactly as committed; pushed as ci/b6t-8-out/ after every line (A0 asked halfway + end at least); nothing under flyDiy/ committed
+W8 rule (A0's default): a gate killed for memory or with no GATE line stays NO VERDICT in run.sh's count; it is run once more ALONE after the list (rerun.txt), reported apart
