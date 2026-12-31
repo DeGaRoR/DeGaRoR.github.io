@@ -16,3 +16,7 @@ SHEETWORKER PASS    24.8 s
 GATE DMGSCUFF: PASS
 DMGSCUFF  PASS    62.3 s
 == line 6 start 10:19:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WINCH
+   line 6 exit 0 10:22:30
+GATE WINCH: PASS
+WINCH     PASS   198.3 s
+== line 7 start 10:22:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLIMATE
