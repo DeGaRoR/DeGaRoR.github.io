@@ -102,3 +102,7 @@ WAKELOCK  PASS   286.0 s
 GATE WALKSKIP - on by default (?mwfix=0 off): the standing scenery out of the matrix walk, everything else as it was (the page in node)
 GATE WALKSKIP: PASS
 WALKSKIP  PASS   252.2 s
+== line 26 start 01:50:22: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE
+   line 26 exit 0 01:54:52 wall 270 s, peak RSS one process 6066 MB, all processes 6066 MB (ps every 10 s)
+GATE WETFX-PAGE: PASS
+WETFX-PAGE PASS   264.1 s
