@@ -8,3 +8,55 @@ BUILD | exit 0 | 3 s
 GATE COMMITHYGIENE: PASS
 COMMITHYGIENE PASS     4.4 s
 == ENGTORQUE start 04:12:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGTORQUE
+   ENGTORQUE exit 0 04:18:21; peak RSS of all node processes 1243 MB, of the biggest one 714 MB (731348 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_load_build.js --child); OOM kills during 0
+GATE ENGTORQUE: PASS
+ENGTORQUE PASS   379.2 s
+   timing: INFO   Spitfire hands-off 5 s at the take-off setting (thr 0.68 over 2 s, stick back 1, no brakes): 24.9 -> 27.6 -> 10.5 deg left; fin shares 1.00 1.00
+   info: INFO SWIRL-NEW (push = the fin's yaw moment, pedal centred, N.m, + = nose left; rudder = N.m per unit pedal; pedal = what holds it): live -> share only (-1) -> (c) bound
+   info: INFO   Cub    5 m/s  push 960 -> 622 -> 455  rudder 1977 -> 1821 -> 2341  pedal -0.486 -> -0.342 -> -0.194  spin taken 139 -> 75 -> 55 of Qs 198 (tube share 0.296, K 0.732)
+   info: INFO   Cub    9 m/s  push 858 -> 538 -> 411  rudder 2364 -> 2298 -> 2489  pedal -0.363 -> -0.234 -> -0.165  spin taken 128 -> 68 -> 52 of Qs 198 (tube share 0.283, K 0.765)
+   info: INFO   Cub 17.5 m/s  push 594 -> 432 -> 347  rudder 3728 -> 3369 -> 3318  pedal -0.159 -> -0.128 -> -0.105  spin taken 89 -> 57 -> 46 of Qs 198 (tube share 0.261, K 0.809)
+   info: INFO   Cub hands-off 5 s from the brakes (stick back 0.5): 10.3 -> 6.2 -> 4.6 deg left; fin shares 1.00 0.44
+   info: INFO   C172    5 m/s  push 2392 -> 1705 -> 1705  rudder 7080 -> 4419 -> 4419  pedal -0.338 -> -0.386 -> -0.386  spin taken 259 -> 175 -> 175 of Qs 454 (tube share 0.456, K 1.000)
+   info: INFO   C172   14 m/s  push 2014 -> 1644 -> 1510  rudder 5750 -> 4109 -> 4777  pedal -0.350 -> -0.400 -> -0.316  spin taken 229 -> 187 -> 172 of Qs 454 (tube share 0.434, K 0.919)
+   info: INFO   C172   28 m/s  push 1351 -> 1280 -> 1280  rudder 11402 -> 9726 -> 9730  pedal -0.118 -> -0.132 -> -0.132  spin taken 150 -> 147 -> 147 of Qs 454 (tube share 0.411, K 1.000)
+   info: INFO   C172 hands-off 5 s from the brakes: 65.3 -> 47.0 -> 46.7 deg left; fin shares 1.00 0.62 0.00
+   info: INFO   Spitfire    5 m/s  push 18095 -> 18062 -> 12789  rudder 23122 -> 23152 -> 24016  pedal -0.783 -> -0.780 -> -0.532  spin taken 2256 -> 2250 -> 1593 of Qs 8560 (tube share 0.193, K 0.706)
+   info: INFO   Spitfire   20 m/s  push 11709 -> 11712 -> 8535  rudder 23274 -> 23283 -> 27246  pedal -0.503 -> -0.503 -> -0.313  spin taken 1462 -> 1459 -> 1062 of Qs 8560 (tube share 0.129, K 0.730)
+   info: INFO   Spitfire   38 m/s  push 8340 -> 8357 -> 6163  rudder 34497 -> 34466 -> 33268  pedal -0.242 -> -0.242 -> -0.185  spin taken 1047 -> 1046 -> 772 of Qs 8560 (tube share 0.095, K 0.738)
+   info: INFO   Spitfire hands-off 5 s at the take-off setting (thr 0.68 over 2 s, stick back 1, no brakes): 24.9 -> 27.6 -> 10.5 deg left; fin shares 1.00 1.00
+   info: INFO   DC-3 hands-off: -0.16 -> -0.16 deg (wing engines: the fin flies in no wash)
+   info: INFO   OUTSIDE: Spitfire II Pilot's Notes - full throttle, swing held by COARSE rudder against a full starboard trim (most of the travel at the start of the run)
+   info: INFO   OUTSIDE: C172 - full power, right rudder as needed; the climb takes a steady light foot, nowhere near the stop (no published figure found)
+   info: INFO CASES (plane | case | V m/s | fin yaw live | fin yaw new | expected), N.m, + = nose left; rudder N.m per pedal live -> new
+   info: INFO   stock single| single          |   5 |     563 |     590 | the reference   (rudder 3087 -> 2059, torque sum 198.1, side 122 -> 127 N)
+   info: INFO   stock single| single          |  14 |     629 |     431 | the reference   (rudder 3839 -> 2895, torque sum 198.1, side 135 -> 93 N)
+   info: INFO   stock single| single          |  25 |     660 |     360 | the reference   (rudder 5300 -> 4561, torque sum 198.1, side 141 -> 77 N)
+   info: INFO   coax (harness)| opposite hands  |   5 |       0 |      -0 | 0 within 2 % (the sum)   (rudder 3166 -> 1963, torque sum 0.0, side 0 -> -0 N)
+   info: INFO   coax (harness)| opposite hands  |  14 |       0 |       0 | 0 within 2 % (the sum)   (rudder 3784 -> 2833, torque sum 0.0, side 0 -> 0 N)
+   info: INFO   coax (harness)| opposite hands  |  25 |       0 |      -0 | 0 within 2 % (the sum)   (rudder 5270 -> 4556, torque sum 0.0, side 0 -> -0 N)
+   info: INFO   coax (harness)| same hand       |   5 |     906 |     561 | two swirls add   (rudder 2432 -> 1907, torque sum 396.1, side 196 -> 121 N)
+   info: INFO   coax (harness)| same hand       |  14 |    1280 |     458 | two swirls add   (rudder 3723 -> 2840, torque sum 396.1, side 275 -> 99 N)
+   info: INFO   coax (harness)| same hand       |  25 |    1325 |     351 | two swirls add   (rudder 5376 -> 4640, torque sum 396.1, side 283 -> 75 N)
+   info: INFO   push-pull  | contra (+1/-1)  |   5 |    -390 |    -177 | torques 0, push below same hand   (rudder 5961 -> 4254, torque sum 0.0, side -82 -> -37 N)
+   info: INFO   push-pull  | contra (+1/-1)  |  14 |    -348 |     200 | torques 0, push below same hand   (rudder 6457 -> 5193, torque sum 0.0, side -74 -> 43 N)
+   info: INFO   push-pull  | contra (+1/-1)  |  25 |     -85 |     142 | torques 0, push below same hand   (rudder 7747 -> 6823, torque sum 0.0, side -18 -> 31 N)
+   info: INFO   push-pull  | same hand       |   5 |    1918 |     728 | > the single (two swirls add)   (rudder 5125 -> 4233, torque sum 396.1, side 417 -> 159 N)
+   info: INFO   push-pull  | same hand       |  14 |    1980 |     455 | > the single (two swirls add)   (rudder 6671 -> 5471, torque sum 396.1, side 428 -> 99 N)
+   info: INFO   push-pull  | same hand       |  25 |    1659 |     379 | > the single (two swirls add)   (rudder 7813 -> 6792, torque sum 396.1, side 358 -> 82 N)
+   info: INFO   Twin Otter | twin same hand  |   5 |       1 |       1 | 0 (no wash on the fin), new = live   (rudder 1533 -> 1533, torque sum 3560.2, side 0 -> 0 N)
+   info: INFO   Twin Otter | twin same hand  |  14 |       2 |       2 | 0 (no wash on the fin), new = live   (rudder 11510 -> 11510, torque sum 3560.2, side 0 -> 0 N)
+   info: INFO   Twin Otter | twin same hand  |  25 |       3 |       3 | 0 (no wash on the fin), new = live   (rudder 35625 -> 35625, torque sum 3560.2, side 0 -> 0 N)
+   info: INFO   DC-3       | twin same hand  |   5 |      -9 |      -9 | 0 (no wash on the fin), new = live   (rudder 2310 -> 2310, torque sum 11268.9, side -1 -> -1 N)
+   info: INFO   DC-3       | twin same hand  |  14 |     -20 |     -20 | 0 (no wash on the fin), new = live   (rudder 17283 -> 17283, torque sum 11268.9, side -2 -> -2 N)
+   info: INFO   DC-3       | twin same hand  |  25 |     -25 |     -25 | 0 (no wash on the fin), new = live   (rudder 52856 -> 52856, torque sum 11268.9, side -3 -> -3 N)
+   info: INFO   Twin Otter | handed +1/-1    |   5 |       3 |       3 | 0 by symmetry   (rudder 1534 -> 1534, torque sum 0.0, side 0 -> 0 N)
+   info: INFO   Twin Otter | handed +1/-1    |  14 |       9 |       9 | 0 by symmetry   (rudder 11513 -> 11513, torque sum 0.0, side 1 -> 1 N)
+   info: INFO   Twin Otter | handed +1/-1    |  25 |      16 |      16 | 0 by symmetry   (rudder 35631 -> 35631, torque sum 0.0, side 2 -> 2 N)
+   info: INFO   Twin Otter | one out (2 idle)|   5 |     -12 |     -12 | fin ~0, yaw = thrust x arm   (rudder 1506 -> 1506, torque sum 1945.0, side -2 -> -2 N)
+   info: INFO   Twin Otter | one out (2 idle)|  14 |     -32 |     -32 | fin ~0, yaw = thrust x arm   (rudder 11432 -> 11432, torque sum 1945.0, side -4 -> -4 N)
+   info: INFO   Twin Otter | one out (2 idle)|  25 |     -55 |     -55 | fin ~0, yaw = thrust x arm   (rudder 35485 -> 35485, torque sum 1945.0, side -8 -> -8 N)
+   info: INFO   three      | nose + wing pair|   5 |     564 |     588 | as the single within 5 %   (rudder 3104 -> 2058, torque sum 594.2, side 123 -> 128 N)
+   info: INFO   three      | nose + wing pair|  14 |     640 |     433 | as the single within 5 %   (rudder 3914 -> 2928, torque sum 594.2, side 139 -> 94 N)
+   info: INFO   three      | nose + wing pair|  25 |     680 |     366 | as the single within 5 %   (rudder 5452 -> 4657, torque sum 594.2, side 147 -> 79 N)
+   info: INFO   Twin Otter at 14 m/s: fin strips off each disc's axis 2.76/2.76, 2.90/2.90, 3.38/3.38 m against wake radii 0.94 / 0.94 m; torque roll 3560 N.m (both discs); P-factor yaw at alpha 2.4 deg, 30 m/s: 123.8 N.m
