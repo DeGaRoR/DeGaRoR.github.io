@@ -1,0 +1,112 @@
+  C172: lift-off 346 m from the start end, climb 8.0 % (0.8 of the sheet's)
+  DC-3: lift-off 405 m from the start end, climb 12.5 % (0.8 of the sheet's)
+  the record (town): 5718 solid things
+  MATTERS mt_strip +hdg (Ardent Altiport, 210 m): item mt_s_meteo/hall 64 m past the end, -80 m across, top 61.2 m over the end | clear C172 -61.2 m, DC-3 -61.2 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): item mn_s_mine/mill 0 m past the end, -39 m across, top 51.8 m over the end | clear C172 -51.8 m, DC-3 -51.8 m
+  MATTERS tw_ski +hdg (Skyline Altiport, 334 m): item tw_s_summit/station 0 m past the end, -62 m across, top 21.8 m over the end | clear C172 -21.8 m, DC-3 -21.8 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): item s83/i1 198 m past the end, -35 m across, top 10 m over the end | clear C172 -3 m, DC-3 -6.4 m
+  MATTERS w11 +hdg (Cabin Lake Meadow, 235 m): item s82/i1 0 m past the end, 0 m across, top 6.2 m over the end | clear C172 -6.2 m, DC-3 -6.2 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): item mn_s_mine/house1 31 m past the end, -20 m across, top 4.3 m over the end | clear C172 -4.3 m, DC-3 -4.3 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): item mn_s_mine/house3 106 m past the end, -19 m across, top 4.2 m over the end | clear C172 -3.4 m, DC-3 -4.2 m
+  MATTERS w13 +hdg (Bear Hilltop, 344 m): item s64/i1 0 m past the end, 25 m across, top 4.2 m over the end | clear C172 -4.2 m, DC-3 -4.2 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): item mn_s_mine/house4 134 m past the end, -18 m across, top 4 m over the end | clear C172 -1 m, DC-3 -4 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): item s81/i1 18 m past the end, -19 m across, top 3.8 m over the end | clear C172 -3.8 m, DC-3 -3.8 m
+  MATTERS w4 -hdg (Mountainside Strip, 216 m): aircraft ob:o65 35 m past the end, 16 m across, top 2.7 m over the end | clear C172 -2.7 m, DC-3 -2.7 m
+  MATTERS w4 -hdg (Mountainside Strip, 216 m): aircraft ob:o64 42 m past the end, 7 m across, top 2.6 m over the end | clear C172 -2.6 m, DC-3 -2.6 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): item mn_s_mine/house2 68 m past the end, -22 m across, top 1.7 m over the end | clear C172 -1.7 m, DC-3 -1.7 m
+  MATTERS w4 -hdg (Mountainside Strip, 216 m): prop? ob:o66 44 m past the end, -2 m across, top 1.5 m over the end | clear C172 -1.5 m, DC-3 -1.5 m
+  MATTERS w4 -hdg (Mountainside Strip, 216 m): prop? ob:o67 44 m past the end, -4 m across, top 1.5 m over the end | clear C172 -1.5 m, DC-3 -1.5 m
+  MATTERS w4 -hdg (Mountainside Strip, 216 m): prop? ob:o68 43 m past the end, -5 m across, top 1.5 m over the end | clear C172 -1.5 m, DC-3 -1.5 m
+  MATTERS w4 -hdg (Mountainside Strip, 216 m): prop ob:o69 46 m past the end, -3 m across, top 1.4 m over the end | clear C172 -1.4 m, DC-3 -1.4 m
+  MATTERS w4 -hdg (Mountainside Strip, 216 m): prop ob:o70 47 m past the end, 8 m across, top 1.4 m over the end | clear C172 -1.4 m, DC-3 -1.4 m
+  MATTERS w4 -hdg (Mountainside Strip, 216 m): prop ob:o71 48 m past the end, 10 m across, top 1.3 m over the end | clear C172 -1.3 m, DC-3 -1.3 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop s81/i1#person_koky0 28 m past the end, -18 m across, top 0.8 m over the end | clear C172 -0.8 m, DC-3 -0.8 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop s81/i1#person_charles1 25 m past the end, -17 m across, top 0.8 m over the end | clear C172 -0.8 m, DC-3 -0.8 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house1#person_koky0 37 m past the end, -16 m across, top 0.6 m over the end | clear C172 -0.6 m, DC-3 -0.6 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house1#person_charles1 35 m past the end, -16 m across, top 0.6 m over the end | clear C172 -0.6 m, DC-3 -0.6 m
+  MATTERS w13 +hdg (Bear Hilltop, 344 m): prop s64/i1#bottle_lpg2 1 m past the end, 24 m across, top 0.6 m over the end | clear C172 -0.6 m, DC-3 -0.6 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house3#person_koky0 112 m past the end, -15 m across, top 0.5 m over the end | clear C172 0.8 m, DC-3 -0.5 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house3#person_charles1 110 m past the end, -16 m across, top 0.4 m over the end | clear C172 0.7 m, DC-3 -0.4 m
+  MATTERS w13 +hdg (Bear Hilltop, 344 m): prop s64/i1#jerrycan3 1 m past the end, 23 m across, top 0.3 m over the end | clear C172 -0.3 m, DC-3 -0.3 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house4#person_koky0 141 m past the end, -14 m across, top 0.2 m over the end | clear C172 3.4 m, DC-3 -0.2 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house4#person_charles1 139 m past the end, -15 m across, top 0.2 m over the end | clear C172 3.3 m, DC-3 -0.2 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): item mn_s_mine/house5 168 m past the end, 15 m across, top 1.5 m over the end | clear C172 4.3 m, DC-3 0.2 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house1#stool_fold3 38 m past the end, -16 m across, top -0.7 m over the end | clear C172 0.7 m, DC-3 0.7 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house1#cement_bags6 30 m past the end, -20 m across, top -0.7 m over the end | clear C172 0.7 m, DC-3 0.7 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house3#stool_fold3 113 m past the end, -15 m across, top -0.8 m over the end | clear C172 2.2 m, DC-3 0.8 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house3#cement_bags6 107 m past the end, -21 m across, top -0.8 m over the end | clear C172 1.7 m, DC-3 0.8 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop s81/i1#bin_metal2 29 m past the end, -17 m across, top -1 m over the end | clear C172 1 m, DC-3 1 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house1#bottle_propane4 41 m past the end, -21 m across, top -1.1 m over the end | clear C172 1.1 m, DC-3 1.1 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house4#stool_fold3 142 m past the end, -14 m across, top -1.1 m over the end | clear C172 4.8 m, DC-3 1.1 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house4#cement_bags5 135 m past the end, -20 m across, top -1.1 m over the end | clear C172 4.2 m, DC-3 1.1 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop ob:o265 29 m past the end, -16 m across, top -1.1 m over the end | clear C172 1.1 m, DC-3 1.1 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house1#bin_metal2 38 m past the end, -14 m across, top -1.2 m over the end | clear C172 1.2 m, DC-3 1.2 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house1#bottle_propane5 33 m past the end, -17 m across, top -1.2 m over the end | clear C172 1.2 m, DC-3 1.2 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house2#person_koky0 74 m past the end, -19 m across, top -1.2 m over the end | clear C172 1.2 m, DC-3 1.2 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house2#person_charles1 71 m past the end, -20 m across, top -1.2 m over the end | clear C172 1.2 m, DC-3 1.2 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop ob:o264 26 m past the end, -14 m across, top -1.2 m over the end | clear C172 1.2 m, DC-3 1.2 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house3#bottle_propane4 118 m past the end, -19 m across, top -1.3 m over the end | clear C172 3 m, DC-3 1.3 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house3#bin_metal2 113 m past the end, -13 m across, top -1.4 m over the end | clear C172 2.7 m, DC-3 1.4 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house3#bottle_propane5 108 m past the end, -18 m across, top -1.4 m over the end | clear C172 2.4 m, DC-3 1.4 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop s81/i1#bottle_propane3 27 m past the end, -17 m across, top -1.4 m over the end | clear C172 1.4 m, DC-3 1.4 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop s81/i1#bottle_propane4 24 m past the end, -15 m across, top -1.4 m over the end | clear C172 1.4 m, DC-3 1.4 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop s81/i1#pallet_one6 27 m past the end, -21 m across, top -1.5 m over the end | clear C172 1.5 m, DC-3 1.5 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop s81/i1#bag_compost8 20 m past the end, -19 m across, top -1.5 m over the end | clear C172 1.5 m, DC-3 1.5 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house1#crate_wood_a7 39 m past the end, -16 m across, top -1.6 m over the end | clear C172 1.6 m, DC-3 1.6 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house4#bottle_propane4 137 m past the end, -16 m across, top -1.6 m over the end | clear C172 4.9 m, DC-3 1.6 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop s81/i1#box_cardboard5 25 m past the end, -16 m across, top -1.6 m over the end | clear C172 1.6 m, DC-3 1.6 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house3#crate_wood_a7 114 m past the end, -15 m across, top -1.7 m over the end | clear C172 3.2 m, DC-3 1.7 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop s81/i1#bags_stack7 20 m past the end, -18 m across, top -1.7 m over the end | clear C172 1.7 m, DC-3 1.7 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house4#bin_metal2 142 m past the end, -12 m across, top -1.8 m over the end | clear C172 5.4 m, DC-3 1.8 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house4#crate_wood_a6 142 m past the end, -14 m across, top -2.1 m over the end | clear C172 5.8 m, DC-3 2.1 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house2#stool_fold3 75 m past the end, -19 m across, top -2.5 m over the end | clear C172 2.5 m, DC-3 2.5 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house2#cement_bags6 68 m past the end, -25 m across, top -2.5 m over the end | clear C172 2.5 m, DC-3 2.5 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house2#bin_metal2 74 m past the end, -17 m across, top -2.7 m over the end | clear C172 2.7 m, DC-3 2.7 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house2#stove_barrel9 70 m past the end, -20 m across, top -2.7 m over the end | clear C172 2.7 m, DC-3 2.7 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house2#bottle_propane4 78 m past the end, -23 m across, top -2.9 m over the end | clear C172 2.9 m, DC-3 2.9 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house2#bottle_propane5 70 m past the end, -21 m across, top -3 m over the end | clear C172 3 m, DC-3 3 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house2#jerrycan7 72 m past the end, -19 m across, top -3.3 m over the end | clear C172 3.3 m, DC-3 3.3 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house2#tyre8 75 m past the end, -19 m across, top -3.4 m over the end | clear C172 3.4 m, DC-3 3.4 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): item mn_s_mine/house6 208 m past the end, -10 m across, top 2.6 m over the end | clear C172 6.3 m, DC-3 4 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house5#person_koky0 175 m past the end, 11 m across, top -2.2 m over the end | clear C172 8.5 m, DC-3 4.7 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house5#person_charles1 176 m past the end, 12 m across, top -2.2 m over the end | clear C172 8.7 m, DC-3 5 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop ob:o266 206 m past the end, -38 m across, top -0.4 m over the end | clear C172 8 m, DC-3 5 m
+  MATTERS w13 -hdg (Bear Hilltop, 344 m): item s67/i1 625 m past the end, -42 m across, top 44.3 m over the end | clear C172 5.6 m, DC-3 26.3 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop ob:o268 204 m past the end, -25 m across, top -1.4 m over the end | clear C172 8.8 m, DC-3 5.7 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house5#bottle_propane4 170 m past the end, 16 m across, top -3.9 m over the end | clear C172 9.8 m, DC-3 5.8 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop ob:o267 207 m past the end, -26 m across, top -1.2 m over the end | clear C172 8.8 m, DC-3 5.8 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house5#stool_fold3 174 m past the end, 12 m across, top -3.5 m over the end | clear C172 9.7 m, DC-3 5.9 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house5#bin_metal2 174 m past the end, 10 m across, top -3.7 m over the end | clear C172 10 m, DC-3 6.1 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house5#crate_wood_a7 173 m past the end, 11 m across, top -4.2 m over the end | clear C172 10.3 m, DC-3 6.4 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house5#cement_bags6 178 m past the end, 17 m across, top -3.5 m over the end | clear C172 10.1 m, DC-3 6.5 m
+  MATTERS w11 -hdg (Cabin Lake Meadow, 235 m): prop ob:o269 212 m past the end, -34 m across, top -1.2 m over the end | clear C172 9.2 m, DC-3 6.5 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house5#bottle_propane5 179 m past the end, 13 m across, top -4 m over the end | clear C172 10.6 m, DC-3 7 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house6#person_charles1 212 m past the end, -7 m across, top -1.1 m over the end | clear C172 10.4 m, DC-3 8.3 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house6#person_koky0 214 m past the end, -6 m across, top -1 m over the end | clear C172 10.5 m, DC-3 8.5 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): item mn_s_mine/house7 242 m past the end, -1 m across, top 2 m over the end | clear C172 9.7 m, DC-3 8.9 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house6#cement_bags5 210 m past the end, -14 m across, top -2.1 m over the end | clear C172 11.2 m, DC-3 9 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house6#stool_fold3 212 m past the end, -6 m across, top -2.3 m over the end | clear C172 11.6 m, DC-3 9.5 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house6#bottle_propane4 211 m past the end, -9 m across, top -2.6 m over the end | clear C172 11.8 m, DC-3 9.6 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house6#bin_metal2 215 m past the end, -4 m across, top -2.7 m over the end | clear C172 12.3 m, DC-3 10.3 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): item mn_s_mine/house8 268 m past the end, 14 m across, top 3.1 m over the end | clear C172 10.6 m, DC-3 11 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house6#crate_wood_a6 216 m past the end, -5 m across, top -3.1 m over the end | clear C172 12.7 m, DC-3 10.8 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house7#person_charles1 245 m past the end, 1 m across, top -0.9 m over the end | clear C172 12.8 m, DC-3 12.1 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house7#person_koky0 247 m past the end, 2 m across, top -0.9 m over the end | clear C172 12.9 m, DC-3 12.4 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house7#cement_bags6 244 m past the end, -5 m across, top -2.1 m over the end | clear C172 14 m, DC-3 13.4 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house8#person_charles1 270 m past the end, 14 m across, top 0.4 m over the end | clear C172 13.5 m, DC-3 14 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house8#person_koky0 272 m past the end, 15 m across, top 0.4 m over the end | clear C172 13.7 m, DC-3 14.3 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house7#stool_fold3 248 m past the end, 2 m across, top -2.2 m over the end | clear C172 14.3 m, DC-3 13.8 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house7#bin_metal2 246 m past the end, 4 m across, top -2.5 m over the end | clear C172 14.6 m, DC-3 14 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house7#bottle_propane5 245 m past the end, -1 m across, top -2.7 m over the end | clear C172 14.6 m, DC-3 14 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): item mn_s_mine/house9 293 m past the end, 58 m across, top 1.6 m over the end | clear C172 14.2 m, DC-3 15.8 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house7#crate_wood_a7 248 m past the end, 3 m across, top -2.9 m over the end | clear C172 15 m, DC-3 14.5 m
+  MATTERS mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house7#bottle_propane4 252 m past the end, 1 m across, top -2.6 m over the end | clear C172 15.1 m, DC-3 14.8 m
+  ok      mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house8#stool_fold3 273 m past the end, 15 m across, top -0.9 m over the end | clear C172 15.1 m, DC-3 15.7 m
+  ok      mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house8#bin_metal2 272 m past the end, 17 m across, top -1.5 m over the end | clear C172 15.5 m, DC-3 16.1 m
+  ok      mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house8#bottle_propane5 274 m past the end, 16 m across, top -1.7 m over the end | clear C172 16 m, DC-3 16.7 m
+  ok      mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house8#crate_wood_a6 276 m past the end, 17 m across, top -2 m over the end | clear C172 16.4 m, DC-3 17.2 m
+  ok      mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house8#bottle_propane4 279 m past the end, 18 m across, top -2 m over the end | clear C172 16.6 m, DC-3 17.5 m
+  ok      mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house9#bin_metal2 301 m past the end, 53 m across, top -3.7 m over the end | clear C172 20.1 m, DC-3 22 m
+  ok      mn_strip -hdg (Copperhead Mine Street, 250 m): prop mn_s_mine/house9#jerrycan7 300 m past the end, 54 m across, top -4.2 m over the end | clear C172 20.5 m, DC-3 22.3 m
+  ok      w23 -hdg (Glider Field, 378 m): item mk_mp_bayside/mk_mp_bayside_1 194 m past the end, 15 m across, top -26.1 m over the end | clear C172 44.2 m, DC-3 47 m
+RWYCONE: 155 things in 16 climb-outs; 8 climb-out(s) with one under 15 m: mt_strip +hdg, mn_strip -hdg, tw_ski +hdg, w11 -hdg, w11 +hdg, w13 +hdg, w4 -hdg, w13 -hdg

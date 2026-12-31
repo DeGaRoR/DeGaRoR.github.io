@@ -6,3 +6,5 @@ SELFTEST exit 0
   MOVED DC-3 w24 (248 m): -hdg plain, +hdg with the drawn trunks + a house past that end
 (54 aerodrome-plane pairs, 7 s)
 GATE RWYSRC (selftest): PASS (the old source moved 29 way(s): the row sees it)
+RWYCONE exit 0
+100
