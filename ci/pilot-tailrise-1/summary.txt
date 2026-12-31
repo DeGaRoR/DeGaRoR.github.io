@@ -1,1 +1,8 @@
 pilot-tailrise-1 HEAD e121aec8f365535e18e6ae092237d70c6fafe9a5
+run.sh exit 0, wall 96 s
+== the exit lines of out-tailrise-1/summary.txt:
+CHECK tailrise.js | exit 0
+BUILD | exit 0
+PROBE | exit 0
+DONE probe
+DONE tailrise-1
