@@ -1,0 +1,1 @@
+job b6t-7 (* A0 REDS); ref 0638c566c5845d4b862716392ceecba3e4866325 (claude/ci/b6t-1 (on b6-trial-1 05d1a4a4db)); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 7 "$PWD/out-b6t" (read first, node only); one lane; WORKER-7 start 2026-12-31T10:16:01Z
