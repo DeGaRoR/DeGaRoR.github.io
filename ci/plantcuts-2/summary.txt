@@ -1,1 +1,5 @@
 RUNNING plantcuts-2 on WORKER-4 since 06:42Z, alone
+A CHECK tools/_cover_check.js | exit 0
+A CHECK tools/_matlib_check.js | exit 0
+A BUILD | exit 0 (log A/build.log; never committed)
+A 3 h COPY | 10800_000 appears 1 time(s) | cmp exit 1 (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957) - changed: yes
