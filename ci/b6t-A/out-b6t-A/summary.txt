@@ -10,3 +10,8 @@ GATE BUILT: PASS
 COMMITHYGIENE PASS     8.3 s
 BUILT     PASS     2.7 s
 == line 4 start 10:18:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
+   line 4 exit 0 10:19:49
+GATE COVER
+GATE COVER: PASS
+COVER     PASS    71.2 s
+== line 5 start 10:19:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
