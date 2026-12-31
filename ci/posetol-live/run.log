@@ -4,3 +4,9 @@ MASTERFETCH origin/master = 6758e30af59175d5cf6f466f64d63c3ee72989ca (2026-12-31
 version.json: {"build":"2d2107ee4ebb","date":"2026-12-30T18:52:28.413Z"}
 build 2d2107ee4ebb OK; NOT rebuilt
 3-hour copy: 1 line(s) changed
+pushed (check): 812ff086af
+=== CMD exit=0 2026-12-31T16:51:54Z
+=== CMD 2026-12-31T16:51:54Z: [ -f ci/posetol-live/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/rss_one.sh $PWD/flyDiy POSETOL $PWD/ci/posetol-live/POSETOL_run1.log $PWD/ci/posetol-live/POSETOL_run1.rss.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD posetol-live "POSETOL run 1"
+POSETOL exit 0, wall 754 s
+POSETOL peak tree RSS 10077984 kB; peak single process 10039736 kB (node)
+GATE POSETOL: PASS
