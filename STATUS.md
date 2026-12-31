@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-31T18:15:43Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-31T18:28:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: idle - queue empty
-- last progress: 18:15Z bis-d PUSHED (2b83c4707): TREE d = master + surf4-2: POSETOL exit 0 PASS; DMGUPLOAD shard 0 exit 0 PASS, extra [] on both paths, no DIAG line, the default path's roll-out shot after the crash 678 frames. surf4-2 turns neither red.
-- queue: (empty)
+- running job: f2-w7 HERE (urgent, alone)
+- last progress: 18:28Z f2-w7 started on final-2 7024da2017
+- queue: f2-w7 (URGENT: Brutus-6 final-2 7024da2017, SHA checked: DMGUPLOAD shard 1/3 direct, then TAKEOFF alone): RUNNING HERE since 18:27Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
