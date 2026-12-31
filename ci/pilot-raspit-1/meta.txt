@@ -1,0 +1,8 @@
+id: pilot-raspit-1 (from * A0 REDS, for Pilot)
+ref: claude/pilot-raspit-1-job = 3c7549d50e74dce0c111183d919c0dd2a4acbebb (on the pair 21e7c16afb: an ancestor, checked)
+HEAD: 3c7549d50e74dce0c111183d919c0dd2a4acbebb
+start UTC: 2026-12-31T05:27:50Z
+nproc: 4
+runner: [CLOUD] WORKER-9, fresh worktree, alone
+command (repo root): bash ci/raspit-1/run.sh "/tmp/claude-0/s/877877209957/scratchpad/out_rasp/ci/pilot-raspit-1/out"   (as committed; OUT = this folder's out/)
+end UTC: 2026-12-31T05:31:38Z
