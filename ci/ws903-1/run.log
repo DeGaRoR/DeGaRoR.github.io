@@ -18,3 +18,7 @@ PROGRAMS exit 0, wall 6 s
 PROGRAMS peak tree RSS 603568 kB; peak single process 564232 kB (node)
 GATE PROGRAMS
 GATE PROGRAMS: PASS
+pushed (after PROGRAMS): 8ab85f8d11
+IMPHOLD exit 0, wall 2 s
+IMPHOLD peak tree RSS 23148 kB; peak single process 23148 kB (node)
+GATE IMPHOLD: PASS
