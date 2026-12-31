@@ -1,0 +1,13 @@
+NOTES (WORKER-6, read by hand) on birdq-5's census:
+- run.sh exit 0, BUILD exit 0, 72 cards in cards.txt, start 02:27:57Z end 03:05:16Z (37 min, two shards side by side).
+- WANTED (quality fail with pitch, bank and speed all fail): NONE - the WANTED section is empty.
+- 69 cards flown ('no' lines), by outcome: completed 47, rejected-takeoff 16, null 4 (dc3_2026-10, mosquito x2, mosquito_1:
+  quality pass, ~550 s airborne), capsized 1 (dc3_study), forced-landing 1 (pipistrel_starter).
+  The only quality fail: lazair_user_2026-11-24 (pitch 11 fail, att -27 fail; bank and speed pass) - not WANTED.
+  The Birdman itself: rejected-takeoff, rudder max 0.95, heading max 84.9 deg.
+- 3 cards NOT FLOWN, 6 ERROR lines: three file names hold a space and run.sh line 14 passes $(cat shard) unquoted, so
+  each name is split in two ('flydiy-build' + '(4).json', ENOENT both):
+    builds/candidates/flydiy-build (4).json             (shard0)
+    tools/fixtures/test_copies/cessnaMetal (1).json     (shard1)
+    tools/fixtures/test_copies/flydiy-build (3).json    (shard1)
+  The script's (word splitting), not the box's. Flying those 3 needs e.g. xargs -d '\n' or a while-read loop.
