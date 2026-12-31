@@ -1,0 +1,1 @@
+1007428 927536 927536 /opt/node22/bin/node --max-old-space-size=8192 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_houseworker_check.js --chi
