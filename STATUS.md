@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T09:33:39Z (UTC)
+- updated: 2026-12-31T09:45:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: plantcuts-5 HERE; then plantcuts-6
-- last progress: 09:33Z plantcuts-6 queued (ancestor yes; counts 1/2/2/1/1 match)
-- queue: plantcuts-5 (89f02bce0c on plantcuts-4 07d1b78259; e7faf15733 ancestor: yes; M1/M5/M6/M7 counts 1/2/2/1 as given): RUNNING HERE since 09:21Z
-plantcuts-6 (57521a2908 on plantcuts-5 89f02bce0c; e7faf15733 ancestor: yes; M1/M5/M6/M7/M8 counts 1/2/2/1/1 as given): NEXT, by itself after plantcuts-5 is pushed
+- running job: plantcuts-6 HERE (alone)
+- last progress: 09:45Z plantcuts-5 PUSHED (8a790427f): A all 5 PASS (15e ok, 100.0 % where today's stood); M1 FAIL 15d; M5/M6/M7 FAIL 15e (M7 at 74.2 %), each GATE COVER: FAIL (1). plantcuts-6 started.
+- queue: plantcuts-6 (57521a2908 on plantcuts-5 89f02bce0c; e7faf15733 ancestor: yes; M1/M5/M6/M7/M8 counts 1/2/2/1/1 as given): RUNNING HERE since 09:44Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -249,6 +248,7 @@ plantcuts-6 (57521a2908 on plantcuts-5 89f02bce0c; e7faf15733 ancestor: yes; M1/
 - groundstore-1 RERUN on 3de0cae44e (* A0 REDS; 05:55-06:36Z 31 Dec, alone): 11 PASS / HANGARVIEW FAIL 3a (app.js revealPlant 4th arg since 8e9411e55a vs the gate's pattern) / both COVERBLOCKS runs NO VERDICT (ReferenceError i is not defined, cover_ring.js:2669: line 2667's // comment swallows 'let i = 0') / UISMOKE SKIPPED-BROWSER; out f83fc9677 ci/groundstore-1-3de0/
 - swirlnew-9 (* A0 REDS; c518c437ba; CLOSED): STOPPED at REDS' ask after SIMWORKER-EDGES; 7 PASS (selftest 15 caught, 59/59), 5 not run; out 191b17387
 - plantcuts-4 (* A0 REDS; 07d1b78259; 07:53-08:10Z): A COVER FAIL 15e (new sub>0.98 clause: 74.2 %), COMMITHYGIENE/COVERBLOCKS/COVERGROW/GREENGRASS PASS; M5 (2 repl) and M6 (2 repl) FAIL 15e + GATE COVER: FAIL; out f0d33548f
+- plantcuts-5 (* A0 REDS; 89f02bce0c; 09:23-09:43Z): A all 5 PASS (15e 100.0 %); M1 FAIL 15d; M5/M6/M7 FAIL 15e (M7 74.2 %); counts 1/2/2/1; out 8a790427f
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
