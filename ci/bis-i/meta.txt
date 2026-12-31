@@ -5,3 +5,4 @@ nproc: 4
 node: v22.24.0
 NODE_OPTIONS=--max-old-space-size=13000, alone
 edits: A0's 5 print-only diagnostic replacements on the working copy of tools/_posetol_check.js and tools/_dmg_upload_check.js (never committed)
+end UTC: 2026-12-31T18:35:58Z
