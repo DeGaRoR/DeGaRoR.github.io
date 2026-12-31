@@ -1,0 +1,50 @@
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1900 / 300 / 601 steps; simw 1800 / 1900 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 950 steps, 949 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->CLIMB scenery@3400 sceneryLeft@3400 restart@3700 restarted@3704 shed@4000 rolledOut@4000 diverge@4600 diverged@4601(sim-diverged)
+  inline the hand: 3.315 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 5.579 m/s, 11.6 m on, 0.08 m off its route
+  simw the hand: 3.315 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 5.579 m/s, 11.6 m on, 0.08 m off its route
+  inline hands off in the air: step 2800 (0 after 2800), LIFTOFF, 4.23 m up, 20.834 m/s -> 19.4 m, 19.388 m/s, then CLIMB
+  simw hands off in the air: step 2800 (0 after 2800), LIFTOFF, 4.23 m up, 20.834 m/s -> 19.4 m, 19.388 m/s, then CLIMB
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4601, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 7682 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-142.7,555.12],"v":5.58,"axis":[-0.03,-0.13,0.99],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-142.7,555.12],"v":5.58,"axis":[-0.03,-0.13,0.99],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-142.7,555.12],"v":5.58,"axis":[-0.03,-0.13,0.99],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-142.7,555.12],"v":5.58,"axis":[-0.03,-0.13,0.99],"hit":[],"near":[]}
+  wall: inline 432 s, simw 393 s; rss 6955 / 9183 MB
+  ok   cub: 2750 steps and 2747 frames bit-identical across every edge
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 2194 / 300 / 601 steps; simw 1800 / 2194 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 1097 steps, 1096 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@3094 manualAirOff@3394->CLIMB scenery@3694 sceneryLeft@3694 restart@3994 restarted@3998 shed@4294 rolledOut@4294 diverge@4894 diverged@4895(sim-diverged)
+  inline the hand: 3.413 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 4.839 m/s, 10.4 m on, 0.28 m off its route
+  simw the hand: 3.413 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 4.839 m/s, 10.4 m on, 0.28 m off its route
+  inline hands off in the air: step 3094 (294 after 2800), LIFTOFF, 2.52 m up, 29.909 m/s -> 15.47 m, 29.758 m/s, then CLIMB
+  simw hands off in the air: step 3094 (294 after 2800), LIFTOFF, 2.52 m up, 29.909 m/s -> 15.47 m, 29.758 m/s, then CLIMB
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4895, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2971 seen 2970, wvBad 0, strays 0, the world made in the shed in 8392 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-142.88,556.81],"v":4.84,"axis":[-0.1,-0.02,0.99],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-142.88,556.81],"v":4.84,"axis":[-0.1,-0.02,0.99],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-142.88,556.81],"v":4.84,"axis":[-0.1,-0.02,0.99],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-142.88,556.81],"v":4.84,"axis":[-0.1,-0.02,0.99],"hit":[],"near":[]}
+  wall: inline 499 s, simw 484 s; rss 6981 / 8994 MB
+  ok   cessna: 2897 steps and 2894 frames bit-identical across every edge
+GATE SIMWORKER-EDGES: PASS
+
+──────── summary ────────
+SIMWORKER-EDGES PASS  1807.9 s
+total           1807.9 s
+
+BATTERY: PASS
