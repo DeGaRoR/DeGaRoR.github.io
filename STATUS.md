@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-31T06:35:29Z (UTC)
+- updated: 2026-12-31T06:57:11Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: planes-chinookknown-3. savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE, STAND BY (idle; send a JOB). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,12 +64,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- planes-chinookknown-3 (A0, a Brutus-6 cure): claude/ready/planes-chinookknown-3 = e91a199c5f195cb29e89189e542fab03a80e44fe (final-3 e7faf15733 an ancestor: yes). A: checks, BUILD, COMMITHYGIENE, WINGFLEX (3-hour copy, alone); M1: a second worktree, 'arch chinook|band' 1.1197 -> 1.04 (local only), WINGFLEX must FAIL -> claude/ci-results-planes-chinookknown-3.
+- none. STAND BY.
 
 ## Queue (in order)
 - (empty)
 
 ## Finished
+- planes-chinookknown-3 (A0, Brutus-6 cure) -> claude/ci-results-planes-chinookknown-3: e91a199c5f195cb29e89189e542fab03a80e44fe. A: CHECK ok, JSON ok, BUILD 0; COMMITHYGIENE PASS (7 s); WINGFLEX PASS (597 s; 'KNOWN arch chinook: ... 1.12 % ... [baseline 1.120]'). M1 (local mutant 'arch chinook|band' 1.04, not committed): WINGFLEX FAIL (1) as required, exit 1, 616 s: '  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [WORSE than the baseline 1.040]'. Done 06:56Z.
 - pilot-cubcheck-1 (A0, for Pilot) -> claude/ci-results-pilot-cubcheck-1: ede1e6d0c0ad4e3b4fb6bc2fd999670117b0d379, bash ci/cubcheck-1/run.sh as committed: run.sh exit 0, wall 585 s, peak RSS 868 MB; CHECK 0, BUILD 0, PROBE 0; cub.txt, build.log, summary.txt in out/ (05:55Z).
 - pilot-raspit-1 (A0, for Pilot) -> claude/ci-results-pilot-raspit-1: 3c7549d50e74dce0c111183d919c0dd2a4acbebb, bash ci/raspit-1/run.sh as committed: run.sh exit 0, wall 228 s, peak RSS 843 MB; CHECK 0, BUILD 0, PROBE 0; raspit.txt (12 runs + 4 traces, 'DONE probe'), build.log, summary.txt in out/ (05:31Z).
 - final2-pn-B (A0, HALF B, due 07:00Z) -> claude/ci-results-final2-pn-B: DONE 01:58:57Z PASS 26 / FAIL 0 / NO VERDICT 0 on cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (NO build, run_gates_long.js, 13000 MB, each alone; 22:17Z - 01:59Z). Per gate GATE line, wall and peak RSS in report.txt; no FAIL row. HELD: ROLLANIM (timed), FLOATDUP (browser) - HELD.txt.
