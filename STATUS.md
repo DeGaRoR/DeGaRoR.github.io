@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T07:23:28Z)
+# WORKER-3 status (2026-12-31T07:32:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3097,6 +3097,12 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
     ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
   Plain read: sin/cos/pow now match (the core's own), but the core in the page still uses the BUILTIN tan, atan, atan2, asin, acos, exp, log, cbrt, tanh, which differ in Chrome's last bit - e.g. this very line 4155 keeps Math.atan2 three times. All 18 FAIL rows are in summary.txt. PILOT (3 shards) running now, then FLIGHTREC.
+[07:32Z] * A0 REDS: pilot-coremath-1b DONE 07:32Z, PUSHED: claude/ci-results-pilot-coremath-1b 7de2670fc2 (ci/pilot-coremath-1b/: summary.txt, cmds.txt, run.log, build.log, gate_{COMMITHYGIENE,DMGDETERMINISM,PILOT,FLIGHTREC}.log, peak_*.txt; every commit touches ci/ only, no built file). NB the commit subject's '3 pass 5 fail' is push.sh's regex counting FAIL rows - the verdicts are below. On 20e4022313 (e7faf15733 an ancestor), Chromium 158.0.8127.88 (playwright 1.63.0), each ALONE on the 3 h copy, --no-build --jobs=1 --verbose, NODE_OPTIONS=--max-old-space-size=13000:
+    GATE COMMITHYGIENE: PASS - 5 s, exit 0, peak tree RSS 138 MB
+    GATE DMGDETERMINISM: FAIL - 1127 s, exit 1, peak tree RSS 2077 MB (single 1444 MB)
+    GATE PILOT: PASS - 531 s, exit 0, peak tree RSS 1104 MB (single 637 MB); the runner's one GATE line for the sharded row (3 shards per its table; 76 ok, 0 FAIL rows)
+    GATE FLIGHTREC: PASS - 2 s, exit 0, peak tree RSS 247 MB
+  DMGDETERMINISM, as in my partial: the census now ok, 'none stray' (630 on CORE_MATH; was 628 + 2 STRAY at 43_pilot.js:4155), no STRAY line; the 18 Chromium-vs-node page FAILs remain (every card x scenario) and 'THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ'. All 19 FAIL rows word for word are in summary.txt. So the one-line cure clears the census but NOT the page half: the core still calls the builtin tan/atan/atan2/asin/acos/exp/log/cbrt/tanh. Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
