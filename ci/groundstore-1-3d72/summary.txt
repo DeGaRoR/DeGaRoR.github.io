@@ -145,3 +145,5 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
       ROCKMAP count | ok   8b ...and at most 40 nodes a cell asked round each (all of them: 289)  [HOME 430 rocks, 8.4 nodes a cell; mt_strip 2540 rocks, 19.9 nodes a cell; nv_strip 965 rocks, 9.5 nodes a cell; w2 407 rocks, 7.6 nodes a cell; w11 1676 rocks, 12.6 nodes a cell; w14 1726 rocks, 14.4 nodes a cell]
       ROCKMAP count | ok   9a THE ROCKS ARE NOT STARVED: 20 s at 55 m/s over HOME with the frame's ledger spent before their turn on every frame, no cell of theirs missing inside 300 m  [0 of 600 frames with a cell missing inside 300 m, at most 220 missing in all, 279 waiting at the end, 126 planted (at least 69), 400 frames on the share, 23 clock calls a cell]
       ROCKMAP count | ok   9b ...and nothing planted on a frame that draws the sun map (one in three)  [0 of 200]
+08:01:08 B PACKINPUTS start
+08:01:09    B PACKINPUTS exit 0, wall 1.0 s, peak RSS whole tree 20 MB / largest process 20 MB: GATE PACKINPUTS: PASS   PACKINPUTS PASS 0.0 s
