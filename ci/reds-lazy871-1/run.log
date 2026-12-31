@@ -12,3 +12,9 @@ pushed (build): e4be6018b4
 === CMD 2026-12-31T06:37:35Z: [ -f ci/reds-lazy871-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/lz_one.sh $PWD/flyDiy COMMITHYGIENE $PWD/ci/reds-lazy871-1/A_COMMITHYGIENE.log; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD reds-lazy871-1 "A COMMITHYGIENE"
 COMMITHYGIENE exit 0, wall 7 s
 GATE COMMITHYGIENE: PASS
+pushed (A COMMITHYGIENE): 4f88d67a6a
+=== CMD exit=0 2026-12-31T06:37:45Z
+=== CMD 2026-12-31T06:37:45Z: [ -f ci/reds-lazy871-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/lz_one.sh $PWD/flyDiy LAZY $PWD/ci/reds-lazy871-1/A_LAZY_run1.log; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD reds-lazy871-1 "A LAZY run 1"
+LAZY exit 0, wall 117 s
+  ok   default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it (page 1, worker 1)
+GATE LAZY: PASS
