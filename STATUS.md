@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:37:17Z)
+# WORKER-3 status (2026-12-31T06:40:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3002,6 +3002,21 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   !! THE BAY STILL BREAKS, AT THE SAME SIM TIME (LIVE yield 484 53.6 s / break 483 53.9 s; NEW 53.7 / 53.9), WITH THE GEAR NEVER MOVED - so my gear-lowering lead was WRONG; sorry. All the yields land in the first point (new yields 15328 / 13567 there, 0 after), 6 breaks (482-488) both. 107/97 still wild (yaw rate rms 55-64, nz to 0.05..1.58). Gear-up table not run (not whole).
   A new plain read (data only, from the script text): the one thing at the same moment in ref334-9..12 is the RESTORE: line 164 'const hi = sim.snap()' at 300 m, then line 169 'if (!sim.unsnap(hi))' opens (B) at once; 53.6 s = lift-off 17.8 + climb 32 + ~3.8 s. ref334-8 (same climb, no (B)) never broke. Worth a one-line test: snap + unsnap at 300 m then fly level 10 s with nothing else, and/or compare the beams' state (rest lengths, gear travel, yields) before snap and after unsnap. Worktree removed. Queue EMPTY; W3 free.
 [06:37Z] * A0 REDS: pilot-ref334-13 STARTED 06:36Z ALONE. claude/pilot-ref334-13-job = 49b91ab339821a3487f8f196a8184c166a0d8d48 (on 21e7c16afb; the 317 kg freight now spread over every node); fresh detached tree, HEAD checked; from the root: bash ci/ref334-13/run.sh "$PWD/out-ref334-13" as committed (pushed at ci/pilot-ref334-13/out-ref334-13/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-13.
+[06:40Z] * A0 REDS: pilot-ref334-13 DONE 06:40Z, PUSHED: claude/ci-results-pilot-ref334-13 91d4db3127 (ci/pilot-ref334-13/out-ref334-13/{summary.txt,build.log,ref334.txt (114 lines)} + run_stdout.txt, cmds.txt, run.log). CHECK 0 | BUILD 0 | PROBE 0 | DONE probe | DONE ref334-13; wall 192 s. The probe printed: '(ref334-12 and before put the 317 kg on ONE node, 33 at [-0.25, 0.74, 0.15] from node 0)'. Take-off + climb clean in both (mass spread): lift-off 17.9 / 17.8 s at 46.6 m/s, 300 m in 33 s (was 32).
+  (B) gear down, word for word to the nz column:
+    170 (flew 162) | 3.0 | 4.3 (15 %) | -0.03 | -1.5 | 16.58 | 9.7 | 430 | -101 | 0 | -1 | new yields 9478 | nz 0.83..1.03
+    135 (flew 146) | 5.0 | 6.3 (22 %) | 0.03 | -0.5 | 13.77 | 11.0 | -158 | 34 | 0 | -1 | new yields 66 | nz 0.93..1.11
+    120 (flew 131) | 7.0 | 8.0 (29 %) | 0.10 | -0.6 | 10.43 | 11.2 | -332 | 183 | 0 | -0 | new yields 0 | nz 0.90..1.07
+    107 (flew 115) | 12.0 | 13.6 (49 %) | -3.12 | -6.0 | 54.98 | -3.0 | 2421 | 625 | 0 | 304 | new yields 0 | nz 0.15..1.61
+    97 (flew 115) | 17.0 | 14.0 (50 %) | -3.01 | -2.6 | 49.60 | -0.7 | 1797 | 664 | 0 | 186 | new yields 0 | nz 0.56..1.62
+    81 | 23.0 | not flown: under 1.2 Vs of the harness copy (95 mph)
+    170 (flew 162) | 3.0 | 2.7 (10 %) | -0.01 | -0.9 | 16.36 | 9.7 | 888 | -89 | 0 | -1 | new yields 14273 | nz 0.84..1.03
+    135 (flew 146) | 5.0 | 3.8 (14 %) | 0.01 | -0.4 | 13.81 | 11.0 | 548 | 46 | 0 | -0 | new yields 0 | nz 0.92..1.13
+    120 (flew 131) | 7.0 | 5.3 (19 %) | 0.01 | -0.3 | 9.87 | 11.3 | 222 | 188 | 0 | -0 | new yields 0 | nz 0.90..1.09
+    107 (flew 115) | 12.0 | 9.6 (34 %) | 1.44 | -0.5 | 29.65 | 9.1 | -1054 | 354 | 0 | -42 | new yields 0 | nz 0.75..1.04
+    97 (flew 122) | 17.0 | 10.8 (39 %) | 0.35 | 3.6 | 38.03 | 3.5 | -753 | 676 | 0 | -42 | new yields 0 | nz -0.07..1.96
+    81 | 23.0 | not flown: under 1.2 Vs of the harness copy (95 mph)
+  !! SPREADING THE MASS DID NOT SAVE THE BAY: first yield 484 at 53.9 s, first break 483 (kink) at 54.1 s in BOTH variants; LIVE 6 breaks (482-488), NEW 8 (+399, 486). The break moved +0.3 s exactly as the climb got ~1 s longer: still ~4 s after the 300 m snap + unsnap that opens (B) (the restore lead from ref334-12 stands, and the one-node mass is ruled out as the trigger). Fewer yields at the break (9478 / 14273 vs 15328 / 13567). Fast points: yaw rate rms now 16.6 / 16.4 at 170 (was 6.6 / 6.9). Gear-up table not run (not whole). Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
