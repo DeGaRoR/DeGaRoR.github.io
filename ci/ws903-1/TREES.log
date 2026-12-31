@@ -1,0 +1,14 @@
+=== TREES ===
+48 collections · 103 subjects · 205 rungs · 317 parts · 246 materials
+  maps 39.22 MB
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+
+──────── summary ────────
+TREES     PASS    12.2 s
+total             12.2 s
+
+BATTERY: PASS
+TREES exit 0, wall 14 s
+TREES peak tree RSS 1054132 kB; peak single process 1014352 kB (node)
