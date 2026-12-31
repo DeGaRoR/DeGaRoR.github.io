@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:49:01Z)
+# WORKER-3 status (2026-12-31T06:51:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3026,6 +3026,21 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     0.75 s | V 70.3 | nz 0.92 | pitch 9.1 (-4.2/s) | bank 2.4 (-29.3/s) | yaw rate -4.15/s | beta -0.15 | rudder 6.71 | elev 0.072 | ail 0.583 | yields 3944 first 484 at 53.9
   Plain read (data only): the yields start at 0.50 s, the same quarter-second the AILERON jumps from 0.052 to -0.593; from then on it sits at the +-0.600 clamp, flipping sign almost every row, with roll rates of +-50..111 deg/s while the bank stays within +-3.8 deg (a fast roll limit cycle). nz stays 0.85..1.01 and the rudder 3.6..7.5 deg, calm. The trim-point aileron law is ref334.js:159 'c.da = clamp(0.05 * (phT - A.ph) - 0.02 * phd, -0.6, 0.6)'; the climb used line 124 'c.da = clamp(-0.05 * bank(sim), -0.5, 0.5)' (no rate term) and never yielded. Worth checking the phd term (its units / gain): the bank-rate damping looks like the thing that kicks off a +-0.6 bang-bang roll that twists the bay. Worktree removed. Queue EMPTY; W3 free.
 [06:49Z] * A0 REDS: pilot-ref334-15 STARTED 06:48Z ALONE. claude/pilot-ref334-15-job = 36869c1da568c87f5469a9317c11a1812e6abe60 (on 21e7c16afb; the trim points' roll damping 10x gentler, aileron within +-0.3); fresh detached tree, HEAD checked; from the root: bash ci/ref334-15/run.sh "$PWD/out-ref334-15" as committed (pushed at ci/pilot-ref334-15/out-ref334-15/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-15.
+[06:51Z] * A0 REDS: pilot-ref334-15 DONE 06:51Z, PUSHED: claude/ci-results-pilot-ref334-15 ef6e9598b8 (ci/pilot-ref334-15/out-ref334-15/{summary.txt,build.log,ref334.txt (114 lines)} + run_stdout.txt, cmds.txt, run.log). CHECK 0 | BUILD 0 | PROBE 0 | DONE probe | DONE ref334-15; wall 165 s. Take-off + climb clean in both.
+  BIG STEP: THE BAY NO LONGER BREAKS - 0 breaks in both variants. (B) gear down, word for word:
+    170 (flew 170) | 3.0 | 5.0 (18 %) | 0.46 | -0.4 | 30.88 | 12.1 | -1085 | -139 | 0 | -54 | new yields 0 | max aileron 0.30, max roll rate 52/s | nz 0.80..1.12
+    135 (flew 131) | 5.0 | 9.7 (35 %) | 0.16 | -0.8 | 50.47 | 6.5 | -278 | 227 | 0 | -17 | new yields 134 | max aileron 0.30, max roll rate 63/s | nz 0.72..1.30
+    120 (flew 124) | 7.0 | 11.4 (41 %) | 0.05 | -0.8 | 48.60 | 6.7 | -218 | 303 | 0 | 14 | new yields 198 | max aileron 0.30, max roll rate 78/s | nz 0.79..1.28
+    107 (flew 115) | 12.0 | 14.1 (51 %) | 0.07 | -0.8 | 44.32 | 6.6 | -477 | 400 | 0 | 42 | new yields 0 | max aileron 0.30, max roll rate 68/s | nz 0.80..1.22
+    97 (flew 108) | 17.0 | 16.7 (60 %) | 0.44 | -1.1 | 40.59 | 6.1 | -1038 | 476 | 0 | 52 | new yields 0 | max aileron 0.30, max roll rate 70/s | nz 0.78..1.17
+    81 | 23.0 | not flown: under 1.2 Vs of the harness copy (95 mph)
+    170 (flew 171) | 3.0 | 3.4 (12 %) | 0.31 | -0.5 | 25.97 | 12.5 | -823 | -145 | 0 | -42 | new yields 0 | max aileron 0.29, max roll rate 45/s | nz 0.83..1.11
+    135 (flew 131) | 5.0 | 8.9 (32 %) | 1.15 | -1.0 | 49.71 | 6.6 | -1629 | 229 | 0 | -16 | new yields 0 | max aileron 0.30, max roll rate 64/s | nz 0.73..1.30
+    120 (flew 125) | 7.0 | 9.4 (33 %) | 0.31 | -0.9 | 48.40 | 6.8 | -624 | 298 | 0 | 12 | new yields 220 | max aileron 0.30, max roll rate 80/s | nz 0.78..1.31
+    107 (flew 116) | 12.0 | 11.9 (42 %) | 0.24 | -0.9 | 44.06 | 6.6 | -725 | 397 | 0 | 42 | new yields 0 | max aileron 0.30, max roll rate 70/s | nz 0.79..1.26
+    97 (flew 109) | 17.0 | 12.5 (45 %) | -0.82 | -0.6 | 40.47 | 6.1 | 264 | 467 | 0 | 59 | new yields 0 | max aileron 0.30, max roll rate 101/s | nz 0.26..1.49
+    81 | 23.0 | not flown: under 1.2 Vs of the harness copy (95 mph)
+  !! BUT (1) the aileron still sits on its new +-0.30 clamp at EVERY point ('max aileron 0.30'), roll rates 45-101 deg/s, and yaw rate rms 26-50 deg/s: the roll loop still limit-cycles, just smaller; (2) a few yields remain (LIVE 134 at 135 mph + 198 at 120 mph = 332, first 484 at 111.9 s; NEW 220 at 120 mph, first 484 at 145.5 s), so the probe calls it 'not whole' (dented: true, breaks 0) and the GEAR-UP TABLE IS STILL NOT RUN: '(the 300 m state could not be restored: the aeroplane is not whole - {"yields":332,"breaks":0,...})'. The 170 mph point flew on target (170 / 171). Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
