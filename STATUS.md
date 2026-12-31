@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T16:52:20Z)
+# WORKER-3 status (2026-12-31T17:03:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3136,6 +3136,10 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   Per line: build 0 | 3 h copy 0 | HUDQUIET PASS | NOSELEG PASS | SIMWORKER-PAGE PASS | SIMWORKER-PLACE PASS (1242 s) | GLARESEAT PASS | ENGHEADS-PAGE PASS | STEERNEW PASS | line 10 exit 1: POSETOL 2 FAIL (704 s; cockpit row + NEGATIVE CONTROL, rows posted at 14:57Z), LOAD / WALKSKIP / ENGINELESS PASS | line 11 DERIVED list:12, 126, 25, 61, 109, 13: each exit 0, GATE DERIVED: PASS x6.
   Files: summary.txt, cmds.txt, run.log, meta.txt, line1.log + line2.log (build and copy: no GATE line by nature), line10.log (the FAIL). NB line7.log is also on the branch: the halfway push took it while GLARESEAT was mid-run (no GATE line yet); GLARESEAT then PASSED; push.sh can't remove a file. NB2 push.sh's subject '25 pass 1 fail' is its regex. The only red is POSETOL, NOT known (PASS in c30f-W3). My offer stands: POSETOL ALONE (--jobs=1) on 9185378d8b, ~12 min - say go. Queue EMPTY; W3 free.
 [16:52Z] * A0 REDS: posetol-final STARTED 16:52Z ALONE (nothing else on the box). claude/ci/brutus6-final-built = 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 checked (parent ffba225a6a, its committed build; tracked diff empty; NOT rebuilt; only the uncommitted 3 h copy made). Run 1 of 2: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSETOL; ~12 min each, so both by ~17:20Z. Out: claude/ci-results-posetol-final (per run: exit, GATE line, wall, peak RSS, every row word for word).
+[17:03Z] * A0 REDS: posetol-final RUN 1 (alone, --jobs=1, on 5821f9cdfc built as committed): exit 1, wall 681 s, GATE POSETOL: 2 FAIL. The two FAIL rows word for word:
+    FAIL 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.000028505238059989323,"d":0.001150667667388916,"bound":0.0011221624293289267,"mesh":57,"why":"cockpit","frame":145}]
+    FAIL NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [0 mesh-frames over]
+  The SAME TO THE LAST DIGIT as b6s-3's --jobs=2 line (by 2.8505238059989323e-5, d 1.150667667388916e-3, bound 1.1221624293289267e-3, mesh 57, frame 145): so not load, it is deterministic on this tree. The cockpit bracket: '(cockpit: 60 frames, largest gap 2.965 mm / 0.264 px past the floors; forced 0 ...; why {"cockpit":60}; negative 0 over, 0.00 px)' - 0.264 px > 0.25. NB a row reads 'PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1', and every bracket says 'negative 0 over, 0.00 px'. Pushed partial to claude/ci-results-posetol-final; run 2 running, ~17:15Z.
 
 ## Running now
 none
