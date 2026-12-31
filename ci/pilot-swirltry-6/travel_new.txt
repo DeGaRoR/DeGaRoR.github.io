@@ -1,0 +1,2 @@
+travel (deg) elevator 28 aileron 25 rudder 27 -> real ctl de 0.489 da 0.436 dr 0.471
+##### C172 Vs 25.8 m/s, the stall's body angle clean 18.0 deg, landing 16.0 deg (the shakedown's)

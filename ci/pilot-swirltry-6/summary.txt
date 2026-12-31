@@ -11,3 +11,4 @@ CHECK ../ci/swirltry-6/wash2.js | exit 0
 BUILD | exit 0
 RUNGATES_LONG RUDDERASSIST | exit 0 | GATE RUDDERASSIST: PASS
 RUNGATES_LONG FLIGHTREC | exit 0 | GATE FLIGHTREC: PASS
+pull swirl=new | exit 0
