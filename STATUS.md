@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T10:56:08Z (UTC)
+- updated: 2026-12-31T12:16:35Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T10:56:08Z b6t-6 DONE: PASS 39 / FAIL 1 (SKISARDENT) / NV 0; holding
+- running: b6s-6 (Brutus-6 TRIAL SLOW half: 8 gates + 4 DERIVED planes, 12 lines)
+- last progress: 2026-12-31T12:16:34Z b6s-6 starts: run.sh 6 as committed, nothing held
 
 ## Queue (in order)
-HOLDING (since 10:58Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: b6s-6 (9185378d8b on b6-trial-1 05d1a4a4db, 12 lines: 8 gates + 4 DERIVED planes, nothing held, several hours) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
