@@ -68,3 +68,7 @@ FRAMECOST exit 0, wall 374 s
 FRAMECOST peak tree RSS 11266852 kB; peak single process 5714444 kB (node)
 GATE FRAMECOST
 GATE FRAMECOST: PASS
+pushed (after FRAMECOST): d04f5123b3
+UISMOKE exit 0, wall 203 s
+UISMOKE peak tree RSS 523880 kB; peak single process 484108 kB (node)
+GATE UISMOKE: PASS
