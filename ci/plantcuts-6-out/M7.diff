@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index 936c10973b..912145f851 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -1910,7 +1910,7 @@ var COVER_RING = (() => {
+             // today's - the field over every bed of the lattice (BED.all) - and a plant of a dropped bed goes at the end, after its draws;
+             // its size is today's too. Kept: under the kept beds' own field - a subset of today, the same numbers at keep 1
+             if (patch) { const kp = BT ? bedKeepT(BT, x, z) : bedKeep(x, z, patch, sSeed % 1000, bedFrac, bedsK(c)), kpA = BED.all, near = BED.near, hv = hsh(Math.round(x * 13.7) + 5, Math.round(z * 11.3) - 3);
+-              mKeep = kpA > 0 && hv <= kpA;
++              mKeep = kp > 0 && hv <= kp;
+               const kc = smooth(0.18, 0.6, vnoise(x, z, patch * 0.45, sSeed % 1000 + 307));
+               keepMine = mKeep && hv <= kp * (0.1 + 0.9 * kc); local = kpA * kc;
+               if (!mKeep) { if (hsh(Math.round(x * 5.3) + 17, Math.round(z * 4.9) - 11) < 0.05 * near) { keepMine = true; local = 0.3; } else continue; } }
