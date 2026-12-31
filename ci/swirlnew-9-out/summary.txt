@@ -60,3 +60,21 @@ ENGTORQUE PASS   357.7 s
    info: INFO   three      | nose + wing pair|  14 |     640 |     383 | as the single within 5 %   (rudder 3914 -> 3176, torque sum 594.2, side 139 -> 83 N)
    info: INFO   three      | nose + wing pair|  25 |     680 |     334 | as the single within 5 %   (rudder 5452 -> 4884, torque sum 594.2, side 147 -> 72 N)
    info: INFO   Twin Otter at 14 m/s: fin strips off each disc's axis 2.76/2.76, 2.90/2.90, 3.38/3.38 m against wake radii 0.94 / 0.94 m; torque roll 3560 N.m (both discs); P-factor yaw at alpha 2.4 deg, 30 m/s: 123.8 N.m
+ENGTORQUE --selftest | exit 0 | 302 s | 
+   selftest: 15 'selftest caught' lines, 0 missed/not-caught lines; last: 59/59 checks GATE ENGTORQUE: PASS 
+     selftest caught: torque wrong way
+     selftest caught: gyro unmirrored
+     selftest caught: swirl absent
+     selftest caught: P-factor at negative alpha
+     selftest caught: a couple with a force
+     selftest caught: counter-rotation not cancelling
+     selftest caught: the switch leaking
+     selftest caught: the torque off its rating
+     selftest caught: SWIRL-NEW leaking into a live sim
+     selftest caught: SWIRL-NEW moving the DC-3
+     selftest caught: SWIRL-NEW (c) fin taking more spin than its tube carries
+     selftest caught: SWIRL-NEW (c) a bound above the shaft torque
+     selftest caught: SWIRL-NEW (c) the tube integral off
+     selftest caught: CASE 1a the opposite pair not cancelling
+     selftest caught: SWIRL-NEW share out of range
+== ENGCONFIG start 07:18:39: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGCONFIG
