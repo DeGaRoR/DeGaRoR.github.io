@@ -1,0 +1,8 @@
+# pilot-coremath-1b on 20e4022313b02e3f2b194a1641ba5867302c5e10, from flyDiy/ of a fresh detached worktree:
+node --check src/core/43_pilot.js
+node tools/build.js   # never committed
+sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js
+NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # alone; peak RSS of its process tree sampled each second
+NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM   # alone; peak RSS of its process tree sampled each second
+NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOT   # alone; peak RSS of its process tree sampled each second
+NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLIGHTREC   # alone; peak RSS of its process tree sampled each second
