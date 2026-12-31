@@ -3,3 +3,5 @@ CHECK src/viewer/cover_ring.js | exit 0
 CHECK src/viewer/render_world.js | exit 0
 BUILD | exit 0 (log build.log; never committed)
 3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s)
+COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | peak RSS 143 MiB summed tree / 188 MiB largest process | wall 6.6 s | 03:24:35-03:24:42Z
+COMMITHYGIENE PASS     6.4 s
