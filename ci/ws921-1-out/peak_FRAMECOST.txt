@@ -1,0 +1,1 @@
+2718420 1321176 1321176 /opt/node22/bin/node --max-old-space-size=6144 --expose-gc /tmp/claude-0/s/037449165271/scratchpad/ws921/wt/flyDiy/tools/_framecost_

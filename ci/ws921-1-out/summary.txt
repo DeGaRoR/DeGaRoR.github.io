@@ -309,3 +309,11 @@ BOOT      PASS     0.1 s
    timing:   ok: the weights are the kept ms (4500 ms for the list), the words cold then warm
    timing:   ok: a step timed in another list of its set weighs that time (ring 4321 ms)
 == UISMOKE start 12:33:22: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+   UISMOKE exit 0 12:35:51; peak RSS of all node processes 512 MB, of the biggest one 470 MB (482076 /opt/node22/bin/node test_ui_smoke.js); OOM kills during 0
+GATE UISMOKE: PASS
+UISMOKE   PASS   147.6 s
+   timing: the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+   timing: map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, th
+   timing: the sandbox without the flag: no FLYDIY_ECON, no wallet line
+   timing: G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+== FRAMECOST start 12:35:51: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
