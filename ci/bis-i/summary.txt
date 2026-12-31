@@ -1,0 +1,16 @@
+bis-i: master 6758e30af59175d5cf6f466f64d63c3ee72989ca + claude/ready/ws903-2 bed93916384eaf511a12af0aa3f241e21eafdf03
+== git log --oneline 6758e30af5..bed93916384eaf511a12af0aa3f241e21eafdf03
+bed9391638 WS-903: the impostor's 3 view taps blended, not their union (uISolid 0); ?impsolid= for the A / B
+== merge exit 0; HEAD 1afc387dac4c456e869e379ebc83b9f56538b635 parents 6758e30af5 bed9391638
+== git diff --stat 6758e30af5 HEAD -- flyDiy/src
+ flyDiy/src/viewer/render_world.js | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+== BUILD exit 0
+EDIT 1 tools/_posetol_check.js: count 1
+EDIT 2 tools/_dmg_upload_check.js: count 1
+EDIT 3 tools/_dmg_upload_check.js: count 1
+EDIT 4 tools/_dmg_upload_check.js: count 1
+EDIT 5 tools/_dmg_upload_check.js: count 1
+ flyDiy/tools/_dmg_upload_check.js | 8 ++++----
+ flyDiy/tools/_posetol_check.js    | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
