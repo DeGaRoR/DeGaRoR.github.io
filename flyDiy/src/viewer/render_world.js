@@ -5583,7 +5583,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // IMP-SPEC (the user 26 Dec: the impostors' rim light "is the same thing" as the grass's shine into a low sun): live dials, the card's specular
     // (direct and environment) x uISpec and its leaf wrap / sun-through-leaf x uIWrapK; 1 = as before. TREE_LOD.impSpec / impWrapK
     const uISpec = { value: 0.21 }, uIWrapK = { value: 1 }, uITone = { value: new THREE.Vector4(1.08, 0, 1, 0) };   // (the user's look, PLANT-DESK 26 Dec 21:31: trees.js THE USER'S LOOK)   // (PLANT-DESK tone: x brightness, warmth, saturation; 1 0 1 = as before)
-    const uIGainK = { value: 1 }, uISolid = { value: 1 }, uIFar = { value: L1_OFF ? 0 : IMPK.far }, uISoft = { value: 0 };
+    // WS-903 (the user 31 Dec: the impostors "all look fluffier than their 3D counterpart"): ?impsolid= sets the share of the three taps' union
+    // (uISolid; 1 = today, the max of three views: holes close and the outline grows) for the A / B pictures; TREE_LOD.imp().solid reads it back
+    const IMP_SOLID_Q = (() => { try { const m = /[?&]impsolid=([0-9.]+)/.exec(location.search || ''); return m && isFinite(+m[1]) ? Math.max(0, Math.min(1, +m[1])) : 1; } catch (e) { return 1; } })();
+    const uIGainK = { value: 1 }, uISolid = { value: IMP_SOLID_Q }, uIFar = { value: L1_OFF ? 0 : IMPK.far }, uISoft = { value: 0 };
     TREE_SOFT_U = uISoft;
     const uSoftT0 = { value: new THREE.Vector4(150, 600, 5, 4) };   // (LOOK-1: only when trees.js is absent - its TREE_SOFT is the dial)
     const impaOf = key => { const e = (typeof treeList === 'function') && treeList().find(x => x.key === key);
