@@ -1,0 +1,7 @@
+b6t-9 at [CLOUD] WORKER-9 - 0638c566c5845d4b862716392ceecba3e4866325 (parent 05d1a4a4db checked), alone, NODE_OPTIONS=--max-old-space-size=13000.
+RESULT: PASS 36 / FAIL 2 / NO VERDICT 0; run.sh exit 0; 10:16:24 -> 10:45:13 UTC (29 min). Nothing HELD (no gate gained a real-clock or browser line since c30f).
+FAIL: CONTACT, TERRAINMATCH (both in line 6). Their 22 FAIL rows (line6_fail_rows.txt, sorted) are IDENTICAL word for word to c30f-W9's
+  line14.log on 17e83898 (diff empty) - the rows A0 called base word for word.
+Notes: the list has 10 lines (the push messages said "of 11": my miscount). The final line reads "REDS C30F W 9 DONE" because ci/b6t/run.sh
+  keeps c30f's label in its last echo (as committed; not edited). Logs of lines 3,4,5,7,10 were also pushed: they hold indented FAIL rows
+  from the gates' own selftests/mutants although every gate in them printed PASS (my copy rule was wide); line8/9 logs not pushed (all PASS).
