@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T04:12:05Z (UTC)
+- updated: 2026-12-31T05:21:04Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: swirlnew-7 HERE; then groundstore-1
-- last progress: 04:12Z final2-pn-T PUSHED (all 9 PASS); swirlnew-7 running
-- queue: swirlnew-7 (Engines WS-899; 0dd6041601, its 7e1a23bc62 ancestor checked: yes): RUNNING HERE since 04:11Z (UISMOKE will be SKIPPED-BROWSER)
-groundstore-1 (Airfields WS-909 for Brutus-6; the FINAL SHA 8ea8bac674 (parent 8e9411e55a, on dfe025fb45, on final-3 e7faf15733: ancestors checked); not started on any earlier SHA): after swirlnew-7, by itself (UISMOKE will be SKIPPED-BROWSER)
+- running job: groundstore-1 HERE (alone)
+- last progress: 05:21Z swirlnew-7 PUSHED: all 11 PASS (+ SWIRL=new ENGCONFIG), UISMOKE SKIPPED-BROWSER; groundstore-1 running
+- queue: groundstore-1 (Airfields WS-909 for Brutus-6; the FINAL SHA 8ea8bac674 (parent 8e9411e55a, on dfe025fb45, on final-3 e7faf15733: ancestors checked); not started on any earlier SHA): RUNNING HERE since 05:20Z (UISMOKE will be SKIPPED-BROWSER)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -244,6 +243,7 @@ groundstore-1 (Airfields WS-909 for Brutus-6; the FINAL SHA 8ea8bac674 (parent 8
 - c30f-W7 (* A0 REDS, THE BRUTUS-5 FULL COUNT on cand-4 572b586bf7; 17e8389824; 13:28-16:52Z 30 Dec, alone): DONE PASS 57 / FAIL 1 (DMGCLUSTERS, 3 rows) / NO VERDICT 0; DERIVED 6/6; out 0f7d4cda0
 - b5-final-W7 (* A0 REDS, the BUILT Brutus-5 final a94c29caef; 19:03-19:11Z 30 Dec, alone): DONE MEDIA PASS, PATCHWORKER PASS (peak RSS 7.5 GB, 0 kills); out 819fdd2d2
 - final2-pn-T (* A0 REDS, timed readers of final-2 cd3d1f5c6d; 22:17Z-04:10Z, alone): DONE all 9 PASS, DERIVED 18/18 (shard 6 1884.7 s), 0 kills; out 0af4f99a2
+- swirlnew-7 (* A0 REDS, Engines WS-899; 0dd6041601; 04:11-05:19Z 31 Dec, alone): DONE all 11 PASS + SWIRL=new ENGCONFIG PASS; selftest 15 caught, 59/59; UISMOKE SKIPPED-BROWSER; out a9b16a75a
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
