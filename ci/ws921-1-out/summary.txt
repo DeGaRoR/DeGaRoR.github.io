@@ -1,3 +1,40 @@
+STOPPED at REDS' ask (A0 took WS-921 out of the release). ws921-1 (claude/ws921-1 23a105e10c, 2 commits on master 6758e30af5 - checked; fresh worktree, HEAD checked before and after; WORKER-7, every gate ALONE, the 3 h copy, NODE_OPTIONS=--max-old-space-size=13000, --no-build --jobs=1 --verbose; 12:16-12:50Z 31 Dec; build never committed). PREMISES (the gate running at the ask) finished; ROADLOD was killed at its start (12:50:49Z); ROADLOD, SMALLFAR, COMPSTEPS and the mutant M1 were NOT RUN. What ran: 8 PASS, 2 FAIL (TERRAINMATCH, CONTACT); 0 OOM kills; no browser process.
+  1. node --check src/viewer/render_premises.js exit 0; node --check tools/_patchfar_check.js exit 0. BUILD exit 0.
+  PATCHFAR: GATE PATCHFAR: PASS | run_gates PASS 0.1 s | exit 0, end 12:16:43Z, peak 15 MB, OOM kills 0
+  COMMITHYGIENE: GATE COMMITHYGIENE: PASS | run_gates PASS 0.8 s | exit 0, end 12:16:45Z, peak 6 MB, OOM kills 0
+  TERRAINMATCH: GATE TERRAINMATCH: FAIL | run_gates FAIL 562.9 s | exit 1, end 12:26:08Z, peak 4689 MB, OOM kills 0
+  CONTACT: GATE CONTACT: FAIL | run_gates FAIL 420.0 s | exit 1, end 12:33:10Z, peak 2668 MB, OOM kills 0
+  LOOKS: GATE LOOKS: PASS | run_gates PASS 8.3 s | exit 0, end 12:33:20Z, peak 758 MB, OOM kills 0
+  BOOT: GATE BOOT: PASS | run_gates PASS 0.1 s | exit 0, end 12:33:22Z, peak 19 MB, OOM kills 0
+  UISMOKE: GATE UISMOKE: PASS | run_gates PASS 147.6 s | exit 0, end 12:35:51Z, peak 512 MB, OOM kills 0
+  FRAMECOST: GATE FRAMECOST: PASS | run_gates PASS 339.7 s | exit 0, end 12:41:32Z, peak 10774 MB, OOM kills 0
+  PATCHWORKER: GATE PATCHWORKER: PASS | run_gates PASS 472.2 s | exit 0, end 12:49:24Z, peak 7622 MB, OOM kills 0
+  PREMISES: GATE PREMISES: PASS | run_gates PASS 83.3 s | exit 0, end 12:50:49Z, peak 1696 MB, OOM kills 0
+  PATCHFAR's full output on A: '' then 'GATE PATCHFAR: PASS' - the check prints no row on a pass (a failed row prints as '  ! <row>'; see NOTE_W7_PATCHFAR_ROWS.txt). M1 not run.
+  TERRAINMATCH's FAIL rows, word for word:
+    FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+    FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3584838 (patch 473936, pavement 3102710, tier 8192))
+    FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3811346 (patch 456000, pavement 3347154, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4362998 (patch 1252096, pavement 3102710, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4643938 (patch 1288592, pavement 3347154, tier 8192))
+  CONTACT's FAIL rows, word for word:
+    FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+    FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+    FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202338 <= 749)
+    FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110530 <= 1977)
+    FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+    FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+    FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+  Not read against master: the TERRAINMATCH base run on master 6758e30af5 I had queued was cancelled unstarted at the stop, so which of these reds are master's own is not known from here.
+  UISMOKE ran (node: test_ui_smoke.js runs the built page's blocks in vm on a stubbed DOM) and PASSED. CORRECTION to earlier results: I wrote UISMOKE as SKIPPED-BROWSER on swirlnew-7 and on groundstore-1's rerun on 3de0cae44e - wrong; it is a node gate (my scan had matched the browser's name in its comments).
+
+== the job's own summary (word for word):
 ws921-1 HEAD 23a105e10c298858661d957d37be0c2c1f4f1cb9 node v22.24.0 nproc 4 start 2026-12-31T12:16:37Z; master 6758e30af5 ancestor: yes, commits on it: 2
 CHECK src/viewer/render_premises.js | exit 0
 CHECK tools/_patchfar_check.js | exit 0
