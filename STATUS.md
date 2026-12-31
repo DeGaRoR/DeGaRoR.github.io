@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:33:27Z)
+# WORKER-3 status (2026-12-31T06:37:17Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3001,6 +3001,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     81 | 23.0 | not flown: under 1.2 Vs of the harness copy (95 mph)
   !! THE BAY STILL BREAKS, AT THE SAME SIM TIME (LIVE yield 484 53.6 s / break 483 53.9 s; NEW 53.7 / 53.9), WITH THE GEAR NEVER MOVED - so my gear-lowering lead was WRONG; sorry. All the yields land in the first point (new yields 15328 / 13567 there, 0 after), 6 breaks (482-488) both. 107/97 still wild (yaw rate rms 55-64, nz to 0.05..1.58). Gear-up table not run (not whole).
   A new plain read (data only, from the script text): the one thing at the same moment in ref334-9..12 is the RESTORE: line 164 'const hi = sim.snap()' at 300 m, then line 169 'if (!sim.unsnap(hi))' opens (B) at once; 53.6 s = lift-off 17.8 + climb 32 + ~3.8 s. ref334-8 (same climb, no (B)) never broke. Worth a one-line test: snap + unsnap at 300 m then fly level 10 s with nothing else, and/or compare the beams' state (rest lengths, gear travel, yields) before snap and after unsnap. Worktree removed. Queue EMPTY; W3 free.
+[06:37Z] * A0 REDS: pilot-ref334-13 STARTED 06:36Z ALONE. claude/pilot-ref334-13-job = 49b91ab339821a3487f8f196a8184c166a0d8d48 (on 21e7c16afb; the 317 kg freight now spread over every node); fresh detached tree, HEAD checked; from the root: bash ci/ref334-13/run.sh "$PWD/out-ref334-13" as committed (pushed at ci/pilot-ref334-13/out-ref334-13/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-13.
 
 ## Running now
 none
