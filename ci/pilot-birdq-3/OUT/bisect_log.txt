@@ -1,0 +1,22 @@
+# bad: [72ca00452a30ec7ce1454102dc15a0933dd84f73] BUILDERS-HANDBOOK-1: the Builder's Handbook on the loading screen (the user: "Wire it up now")
+# good: [4ab59993cf03c7b3475a0aa6a46cb29b945dab81] WS-088: the test flight judges how the aeroplane flew, not only that it arrived; the rudder row's sideslip fixed
+git bisect start '--no-checkout' '--first-parent' '72ca00452a30ec7ce1454102dc15a0933dd84f73' '4ab59993cf'
+# bad: [2c88d9bab428efa7ed952cb6829e4e79cff46a0f] hotfix 85: merge claude/ready/contracts-stol-1
+git bisect bad 2c88d9bab428efa7ed952cb6829e4e79cff46a0f
+# good: [5f221f1c461ea4bbe8c8c5b4c275551aa5236691] HOTFIX 29 (built): soft-lift-1 (the soft classes' own lift: gravel back to its 0.34 look, dirt / sand / mud at 0.76 - the user 1 Dec) on 6db7c7313; Jolene's cook record re-recorded on the merged fixture (the ramp + sfGravelK)
+git bisect good 5f221f1c461ea4bbe8c8c5b4c275551aa5236691
+# good: [6da3b781f9b2c12833490948bd3bed3cf3c34e4a] REDS: rebuild for the CARDS load-wait anchor (built)
+git bisect good 6da3b781f9b2c12833490948bd3bed3cf3c34e4a
+# bad: [5aa0615a409af1191e0a5ac01394e64e5db1349f] HOTFIX 63: merge claude/ready/skis-ardent-path-1 (SKISARDENT reads its fixture again; the PC-6 packed landing red, owner * Pilot)
+git bisect bad 5aa0615a409af1191e0a5ac01394e64e5db1349f
+# good: [dffa6a78b9b50bb58879c2d13211c03138054d0d] HOTFIX 44-53 (built): index.html, dev.html, sw.js, version.json, flight_core.js after radio-loading-1, ws171-hold-1, spitfire-radiators-1, editor-wins-21/22, perf-lead-30/31, reds-3/4, dmgtyre-settle-1 on master 1e57761cf
+git bisect good dffa6a78b9b50bb58879c2d13211c03138054d0d
+# bad: [32f2ce61864c7fe5729fe01b2425c67bfedff6a7] REDS: GATE WATER - the mirror re-pinned to AUTO on current, gamer and ultra (USER 4 Dec: the new base of the ladder, 4f176f1f8)
+git bisect bad 32f2ce61864c7fe5729fe01b2425c67bfedff6a7
+# bad: [0b92a1fdcef3685c4415c05e4ffaf149b9c050c5] Merge remote-tracking branch 'origin/claude/ready/bench-one-1' into hotfix/h55
+git bisect bad 0b92a1fdcef3685c4415c05e4ffaf149b9c050c5
+# bad: [fac8216b3f4ef0aa7b15728c98a097fff53614c8] HOTFIX 54 (built): index.html, dev.html, sw.js, version.json, flight_core.js after ws068-mount-reland-1 on master dffa6a78b
+git bisect bad fac8216b3f4ef0aa7b15728c98a097fff53614c8
+# bad: [00251b5d2266ad1cf477f3fc5b27e65c04f104ca] HOTFIX 54: merge claude/ready/ws068-mount-reland-1 (WS-068 / WS-192, the Chinook's engine mount braced fore-aft again)
+git bisect bad 00251b5d2266ad1cf477f3fc5b27e65c04f104ca
+# first bad commit: [00251b5d2266ad1cf477f3fc5b27e65c04f104ca] HOTFIX 54: merge claude/ready/ws068-mount-reland-1 (WS-068 / WS-192, the Chinook's engine mount braced fore-aft again)

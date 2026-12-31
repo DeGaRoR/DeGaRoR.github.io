@@ -22,3 +22,27 @@ running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.s
 Bisecting: 0 revisions left to test after this (roughly 1 step)
 [fac8216b3f4ef0aa7b15728c98a097fff53614c8] HOTFIX 54 (built): index.html, dev.html, sw.js, version.json, flight_core.js after ws068-mount-reland-1 on master dffa6a78b
 running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[00251b5d2266ad1cf477f3fc5b27e65c04f104ca] HOTFIX 54: merge claude/ready/ws068-mount-reland-1 (WS-068 / WS-192, the Chinook's engine mount braced fore-aft again)
+running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
+00251b5d2266ad1cf477f3fc5b27e65c04f104ca is the first bad commit
+commit 00251b5d2266ad1cf477f3fc5b27e65c04f104ca
+Merge: dffa6a78b9 8dd9c6aad4
+Author: DeGaRoR <25803280+DeGaRoR@users.noreply.github.com>
+Date:   Sun Dec 6 19:22:38 2026 +0100
+
+    HOTFIX 54: merge claude/ready/ws068-mount-reland-1 (WS-068 / WS-192, the Chinook's engine mount braced fore-aft again)
+    
+    GATE STOL's stol_baseline.json.gz: both sides re-captured single cards - master's spitfire-radiators-1 (hotfix 46) cards.spitfire, this ready cards.skymaster + cards.pushPull. Spliced by node: master's file + the ready's two cards; no other key moved on either side.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ flyDiy/HANDOVER.md                          |   9 ++
+ flyDiy/src/core/61_gen_frame.js             |  26 +++-
+ flyDiy/src/core/64b_gen_design.js           |   2 +-
+ flyDiy/src/core/64c_gen_aids.js             |  37 +++++
+ flyDiy/tools/_aids_check.js                 |  36 +++++
+ flyDiy/tools/fixtures/stol_baseline.json.gz | Bin 83095 -> 83217 bytes
+ flyDiy/tools/realband_baseline.json         | 216 ++++++++++++++--------------
+ 7 files changed, 220 insertions(+), 106 deletions(-)
+bisect found first bad commit

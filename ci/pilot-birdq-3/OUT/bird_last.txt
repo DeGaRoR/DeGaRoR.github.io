@@ -1,4 +1,4 @@
 outcome rejected-takeoff | quality null air 0 s leg 0 s | 
 phases 8 ABORT > 9.9 STOPPED
 verdicts 8 rejected-takeoff: not accelerating (-0.39 m/s^2 at V=6.1) — thrust is going nowhere
-sim 11.9 s, max agl - m, wall 13.3 s
+sim 11.9 s, max agl - m, wall 13.7 s

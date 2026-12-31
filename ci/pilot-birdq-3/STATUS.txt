@@ -1,1 +1,1 @@
-RUNNING 01:46Z: 10 steps flown; free disk 5 GB;   exit 0
+DONE: first bad commit 00251b5d22, run.sh exit 0

@@ -53,3 +53,14 @@
   sim 11.9 s, max agl - m, wall 13.3 s
   exit 1
 === fac8216b3f 2026-12-06 19:26:42 +0100 HOTFIX 54 (built): index.html, dev.html, sw.js, version.json, flight_core.js after ws068-mount-reland-1 on master dffa6a78b
+  outcome rejected-takeoff | quality null air 0 s leg 0 s | 
+  phases 8 ABORT > 9.9 STOPPED
+  verdicts 8 rejected-takeoff: not accelerating (-0.39 m/s^2 at V=6.1) — thrust is going nowhere
+  sim 11.9 s, max agl - m, wall 13.2 s
+  exit 1
+=== 00251b5d22 2026-12-06 19:22:38 +0100 HOTFIX 54: merge claude/ready/ws068-mount-reland-1 (WS-068 / WS-192, the Chinook's engine mount braced fore-aft again)
+  outcome rejected-takeoff | quality null air 0 s leg 0 s | 
+  phases 8 ABORT > 9.9 STOPPED
+  verdicts 8 rejected-takeoff: not accelerating (-0.39 m/s^2 at V=6.1) — thrust is going nowhere
+  sim 11.9 s, max agl - m, wall 13.7 s
+  exit 1
