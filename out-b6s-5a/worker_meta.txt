@@ -3,3 +3,4 @@ HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e (want 9185378d8b03dfc39f8d5bcd3c8e
 UTC start 2026-12-31T18:25:39Z; nproc 4; node v22.24.0
 command, from the repo root: START=9 NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6s/run.sh 5 "/workspace/wt/b65/out-b6s-5a" (as committed: ci/b6s/b6s-W5.txt from START=9: DMGSCAR, APSMOOTH, GAUGECULL, the DERIVED loop over list:56 125 11 104 7; per A0 the per-gate block's NO VERDICT rows for lines 3-8 are to be ignored: they ran on W5)
 pushed: summary.txt + the log of every line with a GATE ... FAIL or no GATE PASS/FAIL line (lines 1-2: only if not exit 0), after every line
+WORKER-10's check (18:26Z): START=9 skips run.sh's build line, so the lines run on the committed built tree. A separate worktree of 9185378d8b, built with node tools/build.js (exit 0), showed git status clean (.joincache aside): the committed built files are current, nothing stale. The copy was removed.

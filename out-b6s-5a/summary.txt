@@ -1,0 +1,8 @@
+== line 9 start 18:25:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCAR
+   line 9 exit 1 18:37:11
+GATE DMGSCAR (358 s, 3 builds, the certificate stamped)
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+DMGSCAR   FAIL   683.7 s
+== line 10 start 18:37:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH
