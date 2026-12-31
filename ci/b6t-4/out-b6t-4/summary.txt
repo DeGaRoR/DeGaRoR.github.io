@@ -8,3 +8,7 @@ b6t-W4 HEAD 0638c566c5845d4b862716392ceecba3e4866325 start 2026-12-31T11:11:03Z
 GATE ROCKMAP: PASS
 ROCKMAP   PASS   290.2 s
 == line 4 start 11:15:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IDLELAYOUT
+   line 4 exit 0 11:17:23
+GATE IDLELAYOUT: PASS
+IDLELAYOUT PASS    87.6 s
+== line 5 start 11:17:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
