@@ -1,3 +1,37 @@
+DONE plantcuts-6 (claude/ready/plantcuts-6 57521a2908 on plantcuts-5 89f02bce0c; e7faf15733 ancestor: yes; fresh worktree, HEAD checked before and after; WORKER-7, every gate ALONE, the 3 h copy, NODE_OPTIONS=--max-old-space-size=13000, --no-build --jobs=1 --verbose; 09:44-10:07Z 31 Dec; builds never committed): A = ALL 5 PASS (15d ok, 15e ok at 100.0 % where today's stood); M1 FAIL 15d, M5 / M6 / M7 / M8 FAIL 15e, each 'GATE COVER: FAIL (1)'; every count as given (1/2/2/1/1); 0 OOM kills, no browser process.
+  1. node --check src/viewer/cover_ring.js exit 0. BUILD exit 0 (3 s).
+  2. A (the branch as it is):
+    COMMITHYGIENE: GATE COMMITHYGIENE: PASS | run_gates PASS 3.7 s | exit 0, end 09:45:04Z, peak 81 MB, OOM kills 0
+    COVER: GATE COVER: PASS | run_gates PASS 70.7 s | exit 0, end 09:46:16Z, peak 1391 MB, OOM kills 0
+    COVERBLOCKS: GATE COVERBLOCKS: PASS | run_gates PASS 564.0 s | exit 0, end 09:55:41Z, peak 4013 MB, OOM kills 0
+    COVERGROW: GATE COVERGROW: PASS | run_gates PASS 215.8 s | exit 0, end 09:59:18Z, peak 1134 MB, OOM kills 0
+    GREENGRASS: GATE GREENGRASS: PASS | run_gates PASS 48.4 s | exit 0, end 10:00:09Z, peak 689 MB, OOM kills 0
+    COVER 15d / 15e:
+      ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+      ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7528 (x0.30, 100.0 % where today's stood), its neighbours within 1 m x1.03; fireweed 94 -> 23 (x0.24))
+    COVERBLOCKS row 10, every line word for word (the lines from '10.' to '11.'):
+      10. BED-TABLE: the flowers from the cell's table are bedKeep's, to the byte
+        ok   cover: the game's plants standing, bedtab off and on, the same  (196 cells e87b3e6f / 196 e87b3e6f)
+        ok   grass: the game's plants standing, bedtab off and on, the same  (380 cells 312142bd / 380 312142bd)
+  3. The mutants, one after the other in the same fresh worktree, each on HEAD's copy of cover_ring.js, working tree only (exact text replaced by node, count printed; diffs M*.diff here), build again, COVER alone, then cover_ring.js checked out back to HEAD (git diff empty after each and at the end):
+    M1: 1 replacements (1 expected); build exit 0; COVER: GATE COVER: FAIL (1) | run_gates FAIL 79.3 s | exit 1, end 10:01:33Z, peak 1365 MB, OOM kills 0
+      FAIL 15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1})
+      ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7528 (x0.30, 100.0 % where today's stood), its neighbours within 1 m x1.03; fireweed 94 -> 23 (x0.24))
+    M5: 2 replacements (2 expected); build exit 0; COVER: GATE COVER: FAIL (1) | run_gates FAIL 86.1 s | exit 1, end 10:03:04Z, peak 1380 MB, OOM kills 0
+      ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+      FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 24861 (x1.00, 100.0 % where today's stood), its neighbours within 1 m x1.00; fireweed 94 -> 23 (x0.24))
+    M6: 2 replacements (2 expected); build exit 0; COVER: GATE COVER: FAIL (1) | run_gates FAIL 79.8 s | exit 1, end 10:04:28Z, peak 1359 MB, OOM kills 0
+      ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+      FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 1509 (x0.06, 8.6 % where today's stood), its neighbours within 1 m x1.05; fireweed 94 -> 23 (x0.24))
+    M7: 1 replacements (1 expected); build exit 0; COVER: GATE COVER: FAIL (1) | run_gates FAIL 80.3 s | exit 1, end 10:05:53Z, peak 1373 MB, OOM kills 0
+      ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+      FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7651 (x0.31, 74.2 % where today's stood), its neighbours within 1 m x1.05; fireweed 94 -> 23 (x0.24))
+    M8: 1 replacements (1 expected); build exit 0; COVER: GATE COVER: FAIL (1) | run_gates FAIL 80.0 s | exit 1, end 10:07:17Z, peak 1371 MB, OOM kills 0
+      ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+      FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24903 -> 7495 (x0.30, 82.2 % where today's stood), its neighbours within 1 m x1.02; fireweed 94 -> 23 (x0.24))
+    M1 FAIL 15d (the strip rule off: with it = before); M5 FAIL 15e on fern x1.00; M6 FAIL 15e on fern x0.06 / 8.6 %; M7 FAIL 15e on the subset 74.2 % (fern x0.31 holds); M8 ('if (!isShrub && vary) RR(); ' removed) FAIL 15e on the subset 82.2 % where today's stood, well under 98 % (fern 24903 -> 7495, x0.30 holds). Each ends 'GATE COVER: FAIL (1)'.
+
+== the job's own summary (word for word, with timing and info rows):
 plantcuts-6 HEAD 57521a29083dd67727012517924b4a15700d2e13 node v22.24.0 nproc 4 start 2026-12-31T09:44:56Z; e7faf15733 ancestor: yes; 89f02bce0c (plantcuts-5) ancestor: yes
 CHECK src/viewer/cover_ring.js | exit 0
 BUILD | exit 0 | 3 s (never committed)
