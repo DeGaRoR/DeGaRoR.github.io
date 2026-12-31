@@ -51,3 +51,5 @@ MUDLADDER | exit 0 | GATE MUDLADDER: PASS | peak RSS 1186 MiB summed tree / 1155
 MUDLADDER PASS    52.0 s
 ASSETBUDGET | exit 0 | GATE ASSETBUDGET: PASS | peak RSS 206 MiB summed tree / 123 MiB largest process | wall 2.6 s | 03:16:26-03:16:28Z
 ASSETBUDGET PASS     2.2 s
+MICRO | exit 0 | GATE MICRO: PASS | peak RSS 2980 MiB summed tree / 2946 MiB largest process | wall 200.6 s | 03:16:31-03:19:52Z
+MICRO     PASS   200.0 s
