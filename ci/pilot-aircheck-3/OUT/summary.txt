@@ -1,3 +1,7 @@
 aircheck-3 HEAD ddd8ff1bf2c675672e6adc6117a580b6bffffbc9 node v22.24.0 nproc 4
 CHECK aircheck.js | exit 0
 BUILD | exit 0
+SMOKE | exit 0
+  MUTANT C172 from the RIGHT pedal 0.2: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0 | BAND: heading 0.0 crab 0.0 -> outside the band 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | BAND green
+  MUTANT C172 from the RIGHT pedal 0.4: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0 | BAND: heading 0.0 crab 0.0 -> outside the band 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | BAND green
+DONE probe
