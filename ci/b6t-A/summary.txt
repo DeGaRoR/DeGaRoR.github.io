@@ -1,2 +1,2 @@
 RUNNING b6t-A on WORKER-4, 11:02Z; run.sh's summary so far: ci/b6t-A/out-b6t-A/summary.txt; its last line:
-== line 18 start 11:02:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LOOKS
+== line 20 start 11:02:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE

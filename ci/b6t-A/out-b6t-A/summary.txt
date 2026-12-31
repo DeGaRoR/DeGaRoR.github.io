@@ -74,3 +74,12 @@ GATE FRAMECOST
 GATE FRAMECOST: PASS
 FRAMECOST PASS   371.0 s
 == line 18 start 11:02:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LOOKS
+   line 18 exit 0 11:02:25
+GATE LOOKS
+GATE LOOKS: PASS
+LOOKS     PASS     7.5 s
+== line 19 start 11:02:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   line 19 exit 0 11:02:25
+GATE BOOT: PASS
+BOOT      PASS     0.1 s
+== line 20 start 11:02:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
