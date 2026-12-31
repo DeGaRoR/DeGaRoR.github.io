@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index 936c10973b..baec2b424e 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -1815,7 +1815,7 @@ var COVER_RING = (() => {
+         // everything"): every species of this ring but the mown lawn, by its own reach; the rocks and the debris keep their own test
+         if (!LAWN && p.kind !== 'rock' && p.kind !== 'debris' && world.stripPlantBlocked) {
+           if (p.wide === undefined) { let w = 0; for (const t of p.parts) { const A = t.geo.getAttribute('position'); for (let i = 0; i < A.count; i++) w = Math.max(w, Math.hypot(A.getX(i), A.getZ(i))); } p.wide = w; }
+-          if (world.stripPlantBlocked(x, z, p.wide * s)) { STAT.stripSkip = (STAT.stripSkip || 0) + 1; const nm = p.sp || 'plant', B = STAT.stripBy || (STAT.stripBy = {}); B[nm] = (B[nm] || 0) + 1; return; }
++          if (false && world.stripPlantBlocked(x, z, p.wide * s)) { STAT.stripSkip = (STAT.stripSkip || 0) + 1; const nm = p.sp || 'plant', B = STAT.stripBy || (STAT.stripBy = {}); B[nm] = (B[nm] || 0) + 1; return; }
+         }
+         if (p.foot !== undefined) {   // the fern: off a strip by its own reach, its foot 5 cm in the ground, leaning with the slope (a 5 m clump)
+           const rc = p.reach * s; if (world.bushAeroBlocked && world.bushAeroBlocked(x, z, rc)) { STAT.aeroSkip = (STAT.aeroSkip || 0) + 1; return; }

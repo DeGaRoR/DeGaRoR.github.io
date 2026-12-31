@@ -45,3 +45,20 @@ GATE COVERGROW: PASS
 COVERGROW PASS   215.8 s
    timing:   ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (9826 popped, 6 frames with over 50)
 == GREENGRASS start 09:59:18: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GREENGRASS
+   GREENGRASS exit 0 10:00:09; peak RSS of all node processes 689 MB, of the biggest one 650 MB (666376 /opt/node22/bin/node _greengrass_check.js); OOM kills during 0
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GREENGRASS PASS    48.4 s
+   timing:   ok   7b feather 1: it runs into the next node and no further, the meadow itself unchanged  (524 tufts over 30.5-34 m, 0 past 36 m, meadow 30813 -> 30813)
+   timing:   ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (76078 tufts, green / red 0.83)
+   15d / 15e rows of COVER, word for word:
+       ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+       ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7528 (x0.30, 100.0 % where today's stood), its neighbours within 1 m x1.03; fireweed 94 -> 23 (x0.24))
+   row-10 lines of COVERBLOCKS (A), word for word:
+     10. BED-TABLE: the flowers from the cell's table are bedKeep's, to the byte
+       ok   cover: the game's plants standing, bedtab off and on, the same  (196 cells e87b3e6f / 196 e87b3e6f)
+       ok   grass: the game's plants standing, bedtab off and on, the same  (380 cells 312142bd / 380 312142bd)
+== M1: in src/viewer/cover_ring.js (HEAD's copy), every 'world.stripPlantBlocked(x, z, p.wide * s)' -> 'false && world.stripPlantBlocked(x, z, p.wide * s)' (working tree only, nothing committed)
+   M1 replacements: 1 (1 expected); git diff --stat:  1 file changed, 1 insertion(+), 1 deletion(-)
+   BUILD (M1) | exit 0 | 4 s
+== COVER_M1 start 10:00:13: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
