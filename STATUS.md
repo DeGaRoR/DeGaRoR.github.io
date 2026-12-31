@@ -1,14 +1,13 @@
-2026-12-31T02:46:12Z
-RUNNING: coverlayers-1 since 02:43Z 31 Dec (d83ff28186; alone; every gate alone, 3-hour copy, NODE_OPTIONS 13000; claude/ci-results-coverlayers-1): 3 checks + build ok, COMMITHYGIENE FLIGHTREC PASS; RECDIVERGE, then CITYHOST COVER COVERBLOCKS | then: IDLE (kept free) | DONE: ws889-3 aba73b952 PUSHED 02:47Z (3b3dea9d7a; A PASS 4 / FAIL 1: GREENGRASS FAIL (1) on the branch itself - 'FAIL 10a the weeds band: denser and taller (x weedsD 1.3, weedsH 1.8)  (515 -> 616 tufts (x1.20), mean scale x1.52)'; COVER 59.1 s, COVERBLOCKS 544.5 s (peak 4.3 GB), COVERGROW 204.0 s, COMMITHYGIENE PASS; M1 weedsH 1.0: 10a FAIL, scale x1.00 - but 10a was red on A already; M2: GREENGRASS FAIL (2), 10a + 10c '(76078 / 76078 / 75859)' - 10c red only in M2, caught; each mutant diff 1 line), b5f3-rollanim acf95e44c (ROLLANIM PASS 39.5 s alone), pilot-swirltry-6 c1766d8d0, swirlnew-6 8729e833c, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 coverlayers-1 (here)
+2026-12-31T02:59:57Z
+RUNNING: IDLE since 03:00Z 31 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: coverlayers-1 2d2bd8f30 PUSHED 02:59Z (d83ff28186; 3 checks + build ok; DONE PASS 4 / FAIL 2: COMMITHYGIENE 4.0 s, FLIGHTREC 1.3 s, RECDIVERGE 243.4 s (peak 5.4 GB), CITYHOST 24.0 s PASS; COVER FAIL (2) 59.8 s - 'FAIL 15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out ...' and 'FAIL 15d NO PLANT ON A STRIP ...' (word for word on the branch); COVERBLOCKS FAIL (1) 542.2 s - 'FAIL 7 25 m/s, a simulated slow machine: the field's planting does run late here  (0 plants)'), ws889-3 aba73b952 (A PASS 4 / FAIL 1: GREENGRASS 10a red on the branch; M1 10a FAIL but already red; M2 10c FAIL, caught), b5f3-rollanim acf95e44c (ROLLANIM PASS), pilot-swirltry-6 c1766d8d0, swirlnew-6 8729e833c, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 325; every result is on its claude/ci-results-<id> branch)
-ep2g6-5
+(last 36 of 326; every result is on its claude/ci-results-<id> branch)
 ws859-T
 ep2g8-5
 covr-3
@@ -44,3 +43,4 @@ swirlnew-6
 pilot-swirltry-6
 b5f3-rollanim
 ws889-3
+coverlayers-1
