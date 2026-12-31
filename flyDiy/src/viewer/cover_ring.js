@@ -143,10 +143,10 @@ var COVER_RING = (() => {
   // and drops a bed by a hash of its own (kept if under keep) - a quarter is a subset of a half, of today; at keep 1 the same numbers as before
   const bedKeep = (x, z, patch, seed, frac, keep) => {
     const kk = keep > 0 && keep < 1 ? keep : 1, sp = patch * Math.sqrt(Math.PI / (kk < 1 ? frac / kk : frac)), cx0 = Math.floor(x / sp), cz0 = Math.floor(z / sp);
-    let best = 0, near = 0;
+    let best = 0, near = 0, all = 0;
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
       const ci = cx0 + i, cj = cz0 + j;
-      if (kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk) continue;   // (WS-908: the bed's own draw)
+      const out = kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk;   // (WS-908: the bed's own draw; a dropped bed still read for BED.all)
       const bx = (ci + 0.15 + 0.7 * hsh(ci * 3 + seed, cj * 5 - seed)) * sp;
       const bz = (cj + 0.15 + 0.7 * hsh(ci * 7 - seed, cj * 11 + seed)) * sp;
       const sc = 0.7 + 0.6 * hsh(ci * 13 + seed * 3, cj * 17 + 1);
@@ -160,15 +160,17 @@ var COVER_RING = (() => {
       const r = patch * sc * BED_NORM * (1 + 0.20 * Math.sin(2 * th + ph) + 0.12 * Math.sin(3 * th + ph * 1.7) + 0.07 * Math.sin(5 * th + ph * 2.3));
       const rim = r * (1 + 0.5 * (vnoise(x, z, patch * 0.55, seed + 91) - 0.5));
       const k = 1 - smooth(rim * 0.8, rim * 1.12, d);
+      if (k > all) all = k;
+      if (out) continue;
       if (k > best) best = k;
       const nr = 1 - smooth(rim * 1.1, rim * 2.2, d);                  // FLOWER-CLUMPS: how near a bed's outskirts (the strays)
       if (nr > near) near = nr;
     }
-    BED.near = near;
+    BED.near = near; BED.all = all;
     return best; };
   // FLOWER-CLUMPS (the user 8 Nov: "the flowers ... lack variation, in size, in value, in spread, in the way they clump"):
   // bedKeep's last outskirts reading (0 .. 1 out to about twice a bed's radius), for the strays the planting loop lets out
-  const BED = { near: 0 };
+  const BED = { near: 0, all: 0 };   // all (PLANTCUTS-5): the field over EVERY bed of today's lattice, the dropped ones too
   // BED-TABLE (A0 28 Dec, the user's first objective; the take-off climb's profile: bedKeep 16 % of all the planting, nine beds' hashes
   // and an oval each, asked again for every candidate of a flowering species): a cell's beds are drawn once - each bed of the patch
   // lattice round the cell, its centre, size, reach, axis and outline phase, the very expressions bedKeep evaluates - and a candidate
@@ -182,12 +184,12 @@ var COVER_RING = (() => {
     const ni = Math.floor((x0 + C) / sp) + 2 - i0, nj = Math.floor((z0 + C) / sp) + 2 - j0, beds = new Array(ni * nj);
     for (let j = 0; j < nj; j++) for (let i = 0; i < ni; i++) {
       const ci = i0 + i, cj = j0 + j;
-      if (kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk) { beds[j * ni + i] = null; continue; }   // (WS-908, as bedKeep)
+      const out = kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk;   // (WS-908, as bedKeep: a dropped bed kept in the table, marked)
       const bx = (ci + 0.15 + 0.7 * hsh(ci * 3 + seed, cj * 5 - seed)) * sp;
       const bz = (cj + 0.15 + 0.7 * hsh(ci * 7 - seed, cj * 11 + seed)) * sp;
       const sc = 0.7 + 0.6 * hsh(ci * 13 + seed * 3, cj * 17 + 1);
       const psi = hsh(ci * 29 + 3, cj * 31 - seed) * 3.1416, el = 1 + 0.6 * hsh(ci * 37 - 5, cj * 41 + seed), ph = hsh(ci * 19 + 7, cj * 23 + seed * 5) * 6.2832;
-      beds[j * ni + i] = { bx, bz, R2: (patch * sc * 2.4) * (patch * sc * 2.4), cs: Math.cos(psi), sn: Math.sin(psi), se: Math.sqrt(el), k0: patch * sc * BED_NORM, ph, ph17: ph * 1.7, ph23: ph * 2.3 };
+      beds[j * ni + i] = { out, bx, bz, R2: (patch * sc * 2.4) * (patch * sc * 2.4), cs: Math.cos(psi), sn: Math.sin(psi), se: Math.sqrt(el), k0: patch * sc * BED_NORM, ph, ph17: ph * 1.7, ph23: ph * 2.3 };
     }
     return { sp, i0, j0, ni, beds, patch, seed };
   };
@@ -227,10 +229,10 @@ var COVER_RING = (() => {
     const v = a3 === undefined ? fn(x, z) : fn(x, z, a3); m.set(k, v); PTM.miss++; return v; };
   const bedKeepT = (T, x, z) => {   // bedKeep(x, z, T.patch, T.seed, frac) from the cell's table
     const sp = T.sp, cx0 = Math.floor(x / sp), cz0 = Math.floor(z / sp), patch = T.patch, seed = T.seed;
-    let best = 0, near = 0;
+    let best = 0, near = 0, all = 0;
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
       const b = T.beds[(cz0 + j - T.j0) * T.ni + (cx0 + i - T.i0)];
-      if (!b) continue;   // (a bed WS-908 dropped)
+      if (!b) continue;
       const dx = x - b.bx, dz = z - b.bz;
       if (dx * dx + dz * dz > b.R2) continue;
       const cs = b.cs, sn = b.sn, u = (dx * cs + dz * sn) / b.se, v = (dz * cs - dx * sn) * b.se;
@@ -238,11 +240,13 @@ var COVER_RING = (() => {
       const r = b.k0 * (1 + 0.20 * Math.sin(2 * th + ph) + 0.12 * Math.sin(3 * th + b.ph17) + 0.07 * Math.sin(5 * th + b.ph23));
       const rim = r * (1 + 0.5 * (vnoise(x, z, patch * 0.55, seed + 91) - 0.5));
       const k = 1 - smooth(rim * 0.8, rim * 1.12, d);
+      if (k > all) all = k;
+      if (b.out) continue;   // (a bed WS-908 dropped: read for BED.all only)
       if (k > best) best = k;
       const nr = 1 - smooth(rim * 1.1, rim * 2.2, d);
       if (nr > near) near = nr;
     }
-    BED.near = near;
+    BED.near = near; BED.all = all;
     return best; };
 
   // ---- THE GRASS FIELD'S TABLES (GRASS-DENSE G2563; GRASS-STUDY §4.4) ---------------------------------------------------
@@ -1901,10 +1905,14 @@ var COVER_RING = (() => {
             // master's: a flower master keeps draws from R() exactly as before (and is dropped only at the end, after its draws),
             // a stray master would not keep draws from its own position hash (RR) - so every other species' positions are untouched.
             let keepMine = true, mKeep = true, local = 1, hc = 0;
-            if (patch) { const kp = BT ? bedKeepT(BT, x, z) : bedKeep(x, z, patch, sSeed % 1000, bedFrac, bedsK(c)), near = BED.near, hv = hsh(Math.round(x * 13.7) + 5, Math.round(z * 11.3) - 3);
-              mKeep = kp > 0 && hv <= kp;
+            // PLANTCUTS-5 (REDS 31 Dec, COVER 15e: 74 % of the ferns in today's kept beds on today's spots): a candidate in a bed WS-908 dropped
+            // was let go at once, so it drew no more from R() and every later candidate of the cell moved. Now `mKeep` (the stream's) is
+            // today's - the field over every bed of the lattice (BED.all) - and a plant of a dropped bed goes at the end, after its draws;
+            // its size is today's too. Kept: under the kept beds' own field - a subset of today, the same numbers at keep 1
+            if (patch) { const kp = BT ? bedKeepT(BT, x, z) : bedKeep(x, z, patch, sSeed % 1000, bedFrac, bedsK(c)), kpA = BED.all, near = BED.near, hv = hsh(Math.round(x * 13.7) + 5, Math.round(z * 11.3) - 3);
+              mKeep = kpA > 0 && hv <= kpA;
               const kc = smooth(0.18, 0.6, vnoise(x, z, patch * 0.45, sSeed % 1000 + 307));
-              keepMine = mKeep && hv <= kp * (0.1 + 0.9 * kc); local = kp * kc;
+              keepMine = mKeep && hv <= kp * (0.1 + 0.9 * kc); local = kpA * kc;
               if (!mKeep) { if (hsh(Math.round(x * 5.3) + 17, Math.round(z * 4.9) - 11) < 0.05 * near) { keepMine = true; local = 0.3; } else continue; } }
             const RR = mKeep ? R : () => hsh(Math.round(x * 17.1) + 31 * ++hc, Math.round(z * 19.3) - 7 * hc);
             if (blotch && r1 > blotchAt(x, z, sSeed)) continue;   // the bench's GF.blotch: keeps 1 - blotch .. 1 by area
