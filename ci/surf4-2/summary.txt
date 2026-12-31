@@ -27,3 +27,4 @@ GE | exit 0 | GATE GE: PASS | peak RSS 832 MiB summed tree / 793 MiB largest pro
 GE        PASS   664.5 s
 PREMISES | exit 0 | GATE PREMISES: PASS | peak RSS 1835 MiB summed tree / 1802 MiB largest process | wall 120.7 s | 02:42:37-02:44:38Z
 PREMISES  PASS   120.5 s
+  PREMISES, WORKER-4's note: its log prints no timed row of its own (11 lines in all; '588 checks on 6 fixture(s), the flight world loaded' and the two notes 5b and 14e); its only times are the gate's own wall 120.5 s (run_gates) / 120.7 s (WORKER-4's timer).
