@@ -85,3 +85,7 @@ pushed (after BOOTLIFT): 65f18e85c8
 CLOUD exit 0, wall 1234 s
 CLOUD peak tree RSS 5881740 kB; peak single process 5738292 kB (node)
 GATE CLOUD: PASS
+pushed (after CLOUD): 52cae6f89e
+RWYLIGHTS exit 0, wall 10 s
+RWYLIGHTS peak tree RSS 713268 kB; peak single process 673180 kB (node)
+GATE RWYLIGHTS: PASS
