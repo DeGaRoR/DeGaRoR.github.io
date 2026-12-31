@@ -18,3 +18,5 @@ A COVERBLOCKS | exit 0 | GATE COVERBLOCKS: PASS | peak RSS 4178 MiB summed tree 
   A COVERBLOCKS PASS   504.3 s
 A GREENGRASS | exit 0 | GATE GREENGRASS: PASS | peak RSS 698 MiB summed tree / 670 MiB largest process | wall 40.8 s | 06:56:38-06:57:19Z
   A GREENGRASS PASS    40.4 s
+A GRASSSIDES | exit 0 | GATE GRASSSIDES: PASS | peak RSS 1156 MiB summed tree / 1122 MiB largest process | wall 13.1 s | 06:57:21-06:57:35Z
+  A GRASSSIDES PASS    12.9 s
