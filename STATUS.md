@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T12:22:01Z)
+# WORKER-3 status (2026-12-31T13:48:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3126,6 +3126,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   Mutants: every count 1 as given, every undo's source diff EMPTY; each gate FAIL (1) = ONLY the named row:
    M1 COVER FAIL 15d (with it = before) | M8 FAIL 15e (45.2 % where today's stood) | M11 FAIL 15e (fern x0.30, squares 38 % kept) | M12 FAIL 15e (fern x1.00, 100 % kept) | M13 FAIL 15e (22.5 % where today's stood) | M14 FAIL 15e, squares 437 -> 54 = 12 % kept (under 50 %, as required) | M15 GREENGRASS FAIL 10e | M16 GREENGRASS FAIL 10e (capped [1,2,12]). Walls 52-77 s, peaks 751-1410 MB. ALL EIGHT AS PREDICTED.
   b6s-3 started by itself after it (see next note).
+[13:48Z] * A0 REDS: b6s-3 HALFWAY pushed: claude/ci-results-b6s-3 d8f775f8ae. Lines 1-6 exit 0: build, the 3 h copy, HUDQUIET PASS (7 min), NOSELEG PASS (34 min), SIMWORKER-PAGE PASS (24 min), SIMWORKER-PLACE PASS (21 min). No reds yet. Now line 7 GLARESEAT; then ENGHEADS-PAGE, STEERNEW, POSETOL/LOAD/WALKSKIP/ENGINELESS, DERIVED x6.
 
 ## Running now
 none
