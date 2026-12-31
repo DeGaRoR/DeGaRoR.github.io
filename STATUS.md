@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T13:48:02Z)
+# WORKER-3 status (2026-12-31T14:57:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3127,6 +3127,10 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
    M1 COVER FAIL 15d (with it = before) | M8 FAIL 15e (45.2 % where today's stood) | M11 FAIL 15e (fern x0.30, squares 38 % kept) | M12 FAIL 15e (fern x1.00, 100 % kept) | M13 FAIL 15e (22.5 % where today's stood) | M14 FAIL 15e, squares 437 -> 54 = 12 % kept (under 50 %, as required) | M15 GREENGRASS FAIL 10e | M16 GREENGRASS FAIL 10e (capped [1,2,12]). Walls 52-77 s, peaks 751-1410 MB. ALL EIGHT AS PREDICTED.
   b6s-3 started by itself after it (see next note).
 [13:48Z] * A0 REDS: b6s-3 HALFWAY pushed: claude/ci-results-b6s-3 d8f775f8ae. Lines 1-6 exit 0: build, the 3 h copy, HUDQUIET PASS (7 min), NOSELEG PASS (34 min), SIMWORKER-PAGE PASS (24 min), SIMWORKER-PLACE PASS (21 min). No reds yet. Now line 7 GLARESEAT; then ENGHEADS-PAGE, STEERNEW, POSETOL/LOAD/WALKSKIP/ENGINELESS, DERIVED x6.
+[14:57Z] * A0 REDS: b6s-3 RED, line 10 (--jobs=2 POSETOL,LOAD,WALKSKIP,ENGINELESS) exit 1 at 14:55:46. ENGINELESS PASS 369 s | WALKSKIP PASS 359 s | LOAD PASS 495 s | GATE POSETOL: 2 FAIL (704 s). The FAIL rows word for word:
+    FAIL 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.000028505238059989323,"d":0.001150667667388916,"bound":0.0011221624293289267,"mesh":57,"why":"cockpit","frame":145}]
+    FAIL NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [0 mesh-frames over]
+  NOT KNOWN from c30f-W3 on cand-4 17e8389824: there POSETOL PASSED (813 s, same --jobs=2 line with LOAD/WALKSKIP/ENGINELESS). The cockpit row misses its bound by 2.85e-5 (d 1.1507e-3 vs bound 1.1222e-3, mesh 57, frame 145, why cockpit), ~2.5 % over; the negative control saw 0 mesh-frames over. Nothing re-run (default 3 covers OOM/timeout/kill only). OFFER: POSETOL ALONE (--jobs=1) on the same tree once b6s-3 ends, ~12 min - say go. Line 11 (DERIVED x6) running; line10.log goes in the final push.
 
 ## Running now
 none
