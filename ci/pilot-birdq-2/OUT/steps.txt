@@ -10,3 +10,168 @@
   verdicts 20.1 vx-climb: ground ahead above the aeroplane — climbing at Vx 19.8 m/s until clear || 405.9 wings-level: the rudder eased off: the aileron on its stop against 10 deg of bank (0 deg of sideslip) || 410.8 out-of-energy: the engine seized at t=411 s — engines stopped
   sim 411.3 s, max agl - m, wall 86.9 s
   exit 0
+=== 2c88d9bab4 2026-12-08 06:19:22 +0100 hotfix 85: merge claude/ready/contracts-stol-1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 6d6fd193d9 2026-12-10 15:42:16 +0100 hotfix 163 - the cover fix (perf-lead-blocks-6, cb137a265): a cover block is rebuilt only for plants that can show, its buff
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 53b806b885 2026-12-16 17:09:21 +0100 hotfix 198: rebuild for the tree sheets (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== cfb9c1f46c 2026-12-10 09:18:33 +0000 cover-black (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 3188ad4657 2026-12-16 14:24:41 +0100 EVEN-WAIT: the loop keeps its form, loop(ts): the timer's frame is told by a flag, not a second argument (FLIGHTREC and AUDI
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 3d84940457 2026-12-05 12:18:02 +0100 Refresh the official aircraft thumbnails and heroes (bake)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 11b5ddd975 2026-11-29 10:57:56 +0100 train L40R (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 07e2147f7
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== c19d56fd2a 2026-12-10 05:02:53 +0100 Rocks and debris no longer sway in the wind; the mown grass is the ultra preset's alone
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 48fa410b8d 2026-11-30 01:10:41 +0100 train L40S: merge origin/claude/ready/pictures-rebake-1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== f4636f1c2d 2026-12-10 02:00:02 +0100 WS-170: HANDOVER - the first visits against master, sway 1 and the cold-driver caveat
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 2c40e0e456 2026-12-15 21:23:49 +0100 GRASS-TRIO (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 2bea6b2131 2026-12-06 18:00:10 +0100 hotfix batch 44-53: merge claude/ready/spitfire-radiators-1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 97480bbfea 2026-12-15 16:39:35 +0100 (built) field-wide-4
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 62530fc553 2026-12-09 17:46:09 +0100 world-bench-2 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== d5b23d0030 2026-12-15 06:20:54 +0100 (built) mown-k-r
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 83ecc3f577 2026-12-06 19:49:46 +0100 HOTFIX 55-56 (built): bench-one-1 + user-stickers-1 (55), ws181-dryhull-1 (56)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 74c3471afe 2026-12-01 13:12:07 +0100 train L40T (built): index.html, dev.html, sw.js, version.json, flight_core.js after master 34b248cf9 (hotfix 11)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 686bb856ec 2026-12-09 02:24:32 +0100 ROCKS-NEW (rocks-1): the new rocks as a graphics option, classic / new (the user 9 Dec: "so the user can swap and measure")
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 7fe030a2a5 2026-12-14 17:50:50 +0100 hotfix 178: rebuild for perf-lead-absweep-1 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 04b86c078d 2026-12-07 00:15:04 +0100 HOTFIX 59-61, 63 (built): ws113-ruts-1, ws226-gear-drawn-1, dmgcert-rough-1, skis-ardent-path-1 on hotfix 62
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 32bd052455 2026-12-14 12:11:15 +0100 hotfix 177 - runway-fast-3-3 (13bf0ed52, World): far roads coarse past 450 m under auto on every preset, full kept in the me
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 2ad89fc805 2026-12-07 03:55:56 +0100 Hotfix 66: dmgintegrity-cut-1 (#12 DMGINTEGRITY: the fuselage cut breaks every member crossing the plane)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== aa4c9e6d2b 2026-12-14 02:28:30 +0100 HANDOVER: hotfix 173
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== f22e53e362 2026-12-07 22:25:04 +0100 REDS: GATE STOL - the metal Cessna's record re-taken after WS-231's nav aerial (hotfix 65)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 30ecc5faf8 2026-12-13 18:08:49 +0100 hotfix 172 - ws188-skip-1 (d707b1610, Pilot, WS-188): the Petrel's skip to line-up on land (Codex C2 + sim_host lineup), GAT
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 7e7e3c4590 2026-12-08 13:26:32 +0100 hotfix 97: reds-12 (GARAGERES re-pin)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 0a80ba0a34 2026-12-02 13:17:50 +0100 train L40U (built): index.html, dev.html, sw.js, version.json, flight_core.js after master b097c9684 (hotfixes 16-28)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== b39b4c4ad4 2026-12-08 11:43:41 +0100 hotfix 94: merge claude/ready/ws171-snagfloor-1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== f33f0e9409 2026-12-02 14:52:10 +0100 Merge remote-tracking branch 'origin/claude/ready/ws127-vol1' into hotfix/vol1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 9208130bbf 2026-12-08 05:42:00 +0100 hotfix 78: merge claude/ready/pagerig-soft-1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== a00b09bfd5 2026-12-02 16:23:48 +0100 HOTFIX 32 (built): hotas-1 (FLAGSHIP: the bind sheet keeps its scroll and focus; collapsible control groups) on 0d5cae5b2
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 826cd03971 2026-12-08 09:06:40 +0100 hotfix 90: merge claude/ready/reds-11
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 428e4ab365 2026-12-12 13:27:17 +0100 PLANE-MAT (built): node flyDiy/tools/build.js
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== b360116ba2 2026-12-08 06:01:12 +0100 hotfix 78-82 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 82158ab0de 2026-12-12 03:39:59 +0100 Merge remote-tracking branch 'origin/codex/arrival-actions' into claude/hotfix-165
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 018092ffad 2026-12-08 07:51:41 +0100 hotfix 86: merge claude/ready/premises-lake-1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== d92ad16621 2026-12-03 07:14:27 +0100 HOTFIX 37 (built): tree-sway (LOOK-1: one sway law on the tree's world foot for the mesh and the impostor, the phase wrapped
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 7b5d47e430 2026-12-08 06:19:20 +0100 hotfix 84: merge claude/ready/ws233-cessna-stol-1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 14d682511a 2026-12-10 14:43:22 +0000 hotfix 163 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 6937df1464 2026-11-29 01:00:09 +0100 train L40Q: merge origin/claude/ready/ws057-launch (HANDOVER union, built re-made)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 99a97bb1be 2026-12-10 11:55:49 +0100 HANDOVER: the note for hotfix 160 (cover-black-1), by rocks & ground
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 3ecaed0b6e 2026-12-16 12:03:14 +0100 Merge master (hotfix 191) into EVEN-WAIT
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== d3df09a6a8 2026-12-10 08:07:45 +0100 hotfix 156 - deposit-cost-1 (312bc25e0) + its HANDOVER note: the mud and dust blur walks only the cells near the airframe
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== ee75900eb5 2026-11-29 18:14:12 +0100 train L40R: SKIS + POD re-anchored (WS-065 rod-boom witnesses fly new steps by design, the reason in each base file), HANDOV
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 391ab80170 2026-12-06 15:24:20 +0100 REDS: GATE FLOWNBAKE - check 7 re-pinned on perf-lead-26's sync split
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 677718585e 2026-12-16 01:57:35 +0100 Merge hotfix 185's source (d59bd52bf) onto hotfix 184b
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== d56dcfafcf 2026-12-10 01:04:27 +0000 WS-170 tree-sway-5 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== e1d95d616e 2026-11-30 17:13:53 +0100 train L40T: merge origin/claude/ready/perf-lead-20
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== e0427c1d8e 2026-12-09 21:33:03 +0100 hotfix 149 - world-bench-3 (ace6565cf) + its HANDOVER note: the ground cover options; the sparser x1 is on test, not the use
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== cc0d838e4e 2026-12-15 16:24:21 +0100 (built) field-wide-3
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== fad5ec4e63 2026-12-09 21:02:06 +0100 Merge commit 'da40e2223' into claude/world-bench
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 9c6da1a887 2026-12-01 10:49:42 +0100 train L40T fixes (A0, 1 Dec): the reds the bisect tied (L40T-TIES-NOTES.md), each with its reason
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 8717eb5e29 2026-12-09 04:08:48 +0100 TERRAIN STEP 2 textured (v2 stage 2, 'textured'): quick+ with each type's texture worn in its own colours
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== b4ed1e21d6 2026-12-14 21:53:45 +0100 Merge bump-ladder-1 (WS-298: the strip bump detail ladder) into hotfix 180
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== ee90657748 2026-12-06 22:42:34 +0100 HOTFIX 59: merge claude/ready/ws113-ruts-1 (WS-113 strip ruts and shoulders, the user's OK to all three)
+  SKIP build exit 1: 
+Node.js v22.24.0

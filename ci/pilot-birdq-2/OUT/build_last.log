@@ -1,1 +1,17 @@
-tools/flight_core.js (5017.2 KB), index.html (19784.2 KB), dev.html (151.4 KB), career_core.8766d4f3.js (677.3 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d2b5f4ce7480 (479 named inputs), 1546 ms
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/tmp/birdq-wt-14089/flyDiy/tools/build.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.24.0
