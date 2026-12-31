@@ -1,1 +1,2 @@
 -- WORKER-2: pass from line 1 stopped at 'line 8' (it started after 3800 s of the pass); it reruns whole from its start next pass
+-- WORKER-2: pass 1 paused at line 8 (SKIP-AMPHIB started after 3800 s); the stop killed its gate (line 8 exit 143 after 10 s) and the job's run.sh began line 9 before it was stopped too, so pass 2 reruns from line 8 whole (START=8); the 'line 8 exit 143' and 'line 9 start' rows of pass 1 in summary.txt are that stop, not results
