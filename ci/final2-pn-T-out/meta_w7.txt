@@ -1,1 +1,2 @@
 job final2-pn-T (* A0 REDS); ref cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (claude/ci-input-b5-final2); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash /tmp/claude-0/s/037449165271/scratchpad/f2job/job.sh "$PWD/out-f2-T" (read first, node only); one lane; WORKER-7 start 2026-12-30T22:17:51Z
+run.sh rc 0 end 2026-12-31T04:10:54Z; HEAD after cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5; tracked files changed after: 0; OOM kills during 0

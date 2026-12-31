@@ -145,3 +145,9 @@ INSTANT   PASS  1198.9 s
    timing:   wall cub: 474 s (boot 221 s; slowest rows dashBack 14 s, seatH 14 s, halfW 14 s)
    timing:   wall metal: 725 s (boot 331 s; slowest rows dashBack 22 s, rimW 22 s, roofY 21 s)
 == NACLAG start 04:09:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG
+   NACLAG exit 0 04:10:54; peak RSS of all node processes 1865 MB, of the biggest one 614 MB (629516 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_naclag_check.js --child fi); OOM kills during 0
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: PASS
+NACLAG    PASS    65.3 s
+tracked files changed after: 0
+DONE final2-pn-T 2026-12-31T04:10:54Z
