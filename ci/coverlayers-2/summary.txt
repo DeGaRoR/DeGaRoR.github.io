@@ -11,3 +11,5 @@ coverlayers-2 (WORKER-5) - ref claude/ready/coverlayers-2 = a1506f1d064e97897572
 06:44:02    B COMMITHYGIENE exit 0, wall 7.3 s, peak RSS whole tree 154 MB / largest process 116 MB: GATE COMMITHYGIENE: PASS   COMMITHYGIENE PASS 6.6 s
 06:44:06 B FLIGHTREC start
 06:44:08    B FLIGHTREC exit 0, wall 2.1 s, peak RSS whole tree 232 MB / largest process 129 MB: GATE FLIGHTREC: PASS   FLIGHTREC PASS 1.9 s
+06:44:11 B RECDIVERGE start
+06:50:02    B RECDIVERGE exit 0, wall 351.4 s, peak RSS whole tree 5528 MB / largest process 5452 MB: GATE RECDIVERGE: PASS   RECDIVERGE PASS 350.8 s
