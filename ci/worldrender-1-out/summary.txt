@@ -110,3 +110,24 @@ total              5.6 s
 
 BATTERY: FAIL — never deliver red.
    --- end of block
+== TR run 2: exit 1, wall 7 s, 12:17:30
+   GATE line(s): GATE WORLDRENDER: FAIL;
+   check count: 
+   FAIL rows:
+   --- the === WORLDRENDER === block, word for word:
+=== WORLDRENDER ===
+world build threw:
+TypeError: renderer.getPixelRatio is not a function
+    at bakeImpostorAtlasNow (eval at <anonymous> (/workspace/wt-wr1-TR/flyDiy/tools/test_world_render.js:292:19), <anonymous>:5559:29)
+    at bakeImpostorAtlas (eval at <anonymous> (/workspace/wt-wr1-TR/flyDiy/tools/test_world_render.js:292:19), <anonymous>:5118:21)
+    at eval (eval at <anonymous> (/workspace/wt-wr1-TR/flyDiy/tools/test_world_render.js:292:19), <anonymous>:6993:45)
+    at Array.forEach (<anonymous>)
+GATE WORLDRENDER: FAIL
+(exit code 1)
+
+──────── summary ────────
+WORLDRENDER FAIL     7.0 s
+total              7.0 s
+
+BATTERY: FAIL — never deliver red.
+   --- end of block
