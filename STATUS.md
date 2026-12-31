@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-31T18:43:10Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-31T19:13:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: idle - queue empty
-- last progress: 18:43Z f2-w7 PUSHED (472deb73b): Brutus-6 final-2 7024da2017 (built from sources): DMGUPLOAD shard 1/3 exit 0 PASS (extra [] both runs); TAKEOFF exit 0 PASS (316.4 s, alone). sha256 of the 5 built files in the summary.
-- queue: (empty)
+- running job: f2-pilot HERE (urgent, alone)
+- last progress: 19:13Z f2-pilot started (fresh worktree at 7024da2017 - the f2-w7 one was removed after that job; built from sources as before)
+- queue: f2-pilot (URGENT, the last gate before the go: PILOT alone on Brutus-6 final-2 7024da2017, rebuilt from sources in a fresh worktree): RUNNING HERE since 19:12Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
