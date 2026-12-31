@@ -1,0 +1,31 @@
+  MOVED C172 HOME (2325 m): +hdg plain, -hdg with the drawn trunks + a house past that end
+  MOVED DC-3 HOME (2325 m): +hdg plain, -hdg with the drawn trunks + a house past that end
+  MOVED C172 w3 (543 m): +hdg plain, -hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w3 (543 m): +hdg plain, -hdg with the drawn trunks + a house past that end
+  MOVED C172 mn_strip (250 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED DC-3 mn_strip (250 m): +hdg plain, -hdg with the drawn trunks + a house past that end
+  MOVED C172 w6 (294 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w6 (294 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w8 (390 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w8 (390 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w9 (1566 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w9 (1566 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w12 (324 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w13 (344 m): +hdg plain, -hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w13 (344 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w14 (1629 m): +hdg plain, -hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w14 (1629 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w15 (746 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w15 (746 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w18 (151 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w18 (151 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w20 (1335 m): +hdg plain, -hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w20 (1335 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w21 (1002 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w21 (1002 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w23 (378 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w23 (378 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED C172 w24 (248 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+  MOVED DC-3 w24 (248 m): -hdg plain, +hdg with the drawn trunks + a house past that end
+(54 aerodrome-plane pairs, 7 s)
+GATE RWYSRC (selftest): PASS (the old source moved 29 way(s): the row sees it)

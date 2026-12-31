@@ -9,6 +9,8 @@ RWYSRC | exit 0 | 31 s | GATE RWYSRC: PASS;
 LINEUP | exit 1 | 226 s | GATE LINEUP: FAIL (1);
 TAXICLEAR | exit 0 | 1710 s | GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;
 TAKEOFF | exit 0 | 290 s | GATE TAKEOFF: PASS;
+TOUR | exit 0 | 4964 s | GATE TOUR: PASS;
+FLIGHTREC | exit 0 | 1 s | GATE FLIGHTREC: PASS;
 == FAIL rows, word for word
 TAXICLEAR | KNOWN list:12 parks on no tie-down spot: 14.5 / 0.3 / 17.2 over 8 / 2.1 / 7.1 (the DC-3-alike: 29 m span, 17.2 m tail)
 TAXICLEAR |   KNOWN list:57 parks on no tie-down spot: 8 / 3 / 7.5 over 8 / 2.1 / 7.1 (the PC-6: nose 3.0 m, tail 7.5 m)
@@ -17,3 +19,4 @@ TAXICLEAR |   KNOWN list:106 parks on no tie-down spot: 5.7 / 2.8 / 5.6 over 8 /
 TAXICLEAR |   KNOWN list:128 parks on no tie-down spot: 9.9 / 1.3 / 12.1 over 8 / 2.1 / 7.1 (the Twin Otter v2: 19.8 m span (half 9.9), tail 12.1 m)
 TAXICLEAR |   KNOWN list:129 parks on no tie-down spot: 7.4 / 1.3 / 8 over 8 / 2.1 / 7.1 (the Beaver C-IYUK: tail 8.0 m)
 TAXICLEAR | KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.46 m/s^2 needs 195 m more, 159 m left
+TOUR |   KNOWN 5 the float Cessna SEA > mk_sea: JOIN-PARITY's load-door float Cessna (G1970.4) - vref-raised: the elevator cannot hold 31.5 m/s at this power — flying the approach faster; the touch 36.2 m/s, sink 0.4 m/s, run 357 m; ; no break, no crash (942.5 kg)
