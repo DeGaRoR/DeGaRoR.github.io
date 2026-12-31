@@ -1,1 +1,2 @@
 diag_POSETOL | node tools/_posetol_DIAGCOPY_w6.js | exit 0 | wall 637 s (17:47:31-17:58:08) | GATE POSETOL: PASS
+diag_DMGUPLOAD_s0 | node tools/_dmg_upload_DIAGCOPY_w6.js --shard=0/3 | exit 0 | wall 1170 s (17:58:10-18:17:40) | GATE DMGUPLOAD: PASS
