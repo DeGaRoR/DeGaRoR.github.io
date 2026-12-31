@@ -77,3 +77,7 @@ ROUNDTRIP exit 0, wall 1191 s
 ROUNDTRIP peak tree RSS 8849616 kB; peak single process 8766464 kB (node)
 GATE ROUNDTRIP
 GATE ROUNDTRIP: PASS
+pushed (after ROUNDTRIP): 8393a25380
+BOOTLIFT exit 0, wall 1979 s
+BOOTLIFT peak tree RSS 8438280 kB; peak single process 8356776 kB (node)
+GATE BOOTLIFT: PASS
