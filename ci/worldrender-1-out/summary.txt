@@ -280,3 +280,4 @@ total             19.9 s
 BATTERY: PASS
    --- end of block
 DONE worldrender-1 12:19:53
+W8 NOTE 12:21:56 on 'check count': WORLDRENDER prints no 'N checks' line. Where it runs through (CURE, TRC, all 4 runs) its block is 27 report lines - premises door, minimap box, ring planted, tree meshes, cull check, env, LOD, settled, S1, S3 x2, S4, S5 x3, S6a-S6e ... - then 'GATE WORLDRENDER: PASS', and NO FAIL row. Where it does not (F3, LIVE, TR, all 6 runs) the block is 'world build threw: TypeError: renderer.getPixelRatio is not a function at bakeImpostorAtlasNow' and 'GATE WORLDRENDER: FAIL' (exit 1): the same red on brutus5-final-3, on master and on the trial, i.e. not the trial's - the test's stand-in renderer lacks getPixelRatio, and CURE's one line cures it on master and on the trial alike
