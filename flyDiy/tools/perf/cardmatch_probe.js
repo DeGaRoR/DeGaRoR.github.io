@@ -90,8 +90,10 @@ const MODE = m => `(() => { const SC = TREE_FILL.stands(); const fillMat = [];
   await ev("(()=>{[...document.querySelectorAll('button,a,div')].filter(b=>/keep the current build/i.test(b.textContent||'')&&b.children.length===0).forEach(x=>x.click());})()");
   await sleep(3000);
   // (31 Dec: the fill publishes window.TREE_FILL inside its own build, which may stand later than 3 s after the roll-out - wait for it, 90 s at most)
-  let fillUp = false; for (let i = 0; i < 90 && !fillUp; i++) { fillUp = await ev("!!window.TREE_FILL"); if (!fillUp) await sleep(1000); }
-  if (!fillUp) throw new Error('no window.TREE_FILL 90 s after the roll-out (' + URL + ') - the fill never built (?cover / trees off, or the wrong page)');
+  // (and window.WORLD: app.js worldBuilt() publishes it when the stepped world build ENDS - the fill's TREE_FILL comes midway, so
+  //  Assist's 03:38 run found the one and not the other; 180 s at most for both)
+  let fillUp = false; for (let i = 0; i < 180 && !fillUp; i++) { fillUp = await ev("!!window.TREE_FILL && !!window.WORLD"); if (!fillUp) await sleep(1000); }
+  if (!fillUp) throw new Error('no ' + (await ev("window.TREE_FILL ? 'window.WORLD' : 'window.TREE_FILL'")) + ' 180 s after the roll-out (' + URL + ') - the world never finished building (?cover / trees off, or the wrong page)');
   // over the densest forest within 3 km (the fill's own plants), 300 m up, held
   const where = await ev(`(async () => { const w = FLIGHT_PROBE.world(), s = FLIGHT_PROBE.sim(), cg = s.cgPos(); let best = null;
     for (let gz = -3000; gz <= 3000; gz += 500) for (let gx = -3000; gx <= 3000; gx += 500) { const x = cg[0] + gx, z = cg[2] + gz;
