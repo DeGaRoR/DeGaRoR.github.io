@@ -57,3 +57,33 @@ STRIPINC  PASS   478.4 s
 PROPCLEAR PASS   409.4 s
 GROUNDCEIL PASS  1045.6 s
 == line 12 start 14:39:24: for n in 106 113 6; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 12 exit 0 15:00:19
+## DERIVED list:106
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:113
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:6
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W2, 15:00:19)
+CABINFIRST PASS       1 PASS;
+RESTCAREFUL PASS       1 PASS;
+CESSNAVREF PASS       1 PASS;
+FLOATCG PASS       1 PASS;
+CABINFAR PASS       1 PASS;
+SKIP-AMPHIB PASS       1 PASS;
+DMGDRIVE PASS       1 PASS;
+PROFILE PASS       1 PASS;
+PROPCLEAR PASS       1 38 cards, each disc >= 0.1 m over the ground braked at rest;      1 PASS;
+FLIGHTSCRIPT PASS       1 PASS;
+STRIPINC PASS       1 PASS;
+LINEUP FAIL       1 FAIL (1);
+SKISFLY PASS       1 PASS;
+GROUNDCEIL PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:106 PASS
+list:113 PASS
+list:6 PASS
+REDS C30F W 2 DONE 15:00:19: PASS 13 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
