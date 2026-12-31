@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-31T10:07:59Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-31T10:17:31Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: idle - queue empty
-- last progress: 10:07Z plantcuts-6 PUSHED (66442c58f): A all 5 PASS (15d ok; 15e ok, fern 24940 -> 7528 x0.30, 100.0 % where today's stood); M1 FAIL 15d; M5 FAIL 15e (x1.00); M6 FAIL 15e (x0.06, 8.6 %); M7 FAIL 15e (74.2 %); M8 FAIL 15e (82.2 %); each GATE COVER: FAIL (1); counts 1/2/2/1/1; 0 OOM kills.
-- queue: (empty)
+- running job: b6t-7 HERE (alone)
+- last progress: 10:17Z b6t-7 started (parent 05d1a4a4db yes; list read, all node gates)
+- queue: b6t-7 (Brutus-6 TRIAL fast half, W7 list: 16 lines / 46 gates; claude/ci/b6t-1 0638c566c5, parent 05d1a4a4db checked): RUNNING HERE since 10:15Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
