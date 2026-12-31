@@ -6,3 +6,5 @@ b6s-W8 HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e start 2026-12-31T12:22:38Z
 == line 3 start 12:22:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATBITS
    line 3 exit (not read: W8 held line 3, FLOATBITS, at 12:37:46 after 15 min in shard 0/4 for the cut-in plantcuts-10 that A0 put BEFORE b6s-8; it reruns whole on resume)
 PAUSED 12:37:46 for plantcuts-10; resume: START=3 bash ci/b6s/run.sh 8 <same out dir> in the same tree
+== line 3 start 12:56:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATBITS
+== line 3 start 13:50:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATBITS   (W8: the third start - held 12:37Z for plantcuts-10/-11, killed 13:49Z by a container restart)
