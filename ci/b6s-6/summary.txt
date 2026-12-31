@@ -30,3 +30,7 @@ GATE PARKED: PASS
 RODROW    PASS   599.7 s
 PARKED    PASS   722.3 s
 == line 9 start 13:40:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STORYPACK
+   line 9 exit 0 13:40:54
+GATE STORYPACK: PASS
+STORYPACK PASS    24.6 s  [1 row PARKED]
+== line 10 start 13:40:54: for n in 41 111 128 105; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED

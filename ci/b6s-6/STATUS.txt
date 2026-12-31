@@ -1,1 +1,1 @@
-RUNNING 13:40Z: lines done 8 of 12:    line 8 exit 0 13:40:29
+RUNNING 13:41Z: lines done 9 of 12:    line 9 exit 0 13:40:54
