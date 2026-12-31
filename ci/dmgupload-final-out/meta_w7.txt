@@ -1,1 +1,2 @@
 job dmgupload-final (* A0 REDS); ref 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 (claude/ci/brutus6-final-built 5821f9cdfc); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash /tmp/claude-0/s/037449165271/scratchpad/dmgujob/job.sh "$PWD/out-dmgu" (read first, node only); one lane; WORKER-7 start 2026-12-31T16:54:10Z
+run.sh rc 0 end 2026-12-31T17:45:05Z; HEAD after 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8; tracked files changed after: 0; OOM kills during 0
