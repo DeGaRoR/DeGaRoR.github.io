@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T14:57:12Z)
+# WORKER-3 status (2026-12-31T15:50:48Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3131,6 +3131,10 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     FAIL 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.000028505238059989323,"d":0.001150667667388916,"bound":0.0011221624293289267,"mesh":57,"why":"cockpit","frame":145}]
     FAIL NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [0 mesh-frames over]
   NOT KNOWN from c30f-W3 on cand-4 17e8389824: there POSETOL PASSED (813 s, same --jobs=2 line with LOAD/WALKSKIP/ENGINELESS). The cockpit row misses its bound by 2.85e-5 (d 1.1507e-3 vs bound 1.1222e-3, mesh 57, frame 145, why cockpit), ~2.5 % over; the negative control saw 0 mesh-frames over. Nothing re-run (default 3 covers OOM/timeout/kill only). OFFER: POSETOL ALONE (--jobs=1) on the same tree once b6s-3 ends, ~12 min - say go. Line 11 (DERIVED x6) running; line10.log goes in the final push.
+[15:50Z] * A0 REDS: b6s-3 DONE 15:50Z, PUSHED: claude/ci-results-b6s-3 7644edd8a1 (halfway d8f775f8ae). run.sh exit 0, wall 12501 s (3 h 28 min), on 9185378d8b (grandparent 05d1a4a4db checked), NODE_OPTIONS=--max-old-space-size=13000, alone. Last line word for word:
+    REDS C30F W 3 DONE 15:50:16: PASS 10 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+  Per line: build 0 | 3 h copy 0 | HUDQUIET PASS | NOSELEG PASS | SIMWORKER-PAGE PASS | SIMWORKER-PLACE PASS (1242 s) | GLARESEAT PASS | ENGHEADS-PAGE PASS | STEERNEW PASS | line 10 exit 1: POSETOL 2 FAIL (704 s; cockpit row + NEGATIVE CONTROL, rows posted at 14:57Z), LOAD / WALKSKIP / ENGINELESS PASS | line 11 DERIVED list:12, 126, 25, 61, 109, 13: each exit 0, GATE DERIVED: PASS x6.
+  Files: summary.txt, cmds.txt, run.log, meta.txt, line1.log + line2.log (build and copy: no GATE line by nature), line10.log (the FAIL). NB line7.log is also on the branch: the halfway push took it while GLARESEAT was mid-run (no GATE line yet); GLARESEAT then PASSED; push.sh can't remove a file. NB2 push.sh's subject '25 pass 1 fail' is its regex. The only red is POSETOL, NOT known (PASS in c30f-W3). My offer stands: POSETOL ALONE (--jobs=1) on 9185378d8b, ~12 min - say go. Queue EMPTY; W3 free.
 
 ## Running now
 none
