@@ -1,3 +1,4 @@
 job dmgupload-live (* A0 REDS, urgent, the release decision): master 6758e30af5 = 6758e30af59175d5cf6f466f64d63c3ee72989ca (the message wrote 6758e30af5f, which names no commit; master is 6758e30af59175d5, the 'master, Brutus-5 live' named); NOT rebuilt; flyDiy/version.json build 2d2107ee4ebb required
 runs: (a) twice, the red shard alone as run_gates spawns it: cwd flyDiy/tools, node _dmg_upload_check.js --shard=0/3, env NODE_OPTIONS=--max-old-space-size=13000 (inherited, as run_gates passes process.env); the 3 h copy made but not used by these direct runs; (b) one diagnostic run, verdict NOT counted, on a copy tools/_dmg_upload_check.diag.js with the 4 replacements (it re-spawns its own __filename, so the child is the copy too); then the copy removed and git checkout of the file
 WORKER-4, nproc 4, nothing else running; start 2026-12-31T16:54:13Z
+HEAD 6758e30af59175d5cf6f466f64d63c3ee72989ca; flyDiy/version.json build 2d2107ee4ebb
