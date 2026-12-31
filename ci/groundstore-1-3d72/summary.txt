@@ -76,3 +76,10 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
       COVER count |   ok   6 the batched fade takes its threshold from the colour's alpha, after the attribute it stands in for  (3 programs)
       COVER count |   ok   6 the instanced fade programs still read aRand (the batch path is compiled out there)  (5 programs)
       COVER count |   ok   6 a batched leaf and an instanced one sway by the one law, on the tree's foot in the world (its batch's / instance's matrix), never on a draw index  (2 + 2 programs)
+07:39:29 B COVERGROW start
+07:44:22    B COVERGROW exit 0, wall 293.3 s, peak RSS whole tree 1199 MB / largest process 1161 MB: GATE COVERGROW: PASS   COVERGROW PASS 292.3 s
+      COVERGROW count |   ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+      COVERGROW count |   ok   25 m/s, late: no plant of the grass appears whole  (0 popped, the most in a frame 0)
+      COVERGROW count |   ok   25 m/s, a simulated slow machine: the field's planting does run late here  (9826 plants)
+      COVERGROW count |   ok   25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+      COVERGROW count |   ok   25 m/s, a simulated slow machine: no plant of the grass appears whole  (0 popped, the most in a frame 0)
