@@ -44,3 +44,7 @@ DEPOSITCOST PASS     5.0 s
 GATE SOILWET: PASS
 SOILWET   PASS     0.5 s
 == line 13 start 10:32:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OBSTARM
+   line 13 exit 0 10:35:55
+GATE OBSTARM: PASS
+OBSTARM   PASS   205.7 s
+== line 14 start 10:35:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCOMPOSITE
