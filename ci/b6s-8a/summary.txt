@@ -22,3 +22,37 @@ DMGHEAL   PASS   728.6 s
 GATE DMGWALL: PASS
 DMGWALL   PASS   615.4 s
 == line 9 start 15:55:44: for n in 103 131 2 22 85 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 9 exit 0 16:30:04
+## DERIVED list:103
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:131
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:2
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:22
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:85
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:54
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W8, 16:30:04)
+FLOATBITS NO VERDICT (no GATE line)
+DMGCRASHUI PASS       1 PASS;
+TAILWHEEL FAIL       1 FAIL (1);
+GLIDE PASS       1 PASS;
+DMGHEAL PASS       1 PASS;
+DMGWALL PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:103 PASS
+list:131 PASS
+list:2 PASS
+list:22 PASS
+list:85 PASS
+list:54 PASS
+REDS C30F W 8 DONE 16:30:04: PASS 4 / FAIL 1 / NO VERDICT 1 (run_gates gates; DERIVED rows above)
