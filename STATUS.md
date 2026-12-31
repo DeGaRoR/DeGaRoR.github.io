@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:44:42Z)
+# WORKER-3 status (2026-12-31T06:46:09Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3018,6 +3018,13 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     81 | 23.0 | not flown: under 1.2 Vs of the harness copy (95 mph)
   !! SPREADING THE MASS DID NOT SAVE THE BAY: first yield 484 at 53.9 s, first break 483 (kink) at 54.1 s in BOTH variants; LIVE 6 breaks (482-488), NEW 8 (+399, 486). The break moved +0.3 s exactly as the climb got ~1 s longer: still ~4 s after the 300 m snap + unsnap that opens (B) (the restore lead from ref334-12 stands, and the one-node mass is ruled out as the trigger). Fewer yields at the break (9478 / 14273 vs 15328 / 13567). Fast points: yaw rate rms now 16.6 / 16.4 at 170 (was 6.6 / 6.9). Gear-up table not run (not whole). Worktree removed. Queue EMPTY; W3 free.
 [06:44Z] * A0 REDS: pilot-ref334-14 STARTED 06:44Z ALONE. claude/pilot-ref334-14-job = 38c1750bfcc601733ff62c707e4ebbd8964896d3 (on 21e7c16afb; two probes: a WITH the unsnap, b NOUNSNAP=1); fresh detached tree, HEAD checked; from the root: bash ci/ref334-14/run.sh "$PWD/out-ref334-14" as committed (pushed at ci/pilot-ref334-14/out-ref334-14/: summary.txt, build.log, a.txt, b.txt). CHECK 0, BUILD 0; PROBE a running. Out: claude/ci-results-pilot-ref334-14.
+[06:46Z] * A0 REDS: pilot-ref334-14 DONE 06:45Z, PUSHED: claude/ci-results-pilot-ref334-14 5ab323e845 (ci/pilot-ref334-14/out-ref334-14/{summary.txt,build.log,a.txt (102 lines),b.txt (103)} + run_stdout.txt, cmds.txt, run.log). CHECK 0 | BUILD 0 | PROBE a 0 | PROBE b 0 | DONE ref334-14; wall 71 s.
+  !! a (WITH the unsnap) and b (NO unsnap) ARE IDENTICAL row for row: 'diff a.txt b.txt' differs ONLY in b's '(NOUNSNAP: ... simT -)' line. Both: first yield 484 at 53.9 s, break 483 kink 54.1 s, 9478 yields, 6 breaks. So the UNSNAP IS NOT THE CAUSE - my restore lead was WRONG too (and the unsnap looks exact).
+  WHAT THE 0.25 s ROWS SHOW (word for word, the first three):
+    0.25 s | V 70.3 | nz 0.97 | pitch 9.5 (-1.1/s) | bank -0.1 (-1.7/s) | yaw rate -1.08/s | beta -1.72 | rudder 5.72 | elev 0.018 | ail 0.052 | yields 0
+    0.50 s | V 70.4 | nz 0.94 | pitch 9.3 (-1.0/s) | bank 0.2 (31.8/s) | yaw rate -2.35/s | beta -0.99 | rudder 5.99 | elev 0.013 | ail -0.593 | yields 756 first 484 at 53.9
+    0.75 s | V 70.3 | nz 0.92 | pitch 9.1 (-4.2/s) | bank 2.4 (-29.3/s) | yaw rate -4.15/s | beta -0.15 | rudder 6.71 | elev 0.072 | ail 0.583 | yields 3944 first 484 at 53.9
+  Plain read (data only): the yields start at 0.50 s, the same quarter-second the AILERON jumps from 0.052 to -0.593; from then on it sits at the +-0.600 clamp, flipping sign almost every row, with roll rates of +-50..111 deg/s while the bank stays within +-3.8 deg (a fast roll limit cycle). nz stays 0.85..1.01 and the rudder 3.6..7.5 deg, calm. The trim-point aileron law is ref334.js:159 'c.da = clamp(0.05 * (phT - A.ph) - 0.02 * phd, -0.6, 0.6)'; the climb used line 124 'c.da = clamp(-0.05 * bank(sim), -0.5, 0.5)' (no rate term) and never yielded. Worth checking the phd term (its units / gain): the bank-rate damping looks like the thing that kicks off a +-0.6 bang-bang roll that twists the bay. Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
