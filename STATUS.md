@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T05:56:02Z (UTC)
+- updated: 2026-12-31T06:06:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: groundstore-1 rerun on 3de0cae44e HERE
-- last progress: 05:56Z groundstore-1 8ea8bac674 STOPPED after ROCKMAP and PUSHED (COVERBLOCKS FAIL 15d/15f; control FAIL 15b as required; 8 PASS); the rerun on 3de0cae44e started
+- last progress: 06:06Z NOTE: on 3de0cae44e COVERBLOCKS THREW (NO VERDICT): ReferenceError: i is not defined at W.step cover_ring.js:2669 - line 2667's new // comment swallows 'W.probeMs = ...; W.ms = W.probeMs; let i = 0;'. See ci/groundstore-1-3de0/NOTE_W7_COVERBLOCKS_THROW.txt. The job runs on as ordered.
 - queue: groundstore-1 RERUN on 3de0cae44e (whole job; same branch, folder ci/groundstore-1-3de0/): RUNNING HERE since 05:55Z
 
 ## With helpers / alongside
