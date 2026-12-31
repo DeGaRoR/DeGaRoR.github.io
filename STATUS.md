@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:56:02Z)
+# WORKER-3 status (2026-12-31T06:59:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3042,6 +3042,28 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     81 | 23.0 | not flown: under 1.2 Vs of the harness copy (95 mph)
   !! BUT (1) the aileron still sits on its new +-0.30 clamp at EVERY point ('max aileron 0.30'), roll rates 45-101 deg/s, and yaw rate rms 26-50 deg/s: the roll loop still limit-cycles, just smaller; (2) a few yields remain (LIVE 134 at 135 mph + 198 at 120 mph = 332, first 484 at 111.9 s; NEW 220 at 120 mph, first 484 at 145.5 s), so the probe calls it 'not whole' (dented: true, breaks 0) and the GEAR-UP TABLE IS STILL NOT RUN: '(the 300 m state could not be restored: the aeroplane is not whole - {"yields":332,"breaks":0,...})'. The 170 mph point flew on target (170 / 171). Worktree removed. Queue EMPTY; W3 free.
 [06:56Z] * A0 REDS: pilot-ref334-16 STARTED 06:55Z ALONE. claude/pilot-ref334-16-job = 76ef80129675376177955d2a55c50d8798bc6da4 (on 21e7c16afb; wings level only, low-passed roll rate, aileron within +-0.2, no heading hold); fresh detached tree, HEAD checked; from the root: bash ci/ref334-16/run.sh "$PWD/out-ref334-16" as committed (pushed at ci/pilot-ref334-16/out-ref334-16/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-16.
+[06:59Z] * A0 REDS: pilot-ref334-16 DONE 06:59Z, PUSHED: claude/ci-results-pilot-ref334-16 3330443eca (ci/pilot-ref334-16/out-ref334-16/{summary.txt,build.log,ref334.txt (126 lines)} + run_stdout.txt, cmds.txt, run.log). CHECK 0 | BUILD 0 | PROBE 0 | DONE probe | DONE ref334-16; wall 224 s.
+  ** THE FIRST WHOLE TRIM TABLE: BOTH TABLES FLOWN IN BOTH VARIANTS, 0 yields 0 breaks everywhere, sideslip 0.00 +-0.02, aileron <= 0.08, roll rate <= 1 deg/s, yaw rate rms 0.11-1.10, nz 0.86..1.17. The rows, word for word (mph (flew) | L-334 | rudder):
+ LIVE: gear up: 170 (flew 171) | 3.0 | 4.5 (16 %) 
+ LIVE: gear up: 135 (flew 148) | 5.0 | 6.3 (22 %) 
+ LIVE: gear up: 120 (flew 130) | 7.0 | 7.9 (28 %) 
+ LIVE: gear up: 107 (flew 117) | 12.0 | 9.4 (34 %) 
+ LIVE: gear up: 97 (flew 108) | 17.0 | 10.6 (38 %) 
+ LIVE: gear up: 220 (flew 202) | 1.5 | 3.2 (12 %) 
+ LIVE: gear up: 180 (flew 190) | 3.5 | 3.8 (14 %) 
+ LIVE: gear up: 142 (flew 160) | 6.0 | 5.6 (20 %) 
+ LIVE: gear up: 110 (flew 127) | 10.0 | 8.2 (29 %) 
+ NEW gear up: 170 (flew 171) | 3.0 | 3.4 (12 %) 
+ NEW gear up: 135 (flew 148) | 5.0 | 4.8 (17 %) 
+ NEW gear up: 120 (flew 130) | 7.0 | 6.0 (22 %) 
+ NEW gear up: 107 (flew 117) | 12.0 | 7.2 (26 %) 
+ NEW gear up: 97 (flew 108) | 17.0 | 8.1 (29 %) 
+ NEW gear up: 220 (flew 202) | 1.5 | 2.4 (9 %) 
+ NEW gear up: 180 (flew 189) | 3.5 | 2.9 (10 %) 
+ NEW gear up: 142 (flew 159) | 6.0 | 4.3 (15 %) 
+ NEW gear up: 110 (flew 127) | 10.0 | 6.3 (22 %) 
+  Not flown (under 1.2 Vs, 95 mph): 81 gear down; 87, 80, 77 gear up.
+  !! Read against the FLOWN speed: several points flew well off target - 135->148, 120->130, 107->117, 97->108; 220->202, 142->160, 110->127 (the speed hold still misses by 10-18 mph), so each rudder belongs to its flown speed, not the L-334 row's. Bank -0.8..-3.5 deg (wings-level loop with no heading hold: the bank grows as the speed drops). Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
