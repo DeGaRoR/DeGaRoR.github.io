@@ -20,3 +20,4 @@ B copy in tools/_greengrass_check.js: blob at final-3 182fbe8a7850a221b62348f69e
 B BUILD | exit 0 | 2 s | tools/flight_core.js (5482.8 KB), index.html (22546.6 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8
 B the 3 h copy | exit 0
 B COVER | exit 1 | wall 48.2 s | peak RSS 1253348 kB | GATE COVER: FAIL (1);
+B GREENGRASS | exit 1 | wall 28.9 s | peak RSS 675304 kB | GATE GREENGRASS: FAIL (1);
