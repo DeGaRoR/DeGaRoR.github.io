@@ -1,2 +1,2 @@
-RUNNING b6t-4 on WORKER-4, 11:22Z; run.sh's summary so far: ci/b6t-4/out-b6t-4/summary.txt; its last line:
-== line 7 start 11:22:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
+RUNNING b6t-4 on WORKER-4, 11:23Z; run.sh's summary so far: ci/b6t-4/out-b6t-4/summary.txt; its last line:
+== line 8 start 11:23:41: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERTANK,TREEHIT,SHEDSHADOW,COOKRETRY,DESIGNCHECK,SPECFIX,HYDROTRIM,LIVERYSET,DASH,SIMWORKER,METKIT

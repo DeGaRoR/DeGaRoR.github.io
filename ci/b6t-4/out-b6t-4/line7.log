@@ -1,0 +1,45 @@
+=== DMGFLOATTO ===
+SWEEP (THE PILOT, the SEA lane, straight across; the whole run judged until CLIMB; no nose-over = pitch on the water >= -20 deg)
+   twin on floats:  wind | water run s | swing deg (any touch) | |x| m (any touch) | pitch on the water min..max deg | skips | balks | power held back s (lowest) | class
+      0.0 |      8.8 |   0.9 (  0.9) |   0.5 (  0.5) |    0.0 ..   6.5 | 1 | 0 |   3.4 (0.95) | ok
+      0.5 |     10.0 |   1.4 (  1.4) |   0.6 (  0.6) |    0.0 ..   6.5 | 2 | 0 |   3.3 (0.95) | ok
+      1.0 |      9.2 |   2.7 (  2.7) |   0.9 (  0.9) |    0.0 ..   6.4 | 1 | 0 |   2.4 (0.94) | ok
+      1.5 |      9.0 |   5.6 (  5.6) |   1.5 (  1.5) |   -3.7 ..  10.7 | 2 | 0 |   4.9 (0.66) | ok
+      2.0 |      9.0 |   5.0 (  5.0) |   2.1 (  2.1) |   -2.5 ..   7.0 | 1 | 0 |   4.3 (0.74) | ok
+      2.5 |      9.9 |   5.6 (  5.6) |   2.9 (  2.9) |   -1.8 ..   9.7 | 2 | 0 |   3.8 (0.81) | ok
+      3.0 |     10.2 |   8.0 (  8.0) |   0.4 (  0.4) |   -0.6 ..   8.8 | 1 | 0 |   3.6 (0.90) | ok
+      3.5 |      9.7 |   2.7 (  2.7) |   0.4 (  0.4) |   -0.2 ..   7.0 | 1 | 0 |   3.0 (0.88) | ok
+      4.0 |     10.0 |   9.8 (  9.8) |   0.7 (  0.7) |   -1.2 ..   7.9 | 1 | 0 |   4.0 (0.85) | ok
+      4.5 |      9.5 |   8.9 (  8.9) |   0.6 (  0.6) |   -0.8 ..   9.2 | 1 | 0 |   2.9 (0.79) | ok
+      5.0 |      9.9 |  13.8 ( 13.8) |   0.7 (  0.7) |   -3.1 ..  10.1 | 2 | 0 |   4.2 (0.63) | ok
+PASS twin on floats: no nose-over at any wind (lowest pitch on the water -3.7 deg, bar -20)
+PASS twin on floats: every take-off completes (the pilot reaches CLIMB)
+PASS twin on floats: the run's swing and lane under 30, GATE SEAPLANE's (worst 13.8 deg, 2.9 m)
+   Cessna on floats:  wind | water run s | swing deg (any touch) | |x| m (any touch) | pitch on the water min..max deg | skips | balks | power held back s (lowest) | class
+      0.0 |     23.4 |   4.3 (  4.3) |   1.2 (  1.2) |   -0.3 ..   9.0 | 1 | 0 |   0.0 (  - ) | ok
+      0.5 |     23.3 |   3.9 (  3.9) |   1.1 (  1.1) |   -0.3 ..   8.9 | 1 | 0 |   0.0 (  - ) | ok
+      1.0 |     23.2 |   3.5 (  3.5) |   1.1 (  1.1) |   -0.3 ..   9.1 | 1 | 0 |   0.0 (  - ) | ok
+      1.5 |     23.0 |   2.8 (  2.8) |   1.1 (  1.1) |   -0.3 ..   8.9 | 1 | 0 |   0.0 (  - ) | ok
+      2.0 |     23.1 |   2.4 (  2.4) |   1.0 (  1.0) |   -0.3 ..   9.8 | 1 | 0 |   0.0 (  - ) | ok
+      2.5 |     21.5 |   2.1 (  2.1) |   1.0 (  1.0) |   -0.3 ..  10.5 | 4 | 0 |   0.0 (  - ) | ok
+      3.0 |     21.2 |   2.6 (  2.6) |   1.7 (  1.7) |   -2.2 ..  12.5 | 5 | 0 |   0.0 (  - ) | ok
+      3.5 |     21.7 |   2.4 (  2.4) |   0.9 (  0.9) |   -0.3 ..   8.6 | 2 | 0 |   0.0 (  - ) | ok
+      4.0 |     22.1 |   1.9 (  1.9) |   1.0 (  1.0) |   -0.3 ..   9.5 | 0 | 0 |   0.0 (  - ) | ok
+      4.5 |     21.9 |   1.8 (  1.8) |   1.0 (  1.0) |   -0.3 ..   9.6 | 0 | 0 |   0.0 (  - ) | ok
+      5.0 |     22.4 |   1.2 (  1.2) |   0.7 (  0.7) |   -0.3 ..   9.3 | 1 | 0 |   0.0 (  - ) | ok
+PASS Cessna on floats: no nose-over at any wind (lowest pitch on the water -2.2 deg, bar -20)
+PASS Cessna on floats: every take-off completes (the pilot reaches CLIMB)
+PASS Cessna on floats: the run's swing and lane under 30, GATE SEAPLANE's (worst 4.3 deg, 1.7 m)
+
+LAND (a wheeled take-off: the technique never arms)
+PASS the user's Cub: off the ground (LIFTOFF at 11.9 s), the power held back on 0 frames
+PASS the metal Cessna: off the ground (LIFTOFF at 20.3 s), the power held back on 0 frames
+
+(24 runs in 89 s on 4 processes)
+GATE DMGFLOATTO: PASS
+
+──────── summary ────────
+DMGFLOATTO PASS    88.7 s
+total             88.7 s
+
+BATTERY: PASS

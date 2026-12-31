@@ -20,3 +20,7 @@ DMGHULL   PASS   177.5 s
 GATE DMGWRECK: PASS
 DMGWRECK  PASS   112.0 s
 == line 7 start 11:22:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
+   line 7 exit 0 11:23:41
+GATE DMGFLOATTO: PASS
+DMGFLOATTO PASS    88.7 s
+== line 8 start 11:23:41: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERTANK,TREEHIT,SHEDSHADOW,COOKRETRY,DESIGNCHECK,SPECFIX,HYDROTRIM,LIVERYSET,DASH,SIMWORKER,METKIT
