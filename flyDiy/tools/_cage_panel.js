@@ -718,9 +718,44 @@ function atlas() {
   }
   return atlasCv;
 }
+// DASH (A0 31 Dec, Perf's dose test on the 1060: its 3 GB at the limit): ?dash=half on the Retro, Potato and Laptop presets -
+// the faces' texture at HALF the atlas (2048x1024, 10.7 MiB on the card with its mips, not 42.7). The atlas is still PAINTED at
+// its size (the painters' slots, the posts' irradiance in the alpha, are pixels of it), then drawn down into this canvas
+// at each upload; the UVs are fractions of the atlas, so nothing else moves. OFF by default and on every other preset.
+// (read at the first faces material, not at this file's load: the graphics settings may come after it)
+const DASH = { asked: false, preset: undefined, on: false, cv: null, draws: 0, mb: null };
+function dashRead() {
+  if (DASH.preset !== undefined) return DASH.on;
+  try {
+    DASH.asked = typeof location !== 'undefined' && /[?&]dash=half(&|$)/.test(location.search || '');
+    DASH.preset = (typeof window !== 'undefined' && window.GFX && window.GFX.get) ? (window.GFX.get().preset || null) : null;
+  } catch (e) { DASH.asked = false; DASH.preset = null; }
+  DASH.on = DASH.asked && ['retro', 'potato', 'laptop'].indexOf(DASH.preset) >= 0;
+  return DASH.on;
+}
+if (typeof window !== 'undefined') window.CAGE_PANEL_DASH = DASH;
+const atlasMB = (w, h) => +(w * h * 4 * 4 / 3 / 1048576).toFixed(1);   // RGBA8 with its mips, MiB
+// what the texture shows: the atlas itself, or (DASH) the atlas drawn down to half
+function atlasShown() {
+  const cv = atlas();
+  if (!dashRead()) return cv;
+  if (!DASH.cv) { DASH.cv = document.createElement('canvas'); DASH.cv.width = cv.width >> 1; DASH.cv.height = cv.height >> 1;
+    DASH.mb = [atlasMB(cv.width, cv.height), atlasMB(DASH.cv.width, DASH.cv.height)]; }
+  return DASH.cv;
+}
+// the atlas was painted: the half copy follows before the upload (a no-op without DASH)
+function atlasDown() {
+  if (!DASH.on || !DASH.cv || !atlasCv) return;
+  const g = DASH.cv.getContext('2d');
+  g.clearRect(0, 0, DASH.cv.width, DASH.cv.height);
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.drawImage(atlasCv, 0, 0, DASH.cv.width, DASH.cv.height);
+  DASH.draws++;
+}
 function facesMaterial() {
   if (facesMat) return facesMat;
-  const cv = atlas();
+  const cv = atlasShown();
+  atlasDown();
   atlasTex = new THREE.CanvasTexture(cv);
   atlasTex.colorSpace = THREE.SRGBColorSpace;
   // G442.2 (A3, the playtest: "the numerals are blurred, not HD"): the card's
@@ -2323,7 +2358,7 @@ function build(parent, A, P, pilotX) {
     const g2 = cv.getContext('2d');
     G.paintAtlas(g2, faces, units, facts);
     atlasSig = sig;
-    if (atlasTex) atlasTex.needsUpdate = true;
+    if (atlasTex) { atlasDown(); atlasTex.needsUpdate = true; }
   }
   const fm = facesMaterial();
   fm.emissiveIntensity = faceDim(P) * 1.6;  // pre-ok: the cage's face drive (garage); in flight CK.glow drives it x P
@@ -2772,7 +2807,7 @@ function build(parent, A, P, pilotX) {
       if (!LAST || !atlasCv) return;
       const g3 = atlasCv.getContext('2d');
       PG().paintAtlas(g3, LAST.faces, LAST.units, LAST.facts);
-      if (atlasTex) atlasTex.needsUpdate = true;
+      if (atlasTex) { atlasDown(); atlasTex.needsUpdate = true; }
     }).catch(() => {});
   }
   return { fit: R.tier, n: L.dials.length, overflow: L.overflow.length, ext: L.ext,

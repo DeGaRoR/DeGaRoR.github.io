@@ -389,6 +389,8 @@ const GATES = [
   { id: 'HUDQUIET', file: '_hudquiet_check.js', argv: ['--selftest'], tier: 'full', timeout: 7200_000, weight: 2, wall: 2400 },
   // WS-823 (A0 29 Dec, a weak phone's idle garage: 100-ms blocks with nothing drawn): the idle garage reads no layout without a change (menu row, warning bar, placed cards); 30 idle s counted
   { id: 'IDLELAYOUT', file: '_idlelayout_check.js', argv: ['--selftest'], tier: 'full', timeout: 3600_000, wall: 1200 },
+  // DASH (A0 31 Dec, the 1060's 3 GB): ?dash=half draws the gauge atlas down to half (2048x1024) on laptop / retro / potato, OFF by default
+  { id: 'DASHHALF', file: '_dashhalf_check.js', argv: ['--selftest'], tier: 'core', wall: 60 },
   // MOBILE-LOOP 6 (the user via A0, 30 Nov): the garage at full resolution on the desktop too - every preset's scale the flight's only
   { id: 'GARAGERES', file: '_garageres_check.js', tier: 'full', wall: 600 },
   // WS-097 (MOBILE-LOOP 4, 29 Nov, the user: landscape is the phone's way): the manifest asks for landscape; the portrait hint lets
