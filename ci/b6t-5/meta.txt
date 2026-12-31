@@ -1,0 +1,4 @@
+b6t-5 (WORKER-5): claude/ci/b6t-1 = 0638c566c5845d4b862716392ceecba3e4866325, HEAD 0638c566c5845d4b862716392ceecba3e4866325; its parent 05d1a4a4db45c3c3551f7eddd5128e26fe92124b (claude/ci/b6-trial-1 05d1a4a4db - checked)
+started 2026-12-31T10:22:12Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone (after gs-rows13); NODE_OPTIONS=--max-old-space-size=13000
+command, from the repo root of a fresh detached worktree: bash ci/b6t/run.sh 5 "$PWD/ci/b6t-5-out"  (exactly as committed: it builds and makes the 3-hour copy itself; nothing committed)
+pushed: summary.txt + the log of every line with a FAIL row or no GATE line (the build and copy lines have none by nature); pushed halfway (after line 9 of 16) and at the end
