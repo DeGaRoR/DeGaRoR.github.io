@@ -1,0 +1,1 @@
+node --check tools/_lazy_check.js ok

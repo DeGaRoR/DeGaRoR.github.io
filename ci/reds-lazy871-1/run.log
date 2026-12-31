@@ -1,0 +1,4 @@
+HEADCHECK git rev-parse HEAD = 7dfa464562e349b8b2b03d795f88cba904775af5 = the job's ref 7dfa464562e349b8b2b03d795f88cba904775af5
+MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-31T06:37:26Z)
+=== CMD 2026-12-31T06:37:26Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/qf_reds-lazy871-1 ci/reds-lazy871-1/commands.txt; cp /tmp/claude-0/s/347597138356/scratchpad/lz_mut.py /tmp/claude-0/s/347597138356/scratchpad/lz_one.sh /tmp/claude-0/s/347597138356/scratchpad/lz_m1.sh ci/reds-lazy871-1/; ( cd flyDiy && node --check tools/_lazy_check.js ) > ci/reds-lazy871-1/check.txt 2>&1; e=$?; if [ $e = 0 ]; then echo 'node --check tools/_lazy_check.js ok' | tee -a ci/reds-lazy871-1/check.txt; touch ci/reds-lazy871-1/CHECK_OK; else echo "CHECK FAIL: STOPPED, nothing else run" | tee -a ci/reds-lazy871-1/check.txt; fi; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD reds-lazy871-1 check
+node --check tools/_lazy_check.js ok
