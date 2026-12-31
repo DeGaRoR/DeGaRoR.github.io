@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T10:47:41Z (UTC)
+- updated: 2026-12-31T10:56:08Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-31T10:47:41Z b6t-6 ended; holding
+- last progress: 2026-12-31T10:56:08Z b6t-6 DONE: PASS 39 / FAIL 1 (SKISARDENT) / NV 0; holding
 
 ## Queue (in order)
-RUNNING: b6t-6 (0638c566c5 on b6-trial-1 05d1a4a4db, 6 lines, 40 gates, nothing held) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 10:58Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -218,6 +218,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - pilot-aircheck-3 (* A0 REDS for Pilot): DONE 07:16Z 31 Dec, run.sh exit 0 (all steps 0), 15 min 52 s: all 36 BAND green (Jodel R D100 NEW OLD RED -> green); air, into-wind and ground mutants all RED -> claude/ci-results-pilot-aircheck-3 (NOTES)
 - pilot-rudassist-1hb (* A0 REDS for Pilot): DONE 07:48Z 31 Dec: committed run.sh exit 0 - RUDDERASSIST PASS 703.5 s, COMMITHYGIENE PASS, FLIGHTREC HELD (row 6 wall-clock, killed, NO VERDICT); extra --verbose RUDDERASSIST PASS 697 s with every row line -> claude/ci-results-pilot-rudassist-1hb
   (pilot-rudassist-1hb: the held FLIGHTREC line was run by WORKER-10 at 07:39Z - GATE FLIGHTREC: PASS, row 6 2.47 us - ci/w10 on the same branch, merged.)
+- b6t-6 (* A0 REDS, Brutus-6 TRIAL fast half): DONE 10:47Z 31 Dec, run.sh exit 0: PASS 39 / FAIL 1 (SKISARDENT, the PACKED LANDING row 'run null m') / NO VERDICT 0 -> claude/ci-results-b6t-6
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
