@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 88cfe685f9f32619
+// body-sha256: 85e09c47f573b6aa
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -4775,21 +4775,76 @@ function sampler(root, header) {
 // continuous - a coarse leaf beside a fine one steps by up to 2 m along their
 // edge on Jolene - which is why the solver's ground skip reads a ceiling and
 // not a slope bound. Outside the root the sampler extrapolates: Infinity.
+// SURF-COST 2 (* Engines · heat, 28 Dec: the 1060's taxi at HOME s20-25, where the solver's skip let go of no node - half
+// of every node read the ground each substep): THE CEILING TO THE CELL'S OWN SUB-RECTANGLE. On a coarse leaf (a 32 m cell
+// on a slope) the highest vertex of every touched cell, a cell of slack each side, stood a metre and more over the box. A
+// bilinear patch a + b u + c v + d u v is linear in u at a fixed v and in v at a fixed u, so over an axis-aligned
+// sub-rectangle of its cell it never exceeds the highest of that sub-rectangle's four corners: the ceiling is that, cell
+// by cell, over the rectangle grown by MR_GROW (a point the sampler's rounding sends to a neighbouring cell or leaf is in
+// it), each corner's value plus MR_EPS (the sampler's own float rounding, ~1e-13 m, a million times over). Still a TRUE
+// upper bound - never under the ground a point of the rectangle reads - so the skip still lets go only of nodes the
+// ground pass would have let go (GROUND-CEIL): the flight is the same to the bit; it is only lower, never higher, than the
+// old ceiling (the corners lie in the old one's cells). ?maxrect=old / FLYDIY_MAXRECT=old: the old ceiling (A/B checks).
+const MR_GROW = 1e-6, MR_EPS = 1e-6;
+// SURF-COST 2 (28 Dec, surfid-4c: a burst airframe's parts a kilometre apart - the solver's box over every node - cost the
+// cell walk 20-250 ms a frame, the old walk's vertices too): A NODE THE RECTANGLE COVERS WHOLE answers its highest vertex,
+// kept per node (a WeakMap: the decoded tree is never written after decode). Still a TRUE bound (a bilinear patch never
+// exceeds its highest vertex; the sampler's rounding is MR_EPS's) and never over the old ceiling (which held every vertex of a
+// covered leaf); over a covered leaf it is the cell walk's own answer (each cell whole: its corners are its vertices), but for
+// the float rounding of a box edge laid exactly on the node's edge. GROUND-CEIL's skip on a true bound: the same flight
+const MR_NODEMAX = new WeakMap();
+function nodeMaxH(n, N) {
+  let m = MR_NODEMAX.get(n); if (m !== undefined) return m;
+  m = -Infinity;
+  if (n.kids) { for (let k = 0; k < 4; k++) { const v = nodeMaxH(n.kids[k], N); if (v > m) m = v; } }
+  else { const L = N * N; for (let k = 0; k < L; k++) { const v = hAt(n, k); if (v > m) m = v; } }
+  MR_NODEMAX.set(n, m); return m;
+}
+const maxRectOld = (typeof location !== 'undefined' && /[?&]maxrect=old(?:&|$)/.test(location.search || ''))
+  || (typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_MAXRECT === 'old');
 function maxRect(root, header, ax, az, bx, bz) {
   const { x0, z0 } = header.bounds, S = header.side, P = header.patch, N = P + 1;
   if (!(ax >= x0 && az >= z0 && bx <= x0 + S && bz <= z0 + S)) return Infinity;
   let m = -Infinity;
   const cl = v => (v < 0 ? 0 : v > P - 1 ? P - 1 : v);
+  if (maxRectOld) {
+    (function walk(n) {
+      const s = S / (1 << n.d), nx = x0 + n.ix * s, nz = z0 + n.iz * s;
+      if (bx < nx || ax > nx + s || bz < nz || az > nz + s) return;
+      if (n.kids) { for (let k = 0; k < 4; k++) walk(n.kids[k]); return; }
+      const c = s / P;
+      const i0 = cl(Math.floor((ax - nx) / c) - 1), i1 = cl(Math.floor((bx - nx) / c) + 1) + 1;
+      const j0 = cl(Math.floor((az - nz) / c) - 1), j1 = cl(Math.floor((bz - nz) / c) + 1) + 1;
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const v = hAt(n, j * N + i); if (v > m) m = v; }
+    })(root);
+    return m;
+  }
+  const gx0 = ax - MR_GROW, gx1 = bx + MR_GROW, gz0 = az - MR_GROW, gz1 = bz + MR_GROW;
   (function walk(n) {
     const s = S / (1 << n.d), nx = x0 + n.ix * s, nz = z0 + n.iz * s;
-    if (bx < nx || ax > nx + s || bz < nz || az > nz + s) return;
+    if (gx1 < nx || gx0 > nx + s || gz1 < nz || gz0 > nz + s) return;
+    if (gx0 <= nx && gx1 >= nx + s && gz0 <= nz && gz1 >= nz + s) { const v = nodeMaxH(n, N); if (v > m) m = v; return; }   // (covered whole)
     if (n.kids) { for (let k = 0; k < 4; k++) walk(n.kids[k]); return; }
     const c = s / P;
-    const i0 = cl(Math.floor((ax - nx) / c) - 1), i1 = cl(Math.floor((bx - nx) / c) + 1) + 1;
-    const j0 = cl(Math.floor((az - nz) / c) - 1), j1 = cl(Math.floor((bz - nz) / c) + 1) + 1;
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const v = hAt(n, j * N + i); if (v > m) m = v; }
+    // the rectangle clipped to the leaf, in the leaf's cell units (0..P)
+    const u0 = Math.max(0, (gx0 - nx) / c), u1 = Math.min(P, (gx1 - nx) / c);
+    const v0 = Math.max(0, (gz0 - nz) / c), v1 = Math.min(P, (gz1 - nz) / c);
+    const i0 = cl(Math.floor(u0)), i1 = cl(Math.floor(u1)), j0 = cl(Math.floor(v0)), j1 = cl(Math.floor(v1));
+    for (let j = j0; j <= j1; j++) {
+      const fv0 = Math.max(0, Math.min(1, v0 - j)), fv1 = Math.max(0, Math.min(1, v1 - j));
+      for (let i = i0; i <= i1; i++) {
+        const k = j * N + i, a = hAt(n, k), b = hAt(n, k + 1), cc = hAt(n, k + N), d = hAt(n, k + N + 1);
+        const fu0 = Math.max(0, Math.min(1, u0 - i)), fu1 = Math.max(0, Math.min(1, u1 - i));
+        // (the four corners, unrolled: no array a cell)
+        const e0 = a * (1 - fu0) + b * fu0, e1 = a * (1 - fu1) + b * fu1, f0 = cc * (1 - fu0) + d * fu0, f1 = cc * (1 - fu1) + d * fu1;
+        let h = e0 * (1 - fv0) + f0 * fv0; if (h > m) m = h;
+        h = e1 * (1 - fv0) + f1 * fv0; if (h > m) m = h;
+        h = e0 * (1 - fv1) + f0 * fv1; if (h > m) m = h;
+        h = e1 * (1 - fv1) + f1 * fv1; if (h > m) m = h;
+      }
+    }
   })(root);
-  return m;
+  return m === -Infinity ? m : m + MR_EPS;
 }
 
 // ===========================================================================
@@ -5267,21 +5322,58 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // min), a meadow's level (a convex blend), the island's settlements have no road delta, and the
   // premises' modifiers (27_premises hMaxRect: every one a blend toward a target). Infinity where
   // it cannot say (the analytic world: its cone stands on slopeMax instead).
-  function groundMaxRect(ax, az, bx, bz) {
-    if (!ISL || !ISL.hMaxRect) return Infinity;
+  // SURF-COST 2 (28 Dec, surfid-4c): A BOX PAST GM_SPAN m A SIDE ANSWERS Infinity - a true bound (the solver then reads every
+  // node, as before GROUND-CEIL: its skip only ever lets go of nodes the ground pass would let go, so the same flight). A burst
+  // airframe's parts 1-2.6 km apart cost the premises' lattice walk below 10-250 ms a frame (the island's part < 3.5 ms); an
+  // aeroplane's own box, its margin and a tow rope stay far under it (a 200 m box: < 1 ms)
+  // WS-862 (30 Dec, REDS: GATE SUNHZ red on TV2b / TV3): THE WORLD'S OWN BOUNDS are the one box past the span that still answers -
+  // the glare's horizon cap (sky_glare hzCap, once per ground version) asks the ceiling over them - and from a KEPT answer
+  // (groundMaxWorld below): the walk over the whole world cost 137 ms cold, 67-71 warm on Jolene (REDS' probe, W5 x2), a hitch
+  // in any frame. No aeroplane's box is the world's: the solver's calls, and the flight, stand to the bit
+  const GM_SPAN = 300;
+  function gmIslandMax(ax, az, bx, bz) {
     let B = ISL.hMaxRect(ax, az, bx, bz);
     if (ISL_CUT) B = Math.max(B, PADH);
     for (const m of meadows) {
       const dx = Math.max(ax - m.x, 0, m.x - bx), dz = Math.max(az - m.z, 0, m.z - bz);
       if (dx * dx + dz * dz < m.r * m.r) B = Math.max(B, Number.isFinite(m.h) ? m.h : Infinity);
     }
-    const H = PM && PM.hMaxRect ? PM.hMaxRect(ax, az, bx, bz, B) : B;
-    // (SNOW-MUD LADDER: a weather strip's worn relief may stand up to |wear - 1| x its bound over the raster's: 0.35 covers every rung)
-    // (GROUND-CEIL, Astra's review 26 Dec: the rung's scale runs 0.3-2.5 - the margin the live scales' own, never under the ladder's 0.35)
-    if (!(PM && PM.wearBoundRect)) return H;
-    let dev = 0.35; for (const c of [20, 21, 22]) { const d = Math.abs(wearScale(c) - 1); if (d > dev) dev = d; }
-    return H + PM.wearBoundRect(ax, az, bx, bz, dev);
+    return B;
   }
+  // (SNOW-MUD LADDER: a weather strip's worn relief may stand up to |wear - 1| x its bound over the raster's: 0.35 covers every rung)
+  // (GROUND-CEIL, Astra's review 26 Dec: the rung's scale runs 0.3-2.5 - the margin the live scales' own, never under the ladder's 0.35)
+  function gmWear(ax, az, bx, bz) {
+    let dev = 0.35; for (const c of [20, 21, 22]) { const d = Math.abs(wearScale(c) - 1); if (d > dev) dev = d; }
+    return PM.wearBoundRect(ax, az, bx, bz, dev);
+  }
+  function groundMaxRect(ax, az, bx, bz) {
+    if (!ISL || !ISL.hMaxRect) return Infinity;
+    if (bx - ax > GM_SPAN || bz - az > GM_SPAN) return ax === BOUNDS.x0 && az === BOUNDS.z0 && bx === BOUNDS.x1 && bz === BOUNDS.z1 ? groundMaxWorld() : Infinity;
+    const B = gmIslandMax(ax, az, bx, bz);
+    const H = PM && PM.hMaxRect ? PM.hMaxRect(ax, az, bx, bz, B) : B;
+    if (!(PM && PM.wearBoundRect)) return H;
+    return H + gmWear(ax, az, bx, bz);
+  }
+  // THE WORLD-WIDE CEILING, KEPT (WS-862, A0 30 Dec): the island's part walked ONCE for the world's life (the raster never changes),
+  // the premises' part once per record (premisesTake refreshes it inside the set - the load, a roll-out's recompose, an edit: never
+  // a flight frame - once anything has asked; a world nobody asks, the physics and house workers', never walks it), the weather
+  // strips' worn relief live (a loop over the strips), and GM_WORLD_MARGIN on top: a true bound with room for what moves the ground
+  // by centimetres without a new record (a cook's 0.1 mm, deposits). The page asks it while the world loads (world_boot.js).
+  // groundMaxRect.world counts: walks (island + premises), asks
+  const GM_WORLD_MARGIN = 3;
+  const gmW = { isl: NaN, pm: undefined, pmH: NaN, want: false, walks: 0, asks: 0 };
+  function gmWorldPM() {
+    gmW.walks++; gmW.pm = PM;
+    gmW.pmH = PM && PM.hMaxRect ? PM.hMaxRect(BOUNDS.x0, BOUNDS.z0, BOUNDS.x1, BOUNDS.z1, gmW.isl) : gmW.isl;
+  }
+  function groundMaxWorld() {
+    gmW.asks++; gmW.want = true;
+    if (gmW.isl !== gmW.isl) { gmW.walks++; gmW.isl = gmIslandMax(BOUNDS.x0, BOUNDS.z0, BOUNDS.x1, BOUNDS.z1); }
+    if (gmW.pm !== PM) gmWorldPM();
+    const H = Math.max(gmW.isl, gmW.pmH) + GM_WORLD_MARGIN;
+    return PM && PM.wearBoundRect ? H + gmWear(BOUNDS.x0, BOUNDS.z0, BOUNDS.x1, BOUNDS.z1) : H;
+  }
+  groundMaxRect.world = gmW;
   // the terrainH it bounds: a world re-wrapped with another ground (HOTHIGH's tilt, pilot_trace --slope)
   // keeps this function but not its ground, and the solver reads it only where the two still agree
   groundMaxRect.of = terrainH;
@@ -5359,6 +5451,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   //  new overlay taken - so that its stepped form below runs the SAME statements round a composition spread over slices)
   function premisesDrop() {
     for (let i = aerodromes.length - 1; i >= 0; i--) if (aerodromes[i].premises) aerodromes.splice(i, 1);
+    REG_VER++;   // (REG-GRID: the registry changed - its grid is re-made at the next query)
     PM = null; PMrec = null;
     aeroTreeBox = null; aeroBushRect = null;   // G1091: the aerodromes change with the premises
     if (typeof terrainClear === 'function') terrainClear();   // the ground moved (G407: the height memo)
@@ -5392,6 +5485,8 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     // a premises runway named HOME REPLACES the world's own (an island's field is its premises')
     if (ISL && PM.aerodromes.some(a => a.id === 'HOME')) { const i = aerodromes.findIndex(a => a.id === 'HOME' && !a.premises); if (i >= 0) aerodromes.splice(i, 1); }
     PM.aerodromes.forEach((a, i) => { aerodromes.push(a); if (typeof AIRFIELD_SITES !== 'undefined') { const st = PM.runways[i] && PM.runways[i].site; if (st) AIRFIELD_SITES[a.id] = st; else delete AIRFIELD_SITES[a.id]; } });
+    if (gmW.want && ISL && ISL.hMaxRect) gmWorldPM();   // (WS-862: the world-wide ceiling's premises part, here in the set - never in a frame)
+    REG_VER++;   // (REG-GRID: the registry changed)
     return PM;
   }
   function setPremises(rec0, extra) {
@@ -5551,23 +5646,63 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // strip's own footprint (strips: the hdg-rotated box with the same kind of
   // margin the pad carve uses; meadows: their radius), and everything
   // outside it still belongs to the classifier.
-  const regSurf = (x, z) => {
-    for (const a of aerodromes) {
-      if (a.surface == null) continue;
-      if (a.kind === 'meadow') {
-        const dx = x - a.x, dz = z - a.z;
-        if (dx * dx + dz * dz <= a.r * a.r) return a.surface;
-      } else {
-        // (G614: past the box's corner radius no rotation can bring the point inside it - no trig; the same answer)
-        const ex = x - a.x, ez = z - a.z, hl = a.len / 2 + 20, hw = a.wid / 2 + 6;
-        if (ex * ex + ez * ez > (hl * hl + hw * hw) * (1 + 1e-9)) continue;
-        const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg);
-        const u = (x - a.x) * c + (z - a.z) * s,
-              v = -(x - a.x) * s + (z - a.z) * c;
-        if (Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6)
-          return a.surface;
-      }
+  //
+  // THE REGISTRY'S GRID - CONTRACT, READ BEFORE CHANGING AN AERODROME RECORD (REG-GRID, * Engines · heat, 29 Dec 2026; A0):
+  // the registry (`aerodromes`) changes ONLY in this world - its build, and premisesDrop / premisesTake (setPremises and its
+  // stepped form: the editor's moves and a career's stages recompose through them) - and each bumps REG_VER. A caller that
+  // changes a record IN PLACE (a.x, a.z, a.hdg, a.len, a.wid, a.r, a.kind, a.surface) MUST call world.registryChanged() after
+  // it, or the three queries below answer for the record where it was. GATE REGGRID walks those paths and holds the grid to
+  // the full scan (regSurfScan / regMarginScan / inRunBoxScan), so a future in-place move without the call turns it red.
+  // Why (the w8 profile, w8probe-2 / surf3c-1): off every premises surface each wheel query walked EVERY record here - regSurf
+  // twice, regMargin, inRunBox - ~0.7 ms a step at the Hiking Strip on the cloud's core. THE SAME ANSWERS BY CONSTRUCTION:
+  // each record with a surface is filed, in the registry's order, in every RG_C cell its REACH meets - a strip: the circle
+  // round its margin box's corners (no rotation brings a point past it into the box), a meadow: its radius, each grown by
+  // 1 ppm + 1 m - and a query walks its own cell's records in that order with the scan's own per-record tests (regSurfHit,
+  // regMarginOf, inRunBoxHit: one copy of each, shared). A point outside a record's reach passes none of its tests, so the
+  // records the cell leaves out answer nothing the scan would. A record with a non-finite centre, size or heading, a reach
+  // over 4096 cells, or a query at a non-finite point: the scan answers. Re-made when REG_VER or the registry's length moves.
+  const RG_C = 256, RG_NONE = Object.freeze([]);
+  var REG_VER = 0, regGrid = null;   // (`var`, as aeroTreeBox: setPremises bumps it during the build, before this line - which then starts both afresh)
+  const registryChanged = () => { REG_VER++; };
+  function regCells() {
+    const n = aerodromes.length;
+    if (regGrid && regGrid.ver === REG_VER && regGrid.n === n) return regGrid.cells;
+    let cells = new Map();
+    for (let i = 0; i < n && cells; i++) {
+      const a = aerodromes[i]; if (a.surface == null) continue;
+      const mead = a.kind === 'meadow';
+      if (!(isFinite(a.x) && isFinite(a.z) && (mead ? isFinite(a.r) : isFinite(a.len) && isFinite(a.wid) && isFinite(a.hdg)))) { cells = null; break; }
+      const hl = a.len / 2 + 20, hw = a.wid / 2 + 6, R = (mead ? Math.abs(a.r) : Math.sqrt(hl * hl + hw * hw)) * (1 + 1e-6) + 1;
+      const i0 = Math.floor((a.x - R) / RG_C), i1 = Math.floor((a.x + R) / RG_C), j0 = Math.floor((a.z - R) / RG_C), j1 = Math.floor((a.z + R) / RG_C);
+      if ((i1 - i0 + 1) * (j1 - j0 + 1) > 4096) { cells = null; break; }
+      for (let ci = i0; ci <= i1; ci++) for (let cj = j0; cj <= j1; cj++) { const k = ci * 65536 + cj; let l = cells.get(k); if (!l) cells.set(k, l = []); l.push(i); }
     }
+    regGrid = { ver: REG_VER, n, cells };
+    return cells;
+  }
+  // the record indices to walk for (x, z), in the registry's order; null = walk them all (the scan)
+  const regList = (x, z) => { if (!(isFinite(x) && isFinite(z))) return null; const cells = regCells(); return cells ? (cells.get(Math.floor(x / RG_C) * 65536 + Math.floor(z / RG_C)) || RG_NONE) : null; };
+  // (the scan's own per-record test, unchanged: does the point fall in this record's declared box - margin included - or circle)
+  const regSurfHit = (a, x, z) => {
+    if (a.kind === 'meadow') {
+      const dx = x - a.x, dz = z - a.z;
+      return dx * dx + dz * dz <= a.r * a.r;
+    }
+    // (G614: past the box's corner radius no rotation can bring the point inside it - no trig; the same answer)
+    const ex = x - a.x, ez = z - a.z, hl = a.len / 2 + 20, hw = a.wid / 2 + 6;
+    if (ex * ex + ez * ez > (hl * hl + hw * hw) * (1 + 1e-9)) return false;
+    const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg);
+    const u = (x - a.x) * c + (z - a.z) * s,
+          v = -(x - a.x) * s + (z - a.z) * c;
+    return Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6;
+  };
+  const regSurfScan = (x, z) => {
+    for (const a of aerodromes) { if (a.surface == null) continue; if (regSurfHit(a, x, z)) return a.surface; }
+    return -1;
+  };
+  const regSurf = (x, z) => {
+    const L = regList(x, z); if (L === null) return regSurfScan(x, z);
+    for (let k = 0; k < L.length; k++) { const a = aerodromes[L[k]]; if (a.surface == null) continue; if (regSurfHit(a, x, z)) return a.surface; }
     return -1;
   };
   // GRASS-ON-GREEN (LOOK-1 with DIRT-STRIP, 16 Nov; the user: "green ground without grass looks bad"; WYSIWYG): THE MARGIN GIVES WAY.
@@ -5581,15 +5716,22 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   const drawnAt = (x, z) => { const c = coverAt(x, z); return !!(c && (c.kill >= 1 || c.surf)); };
   // the point is in SOME strip box's margin AND in NO strip's declared running box (DIRT-STRIP's review: where boxes overlap or abut,
   // a point on strip B's own running box may sit in A's margin - a declared, undrawn B has no kill to save it)
-  const regMargin = (x, z) => {
+  // (the scan's own per-record test: 2 = on its declared running box or in its meadow (the answer is false), 1 = in its margin, 0 = neither)
+  const regMarginOf = (a, x, z) => {
+    if (a.kind === 'meadow') { const dx = x - a.x, dz = z - a.z; return dx * dx + dz * dz <= a.r * a.r ? 2 : 0; }
+    const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg), u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
+    if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return 2;
+    return Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6 ? 1 : 0;
+  };
+  const regMarginScan = (x, z) => {
     let inMargin = false;
-    for (const a of aerodromes) {
-      if (a.surface == null) continue;
-      if (a.kind === 'meadow') { const dx = x - a.x, dz = z - a.z; if (dx * dx + dz * dz <= a.r * a.r) return false; continue; }
-      const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg), u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
-      if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return false;
-      if (Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6) inMargin = true;
-    }
+    for (const a of aerodromes) { if (a.surface == null) continue; const m = regMarginOf(a, x, z); if (m === 2) return false; if (m === 1) inMargin = true; }
+    return inMargin;
+  };
+  const regMargin = (x, z) => {
+    const L = regList(x, z); if (L === null) return regMarginScan(x, z);
+    let inMargin = false;
+    for (let k = 0; k < L.length; k++) { const a = aerodromes[L[k]]; if (a.surface == null) continue; const m = regMarginOf(a, x, z); if (m === 2) return false; if (m === 1) inMargin = true; }
     return inMargin;
   };
   // SURF-COST (* Engines · heat, 27 Dec 2026; the 1060's physics on home's taxi: the wheels' surface query, ~3 a substep, cost
@@ -5601,10 +5743,16 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // wid are read live every call. A NaN size skips no test (NaN compares false), as before
   const RUNBOX_TRIG = new WeakMap();
   const runBoxTrig = a => { let t = RUNBOX_TRIG.get(a); if (!t || t.h !== a.hdg) { t = { h: a.hdg, c: CORE_MATH.cos(a.hdg), s: CORE_MATH.sin(a.hdg) }; RUNBOX_TRIG.set(a, t); } return t; };
-  const inRunBox = (x, z) => { for (const a of aerodromes) { if (a.surface == null || a.kind === 'meadow') continue;
-    const R = (a.len + a.wid) / 2 + 1, dx = x - a.x, dz = z - a.z; if (dx > R || dx < -R || dz > R || dz < -R) continue;
+  // (the scan's own per-record test, unchanged; a running box lies inside its margin box, so inside the grid's reach)
+  const inRunBoxHit = (a, x, z) => {
+    const R = (a.len + a.wid) / 2 + 1, dx = x - a.x, dz = z - a.z; if (dx > R || dx < -R || dz > R || dz < -R) return false;
     const t = runBoxTrig(a), c = t.c, s = t.s, u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
-    if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return true; } return false; };
+    return Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2; };
+  const inRunBoxScan = (x, z) => { for (const a of aerodromes) { if (a.surface == null || a.kind === 'meadow') continue; if (inRunBoxHit(a, x, z)) return true; } return false; };
+  const inRunBox = (x, z) => {
+    const L = regList(x, z); if (L === null) return inRunBoxScan(x, z);
+    for (let k = 0; k < L.length; k++) { const a = aerodromes[L[k]]; if (a.surface == null || a.kind === 'meadow') continue; if (inRunBoxHit(a, x, z)) return true; }
+    return false; };
   // -> the island's own class where the margin / a shoulder gives way, else -1. Only a NATURAL class takes over (grass, the forest
   // floor, scree, rock): where the island calls the airfield built-up (HOME, w2: PAVED) the declared gravel stays
   // (SURF-COST: `ps` = PM.surfaceAt(x, z) when the caller has read it already - aeroSurfRaw - else it is read here, as before)
@@ -6293,6 +6441,9 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     wearScales: () => ({ 20: wearScale(20), 21: wearScale(21), 22: wearScale(22) }), setWearScales: o => { wearHold = o || null; },
     wxAt: (x, z) => { const s = aeroSurfRaw(x, z); return s >= 20 && s <= 22 && typeof GROUND_WX !== 'undefined' ? GROUND_WX.state(s, soilNow()) : null; },   // a weather strip's rung here (null off one)
     get slopeMax() { return PM ? undefined : SLOPE_MAX; },   // the cone's bound (30_solver.js); none under a premises layer
+    // REG-GRID (29 Dec): registryChanged() after any IN-PLACE edit of an aerodrome record (the contract above regSurf); the three
+    // registry queries through the grid and as the full scan, for GATE REGGRID and the probes
+    registryChanged, registryQueries: { regSurf, regMargin, inRunBox, regSurfScan, regMarginScan, inRunBoxScan },
     TILE, tile, aerodromes, marginGrassAt, settlements: SET.settlements,   // marginGrassAt: GRASS-ON-GREEN (16 Nov) the margin gives way
     treesNear, canopyH,
     // G1481 (WOODLAND): whether the solver tests the woodland's cylinders (world.trees). True in a world no viewer
@@ -14885,7 +15036,11 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
         if (r.t > T) T = r.t;
         add += r.add;
       }
-      const old = T + add + (grOn ? 1e-7 : 0) + (grCook ? GR_COOK_EPS : 0);   // (G614: the lattice's bilinear rounding, 100 nm; G835: a cook's quantization)
+      // (SURF-COST 2d, * Engines · heat 29 Dec; GATE GE surfge-c2: off the raster a 290 m tile's ceiling stood 1 ulp, 8.9e-16 m, under
+      //  the ground at a point inside it - h 7.84 exactly, H 7.84 - 1 ulp, no modifier covering the box: this path had no margin for
+      //  the blend's own rounding, which the covering path above (1 nm) and the raster's (100 nm) both carry. Now 1 nm off the raster
+      //  too - a TRUE bound again; under the raster the same bits as before)
+      const old = T + add + (grOn ? 1e-7 : 1e-9) + (grCook ? GR_COOK_EPS : 0);   // (G614: the lattice's bilinear rounding, 100 nm; off it the blend's, 1 nm; G835: a cook's quantization)
       // GROUND-CEIL (Perf Lead 26 Dec, the user's yes): under the raster, the TIGHT ceiling as well - the lower of the two
       if (!grOn || groundCeilOff()) return old;
       const t = grLatticeMax(ax, az, bx, bz, B);
@@ -14925,14 +15080,18 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       return top;
     },
     materialWeight: (m, lx, lz) => matWeight(m, lx, lz),
+    // REG-GRID's road half (* Engines · heat, 29 Dec 2026; the w8 profile: roadDist ~0.7 ms a step at the Hiking Strip - a wheel
+    // far from a long road whose box holds it walked up to SEG_RINGS rings of cells for an exact distance nobody uses): the
+    // question is only "within w / 2?", so roadDistNear (G3081: within lim it is roadDist to the bit, past lim roadDist is too)
+    // answers it from the cells within w / 2 - the same boolean by construction. surfaceAtScan keeps roadDist (GATE PREMRASTER)
     surfaceAt(x, z) {
       const L = F.toLocal(x, z);
       const G = gsCells.get(gsKey(Math.floor(L[0] / GS_C), Math.floor(L[1] / GS_C)));   // (G614: the cell's own lists, the same order)
       if (!G) return -1;
       for (let n = G.S.length - 1; n >= 0; n--) { const s = surf[G.S[n]]; if (!inBB(s.bbox, L[0], L[1]) || !inPoly(s.poly, L[0], L[1])) continue;
-        if (s.z <= 0) for (let k = 0; k < G.R.length; k++) { const i = G.R[k]; if (feltOver(roadObjs[i]) && inBB(roadBB[i], L[0], L[1]) && roadDist(roadObjs[i], L[0], L[1]) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
+        if (s.z <= 0) for (let k = 0; k < G.R.length; k++) { const i = G.R[k]; if (feltOver(roadObjs[i]) && inBB(roadBB[i], L[0], L[1]) && roadDistNear(roadObjs[i], L[0], L[1], roadObjs[i].w / 2) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
         return s.surface; }
-      for (let n = 0; n < G.R.length; n++) { const i = G.R[n]; if (inBB(roadBB[i], L[0], L[1]) && roadDist(roadObjs[i], L[0], L[1]) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
+      for (let n = 0; n < G.R.length; n++) { const i = G.R[n]; if (inBB(roadBB[i], L[0], L[1]) && roadDistNear(roadObjs[i], L[0], L[1], roadObjs[i].w / 2) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
       return -1;
     },
     excludeAt(x, z, what) {
@@ -14942,7 +15101,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       if (exIdxN !== excl.length) { exIdx.clear(); exIdxN = excl.length; excl.forEach(e => gsAddTo(exIdx, e.bbox, e)); }
       const list = exIdx.get(gsKey(Math.floor(L[0] / GS_C), Math.floor(L[1] / GS_C)));
       if (!list) return false;
-      for (const e of list) if (inBB(e.bbox, L[0], L[1]) && (!what || e.what.indexOf(what) >= 0) && !(what === 'trees' && treeOff(e)) && (e.bandRoad ? roadDist(e.bandRoad, L[0], L[1]) <= e.half : inPoly(e.poly, L[0], L[1]))) return true;
+      for (const e of list) if (inBB(e.bbox, L[0], L[1]) && (!what || e.what.indexOf(what) >= 0) && !(what === 'trees' && treeOff(e)) && (e.bandRoad ? roadDistNear(e.bandRoad, L[0], L[1], e.half) <= e.half : inPoly(e.poly, L[0], L[1]))) return true;   // (REG-GRID: "within e.half?" - roadDistNear, the same boolean)
       return false;
     },
     // (G614) the linear scans the indexes replaced - the reference GATE PREMRASTER holds them to
@@ -16092,6 +16251,21 @@ var ISLAND_GEN = (function () {
     // eps 4: a shallower start let it lift the floor above the water plane in
     // patches - G402), -14 m by 500 m out, the DEM's own value on land.
     const seaFloor = sd => { const t = Math.min(1, -sd / 500); return -5.0 - 9.0 * t * t * (3 - 2 * t); };
+    // COAST-CEIL (WS-791): the highest signed coast over a rectangle - coastAt is bilinear over the field's texels (each point reads
+    // the four round floor(u), clamped as coastAt clamps them), and a bilinear patch never exceeds its highest corner: the highest
+    // texel the rectangle's points can read, one texel of slack each side for the floor's rounding. 1e9 without a field.
+    // FLYDIY_COASTCEIL=0 (node, read when the island is made) / globalThis.FLYDIY_COASTCEIL = 0 (a page) turn its use off
+    const coastMaxRect = (ax, az, bx, bz) => {
+      if (!coast) return 1e9;
+      const u0 = (ax - gx0) / cell - 0.5, u1 = (bx - gx0) / cell - 0.5, v0 = (az - gz0) / cell - 0.5, v1 = (bz - gz0) / cell - 0.5;
+      const cl = (k, n) => (k < 0 ? 0 : k > n - 2 ? n - 2 : k);
+      const i0 = cl(Math.floor(u0) - 1, W), i1 = cl(Math.floor(u1) + 1, W) + 1, j0 = cl(Math.floor(v0) - 1, Hn), j1 = cl(Math.floor(v1) + 1, Hn) + 1;
+      let m = 0;
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const c = coast[j * W + i]; if (c > m) m = c; }
+      return (m - 128) * 4;
+    };
+    const COASTCEIL_OFF = typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_COASTCEIL === '0';
+    const coastCeilOff = () => COASTCEIL_OFF || (typeof globalThis !== 'undefined' && globalThis.FLYDIY_COASTCEIL === 0);
     // THE LAKEBEDS ARE CARVED (LAKE-HOLES G1335, the user 2026-10-03: "unacceptable"). The IFSAR DEM returns a lake's
     // SURFACE, so the prep's flattened lake stood at its own level - often over it, 4 282 field texels on Jolene 0.8-3 m
     // and some 5 m - and the renderer CUT the ground away inside every lake (a discard a metre in) to hide it: wherever
@@ -16375,7 +16549,19 @@ var ISLAND_GEN = (function () {
       // is the raw DEM) take it as they take the sea's shelf; LAKE_BED the law's dials (GATE LAKEBED reads them)
       lakeBed, LAKE_BED,
       // the ground's ceiling over a rectangle (the codec's maxRect; the coast's min only lowers it)
-      hMaxRect: (ax, az, bx, bz) => TERRAIN_CODEC.maxRect(root, H, ax, az, bx, bz),
+      // COAST-CEIL (WS-791, * Engines · heat 28 Dec; A0's second step): ...and where the whole rectangle is sea, the coast's min is
+      // the ceiling's too: the DEM there stood metres over the water (stand-2b: 6-13 m over the floor under a floatplane at mk_sea / w10
+      // / SEA - every node read the ground every substep). The sea's floor rises with the coast's distance (seaFloor non-decreasing in
+      // sd), so over a rectangle whose highest sd (coastMaxRect) is under 0 every point's ground is under seaFloor(that sd)
+      hMaxRect: (ax, az, bx, bz) => {
+        const m = TERRAIN_CODEC.maxRect(root, H, ax, az, bx, bz);
+        if (!coast || coastCeilOff()) return m;
+        const sd = coastMaxRect(ax, az, bx, bz);
+        if (!(sd < 0)) return m;
+        const f = seaFloor(sd) + 1e-6;   // (a hair: the bilinear's own rounding over its highest corner)
+        return f < m ? f : m;
+      },
+      coastMaxRect,
       albedo: src.grid.albedo || null,
       tint: src.grid.tint || null, ori1: src.grid.ori1 || null, coastU8: coast, canopyU8: canopy,
       coverU8: cover, ndvi: src.grid.ndvi || null, lake: src.grid.lake || null, ttype: src.grid.ttype || null, lakes: src.grid.lakes || null,
@@ -18728,13 +18914,21 @@ function makeSim(def, world) {
   const TK_RU = 10, tkIm = new Float64Array(beams.length), tkIt = new Int32Array(beams.length).fill(-2);
   let tkSub = 0;
   const nb = beams.length, BEAM_FLAT = !(P_.beamFlat === false);   // (BEAM-FLAT: params.beamFlat false = the old loop, a gate's control)
+  // WS-681 (Perf Lead 26 Dec, A0's assignment; Deform reviews): THE FLAT PASS AFTER A BREAK. The flat members' loop (BEAM-FLAT, below) was
+  // kept off for the rest of a flight once anything broke (postLive: a kinked member's floor, a tether, a tie), though none of the post
+  // passes reads a member's spring numbers: the 4-hour log's worker step went ~10 -> ~25 ms on the ground after every damaging
+  // landing. It now runs there too; the one write to a member's k / c in an unarmed frame (beamBreak, from a tether torn in the floor
+  // pass) hands the rest of that frame back to the old loop - the same numbers, so every bit as before. params.flatPost false = the
+  // old rule (a gate's control). bmFlat lives here so beamBreak can reach it from the first frame
+  const FLAT_POST = !(P_.flatPost === false);
+  let bmFlat = false;
   const DMG = { yields: 0, breaks: 0, work: 0, broken: [], firstBreak: null, firstYield: null,
                 crashed: false, reason: null, at: null, dented: false, propStrike: false, propAt: null, rest: null, restFrom: null, fall: false,
                 sinking: false, sunk: null, wreckAt: null, deep: null, deepCg: null, deepAt: null,   // WS-174 (dmgOver)
                 gPeak: 0, setMax: 0, orphans: [], members: 0, dents: 0, primary: 0, firstPrimary: null, holed: 0, wires: 0,
                 // DMG-D1a: the groups broken (in order, G1815), the kink floors (G1813), the spruce cracks and their log
                 // [member, stage, t] (G1814), the frames armed (the census GATE DMGMEMBERS reads parked)
-                groups: [], floors: 0, tether: 0, tetherT: 0, cracks: 0, rag: [], armedN: 0,
+                groups: [], floors: 0, tether: 0, tetherT: 0, cracks: 0, rag: [], armedN: 0, guardN: 0,
                 // DMG-D1b: the body frame's refs parted (G1821: when, which node), the strips split / dropped (G1820)
                 brokeUp: null, stripsSplit: 0, stripsDropped: 0 };
   // G2357 (DMG-SCAR, 34_scar.js): THE GROUND'S SCAR - the contacts of a crash recorded (read, never pushed: the bits are the
@@ -19647,7 +19841,7 @@ function makeSim(def, world) {
       b.rgS = 0; b.rgD = 0; b.kink = false; b.Lf = 0; b.Ff = 0; b.tt = 0;
     }
     nFlr = 0; postLive = 0; nPost = 0; nTie = 0; nTieL = 0; tieOf.clear(); if (COV) { for (const D of covDone) D.clear(); DMG.tieN = 0; DMG.tieT = 0; DMG.tieBorn = 0; DMG.tieFirstT = null; }
-    grpDone.fill(0); grpLost.fill(0); DMG.groups.length = 0; DMG.floors = 0; DMG.tether = 0; DMG.tetherT = 0; DMG.cracks = 0; DMG.rag.length = 0; DMG.armedN = 0;
+    grpDone.fill(0); grpLost.fill(0); DMG.groups.length = 0; DMG.floors = 0; DMG.tether = 0; DMG.tetherT = 0; DMG.cracks = 0; DMG.rag.length = 0; DMG.armedN = 0; DMG.guardN = 0;
     for (let i = 0; i < n; i++) { nodeDeg[i] = nodeDeg0[i]; orphan[i] = 0; }
     if (DMG_ON) clReset();          // G1840 (DMG-D3): every cluster as built, every cut whole
     for (const C of clusters) { C.off = false; C.dirty = false; }
@@ -19680,6 +19874,8 @@ function makeSim(def, world) {
     const b = beams[bi];
     if (b.broken) return;
     b.kB = b.k; b.cB = b.c; b.k = 0; b.c = 0; b.broken = true;
+    bmFlat = false;                                  // WS-681: the flat copy no longer holds - the old loop for the rest of the frame
+    if (armG) { armG = false; armed = true; DMG.armedN++; }   // WS-681 GUARD: a cut broke it on a frame the old rule armed - careful, as there
     DMG.breaks++; DMG.broken.push(bi);
     DMG.how[bi] = howCode(how);                       // G3770
     if (!DMG.firstBreak) DMG.firstBreak = { beam: bi, cls: b.cls, t: simT, seam: b.seam || null, grp: grpOf[bi], how: how || 'tension' };
@@ -19827,7 +20023,17 @@ function makeSim(def, world) {
   // the wheels down (a drop far past the gear's limit): it yields from the next frame. Measured: the compare a substep
   // cost 4-8 % of the step on the Cub and the metal Cessna; armed by the frame it costs nothing measurable.
   let armed = false, scrape = false;
-  const ARM_FRAC = 0.5;
+  // WS-681 GUARD (A0 + REDS 28 Dec: W alone left cub/trunk25 softer - the right wing root on, the pilot a band lower - and list:85's
+  // first break a frame late): A FRAME THE OLD RULE WOULD HAVE ARMED (a yield or a dent before it: armB) AND THE NEW ONE DOES NOT
+  // (armG) RUNS THE FLAT LOOP GUARDED - each substep's members are judged against their own caps (FY / FC, the predicate of
+  // beamYield, the gear waiting in the grace) before its forces are published; one past its cap and nothing is published: the
+  // frame turns careful from that substep (the scalar loop, armed), as the old rule had it. Every other thing the old rule's
+  // arming did on such a frame is done on armB: the supports' limiters, the post-break pass's switch, the cuts measured every
+  // substep, the occupants recorded - so a quiet frame is the old rule's to the bit, and only the members' loop is cheap.
+  // params.armGuard false = W unguarded (a gate's control)
+  const ARM_GUARD = !(P_.armGuard === false), ARM_LEAN = ARM_GUARD && !(P_.armLean === false);
+  let armB = false, armG = false;
+  const ARM_FRAC = typeof P_.armFrac === 'number' ? P_.armFrac : 0.5;   // (params.armFrac: a gate's mutant only)
   // SPAWN-GRACE (26 Dec, the live standing yields: GATE STANDYIELD, the user's demo - "landings are the most likely to
   // deform something", the DC-3's tail wheel sunk): A PARKED SPAWN IS NOT A LANDING. reset() stands the airframe on its
   // DRAWN, undeflected gear (the wheels' contact radii carry their static share, G661; the legs, the bungees and the
@@ -19854,6 +20060,14 @@ function makeSim(def, world) {
   // the probe, a trunk, an obstacle, a scrape, the water, sim.impulse, the throttle, the centre of mass moving - end it
   // as before. graceG: this frame the grace holds the gear (armFrame's load pass skips it, beamYield is not called on it)
   let graceG = false;
+  // WS-681 part 2 (Perf Lead 27 Dec; A0, the user asking twice why it is needed; Deform reviews): AN AIRFRAME ALREADY DAMAGED NO
+  // LONGER ARMS EVERY FRAME. A yield or a dent armed every frame after it for the rest of the flight (DMG.yields || DMG.dents), and a
+  // wreck resting on its belly armed by its scrape every frame: the 4-hour log's step went ~10 -> ~25 ms on the ground after every
+  // damaging landing, and the flat members' loop never ran again (worker ws681-1: armed 100 % after every impact). A bent or set
+  // member's own caps are already lowered (kinkCaps: FY / FC at its bend's M_p / dk, its hardened fyM), so the load pass below arms
+  // the frame by them as for a whole member; a scrape arms while the node SLIDES (over SCR_SLIDE) or CLOSES on the ground (over
+  // SCR_CLOSE), not while a wreck rests or creeps. params.armOld true = the old rule (a gate's control)
+  const ARM_OLD = P_.armOld === true, SCR_SLIDE = 0.5, SCR_CLOSE = 0.1;
   // THE WATER (G1470 x GEAR-WATER 2, A0): the water reaches the frame as the ground does - forces on the nodes (the floats'
   // panels; the wet body's slam, buoyancy and drag where 32_hydro.js has wetBuild) - so the beams yield and break on
   // the same path. Its push counts in the impact's g (the sum of f across the hydro pass: O(n) a substep, on a frame
@@ -19873,7 +20087,7 @@ function makeSim(def, world) {
   function armFrame() {
     armed = false; graceG = false;
     if (!DMG_ON) return;
-    const armX = PEAK || _prN || _obstRecs.length || scrape || waterDynamic();   // from outside: ends the grace
+    const armO = PEAK || _prN || _obNear || waterDynamic(), armX = armO || scrape;   // WS-768: _obNear, an obstacle IN REACH (obstFrame), not any in the list; from outside: ends the grace (armO: not the scrape)
     if (spawnGrace > 0) {                        // SPAWN-GRACE: settling onto the drawn gear - the gear's load alone arms nothing
       // (the plane MOVING is its centre of mass: the drop rings single nodes past 1.5 m/s - the DC-3's wing node 1.51 at
       // frame 7, the Carbon Cub's tail wheel 1.55, the Cessna STOL's fin 1.73 - the very fall the grace is for; settled is
@@ -19887,7 +20101,14 @@ function makeSim(def, world) {
         if (ctl.thr > 0.05 || vc2 > 2.25 || (spawnGraceF >= 6 && v2 < 0.0025)) spawnGrace = 0; else { spawnGrace--; graceG = true; }
       }
     }
-    if (armX || DMG.yields || DMG.dents || clArm) { armed = true; scrape = false; DMG.armedN++; return; }
+    if (ARM_OLD && (DMG.yields || DMG.dents)) { armed = true; scrape = false; DMG.armedN++; return; }
+    // WS-681 LEAN (the probe, 28 Dec: a wreck lying still was armed by a STRAIGHT member resting at 0.51-0.73 of its cap - the DC-3's
+    // WR-WB, the Cub's WR-S1TR, the C172's axle - and a rolling one by its scrape): once the airframe has yielded the GUARD judges
+    // every member on every substep and the old rule's other arming runs on armB, so arming is the cost's alone, never the
+    // result's - only what comes from outside (an obstacle, a probe, the water, the certificate's peaks) arms it; the scrape,
+    // the cuts and the members' load are the guard's. params.armLean false = the guard with W's arming (a gate's control)
+    if (ARM_LEAN && (DMG.yields > 0 || DMG.dents > 0)) { scrape = false; if (armO) { armed = true; DMG.armedN++; } return; }
+    if (armX || clArm) { armed = true; scrape = false; DMG.armedN++; return; }   // (WS-681: a yield or a dent arms every frame only under params.armOld)
     for (let bi = 0; bi < nb; bi++) {
       if (graceG && gearB[bi]) continue;         // GEAR-ONLY: the gear waits for the settling
       const b = beams[bi], a3 = b.a * 3, b3 = b.b * 3;
@@ -20263,8 +20484,35 @@ function makeSim(def, world) {
   // the obstacles this frame can touch (G433): the registry's bins round the CG, kept to the shapes
   // whose reach covers the aeroplane's own (a node is never 15 m from the CG) - read once a FRAME,
   // not a substep, and only when low enough for the tallest of them
-  function obstFrame() {
-    _obstRecs.length = 0;
+  // WS-768 FRAME-BOX: the nodes' box this frame, grown by what the fastest node moves in two frames and 1 m (G1330's law,
+  // TREE-HITBOX) - worked once a frame on first use, shared by the obstacles' reach (obstFrame) and the trunks (trunkFrame)
+  const _fb = new Float64Array(6), _fbRaw = new Float64Array(6);   // x0 x1 y0 y1 z0 z1, padded and (the mutant's) unpadded
+  let _fbOk = false, _fbMg = 0, _fbV = 0;   // _fbV: the fastest node's speed (propTrunk's travel)
+  function frameBox(dtFrame) {
+    if (_fbOk) return _fb;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity, v2 = 0;
+    for (let i = 0; i < n; i++) {
+      const x = p[i*3], y = p[i*3+1], z = p[i*3+2];
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z;
+      const s2 = v[i*3]*v[i*3] + v[i*3+1]*v[i*3+1] + v[i*3+2]*v[i*3+2]; if (s2 > v2) v2 = s2;
+    }
+    const mg = 1 + 2 * Math.sqrt(v2) * dtFrame;
+    _fb[0] = x0 - mg; _fb[1] = x1 + mg; _fb[2] = y0 - mg; _fb[3] = y1 + mg; _fb[4] = z0 - mg; _fb[5] = z1 + mg;
+    _fbRaw[0] = x0; _fbRaw[1] = x1; _fbRaw[2] = y0; _fbRaw[3] = y1; _fbRaw[4] = z0; _fbRaw[5] = z1;
+    _fbMg = mg; _fbV = Math.sqrt(v2); _fbOk = true;
+    return _fb;
+  }
+  // WS-768 OBST-NEAR: an obstacle ARMS the frame only when it is IN REACH - its footprint (the grid's rectangle or its pieces'
+  // boxes, turned by its yaw: where 29_obstacles penetration can push at all) meets the frame box in plan, and its top
+  // (y0 + top, penetration's own cull) is not under the box's floor. (Its xr circle would arm a C172 with a car 8 m abeam:
+  // the car's 2.4 m circle against its 0.9 m half-width.) The list (the 15 m round the CG) is kept as it was, for the contact, the nose and their bits; only
+  // armFrame's armO reads _obNear. A frame with nothing in reach has no obstacle contact by construction; before, any record
+  // in the list armed every frame (a car 8 m abeam a standing C172: +3 ms a step, the same bits - Engines' standobst-1).
+  // params.obstArmOld true = the old rule (any record arms); params.obstArmMg0 true = the mutant (no margin, no travel)
+  const OBN_OLD = P_.obstArmOld === true, OBN_MG0 = P_.obstArmMg0 === true;
+  let _obNear = false, _obNearN = 0;
+  function obstFrame(dtFrame) {
+    _obstRecs.length = 0; _obNear = false; _obNearN = 0;
     if (!world || !world.obstacles || !world.obstacles.count || p[1] >= world.obstacles.maxTop + 3) return;
     const OB = world.obstacles, near = OB.near(p[0], p[2], _obstScratch);
     for (const id of near) {
@@ -20274,6 +20522,44 @@ function makeSim(def, world) {
       if (p[1] > r.y0 + r.shape.top + 15) continue;
       _obstRecs.push(r);
     }
+    if (!_obstRecs.length) return;
+    if (OBN_OLD) { _obNear = true; _obNearN = _obstRecs.length; return; }
+    let B = frameBox(dtFrame);
+    if (OBN_MG0) B = _fbRaw;
+    for (const r of _obstRecs) {
+      if (B[2] > r.y0 + r.shape.top) continue;
+      if (obMeets(r, B)) _obNearN++;
+    }
+    _obNear = _obNearN > 0;
+  }
+  // can any node in the box B (x0 x1 y0 y1 z0 z1) be pushed by record r this frame? Asked as penetration asks it, a little wider:
+  // the xr circle first (its cull), then the box turned into the shape's own frame (lx = dx c - dz s, lz = dx s + dz c: its four
+  // corners' extent, never narrower than the box) and its heights over the foot - and a grid shape answers from its OCCUPIED
+  // cells, a column whose lo..hi meets those heights (a hangar is hollow: a plane standing inside it is in reach of its walls
+  // only), a pieces shape from each piece's own box
+  function obMeets(r, B) {
+    const S = r.shape;
+    const qx = r.x < B[0] ? B[0] : r.x > B[1] ? B[1] : r.x, qz = r.z < B[4] ? B[4] : r.z > B[5] ? B[5] : r.z;
+    if ((r.x - qx) * (r.x - qx) + (r.z - qz) * (r.z - qz) > S.xr * S.xr) return false;
+    const c = r.c, s = r.s, ya = B[2] - r.y0, yb = B[3] - r.y0;
+    let lx0 = Infinity, lx1 = -Infinity, lz0 = Infinity, lz1 = -Infinity;
+    for (let k = 0; k < 4; k++) {
+      const dx = (k & 1 ? B[1] : B[0]) - r.x, dz = (k & 2 ? B[5] : B[4]) - r.z;
+      const ux = dx * c - dz * s, uz = dx * s + dz * c;
+      if (ux < lx0) lx0 = ux; if (ux > lx1) lx1 = ux; if (uz < lz0) lz0 = uz; if (uz > lz1) lz1 = uz;
+    }
+    if (S.pieces) {
+      for (const pc of S.pieces) { const b = pc.bb; if (b[3] < lx0 || b[0] > lx1 || b[5] < lz0 || b[2] > lz1 || b[4] < ya || b[1] > yb) continue; return true; }
+      return false;
+    }
+    const i0 = Math.max(0, Math.floor((lx0 - S.ox) / S.cell)), i1 = Math.min(S.nx - 1, Math.floor((lx1 - S.ox) / S.cell));
+    const j0 = Math.max(0, Math.floor((lz0 - S.oz) / S.cell)), j1 = Math.min(S.nz - 1, Math.floor((lz1 - S.oz) / S.cell));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const k = j * S.nx + i;
+      if (S.hi[k] < S.lo[k] || S.hi[k] < ya || S.lo[k] > yb) continue;
+      return true;
+    }
+    return false;
   }
   // THE TRUNKS THIS FRAME CAN TOUCH (G1330, TREE-HITBOX): world.treeHits' trunks whose circle comes within the
   // aeroplane's box (its nodes' extent + what it moves in a frame + 1 m) and whose foot..top spans its nodes' heights,
@@ -20285,14 +20571,8 @@ function makeSim(def, world) {
     _tkN = 0; _prN = 0;
     const TH = world && world.treeHits, TL = TH && TH.list;
     if (!TL || !TL.length) return;
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity, v2 = 0;
-    for (let i = 0; i < n; i++) {
-      const x = p[i*3], y = p[i*3+1], z = p[i*3+2];
-      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z;
-      const s2 = v[i*3]*v[i*3] + v[i*3+1]*v[i*3+1] + v[i*3+2]*v[i*3+2]; if (s2 > v2) v2 = s2;
-    }
-    const mg = 1 + 2 * Math.sqrt(v2) * dtFrame;
-    x0 -= mg; x1 += mg; y0 -= mg; y1 += mg; z0 -= mg; z1 += mg;
+    const FB = frameBox(dtFrame);   // WS-768: the box obstFrame shares (the same numbers this loop worked out itself)
+    const x0 = FB[0], x1 = FB[1], y0 = FB[2], y1 = FB[3], z0 = FB[4], z1 = FB[5], mg = _fbMg;
     for (let s = 0; s < TL.length && _tkN < TK_CAP; s++) {
       const S = TL[s];
       if (y0 > S.top || x1 < S.x0 || x0 > S.x1 || z1 < S.z0 || z0 > S.z1) continue;
@@ -20321,7 +20601,7 @@ function makeSim(def, world) {
         _pr[_prN * 2] = bi; _pr[_prN * 2 + 1] = k; _prN++;
       }
     }
-    if (_tkN && DMG_ON) propTrunk(Math.sqrt(v2) * dtFrame);
+    if (_tkN && DMG_ON) propTrunk(_fbV * dtFrame);   // (WS-768: the speed frameBox worked out, as this loop's own v2 was)
   }
   // G1470: A PROP STRIKE - a trunk in an engine's disc stops it (graded by DMG-DRIVE, driveStrike). G2035 (DMG-DRIVE2):
   // THE DISC IS WHERE THE BLADES ARE. The disc (diameter PR.D) stands at the engine's thrust nodes (the flange) across the
@@ -20485,7 +20765,28 @@ function makeSim(def, world) {
   let hbLive = false, hbH = 0, hbX0 = 0, hbX1 = 0, hbZ0 = 0, hbZ1 = 0;
   // (GROUND-CEIL: the skip starts GC_MARGIN over the ceiling - the ground pass's 3 cm touch; params.gcMargin is GATE GROUNDCEIL's mutant only)
   const GC_MARGIN = typeof P_.gcMargin === 'number' ? P_.gcMargin : 0.03;
-  out.gndSampled = 0; out.gndSkipped = 0;
+  // CEIL-GRID (WS-791, * Engines · heat 28 Dec; A0's go): ONE ceiling over the whole box stood 2.3 m over the ground under a C172
+  // standing on w17's slope and several metres over a floatplane on the sea (the mesh's coarse cells under the water take in the
+  // shore), so 84-117 of its 117 nodes read the ground every substep (stand-2b). When the box's ceiling leaves more nodes under
+  // it than a gear (CG_MIN), the box is cut into cells of about CG_CELL metres (at most CG_KMAX a side) and each cell takes its
+  // own ceiling (the same groundMaxRect, over the cell grown by CG_EPS: the floor's rounding at a cell edge), never above the
+  // box's. A node in the box skips over the ceiling of the cell it stands in NOW (looked up every substep from its position), a
+  // true bound there as the box's was - the same `pen <= 0 -> continue`, the bits of FLYDIY_EXACT_GROUND=1; a node outside the
+  // box samples as before. In flight and on a plain strip (the gear alone under the box's ceiling) nothing is cut: one ceiling,
+  // as before. FLYDIY_CEILGRID=0 is the off switch (GATE GROUNDCEIL's A/B); params.cgCellMut lowers every cell 1 cm (its mutant)
+  const CG_ON = !(typeof process !== 'undefined' && process.env && process.env.FLYDIY_CEILGRID === '0');
+  const CG_MIN = 8, CG_CELL = 2, CG_KMAX = 8, CG_EPS = 1e-3, CG_MUT = typeof P_.cgCellMut === 'number' ? P_.cgCellMut : 0;
+  const hbG = new Float64Array(CG_KMAX * CG_KMAX);
+  let hbGrid = false, hbKx = 1, hbKz = 1, hbCw = 0, hbCd = 0;
+  // the ceiling of the cell (x, z) stands in - (x, z) inside the box (the caller's test); the floor's rounding at a cell edge lands
+  // within 1e-12 m of it, which the cell's CG_EPS covers
+  function hbCell(x, z) {
+    let k = Math.floor((x - hbX0) / hbCw), j = Math.floor((z - hbZ0) / hbCd);
+    if (k < 0) k = 0; else if (k >= hbKx) k = hbKx - 1;
+    if (j < 0) j = 0; else if (j >= hbKz) j = hbKz - 1;
+    return hbG[j * hbKx + k];
+  }
+  out.gndSampled = 0; out.gndSkipped = 0; out.gcCells = 0;
   function setGroundCone(on) { coneOn = !!on; }
   // THE FLOATS (H1, G382): a build on floats carries parts.floats — two
   // rigid node bodies — and the hydro law (32_hydro.js) runs on the hull
@@ -23064,7 +23365,7 @@ function makeSim(def, world) {
   // its first term's zero carry dropped (0 + q, then (q - 0) - q, are exact), so every bit is the old loop's; a number that is not
   // finite goes to hyp3 itself. The strain is the frame's last substep's, as it always read between frames.
   const bmA = new Int32Array(nb), bmB = new Int32Array(nb), bmT = new Uint8Array(nb), bmN = new Float64Array(nb * 3), bmS = new Float64Array(nb);
-  let bmFlat = false, subOut = true;   // (subOut: this substep writes the readouts nothing in a substep reads - false on a plain frame's but the last)
+  let subOut = true;   // (bmFlat: with the damage record, WS-681; subOut: this substep writes the readouts nothing in a substep reads - false on a plain frame's but the last)
   function beamFlatten() {
     for (let i = 0, j = 0; i < nb; i++, j += 3) { const b = beams[i]; bmA[i] = b.a * 3; bmB[i] = b.b * 3; bmT[i] = b.tens ? 1 : 0; bmN[j] = b.L0; bmN[j+1] = b.k; bmN[j+2] = b.c; }
     // BEAM-SIMD: the same numbers in the module's memory (a node's place in bytes); an odd count gets a partner of no stiffness
@@ -23077,16 +23378,28 @@ function makeSim(def, world) {
       for (let k = 0; k < 6; k++) W.P[N3B + k] = W.V[N3B + k] = W.F[N3B + k] = 0; W.P[N3B + 3] = 1; }
   }
   const N3B = n * 3, BEAM_SIMD_ON = !(P_.beamSimd === false);   // (params.beamSimd false: the plain loop, a gate's control)
-  let bmW = null, bmWF = null;
+  let bmW = null, bmWF = null; const bmG = new Float64Array(n * 3);   // (bmG: the guard's copy of f, the plain loop's)
+  function guardFail() { bmFlat = false; armG = false; armed = true; DMG.armedN++; DMG.guardN++; return false; }   // WS-681 GUARD: careful from this substep
+  function guardOk(S) {
+    for (let i = 0, j = 0; i < nb; i++, j += 3) {
+      if (graceG && gearB[i]) continue;
+      const Fs = bmN[j+1] * (S[i] - bmN[j]);
+      if (Fs < 0 && bmT[i] === 1) continue;   // a slack wire: beamYield takes nothing from it (its first return), so nor does the guard (the Cub's tail wires, 28 Dec)
+      if (Fs > FY[i] || -Fs > FC[i]) return false;
+    }
+    return true;
+  }
   function beamPassFlat() {
     if (bmW !== null) {
       bmW.P.set(p); bmW.V.set(v); bmW.F.set(f);
       if (bmW.run(nb) === 1) {
+        if (armG && !guardOk(bmW.S)) return guardFail();   // (nothing published: f is the substep's own)
         f.set(bmWF);   // (PHYS-FAST: the forces back in one block copy - the same numbers - not a loop of N3B)
         if (subOut) { const S = bmW.S; for (let i = 0; i < nb; i++) bmS[i] = S[i]; }
-        return;
+        return true;
       }
     }
+    if (armG) bmG.set(f);
     for (let i = 0, j = 0; i < nb; i++, j += 3) {
       const a = bmA[i], b = bmB[i];
       let dx = p[b] - p[a], dy = p[b+1] - p[a+1], dz = p[b+2] - p[a+2];
@@ -23106,6 +23419,8 @@ function makeSim(def, world) {
       f[a] += fx; f[a+1] += fy; f[a+2] += fz;
       f[b] -= fx; f[b+1] -= fy; f[b+2] -= fz;
     }
+    if (armG && !guardOk(bmS)) { f.set(bmG); return guardFail(); }   // (the plain loop's lengths: bmS, every substep)
+    return true;
   }
   function beamStrains() { for (let i = 0; i < nb; i++) { const b = beams[i]; b.strain = (bmS[i] - b.L0) / b.L0 * b.sK; } }
   // AEROSTEP (the user, 22 Dec, on the EliteBook's physics: "sounds tempting. The only thing I wanna avoid is a significantly
@@ -23158,7 +23473,7 @@ function makeSim(def, world) {
     // G1470: debris (every member broken) keeps its weight and nothing of the air's
     if (DMG.orphans.length) for (const i of DMG.orphans) { f[i*3] = 0; f[i*3+1] = G*m[i]; f[i*3+2] = 0; }
     if (out.trq) out.trqAero = trqOf();
-    if (bmFlat) beamPassFlat(); else
+    if (!(bmFlat && beamPassFlat()))
     for (let bi = 0; bi < nb; bi++) {
       const b = beams[bi];
       const a3=b.a*3, b3=b.b*3;
@@ -23180,7 +23495,7 @@ function makeSim(def, world) {
     if (postLive) {                                  // G1898.4: one compare a substep for both (none: nothing to do)
       if (nFlr) { floorPass(); if (tetherTorn) { tetherTorn = 0; if (TTQ.length) tetherGroups(); compEvent(); } }   // G1813: the kinked members' floors (G4103: a tether torn - the pieces again)
       if (nTieL) tiePass();                          // G2040 (DMG-FABRIC): the covering's ties
-      if (nSup && (armed || DMG.breaks)) suppPass(); // G1822: the SUPPORT limiters
+      if (nSup && (armB || DMG.breaks)) suppPass(); // G1822: the SUPPORT limiters (WS-681 GUARD: on the old rule's frames)
     }
     // ground: wheels roll, everything else scrapes. Terrain-aware.
     const gH = world ? world.terrainH : null;
@@ -23198,7 +23513,7 @@ function makeSim(def, world) {
         const c = p[i3+1] - rC[i] - gcy[i] - GROUND_CONE_EPS;
         if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue; }
         gy = gH(p[i3], p[i3+2]); gcx[i] = p[i3]; gcz[i] = p[i3+2]; gcy[i] = gy; out.gndSampled++;
-      } else if (hbLive && (SKI === null || SKI.of[i] < 0) && (!envLive || ENVK[i] < 0 || ENVL[ENVK[i]] === 0) && p[i3+1] - rC[i] > hbH && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1) {
+      } else if (hbLive && (SKI === null || SKI.of[i] < 0) && (!envLive || ENVK[i] < 0 || ENVL[ENVK[i]] === 0) && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1 && p[i3+1] - rC[i] > (hbGrid ? hbCell(p[i3], p[i3+2]) : hbH)) {
         out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue;
       } else { gy = gH ? gH(p[i3], p[i3+2]) : 0; if (hbLive) out.gndSampled++; }
       if (envLive && (kE = ENVK[i]) >= 0 && ENVL[kE]) {   // ROUGH GROUND: the tandem cam off the frame's profile
@@ -23372,10 +23687,10 @@ function makeSim(def, world) {
           f[i3] -= kf * vx; f[i3+1] -= kf * vy; f[i3+2] -= kf * vz;
         }
       } else {
-        scrape = true;                               // G1470: something other than a wheel on the ground (arms the yield)
-        let vx=v[i3], vz=v[i3+2], vy = 0;
-        if (!flat) { const vn = vx * snx + v[i3+1] * sny + vz * snz; vx -= vn * snx; vy = v[i3+1] - vn * sny; vz -= vn * snz; }   // TOW-LAUNCH: the slide in the tangent plane
+        let vx=v[i3], vz=v[i3+2], vy = 0, vc = v[i3+1];
+        if (!flat) { const vn = vx * snx + v[i3+1] * sny + vz * snz; vc = vn; vx -= vn * snx; vy = v[i3+1] - vn * sny; vz -= vn * snz; }   // TOW-LAUNCH: the slide in the tangent plane
         const sp = flat ? hyp2(vx, vz) : Math.sqrt(vx * vx + vy * vy + vz * vz);
+        if (ARM_OLD || sp > SCR_SLIDE || vc < -SCR_CLOSE) scrape = true;   // G1470: something other than a wheel on the ground arms the yield (WS-681: while it slides or closes)
         if (sp > 1e-6) {
           const kf = Math.min(0.8 * Fn / sp, m[i]/dt);
           f[i3] -= kf*vx; f[i3+2] -= kf*vz;
@@ -23573,25 +23888,50 @@ function makeSim(def, world) {
       //  cams read the profile up to 0.7 m round the axle, past the box's margin)
       if (Number.isFinite(H)) { hbH = H + GC_MARGIN + 1e-6; hbLive = true; }
     }
-    obstFrame();
+    // CEIL-GRID (above): the box cut into cells only where its one ceiling leaves more than a gear under it
+    hbGrid = false;
+    if (hbLive && CG_ON) {
+      let under = 0;
+      for (let i = 0; i < n; i++) if (!(p[i*3+1] - rC[i] > hbH)) under++;
+      if (under > CG_MIN) {
+        const w = hbX1 - hbX0, d = hbZ1 - hbZ0;
+        hbKx = Math.min(CG_KMAX, Math.max(1, Math.ceil(w / CG_CELL))); hbKz = Math.min(CG_KMAX, Math.max(1, Math.ceil(d / CG_CELL)));
+        if (hbKx * hbKz > 1) {
+          hbCw = w / hbKx; hbCd = d / hbKz;
+          for (let j = 0; j < hbKz; j++) for (let k = 0; k < hbKx; k++) {
+            const ax = hbX0 + k * hbCw, bx = k === hbKx - 1 ? hbX1 : hbX0 + (k + 1) * hbCw;
+            const az = hbZ0 + j * hbCd, bz = j === hbKz - 1 ? hbZ1 : hbZ0 + (j + 1) * hbCd;
+            const Hc = GM(ax - CG_EPS, az - CG_EPS, bx + CG_EPS, bz + CG_EPS), hc = Hc + GC_MARGIN + 1e-6 - CG_MUT;
+            hbG[j * hbKx + k] = Number.isFinite(Hc) && hc < hbH ? hc : hbH;
+          }
+          hbGrid = true;
+        }
+      }
+    }
+    out.gcCells = hbGrid ? hbKx * hbKz : 0;          // (CEIL-GRID: the frame's cells, 0 = the box's one ceiling - GATE GROUNDCEIL 10's reading)
+    _fbOk = false; obstFrame(dtFrame);              // WS-768: the frame box is worked out afresh, on first use
+    out.obstNear = _obNearN;                        // (WS-768: the obstacles in reach this frame, armFrame's _obNear; GATE OBSTARM counts it)
     trunkFrame(dtFrame);
+    out.obstN = _obstRecs.length; out.tkPairs = _prN;   // (STAND-PROBE, WS-768: the frame's obstacles in reach and trunk pairs - either arms the damage layer; read by sim_host's probe)
     if (NOSE) noseFrame(dtFrame);                   // G2013 (DMG-NOSE)
     wetArmFrame(dtFrame);                           // G1384: the water's pass only on a frame that can reach it
     propWater();                                    // G2105: the disc in the water stops its engine
     armFrame();
-    const occRec = OCC !== null && genOccArm(OCC, OCS, armed);   // G2373 (DMG-OCCUPANT): an armed frame's substeps are recorded
-    postLive = (nPost > 0 || (nSup > 0 && (armed || DMG.breaks > 0))) ? 1 : 0;   // G1898.4 (G2040: nPost - the floors and the live cover ties)
+    armB = armed || (ARM_GUARD && DMG_ON && (DMG.yields > 0 || DMG.dents > 0)); armG = false;   // WS-681 GUARD: the old rule's arming
+    const occRec = OCC !== null && genOccArm(OCC, OCS, armB);   // G2373 (DMG-OCCUPANT): an armed frame's substeps are recorded
+    postLive = (nPost > 0 || (nSup > 0 && (armB || DMG.breaks > 0))) ? 1 : 0;   // G1898.4 (G2040: nPost - the floors and the live cover ties)
     // G1840 (DMG-D3): the clusters' cuts are measured on every substep of an armed frame, and on the last of any other:
     // the members across them read from the substep's own starting state (the beam loop's), the cuts judged once its
     // projection has run, the parts that came off re-formed rigid - all out here, so substep() is the base's
     // G1898.10: no cut (always so with the layer off) - master's own loop, no per-substep flag
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
-    if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
+    if (BEAM_FLAT && !armed && (FLAT_POST || !postLive) && subHook === null && (!occRec || armB) && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT (WS-681 GUARD: the occupants' record reads p and v only)
+    if (!armed && armB) { if (bmFlat) armG = true; else { armed = true; DMG.armedN++; } }   // WS-681 GUARD: no flat loop to guard - armed, as the old rule
     aeroPh = 0; subLeft = 1;   // AEROSTEP: every frame's first substep works the air out
     kF = (AERO_K === 1 || gTouch || !(out.V >= AERO_VLOW) || (HY && HY.wet > 0)) ? 1 : AERO_K; gTouch = false;   // AEROSTEP-GROUND
     if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; subLeft = sub - s; substep(dt); simT += dt; burn(dt); }
     else for (let s = 0; s < sub; s++) {
-      clMs = nCut0 > 0 && (armed || s === sub - 1);
+      clMs = nCut0 > 0 && (armB || s === sub - 1);
       subOut = !bmFlat || s === sub - 1; subLeft = sub - s;
       if (clMs) cutX();
       substep(dt);
@@ -23785,7 +24125,8 @@ function makeSim(def, world) {
       H: HY ? { tick: HY.tick, wet: HY.wet, fh: HY.fh.slice(), fl: HY.floats.map(fx => [fx.h, fx.wet, fx.wrDown]) } : null,
       S: [subN, clusterFresh, simT, gF, cIx, cIy, cIz, armed, scrape, noseGnd, aicHash, aicFresh, atmOver, hProbe, gRef,
           vPrev && vPrev.slice(), hdgPrev, totalM, coneOn, coneLive, coneS2, hbLive, hbH, hbX0, hbX1, hbZ0, hbZ1, wetArm,
-          _tkN, _prN, _tkHits, postLive, clMs, clArm, clDirty, _w0x, _w0y, _w0z],
+          _tkN, _prN, _tkHits, postLive, clMs, clArm, clDirty, _w0x, _w0y, _w0z, hbGrid, hbKx, hbKz, hbCw, hbCd],
+      G: hbGrid ? hbG.slice(0, hbKx * hbKz) : null,   // CEIL-GRID: the frame's cells
       // G2400: the load aboard rides the snapshot (its masses are in `m` above; the list says what they are on top of)
       X: FRX ? FRX.slice() : null, L: FRL ? FRL.map(a => a.slice()) : null,
       // WATER TANKS: what has left each node, and the tanks' state (the masses themselves are in `m` above)
@@ -23814,7 +24155,9 @@ function makeSim(def, world) {
     }
     [subN, clusterFresh, simT, gF, cIx, cIy, cIz, armed, scrape, noseGnd, aicHash, aicFresh, atmOver, hProbe, gRef,
      vPrev, hdgPrev, totalM, coneOn, coneLive, coneS2, hbLive, hbH, hbX0, hbX1, hbZ0, hbZ1, wetArm,
-     _tkN, _prN, _tkHits, postLive, clMs, clArm, clDirty, _w0x, _w0y, _w0z] = Sn.S;
+     _tkN, _prN, _tkHits, postLive, clMs, clArm, clDirty, _w0x, _w0y, _w0z, hbGrid, hbKx, hbKz, hbCw, hbCd] = Sn.S;
+    if (hbGrid === undefined) { hbGrid = false; hbKx = 1; hbKz = 1; hbCw = 0; hbCd = 0; }   // (a snapshot from before CEIL-GRID)
+    if (hbGrid && Sn.G) hbG.set(Sn.G); else hbGrid = false;
     if (vPrev) vPrev = vPrev.slice();
     if (OCC) { genOccReset(OCS); DMG.occ = null; }   // G2373: a snapshot is a whole aeroplane - no record carried over
     return true;
@@ -31916,7 +32259,20 @@ function makePilot(sim, def, world, opts) {
     // G2125 PILOT-PROFILE: THE RUNWAY MODEL SEES WHAT STANDS THERE - the cone's canopy is the rough perception's
     // (44_vprofile.js obstAbove: the woodland, the island's canopy map outside the cleared fans, the houses and props, the
     // trunks the viewer drew), not the woodland's seeds alone; read once per aerodrome, like the model
-    const pw = (typeof VPROFILE === 'object') ? Object.create(world, { canopyH: { value: (x, z, r) => VPROFILE.obstAbove(world, x, z, r) } }) : world;
+    // WS-811 RWY-SOURCE (A0 28 Dec, the Plateau C172: on Gamer the 3080 left w15 EAST, 570 m of taxi and a crash; on Retro the 1060
+    // left it WEST and flew the circuit - "the choice of a runway must never depend on the graphics setting"): THE MODEL READS THE
+    // WORLD'S OWN RECORD ONLY. world.treeHits are the trunks the VIEWER draws (the forest fill at the preset's density, the cover's
+    // rocks: TREE_HITS, cover_ring) and the viewer's premises / life stream their houses, masts and cars into world.obstacles as
+    // they load - both follow the graphics preset and the moment the model is first read (it is read once and kept). Left out here:
+    // the woodland's record (canopyH), the island, the terrain and the core's own buildings (tag 'settle', the same in the node and
+    // the page) are what it weighs; the canopy those trunks stand in is the record's (A0: the record's tops cover the drawn ones -
+    // shown per strip). FLYDIY_RWYSRC=old reads the live world as before (GATE RWYSRC's mutant)
+    const rwyOld = (typeof process !== 'undefined' && process.env && process.env.FLYDIY_RWYSRC === 'old') || (typeof globalThis !== 'undefined' && globalThis.FLYDIY_RWYSRC === 'old');
+    const O_ = world.obstacles;
+    const oS = !O_ ? O_ : { get count() { return O_.count; }, get maxTop() { return O_.maxTop; }, near: (x, z, out) => O_.near(x, z, out),
+                            get: id => { const R = O_.get(id); return R && R.tag === 'settle' ? R : null; } };
+    const sv = rwyOld ? world : Object.create(world, { treeHits: { value: null }, obstacles: { value: oS } });
+    const pw = (typeof VPROFILE === 'object') ? Object.create(sv, { canopyH: { value: (x, z, r) => VPROFILE.obstAbove(sv, x, z, r) } }) : sv;
     if (!(k in siteModels)) { try { siteModels[k] = siteRunwayModel(a, pw); } catch (e) { siteModels[k] = null; } }
     return siteModels[k];
   };
