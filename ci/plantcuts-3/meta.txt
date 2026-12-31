@@ -1,0 +1,5 @@
+job plantcuts-3 (* A0 REDS): claude/ready/plantcuts-3 = 8117fb1d9ab0715887e73d64833bf4bcb64fed28 (parent plantcuts-2 093bc4223a; e7faf15733 an ancestor required); changes src/viewer/cover_ring.js, tools/_cover_check.js, tools/_greengrass_check.js
+A: node --check src/viewer/cover_ring.js, tools/_cover_check.js, tools/_greengrass_check.js (one per call, stop at the first error), build (never committed), the 3 h copy (sed, cmp), then 12 gates each alone, --no-build --jobs=1 --verbose, NODE_OPTIONS=--max-old-space-size=13000
+M1-M4: each in its own worktree copy at 8117fb1d9ab0715887e73d64833bf4bcb64fed28 (git worktree, detached), the edit, build, the 3 h copy, the named gate alone with the same flags (M1-M3 COVER, M4 GREENGRASS); nothing committed. M2 and M4 say replace EVERY occurrence: every one is replaced, comments included, and counted
+WORKER-4, nproc 4, 16087 MiB, nothing else running; start 2026-12-31T07:14:21Z
+peak RSS from rsswall.py: the summed RSS of the whole process tree polled every 0.5 s, and the largest single process; wall = rsswall.py's own clock
