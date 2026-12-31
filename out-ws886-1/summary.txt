@@ -13,3 +13,4 @@ ROUNDTRIP | exit 0 | wall 1133.4 s | peak RSS 8705784 kB | GATE ROUNDTRIP: PASS;
 BOOTLIFT | exit 0 | wall 1661.7 s | peak RSS 8524040 kB | GATE BOOTLIFT: PASS;
 CLOUD | exit 0 | wall 1068.4 s | peak RSS 5501704 kB | GATE CLOUD: PASS;
 RWYLIGHTS | exit 0 | wall 7.7 s | peak RSS 725388 kB | GATE RWYLIGHTS: PASS;
+TREEWALK | exit 0 | wall 367.6 s | peak RSS 5743252 kB | GATE TREEWALK: PASS;
