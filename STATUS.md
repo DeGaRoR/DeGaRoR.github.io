@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T10:28:31Z)
+# WORKER-3 status (2026-12-31T11:45:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3116,6 +3116,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     GATE FLOATSCLASSIC-WATER: FAIL
       FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
   Both are the SAME reds as c30f-W3 on cand-4 (DMGDAMP 4: Jodel roll/pitch/yaw + Cessna floats yaw; FLOATSCLASSIC-WATER 12/13 the DC-3 on EDO) - known, not new to b6-trial-1. NB run.sh's own FAIL-row grep misses DMGDAMP's rows (they start in column 0: 'FAIL Jodel ...'), so summary.txt shows only its GATE line; the rows are in line3.log. NB2 the halfway push landed at 10:28:02 when lines 5-7 had already finished (lines 5-7 took 14 s together: quick checks), so it holds the whole run. Queue EMPTY; W3 free.
+[11:45Z] * A0 REDS: plantcuts-7 STARTED 11:44Z ALONE. claude/ready/plantcuts-7 = f7fb9fa52de026e99388617bbea73168b15491e0 (parent 57521a2908); e7faf15733 IS an ancestor. node --check src/viewer/cover_ring.js exit 0; node --check tools/_greengrass_check.js exit 0; build exit 0 (never committed). Pre-check of the mutant counts on the committed file: M1 1, M5 2, M6 2, M7 1, M8 1, M9 1, M10 1 = all as given. A: COMMITHYGIENE, COVER, GREENGRASS running alone, then M1, M5-M10 (each: the live src/viewer/cover_ring.js mutated with a backup copy kept, rebuilt, gate(s) alone, restored, source diff checked empty). Out: claude/ci-results-plantcuts-7.
 
 ## Running now
 none
