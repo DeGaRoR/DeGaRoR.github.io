@@ -1,0 +1,459 @@
+[run_gates] 0/12 jobs done · running ANGLEDLEG 30 s, INPUT 30 s
+[run_gates] 0/12 jobs done · running ANGLEDLEG 60 s, INPUT 60 s
+[run_gates] 1/12 jobs done · running INPUT 90 s, ENGHEADS 11 s
+=== INPUT ===
+G2480 side: the +z main sits 0.82 m to the LEFT; 5 s at thr 0.70 (propeller moments off), the nose toward the left: no brake -0.000, [ (brakeD 0.50) 0.584, ] (brakeD -0.50) -0.584
+  pilot/ctl: bank held 33°, pitch +6.8° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 0.1°, alt loss 0 m, ENROUTE OK
+  pilot/keys: bank held 40° (ArrowRight → right), pitch +7.6° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 4.3°, alt loss 12 m, ENROUTE OK
+  club/ctl: bank held 33°, pitch +8.4° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.1°, alt loss 0 m, ENROUTE OK
+  club/keys: bank held 41° (ArrowRight → right), pitch +9.1° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+235/235 checks
+GATE INPUT: PASS
+[run_gates] 3/12 jobs done · running HEADING 19 s, WEATHERPLAN 8 s
+=== WEATHERPLAN ===
+1. the pack
+  ok   src/core/07c_weather_days.js is the 42 JSONs of src/weather/days (weather_days_pack: the pack is the JSONs)
+  ok   three blocks of 14 days (early 14, high 14, late 14)
+2. the blocks
+  ok   2026-05-20 is early day 1 (got early 1: cool-northwesterly)
+  ok   2026-07-02 is early day 2 (got early 2: calm-and-bright)
+  ok   2026-07-03 is high day 3 (got high 3: morning-fog)
+  ok   2026-07-15 is high day 1 (got high 1: fair-cumulus)
+  ok   2026-08-15 is high day 4 (got high 4: warm-hazy)
+  ok   2026-08-16 is late day 1 (got late 1: late-summer-high)
+  ok   2026-09-30 is late day 4 (got late 4: southerly-freshening)
+  ok   2026-03-01 is early (got early 5: valley-fog)
+  ok   2026-11-10 is late (got late 3: golden-september)
+  ok   the career's first day (15 Jul 16:00) is the high block's day 1, the game's own fair-weather cumulus
+  ok   the season is 20 May - 30 Sep
+3. the days (the authoring rules)
+  ok   early: 87 % of daylight easy (the bar: 60 %)
+  ok   high: 79 % of daylight easy (the bar: 60 %)
+  ok   late: 72 % of daylight easy (the bar: 60 %)
+  ok   all 42 days keep the rules (unique ids, the fields, clear dawns, forecast storms, honest windows, no type change under cover, easy days easy)
+4. one source (the page and the worker)
+  ok   the same instant is the same day, to the bit (a storm day at 12:00 local)
+  ok   a day ADVANCED to an instant is the day SET at it (the tick and the jump, the page and the worker)
+  ok   the plan moves the weather without a version bump (the LUTs and probes re-bake on version only)
+5. smooth (the season, every 2 min)
+  ok   T: the largest step 0.0755 a minute (bar 0.15) at 2026-09-25 12.5h late/equinox-gale
+  ok   Td: the largest step 0.1400 a minute (bar 0.25) at 2026-07-13 3.5h high/sea-fog
+  ok   qnh: the largest step 0.1500 a minute (bar 0.25) at 2026-08-24 3.5h late/still-and-fair
+  ok   kts: the largest step 0.1500 a minute (bar 0.25) at 2026-07-11 3.4h high/ridge-day
+  ok   cover: the largest step 0.0300 a minute (bar 0.04) at 2026-08-25 3.3h late/grey-drizzle
+  ok   base: the largest step 20.0000 a minute (bar 25) at 2026-06-03 3.5h early/midsummer-blue
+  ok   mist: the largest step 0.1215 a minute (bar 0.2) at 2026-07-27 3.3h high/sea-fog
+  ok   rain: the largest step 0.0087 a minute (bar 0.02) at 2026-05-27 13.9h early/spring-gale
+  ok   kp: the largest step 0.0999 a minute (bar 0.15) at 2026-05-30 3.5h early/crisp-dawn
+  ok   the low deck's cover changes at most 97 times a day (quantum 0.02; the clouds re-fit per change)
+  ok   the turbidity changes at most once a night, at 02:00 (the sky's tables re-bake on it): 1, 0 at another hour
+  ok   96120 steps walked, 20 May - 30 Sep
+6. the world
+  ok   the solver's air is the plan's (15.44 C, ridge-day)
+  ok   the wind follows the plan through the day (9:00 8.5 m/s -> 15:00 10.6)
+  ok   a world ticked there and a world set there blow the same wind (the page and the worker)
+  ok   the sea walks after the plan's wind (seaTau 900, target A 0.153)
+  ok   a plan lifted gives the declared wind back, to the bit
+7. the forecast
+  ok   today: the crafted day, its words and the reading now (High cloud coming, easy)
+  ok   the outlook names the storm two days ahead (Overcast calm / The storm STORM / Showers and sunshine)
+  ok   the TIME menu's lines: today and three days (07-21 The storm (STORM): STORM WARNING, NO VFR 07:00-18:00....)
+  ok   across a block edge the outlook reads the next block (2 Jul -> 3 Jul Morning fog on the sound)
+  ok   the hours ahead, every 3 h (10h 17.8C, 13h 19.6C, 16h 19.9C)
+8. the layup
+  ok   inside the season: untouched
+  ok   past the close: the next opening at civil dawn (2027-05-20 03:39:51 AKDT, sun -6.0 deg)
+  ok   30 Sep 22:00 local (1 Oct UT) is still the season: the LOCAL date decides
+  ok   a wait past the close lands the document on the next opening, forward (dt 308 days)
+  ok   an old save after the season is lifted to the next opening by the normaliser
+  ok   a new career starts inside the season
+9. no plan
+  ok   a day with no plan is the day it always was (no plan meta, no rain, no aurora)
+  ok   a world with no plan flies the standard day (the bench's and the certificate's world)
+10. the sources
+  ok   src/core/07d_weather_plan.js is pure (no Date, random, THREE, DOM)
+  ok   src/core/07c_weather_days.js is pure (no Date, random, THREE, DOM)
+  ok   both are in the core, after the day
+  ok   the career sets the plan, leaving the career lifts it (day_clock.js)
+  ok   the pref keeps the sandbox's DECLARED decks, never the plan's
+  ok   the TIME menu's forecast door is the plan's lines
+  ok   a career wait past the close is the layup jump (and its event, for the story)
+  ok   the career's weather menu tells the day (its decks in words) and offers neither the rows nor another sky; the cloud look sets no deck (the guard TIME-CONTROLS left open)
+58 checks, 12.5 s
+GATE WEATHERPLAN: PASS
+=== WORLDRENDER ===
+world build threw:
+TypeError: renderer.getPixelRatio is not a function
+    at bakeImpostorAtlasNow (eval at <anonymous> (/workspace/wt-b6t/flyDiy/tools/test_world_render.js:292:19), <anonymous>:5559:29)
+    at bakeImpostorAtlas (eval at <anonymous> (/workspace/wt-b6t/flyDiy/tools/test_world_render.js:292:19), <anonymous>:5118:21)
+    at eval (eval at <anonymous> (/workspace/wt-b6t/flyDiy/tools/test_world_render.js:292:19), <anonymous>:6993:45)
+    at Array.forEach (<anonymous>)
+GATE WORLDRENDER: FAIL
+(exit code 1)
+[run_gates] 7/12 jobs done · running LAKEBED 19 s, FITMANUAL 11 s
+[run_gates] 9/12 jobs done · running KITHOST 29 s, WETFX 1 s
+=== PLANELISTS ===
+GATE PLANELISTS - 124 rows: reproduction 15, story 3, original 21, wip 6, next 3, legacy 58, boatlab 8, archive 10
+  NAMED 52 Cessna 172 on floats (draft): builds/cessna172r_floats_2026-11-08.json rides claude/cessna-final
+  selftest a sheet number deleted: red (ok)
+  selftest class: a shown row loses its cls: red (ok)
+  selftest class: Real turned Fantasy against the user: red (ok)
+  selftest class: a WIP class back: red (ok)
+  selftest class: reference to add dropped: red (ok)
+  selftest class: a test plane with a class: red (ok)
+  selftest a file not there: red (ok)
+  selftest a reproduction names another file: red (ok)
+  selftest a test plane back on a player class: red (ok)
+  selftest a reproduction off to legacy: red (ok)
+  selftest one plane on two rows: red (ok)
+  selftest a hidden next version back on the rack: red (ok)
+  selftest the Client Cub row off the story (bare again): red (ok)
+  selftest a player plane reading review/: red (ok)
+  selftest a Market file gone: red (ok)
+  selftest the filter shows internal to a player: red (ok)
+  selftest the garage fetches a rides row again (WS-498): red (ok)
+  selftest the Fleet offers a rides row as loadable (WS-498): red (ok)
+  selftest the stock shelf back: red (ok)
+  selftest the Fleet without its All planes tab: red (ok)
+  selftest R1 undone: red (ok)
+  selftest R2 undone: red (ok)
+  selftest canon (a): a reproduction REAL-FIGURES does not test: red (ok)
+  selftest canon (a): a pending Ruckus is named, not red: ok
+  selftest canon (a): a plane REAL-FIGURES tests on no row: red (ok)
+  selftest canon (b): two player planes, one registration: red (ok)
+  selftest canon (b): a player plane without its registration: red (ok)
+  selftest canon (c): "Metal" back on a player plane: red (ok)
+  selftest canon (c): a test plane not called a test copy: red (ok)
+  selftest chooser: a shape opening two rows: red (ok)
+  selftest chooser: a real plane without its shape: red (ok)
+  selftest chooser: an alike on the wrong plane: red (ok)
+  selftest a shape row back: red (ok)
+  selftest chooser: a shape row with a file too: red (ok)
+  selftest chooser: a shape tile back on the start page: red (ok)
+  selftest garage: a shape door built again: red (ok)
+  selftest files: a plane file on no row: red (ok)
+  selftest files: two files, one aeroplane: red (ok)
+  selftest files: a test plane outside test_copies: red (ok)
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== LAKEBED ===
+GATE LAKEBED
+  ok   1 the island ground hook found (islandGroundHookFor(side, rock, mir): no `dry` twin)
+  ok   1 no ground program discards for the lake field
+  ok   1 the hook's only discards are the fine disc's (the near ring inside it, a fine tile outside it)  (4 discard(s))
+  ok   1 the far terrain is one material (the lake-free twin and its quadrant split are gone)
+  ok   1 the far terrain's patches take the carved bed (the asset is the raw DEM)
+  ok   1 the near ring and the fine tiles sample world.terrainH (the carved ground)
+  ok   1 the fine tiles are the carved surface at a shore too (no blend back to the ring's 17.6 m chords within 30 m of a lake)
+  ok   2 Jolene composed with its premises (island_node)
+  ok   2 the renderer's lake field, quad rules and quad level found in render_world.js (lakeR, lakeTexels .. isSea, lakeY)
+  ok   2 the island carries the bed and its law  (edge 0.5 m at the line, 3 m by 12 m in, the bank to 30 m out)
+  (drawn lakes 254, filled by the premises 63, left to the sea 0; 178034 field texels a metre or more inside a drawn line)
+  (THE OLD CUT: the raw ground stood over the drawn water at 3882 of them, in 165 lakes, up to 21.93 m - the gap the cut showed)
+  ok   2 every texel a metre inside a drawn lake has its ground under the drawn water  (0 over; 0 a premises modifier holds over it)
+  ok   2 no lake is drawn over ground the premises hold above its level (a runway's graded side in a pond)  (37 of 4577904 points (<= 50), 7 at 02/20's pond (<= 10))
+  ok   2 02/20's pond: no more water than the user accepted (rev 28: 28 texels left - the user's ruling, 14 Oct)  (texels 25)
+  ok   2 the bed only ever lowers the ground (every ceiling the codec gives still holds)
+  ok   3 the walk crosses every drawn lake's line  (9856 line points)
+  ok   3 the ground is continuous across every line (no jump over the raw DEM's own + 0.5 m on a 0.1 m walk)  (0 steps; worst +0.42 m at 3097, -17955)
+  ok   3 two metres in, the ground is under the drawn water  (0 dry)
+  ok   3 ...and the physics has water there (the floats ride what is drawn)  (0 without)
+  (the bank: 54049 texels within 30 m out of a lake line; the shelf 2-4 m out under a bank: 1192 of 1192 within 1.5 m of the water)
+  ok   4 the bank never cuts more than `cap` (6 m) under the LAKE-HOLES bank (s + s^2/16)  (0 over)
+  ok   4 the ground is continuous over the bank reach (no jump over the raw DEM own + 0.5 m on a 0.25 m walk)  (0 steps; worst +0.30 m)
+  ok   4 the bank shelves into the water (2-4 m out, under a bank a metre and a half over the water: the ground within 1.5 m of it)  (1192 of 1192)
+GATE LAKEBED: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 115 names over 9 layers
+GATE SKINMAT: PASS
+=== FITMANUAL ===
+ok   the Cub builds clean through the layers  [0 errors]
+  ok   the access layer publishes its auto sites (CAGE_ACCESS.auto)
+  ok   1 reset to auto (every hand row null) places every fitting exactly as no row does  [14 placed]
+  ok   1 the save of a build nobody placed by hand carries no hand row (old files byte-identical)  []
+  ok   4 the Cub's step (the table does not fit one: sill under 0.62 m) is not drawn while nobody placed it
+  ok   2 fuelCap is placed by hand  [1 sites]
+  ok   2 fuelCap (centre) stands on the skin  [0.00 mm]
+  ok   2 fuelCap (centre) stands at the asked fore/aft  [asked -0.450 m, got -0.4500]
+  ok   2 doorHandle is placed by hand  [2 sites]
+  ok   2 doorHandle (star) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (star) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (star) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 doorHandle (port) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (port) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (port) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 step is placed by hand  [2 sites]
+  ok   2 step (star) stands on the skin  [0.00 mm]
+  ok   2 step (star) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (star) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   2 step (port) stands on the skin  [0.00 mm]
+  ok   2 step (port) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (port) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   4 placed by hand, the Cub's step is fitted (drawn, and in the layer's rows)
+  ok   2 nothing unplaced with the hand rows set  []
+  ok   3 no snap: the step asked 10 mm further aft moves 10 mm  [10.09 mm]
+  ok   5 the placement group is in the normal panel (not expert)
+  ok   5 every fitting (but the cowl's oil door) has its fore/aft and height rows  []
+  ok   5 no placement row is expert-only
+  ok   5 a row follows its auto site (what unticking writes)  [follow 0.8989 auto 0.8989]
+  ok   6 every fitting (but the cowl's oil door) has its across row  []
+  ok   6 the C172's nav aerial is a centreline fitting, its auto across 0  [{"kind":"spine","z":2.209,"h":null,"x":0}]
+  ok   6 the C172 draws one nav aerial  [1 sites]
+  ok   6 across 0 places every fitting exactly as no row does
+  ok   6 asked 0.1 m across, the nav aerial is placed
+  ok   6 asked 0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked 0.1 m across, it stands there  [got 0.1000 m]
+  ok   6 asked 0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked -0.1 m across, the nav aerial is placed
+  ok   6 asked -0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked -0.1 m across, it stands there  [got -0.1000 m]
+  ok   6 asked -0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked 0.60 m across (past the section), it clamps on the skin within the half-width  [x 0.508 m, half-width 0.509, off skin 0.00 mm]
+  (39.1 s; the Cub's auto sites: fuelCap {"kind":"spine","z":-0.364,"h":null,"x":0}, doorHandle {"kind":"flank","z":0.8989,"h":55.0968}, step {"kind":"flank","z":0.9906,"h":22.3026})
+42 checks
+GATE FITMANUAL: PASS
+=== ENGHEADS ===
+PASS the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  PASS lycoming IO-360: 2 a sourced plate is drawn (style 1)
+  PASS lycoming IO-360: 2 the plate is its shape's box across x along
+  PASS lycoming IO-360: 2 the plate stands its shape's depth
+  PASS lycoming IO-360: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 912 (flat): 2 a sourced plate is drawn (style 4)
+  PASS rotax 912 (flat): 2 the plate is its shape's box across x along
+  PASS rotax 912 (flat): 2 the plate stands its shape's depth
+  PASS rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming O-320: 2 a sourced plate is drawn (style 1)
+  PASS lycoming O-320: 2 the plate is its shape's box across x along
+  PASS lycoming O-320: 2 the plate stands its shape's depth
+  PASS lycoming O-320: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming O-540: 2 a sourced plate is drawn (style 1)
+  PASS lycoming O-540: 2 the plate is its shape's box across x along
+  PASS lycoming O-540: 2 the plate stands its shape's depth
+  PASS lycoming O-540: A every plate is on its cylinder's axis (1 mm)
+  PASS continental IO-550: 2 a sourced plate is drawn (style 3)
+  PASS continental IO-550: 2 the plate is its shape's box across x along
+  PASS continental IO-550: 2 the plate stands its shape's depth
+  PASS continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming IO-720: 2 a sourced plate is drawn (style 2)
+  PASS lycoming IO-720: 2 the plate is its shape's box across x along
+  PASS lycoming IO-720: 2 the plate stands its shape's depth
+  PASS lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 915 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 915 iS: 2 the plate is its shape's box across x along
+  PASS rotax 915 iS: 2 the plate stands its shape's depth
+  PASS rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 916 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 916 iS: 2 the plate is its shape's box across x along
+  PASS rotax 916 iS: 2 the plate stands its shape's depth
+  PASS rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 912 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 912 iS: 2 the plate is its shape's box across x along
+  PASS rotax 912 iS: 2 the plate stands its shape's depth
+  PASS rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming IO-360: 2 the editor's plate width row moves the plate
+  PASS lycoming O-320: the preset is there
+  PASS lycoming O-320: 1 the dressed width is the maker's
+  PASS lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming IO-360: the preset is there
+  PASS lycoming IO-360: 1 the dressed width is the maker's
+  PASS lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming O-540: the preset is there
+  PASS lycoming O-540: 1 the dressed width is the maker's
+  PASS lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS continental IO-550: the preset is there
+  PASS continental IO-550: 1 the dressed width is the maker's
+  PASS continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming IO-720: the preset is there
+  PASS lycoming IO-720: 1 the dressed width is the maker's
+  PASS lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS 5 absent: the heads and their fins wear their own colours, as before
+  PASS 5 absent: the head fins' own colour is the fins' (as they were drawn)
+  PASS 6 the cylinders set, the heads absent: the heads follow the cylinders
+  PASS 7 the heads set: the heads and their fins wear it
+  PASS 7 the heads set: the barrels and the covers keep the cylinders'
+  PASS selftest: the heads' row under the crankcase is caught by 6
+  (selftest: the mesh checks on the generic cover, FAILs expected)
+  PASS selftest generic cover: the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS selftest generic cover: the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming O-320: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming O-540: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest generic cover: lycoming O-320: the preset is there
+  PASS selftest generic cover: lycoming O-320: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming IO-360: the preset is there
+  PASS selftest generic cover: lycoming IO-360: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming O-540: the preset is there
+  PASS selftest generic cover: lycoming O-540: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: continental IO-550: the preset is there
+  PASS selftest generic cover: continental IO-550: 1 the dressed width is the maker's
+  PASS selftest generic cover: continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming IO-720: the preset is there
+  PASS selftest generic cover: lycoming IO-720: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest: the generic cover is caught by 2
+  (selftest: the parallel-valve plate off its axis, FAILs expected)
+  PASS selftest off axis: the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS selftest off axis: the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  PASS selftest off axis: lycoming IO-360: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming IO-360: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming IO-360: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  PASS selftest off axis: rotax 912 (flat): 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 912 (flat): 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 912 (flat): 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming O-320: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming O-320: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming O-320: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  PASS selftest off axis: lycoming O-540: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming O-540: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming O-540: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  PASS selftest off axis: continental IO-550: 2 a sourced plate is drawn (style 3)
+  PASS selftest off axis: continental IO-550: 2 the plate is its shape's box across x along
+  PASS selftest off axis: continental IO-550: 2 the plate stands its shape's depth
+  PASS selftest off axis: continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming IO-720: 2 a sourced plate is drawn (style 2)
+  PASS selftest off axis: lycoming IO-720: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming IO-720: 2 the plate stands its shape's depth
+  PASS selftest off axis: lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 915 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 915 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 915 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 916 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 916 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 916 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 912 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 912 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 912 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming O-320: the preset is there
+  PASS selftest off axis: lycoming O-320: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming IO-360: the preset is there
+  PASS selftest off axis: lycoming IO-360: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming O-540: the preset is there
+  PASS selftest off axis: lycoming O-540: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: continental IO-550: the preset is there
+  PASS selftest off axis: continental IO-550: 1 the dressed width is the maker's
+  PASS selftest off axis: continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming IO-720: the preset is there
+  PASS selftest off axis: lycoming IO-720: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest: a plate off its cylinder's axis is caught by A
+GATE ENGHEADS: PASS
+=== KITHOST ===
+the kit: 33 archetypes, 496 records (44.1 s)
+  D 1984 corners on the terrain, worst 0.53 cm (250 mirrored, 281 stretched records)
+  F REPORT: 139 of 427 kit houses wear exactly their unique house's texture sets and paint; the sets that differ (C3a's 48 finish sets): trimSet 140, roofSet 188, deckSet 142, floorSet 171, wallSet 128, postSet 118, stoneSet 63
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 848 ms
+  64/64 checks, 46.7 s
+GATE KITHOST: PASS
+[run_gates] 11/12 jobs done · running WETFX 31 s
+=== WETFX ===
+== 1. reading the contacts changes nothing ==
+  ok   80 km/h ditch: 6 s stepped with wetFx read every frame - node positions FNV-identical to the run without (360 frames)
+  ok   5 m/s pancake: 3 s stepped with wetFx read every frame - node positions FNV-identical to the run without (180 frames)
+
+== 2. dry is nothing ==
+  ok   the stock Cub 2 s on HOME's stand: no wet body built, wetFx hands null
+
+== 3. the 80 km/h ditch: the records ==
+  ok   the ditch reaches the water at frame 11 (0.20 s); up to 18 groups in contact
+  ok   the first slam is a hull slice's (group 0, 247 kPa, its wet faces looking down n.y -0.93); 203 slam reads in all, peak 247 kPa
+  ok   every slam peak handed once (a second read at once hands 0)
+  ok   the tyres plough: the largest tyre drag 5543 N
+  ok   the tyres' contact records sit at the water level (largest offset 0.000 m)
+
+== 4. a fabric Cub left in the water: the fill rises ==
+  ok   the hull slices' mean fill 33.9 % at 10 s -> 60.6 % at 60 s (3 slices in contact): the air goes
+  ok   the record's fill is the slice's own (6 of 6)
+
+== 5. the worker's path: trimmed, carried, handed once ==
+  ok   sim_host.js carries simHostWet
+  ok   a wet sim's snapshot: 17 records, 311 numbers (trimmed)
+  ok   a dry sim's snapshot carries nothing
+  ok   sim_view.js: an unread peak (group 3, 9 kPa) carried onto the newer snapshot's same group over its 2 kPa; the others untouched
+  ok   sim_view.js take() uses it (source)
+  ok   sim_link.js hands the worker's records as sim.wetFx and restores the inline one at detach (source)
+
+GATE WETFX: PASS
+=== ANGLEDLEG ===
+1 THE PETREL'S ANGLED LEG RETRACTS AS ONE ASSEMBLY
+  ok   the Super Petrel V4.2 wears the angled leg (leg 5), retracting  (s1Leg 5, angled true)
+  ok   every mechanism part of a main unit carries its rest base o0 - the join flies it (the inner section was dropped into the static merge)  (edMechR_arm, edMechL_arm)
+  ok   at the gear 0.5 and 0 the inner section turns WITH the leg (one rigid pose), its bend on the leg's top, and it moves  (pose gap 0.0e+0, bend gap 8.3e-17, the bend travels 208 mm)
+2 THE SECTION LENGTHS AND THE ANGLE REACH THE DRAWING AND THE PHYSICS
+  ok   the inner section +0.05 m: the bend and the axle 0.05 m further out, the root where it was  (bend +50.0 mm, axle +50.0 mm)
+  ok   the outer section +0.05 m: the root 0.05 m higher up the side, the wheel at the drop  (root +50.0 mm, axle 0.0 mm)
+  ok   the angle: 90 deg drawn as 90, 100 deg as 100 (between the inner and the outer section)  (90.00 / 100.00 deg)
+  ok   a FIXED angled leg stands on the same sections - its root on the side itself (a retracting one stands 30 mm off it)  (root 613 vs 645 mm out)
+  ok   the physics: the join flies the outer section's oleo, and the inner section +0.05 m widens spec.gear.track by 0.10 m  (oleo, track 1.72 -> 1.8200000000000003)
+3 AN OLD CARD KEEPS ITS LEG BIT-IDENTICAL
+  ok   the Petrel as saved before (s1Leg 0, the rigid L solving its arm and leg) draws the same L as the angled card  (root, bend, axle within 0.000 micron; arm 0.1469 / 0.1469, leg 0.4100 / 0.4100)
+  ok   and the two join the same flown spec (the cage rows aside: the leg's own) - the physics unchanged  (b98d06de692f / b98d06de692f)
+  ok   the cub joins and draws its gear as on master  (spec 1092943d9a09 (pin 1092943d9a09), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+  ok   the c172r joins and draws its gear as on master  (spec 7a87678e72ea (pin 7a87678e72ea), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  ok   the c172r-retract joins and draws its gear as on master  (spec 49f771d56d66 (pin 49f771d56d66), gear 6c9ace20333a (pin 6c9ace20333a))
+GATE ANGLEDLEG: PASS
+=== HEADING ===
+HEADING: 0 failure(s), 32 s
+GATE HEADING: PASS
+
+──────── summary ────────
+INPUT     PASS   111.8 s
+WEATHERPLAN PASS    12.8 s
+WORLDRENDER FAIL     6.9 s
+PLANELISTS PASS     7.1 s
+LAKEBED   PASS    19.9 s
+SKINMAT   PASS     5.7 s
+FITMANUAL PASS    39.2 s
+ENGHEADS  PASS    22.7 s
+KITHOST   PASS    46.8 s
+WETFX     PASS    47.3 s
+ANGLEDLEG PASS    78.7 s
+HEADING   PASS    32.5 s
+total            431.4 s
+wall             226.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
