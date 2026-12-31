@@ -368,7 +368,7 @@ var COVER_RING = (() => {
   // no"), grass x a grass row's density (the ring's grass_* cards), flowers x a flower row's (flower_*, and the forest edge's weeds).
   // The field's tufts are its own grass: full 70 -> 49, lean 42 -> 29 (x 0.7). A proposal judged on stills (Tue 11:00 GPU window)
   // and measured against * Perf Lead's WS-215 rows (Tue 14:00); the numbers move here, and nowhere else.
-  const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5, flowerBeds: 0.25, fernBeds: 0.25, fernIn: 1 };
+  const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5, flowerBeds: 1, fernBeds: 1, fernIn: 0.1, flowerIn: 0.25 };
   // WS-908 (the user 31 Dec 01:2x: "fern density is too high too. I bet flowers and ferns can still look good at a quarter of their current
   // density"): flowerBeds / fernBeds, the share of the flowers' (flower_*) and the fern's (reed_marsh) BEDS kept - a quarter of the clumps,
   // each as dense as before, not thin clumps (the planting divides the beds' area share and the density alike: bedKeep's lattice widens,
@@ -376,11 +376,13 @@ var COVER_RING = (() => {
   // under the player's own sliders (flowers; bushes & ferns). ?flowerk= / ?fernk= set them for the A / B (1 = before WS-908)
   // ?covercut=0: the 6 Dec planting (every cut 1, the field's 70 / 42 tufts) - the 'before' of the user's stills page (8 Dec)
   try { if (/[?&]covercut=0(?:&|$)/.test(location.search)) { CUT.debris = 1; CUT.grass = 1; CUT.flowers = 1; } } catch (e) {}
-  // FERN-IN (the user 31 Dec 12:30, at the lake pictures: "the latest fern picture is still a lot too dense"; at half A0 saw no change): fernIn,
-  // the share of the fern's plants kept INSIDE the beds it keeps; 1 until the user picks from the ladder (A0 12:4x). A subset of the same draws: a
-  // plant dropped by a hash of its own position once its draws are taken (the planter's early exit), so the cell's stream and every other
-  // species stay. ?fernin= sets it (1 = WS-908's beds as shipped)
-  try { for (const [q, k] of [['flowerk', 'flowerBeds'], ['fernk', 'fernBeds'], ['fernin', 'fernIn']]) { const m = new RegExp('[?&]' + q + '=([0-9.]+)').exec(location.search); if (m && isFinite(+m[1])) CUT[k] = Math.max(0.01, Math.min(1, +m[1])); } } catch (e) {}   // WS-908's A / B
+  // FERN-IN / FLOWER-IN (the user 31 Dec 12:54: "you misunderstood me. You keep all the beds, but within the beds, 1/10 of the density"; the
+  // flowers' "a quarter" read the same way, A0): EVERY bed of before WS-908 stands where it stood (flowerBeds / fernBeds 1), and fernIn / flowerIn
+  // are the share of the plants kept INSIDE them - a tenth of the fern, a quarter of the flowers (flower_*). A subset of the same draws: a
+  // plant dropped by a hash of its own position once its draws are taken (the planter's early exit, before the dear part), so the cell's
+  // stream and every other species stay; the forest edge's weeds (no beds) go evenly by flowerIn. ?fernin= / ?flowerin= set them (1 = the
+  // beds as before WS-908); ?fernk= / ?flowerk= still cut whole beds for an A / B
+  try { for (const [q, k] of [['flowerk', 'flowerBeds'], ['fernk', 'fernBeds'], ['fernin', 'fernIn'], ['flowerin', 'flowerIn']]) { const m = new RegExp('[?&]' + q + '=([0-9.]+)').exec(location.search); if (m && isFinite(+m[1])) CUT[k] = Math.max(0.01, Math.min(1, +m[1])); } } catch (e) {}   // WS-908's A / B
   // VEG-FAR (WS-393, the user 20 Dec 2026, judged live on Gamer at midday; the full rung alone, the one Gamer and Ultra take): the grass to 100 m with no
   // thinning (taper 0; was 90 m, 1) and half its tufts beyond 45 m, each wider (wideSparse: the field is already sparse x0.1 there - judged together); the
   // bigger rocks' own ring to 800 m, whole to 200 (was 300 / 100), and higher up. The lean rung's are the numbers as they were, said out loud so a change
@@ -570,7 +572,7 @@ var COVER_RING = (() => {
           texGrass: 0 }   // (16 Nov) the density floor by the texture drawn: texGrass x SET_GRASS over the near sets' weights (0 = today)   // (16 Nov; the user: "maybe you have a cut grass setting that does not work") a MOWN node's density floor, whatever the type it is cut from (0 = today: the type's, 0.2 by a forest strip)   // (16 Nov) the density blended across class boundaries, 0..1 - off until the user's frame says (the A/B)
       : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockFarK: 2, rockTone: 0.9, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
           // rockSkin: the rocks wear the rock ring's boulder skin when it runs (17 Nov; 0 = their scans' pictures)   // farBush: the bushes' far tier, n cards a sprite (0 = off; 17 Nov: 6 -> 3, a finer grain - the user: "smooth out rather than looking like blotches")
-        debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers, flowerBeds: CUT.flowerBeds, fernBeds: CUT.fernBeds, fernIn: CUT.fernIn,   // (WS-908: the beds' cuts; FERN-IN)   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
+        debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers, flowerBeds: CUT.flowerBeds, fernBeds: CUT.fernBeds, fernIn: CUT.fernIn, flowerIn: CUT.flowerIn,   // (WS-908: the beds' cuts; FERN-IN / FLOWER-IN)   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
         aglOff: 150, density: 2, shrubs: 1, rocks: 1, budgetMs: 4, maxCells: 400, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0, batch: true,
           aglPre: 260, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 140, trunc: 1 };   // G670/G671: the grow, the pre-grow and the lead (update)   // density 2 (2026-09-22, the user: "the grass is really too sparse")
     // THE FIELD SHIPS OFF until its cost is cut (A0, train 43: the dials early, the field behind its editor switch - VEGETATION > the
@@ -628,7 +630,9 @@ var COVER_RING = (() => {
     const dialK = k => (S[k] === undefined ? 1 : Math.max(0, +S[k]));
     // (COVER-SLIDERS, the user 9 Dec: "sliders per type") the bushes dial: the shaped bushes' cards (not the floating lily) and a cover
     // mesh that is neither grass nor flower (the ferns, the reeds); the shrubs and the forest edge's shrubs below
-    const fernOut = (c, x, z) => c.kind === 'cover' && c.name === 'reed_marsh' && dialK('fernIn') < 1 && hsh(Math.round(x * 23.3) + 71, Math.round(z * 21.7) - 59) >= dialK('fernIn');   // FERN-IN: a fern dropped inside its bed
+    const inK = c => c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernIn') : /^flower_/.test(c.name) ? dialK('flowerIn') : 1;   // FERN-IN / FLOWER-IN: the share kept inside a bed
+    const evenK = (c, row, place) => (row.patch !== undefined ? row.patch : (place.patch || 0)) ? 1 : inK(c);   // (a fern or flower planted WITHOUT beds: the share goes on its count, evenly - as bedsK did before)
+    const fernOut = (c, x, z) => { const k = inK(c); return k < 1 && hsh(Math.round(x * 23.3) + 71, Math.round(z * 21.7) - 59) >= k; };   // a fern or a flower dropped inside its bed (its own position's hash)
     const bedsK = c => c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernBeds') : /^flower_/.test(c.name) ? dialK('flowerBeds') : 1;   // WS-908: the beds kept
     const coverK = c => c.kind !== 'cover' ? 1 : shapedOf(c) ? (c.place.shape === 'float' ? 1 : dialK('bushes')) : /^flower_/.test(c.name) ? dialK('flowers') : /^grass/.test(c.name) ? dialK('grass') : dialK('bushes');
     // THE ROCK SKIN (MOUNTAIN-VEG 17 Nov; the user: "keep your models, which are good and different ... and texture them using the
@@ -1326,7 +1330,7 @@ var COVER_RING = (() => {
       // on the same beds the ring plants them (bedKeep), their own stream, farK as one sprite sqrt(farK) wider, their own colour
       if (S.farBush > 0 && !ref) for (const c of speciesOf()) { if (!shapedOf(c)) continue; const row = M.species && M.species[c.name]; if (!row) continue;
         const place = c.place || {}, P = protosOf(c); if (!P.length) continue;
-        const per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density * bedsK(c); if (!(per > 0)) continue;   // (WS-908: the far tier on the near ring's beds - the same bedsK on its count and its beds)
+        const per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density * bedsK(c) * evenK(c, row, place); if (!(per > 0)) continue;   // (WS-908: the far tier on the near ring's beds - the same bedsK on its count and its beds)
         const K = Math.max(1, +S.farBush, +F.farBushK || 0), patch = row.patch !== undefined ? row.patch : (place.patch || 0), share = place.patchShare || row.patchShare || 0.35;
         const bedFrac = patch ? Math.min(1, 0.25 * share) * bedsK(c) : 1, sSeed = hashStr(c.name), n = Math.round(per * C * C / K * (patch ? 1 / bedFrac : 1));
         const Rq = rng((((hsh(cx + 7, cz - 7) * 4294967295) >>> 0) ^ sSeed ^ 0x5eed) >>> 0), mu = place.mul || [1, 1, 1];
@@ -1735,7 +1739,7 @@ var COVER_RING = (() => {
         for (const [n, w] of L) { const c = cols.find(q => q.name === n), P = c && protosOf(c); if (P && P.length) { out.push([c, P, w]); tot += w; } }
         return { out, tot }; };
       const SH = set(EDGE_SHRUB), WD = set(EDGE_WEED);
-      const nS = Math.round(K.edgeShrubDens * C * C * dialK('bushes')), nW = Math.round(K.edgeWeedDens * C * C * dialK('flowers') * dialK('flowerBeds'));   // (WS-908: the weeds - flowers and the fern - evenly)
+      const nS = Math.round(K.edgeShrubDens * C * C * dialK('bushes')), nW = Math.round(K.edgeWeedDens * C * C * dialK('flowers') * dialK('flowerBeds') * dialK('flowerIn'));   // (WS-908: the weeds - flowers and the fern - evenly; FLOWER-IN: the quarter now lives here, the beds at 1)
         // (density-1: the weeds band is the flowers' cut)   // drawn over the cell, kept in their band: the density there
       const ix0 = Math.round(x0), iz0 = Math.round(z0);
       for (let i = 0; i < nS + nW; i++) {
@@ -1895,7 +1899,7 @@ var COVER_RING = (() => {
           // THE BENCH'S COUNT: a cover's density times the MIX's own `forest.cover` (1 for every
           // shipped mix), then the ring's global `density` dial on top. The game used to skip the
           // mix's multiplier and lean on S.density alone.
-          else per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density * coverK(c) * bedsK(c);   // no proportion, as the bench (density-1: x the grass / flowers cut)
+          else per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density * coverK(c) * bedsK(c) * evenK(c, row, place);   // no proportion, as the bench (density-1: x the grass / flowers cut)
           if (per <= 0) continue;
           const patch = row.patch !== undefined ? row.patch : (place.patch || 0), share = place.patchShare || row.patchShare || 0.35;
           // the bench's beds: centres for 0.25 x patchShare of the area, each of radius `patch`,
