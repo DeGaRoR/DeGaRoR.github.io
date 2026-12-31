@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T07:17:10Z (UTC)
+- updated: 2026-12-31T07:23:07Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T07:17:10Z pilot-aircheck-3 DONE: exit 0; holding
+- running: pilot-rudassist-1hb (RUDDERASSIST long, FLIGHTREC HELD, COMMITHYGIENE)
+- last progress: 2026-12-31T07:23:07Z pilot-rudassist-1hb starts: run.sh as committed; the FLIGHTREC line HELD (wall-clock row 6)
 
 ## Queue (in order)
-HOLDING (since 07:19Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: pilot-rudassist-1hb (f835073afa, RUDDERASSIST long + COMMITHYGIENE; FLIGHTREC line HELD) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -323,3 +323,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - c30f-W6 line 8 (PARKED..TAKEOFF..PILLAR, 12 gates): HELD - TAKEOFF's row 'measured inside a minute of CPU time' (cpu < 60, process.cpuUsage) is a timing verdict; list unedited, HELD.txt on the branch
 - treelight-3-WN COVERGROW, COVERBLOCKS: HELD (rows 169 / 281 judge planting under real-ms budgets on a 'slow: 2' machine: speed-dependent); not run, HELD.txt
 - final-V160 readers: ASSETS NOCONES (browser), LOOKS SCENERYED PAVEMENT PREMISES (timing) not run - listed for a timing/Chrome worker in readers.txt
+- pilot-rudassist-1hb: the FLIGHTREC line HELD (tools/_flightrec_check.js row 6: performance.now(), own < 20 us). NB WORKER-6's earlier 'FLIGHTREC untimed' judgment was wrong; it ran FLIGHTREC in final-V160 and final-2 readers.
