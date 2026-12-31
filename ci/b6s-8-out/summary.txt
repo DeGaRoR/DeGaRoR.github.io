@@ -8,3 +8,16 @@ b6s-W8 HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e start 2026-12-31T12:22:38Z
 PAUSED 12:37:46 for plantcuts-10; resume: START=3 bash ci/b6s/run.sh 8 <same out dir> in the same tree
 == line 3 start 12:56:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATBITS
 == line 3 start 13:50:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATBITS   (W8: the third start - held 12:37Z for plantcuts-10/-11, killed 13:49Z by a container restart)
+   line 3 exit 1 15:18:57
+  FAIL  list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)
+  FAIL  list:58 edited: the same rows built twice are the same bits (2 objects differ)
+  FAIL  list:58 edited: three walks to the same rows are the same bits (A/B 2, A/C 2 objects differ)
+GATE FLOATBITS: FAIL
+GATE FLOATBITS: PASS
+GATE FLOATBITS: PASS
+  FAIL  list:27 as loaded: the third and fourth builds are the same bits (300 objects differ)
+GATE FLOATBITS: FAIL
+FLOATBITS FAIL  1443.0 s  [4 shards]
+== per gate (b6s-W8 line 3 only, 15:18:57)
+FLOATBITS FAIL       2 FAIL;      2 PASS;
+W8 STOP 15:18:57 at A0's word (13:4xZ): b6s-8 ends after line 3; lines 4-10 (DMGCRASHUI TAILWHEEL GLIDE DMGHEAL DMGWALL, WETFX-PAGE+GPSFACE, DERIVED list:103 131 2 22 85 54) NOT RUN here - moved to other workers. kills in dmesg: 0

@@ -4,3 +4,4 @@ cmd (repo root, a fresh shell): NODE_OPTIONS=--max-old-space-size=13000 bash ci/
 W8 rule (A0's default): a gate killed for memory or with no GATE line stays NO VERDICT in run.sh's count; it is run once more ALONE after the list (rerun.txt), reported apart
 W8 resume 2026-12-31T12:56:37Z: START=3 in the same tree (lines 1-2 done; line 3 held at 12:38Z for plantcuts-10/-11, reruns whole)
 W8 2026-12-31T13:50:53Z: the container restarted ~13:49Z and killed the resumed line 3 (FLOATBITS, ~53 min in; its log kept as held_line3_restart_partial.log). A0 13:4xZ: finish line 3, push, then STOP. Line 3's exact command is run as run.sh runs it (from flyDiy/, bash -c, line3.log, the same grep into summary.txt), with NODE_OPTIONS=--max-old-space-size=13000; lines 4-10 not run
+W8 end 2026-12-31T15:18:57Z
