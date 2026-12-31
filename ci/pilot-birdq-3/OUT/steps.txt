@@ -17,3 +17,9 @@
   sim 11.9 s, max agl - m, wall 13.1 s
   exit 1
 === 5f221f1c46 2026-12-02 14:29:47 +0100 HOTFIX 29 (built): soft-lift-1 (the soft classes' own lift: gravel back to its 0.34 look, dirt / sand / mud at 0.76 - the us
+  outcome completed | quality fail air 378.6 s leg 148.2 s | pitch 15.5 fail, bank 18.5 fail, vs 0.64 warn, att 24 / 18 / -8 pass, speed 0.87 fail, stops 0 % / 0 s pass
+  phases 11.5 LIFTOFF > 20 CLIMB > 82.2 CROSSWIND > 107.4 DOWNWIND > 270.6 BASE > 297.3 FINAL > 403.7 FLARE > 409.8 ROLLOUT > 430.4 STOPPED
+  verdicts 20 vx-climb: ground ahead above the aeroplane — climbing at Vx 19.8 m/s until clear
+  sim 432.4 s, max agl - m, wall 106.4 s
+  exit 0
+=== 6da3b781f9 2026-12-06 15:28:36 +0100 REDS: rebuild for the CARDS load-wait anchor (built)

@@ -4,3 +4,6 @@ running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.s
 Bisecting: 108 revisions left to test after this (roughly 7 steps)
 [5f221f1c461ea4bbe8c8c5b4c275551aa5236691] HOTFIX 29 (built): soft-lift-1 (the soft classes' own lift: gravel back to its 0.34 look, dirt / sand / mud at 0.76 - the user 1 Dec) on 6db7c7313; Jolene's cook record re-recorded on the merged fixture (the ramp + sfGravelK)
 running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
+Bisecting: 54 revisions left to test after this (roughly 6 steps)
+[6da3b781f9b2c12833490948bd3bed3cf3c34e4a] REDS: rebuild for the CARDS load-wait anchor (built)
+running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
