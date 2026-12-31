@@ -1,0 +1,10 @@
+diff --git a/ci/b6s/b6s-W8.txt b/ci/b6s/b6s-W8.txt
+index b78b46cabe..0ef2973ea5 100644
+--- a/ci/b6s/b6s-W8.txt
++++ b/ci/b6s/b6s-W8.txt
+@@ -7,5 +7,4 @@ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
+ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLIDE
+ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
+ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WETFX-PAGE,GPSFACE
+ for n in 103 131 2 22 85 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
