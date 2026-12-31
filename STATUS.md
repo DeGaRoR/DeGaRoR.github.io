@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:40:46Z)
+# WORKER-3 status (2026-12-31T06:44:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3017,6 +3017,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     97 (flew 122) | 17.0 | 10.8 (39 %) | 0.35 | 3.6 | 38.03 | 3.5 | -753 | 676 | 0 | -42 | new yields 0 | nz -0.07..1.96
     81 | 23.0 | not flown: under 1.2 Vs of the harness copy (95 mph)
   !! SPREADING THE MASS DID NOT SAVE THE BAY: first yield 484 at 53.9 s, first break 483 (kink) at 54.1 s in BOTH variants; LIVE 6 breaks (482-488), NEW 8 (+399, 486). The break moved +0.3 s exactly as the climb got ~1 s longer: still ~4 s after the 300 m snap + unsnap that opens (B) (the restore lead from ref334-12 stands, and the one-node mass is ruled out as the trigger). Fewer yields at the break (9478 / 14273 vs 15328 / 13567). Fast points: yaw rate rms now 16.6 / 16.4 at 170 (was 6.6 / 6.9). Gear-up table not run (not whole). Worktree removed. Queue EMPTY; W3 free.
+[06:44Z] * A0 REDS: pilot-ref334-14 STARTED 06:44Z ALONE. claude/pilot-ref334-14-job = 38c1750bfcc601733ff62c707e4ebbd8964896d3 (on 21e7c16afb; two probes: a WITH the unsnap, b NOUNSNAP=1); fresh detached tree, HEAD checked; from the root: bash ci/ref334-14/run.sh "$PWD/out-ref334-14" as committed (pushed at ci/pilot-ref334-14/out-ref334-14/: summary.txt, build.log, a.txt, b.txt). CHECK 0, BUILD 0; PROBE a running. Out: claude/ci-results-pilot-ref334-14.
 
 ## Running now
 none
