@@ -89,3 +89,17 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
       COVERBOOT count | ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
       COVERBOOT count | ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
       COVERBOOT count | ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+07:50:47 B GREENGRASS start
+07:51:46    B GREENGRASS exit 0, wall 58.9 s, peak RSS whole tree 705 MB / largest process 666 MB: GATE GREENGRASS: PASS   GREENGRASS PASS 58.3 s
+      GREENGRASS count |   ok   1a greenOf exported, the dial on by default (green 1, greenDens 0.8)
+      GREENGRASS count |   ok   1b lush and grass read green  (lush 1, grass 0.876)
+      GREENGRASS count |   ok   1c dry, dirt, mud, grass-rock, forest floor, rocks, leaves, beach, snow: not green  (beach 0, rocksA 0, rocksB 0, mud 0, leaves 0, cliff 0, rocksG 0, rockyA 0, rockyB 0, grassRock 0, forestAir 0, snowAir 0, pebble 0, dry 0, dirt 0, snowNear 0)
+      GREENGRASS count |   ok   2a a bare type on green ground grows tufts  (186501)
+      GREENGRASS count |   ok   2b ...and none with green 0 (today's field)  (0)
+      GREENGRASS count |   ok   3 a bare type on brown (dry) ground: none  (0)
+      GREENGRASS count |   ok   4 a sparse row on green ground: more tufts with the dial  (81596 -> 186501)
+      GREENGRASS count |   ok   5a a runway (kill 1): bare, green round it  (179591 tufts, 0 on the runway)
+      GREENGRASS count |   ok   5b mud (SURFACE 12): bare whatever the colour  (182650 tufts)
+      GREENGRASS count |   ok   5b snow (SURFACE 9): bare whatever the colour  (182650 tufts)
+      GREENGRASS count |   ok   5c the sea code (0) on green-drawn ground: none  (158970 tufts)
+      GREENGRASS count |   ok   6 a bare type grows the meadow row (h 0.3); 60753 instances, mean scale 0.0032
