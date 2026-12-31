@@ -1,1 +1,8 @@
 pilot-ref334-9 HEAD a70a49050ded99dba9c87b637abac7b95c6eb741
+run.sh exit 0, wall 71 s
+== the exit lines of out-ref334-9/summary.txt:
+CHECK ref334.js | exit 0
+BUILD | exit 0
+PROBE | exit 0
+DONE probe
+DONE ref334-9
