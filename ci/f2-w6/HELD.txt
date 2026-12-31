@@ -1,0 +1,3 @@
+PILOT: HELD (not run) - a wall-clock verdict: tools/test_pilot.js line 697 at 7024da2017,
+  check(... && dtq < 40, 'STOL: the gain rides the shakedown and the sheet (the first read ' + dtq + ' ms: no probe sims at the roll's start)')
+  where dtq = Date.now() - tq around onShow()'s first ap.stol read (line 678). WORKER-6 is node-only and untimed by its user's rule: for a timing worker.

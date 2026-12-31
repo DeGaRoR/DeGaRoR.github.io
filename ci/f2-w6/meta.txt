@@ -1,0 +1,10 @@
+job f2-w6 (* A0 REDS, urgent): claude/ready/brutus6-final-2 wanted 7024da201706ccf8cb104858b112b7c5f8ce8020, worktree HEAD 7024da201706ccf8cb104858b112b7c5f8ce8020
+build (sources only, from flyDiy/: rm -rf tools/.joincache; node tools/build.js): exit 0; never committed
+== sha256sum
+76ffcd268044b4953a5926e5e74899a91aa9b6a0e30d668947006481f352f6e3  index.html
+2c51b632b52c44b43854e7a8dc8d49476afa5a57c380282c7d2cf9877e186fe0  dev.html
+cfeab6d3186871a5c1c39de1517517bf21cc004f8d32c1186e86df315b7c6fd6  sw.js
+dbab8cca89f9953038a40660c00f1976de96c7d36bd2fbacd0d1d6fa44153597  version.json
+da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
+3-hour copy tools/run_gates_long.js (job.gate.timeout || 1800_000 -> 10800_000): exit 0
+nproc 4, node v22.24.0; NODE_OPTIONS=--max-old-space-size=13000; each gate alone
