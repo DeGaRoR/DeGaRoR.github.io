@@ -185,9 +185,9 @@ const LEGS = ['beam', 'link', 'oleo', 'tailwheel', 'trailing-link (Wilga type)',
 const STEERS = ['fixed', 'linked', 'full swivel'];   // (the MAINS' row - picture only; the third wheel's is TW_STEERS)
 // G3800 (TAILWHEELS, the user 29 Oct / 3 Nov): THE TAIL CONTACT, four kinds that fly (30_solver twLine): 1 the steerable
 // Scott-type wheel (the Cub's, the default), 2 the lockable wheel (the DC-3's: locked straight for the runway, a free
-// castor to taxi), 3 fixed straight, 4 the tail skid. Every index keeps its number: 0 (an old 'fixed' that flew linked)
+// castor to taxi), 3 fixed straight, 4 the tail skid, 5 the free castor (WS-915: no link, no lock). Every index keeps its number: 0 (an old 'fixed' that flew linked)
 // is shown as 1 and flies 1; G3575's 2 ('full swivel', the DC-3's) is the lockable wheel
-const TW_STEERS = ['steerable', 'steerable', 'lockable', 'fixed', 'skid'];
+const TW_STEERS = ['steerable', 'steerable', 'lockable', 'fixed', 'skid', 'castor'];   // (WS-915: 5 the free castor)
 
 // THE WHEEL ROWS, shared (G33 — the cage panel had lost this group
 // entirely; the port-the-full-surface rule again). Lifted verbatim from

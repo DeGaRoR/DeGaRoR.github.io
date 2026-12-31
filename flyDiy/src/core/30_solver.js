@@ -4350,6 +4350,9 @@ function makeSim(def, world) {
   //  3 FIXED: straight, rigid, always
   //  4 SKID: no wheel - a steel shoe sliding on the ground, Coulomb in every direction at TW_SKID_MU of its surface
   //    (and the brake: its drag is the only one the tail has); steered by the rudder in the wash alone
+  //  5 CASTOR (WS-915): a free castoring wheel, no link to the rudder and no lock - it trails its track with the
+  //    kingpin's friction from the first metre (the castor below, as a lockable unlocked); steered by brake, power and
+  //    the rudder in the wash
   // Sizes off the wheel's own (trail = TW_SCOTT.trailK x its radius) and its STATIC LOAD (the three-point share, the
   // reset's sT below): the springs' rate so the fork gives TW_SCOTT.defl at the tyre's full grip on grass, the pawl's
   // hold TW_SCOTT.hold of that grip, the kingpin's friction by the Scott figure at a Cessna 170's tail load.
@@ -4447,7 +4450,7 @@ function makeSim(def, world) {
     out.twGrip = GROUND_DEF[2] * N;                              // (read by tools/tw_probe.js)
   }
   function twReset() {
-    for (let q = 0; q < 2; q++) { TWL.st[q] = TWL.m === 2 ? 2 : TWL.m === 3 ? 3 : TWL.m === 4 ? 4 : 0; TWL.ang[q] = 0; TWL.df[q] = 0; TWL.F[q] = 0; TWL.ff[q] = 0; TWL.fMax[q] = 0; TWL.rl[q] = 0; TWL.ox[q] = 0; }
+    for (let q = 0; q < 2; q++) { TWL.st[q] = TWL.m === 2 ? 2 : TWL.m === 3 ? 3 : TWL.m === 4 ? 4 : TWL.m === 5 ? 1 : 0; TWL.ang[q] = 0; TWL.df[q] = 0; TWL.F[q] = 0; TWL.ff[q] = 0; TWL.fMax[q] = 0; TWL.rl[q] = 0; TWL.ox[q] = 0; }
   }
   // the wheel's line this substep, as the angle off the body's line (the solver's steer convention: s = twSteer dr)
   function twLine(q, i3, hx, hz, s, Fn, cN, dt) {
@@ -4514,7 +4517,8 @@ function makeSim(def, world) {
       if (st === 2 && !lock) { st = 1; S.rl[q] = 0; }                   // (WS-076: from where it is - 0 unless still settling)
       if (st === 1) { line = castor(); if (lock && Math.abs(S.ang[q]) < S.E) { st = 2; S.rl[q] = 1; line = S.ang[q]; } }
       else line = S.rl[q] !== 0 ? relax(0) : 0;
-    } else line = 0;                                                    // 3 fixed (4, the skid, never rolls)
+    } else if (S.m === 5) line = castor();                              // (WS-915: the free castor, always)
+    else line = 0;                                                      // 3 fixed (4, the skid, never rolls)
     S.st[q] = st;
     out.twState[q] = st; out.twAng[q] = st === 0 ? S.df[q] : line; out.twF[q] = S.ff[q] / TW_ARC;
     return line;
