@@ -89,3 +89,7 @@ ENGCONFIG PASS   177.9 s
 GATE HEADING: PASS
 HEADING   PASS    48.1 s
 == RPM start 07:22:27: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RPM
+   RPM exit 0 07:22:39; peak RSS of all node processes 191 MB, of the biggest one 152 MB (156468 /opt/node22/bin/node _rpm_check.js); OOM kills during 0
+GATE RPM: PASS
+RPM       PASS    10.8 s
+== SIMWORKER start 07:22:39: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER
