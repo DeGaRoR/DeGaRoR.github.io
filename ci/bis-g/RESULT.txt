@@ -1,0 +1,37 @@
+bis-g RESULT (interim, the DIAG runs; the untouched-gate runs follow in runs.txt) - TREE g = master 6758e30af5 + claude/ready/ws897-1 f21c9f56be, clean merge, built
+NOTE: the DIAG replacements (5, each count 1) were made in COPIES (tools/_posetol_DIAGCOPY_w6.js, tools/_dmg_upload_DIAGCOPY_w6.js); WORKER-6 never edits a gate file. The untouched gates then run alone for the verdicts of record.
+
+== POSETOL (DIAG copy): exit 0, wall 637 s, GATE POSETOL: PASS, no FAIL row
+  DIAG f144 game taxi cg -151.8187,31.7339,614.8874 t 2.7333
+  DIAG f144 ref taxi cg -151.8187,31.7339,614.8874 t 2.7333
+  DIAG f145 game cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+  DIAG f145 ref cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+  DIAG f146 game cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+  DIAG f146 ref cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+  PASS   the pages fly the same: their nodes agree to the bit every frame  [largest node gap 0]
+  PASS SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 244 frames, 574 rigs]
+  PASS 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [144 frames, 0.154 px]
+  PASS 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [60 frames, 0.038 px]
+  PASS 1 back to orbit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [96 frames, 0.035 px]
+  PASS 1 hard landing: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [310 frames, 0.037 px]
+  PASS 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)  [0.211 px]
+  PASS 2 the hard landing breaks the gear and moves the damage state; those frames are forced (why dmg)  [dmg frames 2, broken 39]
+  PASS 2/3 every forced frame (dmg, held, net) within the two floors of the exact pose  [0 mesh-frames over]
+  PASS 3 pause: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 3 photo: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 4 ?posetol=0: no link-only frame, no rig kept  [link-only 0, rigs kept 0]
+  PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]
+  PASS   no new page errors  [0 vs 0]
+GATE POSETOL: PASS
+
+== DMGUPLOAD --shard=0/3 (DIAG copy): exit 0, wall 1170 s, GATE DMGUPLOAD: PASS, no FAIL row, no DIAG line (the DIAG print fires only when the names differ: none did)
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 0/3]
+  metal: fresh - 396 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":10,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 396 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19159,"subs":29807,"contexts":3}; drawn meshes by class {"mesh":55,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":161,"merge":{"ext":{"from":100,"to":3,"bones":33,"verts":526956,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal: fold buffers checked fresh 50, after 50 (by class {"mesh":346,"fold":50})
+  metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  metal, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  metal: fresh - 1203 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1203 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20579,"subs":57320,"contexts":3}; drawn meshes by class {"mesh":160,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+  metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+GATE DMGUPLOAD: PASS
