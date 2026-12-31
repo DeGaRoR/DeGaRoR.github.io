@@ -1,0 +1,7 @@
+HELD (WORKER-6, node-only rule): the run.sh line "timeout 2400 node tools/run_gates.js --jobs=1 --only=FLIGHTREC".
+Why: tools/_flightrec_check.js row 6 (line ~452) times the recorder with performance.now() and asserts own < 20 us
+("the recorder's own time ... asserted < 20 us in node") - a wall-clock verdict. run.sh is NOT edited: a watcher kills
+that run's process tree the moment it starts (pgrep -f "--only=FLIGHTREC", polled every 20 ms); RUDDERASSIST and
+COMMITHYGIENE run as committed. The FLIGHTREC line in summary.txt is therefore NO VERDICT (killed), not a FAIL.
+Note: WORKER-6 earlier judged FLIGHTREC untimed and ran it (final-V160, final-2 readers, PASS); that judgment was wrong -
+the same row 6 is on master 4d5ce1961a and on 19c27d9b65 / da78e1c307.

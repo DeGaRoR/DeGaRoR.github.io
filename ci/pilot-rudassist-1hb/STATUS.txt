@@ -1,1 +1,1 @@
-RUNNING 07:23Z 30 Dec: run.sh (the clone is no longer shallow: no fetch)
+RUNNING 07:24Z: 1 gate-log lines; free disk 9 GB; LONG COPY | 10800_000 count 6
