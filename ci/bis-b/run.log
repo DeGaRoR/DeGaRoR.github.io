@@ -1,2 +1,4 @@
 17:45:00 fresh detached worktree /workspace/wt-bis-b at master 6758e30af59175d5cf6f466f64d63c3ee72989ca
 17:45:01 merged: HEAD 0da7e2d952895c78b97bff1a90b0fd293db41d75 (exit 0)
+17:45:09 START POSETOL
+17:56:41 POSETOL: exit 0, 690 s, GATE POSETOL: PASS

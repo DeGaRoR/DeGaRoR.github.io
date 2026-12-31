@@ -26,3 +26,25 @@ edit 3 (_dmg_upload_check.js): count 1
 edit 4 (_dmg_upload_check.js): count 1
 edit 5 (_dmg_upload_check.js): count 1
   tracked diff after the edits:  2 files changed, 5 insertions(+), 5 deletions(-)
+
+===== POSETOL: node tools/_posetol_check.js: exit 0, wall 690 s; GATE POSETOL: PASS; peak tree RSS 9854 MB at 17:56:18; peak single process 9854 MB (node tools/_posetol_check.js )
+  GATE lines:
+    GATE POSETOL: PASS
+  FAIL rows (word for word):
+  DIAG lines:
+      DIAG f144 game taxi cg -151.8187,31.7339,614.8874 t 2.7333
+      DIAG f144 ref taxi cg -151.8187,31.7339,614.8874 t 2.7333
+      DIAG f145 game cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+      DIAG f145 ref cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+      DIAG f146 game cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+      DIAG f146 ref cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+  POSETOL's per-phase summary lines:
+      (taxi: 144 frames, largest gap 5.175 mm / 0.154 px past the floors; forced 0 (largest 0.000 mm); why {"eye":144}; negative 0 over, 0.00 px)
+      (cockpit: 60 frames, largest gap 1.221 mm / 0.038 px past the floors; forced 0 (largest 0.000 mm); why {"cockpit":60}; negative 0 over, 0.00 px)
+      (back to orbit: 96 frames, largest gap 2.297 mm / 0.035 px past the floors; forced 1 (largest 0.000 mm); why {"inside":1,"eye":94,"net":1}; negative 0 over, 0.00 px)
+      (pause: 60 frames, largest gap 1.406 mm / 0.016 px past the floors; forced 30 (largest 0.273 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+      (photo: 60 frames, largest gap 1.289 mm / 0.014 px past the floors; forced 30 (largest 0.049 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+      (hard landing: 310 frames, largest gap 4.019 mm / 0.037 px past the floors; forced 246 (largest 0.000 mm); why {"net":1,"eye":64,"not asked":244,"dmg":1}; negative 0 over, 0.00 px)
+      (negative: 180 frames, largest gap 35.403 mm / 1.139 px past the floors; forced 2 (largest 0.000 mm); why {"eye":178,"net":2}; negative 877 over, 1.14 px)
+  NEGATIVE CONTROL row(s):
+      PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]
