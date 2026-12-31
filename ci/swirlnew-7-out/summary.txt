@@ -94,3 +94,11 @@ SIMWORKER PASS    51.6 s
    timing:   the host: 254 steps in 3.5 s + the freeze, step 3.221 ms (eased), dilation 0.997, dropped 0.000 s (0 turns), 255 snapshots, buffers allocated 0 (0 after the first second), 239 frames drawn
    timing:   ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (518 ms)
 == SIMWORKER-EDGES start 04:28:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+   SIMWORKER-EDGES exit 0 04:57:01; peak RSS of all node processes 9058 MB, of the biggest one 8968 MB (9184164 /opt/node22/bin/node --max-old-space-size=6000 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_simworker_edges_check.js); OOM kills during 0
+GATE SIMWORKER-EDGES: PASS
+SIMWORKER-EDGES PASS  1739.4 s
+   timing:   simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 8169 ms
+   timing:   wall: inline 401 s, simw 387 s; rss 6776 / 8935 MB
+   timing:   simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 3000 seen 2999, wvBad 0, strays 0, the world made in the shed in 8081 ms
+   timing:   wall: inline 503 s, simw 448 s; rss 6797 / 8964 MB
+== SIMWORKER-PAGE start 04:57:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
