@@ -7,3 +7,14 @@ cfeab6d3186871a5c1c39de1517517bf21cc004f8d32c1186e86df315b7c6fd6  sw.js
 50338deb73ab56ce208d30b611c4f6fde818f5c336052d3a713e9fa7fa124f60  version.json
 da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
 3-hour copy made (unused: the run is direct)
+
+######## node tools/_dmg_upload_check.js --shard=2/3 : exit 0, wall 615 s, end 18:37:55, kills in dmesg 0
+-- GATE lines:
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 2/3]
+GATE DMGUPLOAD: PASS
+-- FAIL rows:
+-- the metal lines (extra / ROLL-OUT SHOT and all):
+  cub THE ROLL-OUT SHOT: fresh - {"frames":669,"worst":0,"shot":668}; after the crash - {"frames":655,"worst":0,"shot":654} (the shot’s wreck resets 0)
+  cub: the wreck objects at the crash {"twins":57,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub Fly again: the wreck objects at the crash {"twins":28,"ws":0}, after {"twins":0,"ws":0,"extra":[]}
+DONE f2-dmg2 18:37:55
