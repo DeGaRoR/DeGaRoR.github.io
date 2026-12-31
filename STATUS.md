@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T09:23:16Z (UTC)
+- updated: 2026-12-31T09:33:39Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: plantcuts-5 HERE (alone)
-- last progress: 09:23Z plantcuts-5 started (ancestor e7faf15733 yes; mutant counts 1/2/2/1 match)
+- running job: plantcuts-5 HERE; then plantcuts-6
+- last progress: 09:33Z plantcuts-6 queued (ancestor yes; counts 1/2/2/1/1 match)
 - queue: plantcuts-5 (89f02bce0c on plantcuts-4 07d1b78259; e7faf15733 ancestor: yes; M1/M5/M6/M7 counts 1/2/2/1 as given): RUNNING HERE since 09:21Z
+plantcuts-6 (57521a2908 on plantcuts-5 89f02bce0c; e7faf15733 ancestor: yes; M1/M5/M6/M7/M8 counts 1/2/2/1/1 as given): NEXT, by itself after plantcuts-5 is pushed
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
