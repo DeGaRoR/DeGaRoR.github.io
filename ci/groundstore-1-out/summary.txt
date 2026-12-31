@@ -109,3 +109,12 @@ GATE GRASSSIDES
 GATE GRASSSIDES: PASS
 GRASSSIDES PASS    12.6 s
 == LAWN start 05:48:39: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAWN
+   LAWN exit 0 05:49:19; peak RSS of all node processes 2924 MB, of the biggest one 2885 MB (2954372 /opt/node22/bin/node _lawn_check.js); OOM kills during 0
+GATE LAWN
+GATE LAWN: PASS
+LAWN      PASS    38.5 s
+   timing:   info the lawn's cells: 194 built, mean 1.8 ms, the slowest 9.2 ms (dens 300, cell 4 m, node)
+   timing:   ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
+   timing:   ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
+   timing:   ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 7.21 ms (the near grass 2.01, the lawn 5.19))
+== ROCKMAP start 05:49:19: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
