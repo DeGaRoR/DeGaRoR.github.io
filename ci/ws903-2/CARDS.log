@@ -1,0 +1,11 @@
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+
+──────── summary ────────
+CARDS     PASS     3.3 s
+total              3.3 s
+
+BATTERY: PASS
+CARDS exit 0, wall 4 s
+CARDS peak tree RSS 668688 kB; peak single process 169932 kB (chrome)
