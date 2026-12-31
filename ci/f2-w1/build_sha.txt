@@ -1,0 +1,8 @@
+BUILD exit 0, wall 3 s (sources only, not committed)
+3e1a367ddb27a572a65d04658d25f0140042d96477525a9958bae2269e24898c  index.html
+e4834ff4fde4fda79c791a5bff07b3e2d9631529bbf98c514ea8d1df3551017c  dev.html
+cfeab6d3186871a5c1c39de1517517bf21cc004f8d32c1186e86df315b7c6fd6  sw.js
+56a7bb5cd80d4bcc7ac6f056ef2978030b06a6e63cc1880cad7a496909b709ce  version.json
+da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
+version.json: {"build":"9fd35b984f09","date":"2026-12-31T18:27:35.172Z"}
+3-hour copy: 1 line(s) changed
