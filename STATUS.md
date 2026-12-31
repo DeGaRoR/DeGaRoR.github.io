@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: RUNNING
-- updated: 2026-12-31T10:16:04Z (UTC)
+- state: IDLE
+- updated: 2026-12-31T10:52:35Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - b6t-8 RUNNING (~40 min at c30f's times). Note: this container restarted at ~10:13Z with nothing running
-- last progress: 10:16Z: b6t-8 STARTED
-- queue: 1. b6t-8 (from * A0 REDS: the Brutus-6 TRIAL fast half, N=8, alone) [RUNNING since 10:1xZ]: claude/ci/b6t-1 0638c566c, parent 05d1a4a4db (checked), fresh tree; NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 8 (list ci/b6t/b6t-W8.txt as committed: BUILD, copy, PILOTACT, QSPARITY, 4 jobs=2 lines); out ci/b6t-8-out/ on claude/ci-results-b6t-8, pushed after every line
+- running job: - none (idle, waiting for jobs)
+- last progress: 10:52Z: b6t-8 DONE @ baee7bf39 (PASS 35 / FAIL 2: MISSIONFEAS as on cand-4, WORLDRENDER NEW: renderer.getPixelRatio is not a function); queue empty
+- queue: (empty: every job asked of W8 is done)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -192,6 +192,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - chinookknown-2-WN DONE 19:04Z @ 038200c00 (ci/chinookknown-2-WN-out/ on claude/ci-results-chinookknown-2-WN), claude/ready/planes-chinookknown-2 64bde48b7 (read only), fresh tree: parent ef0180cd8e (ok); diffstat '_wingflex_check.js | 4 +++-, fixtures/wingflex_baseline.json | 1 +, 2 files changed, 4 insertions(+), 1 deletion(-)'; CHECK 0; BUILD 0; COMMITHYGIENE PASS; WINGFLEX PASS (3-hour copy, 6 min), no FAIL row; the chinook row 'KNOWN arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [baseline 1.120]' - so the 1.12 % is now a KNOWN row, not red
 - b5-final2-WB DONE 19:39Z @ 6f06899e8 (ci/b5-final2-WB-out/ on claude/ci-results-b5-final2-WB), claude/ci-input-b5-final2 cd3d1f5c6 (read only), fresh tree, NO build: one parent da78e1c307345784934b4c22e4148cd2ed1f371d (ok); diff --stat da78e1c307 cd3d1f5c6d = 8 paths, every one built-only (dev.html, handbook.d79f29c5.js -> handbook.8a526809.js, index.html, lab/index.html, lab/sw.js, sw.js, tools/flight_core.js, version.json; 5661+ / 748-); BUILT PASS, COMMITHYGIENE PASS, MEDIA PASS - PASS 3 / FAIL 0 / NO VERDICT 0, no FAIL row
 - final2-pn-A DONE 07:21Z, corrected count pushed @ c490ce07b (ci/final2-pn-A-out/ on claude/ci-results-final2-pn-A), claude/ci-input-b5-final2 cd3d1f5c6 (read only), fresh tree, NO build, the 3-hour copy, NODE_OPTIONS=--max-old-space-size=13000, each alone, no OOM kill: PASS 29 / FAIL 1 / NO VERDICT 0 of 30. The one red: FLOATBITS (2 of 4 shards, the same 4 rows as c30f-W8: 'list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)', 'list:58 edited: the same rows built twice ... (2 objects differ)', 'list:58 edited: three walks ... (A/B 2, A/C 2 objects differ)', 'list:27 as loaded ... (300 objects differ)'). 29 of 30 were pushed by 06:26Z, before the 07:00Z due time; the 30th, OPENORDER (4 shards, 55 min), PASS at 07:21Z. Note: the job's own DONE line said 'PASS 27' - a W8 counter bug (read each gate's first GATE line; DRAGPAUSE and OPENORDER print a title/shard line first), corrected in summary.txt and the last subject
+- b6t-8 (the Brutus-6 TRIAL fast half, N=8) DONE 10:51Z @ baee7bf39 (ci/b6t-8-out/ on claude/ci-results-b6t-8: summary.txt + every line's log), claude/ci/b6t-1 0638c566c (parent 05d1a4a4db, ok), fresh tree, alone, NODE_OPTIONS=--max-old-space-size=13000, list as committed (its jobs=2 lines as jobs=2, no OOM kill, no alone rerun needed). run.sh's last line: 'REDS C30F W 8 DONE 10:51:47: PASS 35 / FAIL 2 / NO VERDICT 0' (the runner, copied from c30f, keeps c30f's label). The 2 reds: MISSIONFEAS FAIL (2: '3d the last flight taxis in after its roll-out (TAXI-HOME) (...ROLLOUT>STOPPED)' and '3d ...and stops on the stand (920 m)' - the same 2 rows as c30f-W8 on cand-4) and WORLDRENDER FAIL - NEW vs c30f-W8 (it passed there): 'world build threw: TypeError: renderer.getPixelRatio is not a function at bakeImpostorAtlasNow (...test_world_render.js:292 eval, <anonymous>:5559:29) at bakeImpostorAtlas (...:5118:21)' - the trial's impostor bake asks the node test renderer for getPixelRatio, which that stub does not have. (The 'FAIL selftest generic cover / off axis' rows in line 6's log are ENGHEADS' selftest controls; ENGHEADS PASS)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
