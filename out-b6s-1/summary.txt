@@ -16,3 +16,18 @@ DMGWIND   PASS   868.9 s
 GATE LIGHTWING: PASS
 LIGHTWING PASS   323.4 s
 == line 6 start 13:00:17: for n in 124 50; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 6 exit 0 13:15:25
+## DERIVED list:124
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:50
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W1, 13:15:25)
+ROUTE PASS       1 PASS;
+DMGWIND PASS       1 PASS;
+LIGHTWING PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:124 PASS
+list:50 PASS
+REDS C30F W 1 DONE 13:15:25: PASS 3 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
