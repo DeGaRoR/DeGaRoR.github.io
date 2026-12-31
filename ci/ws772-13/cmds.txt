@@ -1,0 +1,3 @@
+# ws772-13 (W3): from flyDiy/ of a fresh detached worktree at 1868c02ddba1be1aae4e51c727f4f56bd81dd2a9, the committed script as committed, untouched, no cap of mine:
+cd flyDiy && bash ci_input/ws772/job13.sh ../ci/ws772-13
+# every file it writes in ci/ws772-13 is pushed at ci/ws772-13/ (exit.txt ends ALL DONE); walls.txt = each exit.txt line's UTC time (my watcher); builds never committed
