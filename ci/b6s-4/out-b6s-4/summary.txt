@@ -36,3 +36,7 @@ ULTRALIGHT PASS   658.5 s
 GATE FLEX: PASS
 FLEX      PASS   545.0 s
 == line 10 start 14:22:38: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-FLOAT
+   line 10 exit 0 14:32:51
+GATE SIMWORKER-FLOAT: PASS
+SIMWORKER-FLOAT PASS   613.0 s
+== line 11 start 14:32:51: for n in 129 58 18 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
