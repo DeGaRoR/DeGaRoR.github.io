@@ -38,3 +38,5 @@ GATE COVER: FAIL (1)
    every FAIL row:
   FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec 12:54: "You keep all the beds, but within the beds, 1/10 of the density"): every bed stands, USER_FERN_IN of the fern and USER_FLOWER_IN of the flowers inside (the shipped CUT the same), those that stay where they stood  (CUT 0.12 / 0.25 vs the pick 0.1 / 0.25; fern 24940 -> 3073 (x0.12, 100.0 % where today's stood), squares with a fern 437 -> 349 (80 % kept); fireweed 94 -> 23 (x0.24))
    kills in dmesg so far: 0
+M18 check: the 15e FAIL row carries 'CUT 0.12 / 0.25 vs the pick 0.1 / 0.25': 1
+DONE plantcuts-11 12:55:48
