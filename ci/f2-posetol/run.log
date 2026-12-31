@@ -2,3 +2,5 @@
 18:27:31 build exit 0 (4 s)
 18:27:34 START run 1
 18:38:21 run 1: exit 0, 644 s, GATE POSETOL: PASS
+18:38:23 git status (tracked) at the end:  M flyDiy/dev.html; M flyDiy/index.html; M flyDiy/lab/index.html; M flyDiy/lab/sw.js; M flyDiy/sw.js; M flyDiy/tools/flight_core.js; M flyDiy/version.json;
+18:38:27 worktree removed

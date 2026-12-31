@@ -39,3 +39,6 @@ sha256 of the built files:
       PASS 4 ?posetol=0: no link-only frame, no rig kept  [link-only 0, rigs kept 0]
       PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]
       PASS   no new page errors  [0 vs 0]
+
+== SUMMARY:
+run 1: exit 0, wall 644 s, GATE POSETOL: PASS; peak tree RSS 9958 MB at 18:37:40; peak single process 9919 MB (/opt/node22/bin/node _posetol_check.js )
