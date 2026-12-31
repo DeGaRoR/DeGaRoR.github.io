@@ -41,3 +41,19 @@ GATE PROFILE - the climb on speed, the planned vertical profile, the rough perce
 GATE PROFILE: PASS
 PROFILE   PASS   422.6 s
 == line 11 start 14:09:33: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROPCLEAR,FLIGHTSCRIPT,STRIPINC,LINEUP,SKISFLY,GROUNDCEIL
+   line 11 exit 1 14:39:24
+GATE FLIGHTSCRIPT: PASS
+GATE LINEUP: FAIL (1)
+GATE SKISFLY: PASS
+GATE STRIPINC - build 7968f53fa927; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+GATE STRIPINC: PASS
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+GATE PROPCLEAR: PASS
+GATE GROUNDCEIL: PASS
+FLIGHTSCRIPT PASS   433.3 s
+LINEUP    FAIL   261.6 s
+SKISFLY   PASS   267.0 s
+STRIPINC  PASS   478.4 s
+PROPCLEAR PASS   409.4 s
+GROUNDCEIL PASS  1045.6 s
+== line 12 start 14:39:24: for n in 106 113 6; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
