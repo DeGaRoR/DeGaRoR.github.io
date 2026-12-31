@@ -30,3 +30,5 @@ PREMISES  PASS   120.5 s
   PREMISES, WORKER-4's note: its log prints no timed row of its own (11 lines in all; '588 checks on 6 fixture(s), the flight world loaded' and the two notes 5b and 14e); its only times are the gate's own wall 120.5 s (run_gates) / 120.7 s (WORKER-4's timer).
 PREMRASTER | exit 0 | GATE PREMRASTER: PASS | peak RSS 1981 MiB summed tree / 1943 MiB largest process | wall 497.3 s | 02:44:40-02:52:58Z
 PREMRASTER PASS   496.8 s  [1 row PARKED]
+PREMCOOK | exit 0 | GATE PREMCOOK: PASS | peak RSS 6521 MiB summed tree / 6486 MiB largest process | wall 872.0 s | 02:53:01-03:07:33Z
+PREMCOOK  PASS   872.0 s  [1 row PARKED]
