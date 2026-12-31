@@ -8,3 +8,13 @@ sha256sum after the build (from flyDiy/):
   caf67aaa23ad2abc469b04de355deffeb3f38d0a71bca4cf7421afdfd4b94826  version.json
   da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
   version.json: {"build":"9fd35b984f09","date":"2026-12-31T18:27:46.874Z"}
+DMGUPLOAD shard 0/3 | exit 0 | GATE DMGUPLOAD: PASS | wall 1025.2 s | peak RSS 9963 MiB | 18:27:49-18:44:54Z
+  metal line: GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 0/3]
+  metal line:   metal: fresh - 396 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":10,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 396 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19127,"subs":30165,"contexts":3}; drawn meshes by class {"mesh":55,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":161,"merge":{"ext":{"from":100,"to":
+  metal line:   metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal line:   metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  metal line:   metal: fresh - 1203 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1203 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20551,"subs":57293,"contexts":3}; drawn meshes by class {"mesh":160,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  metal line:   metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+  metal line:   metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  metal line:   cub FLY AGAIN after the crash (damage OFF): the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; removed triangles at the crash 0 meshes, after Fly again []; hidden fresh 167 / after 167; members against their fold []; the wreck layer idle
+DONE f2-dmg0 18:44:54Z
