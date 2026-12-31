@@ -27,3 +27,18 @@ DIAG-EDITS APPLIED
  flyDiy/tools/_dmg_upload_check.js | 8 ++++----
  flyDiy/tools/_posetol_check.js    | 2 +-
  2 files changed, 5 insertions(+), 5 deletions(-)
+
+######## POSETOL: node tools/_posetol_check.js : exit 0, wall 626 s, end 17:57:58, kills in dmesg 0
+-- GATE lines:
+GATE POSETOL: PASS
+-- FAIL rows:
+-- DIAG lines:
+  DIAG f144 game taxi cg -151.8187,31.7339,614.8874 t 2.7333
+  DIAG f144 ref taxi cg -151.8187,31.7339,614.8874 t 2.7333
+  DIAG f145 game cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+  DIAG f145 ref cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+  DIAG f146 game cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+  DIAG f146 ref cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+-- per-phase summary lines / NEGATIVE CONTROL:
+  PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1
+  PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]
