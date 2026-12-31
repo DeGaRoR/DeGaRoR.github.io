@@ -1,0 +1,7 @@
+birdq-2 HEAD 21f8038536944e42490e5d436bc4cd278d9fe0e5 bad(birdq-1 step 1) 72ca00452a good(WS-088) 4ab59993cf node v22.24.0 git 2.43.0 nproc 4
+END bad 72ca00452a | exit 1 (0 flew, 1 never airborne)
+  outcome rejected-takeoff | quality null air 0 s leg 0 s | 
+  phases 8 ABORT > 9.9 STOPPED
+  verdicts 8 rejected-takeoff: not accelerating (-0.39 m/s^2 at V=6.1) — thrust is going nowhere
+  sim 11.9 s, max agl - m, wall 10.1 s
+  exit 1
