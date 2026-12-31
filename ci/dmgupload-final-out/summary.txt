@@ -1,10 +1,10 @@
 DONE dmgupload-final (URGENT; claude/ci/brutus6-final-built 5821f9cdfc, SHA checked; fresh worktree, NOT rebuilt (built); WORKER-7, alone; NODE_OPTIONS=--max-old-space-size=13000; the check run directly as run_gates spawns it: node tools/_dmg_upload_check.js --shard=0/3 (it ran outside run_gates; no fallback needed); 16:54-17:45Z 31 Dec).
   RESULT: run1 and run2 both 'GATE DMGUPLOAD: FAIL' with the same one FAIL row word for word; the DIAG run (verdict not counted) names the extra mesh.
-  run1: exit 1, peak 9975 MB, OOM kills 0; start 16:54:13Z, end Z, wall -60853 s; GATE DMGUPLOAD: FAIL
+  run1: exit 1, peak 9975 MB, OOM kills 0; start 16:54:13Z, end 17:10:40Z, wall 987 s; GATE DMGUPLOAD: FAIL
       FAIL  metal: THE WRECK RIDES THE NEXT FLIGHT (crash -> the shed -> roll-out): 0 cut-copy twins, 0 wing-structure meshes, drawn beyond the fresh aeroplane: Mesh 149 -> 150 (bake off)
-  run2: exit 1, peak 9955 MB, OOM kills 0; start 17:10:40Z, end Z, wall -61840 s; GATE DMGUPLOAD: FAIL
+  run2: exit 1, peak 9955 MB, OOM kills 0; start 17:10:40Z, end 17:27:29Z, wall 1009 s; GATE DMGUPLOAD: FAIL
       FAIL  metal: THE WRECK RIDES THE NEXT FLIGHT (crash -> the shed -> roll-out): 0 cut-copy twins, 0 wing-structure meshes, drawn beyond the fresh aeroplane: Mesh 149 -> 150 (bake off)
-  diag: exit 1, peak 9938 MB, OOM kills 0; start 17:27:29Z, end Z, wall -62849 s; GATE DMGUPLOAD: FAIL
+  diag: exit 1, peak 9938 MB, OOM kills 0; start 17:27:29Z, end 17:45:05Z, wall 1056 s; GATE DMGUPLOAD: FAIL
       FAIL  metal: THE WRECK RIDES THE NEXT FLIGHT (crash -> the shed -> roll-out): 0 cut-copy twins, 0 wing-structure meshes, drawn beyond the fresh aeroplane: Mesh 149 -> 150 | DIAG Mesh < Group < Group < craft | mat aeroskin:scuff:MeshPhysicalMaterial 80 -> 81 (bake off)
   The metal lines (all three runs alike but for the DIAG entry): the crash {"br":178,"wreck":11} (bake on) / {"br":178,"wreck":10} (DEFAULT PATH, bake off); THE ROLL-OUT SHOT after the crash: {"frames":665,"worst":0,"shot":664} with the bake on, {"frames":0,"worst":0,"shot":0} on THE DEFAULT PATH ('no roll-out shot frames seen after the crash - the shot row tests nothing'); twins at the crash 23 (bake on) / 56 (default), after the shed and the roll-out 0 / 0; extra: [] (bake on) / ["Mesh 149 -> 150"] (default path).
   DIAG line (4 replacements counted 1 1 1 1; node --check ok; the file checked out back after, git diff empty):
