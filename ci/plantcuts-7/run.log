@@ -22,3 +22,5 @@
 11:56:13 [M10] COVER PASS (73 s, exit 0)
 11:56:13 START M10 GREENGRASS
 11:56:58 [M10] GREENGRASS PASS (43 s, exit 0)
+11:57:02 git status (tracked, built aside) at the end: 
+11:57:07 worktree removed

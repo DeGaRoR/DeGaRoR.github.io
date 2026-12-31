@@ -134,3 +134,16 @@ build: exit 0, 3 s (never committed)
   the 15d / 15e / 10e rows:
       ok   10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and its own length (PLANTCUTS-7: no length cap); ?typecap=0 its own; the meadow the same either way  ({"capped":[1,2,12],"typecap0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":0})
   undone; source diff now: '' EMPTY
+
+== SUMMARY:
+[A] COMMITHYGIENE PASS (wall 1 s, exit 0; peak tree RSS 221 MB at 11:44:57; peak single process 183 MB (/opt/node22/bin/node _commit_hygiene.js ))
+[A] COVER PASS (wall 73 s, exit 0; peak tree RSS 1376 MB at 11:46:11; peak single process 1337 MB (/opt/node22/bin/node _cover_check.js ))
+[A] GREENGRASS PASS (wall 45 s, exit 0; peak tree RSS 724 MB at 11:46:44; peak single process 685 MB (/opt/node22/bin/node _greengrass_check.js ))
+[M1] COVER FAIL (wall 74 s, exit 1; peak tree RSS 1401 MB at 11:48:22; peak single process 1362 MB (/opt/node22/bin/node _cover_check.js ))
+[M5] COVER FAIL (wall 80 s, exit 1; peak tree RSS 1388 MB at 11:49:50; peak single process 1350 MB (/opt/node22/bin/node _cover_check.js ))
+[M6] COVER FAIL (wall 72 s, exit 1; peak tree RSS 1343 MB at 11:51:11; peak single process 1304 MB (/opt/node22/bin/node _cover_check.js ))
+[M7] COVER FAIL (wall 73 s, exit 1; peak tree RSS 1386 MB at 11:52:33; peak single process 1347 MB (/opt/node22/bin/node _cover_check.js ))
+[M8] COVER FAIL (wall 72 s, exit 1; peak tree RSS 1385 MB at 11:53:54; peak single process 1346 MB (/opt/node22/bin/node _cover_check.js ))
+[M9] GREENGRASS FAIL (wall 45 s, exit 1; peak tree RSS 726 MB at 11:54:33; peak single process 687 MB (/opt/node22/bin/node _greengrass_check.js ))
+[M10] COVER PASS (wall 73 s, exit 0; peak tree RSS 1422 MB at 11:56:11; peak single process 1384 MB (/opt/node22/bin/node _cover_check.js ))
+[M10] GREENGRASS PASS (wall 43 s, exit 0; peak tree RSS 647 MB at 11:56:50; peak single process 608 MB (/opt/node22/bin/node _greengrass_check.js ))
