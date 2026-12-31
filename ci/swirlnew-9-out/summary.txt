@@ -85,3 +85,7 @@ ENGCONFIG PASS   177.9 s
    timing:   ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (14411 ms)
    timing:   ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (14077 ms)
 == HEADING start 07:21:38: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HEADING
+   HEADING exit 0 07:22:27; peak RSS of all node processes 925 MB, of the biggest one 658 MB (674684 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/sw9/wt/flyDiy/tools/_load_build.js --child); OOM kills during 0
+GATE HEADING: PASS
+HEADING   PASS    48.1 s
+== RPM start 07:22:27: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RPM
