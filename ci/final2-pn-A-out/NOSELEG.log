@@ -1,0 +1,44 @@
+=== NOSELEG ===
+T-RUEX (8 Nov) (builds/cessna172r_2026-11-08.json)
+  ok    COWL  T-RUEX (8 Nov): the cowl is drawn ahead of the body (the published front 4.0567 past the body's 3.1274)
+  ok    SAME  T-RUEX (8 Nov): the gear with the cowl drawn = the gear on the body alone, to the bit (21396 / 21396 vertices, largest difference 0.00e+0 m; axles same, pose same)
+  ok    SAME  T-RUEX (8 Nov): and the cowl shown again draws it again, to the bit
+  ok    FRAME T-RUEX (8 Nov): the nose leg is drawn - its mount: frame, station 3.0900 m (the body's front 3.1274), axle [0.0000, -0.9297, 3.2820], wheel radius 0.1800
+  ok    ROW   T-RUEX (8 Nov): the anchor row has something to change (noseCowl true, with the cowl hidden false)
+  ok    ABSENT T-RUEX (8 Nov): on the fuselage the save writes no s2Anchor (undefined)
+  ok    CHOICE T-RUEX (8 Nov): on the cowl the gear reads the cowl (largest difference to the fuselage's 8.08e-2 m; nose axle [0.0000, -0.9297, 3.2820], mount frame; pose pitch -0.0821 gy -0.8375 against -0.0821 / -0.8375)
+  ok    CHOICE T-RUEX (8 Nov): on the cowl with the cowl hidden = the fuselage's with it hidden, to the bit (largest difference 0.00e+0 m)
+  ok    CHOICE T-RUEX (8 Nov): and built again, the same, to the bit
+  ok    KEPT  T-RUEX (8 Nov): on the cowl the save writes s2Anchor 1 (1)
+  ok    KEPT  T-RUEX (8 Nov): opened again, the cowl's gear, to the bit (largest difference 0.00e+0 m; anchor 1)
+Cessna STOL (builds/cessna_stol_2026-12-07.json)
+  ok    COWL  Cessna STOL: the cowl is drawn ahead of the body (the published front 4.0167 past the body's 3.1274)
+  ok    SAME  Cessna STOL: the gear with the cowl drawn = the gear on the body alone, to the bit (17522 / 17522 vertices, largest difference 0.00e+0 m; axles same, pose same)
+  ok    SAME  Cessna STOL: and the cowl shown again draws it again, to the bit
+  ok    FRAME Cessna STOL: the nose leg is drawn - its mount: skin, station 3.2100 m (the body's front 3.1274), axle [0.0000, -1.1499, 3.2820], wheel radius 0.2900
+  ok    ROW   Cessna STOL: the anchor row has something to change (noseCowl true, with the cowl hidden false)
+  ok    ABSENT Cessna STOL: on the fuselage the save writes no s2Anchor (undefined)
+  ok    CHOICE Cessna STOL: on the cowl the gear reads the cowl (largest difference to the fuselage's 4.72e-1 m; nose axle [0.0000, -1.6024, 3.2820], mount skin; pose pitch -0.3622 gy -0.6304 against -0.1313 / -1.0010)
+  ok    CHOICE Cessna STOL: on the cowl with the cowl hidden = the fuselage's with it hidden, to the bit (largest difference 0.00e+0 m)
+  ok    CHOICE Cessna STOL: and built again, the same, to the bit
+  ok    KEPT  Cessna STOL: on the cowl the save writes s2Anchor 1 (1)
+  ok    KEPT  Cessna STOL: opened again, the cowl's gear, to the bit (largest difference 0.00e+0 m; anchor 1)
+PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
+  ok    COWL  PA-28 Cherokee: the cowl is drawn ahead of the body (the published front 3.8716 past the body's 2.7921)
+  ok    SAME  PA-28 Cherokee: the gear with the cowl drawn = the gear on the body alone, to the bit (22261 / 22261 vertices, largest difference 0.00e+0 m; axles same, pose same)
+  ok    SAME  PA-28 Cherokee: and the cowl shown again draws it again, to the bit
+  ok    FRAME PA-28 Cherokee: the nose leg is drawn - its mount: skin, station 3.0000 m (the body's front 2.7921), axle [0.0000, -0.8927, 3.3020], wheel radius 0.2400
+  ok    ROW   PA-28 Cherokee: the anchor row has something to change (noseCowl true, with the cowl hidden false)
+  ok    ABSENT PA-28 Cherokee: on the fuselage the save writes no s2Anchor (undefined)
+  ok    CHOICE PA-28 Cherokee: on the cowl the gear reads the cowl (largest difference to the fuselage's 8.68e-1 m; nose axle [0.0000, -1.2771, 3.3020], mount skin; pose pitch -0.2613 gy -0.6209 against -0.0630 / -0.9230)
+  ok    CHOICE PA-28 Cherokee: on the cowl with the cowl hidden = the fuselage's with it hidden, to the bit (largest difference 0.00e+0 m)
+  ok    CHOICE PA-28 Cherokee: and built again, the same, to the bit
+  ok    KEPT  PA-28 Cherokee: on the cowl the save writes s2Anchor 1 (1)
+  ok    KEPT  PA-28 Cherokee: opened again, the cowl's gear, to the bit (largest difference 0.00e+0 m; anchor 1)
+GATE NOSELEG: PASS
+
+──────── summary ────────
+NOSELEG   PASS  1818.0 s
+total           1818.0 s
+
+BATTERY: PASS
