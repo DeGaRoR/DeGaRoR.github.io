@@ -12,3 +12,10 @@ TOUR      PASS  4753.5 s
 GATE GDSLICE: PASS
 GDSLICE   PASS  1459.6 s
 == line 5 start 14:01:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+   line 5 exit 0 15:00:23
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+EDITFASTEQ PASS  1250.1 s  [4 shards]
+== line 6 start 15:00:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
