@@ -441,7 +441,7 @@ var COVER_RING = (() => {
     subalpine:     { h: 0.50, sigma: 0.35, dens: 1.1, fieldPatch: 12, fieldShare: 0.75 },
     // 18 LAKESHORE (the user 17 Nov, the floatplane lake: "Tall, lush grass is what strikes me first"): tall, dense, lifted toward a lush
     // green over the ground's colour (tint, a multiplier) and never dark (its own floor over the field's minAlb)
-    lakeshore:     { h: 0.85, sigma: 0.30, dens: 1.8, tint: [0.85, 1.25, 0.75], minAlb: 0.10 },
+    lakeshore:     { h: 0.85, sigma: 0.30, dens: 1.8, tint: [0.85, 1.25, 0.75], minAlb: 0.10, hCap: 1.4 },   // (hCap: its own length cap, PLANTCUTS-9 - the shore a little taller than the common 1.2)
   };
   const FIELD_MEADOW = FIELD_TYPES.grassland;
   // GRASS ON GREEN (LOOK-1 15 Nov; the user: "everything green should get some grass ... Flight simulator would spawn grass on
@@ -563,7 +563,7 @@ var COVER_RING = (() => {
           root: 1, rootH: 1.4,   // (VEG-LOOK, the user 20 Dec: dark roots 1.00; was 0.6, 0.8)   // (VEG-ROOT 10 Nov ~21:30: the field is grass_reed, MID; 22:20 its fade to 80 %) G2571: the root gradient's strength (0 = none) and the share of the tuft's height it fades out by (VEG-ROOT 9 Nov: on, the cover's row)
           lakeMargin: 0.03,      // G2572: how far ABOVE a lake's water the ground must stand for a tuft (m; render_world okAt; the sea keeps 0.3)
           tufts: 70, cards: 3, variants: 2, block: 2, sizeFade: 1, sizeMax: 1, hRef: 0.3, blotch: 0.05, clumpM: 4, clumpAmp: 0.3, hK: 1, sigmaK: 1, tier: 1, trunc: 1, minAlb: 0.06,
-          colour: 1, match: 1, vary: 0.05, cutH: 0.08, cutSigma: 0.1, cutDens: 1.2, mownK: 0, typeCap: 1, hCap: 0, sparse: 1, clumps: 3, wideK: 1, wideD: [20, 45], tallH: 0.4, tallSigma: 0.3, minH: 0.3,   // tallH: the cut beside a soft strip (GRASS TO THE EDGE, the user: "taller grass on the strip side"); minH: THE SHORTEST GRASS - a floor on every mown height (the user, 16 Nov eve: "no grass should be smaller than 30 cm I think, even mown"; 0 = as before); a grass strip's running surface (stripH) is the runway's, not floored
+          colour: 1, match: 1, vary: 0.05, cutH: 0.08, cutSigma: 0.1, cutDens: 1.2, mownK: 0, typeCap: 1, hCap: 1.2, sparse: 1, clumps: 3, wideK: 1, wideD: [20, 45], tallH: 0.4, tallSigma: 0.3, minH: 0.3,   // tallH: the cut beside a soft strip (GRASS TO THE EDGE, the user: "taller grass on the strip side"); minH: THE SHORTEST GRASS - a floor on every mown height (the user, 16 Nov eve: "no grass should be smaller than 30 cm I think, even mown"; 0 = as before); a grass strip's running surface (stripH) is the runway's, not floored
           stripH: 0.07, stripDens: 0,   // WS-119 (the user 30 Nov: "the very short grass on the central part of the grass runway does not look good, you may remove it"): 0 = none on a grass strip's running surface (1 = before); the lawn's stripDens likewise
           green: 1, greenDens: 0.8, greenLo: 1.05, greenSpan: 0.3, plainGreen: 1,   // GRASS ON GREEN (15 Nov): green 0 = today's (the A/B)
           feather: 0,
@@ -581,10 +581,11 @@ var COVER_RING = (() => {
     if (FIELD && !LAWN) { S.on = FIELD_ON; try { const m = /[?&]grassfield=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {}
       try { const m = /[?&]mownk=([0-9.]+)/.exec(location.search); if (m && isFinite(+m[1])) S.mownK = Math.max(0, Math.min(1, +m[1])); } catch (e) {}   // MOWN-K's rig (above the lawn's take)
       try { if (/[?&]typecap=0(?:&|$)/.test(location.search)) S.typeCap = 0; } catch (e) {}   // WS-907's A / B
-      // PLANTCUTS-7 (the user 31 Dec 12:30, at the lake pictures: "I prefer the 1.9 meters that the lakeside was allowed to reach for the
-      // grass ... but the density can go down"): the LENGTH's cap is gone - hCap 0 = none, a type stands at its own length x hK; the density's
-      // cap at the user's row stays. ?hcap=1.2 = WS-907's cap for the A / B
+      // PLANTCUTS-9 (the user 31 Dec 13:0x: "if we allow the grass to grow so tall, then it just swallows even the ferns ... you're probably
+      // right to cap the grass ... Nevertheless, I think we could still allow a little extra for the shores"): hCap 1.2 m again for every type,
+      // and a type may name its own (its row's hCap: the lakeshore 1.4). ?hcap= sets the common one (0 = none); ?shorecap= the lakeshore's
       try { const m = /[?&]hcap=([0-9.]+)(?:&|$)/.exec(location.search); if (m && isFinite(+m[1])) S.hCap = +m[1]; } catch (e) {}
+      try { const m = /[?&]shorecap=([0-9.]+)(?:&|$)/.exec(location.search); if (m && isFinite(+m[1])) FIELD_TYPES.lakeshore.hCap = +m[1]; } catch (e) {}
       try { const m = /[?&]fieldwide=([0-9.]+)/.exec(location.search); if (m && isFinite(+m[1])) S.wideRig = Math.max(0.1, Math.min(1, +m[1])); } catch (e) {} }   // FIELD-WIDE's rig: wins over the menu's row
     // the lawn's own dials over the field's (its cards a square metre of FULLY cut ground, the mown lengths, a short reach - a card is
     // small - and the size fade's reference at the lawn's own length, so an 8 cm card is drawn to the whole reach). ?lawn=1 / 0 forces it
@@ -632,6 +633,7 @@ var COVER_RING = (() => {
     // mesh that is neither grass nor flower (the ferns, the reeds); the shrubs and the forest edge's shrubs below
     const inK = c => c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernIn') : /^flower_/.test(c.name) ? dialK('flowerIn') : 1;   // FERN-IN / FLOWER-IN: the share kept inside a bed
     const evenK = (c, row, place) => (row.patch !== undefined ? row.patch : (place.patch || 0)) ? 1 : inK(c);   // (a fern or flower planted WITHOUT beds: the share goes on its count, evenly - as bedsK did before)
+    const capOf = T => (T && T.hCap !== undefined ? T.hCap : S.hCap);   // PLANTCUTS-9: a grass type's length cap - its own (the lakeshore 1.4), else the common hCap
     const fernOut = (c, x, z) => { const k = inK(c); return k < 1 && hsh(Math.round(x * 23.3) + 71, Math.round(z * 21.7) - 59) >= k; };   // a fern or a flower dropped inside its bed (its own position's hash)
     const bedsK = c => c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernBeds') : /^flower_/.test(c.name) ? dialK('flowerBeds') : 1;   // WS-908: the beds kept
     const coverK = c => c.kind !== 'cover' ? 1 : shapedOf(c) ? (c.place.shape === 'float' ? 1 : dialK('bushes')) : /^flower_/.test(c.name) ? dialK('flowers') : /^grass/.test(c.name) ? dialK('grass') : dialK('bushes');
@@ -1452,7 +1454,7 @@ var COVER_RING = (() => {
           // below. typeCap 0 (?typecap=0) = before
           const dT = pick('dens', 1) * cov;
           T = { h: pick('h', 0.3), sigma: pick('sigma', 0.35), dens: S.typeCap && dT > 1 ? 1 : dT, clumpM: pick('clumpM', S.clumpM), clumpAmp: pick('clumpAmp', S.clumpAmp),
-                fieldPatch: pick('fieldPatch', 0), fieldShare: pick('fieldShare', 1), tint: pick('tint', null), minAlb: pick('minAlb', 0) }; }   // MOUNTAIN-VEG: the type's grass patches (the subalpine), its colour lift and floor (the lakeshore)
+                fieldPatch: pick('fieldPatch', 0), fieldShare: pick('fieldShare', 1), tint: pick('tint', null), minAlb: pick('minAlb', 0), hCap: pick('hCap', S.hCap) }; }   // MOUNTAIN-VEG: the type's grass patches (the subalpine), its colour lift and floor (the lakeshore)
         types.set(mix, T); return T; };
     }
     // THE FIELD AT A POINT (the instrument, 16 Nov - the false-colour frame): what the field plants at (x, z) by the same rules as
@@ -1481,7 +1483,7 @@ var COVER_RING = (() => {
       const cutF = cut > 0 ? 1 + ((surf ? S.stripDens : S.cutDens) - 1) * cut : 1;
       const live = ok && kill < 1 && kind !== 1 && kind !== 3;
       const wd = E.W && !surf ? E.W[k] * (1 - cut) : 0, wD = 1 + (S.weedsD - 1) * wd;
-      const tl = G.tall ? G.tall[k] : 0, T = T0 || FIELD_MEADOW, hw0 = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = S.typeCap && S.hCap > 0 && hw0 > S.hCap ? S.hCap : hw0, hc = surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl);
+      const tl = G.tall ? G.tall[k] : 0, T = T0 || FIELD_MEADOW, hw0 = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = S.typeCap && capOf(T) > 0 && hw0 > capOf(T) ? capOf(T) : hw0, hc = surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl);
       return { mix: G.mix[k], code: G.code[k], ok, kill: +kill.toFixed(3), cut: +cut.toFixed(3), tall: +tl.toFixed(3), surf: !!surf, cls: !!G.cls[k], kind,
         green: G.green ? +G.green[k].toFixed(3) : 0, col: [G.col[k * 3], G.col[k * 3 + 1], G.col[k * 3 + 2]],
         dType: dT, dGreen: +dG.toFixed(3), dTex: +dX.toFixed(3), weed: +wd.toFixed(3), perM2: live ? +(S.on ? S.tufts * d * cutF * wD * (1 - kill) * (1 + boost) * (ctx.lawnOn && ctx.lawnOn() ? 1 - cut * (1 - (G.tall ? G.tall[k] : 0) * (1 - (ctx.lawnTall ? +ctx.lawnTall() || 0 : 0))) : 1) * (S.sparse < 1 ? S.sparse * (1 - cut * (1 - tl) * (1 - Math.min(1, S.mownK / S.sparse))) : 1) : 0).toFixed(2) : 0,
@@ -1565,7 +1567,7 @@ var COVER_RING = (() => {
         const clump = 1 + T.clumpAmp * (vnoise(x, z, T.clumpM, 977) - 0.5) * 2;
         // WS-907: the type's median length x the user's hK at most hCap (1.2 m: lakeshore 0.85 x 2.2 = 1.87 m; lush = taller and greener, not
         // a hedge) - the median, so the spread and the clumps still vary round it
-        const hM = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = (S.typeCap && S.hCap > 0 && hM > S.hCap ? S.hCap : hM) * Math.exp(T.sigma * S.sigmaK * nz) * clump, hc = (surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl)) * Math.exp((surf ? S.cutSigma : S.cutSigma + (S.tallSigma - S.cutSigma) * tl) * nz);
+        const hM = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = (S.typeCap && capOf(T) > 0 && hM > capOf(T) ? capOf(T) : hM) * Math.exp(T.sigma * S.sigmaK * nz) * clump, hc = (surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl)) * Math.exp((surf ? S.cutSigma : S.cutSigma + (S.tallSigma - S.cutSigma) * tl) * nz);
         const h = hw + (hc - hw) * cut;
         // THE TIER: what this tuft's own size can show from dTier (the size fade: a short one fades nearer) - its scale over the
         // reference exactly as FADE_VS reads it (h / its variant's top, over hRef / the variants' mean top). Every test is the
@@ -2641,7 +2643,7 @@ var COVER_RING = (() => {
       fadeSet: () => FSET,   // the field's own fade uniforms (null: the shared set) - GATE COVER reads them
       lakeMargin: () => (FIELD ? Math.max(0, +S.lakeMargin || 0) : 0.3),   // G2572: render_world okAt reads it (both rings), no copy a call
       field: FIELD, lawn: LAWN, alp: ALP_ON, alpStat: () => Object.assign({ cells: cells.size }, ALP),
-      fieldAt: LAWN ? lawnAt : fieldAt, fieldAtReset: () => FA.clear(),   // (16 Nov) the instrument: what the field plants at a point, and why
+      fieldAt: LAWN ? lawnAt : fieldAt, fieldAtReset: () => FA.clear(), fieldTypes: () => FIELD_TYPES,   // (PLANTCUTS-9: the types' rows, live - fieldTypes().lakeshore.hCap, then replant)   // (16 Nov) the instrument: what the field plants at a point, and why
       replant: () => { FA.clear(); SGC.clear(); ptClear(); poolDrop(true); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
       // WORLD-RAIL-VEG: a shaped species re-built (the world editor's alpine shrub rows moved its pack row's place - size, aspect,
       // bend, lean, tilt, upright - or its cut, tint.alpha): its prototypes dropped (geometry and material; the picture is kept),
