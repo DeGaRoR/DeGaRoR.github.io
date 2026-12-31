@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T14:29:51Z (UTC)
+- updated: 2026-12-31T14:31:49Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T14:29:51Z b6s-6 ended; holding
+- running: b6s-8a (W8 unstarted lines: 5 gates + 6 DERIVED planes)
+- last progress: 2026-12-31T14:31:49Z b6s-8a starts: START=4 run.sh 8, WETFX-PAGE,GPSFACE line removed locally (to W1)
 
 ## Queue (in order)
-RUNNING: b6s-6 (9185378d8b on b6-trial-1 05d1a4a4db, 12 lines: 8 gates + 4 DERIVED planes, nothing held, several hours) -> then HOLDING. HELD for a decision: ws846u-1n.
+RUNNING: b6s-8a (W8 lines 4-9 at 9185378d8b: DMGCRASHUI TAILWHEEL GLIDE DMGHEAL DMGWALL + DERIVED 103 131 2 22 85 54) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -219,6 +219,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - pilot-rudassist-1hb (* A0 REDS for Pilot): DONE 07:48Z 31 Dec: committed run.sh exit 0 - RUDDERASSIST PASS 703.5 s, COMMITHYGIENE PASS, FLIGHTREC HELD (row 6 wall-clock, killed, NO VERDICT); extra --verbose RUDDERASSIST PASS 697 s with every row line -> claude/ci-results-pilot-rudassist-1hb
   (pilot-rudassist-1hb: the held FLIGHTREC line was run by WORKER-10 at 07:39Z - GATE FLIGHTREC: PASS, row 6 2.47 us - ci/w10 on the same branch, merged.)
 - b6t-6 (* A0 REDS, Brutus-6 TRIAL fast half): DONE 10:47Z 31 Dec, run.sh exit 0: PASS 39 / FAIL 1 (SKISARDENT, the PACKED LANDING row 'run null m') / NO VERDICT 0 -> claude/ci-results-b6t-6
+- b6s-6 (* A0 REDS, Brutus-6 TRIAL SLOW half): DONE 14:29Z 31 Dec, run.sh exit 0 (12:18-14:29Z): PASS 8 / FAIL 0 / NO VERDICT 0 - WAKELOCK CLOUD SIMDIVERGE GEN DMGNOSE PARKED RODROW STORYPACK; DERIVED list:41 111 128 105 PASS -> claude/ci-results-b6s-6 (the progress lines said 'of 12': the list has 10)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
