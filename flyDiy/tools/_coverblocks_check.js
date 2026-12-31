@@ -447,6 +447,8 @@ if (want('15')) {
     ok(T.K.GSTORE.on === false && q && q.on === false && W.R.grass.groundWarm(10, 0) === null, '15e off by default (?groundstore=1 = on): no store, no warm'); }
   { const T = stage(null, true); T.K.GSTORE.on = true; const W = T.set(true, true), w = W.R.grass.groundWarm(10, 0, { rad: 120, ms: 2000 }); let k = 0; while (!w.step(5) && k < 1e5) k++;
     const q = W.R.grass.groundStore();
+    const v = W.R.grass.groundWarm(10, 0, { rad: 40, seg: [10, 0, 10, 400] });   // (a runway up +z: its squares past the 40 m asked, nearest the stand or the line first)
+    ok(v && v.seg && v.cells > w.cells && v.first.every(f => Math.abs(f[0] + 8 - 10) < 24), '15f with the stand\'s runway: its squares along its length asked too, those by its line first', (v ? v.cells : 0) + ' squares (' + w.cells + ' within 120 m alone)');
     ok(w.cells > 0 && w.asked === w.cells && q.cells > 0 && q.cells <= w.cells && w.ms <= 2000 && W.R.grass.groundStoreCheck().bad === 0, '15f the warm asks the paved squares round the stand into the store, within its budget', w.cells + ' squares by the paving within 120 m, ' + w.asked + ' asked in ' + k + ' slices, ' + q.cells + ' kept, ' + w.ms + ' ms (probe ' + w.probeMs + ')'); }
 }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));

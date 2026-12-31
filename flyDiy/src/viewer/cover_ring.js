@@ -2651,13 +2651,20 @@ var COVER_RING = (() => {
       // premises' cheap half asked at the square's middle and corners, a square it misses is asked in flight as before - nearest first,
       // through subGrid itself (the same code: the store fills as a flight would fill it). A stepper: step(ms) plants nothing, returns
       // done once every square is asked or `o.ms` of work is spent (A0: 2 s or less on the 1060; the rest waits for the flight)
+      // o.seg [x1, z1, x2, z2] (A0 31 Dec, the legs: 676 of 2,644 squares in the 1 s, the misses are the cost): the stand's own runway -
+      // the squares by it come first too (the order: the nearer of the stand and the runway's line), and those along its whole length
+      // within SEG_R m are asked even past `rad`: the 1 s buys the squares the take-off crosses
       groundWarm: (x, z, o) => { if (!FIELD || !GSTORE.on || !ctx.coverAt) return null;
-        const C = S.cell, rad = (o && o.rad) || 1500, cap = (o && o.ms) || 2000, n = Math.ceil(rad / C), cx0 = Math.floor(x / C), cz0 = Math.floor(z / C), list = [];
-        const W = { cells: 0, asked: 0, ms: 0, probeMs: 0, done: false, rad, cap }, t0 = performance.now();
-        const hit = (px, pz) => { const c = ctx.coverAt(px, pz, 1); return !!(c && (c.kill > 0 || c.boost > 0)); };
-        for (let dz = -n; dz <= n; dz++) for (let dx = -n; dx <= n; dx++) { const ax = (cx0 + dx) * C, az = (cz0 + dz) * C, d = Math.hypot(ax + C / 2 - x, az + C / 2 - z); if (d > rad) continue;
+        const C = S.cell, rad = (o && o.rad) || 1500, cap = (o && o.ms) || 2000, sg = o && o.seg && o.seg.every(Number.isFinite) ? o.seg : null, SEG_R = 200, list = [];
+        const W = { cells: 0, asked: 0, ms: 0, probeMs: 0, done: false, rad, cap, seg: !!sg }, t0 = performance.now();
+        const dSeg = (px, pz) => { if (!sg) return Infinity; const ux = sg[2] - sg[0], uz = sg[3] - sg[1], L2 = ux * ux + uz * uz, t = L2 > 0 ? Math.max(0, Math.min(1, ((px - sg[0]) * ux + (pz - sg[1]) * uz) / L2)) : 0; return Math.hypot(px - sg[0] - t * ux, pz - sg[1] - t * uz); };
+        const bx0 = Math.floor((sg ? Math.min(x - rad, sg[0] - SEG_R, sg[2] - SEG_R) : x - rad) / C), bx1 = Math.floor((sg ? Math.max(x + rad, sg[0] + SEG_R, sg[2] + SEG_R) : x + rad) / C);
+        const bz0 = Math.floor((sg ? Math.min(z - rad, sg[1] - SEG_R, sg[3] - SEG_R) : z - rad) / C), bz1 = Math.floor((sg ? Math.max(z + rad, sg[1] + SEG_R, sg[3] + SEG_R) : z + rad) / C);
+        const hit = (px, pz) => { const c = ctx.coverAt(px, pz, 1); return !!(c && (c.kill > 0 || c.boost > 0 || c.cut > 0 || c.kind)); };   // (the cheap half: kill / boost; a full answer's cut, kind too)
+        for (let cz = bz0; cz <= bz1; cz++) for (let cx = bx0; cx <= bx1; cx++) { const ax = cx * C, az = cz * C, ds = Math.hypot(ax + C / 2 - x, az + C / 2 - z), dr = dSeg(ax + C / 2, az + C / 2);
+          if (ds > rad && dr > SEG_R) continue; const d = Math.min(ds, dr);
           if (hit(ax + C / 2, az + C / 2) || hit(ax, az) || hit(ax + C, az) || hit(ax, az + C) || hit(ax + C, az + C)) list.push([d, ax, az]); }
-        list.sort((a, b) => a[0] - b[0]); W.cells = list.length; W.probeMs = +(performance.now() - t0).toFixed(1); W.ms = W.probeMs; let i = 0;
+        list.sort((a, b) => a[0] - b[0]); W.cells = list.length; W.first = list.slice(0, 8).map(q => [q[1], q[2]]);   // (W.first: the order's head, the gate's read) W.probeMs = +(performance.now() - t0).toFixed(1); W.ms = W.probeMs; let i = 0;
         W.step = ms => { const t1 = performance.now();
           while (i < list.length && W.ms + (performance.now() - t1) < cap && performance.now() - t1 < ms) { subGrid(list[i][1], list[i][2], C); i++; W.asked++; }
           W.ms = +(W.ms + performance.now() - t1).toFixed(1); W.done = i >= list.length || W.ms >= cap; W.left = list.length - i; return W.done; };

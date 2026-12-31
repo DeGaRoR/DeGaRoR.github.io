@@ -18783,6 +18783,9 @@
     return eyes;
   }
   // a slice of `sliceMs` a task (`gapMs` between) until every eye's cells stand, or `alive()` says stop
+  // WS-909: the runway the stand belongs to, as a line (its record's centre, heading and length - any strip, nothing by name; null without)
+  function warmSeg() { try { const f = aeroById(inGarage ? rollFromId() : fromId); if (!f || !(f.len > 0) || !Number.isFinite(f.hdg) || !Number.isFinite(f.x) || !Number.isFinite(f.z)) return null;
+    const c = Math.cos(f.hdg) * f.len / 2, s = Math.sin(f.hdg) * f.len / 2; return [f.x - c, f.z - s, f.x + c, f.z + s]; } catch (e) { return null; } }
   function revealPlant(sliceMs, gapMs, alive, warm) {   // (warm: the ground store's warm too - the boot's call alone, behind the loading screen)
     if (REVEAL_PLANT_OFF || !WF || !WF.coverPlant) return Promise.resolve(null);
     const eyes = revealEyes(); if (!eyes) return Promise.resolve(null);
@@ -18798,7 +18801,7 @@
         // LOADING SCREEN (A0 31 Dec: never in sight) - the boot's call; the roll-out shot's plants alone, the store kept from the boot
         // (the user via A0 31 Dec: little added to the loading - GW_WALL ms of WALL time at most, the work's own cap the same; the 1060's
         //  bar is 2 s, the 3080's 1 s: fewer squares by the strip before more seconds - nearest first, what is left is asked in flight)
-        if (r.done && GW === undefined && warm) { const a = standAnchor(); gw0 = performance.now(); GW = a && WF.groundWarm ? WF.groundWarm(a[0], a[2], { ms: GW_WALL }) : null; }
+        if (r.done && GW === undefined && warm) { const a = standAnchor(); gw0 = performance.now(); GW = a && WF.groundWarm ? WF.groundWarm(a[0], a[2], { ms: GW_WALL, seg: warmSeg() }) : null; }
         if (r.done && GW) { let d = false; try { const left = GW_WALL - (performance.now() - gw0); d = left <= 0 || GW.step(Math.min(sliceMs, left)); } catch (e) { console.warn('ground warm:', e && e.message); d = true; }
           if (d) { window.FLYDIY_GROUND_WARM = { wall: Math.round(performance.now() - gw0), rings: GW.stat() }; GW = null; } else { setTimeout(tick, gapMs || 0); return; } }
         if (r.done) { window.FLYDIY_REVEAL_PLANT = { built, tasks, ms: Math.round(performance.now() - t00) }; return res(window.FLYDIY_REVEAL_PLANT); }
