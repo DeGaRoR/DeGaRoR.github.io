@@ -1,6 +1,6 @@
-2026-12-31T07:06:18Z
-RUNNING: IDLE since 07:06Z 31 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: coverlayers-2 1888aa0d9 PUSHED 07:05Z (a1506f1d06, ancestors ok; 5 checks + build ok; DONE PASS 6 / FAIL 0: COMMITHYGIENE 6.6 s, FLIGHTREC 1.9 s, RECDIVERGE 350.8 s (peak 5.5 GB), CITYHOST 32.8 s, COVER 97.8 s, COVERBLOCKS 791.0 s (peak 4.0 GB); all nine COVERBLOCKS '7 ' rows ok, incl. '7 25 m/s, a simulated slow machine: the field's planting does run late here  (9826 plants)'), coverlayers-1 2d2bd8f30 (PASS 4 / FAIL 2), ws889-3 aba73b952 (A PASS 4 / FAIL 1), b5f3-rollanim acf95e44c, pilot-swirltry-6 c1766d8d0, swirlnew-6 8729e833c, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: (empty)
+2026-12-31T07:09:35Z
+RUNNING: groundstore-1 since 07:09Z 31 Dec (A0, Airfields; claude/groundstore-1 = 3d72cb4324, e7faf15733 an ancestor - checked; alone; every gate alone, 3-hour copy, NODE_OPTIONS 13000; claude/ci-results-groundstore-1, NEW folder ci/groundstore-1-3d72/): 4 checks, build; COVERBLOCKS; COVERBLOCKS with COVERBLOCKS_CONTROL=nodrop (must FAIL 15b); COMMITHYGIENE COVER COVERGROW COVERBOOT GREENGRASS GRASSSIDES LAWN ROCKMAP PACKINPUTS HANGARVIEW UISMOKE BOOT FRAMECOST | then: IDLE (kept free) | DONE: coverlayers-2 1888aa0d9 (PASS 6 / FAIL 0; all nine COVERBLOCKS '7 ' rows ok), coverlayers-1 2d2bd8f30 (PASS 4 / FAIL 2), ws889-3 aba73b952, b5f3-rollanim acf95e44c, pilot-swirltry-6 c1766d8d0, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 groundstore-1 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
