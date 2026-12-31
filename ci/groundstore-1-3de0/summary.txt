@@ -6,3 +6,28 @@ CHECK tools/_coverblocks_check.js | exit 0
 BUILD | exit 0 | 4 s (never committed)
 LONG COPY | cmp: differs (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957)
 == COVERBLOCKS start 05:55:59: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   COVERBLOCKS exit 1 06:05:25; peak RSS of all node processes 4626 MB, of the biggest one 4587 MB (4697736 /opt/node22/bin/node _coverblocks_check.js); OOM kills during 0
+GATE COVERBLOCKS
+(exit code 1)
+COVERBLOCKS FAIL   566.2 s
+   timing:   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
+   timing:   ok   2 the memory is steady on the budgets of the game at 40 m/s  (89 MB at first, at most 100)
+   timing:   ok   12 40 m/s: the pool lent meshes back and kept under its cap  (cover 170 reused, 53 held, 2.8 MB; grass 249 reused, 35 held, 9.59 MB; lawn 398 reused, 62 held, 17.01 MB)
+   timing:   ok   12 20 m/s: the pool lent meshes back and kept under its cap  (cover 77 reused, 47 held, 2.91 MB; grass 116 reused, 26 held, 3.47 MB; lawn 187 reused, 77 held, 23.31 MB)
+   timing:   (standing: planting 3.300 ms a picture without, 6.545 ms with (node, the three rings); memory 32.32487869262695 MB without, 31.576904296875 MB with the corridor)
+   timing:   ok   14c with it the rings waited on pictures with no room (and only with it), and planted no more in all on the take-off than without (the work moved, none added)  (pictures cut 403 (without 0); planting a picture 6.598 -> 6.598 look-ms (cover 3.515 -> 3.515, grass 1.245 -> 1.245, lawn 1.837 -> 1.837))
+   timing:   (real clock, stand..20 m/s, 171 pictures: planting ms a picture without -> with: cover 2.15 -> 1.49 (queued 0 -> 0), grass 0.93 -> 1.06 (queued 0 -> 0), lawn 2.95 -> 3.57 (queued 1 -> 0))
+   timing:   (real clock, 20..28 m/s, 68 pictures: planting ms a picture without -> with: cover 3.20 -> 2.93 (queued 0 -> 0), grass 2.45 -> 5.81 (queued 0 -> 0), lawn 4.22 -> 2.80 (queued 7 -> 10))
+   timing:   (real clock, 28..35 m/s, 61 pictures: planting ms a picture without -> with: cover 6.56 -> 3.58 (queued 1 -> 0), grass 2.70 -> 3.63 (queued 1 -> 1), lawn 2.67 -> 2.62 (queued 39 -> 124))
+   timing:   (real clock, climb, 180 pictures: planting ms a picture without -> with: cover 4.99 -> 4.26 (queued 1 -> 1), grass 1.21 -> 2.30 (queued 1 -> 1), lawn 0.61 -> 0.54 (queued 80 -> 79))
+   timing:   (real clock, nearest gap during the take-off without -> with: cover 243 -> 245 m, grass 171 -> 173 m, lawn 0 -> 1 m)
+   timing:   ok   15a the store answered (and only when on)  (54 squares answered, 96 asked, 96 kept (0.5 MB), 23.3 ms asking; of the answered squares' points PT-MEMO held 1386 of 15606)
+   timing:           while (i < list.length && W.ms + (performance.now() - t1) < cap && performance.now() - t1 < ms) { subGrid(list[i][1], list[i][2], C); i++; W.asked++; }
+   row 15 of COVERBLOCKS, every line word for word:
+     15. GROUND-STORE: the grass rings' 1 m lattice kept for the session gives the same plants, and an edit drops it
+       ok   15a cover: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (217 cells 16ab1053 / 217 16ab1053)
+       ok   15a grass: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (410 cells 915a7a02 / 410 915a7a02)
+       ok   15a the store answered (and only when on)  (54 squares answered, 96 asked, 96 kept (0.5 MB), 23.3 ms asking; of the answered squares' points PT-MEMO held 1386 of 15606)
+       ok   15c every kept square is what a fresh ask gives  (96 squares, 0 differ)
+       ok   15b a replantBox drops the squares in its box, keeps the rest  (96 -> 90 kept, 6 dropped)
+== COVERBLOCKS_nodrop start 06:05:25: COVERBLOCKS_CONTROL=nodrop NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
