@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-31T17:43:30Z
+2026-12-31T17:43:43Z
 RUNNING: idle
-QUEUE PLACES: 1 dmgupload-live RUNNING since 16:54Z (A0 REDS, URGENT: DMGUPLOAD shard 0 x2 + 1 diag on live master 6758e30af5) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 IDLE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-w8probe-2 DONE 06:56Z (A0 REDS, timed, alone): master build 0; w8,w1 / w1,w8 / w20 each exit 0 (w8 8.5-8.9 ms a step, w1 6.3-6.4, w20 8.4)
 ceilgrid-11 STOPPED 07:00Z for tv2pre-n (A0 priority): built 0, straight run cut: NO VERDICT; requeued (430aed0d1d)
 tv2pre-n DONE 07:48Z (A0 REDS, test version 2): COMMITHYGIENE+build 0; 18 gates 15 PASS, 3 FAIL (MATONCE 3, SEATCULL 1 - impostor cone sheet EMPTY, FRAMECOST 4 - texSubImage2D bytes/grow rose); EXTRA 0 (91e38487f2)
 tv2ws834 DONE 07:50Z (A0 REDS): DONE ALL PASS (COMMITHYGIENE, build, NEWPLANE STORY STORAGE BOOT, extra) (b7e19b4a46)
@@ -56,3 +55,4 @@ b6t-A DONE 11:10Z (A0 REDS, Brutus-6 TRIAL b6t-1 0638c566c5): build 0, every gat
 b6t-4 DONE 11:43Z (A0 REDS, Brutus-6 TRIAL, fast half W4): build 0, PASS 41 / FAIL 1 (DESIGNCHECK, 200 N at the post, known from c30f-W4) / NV 0 (d5e1fa2a1c)
 garage-gfree-1 DROPPED 12:41Z (A0 REDS: out of the release), never started
 b6s-4 DONE 15:00Z (A0 REDS, Brutus-6 TRIAL SLOW HALF b6s-1 9185378d8b): build 0, PASS 7 / ALTIPORT FAIL (4, identical to c30f-W4) / NV 0; DERIVED 4/4 PASS (a26e3a545b)
+dmgupload-live DONE 17:43Z (A0 REDS, URGENT, live master 6758e30af5, build 2d2107ee4ebb, not rebuilt): shard 0/3 run1 PASS 1005 s, run2 PASS 890 s; diag (not counted) PASS 950 s, 0 DIAG lines (8464460a34)
