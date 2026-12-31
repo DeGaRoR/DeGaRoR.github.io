@@ -67,6 +67,7 @@ const MODE = m => `(() => { const SC = TREE_FILL.stands(); const fillMat = [];
   return fillMat.length; })()`;
 
 (async () => {
+  console.log('cardmatch_probe: ' + URL);
   let tgt = null;
   for (let i = 0; i < 40 && !tgt; i++) { await sleep(400); try { tgt = (await getJSON('http://127.0.0.1:' + PORT + '/json')).find(t => t.type === 'page'); } catch (e) {} }
   const ws = new WebSocket(tgt.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
@@ -85,6 +86,9 @@ const MODE = m => `(() => { const SC = TREE_FILL.stands(); const fillMat = [];
   if (!flying) throw new Error('no roll-out');
   await ev("(()=>{[...document.querySelectorAll('button,a,div')].filter(b=>/keep the current build/i.test(b.textContent||'')&&b.children.length===0).forEach(x=>x.click());})()");
   await sleep(3000);
+  // (31 Dec: the fill publishes window.TREE_FILL inside its own build, which may stand later than 3 s after the roll-out - wait for it, 90 s at most)
+  let fillUp = false; for (let i = 0; i < 90 && !fillUp; i++) { fillUp = await ev("!!window.TREE_FILL"); if (!fillUp) await sleep(1000); }
+  if (!fillUp) throw new Error('no window.TREE_FILL 90 s after the roll-out (' + URL + ') - the fill never built (?cover / trees off, or the wrong page)');
   // over the densest forest within 3 km (the fill's own plants), 300 m up, held
   const where = await ev(`(async () => { const w = FLIGHT_PROBE.world(), s = FLIGHT_PROBE.sim(), cg = s.cgPos(); let best = null;
     for (let gz = -3000; gz <= 3000; gz += 500) for (let gx = -3000; gx <= 3000; gx += 500) { const x = cg[0] + gx, z = cg[2] + gz;
