@@ -40,3 +40,31 @@ FLEX      PASS   545.0 s
 GATE SIMWORKER-FLOAT: PASS
 SIMWORKER-FLOAT PASS   613.0 s
 == line 11 start 14:32:51: for n in 129 58 18 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 11 exit 0 15:00:09
+## DERIVED list:129
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:58
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:18
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:26
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W4, 15:00:09)
+SIMWORKER-EDGES PASS       1 PASS;
+WS109 PASS       1 PASS;
+ALTIPORT FAIL       1 FAIL (4);
+RADIALDIV PASS       1 PASS;
+POSEHIDDEN PASS       1 PASS;
+ULTRALIGHT PASS       1 PASS;
+FLEX PASS       1 PASS;
+SIMWORKER-FLOAT PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:129 PASS
+list:58 PASS
+list:18 PASS
+list:26 PASS
+REDS C30F W 4 DONE 15:00:09: PASS 7 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

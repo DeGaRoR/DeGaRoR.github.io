@@ -1,2 +1,39 @@
-RUNNING b6s-4 on WORKER-4, 14:33Z; run.sh's summary so far: ci/b6s-4/out-b6s-4/summary.txt; its last line:
-== line 11 start 14:32:51: for n in 129 58 18 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+run.sh exit 0; its per-gate rows word for word (whole summary: ci/b6s-4/out-b6s-4/summary.txt):
+== per gate (b6s-W4, 15:00:09)
+SIMWORKER-EDGES PASS       1 PASS;
+WS109 PASS       1 PASS;
+ALTIPORT FAIL       1 FAIL (4);
+RADIALDIV PASS       1 PASS;
+POSEHIDDEN PASS       1 PASS;
+ULTRALIGHT PASS       1 PASS;
+FLEX PASS       1 PASS;
+SIMWORKER-FLOAT PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:129 PASS
+list:58 PASS
+list:18 PASS
+list:26 PASS
+REDS C30F W 4 DONE 15:00:09: PASS 7 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+== WORKER-4, by line (each line's own GATE lines, exit and times from run.sh's summary; a control line is read on its own):
+line 1 | exit 0 | 12:15:52:-12:15:55 | rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on thi
+line 2 | exit 0 | 12:15:55:-12:15:55 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_0
+line 3 | exit 0 | 12:15:55:-12:46:03 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+line 4 | exit 0 | 12:46:03:-13:16:07 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS109
+line 5 | exit 1 | 13:16:07:-13:36:36 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ALTIPORT
+line 6 | exit 0 | 13:36:36:-13:52:13 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RADIALDIV
+line 7 | exit 0 | 13:52:13:-14:02:34 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+line 8 | exit 0 | 14:02:34:-14:13:33 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ULTRALIGHT
+line 9 | exit 0 | 14:13:33:-14:22:38 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
+line 10 | exit 0 | 14:22:38:-14:32:51 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-FLOAT
+line 11 | exit 0 | 14:32:51:-15:00:09 | for n in 129 58 18 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit 
+line1: NO GATE LINE FAIL rows 0
+line2: NO GATE LINE FAIL rows 0
+line3: GATE SIMWORKER-EDGES: PASS; FAIL rows 0
+line4: GATE WS109: PASS; FAIL rows 0
+line5: GATE ALTIPORT: FAIL (4); FAIL rows 4
+line6: GATE RADIALDIV: PASS; FAIL rows 0
+line7: GATE POSEHIDDEN: PASS; FAIL rows 0
+line8: GATE ULTRALIGHT: PASS; FAIL rows 0
+line9: GATE FLEX: PASS; FAIL rows 0
+line10: GATE SIMWORKER-FLOAT: PASS; FAIL rows 0
+line11: GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS; FAIL rows 0

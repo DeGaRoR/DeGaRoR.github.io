@@ -2,3 +2,4 @@ job b6s-4 (* A0 REDS, the Brutus-6 TRIAL SLOW HALF): claude/ci/b6s-1 = 9185378d8
 pushed: summary.txt and every line log under 50 MB (a superset of 'the log of any line with a FAIL or no GATE line') in ci/b6s-4/out-b6s-4/; nothing built is pushed
 claude/ci/b6s-1 = 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e
 HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e (fresh detached worktree); parent 0638c566c5, grandparent 05d1a4a4db: ok
+run.sh exit 0 start 2026-12-31T12:15:52Z end 2026-12-31T15:00:09Z; kernel kills 0
