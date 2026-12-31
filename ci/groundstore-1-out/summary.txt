@@ -36,3 +36,39 @@ COVERBLOCKS FAIL   558.6 s
        ok   15e off by default (?groundstore=1 = on): no store, no warm
        FAIL 15f the warm asks the paved squares round the stand into the store, within its budget  (0 squares by the paving within 120 m, 0 asked in 0 slices, 0 kept, 0 ms (probe 0))
 == COVERBLOCKS_nodrop start 05:29:34: COVERBLOCKS_CONTROL=nodrop NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   COVERBLOCKS_nodrop exit 1 05:38:58; peak RSS of all node processes 4525 MB, of the biggest one 4486 MB (4594376 /opt/node22/bin/node _coverblocks_check.js); OOM kills during 0
+GATE COVERBLOCKS
+  FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))
+  FAIL 15d a new ground key drops every kept square  (0 dropped of 96)
+  FAIL 15f the warm asks the paved squares round the stand into the store, within its budget  (0 squares by the paving within 120 m, 0 asked in 0 slices, 0 kept, 0 ms (probe 0))
+GATE COVERBLOCKS: FAIL (3)
+(exit code 1)
+COVERBLOCKS FAIL   564.4 s
+   timing:   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
+   timing:   ok   2 the memory is steady on the budgets of the game at 40 m/s  (88 MB at first, at most 104)
+   timing:   ok   12 40 m/s: the pool lent meshes back and kept under its cap  (cover 170 reused, 53 held, 2.8 MB; grass 247 reused, 36 held, 9.88 MB; lawn 398 reused, 62 held, 17.01 MB)
+   timing:   ok   12 20 m/s: the pool lent meshes back and kept under its cap  (cover 77 reused, 47 held, 2.91 MB; grass 118 reused, 26 held, 3.67 MB; lawn 187 reused, 77 held, 23.31 MB)
+   timing:   (standing: planting 3.175 ms a picture without, 6.497 ms with (node, the three rings); memory 32.75946807861328 MB without, 31.77092742919922 MB with the corridor)
+   timing:   ok   14c with it the rings waited on pictures with no room (and only with it), and planted no more in all on the take-off than without (the work moved, none added)  (pictures cut 403 (without 0); planting a picture 6.598 -> 6.598 look-ms (cover 3.515 -> 3.515, grass 1.245 -> 1.245, lawn 1.837 -> 1.837))
+   timing:   (real clock, stand..20 m/s, 171 pictures: planting ms a picture without -> with: cover 2.05 -> 1.39 (queued 0 -> 0), grass 0.77 -> 0.95 (queued 0 -> 0), lawn 1.95 -> 3.00 (queued 0 -> 1))
+   timing:   (real clock, 20..28 m/s, 68 pictures: planting ms a picture without -> with: cover 2.57 -> 5.50 (queued 0 -> 0), grass 2.40 -> 3.78 (queued 0 -> 0), lawn 4.97 -> 2.54 (queued 2 -> 3))
+   timing:   (real clock, 28..35 m/s, 61 pictures: planting ms a picture without -> with: cover 4.62 -> 4.17 (queued 0 -> 0), grass 2.98 -> 4.59 (queued 1 -> 0), lawn 4.73 -> 2.65 (queued 94 -> 59))
+   timing:   (real clock, climb, 180 pictures: planting ms a picture without -> with: cover 4.61 -> 4.22 (queued 1 -> 1), grass 1.73 -> 1.26 (queued 1 -> 1), lawn 0.50 -> 0.58 (queued 83 -> 74))
+   timing:   (real clock, nearest gap during the take-off without -> with: cover 238 -> 245 m, grass 172 -> 174 m, lawn 0 -> 0 m)
+   timing:   ok   15a the store answered (and only when on)  (54 squares answered, 96 asked, 96 kept (0.5 MB), 24.1 ms asking; of the answered squares' points PT-MEMO held 1386 of 15606)
+   row 15 of COVERBLOCKS_nodrop, every line word for word:
+     15. GROUND-STORE: the grass rings' 1 m lattice kept for the session gives the same plants, and an edit drops it
+       ok   15a cover: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (217 cells 16ab1053 / 217 16ab1053)
+       ok   15a grass: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (410 cells 915a7a02 / 410 915a7a02)
+       ok   15a the store answered (and only when on)  (54 squares answered, 96 asked, 96 kept (0.5 MB), 24.1 ms asking; of the answered squares' points PT-MEMO held 1386 of 15606)
+       ok   15c every kept square is what a fresh ask gives  (96 squares, 0 differ)
+       FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))
+       FAIL 15d a new ground key drops every kept square  (0 dropped of 96)
+       ok   15e off by default (?groundstore=1 = on): no store, no warm
+       FAIL 15f the warm asks the paved squares round the stand into the store, within its budget  (0 squares by the paving within 120 m, 0 asked in 0 slices, 0 kept, 0 ms (probe 0))
+   the control's two lines:   FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop)) || GATE COVERBLOCKS: FAIL (3)
+== COMMITHYGIENE start 05:38:58: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   COMMITHYGIENE exit 0 05:39:02; peak RSS of all node processes 88 MB, of the biggest one 49 MB (51168 /opt/node22/bin/node _commit_hygiene.js); OOM kills during 0
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     3.6 s
+== COVER start 05:39:02: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
