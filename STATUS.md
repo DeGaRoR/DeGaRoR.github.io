@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T05:51:19Z)
+# WORKER-3 status (2026-12-31T05:52:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2917,6 +2917,16 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
         phases: 0 TAXI, 287 STOP, 287 HOLD, 289 ROLL, 304 LIFTOFF, 308 CLIMB, 320 CROSSWIND, 356 DOWNWIND
   Plain reads (data only): no variant BROKE anything; d (throttle 0.3) and f (the card as it is, the game's autopilot) YIELD beam 484. The probe printed 'status: [object Object]' in row f (its own print of an object, not my cut). Worktree removed; run.sh restored flyDiy/ itself. Queue EMPTY; W3 free.
 [05:51Z] * A0 REDS: pilot-ref334-5 STARTED 05:50Z ALONE. claude/pilot-ref334-5-job = 788255b4f0767e803d4caa8acb771038aae0f03e (on 21e7c16afb; +ci/ref334-5/{run.sh,ref334.js}); fresh detached tree, HEAD checked; from the root: bash ci/ref334-5/run.sh "$PWD/out-ref334-5" as committed (only 'usage: run.sh OUT' documented; out-ref334-5, pushed at ci/pilot-ref334-5/out-ref334-5/). CHECK ref334.js 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-5.
+[05:52Z] * A0 REDS: pilot-ref334-5 DONE 05:52Z, PUSHED: claude/ci-results-pilot-ref334-5 cbedef39af (ci/pilot-ref334-5/out-ref334-5/{summary.txt,build.log,ref334.txt (106 lines)} + run_stdout.txt, cmds.txt, run.log). run.sh exit 0, wall 59 s: CHECK 0 | BUILD 0 | PROBE 0 | DONE probe | DONE ref334-5. Two variants (the script's own VARIANTS: LIVE, NEW (-3 = -6); its header says -1 is read on the ground only).
+  !! PART (B), THE TRIM TABLE (fig. 10), DID NOT RUN in either variant - word for word:
+    after the climb: yields 9893, breaks 6, first yield beam 484 (fus) at 23.5 s, FIRST BREAK beam 488 (fus, kink) at 24.0 s
+    (the 300 m state could not be restored: the aeroplane is not whole - {"yields":9893,"breaks":6,"work":1989.7805218845608,"broken":[488,484,483,487,485,482],"firstBreak":{"beam":488,"cls":"fus","t":24.015686274489028,"seam":null,"grp":-1,"how":"kink"},"firs
+    after the climb: yields 10184, breaks 6, first yield beam 484 (fus) at 23.6 s, FIRST BREAK beam 488 (fus, kink) at 24.0 s
+    (the 300 m state could not be restored: the aeroplane is not whole - {"yields":10184,"breaks":6,"work":2059.629250786588,"broken":[488,483,484,487,485,482],"firstBreak":{"beam":488,"cls":"fus","t":23.970294117626324,"seam":null,"grp":-1,"how":"kink"},"firs
+  (A) the take-off rows, word for word:
+    END (A2 smooth) LIVE: lift-off at 17.8 s, 46.4 m/s (104 mph), |rudder| at most 33.5 deg, at the 28 deg stop 6 % of the time, PAST it 6 %
+    END (A2 smooth) NEW (-3 = -6): lift-off at 17.8 s, 46.4 m/s (104 mph), |rudder| at most 25.1 deg, at the 28 deg stop 0 % of the time, PAST it 0 %
+    take-off damage both: yields 0, breaks 0; climbed to 300 m in 34 s (63.9 / 64.0 m/s) - and the climb broke beams 482-488 (fus) both times, first yield 484 at 23.5 / 23.6 s, first break 488 (kink) at 24.0 s. So the harness copy breaks in ITS climb here, where climb-1's variants a-e did not (different climb in this script?). Worktree removed; run.sh restored flyDiy/. Queue EMPTY; W3 free.
 
 ## Running now
 none
