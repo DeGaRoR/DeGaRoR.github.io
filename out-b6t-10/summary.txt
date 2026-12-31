@@ -45,3 +45,8 @@ MUDCOAT   PASS     4.7 s
 GATE HYDRO: PASS
 HYDRO     PASS     4.1 s
 == line 13 start 10:25:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFALL
+   line 13 exit 0 10:27:18
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+GATE DMGFALL: PASS
+DMGFALL   PASS   118.4 s
+== line 14 start 10:27:18: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PATCHWORKER,MUDFLY,ENGCONFIG,BEAMSIMD,SLOPE,SEAPLANE,HOTHIGH,DESIGNSIM,MOUNTMATCH
