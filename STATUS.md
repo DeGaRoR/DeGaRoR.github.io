@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T05:38:48Z (UTC)
+- updated: 2026-12-31T05:40:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-castor-2 (tail wheel as is vs free castor)
-- last progress: 2026-12-31T05:38:48Z pilot-castor-2 starts: run.sh as committed
+- running: none: HOLDING
+- last progress: 2026-12-31T05:40:27Z pilot-castor-2 ended; holding
 
 ## Queue (in order)
 RUNNING: pilot-castor-2 (449dc58115, node probe, ~15 min) -> then HOLDING. HELD for a decision: ws846u-1n.
