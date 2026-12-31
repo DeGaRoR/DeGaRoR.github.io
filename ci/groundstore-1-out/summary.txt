@@ -6,3 +6,33 @@ CHECK tools/_coverblocks_check.js | exit 0
 BUILD | exit 0 | 4 s (never committed)
 LONG COPY | cmp: differs (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957)
 == COVERBLOCKS start 05:20:13: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   COVERBLOCKS exit 1 05:29:34; peak RSS of all node processes 4556 MB, of the biggest one 4517 MB (4626368 /opt/node22/bin/node _coverblocks_check.js); OOM kills during 0
+GATE COVERBLOCKS
+  FAIL 15d a new ground key drops every kept square  (0 dropped of 90)
+  FAIL 15f the warm asks the paved squares round the stand into the store, within its budget  (0 squares by the paving within 120 m, 0 asked in 0 slices, 0 kept, 0 ms (probe 0))
+GATE COVERBLOCKS: FAIL (2)
+(exit code 1)
+COVERBLOCKS FAIL   558.6 s
+   timing:   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
+   timing:   ok   2 the memory is steady on the budgets of the game at 40 m/s  (88 MB at first, at most 99)
+   timing:   ok   12 40 m/s: the pool lent meshes back and kept under its cap  (cover 170 reused, 53 held, 2.8 MB; grass 246 reused, 36 held, 10.3 MB; lawn 398 reused, 62 held, 17.01 MB)
+   timing:   ok   12 20 m/s: the pool lent meshes back and kept under its cap  (cover 77 reused, 47 held, 2.91 MB; grass 117 reused, 29 held, 2.98 MB; lawn 187 reused, 77 held, 23.31 MB)
+   timing:   (standing: planting 2.974 ms a picture without, 6.228 ms with (node, the three rings); memory 31.307659149169922 MB without, 32.64018630981445 MB with the corridor)
+   timing:   ok   14c with it the rings waited on pictures with no room (and only with it), and planted no more in all on the take-off than without (the work moved, none added)  (pictures cut 403 (without 0); planting a picture 6.598 -> 6.598 look-ms (cover 3.515 -> 3.515, grass 1.245 -> 1.245, lawn 1.837 -> 1.837))
+   timing:   (real clock, stand..20 m/s, 171 pictures: planting ms a picture without -> with: cover 1.34 -> 1.49 (queued 0 -> 0), grass 0.80 -> 0.82 (queued 0 -> 0), lawn 3.26 -> 2.02 (queued 1 -> 1))
+   timing:   (real clock, 20..28 m/s, 68 pictures: planting ms a picture without -> with: cover 2.76 -> 4.65 (queued 0 -> 0), grass 4.55 -> 2.72 (queued 0 -> 0), lawn 2.73 -> 4.37 (queued 8 -> 5))
+   timing:   (real clock, 28..35 m/s, 61 pictures: planting ms a picture without -> with: cover 8.10 -> 4.61 (queued 1 -> 1), grass 2.72 -> 3.07 (queued 0 -> 1), lawn 2.55 -> 4.37 (queued 104 -> 106))
+   timing:   (real clock, climb, 180 pictures: planting ms a picture without -> with: cover 4.61 -> 4.31 (queued 1 -> 1), grass 1.36 -> 1.34 (queued 1 -> 1), lawn 0.53 -> 0.56 (queued 81 -> 77))
+   timing:   (real clock, nearest gap during the take-off without -> with: cover 235 -> 245 m, grass 173 -> 171 m, lawn 2 -> 3 m)
+   timing:   ok   15a the store answered (and only when on)  (52 squares answered, 96 asked, 96 kept (0.5 MB), 29.9 ms asking; of the answered squares' points PT-MEMO held 1336 of 15028)
+   row 15 of COVERBLOCKS, every line word for word:
+     15. GROUND-STORE: the grass rings' 1 m lattice kept for the session gives the same plants, and an edit drops it
+       ok   15a cover: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (217 cells 16ab1053 / 217 16ab1053)
+       ok   15a grass: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (410 cells 915a7a02 / 410 915a7a02)
+       ok   15a the store answered (and only when on)  (52 squares answered, 96 asked, 96 kept (0.5 MB), 29.9 ms asking; of the answered squares' points PT-MEMO held 1336 of 15028)
+       ok   15c every kept square is what a fresh ask gives  (96 squares, 0 differ)
+       ok   15b a replantBox drops the squares in its box, keeps the rest  (96 -> 90 kept, 6 dropped)
+       FAIL 15d a new ground key drops every kept square  (0 dropped of 90)
+       ok   15e off by default (?groundstore=1 = on): no store, no warm
+       FAIL 15f the warm asks the paved squares round the stand into the store, within its budget  (0 squares by the paving within 120 m, 0 asked in 0 slices, 0 kept, 0 ms (probe 0))
+== COVERBLOCKS_nodrop start 05:29:34: COVERBLOCKS_CONTROL=nodrop NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
