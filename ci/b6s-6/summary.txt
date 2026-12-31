@@ -34,3 +34,31 @@ PARKED    PASS   722.3 s
 GATE STORYPACK: PASS
 STORYPACK PASS    24.6 s  [1 row PARKED]
 == line 10 start 13:40:54: for n in 41 111 128 105; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 10 exit 0 14:29:21
+## DERIVED list:41
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:111
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:128
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:105
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W6, 14:29:21)
+WAKELOCK PASS       1 PASS;
+CLOUD PASS       1 PASS;
+SIMDIVERGE PASS       1 PASS;
+GEN PASS       1 PASS;
+DMGNOSE PASS       1 PASS;
+PARKED PASS       1 PASS;
+RODROW PASS       1 PASS;
+STORYPACK PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:41 PASS
+list:111 PASS
+list:128 PASS
+list:105 PASS
+REDS C30F W 6 DONE 14:29:21: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
