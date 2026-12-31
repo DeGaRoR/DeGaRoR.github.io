@@ -17,3 +17,4 @@ GEAR | exit 0 | 0 s | GATE GEAR: PASS;
 DESIGN | exit 0 | 14 s | GATE DESIGN: PASS;
 DMGTYRE | exit 1 | 135 s | GATE DMGTYRE: FAIL (3);
 PANEL | exit 0 | 1 s | GATE PANEL: PASS;
+SIMWORKER | exit 0 | 50 s | GATE SIMWORKER: PASS;
