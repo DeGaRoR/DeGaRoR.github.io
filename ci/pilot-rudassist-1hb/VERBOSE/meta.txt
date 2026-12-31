@@ -1,0 +1,6 @@
+EXTRA run by WORKER-6 (not run.sh): RUDDERASSIST --verbose, for the row lines A0 asked for word for word.
+worktree HEAD f835073afabd2cad4028080e66bfae38d50763cb
+start 2026-12-31T07:36:46Z end 2026-12-31T07:48:25Z, wall 697 s
+build: node tools/build.js | exit 0
+long copy: sed s/1800_000/10800_000/g (as run.sh)
+cmd: timeout 10800 node tools/run_gates_long.js --jobs=1 --no-build --verbose --only=RUDDERASSIST | exit 0 | GATE RUDDERASSIST: PASS
