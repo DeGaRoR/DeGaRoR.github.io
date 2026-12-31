@@ -12,3 +12,4 @@ COVER | exit 0 | wall 60.9 s | peak RSS 1277780 kB | GATE COVER: PASS;
 GREENGRASS | exit 0 | wall 35.1 s | peak RSS 626120 kB | GATE GREENGRASS: PASS;
 COVERBOOT | exit 0 | wall 287.1 s | peak RSS 5815856 kB | GATE COVERBOOT: PASS;
 HANGARVIEW | exit 0 | wall 0.2 s | peak RSS 68692 kB | GATE HANGARVIEW: PASS;
+BOOT | exit 0 | wall 0.1 s | peak RSS 49080 kB | GATE BOOT: PASS;
