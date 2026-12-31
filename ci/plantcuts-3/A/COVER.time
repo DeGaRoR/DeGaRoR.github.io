@@ -1,0 +1,4 @@
+exit 0
+wall 66.9 s
+peak tree RSS (summed, polled 0.5 s) 1373 MiB
+max single-process RSS (getrusage children) 1345 MiB
