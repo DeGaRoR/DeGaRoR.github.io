@@ -14,3 +14,5 @@ A COVER | exit 0 | GATE COVER: PASS | peak RSS 1373 MiB summed tree / 1345 MiB l
   A COVER row 15d:   ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
   A COVER row 15e:   ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 6078 (x0.24), its neighbours within 1 m x1.07; fireweed 94 -> 23 (x0.24))
   A COVER     PASS    66.5 s
+A COVERGROW | exit 0 | GATE COVERGROW: PASS | peak RSS 1148 MiB summed tree / 1136 MiB largest process | wall 173.2 s | 07:15:58-07:18:51Z
+  A COVERGROW PASS   173.1 s
