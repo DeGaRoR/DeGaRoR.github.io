@@ -1,0 +1,6 @@
+job: pilot-cubcheck-2 (* A0 REDS for Pilot)
+ref: claude/pilot-cubcheck-2-job = c4eafe84571ae827ef9668c42190cebda9953b92 (worktree HEAD c4eafe84571ae827ef9668c42190cebda9953b92)
+command (from the worktree root /workspace/wt-pilot-cubcheck-2): bash ci/cubcheck-2/run.sh /workspace/worker6/out-pilot-cubcheck-2/ci/pilot-cubcheck-2/OUT
+nproc 4, node v22.24.0, git 2.43.0
+start 2026-12-31T06:00:25Z; free disk 9.3G, clone shallow: false, size-pack 15.55 GiB
+WORKER-6 watchdog: stops the job if free disk < 2.5 GB (the unshallow fetches +refs/heads/* : every branch)
