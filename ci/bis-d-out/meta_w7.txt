@@ -1,1 +1,2 @@
 job bis-d (* A0 REDS); ref 6758e30af59175d5cf6f466f64d63c3ee72989ca (TREE d: master 6758e30af5 + claude/ready/surf4-2 1c82e5fffa); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash /tmp/claude-0/s/037449165271/scratchpad/bisjob/job.sh "$PWD/out-bisd" 1c82e5fffa96ee3fd941aa17c45835e0a4eb4e27 (read first, node only); one lane; WORKER-7 start 2026-12-31T17:47:55Z
+run.sh rc 0 end 2026-12-31T18:15:08Z; HEAD after 90482218c253c85c004589a2909ac6b28ca93f6e; tracked files changed after: 7; OOM kills during 0
