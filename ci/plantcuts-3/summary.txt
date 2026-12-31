@@ -4,3 +4,5 @@ A CHECK tools/_cover_check.js | exit 0
 A CHECK tools/_greengrass_check.js | exit 0
 A BUILD | exit 0 (log A/build.log; never committed)
 A 3 h COPY | 10800_000 appears 1 time(s) | cmp exit 1 (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957) - changed: yes
+A COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | peak RSS 181 MiB summed tree / 188 MiB largest process | wall 4.0 s | 07:14:42-07:14:46Z
+  A COMMITHYGIENE PASS     3.7 s
