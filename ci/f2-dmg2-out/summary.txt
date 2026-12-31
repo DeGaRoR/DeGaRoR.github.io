@@ -1,0 +1,9 @@
+f2-dmg2 start 2026-12-31T18:27:35Z HEAD 7024da201706ccf8cb104858b112b7c5f8ce8020
+BUILD exit 0 (sources only, never committed)
+== sha256sum of the built files:
+76be0478d52e2d3eddf45033c3986efb99bcba01788482954aa012aa4d97996e  index.html
+a69a1a9fde4a53748d0e3da4159ff01ae4def7e838d71effdab451f62e600c95  dev.html
+cfeab6d3186871a5c1c39de1517517bf21cc004f8d32c1186e86df315b7c6fd6  sw.js
+50338deb73ab56ce208d30b611c4f6fde818f5c336052d3a713e9fa7fa124f60  version.json
+da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
+3-hour copy made (unused: the run is direct)

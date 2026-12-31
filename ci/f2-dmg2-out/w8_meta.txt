@@ -1,0 +1,3 @@
+job f2-dmg2 (from * A0 REDS, urgent; WORKER-8, node only, alone)
+W8 start 2026-12-31T18:27:18Z; ref claude/ready/brutus6-final-2 7024da201706ccf8cb104858b112b7c5f8ce8020 (read only); nproc 4; node v22.24.0
+(flyDiy of a fresh detached worktree) rm -rf tools/.joincache; node tools/build.js (never committed); sha256sum of the built files; the 3-hour copy made (sed of run_gates.js) as asked, though the run is direct (A0: 'run directly'), so no run_gates timeout applies; NODE_OPTIONS=--max-old-space-size=13000 node tools/_dmg_upload_check.js --shard=2/3 alone
