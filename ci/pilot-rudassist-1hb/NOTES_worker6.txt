@@ -1,0 +1,16 @@
+NOTES (WORKER-6) on rudassist-1hb (f835073afa, carries RUDDER-ASSIST-1h faab62af32):
+THE COMMITTED run.sh (OUT/, 07:23:22-07:35:29Z, run.sh exit 0):
+  CHECK tools/_rudderassist_check.js | exit 0 ; CHECK src/core/39d_rudder_assist.js | exit 0 ; BUILD | exit 0
+  LONG COPY | 10800_000 count 6
+  RUNGATES_LONG RUDDERASSIST | exit 0 | GATE RUDDERASSIST: PASS   (703.5 s)
+  RUNGATES FLIGHTREC | exit 137 | (no GATE line)  = HELD, NO VERDICT: killed at its start by WORKER-6's watcher (HELD.txt,
+      watcher.txt). _flightrec_check.js row 6 asserts the recorder's own time < 20 us by performance.now(): a wall-clock verdict.
+  RUNGATES COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS   (8.0 s; 199 commits since origin/master, merge-base 4d5ce1961, 0 findings)
+  run_gates prints a PASSING gate's output only with --verbose, so the committed run's log holds only the last two AIR MUTANT
+  lines, not the per-run rows ("heading on the wheels ...") or the other A0 lines.
+EXTRA RUN (VERBOSE/, WORKER-6's own, NOT run.sh): same SHA, fresh worktree, node tools/build.js exit 0, the same long copy,
+  timeout 10800 node tools/run_gates_long.js --jobs=1 --no-build --verbose --only=RUDDERASSIST | exit 0 | GATE RUDDERASSIST: PASS
+  (697.0 s, 07:36:46-07:48:25Z). VERBOSE/gate_RUDDERASSIST_verbose.txt holds every row word for word: rows 1, 2 (Cub / Jodel /
+  C172, calm and 3 m/s, OFF / DIR 50 / DIR 100 / POS 100), 2b (HOME the other way, +-8 deg off, w14), 2c, 3, A0 THE ROWS GO
+  RED, and all four A0 AIR MUTANT lines - every row 'ok', no FAIL row. The verdict of record is the committed run's; the extra
+  run agrees.
