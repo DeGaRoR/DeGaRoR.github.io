@@ -1,5 +1,5 @@
-2026-12-31T13:09:59Z
-RUNNING: b6s-5 since 12:15Z 31 Dec (A0: the Brutus-6 TRIAL slow half, N=5; claude/ci/b6s-1 = 9185378d8b, grandparent 05d1a4a4db checked; alone; bash ci/b6s/run.sh 5 as committed; claude/ci-results-b6s-5): build + copy exit 0; AFB0220 PASS; STANDYIELD running since 12:22Z (3233 s on c30f-W5); then RWYTREES GARAGEIDS DESTTO OPENORDER DMGSCAR APSMOOTH GAUGECULL and DERIVED x5; ETA ~16:30Z by c30f-W5's times; halfway push after line 7 | then: IDLE (kept free) | DONE: b6t-5 ea6079d27+ (PASS 46 / FAIL 1: FLIGHTQ Birdman row as on Brutus-5), gs-rows13 a77a5db4f (13b cover FAILS 6/6: not the change), groundstore-1 edc5c43de, coverlayers-2 1888aa0d9, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+2026-12-31T14:03:37Z
+RUNNING: b6s-5 since 12:15Z 31 Dec (A0: the Brutus-6 TRIAL slow half, N=5; claude/ci/b6s-1 = 9185378d8b, grandparent 05d1a4a4db checked; alone; bash ci/b6s/run.sh 5 as committed; claude/ci-results-b6s-5): build + copy exit 0; AFB0220 PASS; STANDYIELD PASS (80 min here, 54 on c30f-W5); RWYTREES running since 13:42Z; then GARAGEIDS DESTTO OPENORDER DMGSCAR APSMOOTH GAUGECULL and DERIVED x5; ETA ~17:00Z; halfway push after line 7 | then: IDLE (kept free) | DONE: b6t-5 ea6079d27+ (PASS 46 / FAIL 1: FLIGHTQ Birdman row as on Brutus-5), gs-rows13 a77a5db4f (13b cover FAILS 6/6: not the change), groundstore-1 edc5c43de, coverlayers-2 1888aa0d9, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
 QUEUE PLACES: 1 b6s-5 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
