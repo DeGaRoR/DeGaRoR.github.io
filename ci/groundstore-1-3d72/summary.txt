@@ -21,3 +21,31 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
       COVERBLOCKS count |   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
       COVERBLOCKS count |   ok   2 no block left behind  (0)
       COVERBLOCKS count |   ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
+07:23:36 COVERBLOCKS row-15 lines, word for word:
+  ok   15a cover: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (217 cells 16ab1053 / 217 16ab1053)
+  ok   15a grass: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (410 cells 915a7a02 / 410 915a7a02)
+  ok   15a the store answered (and only when on)  (49 squares answered, 96 asked, 96 kept (0.5 MB), 25.7 ms asking; of the answered squares' points PT-MEMO held 1261 of 14161)
+  ok   15c every kept square is what a fresh ask gives  (96 squares, 0 differ)
+  ok   15b a replantBox drops the squares in its box, keeps the rest  (96 -> 90 kept, 6 dropped)
+  ok   15d a new ground key drops every kept square  (90 dropped of 90)
+  ok   15e off by default (?groundstore=1 = on): no store, no warm
+  ok   15f with the stand's runway: its squares along its length asked too, those by its line first  (147 squares (42 within 120 m alone))
+  ok   15f the warm asks the paved squares round the stand into the store, within its budget  (42 squares by the paving within 120 m, 42 asked in 2 slices, 42 kept, 11.8 ms (probe 0.2))
+07:23:36 the control: COVERBLOCKS_CONTROL=nodrop
+07:23:36 C COVERBLOCKS start
+07:37:20    C COVERBLOCKS exit 1, wall 823.8 s, peak RSS whole tree 4606 MB / largest process 4567 MB: GATE COVERBLOCKS: FAIL (3)   COVERBLOCKS FAIL 823.4 s
+      COVERBLOCKS |   FAIL 13 cover: the roll at 20 m/s keeps no more cells waiting in reach with it  (cells waiting summed over the roll's pictures: without 57, with 91)
+      COVERBLOCKS |   FAIL 13b cover: after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor  (past the reach (9.7 cells): along the old nose 0 before the turn, 0 after; along the new 109; planted ahead 157)
+      COVERBLOCKS |   FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))
+      COVERBLOCKS count |   ok   1 5 m/s, cover: what is drawn is what a fresh planting shows  (shown 122354, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 5 m/s, grass: what is drawn is what a fresh planting shows  (shown 1043907, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1364396, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 20 m/s, cover: what is drawn is what a fresh planting shows  (shown 122349, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 20 m/s, grass: what is drawn is what a fresh planting shows  (shown 1043957, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1363197, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 40 m/s, cover: what is drawn is what a fresh planting shows  (shown 122063, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 40 m/s, grass: what is drawn is what a fresh planting shows  (shown 1045833, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1337432, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
+      COVERBLOCKS count |   ok   2 no block left behind  (0)
+      COVERBLOCKS count |   ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
