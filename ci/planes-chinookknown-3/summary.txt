@@ -1,1 +1,5 @@
 chinookknown-3 HEAD A e91a199c5f195cb29e89189e542fab03a80e44fe, M1 e91a199c5f195cb29e89189e542fab03a80e44fe, start 2026-12-31T06:35:58Z
+== A0_checks start 06:36:00: node --check tools/_wingflex_check.js && echo "CHECK ok _wingflex_check.js" && node -e "JSON.parse(require(\"fs\").readFileSync(\"tools/fixtures/wingflex_baseline.json\",\"utf8\"))" && echo "JSON ok wingflex_baseline.json"
+   A0_checks exit 0, wall 0 s
+CHECK ok _wingflex_check.js
+JSON ok wingflex_baseline.json
