@@ -1,0 +1,3 @@
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[2c88d9bab428efa7ed952cb6829e4e79cff46a0f] hotfix 85: merge claude/ready/contracts-stol-1
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
