@@ -1,1 +1,9 @@
 castor-1 start 2026-12-31T05:53:23Z
+node --check src/core/30_solver.js | exit 0
+node --check src/core/60_gen_spec.js | exit 0
+node --check src/core/62_gen_aero.js | exit 0
+node --check tools/_cage_design.js | exit 0
+node --check tools/_cage_gear.js | exit 0
+node --check tools/_cage_join.js | exit 0
+node --check tools/_gear_page.js | exit 0
+BUILD | exit 0 | 3 s | tools/flight_core.js (5483.2 KB), index.html (22547.4 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8
