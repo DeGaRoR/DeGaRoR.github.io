@@ -1,0 +1,6 @@
+HEADCHECK git rev-parse HEAD = 6758e30af59175d5cf6f466f64d63c3ee72989ca = the job's ref 6758e30af59175d5cf6f466f64d63c3ee72989ca
+MASTERFETCH origin/master = 6758e30af59175d5cf6f466f64d63c3ee72989ca (2026-12-31T16:51:51Z)
+=== CMD 2026-12-31T16:51:51Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/qo_posetol-live ci/posetol-live/commands.txt; cp /tmp/claude-0/s/347597138356/scratchpad/rss_one.sh ci/posetol-live/; ( cd flyDiy && echo "version.json: $(cat version.json)"; grep -q '"build":"2d2107ee4ebb"' version.json && echo "build 2d2107ee4ebb OK; NOT rebuilt" && touch ../ci/posetol-live/CHECK_OK || echo "BUILD ID MISMATCH: STOPPED"; sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" ) | tee ci/posetol-live/check.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD posetol-live check
+version.json: {"build":"2d2107ee4ebb","date":"2026-12-30T18:52:28.413Z"}
+build 2d2107ee4ebb OK; NOT rebuilt
+3-hour copy: 1 line(s) changed
