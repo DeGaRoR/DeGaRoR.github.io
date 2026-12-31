@@ -93,3 +93,7 @@ TREEHIT   PASS   233.1 s
    line 23 exit 0 01:41:04 wall 300 s, peak RSS one process 5623 MB, all processes 5623 MB (ps every 10 s)
 GATE TREEWALK: PASS
 TREEWALK  PASS   295.3 s
+== line 24 start 01:41:06: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WAKELOCK
+   line 24 exit 0 01:45:57 wall 291 s, peak RSS one process 3731 MB, all processes 3731 MB (ps every 10 s)
+GATE WAKELOCK: PASS
+WAKELOCK  PASS   286.0 s
