@@ -25,3 +25,5 @@ GROUNDCEIL | exit 0 | GATE GROUNDCEIL: PASS | peak RSS 2224 MiB summed tree / 21
 GROUNDCEIL PASS  1503.0 s
 GE | exit 0 | GATE GE: PASS | peak RSS 832 MiB summed tree / 793 MiB largest process | wall 664.7 s | 02:31:29-02:42:34Z
 GE        PASS   664.5 s
+PREMISES | exit 0 | GATE PREMISES: PASS | peak RSS 1835 MiB summed tree / 1802 MiB largest process | wall 120.7 s | 02:42:37-02:44:38Z
+PREMISES  PASS   120.5 s
