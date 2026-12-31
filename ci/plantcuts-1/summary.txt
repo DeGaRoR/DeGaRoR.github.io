@@ -20,3 +20,5 @@ GREENGRASS | exit 0 | GATE GREENGRASS: PASS | peak RSS 693 MiB summed tree / 666
 GREENGRASS PASS    59.9 s
 GRASSSIDES | exit 0 | GATE GRASSSIDES: PASS | peak RSS 1158 MiB summed tree / 1118 MiB largest process | wall 17.7 s | 03:45:40-03:45:58Z
 GRASSSIDES PASS    17.4 s
+LAWN | exit 0 | GATE LAWN: PASS | peak RSS 2892 MiB summed tree / 2963 MiB largest process | wall 62.3 s | 03:46:00-03:47:03Z
+LAWN      PASS    62.0 s
