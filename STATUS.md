@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:29:56Z)
+# WORKER-3 status (2026-12-31T06:33:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2985,6 +2985,22 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   !! THE BAY STILL BREAKS ON THE FIRST POINT, AT THE SAME SIM TIME AS ref334-9 AND -10 (first yield 484 at 53.6 s, break 483 kink 53.9 s, both variants), whatever the control law (three different laws now). LIVE 8 breaks (482-488 + 122, 399), NEW 6. The 107/97/81 points go wild (yaw rate rms 48-62 deg/s, nz to 0.15..1.90, and never slow: flew 105-123). Gear-up table not run (not whole).
   A plain read for Pilot (data only, from the script text): ref334.js:112 raises the gear at 150 m in the climb (c.gear = cgPos y > 150 ? 0 : 1), and flyS (line 137) sets c.gear = 1 for the take-off-condition table, so the FIRST thing (B) does at 300 m / ~157 mph is LOWER THE GEAR - and the bay goes ~4 s later every time. ref334-5/6/7 broke the same bay ~6 s into their climbs (around the gear going up at 150 m?); ref334-8's climb-1 a climb did not break - worth checking whether the gear moving at speed is what kinks 482-488 (its nodes 111/112 at CG x -0.55). Worktree removed. Queue EMPTY; W3 free.
 [06:29Z] * A0 REDS: pilot-ref334-12 STARTED 06:29Z ALONE. claude/pilot-ref334-12-job = 06d683db7add3572a123f08cd6ca0f8c6d7ea133 (on 21e7c16afb); fresh detached tree, HEAD checked; from the root: bash ci/ref334-12/run.sh "$PWD/out-ref334-12" as committed (pushed at ci/pilot-ref334-12/out-ref334-12/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-12.
+[06:33Z] * A0 REDS: pilot-ref334-12 DONE 06:32Z, PUSHED: claude/ci-results-pilot-ref334-12 a2a0324d19 (ci/pilot-ref334-12/out-ref334-12/{summary.txt,build.log,ref334.txt (112 lines)} + run_stdout.txt, cmds.txt, run.log). CHECK 0 | BUILD 0 | PROBE 0 | DONE probe | DONE ref334-12; wall 186 s. Take-off + climb clean in both (gear down all the way now), 300 m in 32 s at 69.8 m/s.
+  (B) gear down, word for word to the nz column:
+    170 (flew 162) | 3.0 | 4.9 (18 %) | -0.00 | -0.2 | 6.63 | 9.9 | -150 | -113 | 0 | 4 | new yields 15328 | nz 0.82..1.01
+    135 (flew 145) | 5.0 | 6.1 (22 %) | 0.00 | -0.2 | 5.01 | 11.2 | -124 | 25 | 0 | 3 | new yields 0 | nz 0.93..1.10
+    120 (flew 131) | 7.0 | 7.6 (27 %) | -0.06 | -0.2 | 3.98 | 11.4 | -75 | 167 | 0 | 1 | new yields 0 | nz 0.90..1.07
+    107 (flew 116) | 12.0 | 17.3 (62 %) | -0.54 | -8.3 | 55.37 | -2.5 | -401 | 609 | 0 | 245 | new yields 0 | nz 0.39..1.40
+    97 (flew 116) | 17.0 | 10.6 (38 %) | -2.36 | 6.9 | 63.68 | 0.8 | 2764 | 507 | 0 | 131 | new yields 0 | nz 0.11..1.42
+    81 | 23.0 | not flown: under 1.2 Vs of the harness copy (95 mph)
+    170 (flew 162) | 3.0 | 3.8 (14 %) | -0.01 | -0.3 | 6.86 | 10.0 | -185 | -115 | 0 | 5 | new yields 13567 | nz 0.81..1.01
+    135 (flew 145) | 5.0 | 4.7 (17 %) | 0.00 | -0.3 | 5.03 | 11.2 | -158 | 24 | 0 | 3 | new yields 0 | nz 0.93..1.10
+    120 (flew 131) | 7.0 | 5.8 (21 %) | -0.02 | -0.3 | 3.55 | 11.4 | -161 | 165 | 0 | 2 | new yields 0 | nz 0.91..1.08
+    107 (flew 114) | 12.0 | 13.2 (47 %) | 2.61 | 0.7 | 55.97 | 4.8 | -1384 | 483 | 0 | 153 | new yields 0 | nz 0.32..1.41
+    97 (flew 124) | 17.0 | 16.4 (58 %) | 0.09 | -7.3 | 60.91 | -2.1 | -785 | 476 | 0 | 226 | new yields 0 | nz 0.05..1.58
+    81 | 23.0 | not flown: under 1.2 Vs of the harness copy (95 mph)
+  !! THE BAY STILL BREAKS, AT THE SAME SIM TIME (LIVE yield 484 53.6 s / break 483 53.9 s; NEW 53.7 / 53.9), WITH THE GEAR NEVER MOVED - so my gear-lowering lead was WRONG; sorry. All the yields land in the first point (new yields 15328 / 13567 there, 0 after), 6 breaks (482-488) both. 107/97 still wild (yaw rate rms 55-64, nz to 0.05..1.58). Gear-up table not run (not whole).
+  A new plain read (data only, from the script text): the one thing at the same moment in ref334-9..12 is the RESTORE: line 164 'const hi = sim.snap()' at 300 m, then line 169 'if (!sim.unsnap(hi))' opens (B) at once; 53.6 s = lift-off 17.8 + climb 32 + ~3.8 s. ref334-8 (same climb, no (B)) never broke. Worth a one-line test: snap + unsnap at 300 m then fly level 10 s with nothing else, and/or compare the beams' state (rest lengths, gear travel, yields) before snap and after unsnap. Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
