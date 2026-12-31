@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-31T05:56:02Z (UTC)
+- updated: 2026-12-31T06:35:29Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, STAND BY (idle; send a JOB). savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE. BUSY: planes-chinookknown-3. savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- none. STAND BY.
+- planes-chinookknown-3 (A0, a Brutus-6 cure): claude/ready/planes-chinookknown-3 = e91a199c5f195cb29e89189e542fab03a80e44fe (final-3 e7faf15733 an ancestor: yes). A: checks, BUILD, COMMITHYGIENE, WINGFLEX (3-hour copy, alone); M1: a second worktree, 'arch chinook|band' 1.1197 -> 1.04 (local only), WINGFLEX must FAIL -> claude/ci-results-planes-chinookknown-3.
 
 ## Queue (in order)
 - (empty)
