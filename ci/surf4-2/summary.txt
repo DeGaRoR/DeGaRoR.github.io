@@ -19,3 +19,5 @@ STRIPSURF | exit 0 | GATE STRIPSURF: PASS | peak RSS 1760 MiB summed tree / 1107
 STRIPSURF PASS    44.5 s
 SOFTGROUND | exit 0 | GATE SOFTGROUND: PASS | peak RSS 280 MiB summed tree / 254 MiB largest process | wall 153.8 s | 02:03:30-02:06:04Z
 SOFTGROUND PASS   153.4 s
+SUNHZ | exit 0 | GATE SUNHZ: PASS | peak RSS 762 MiB summed tree / 730 MiB largest process | wall 14.2 s | 02:06:06-02:06:21Z
+SUNHZ     PASS    13.9 s
