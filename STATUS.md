@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:22:08Z)
+# WORKER-3 status (2026-12-31T06:25:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2968,6 +2968,22 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     81 (flew 124) | 23.0 | 9.6 (34 %) | -2.21 | -1.1 | 1.28 | 10.0 | -520 | 272 | 0 | 0 | yields 26144, breaks 6, firs
   !! (1) THE BAY STILL BREAKS ON THE FIRST POINT at the same moment as ref334-9 (LIVE first yield 484 at 53.6 s, break 483 kink 53.9 s; NEW 53.8 / 488 at 54.0 s), ~4 s after the hand-over at 300 m: 6 breaks (482-488), now NOT the 25/52 of ref334-9; the damage line is the same on every later row, so every trim number is read on a broken bay. (2) THE SLOW POINTS NEVER GOT SLOW: 107 / 97 / 81 mph flew 125 / 124 / 123-124 (it climbs 10-11 m/s instead at thr 0.68). (3) yaw rate rms 4.95 / 5.55 deg/s at 170. (B) climb (gear up) not run: '(the 300 m state could not be restored: the aeroplane is not whole ...)'. Worktree removed. Queue EMPTY; W3 free.
 [06:22Z] * A0 REDS: pilot-ref334-11 STARTED 06:21Z ALONE. claude/pilot-ref334-11-job = 67f6c977046109aa3d6b95e14a2cf69235b863f0 (on 21e7c16afb); fresh detached tree, HEAD checked; from the root: bash ci/ref334-11/run.sh "$PWD/out-ref334-11" as committed (pushed at ci/pilot-ref334-11/out-ref334-11/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-11.
+[06:25Z] * A0 REDS: pilot-ref334-11 DONE 06:25Z, PUSHED: claude/ci-results-pilot-ref334-11 6e0eeb7f01 (ci/pilot-ref334-11/out-ref334-11/{summary.txt,build.log,ref334.txt (112 lines)} + run_stdout.txt, cmds.txt, run.log). CHECK 0 | BUILD 0 | PROBE 0 | DONE probe | DONE ref334-11; wall 192 s. Take-off + climb clean in both.
+  (B) gear down, ball centred (sideslip ~0 at 170/135/120), word for word (to the nz column):
+    170 (flew 166) | 3.0 | 4.9 (17 %) | -0.00 | 0.6 | 18.73 | 8.8 | 2 | -141 | 0 | -1 | nz 0.71..1.06
+    135 (flew 141) | 5.0 | 6.0 (21 %) | 0.01 | -0.6 | 12.81 | 11.2 | 364 | 43 | 0 | 1 | nz 0.89..1.24
+    120 (flew 124) | 7.0 | 8.3 (30 %) | 0.10 | -0.7 | 8.43 | 11.2 | -130 | 226 | 0 | -0 | nz 0.85..1.16
+    107 (flew 105) | 12.0 | 16.0 (57 %) | 1.13 | -3.5 | 57.66 | 1.0 | 389 | 653 | 0 | 296 | nz 0.40..1.27
+    97 (flew 123) | 17.0 | 11.7 (42 %) | -2.55 | -0.9 | 62.25 | 0.7 | 3191 | 387 | 0 | 138 | nz 0.38..1.45
+    81 (flew 112) | 23.0 | 16.5 (59 %) | 0.02 | -5.9 | 59.95 | -1.5 | 95 | 599 | 0 | 332 | nz 0.15..1.76
+    170 (flew 167) | 3.0 | 3.7 (13 %) | 0.01 | -0.1 | 7.32 | 9.1 | -311 | -147 | 0 | 5 | nz 0.71..1.02
+    135 (flew 141) | 5.0 | 4.8 (17 %) | 0.00 | -0.3 | 4.84 | 11.3 | -179 | 40 | 0 | 3 | nz 0.88..1.22
+    120 (flew 124) | 7.0 | 6.2 (22 %) | -0.05 | -0.2 | 3.24 | 11.3 | -117 | 212 | 0 | 1 | nz 0.85..1.16
+    107 (flew 111) | 12.0 | 16.4 (59 %) | 2.38 | 0.8 | 48.13 | 7.4 | -2308 | 502 | 0 | 66 | nz 0.22..1.65
+    97 (flew 119) | 17.0 | 17.4 (62 %) | 0.59 | -12.4 | 59.22 | -2.2 | -1557 | 627 | 0 | 287 | nz 0.19..1.90
+    81 (flew 116) | 23.0 | 16.6 (59 %) | -1.70 | 2.3 | 48.28 | 3.3 | -1199 | 602 | 0 | 62 | nz 0.26..1.47
+  !! THE BAY STILL BREAKS ON THE FIRST POINT, AT THE SAME SIM TIME AS ref334-9 AND -10 (first yield 484 at 53.6 s, break 483 kink 53.9 s, both variants), whatever the control law (three different laws now). LIVE 8 breaks (482-488 + 122, 399), NEW 6. The 107/97/81 points go wild (yaw rate rms 48-62 deg/s, nz to 0.15..1.90, and never slow: flew 105-123). Gear-up table not run (not whole).
+  A plain read for Pilot (data only, from the script text): ref334.js:112 raises the gear at 150 m in the climb (c.gear = cgPos y > 150 ? 0 : 1), and flyS (line 137) sets c.gear = 1 for the take-off-condition table, so the FIRST thing (B) does at 300 m / ~157 mph is LOWER THE GEAR - and the bay goes ~4 s later every time. ref334-5/6/7 broke the same bay ~6 s into their climbs (around the gear going up at 150 m?); ref334-8's climb-1 a climb did not break - worth checking whether the gear moving at speed is what kinks 482-488 (its nodes 111/112 at CG x -0.55). Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
