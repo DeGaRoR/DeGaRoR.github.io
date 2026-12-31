@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:14:09Z)
+# WORKER-3 status (2026-12-31T06:17:01Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2960,6 +2960,13 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     then '(not whole: the points below stop)' and the climb table '(the 300 m state could not be restored ...)'. No trim number came out (the row is zeros: the probe's 'acc' only counts from second 29 of each 35 s point, and the flight was cut under 60 m first). LIVE broke 25 beams (the bay 482-488, then 112-131, 157, 338, 396, 399), NEW 52.
   Plain read (data only): sim time 53.6 s = lift-off 17.8 + climb 32 + ~4 s into flyS: the bay goes ~4 s after flyS takes over from 300 m at 157 mph with a 170 mph target, and the aeroplane is under 60 m within the point. flyS's pitch law is c.de = 0.02*(V-Vt)+0.004*iV-0.01*thd (V under the target = push); nz in flyS is not printed. Worktree removed. Queue EMPTY; W3 free.
 [06:14Z] * A0 REDS: pilot-ref334-10 STARTED 06:13Z ALONE. claude/pilot-ref334-10-job = 2e1b8c49a0e88cb7f322ee660c6f1d6de4883dcb (on 21e7c16afb); fresh detached tree, HEAD checked; from the root: bash ci/ref334-10/run.sh "$PWD/out-ref334-10" as committed (pushed at ci/pilot-ref334-10/out-ref334-10/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-10.
+[06:17Z] * A0 REDS: pilot-ref334-10 DONE 06:16Z, PUSHED: claude/ci-results-pilot-ref334-10 421a183f72 (ci/pilot-ref334-10/out-ref334-10/{summary.txt,build.log,ref334.txt (112 lines)} + run_stdout.txt, cmds.txt, run.log). CHECK 0 | BUILD 0 | PROBE 0 | DONE probe | DONE ref334-10; wall 167 s. Take-off + climb clean in both (0 yields, 300 m in 32 s).
+  (B) gear down now prints all 6 points in both, BUT word for word:
+    170 (flew 167) | 3.0 | 8.7 (31 %) | -2.34 | -0.1 | 4.95 | 9.2 | -975 | -148 | 0 | 4 | yields 18140, breaks 6, first
+    81 (flew 123) | 23.0 | 13.7 (49 %) | -3.83 | -0.4 | 1.24 | 10.0 | -611 | 277 | 0 | 1 | yields 18140, breaks 6, fir
+    170 (flew 166) | 3.0 | 7.1 (26 %) | -1.96 | -1.0 | 5.55 | 9.1 | -1044 | -151 | 0 | 4 | yields 26144, breaks 6, firs
+    81 (flew 124) | 23.0 | 9.6 (34 %) | -2.21 | -1.1 | 1.28 | 10.0 | -520 | 272 | 0 | 0 | yields 26144, breaks 6, firs
+  !! (1) THE BAY STILL BREAKS ON THE FIRST POINT at the same moment as ref334-9 (LIVE first yield 484 at 53.6 s, break 483 kink 53.9 s; NEW 53.8 / 488 at 54.0 s), ~4 s after the hand-over at 300 m: 6 breaks (482-488), now NOT the 25/52 of ref334-9; the damage line is the same on every later row, so every trim number is read on a broken bay. (2) THE SLOW POINTS NEVER GOT SLOW: 107 / 97 / 81 mph flew 125 / 124 / 123-124 (it climbs 10-11 m/s instead at thr 0.68). (3) yaw rate rms 4.95 / 5.55 deg/s at 170. (B) climb (gear up) not run: '(the 300 m state could not be restored: the aeroplane is not whole ...)'. Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
