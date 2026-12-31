@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T03:12:40Z (UTC)
+- updated: 2026-12-31T03:13:03Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-31T03:12:40Z pilot-birdq-6 ended; holding
+- last progress: 2026-12-31T03:13:03Z pilot-birdq-6 DONE: 3 of 3 flown, no WANTED; holding
 
 ## Queue (in order)
-RUNNING: pilot-birdq-6 (8f38abf773, census on 3 spaced names, ~10 min) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 03:13Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -205,6 +205,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - pilot-birdq-3 (* A0 REDS for Pilot): DONE 01:48Z 31 Dec, run.sh exit 0: ends bad 72ca00452a exit 1, WS-088 exit 0; BISECT exit 0, 9 steps, 0 skips: FIRST BAD 00251b5d22 (HOTFIX 54: merge claude/ready/ws068-mount-reland-1 - 61_gen_frame.js, 64b_gen_design.js, 64c_gen_aids.js ...); last good dffa6a78b9 -> claude/ci-results-pilot-birdq-3
 - pilot-birdq-4 (* A0 REDS for Pilot): DONE 02:2xZ 31 Dec, run.sh exit 0: the diag on dffa6a78b9 (lifts off at 12.0 s, 22.7 m/s), 00251b5d22 and 19c27d9b65 (identical: swing r -0.20, rudder to 0.95, decelerates from 9.6 m/s, ABORT 8.5 s); the after build has 8 engine bearers (S2TL/S2TR added) -> claude/ci-results-pilot-birdq-4
 - pilot-birdq-5 (* A0 REDS for Pilot): DONE 03:05Z 31 Dec, run.sh exit 0, 37 min: 72 cards, 69 flown, NO WANTED card; 3 not flown (names with a space split by run.sh's unquoted $(cat shard)) -> claude/ci-results-pilot-birdq-5 (NOTES_worker6.txt)
+- pilot-birdq-6 (* A0 REDS for Pilot): DONE 03:12Z 31 Dec, run.sh exit 0, BUILD 0, CENSUS 0: all 3 spaced names resolved; cessnaMetal (1) completed pass, flydiy-build (3) forced-landing warn, flydiy-build (4) forced-landing pass; no WANTED -> claude/ci-results-pilot-birdq-6
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
