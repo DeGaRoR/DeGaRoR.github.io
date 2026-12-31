@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-31T12:30:12Z
+2026-12-31T12:41:55Z
 RUNNING: b6s-4 (A0 REDS, Brutus-6 trial SLOW HALF, list b6s-W4) since 12:15Z
-QUEUE PLACES: 1 b6s-4 RUNNING since 12:14Z (A0 REDS, Brutus-6 TRIAL SLOW HALF: 8 gates + DERIVED 4 planes) / 2 garage-gfree-1 (A0 REDS, 275e62c6eb on master 6758e30af5: 5 checks, build, GFREE door, 16 gates alone) right after / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 b6s-4 RUNNING since 12:14Z (A0 REDS, Brutus-6 TRIAL SLOW HALF: 8 gates + DERIVED 4 planes); then idle / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-c1delta-d DONE 06:50Z (A0 REDS, BRUTUS-5 cand 1 delta d): COMMITHYGIENE+build 0; 21 gates: 17 PASS, 4 FAIL (TREECRASH, DMGSCAR 2/111, PAGEPIN - Chrome never opened its port, GE island ceiling); EXTRA 0 (7302354728)
 ceilgrid-10 DONE ~06:57Z (A0 REDS): build 0; 3 path runs exit 0 (Petrel mk_sea veers to 139 deg; Petrel SEA ends 0.01 m over the ground 10 m across; PA-18 floats mk_sea straight, 13.5 m along, stops 6.5 m short)
 w8probe-2 DONE 06:56Z (A0 REDS, timed, alone): master build 0; w8,w1 / w1,w8 / w20 each exit 0 (w8 8.5-8.9 ms a step, w1 6.3-6.4, w20 8.4)
 ceilgrid-11 STOPPED 07:00Z for tv2pre-n (A0 priority): built 0, straight run cut: NO VERDICT; requeued (430aed0d1d)
@@ -56,3 +55,4 @@ ws912-2 DONE 07:14Z (A0 REDS, 4556590b21): check 0, build 0, COMMITHYGIENE, COVE
 plantcuts-3 DONE 07:46Z (A0 REDS, 8117fb1d9a): A 12/12 PASS (15a/15d/15e/10e ok); M1 NOT as meant (COVER PASS, _cover_check.js:790 stub); M2 as meant (FAIL 15a+15b); M3 as meant (FAIL 15e); M4 as meant (GREENGRASS FAIL 10e) (59ba8d0b7b)
 b6t-A DONE 11:10Z (A0 REDS, Brutus-6 TRIAL b6t-1 0638c566c5): build 0, every gate as pushed PASS (20), the COVERBLOCKS control FAIL 15b as meant; runner 'PASS 18 / FAIL 2' = COVERBLOCKS twice (d06292f5ca)
 b6t-4 DONE 11:43Z (A0 REDS, Brutus-6 TRIAL, fast half W4): build 0, PASS 41 / FAIL 1 (DESIGNCHECK, 200 N at the post, known from c30f-W4) / NV 0 (d5e1fa2a1c)
+garage-gfree-1 DROPPED 12:41Z (A0 REDS: out of the release), never started
