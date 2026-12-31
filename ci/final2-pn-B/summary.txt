@@ -80,3 +80,8 @@ SKIP-AMPHIB PASS   578.1 s
    line 20 exit 0 01:27:06 wall 581 s, peak RSS one process 7882 MB, all processes 7920 MB (ps every 10 s)
 GATE SKISEL: PASS
 SKISEL    PASS   581.1 s
+== line 21 start 01:27:08: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+   line 21 exit 0 01:31:59 wall 291 s, peak RSS one process 9223 MB, all processes 9223 MB (ps every 10 s)
+GATE STRIPINC - build 2d2107ee4ebb; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+GATE STRIPINC: PASS
+STRIPINC  PASS   282.3 s
