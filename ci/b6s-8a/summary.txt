@@ -9,3 +9,7 @@ DMGCRASHUI PASS  1345.0 s
 GATE TAILWHEEL: FAIL (1)
 TAILWHEEL FAIL  1445.5 s
 == line 6 start 15:18:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLIDE
+   line 6 exit 0 15:33:20
+GATE GLIDE: PASS
+GLIDE     PASS   892.6 s
+== line 7 start 15:33:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
