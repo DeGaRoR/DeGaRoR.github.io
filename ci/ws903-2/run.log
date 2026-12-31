@@ -13,3 +13,8 @@ pushed (build): 1ae0e6faef
 COMMITHYGIENE exit 0, wall 2 s
 COMMITHYGIENE peak tree RSS 21120 kB; peak single process 21120 kB (node)
 GATE COMMITHYGIENE: PASS
+pushed (after COMMITHYGIENE): 809d17218d
+PROGRAMS exit 0, wall 7 s
+PROGRAMS peak tree RSS 548900 kB; peak single process 509016 kB (node)
+GATE PROGRAMS
+GATE PROGRAMS: PASS
