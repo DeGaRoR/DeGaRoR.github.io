@@ -1,1 +1,8 @@
-RUNNING groundstore-1 on WORKER-7 since 05:20:07
+groundstore-1 HEAD 8ea8bac6749a961876619f96dfc2cdf9740d8170 node v22.24.0 nproc 4 start 2026-12-31T05:20:09Z; e7faf15733 (final-3) ancestor: yes
+CHECK src/viewer/cover_ring.js | exit 0
+CHECK src/viewer/render_world.js | exit 0
+CHECK src/viewer/app.js | exit 0
+CHECK tools/_coverblocks_check.js | exit 0
+BUILD | exit 0 | 4 s (never committed)
+LONG COPY | cmp: differs (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957)
+== COVERBLOCKS start 05:20:13: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
