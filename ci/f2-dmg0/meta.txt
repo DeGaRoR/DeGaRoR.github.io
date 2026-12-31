@@ -1,0 +1,2 @@
+job f2-dmg0 (* A0 REDS, urgent): claude/ready/brutus6-final-2 = 7024da201706ccf8cb104858b112b7c5f8ce8020; from flyDiy/: rm -rf tools/.joincache; node tools/build.js (never committed); sha256sum of the built files; the 3 h copy made (tools/run_gates_long.js, not used by a direct run); NODE_OPTIONS=--max-old-space-size=13000 node tools/_dmg_upload_check.js --shard=0/3, no edits, alone
+WORKER-4, nproc 4, nothing else running; start 2026-12-31T18:27:22Z
