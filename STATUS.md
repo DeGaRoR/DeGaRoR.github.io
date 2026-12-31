@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T01:47:08Z (UTC)
+- updated: 2026-12-31T01:52:29Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-31T01:47:08Z pilot-birdq-3 ended; holding
+- last progress: 2026-12-31T01:52:29Z pilot-birdq-3 DONE: first bad 00251b5d22 (HOTFIX 54, ws068-mount-reland-1); holding
 
 ## Queue (in order)
-RUNNING: pilot-birdq-3 (325565ddd2, the Birdman bisect, git -C fixed, ~1 h) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 01:55Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -202,6 +202,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - reds-cloudpin-1 (* A0 REDS): DONE 22:51Z 30 Dec: A on e7faf1573 (check ok, build ok): COMMITHYGIENE PASS 4 s, CLOUD PASS 260 of 260 1021 s, the row ok; B mutant (e7faf1573's _cloud_check.js on final-1 a94c29cae, unbuilt by us): CLOUD FAIL 1 of 260 907 s, only that row -> claude/ci-results-reds-cloudpin-1
 - pilot-birdq-1 (* A0 REDS for Pilot): DONE 23:59Z 30 Dec, run.sh exit 0: unshallowed (exit 0, ~2 GB); ends master 19c27d9b65 exit 1 (rejected-takeoff), WS-088 4ab59993cf exit 0 (completed); BISECT exit 1 (the second checkout refused: local changes to HANDOVER.md - the script's) -> claude/ci-results-pilot-birdq-1
 - pilot-birdq-2 (* A0 REDS for Pilot): DONE 00:11Z 31 Dec, run.sh exit 0: ends bad 72ca00452a exit 1, WS-088 exit 0; BISECT exit 2 - all 433 steps SKIP (tools/build.js not found: the worktree's flyDiy/ held the repo root's tree), 'first bad could be any of f6d88d5ca4, 72ca00452a' -> claude/ci-results-pilot-birdq-2 (NOTES_worker6.txt)
+- pilot-birdq-3 (* A0 REDS for Pilot): DONE 01:48Z 31 Dec, run.sh exit 0: ends bad 72ca00452a exit 1, WS-088 exit 0; BISECT exit 0, 9 steps, 0 skips: FIRST BAD 00251b5d22 (HOTFIX 54: merge claude/ready/ws068-mount-reland-1 - 61_gen_frame.js, 64b_gen_design.js, 64c_gen_aids.js ...); last good dffa6a78b9 -> claude/ci-results-pilot-birdq-3
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
