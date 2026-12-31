@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T05:37:38Z)
+# WORKER-3 status (2026-12-31T05:40:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2906,6 +2906,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     NEW (-3) rise 3 s: peak pitch rate 4.3 deg/s; PEAK RUDDER 25.1 deg right (90 % of 28) at 1.5 s into the rise, 19.2 m/s, pitch rate there -3.4 deg/s
     NEW (-3) rise 5 s: peak pitch rate 4.3 deg/s; PEAK RUDDER 24.1 deg right (86 % of 28) at 1.6 s into the rise, 19.2 m/s, pitch rate there -2.2 deg/s
   Every run: lift-off 17.7-17.9 s at 46.4 m/s, nz max 1.08, no yield, breaks 0; I = H / Om 12.26 kg m2; gyro by hand within a few N m of the solver's. Worktree removed; run.sh restored flyDiy/ itself (no tracked change). Queue EMPTY; W3 free.
+[05:40Z] * A0 REDS: pilot-climb-1 STARTED 05:40Z ALONE. claude/pilot-climb-1-job = 236e5a455fe0cd9ee8b9f088568c289387487c7b (on 21e7c16afb; +ci/climb-1/{run.sh,climb.js}); fresh detached tree, HEAD checked; from the root: bash ci/climb-1/run.sh "$PWD/out-climb-1" as committed (again only 'usage: run.sh OUT' documented; out-climb-1, pushed at ci/pilot-climb-1/out-climb-1/). CHECK climb.js 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-climb-1.
 
 ## Running now
 none
