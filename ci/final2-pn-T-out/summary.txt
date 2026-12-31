@@ -1,13 +1,13 @@
 DONE final2-pn-T (the timed readers of final-2: claude/ci-input-b5-final2 cd3d1f5c6d 'brutus5-final-2 da78e1c307: rebuild ... (built)', version.json build 2d2107ee4ebb; fresh worktree, HEAD checked before and after; NO build run; tracked files changed before 0 / after 0; WORKER-7, every gate ALONE on the box, --jobs=1, NODE_OPTIONS=--max-old-space-size=13000, the 3 h copy (uncommitted, removed after); 22:17Z 30 Dec - 04:10Z 31 Dec; my job script job_w7.sh is here): ALL 9 PASS, no FAIL row anywhere, 0 OOM kills, no browser process.
-  DERIVED: GATE DERIVED: PASS | run_gates: DERIVED PASS 1884.7 s [18 shards] | 
-  PATCHWORKER: GATE PATCHWORKER: PASS | run_gates: PATCHWORKER PASS 445.5 s | 
-  TOWNSLICE: GATE TOWNSLICE: PASS | run_gates: TOWNSLICE PASS 430.2 s | 
-  DMGPAGEW: GATE DMGPAGEW: PASS | run_gates: DMGPAGEW PASS 268.8 s | 
-  GDSLICE: GATE GDSLICE: PASS | run_gates: GDSLICE PASS 926.7 s | 
-  HOUSEWORKER: GATE HOUSEWORKER: PASS | run_gates: HOUSEWORKER PASS 858.0 s | 
-  STRIPWORKER: GATE STRIPWORKER: PASS | run_gates: STRIPWORKER PASS 661.2 s | 
-  INSTANT: GATE INSTANT: PASS | run_gates: INSTANT PASS 1198.9 s | 
-  NACLAG: GATE NACLAG: PASS | run_gates: NACLAG PASS 65.3 s | 
+  DERIVED: GATE DERIVED: PASS | run_gates: DERIVED PASS 1884.7 s [18 shards] | exit 0, end 02:49:53Z, peak 6401 MB (biggest 6318 MB), OOM kills 0
+  PATCHWORKER: GATE PATCHWORKER: PASS | run_gates: PATCHWORKER PASS 445.5 s | exit 0, end 02:57:19Z, peak 7670 MB (biggest 7583 MB), OOM kills 0
+  TOWNSLICE: GATE TOWNSLICE: PASS | run_gates: TOWNSLICE PASS 430.2 s | exit 0, end 03:04:29Z, peak 7666 MB (biggest 7588 MB), OOM kills 0
+  DMGPAGEW: GATE DMGPAGEW: PASS | run_gates: DMGPAGEW PASS 268.8 s | exit 0, end 03:08:59Z, peak 7938 MB (biggest 7861 MB), OOM kills 0
+  GDSLICE: GATE GDSLICE: PASS | run_gates: GDSLICE PASS 926.7 s | exit 0, end 03:24:27Z, peak 6034 MB (biggest 5888 MB), OOM kills 0
+  HOUSEWORKER: GATE HOUSEWORKER: PASS | run_gates: HOUSEWORKER PASS 858.0 s | exit 0, end 03:38:46Z, peak 7330 MB (biggest 7250 MB), OOM kills 0
+  STRIPWORKER: GATE STRIPWORKER: PASS | run_gates: STRIPWORKER PASS 661.2 s | exit 0, end 03:49:47Z, peak 8302 MB (biggest 8224 MB), OOM kills 0
+  INSTANT: GATE INSTANT: PASS | run_gates: INSTANT PASS 1198.9 s | exit 0, end 04:09:47Z, peak 10670 MB (biggest 10631 MB), OOM kills 0
+  NACLAG: GATE NACLAG: PASS | run_gates: NACLAG PASS 65.3 s | exit 0, end 04:10:54Z, peak 1865 MB (biggest 614 MB), OOM kills 0
   DERIVED, all 18 shards one after another (18 of 'GATE DERIVED: PASS', 44 aeroplanes, a process each), whole gate 22:17:53-02:49:53Z = 4 h 32 min; per shard (s): 0: 873.0, 1: 1010.7, 2: 1095.5, 3: 829.3, 4: 1196.2, 5: 1494.9, 6: 1884.7, 7: 854.4, 8: 1322.6, 9: 667.3, 10: 614.7, 11: 701.9, 12: 648.9, 13: 489.3, 14: 751.8, 15: 593.6, 16: 635.8, 17: 653.6. Shard 6 = 1884.7 s: past the 1800 s cap it hit on W10, so the 3 h copy carried it.
   TOWNSLICE row 4: '4. the longest step (node ms): road 127.5 -> 48.9, patch 275.4 -> 33.3, aprons 48.7 -> 47.2, the rest 31.4 -> 15.4; overall 275.4 -> 48.9' (road 127.5 -> 48.9: halved).
   NODE_OPTIONS reaches the gates' own processes (INSTANT's _instant_check.js peaked at 10.6 GB under it); children that the checks start with their own --max-old-space-size (DERIVED/PATCHWORKER 6144, NACLAG 4096) keep that flag.
