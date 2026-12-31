@@ -139,11 +139,14 @@ var COVER_RING = (() => {
   //     raggedly into the grass instead of stopping on an outline
   // Deterministic and world-anchored: a bed is where it is whatever the eye does.
   const BED_NORM = 1.0;    // measured: with this the three flowers realise their intended share to within a few %
-  const bedKeep = (x, z, patch, seed, frac) => {
-    const sp = patch * Math.sqrt(Math.PI / frac), cx0 = Math.floor(x / sp), cz0 = Math.floor(z / sp);
+  // WS-908 (A0 31 Dec: "a quarter" = three of four of TODAY'S beds gone, the rest in place): `keep` < 1 keeps today's lattice (frac / keep)
+  // and drops a bed by a hash of its own (kept if under keep) - a quarter is a subset of a half, of today; at keep 1 the same numbers as before
+  const bedKeep = (x, z, patch, seed, frac, keep) => {
+    const kk = keep > 0 && keep < 1 ? keep : 1, sp = patch * Math.sqrt(Math.PI / (kk < 1 ? frac / kk : frac)), cx0 = Math.floor(x / sp), cz0 = Math.floor(z / sp);
     let best = 0, near = 0;
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
       const ci = cx0 + i, cj = cz0 + j;
+      if (kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk) continue;   // (WS-908: the bed's own draw)
       const bx = (ci + 0.15 + 0.7 * hsh(ci * 3 + seed, cj * 5 - seed)) * sp;
       const bz = (cj + 0.15 + 0.7 * hsh(ci * 7 - seed, cj * 11 + seed)) * sp;
       const sc = 0.7 + 0.6 * hsh(ci * 13 + seed * 3, cj * 17 + 1);
@@ -174,11 +177,12 @@ var COVER_RING = (() => {
   // GATE COVERBLOCKS row 10 holds the two plantings to the byte)
   const BEDTAB = { on: true };
   try { if (/[?&]bedtab=0(?:&|$)/.test(location.search)) BEDTAB.on = false; } catch (e) {}
-  const bedTable = (patch, seed, frac, x0, z0, C) => {
-    const sp = patch * Math.sqrt(Math.PI / frac), i0 = Math.floor(x0 / sp) - 1, j0 = Math.floor(z0 / sp) - 1;
+  const bedTable = (patch, seed, frac, x0, z0, C, keep) => {
+    const kk = keep > 0 && keep < 1 ? keep : 1, sp = patch * Math.sqrt(Math.PI / (kk < 1 ? frac / kk : frac)), i0 = Math.floor(x0 / sp) - 1, j0 = Math.floor(z0 / sp) - 1;
     const ni = Math.floor((x0 + C) / sp) + 2 - i0, nj = Math.floor((z0 + C) / sp) + 2 - j0, beds = new Array(ni * nj);
     for (let j = 0; j < nj; j++) for (let i = 0; i < ni; i++) {
       const ci = i0 + i, cj = j0 + j;
+      if (kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk) { beds[j * ni + i] = null; continue; }   // (WS-908, as bedKeep)
       const bx = (ci + 0.15 + 0.7 * hsh(ci * 3 + seed, cj * 5 - seed)) * sp;
       const bz = (cj + 0.15 + 0.7 * hsh(ci * 7 - seed, cj * 11 + seed)) * sp;
       const sc = 0.7 + 0.6 * hsh(ci * 13 + seed * 3, cj * 17 + 1);
@@ -226,6 +230,7 @@ var COVER_RING = (() => {
     let best = 0, near = 0;
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
       const b = T.beds[(cz0 + j - T.j0) * T.ni + (cx0 + i - T.i0)];
+      if (!b) continue;   // (a bed WS-908 dropped)
       const dx = x - b.bx, dz = z - b.bz;
       if (dx * dx + dz * dz > b.R2) continue;
       const cs = b.cs, sn = b.sn, u = (dx * cs + dz * sn) / b.se, v = (dz * cs - dx * sn) * b.se;
@@ -1313,7 +1318,7 @@ var COVER_RING = (() => {
         const bedFrac = patch ? Math.min(1, 0.25 * share) * bedsK(c) : 1, sSeed = hashStr(c.name), n = Math.round(per * C * C / K * (patch ? 1 / bedFrac : 1));
         const Rq = rng((((hsh(cx + 7, cz - 7) * 4294967295) >>> 0) ^ sSeed ^ 0x5eed) >>> 0), mu = place.mul || [1, 1, 1];
         for (let i = 0; i < n; i++) { const x = x0 + Rq() * C, z = z0 + Rq() * C, r1 = Rq(), r2 = Rq(), r3 = Rq();
-          if (patch && !(bedKeep(x, z, patch, sSeed % 1000, bedFrac) >= r1)) continue;
+          if (patch && !(bedKeep(x, z, patch, sSeed % 1000, bedFrac, bedsK(c)) >= r1)) continue;
           const gk = G.at(x, z); if (G.need) G.need(gk); if (!G.ok[gk] || G.mix[gk] !== centreMix || G.kind[gk] === 1 || G.kind[gk] === 3 || G.cut[gk] > 0.05 || (bushOff ? bushOff(x, z) : G.bush[gk])) continue;   // (WS-139: the strip's outline asked at the sprite, not its node)
           out.push({ p: draw(P, r2), x, z, s: (place.size || 1) * Math.sqrt(K) * (0.85 + 0.3 * r3), yaw: r3 * 6.2831853, col: mu }); }
       }
@@ -1885,7 +1890,7 @@ var COVER_RING = (() => {
           const n = Math.round(per * C * C * (patch ? 1 / bedFrac : 1) * (1 + G.bmax));   // (1 + bmax): the border's boost is drawn from this envelope
           const lift = place.lift === undefined ? 1 : place.lift, noTint = !!place.noTint || !!c.maps;
           const vary = place.vary === undefined ? 0.05 : place.vary;
-          const BT = patch && BEDTAB.on ? bedTable(patch, sSeed % 1000, bedFrac, x0, z0, C) : null;   // (BED-TABLE)
+          const BT = patch && BEDTAB.on ? bedTable(patch, sSeed % 1000, bedFrac, x0, z0, C, bedsK(c)) : null;   // (BED-TABLE)
           for (let i = 0; i < n; i++) {
             const x = x0 + R() * C, z = z0 + R() * C, r1 = R(), r2 = R(), r3 = R();
             // the bed (see bedKeep): its own hash for the draw, so the cell's stream R() - and every
@@ -1896,7 +1901,7 @@ var COVER_RING = (() => {
             // master's: a flower master keeps draws from R() exactly as before (and is dropped only at the end, after its draws),
             // a stray master would not keep draws from its own position hash (RR) - so every other species' positions are untouched.
             let keepMine = true, mKeep = true, local = 1, hc = 0;
-            if (patch) { const kp = BT ? bedKeepT(BT, x, z) : bedKeep(x, z, patch, sSeed % 1000, bedFrac), near = BED.near, hv = hsh(Math.round(x * 13.7) + 5, Math.round(z * 11.3) - 3);
+            if (patch) { const kp = BT ? bedKeepT(BT, x, z) : bedKeep(x, z, patch, sSeed % 1000, bedFrac, bedsK(c)), near = BED.near, hv = hsh(Math.round(x * 13.7) + 5, Math.round(z * 11.3) - 3);
               mKeep = kp > 0 && hv <= kp;
               const kc = smooth(0.18, 0.6, vnoise(x, z, patch * 0.45, sSeed % 1000 + 307));
               keepMine = mKeep && hv <= kp * (0.1 + 0.9 * kc); local = kp * kc;

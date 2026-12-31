@@ -825,9 +825,10 @@ function exclRing(o) { o = o || {};   // (o.shipped: the beds at the shipped cut
     const nb = L => { let t = 0; for (let i = 0; i < L.length; i++) for (let j = 0; j < L.length; j++) if (i !== j && (L[i].x - L[j].x) ** 2 + (L[i].z - L[j].z) ** 2 < 1) t++; return t / Math.max(1, L.length); };
     const fS = of(s.A, 'reed_marsh'), fB = of(b.A, 'reed_marsh'), wS = of(s.A, 'flower_fireweed').length, wB = of(b.A, 'flower_fireweed').length;
     const rF = fS.length / Math.max(1, fB.length), rW = wS / Math.max(1, wB), rN = nb(fS) / Math.max(1e-9, nb(fB));
-    ok(fB.length > 200 && wB > 8 && rF > 0.15 && rF < 0.4 && rW > 0.12 && rW < 0.4 && rN > 0.7 && rN < 1.4,
+    const pk = p => p.x.toFixed(2) + "," + p.z.toFixed(2), was = new Set(fB.map(pk)), sub = fS.filter(p => was.has(pk(p))).length / Math.max(1, fS.length);   // (plantcuts-4: a quarter of TODAY'S beds - the shipped ferns stand where today's stood)
+    ok(fB.length > 200 && wB > 8 && sub > 0.98 && rF > 0.15 && rF < 0.4 && rW > 0.12 && rW < 0.4 && rN > 0.7 && rN < 1.4,
       '15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before',
-      'fern ' + fB.length + ' -> ' + fS.length + ' (x' + rF.toFixed(2) + '), its neighbours within 1 m x' + rN.toFixed(2) + '; fireweed ' + wB + ' -> ' + wS + ' (x' + rW.toFixed(2) + ')');
+      'fern ' + fB.length + ' -> ' + fS.length + ' (x' + rF.toFixed(2) + ', ' + (100 * sub).toFixed(1) + ' % where today\'s stood), its neighbours within 1 m x' + rN.toFixed(2) + '; fireweed ' + wB + ' -> ' + wS + ' (x' + rW.toFixed(2) + ')');
   } }
 // 16 WS-118 THE CUT TEST (the user 30 Nov, the red bushes at the Fishing Village Strip: "a lot of harsh cuts into the red bushes ... like
 // the original texture has been cut straight to be projected onto its sprite ... Only sprites with the full texture are allowed"):
