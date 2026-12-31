@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:07:04Z)
+# WORKER-3 status (2026-12-31T06:10:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2951,6 +2951,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     after the climb: yields 0, breaks 0; the largest rudder step in a frame 0.03 deg; nz in the climb 0.81..1.20; the pitch at its start 6.0
     climbed to 300 m in 32 s at 70.3 m/s
   So climb-1 a's climb keeps the bay whole here too (nz 0.81..1.20, rudder ~9 deg steady). Fix = put flyS back (from ref334-7) and resend. Worktree removed. Queue EMPTY; W3 free.
+[06:10Z] * A0 REDS: pilot-ref334-9 STARTED 06:09Z ALONE. claude/pilot-ref334-9-job = a70a49050ded99dba9c87b637abac7b95c6eb741 (on 21e7c16afb; flyS is back at ref334.js:124); fresh detached tree, HEAD checked; from the root: bash ci/ref334-9/run.sh "$PWD/out-ref334-9" as committed (pushed at ci/pilot-ref334-9/out-ref334-9/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-9.
 
 ## Running now
 none
