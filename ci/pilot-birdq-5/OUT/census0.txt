@@ -10,3 +10,4 @@ no     pa18_floats_chord160.json | rejected-takeoff | quality null air 0.0 s | p
 no     pc6_floats_2026-11-13.json | completed | quality pass air 261.0 s | pitch 1.8 pass, bank 8.5 pass, speed 1.22 pass, att 25 / 11 / -6 pass, vs 0.39 pass | roll: rudder max 0.30, heading max 7.7 deg | - | wall 111 s
 no     ruckus_2026-11-09.json | completed | quality pass air 280.7 s | pitch 3 pass, bank 4.4 pass, speed 1.28 pass, att 24 / 19 / -5 pass, vs 0.28 pass | roll: rudder max 0.35, heading max 3.0 deg | - | wall 42 s
 no     stearman_2026-10.json | completed | quality pass air 255.5 s | pitch 1.5 pass, bank 4.9 pass, speed 1.3 pass, att 25 / 14 / -2 pass, vs 0.25 pass | roll: rudder max 0.39, heading max 2.1 deg | - | wall 67 s
+no     superpetrel_V4_2.json | completed | quality pass air 288.5 s | pitch 1.5 pass, bank 3 pass, speed 1.3 pass, att 24 / 11 / -8 pass, vs 0.22 pass | roll: rudder max 0.40, heading max 2.6 deg | - | wall 174 s
