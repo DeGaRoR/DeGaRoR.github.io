@@ -1,1 +1,1 @@
-7357344 7276988 7276988 /opt/node22/bin/node --max-old-space-size=8192 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_houseworker_check.js --ch
+7506084 7424072 7424072 /opt/node22/bin/node --max-old-space-size=8192 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_houseworker_check.js --ch

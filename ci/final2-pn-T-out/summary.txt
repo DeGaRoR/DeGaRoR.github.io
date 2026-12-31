@@ -118,3 +118,17 @@ GDSLICE   PASS   926.7 s
    timing:   PASS w14: made in slices, none past 4.5 ms of the page's clock (1596 slices, the largest 0.52 ms, 818 ms in all over 26629 ms; the first step (copies) 0.01 ms, 60 MB, 266 meshes, 1026475 triangles)
    timing:   PASS neg: ?gdslice=0 builds in ONE slice and the slice rule calls it red (1 slices, the largest 797.36 ms, 797 ms in all over 797 ms; the first step (copies) 0.01 ms, 59.7 MB, 262 meshes, 1020555 triangles) - the rule is not blind
 == HOUSEWORKER start 03:24:27: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
+   HOUSEWORKER exit 0 03:38:46; peak RSS of all node processes 7330 MB, of the biggest one 7250 MB (7424072 /opt/node22/bin/node --max-old-space-size=8192 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_houseworker_check.js --ch); OOM kills during 0
+GATE HOUSEWORKER
+GATE HOUSEWORKER: PASS
+HOUSEWORKER PASS   858.0 s
+   timing:   ok   cold: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+   timing:   cold: garage:town 6751 ms wall here, 1 ms of it waiting on the worker (local: 11418 ms)
+   timing:   cold: garage:settle 32430 ms wall here, 5 ms of it waiting on the worker (local: 33577 ms)
+   timing:   ok   warm: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+   timing:   warm: garage:town 6820 ms wall here, 0 ms of it waiting on the worker (local: 11418 ms)
+   timing:   warm: garage:settle 31989 ms wall here, 6 ms of it waiting on the worker (local: 33577 ms)
+   timing:   ok   partial: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+   timing:   partial: garage:town 7254 ms wall here, 2 ms of it waiting on the worker (local: 11418 ms)
+   timing:   partial: garage:settle 35022 ms wall here, 7 ms of it waiting on the worker (local: 33577 ms)
+== STRIPWORKER start 03:38:46: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
