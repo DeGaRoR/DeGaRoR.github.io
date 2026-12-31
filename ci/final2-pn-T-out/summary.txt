@@ -2,3 +2,86 @@ final2-pn-T HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 node v22.24.0 nproc 4 
 tracked files changed before: 0
 LONG COPY | exit 0  (the uncommitted 3 h-timer copy tools/run_gates_long.js)
 == DERIVED start 22:17:53: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DERIVED
+   DERIVED exit 0 02:49:53; peak RSS of all node processes 6401 MB, of the biggest one 6318 MB (6470592 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_derived_check.js --planes); OOM kills during 0
+GATE DERIVED [shard 0/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 1/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 2/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 3/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 4/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 5/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 6/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 7/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 8/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 9/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 10/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 11/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 12/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 13/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 14/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 15/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 16/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 17/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+DERIVED   PASS  1884.7 s  [18 shards]
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 6, over 0
+   timing:      called in one plain build: derived 4, over 1
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 6, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 1, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 6, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 21
+   timing:      called in one plain build: derived 6, over 21
+   timing:      called in one plain build: derived 4, over 7
+   timing:      called in one plain build: derived 4, over 4
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 6, over 1
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 3, over 0
+   timing:      called in one plain build: derived 1, over 0
+   timing:      called in one plain build: derived 4, over 1
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 6, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 1
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 1, over 0
+   timing:      called in one plain build: derived 3, over 0
+== PATCHWORKER start 02:49:53: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER
