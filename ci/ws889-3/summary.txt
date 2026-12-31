@@ -7,3 +7,17 @@ ws889-3 (WORKER-5) - ref claude/ready/ws889-3 = 3b3dea9d7a91a873dd9bfbf5f2e0ed64
 02:26:50    3-hour copy: 1 line(s)
 02:27:08 A COMMITHYGIENE start
 02:27:13    A COMMITHYGIENE exit 0, wall 5.1 s, peak RSS whole tree 147 MB / largest process 103 MB: GATE COMMITHYGIENE: PASS   COMMITHYGIENE PASS 4.5 s
+02:27:16 A COVER start
+02:28:15    A COVER exit 0, wall 59.4 s, peak RSS whole tree 1290 MB / largest process 1252 MB: GATE COVER: PASS   COVER PASS 59.1 s
+      COVER count |   ok   1 every rock, debris and shrub instance of the instanced path is in a batch, with its geometry, matrix, colour and threshold  (19776 instances; 19776 batched)
+      COVER count |   ok   1 the batches are the rocks, the debris and the shrubs; the tufts stay instanced by block
+      COVER count |   ok   2 the eye moves: the same instances kept, the same within reach (a block past the fade's reach draws nothing, batched or not)  (21527 of 21939)
+      COVER count |   ok   3 the batched kinds draw once per batch and pass at most  (rock 81 -> 5, debris 18 -> 2, shrub 66 -> 6 (main + shadow, 9 batches))
+      COVER count |   ok   3 the tufts draw as before  (cover 9)
+      COVER count |   ok   4 no rock or debris under castMinH (0.35 m: the user world look, 2026-10-03; 0.5 since G585) casts, in either path  (99 casters)
+      COVER count |   ok   4 no debris under castMinDebris (1.0 m, DEBRIS-SHADOW: the user's "no shadows on small ones") casts, in either path  (0 small debris casting)
+      COVER count |   ok   5 the eye leaves and comes back: the same instances, the same shown, no instance left over  (22248 / 20188 away / 19776 back, 19776 live)
+      COVER count |   ok   5 a batch is visible exactly when one of its instances is (and none after the dial goes back to per-block)  (9 batches)
+      COVER count |   ok   6 the batched fade takes its threshold from the colour's alpha, after the attribute it stands in for  (3 programs)
+      COVER count |   ok   6 the instanced fade programs still read aRand (the batch path is compiled out there)  (5 programs)
+      COVER count |   ok   6 a batched leaf and an instanced one sway by the one law, on the tree's foot in the world (its batch's / instance's matrix), never on a draw index  (2 + 2 programs)
