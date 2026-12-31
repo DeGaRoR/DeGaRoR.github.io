@@ -64,3 +64,4 @@ line18: GATE LOOKS: PASS; FAIL rows 0
 line19: GATE BOOT: PASS; FAIL rows 0
 line20: GATE UISMOKE: PASS; FAIL rows 0
 line21: GATE TAKEOFF: PASS; FAIL rows 0
+WORKER-4's reading of the count (data, not a verdict): the runner's 'FAIL 2' is COVERBLOCKS twice: its per-gate rows merge line 5 (COVERBLOCKS as pushed: PASS) with line 6 (the control COVERBLOCKS_CONTROL=nodrop: FAIL (1), its one row 'FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))', as meant), and the gate is listed on both lines. Read by line: every gate as pushed PASS (20 gate lines in 19 lines), the control fails as meant.
