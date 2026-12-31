@@ -1,0 +1,9 @@
+f2-posetol HEAD 7024da201706ccf8cb104858b112b7c5f8ce8020 (claude/ci/brutus6-final-built; sources only, built here; tracked diff after the build: ' M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/lab/index.html  M flyDiy/lab/sw.js  M flyDiy/sw.js  M flyDiy/tools/flight_core.js  M flyDiy/version.json ')
+build (rm -rf tools/.joincache; node tools/build.js; never committed): exit 0, 4 s
+sha256 of the built files:
+  5f466c642e0d267836784ccc74493fc0d89f510030e5da505ed411c9dbc30880  index.html
+  f3777869aa8daf6f1fb70d5b95a9df4f92603a969cf3deb0e791c167883bbd67  dev.html
+  cfeab6d3186871a5c1c39de1517517bf21cc004f8d32c1186e86df315b7c6fd6  sw.js
+  4925005342b46c5b69615d2e14c2e2291e5f6a371a78cce57005434692b197f5  version.json
+  da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
+3 h copy: 1 line(s) at 10800_000
