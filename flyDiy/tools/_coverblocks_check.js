@@ -30,7 +30,7 @@
 //      at this stand: rows 1-12 hold it)
 //  14. COVER-ROOM (30 Dec, ?coverroom=1, off by default - 14a): a take-off with no room in the picture, with the rings on the room left and
 //      without - the same plants at the end, pictures cut and less planted, the nearest gap within the floor no nearer; the real clock by speed printed
-//  15. GROUND-STORE (WS-909, 31 Dec, ?groundstore=1, off by default - 15e): the grass rings' 1 m lattice beside paving kept for the session.
+//  15. GROUND-STORE (WS-909, 31 Dec, on by default since the home legs, ?groundstore=0 = the old asking - 15e): the grass rings' 1 m lattice beside paving kept for the session.
 //      The game's plants standing, 11 s later flown 160 m out and back at 40 m/s (the first squares asked again past the 10 s keep) - with
 //      the store and without, the same to the byte, and the store answered (15a); every kept square is what a fresh ask gives (15c); a
 //      replantBox drops the squares in its box and keeps the rest (15b; COVERBLOCKS_CONTROL=nodrop keeps them: red), a new ground key
@@ -444,7 +444,8 @@ if (want('15')) {
   B.T.floor.sig = 'wet'; R.groundWarm(10, 400, { rad: 40 }).step(1e9); const n2 = R.groundStore();
   ok(n2.dropped >= d1 + n1, '15d a new ground key drops every kept square', (n2.dropped - d1) + ' dropped of ' + n1);
   { const T = stage(null, true), W = T.set(true, true), q = W.R.grass.groundStore();
-    ok(T.K.GSTORE.on === false && q && q.on === false && W.R.grass.groundWarm(10, 0) === null, '15e off by default (?groundstore=1 = on): no store, no warm'); }
+    T.K.GSTORE.on = false; const off = W.R.grass.groundStore(), wOff = W.R.grass.groundWarm(10, 0); T.K.GSTORE.on = true;
+    ok(q && q.on === true && off && off.on === false && wOff === null, '15e on by default; ?groundstore=0 gives the old asking: no store, no warm'); }
   { const T = stage(null, true); T.K.GSTORE.on = true; const W = T.set(true, true), w = W.R.grass.groundWarm(10, 0, { rad: 120, ms: 2000 }); let k = 0; while (!w.step(5) && k < 1e5) k++;
     const q = W.R.grass.groundStore();
     const v = W.R.grass.groundWarm(10, 0, { rad: 40, seg: [10, 0, 10, 400] });   // (a runway up +z: its squares past the 40 m asked, nearest the stand or the line first)

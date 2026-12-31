@@ -10778,7 +10778,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       return { built, done: true, ms: Math.round(performance.now() - t0) };
     },
     // WS-909: the grass rings' ground store asked round the stand behind the loading bar (cover_ring groundWarm) - one stepper over the
-    // grass field and the lawn, null with the store off (?groundstore=1); step(ms) -> done; its tally in .stat()
+    // grass field and the lawn, null with the store off (?groundstore=0); step(ms) -> done; its tally in .stat()
     groundWarm: (x, z, o) => { const TF = typeof window !== 'undefined' ? window.TREE_FILL : null;
       const L = [TF && TF.grass ? TF.grass() : null, TF && TF.lawn ? TF.lawn() : null].map(R => R && R.groundWarm && R.get().on && !R.get().off ? R.groundWarm(x, z, o) : null).filter(Boolean);
       if (!L.length) return null; let k = 0; const cap = (o && o.ms) || 2000, spent = () => L.reduce((t, w) => t + w.ms, 0);   // (one budget for both rings)

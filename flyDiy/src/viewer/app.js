@@ -18796,7 +18796,7 @@
         if (alive && !alive()) return res({ built, done: false });
         let r; try { r = WF.coverPlant(eyes, sliceMs); } catch (e) { console.warn('reveal plant:', e && e.message); return res(null); }
         built += r.built; tasks++;
-        // WS-909: then the grass's ground store round the stand (?groundstore=1; null off), a slice a task as the planting, its own budget
+        // WS-909: then the grass's ground store round the stand (on by default, ?groundstore=0 off: null), a slice a task as the planting, its own budget
         // (cover_ring groundWarm: 2 s of work at most, A0) - what it spent in FLYDIY_GROUND_WARM, beside the planting's. ONLY UNDER THE
         // LOADING SCREEN (A0 31 Dec: never in sight) - the boot's call; the roll-out shot's plants alone, the store kept from the boot
         // (the user via A0 31 Dec: little added to the loading - GW_WALL ms of WALL time at most, the work's own cap the same; the 1060's

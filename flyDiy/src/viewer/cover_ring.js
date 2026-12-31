@@ -196,10 +196,11 @@ var COVER_RING = (() => {
   // ?ptmemo=0 = every read asked (the A/B; GATE COVERBLOCKS row 11 holds the two plantings to the byte)
   const PTM = { on: true, maps: new Map(), t: 0, hits: 0, miss: 0 };
   const MESHPOOL = { off: false };
-  // WS-909 GROUND-STORE (the switch; each grass ring keeps its own store, GST in make): ?groundstore=1 on, OFF by default until proven.
+  // WS-909 GROUND-STORE (the switch; each grass ring keeps its own store, GST in make): ON BY DEFAULT (A0 31 Dec, after the home legs:
+  // the 1 m lattice 0.94 -> 0.58 ms a picture, the cover 4.68 -> 4.30); ?groundstore=0 = the old asking, the way back.
   // noBoxDrop: GATE COVERBLOCKS row 15's control alone (a store an edit does not drop must go red)
-  const GSTORE = { on: false, noBoxDrop: false };
-  try { if (/[?&]groundstore=1(?:&|$)/.test(location.search)) GSTORE.on = true; } catch (e) {}
+  const GSTORE = { on: true, noBoxDrop: false };
+  try { if (/[?&]groundstore=0(?:&|$)/.test(location.search)) GSTORE.on = false; } catch (e) {}
   // PLANT-AHEAD (WS-767, A0 28 Dec; the airstrip test: the cover 0.5 -> 5.4-6.2 ms a picture on the take-off roll, every strip, 9-10.4 ms for
   // the big planes at the Plateau): while the aeroplane STANDS, the cells along its nose past the reach are planted in the picture's spare
   // time, so the roll finds them ready. The direction is the aeroplane's own (render_world passes the CG and the nose each world update:
