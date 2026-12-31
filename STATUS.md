@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T02:33:52Z (UTC)
+- updated: 2026-12-31T04:11:44Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: final2-pn-T HERE (DERIVED shard 16/18); then swirlnew-7, then groundstore-1
-- last progress: 02:33Z groundstore-1 queued on its final SHA 8ea8bac674 (not started on an earlier one)
-- queue: final2-pn-T (the timed readers of final-2 cd3d1f5c6d; each alone; due 07:30Z): STILL RUNNING HERE since 22:17Z - DERIVED on shard 7 of 18, then the other 8 gates; NOT done yet
-swirlnew-7 (Engines WS-899; 0dd6041601, its 7e1a23bc62 ancestor checked: yes): NEXT, starts by itself after final2-pn-T (UISMOKE will be SKIPPED-BROWSER)
+- running job: swirlnew-7 HERE; then groundstore-1
+- last progress: 04:11Z final2-pn-T PUSHED: all 9 PASS (DERIVED 18/18), 0 OOM kills; swirlnew-7 STARTED
+- queue: swirlnew-7 (Engines WS-899; 0dd6041601, its 7e1a23bc62 ancestor checked: yes): RUNNING HERE since Z (UISMOKE will be SKIPPED-BROWSER)
 groundstore-1 (Airfields WS-909 for Brutus-6; the FINAL SHA 8ea8bac674 (parent 8e9411e55a, on dfe025fb45, on final-3 e7faf15733: ancestors checked); not started on any earlier SHA): after swirlnew-7, by itself (UISMOKE will be SKIPPED-BROWSER)
 
 ## With helpers / alongside
@@ -244,6 +243,7 @@ groundstore-1 (Airfields WS-909 for Brutus-6; the FINAL SHA 8ea8bac674 (parent 8
 - tsl5tb-WT (* A0 REDS, TOWNSLICE on ws857-1; ed6319e488; 10:53-10:59Z 30 Dec, alone): DONE TOWNSLICE FAIL (road 79.3->40.1 ms, 0.45 over half); out 37d8f673b
 - c30f-W7 (* A0 REDS, THE BRUTUS-5 FULL COUNT on cand-4 572b586bf7; 17e8389824; 13:28-16:52Z 30 Dec, alone): DONE PASS 57 / FAIL 1 (DMGCLUSTERS, 3 rows) / NO VERDICT 0; DERIVED 6/6; out 0f7d4cda0
 - b5-final-W7 (* A0 REDS, the BUILT Brutus-5 final a94c29caef; 19:03-19:11Z 30 Dec, alone): DONE MEDIA PASS, PATCHWORKER PASS (peak RSS 7.5 GB, 0 kills); out 819fdd2d2
+- final2-pn-T (* A0 REDS, timed readers of final-2 cd3d1f5c6d; 22:17Z-04:10Z, alone): DONE all 9 PASS, DERIVED 18/18 (shard 6 1884.7 s), 0 kills; out 0af4f99a2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
