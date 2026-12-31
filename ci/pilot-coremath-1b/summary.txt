@@ -45,3 +45,9 @@ GATE PILOT: PASS
 == GATE lines:
 GATE FLIGHTREC: PASS
 == FAIL rows (word for word):
+
+== SUMMARY:
+COMMITHYGIENE PASS (wall 5 s, exit 0; peak tree RSS 138 MB at 07:04:14; peak single process 100 MB (/opt/node22/bin/node _commit_hygiene.js ))
+DMGDETERMINISM FAIL (wall 1127 s, exit 1; peak tree RSS 2077 MB at 07:22:54; peak single process 1444 MB (/opt/node22/bin/node _dmg_determinism_check.js ))
+PILOT PASS (wall 531 s, exit 0; peak tree RSS 1104 MB at 07:31:15; peak single process 637 MB (/opt/node22/bin/node --max-old-space-size=4096 /workspace/wt-pilot-coremath-1b/flyDiy/tool))
+FLIGHTREC PASS (wall 2 s, exit 0; peak tree RSS 247 MB at 07:32:09; peak single process 134 MB (/opt/node22/bin/node _flightrec_check.js ))

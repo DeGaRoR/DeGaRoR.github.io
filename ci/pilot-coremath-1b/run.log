@@ -9,3 +9,5 @@
 07:32:05 PILOT PASS (531 s, exit 0)
 07:32:07 START FLIGHTREC
 07:32:11 FLIGHTREC PASS (2 s, exit 0)
+07:32:14 git status (tracked) at the end:  M flyDiy/dev.html; D flyDiy/handbook.d79f29c5.js; M flyDiy/index.html; M flyDiy/lab/index.html; M flyDiy/lab/sw.js; M flyDiy/sw.js; M flyDiy/tools/flight_core.js; M flyDiy/version.json;
+07:32:20 worktree removed
