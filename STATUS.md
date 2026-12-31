@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:06:21Z)
+# WORKER-3 status (2026-12-31T06:07:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2944,6 +2944,13 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     (the 300 m state could not be restored: the aeroplane is not whole - {"yields":9854,"breaks":5,"work":1725.6258148145657,"broken":[488,483,484,487,485],"firstBreak":{"beam":488,"cls":"fus","t":24.
   So the step was not the cause: the first yield only moved ~0.4 s later (23.5 -> 24.0 s LIVE), nz still 0.96..1.09. (A) take-off: lift-off 17.8 s at 46.2 / 46.3 m/s (was 46.4), LIVE |rudder| max 33.5 (6 % at / past the stop), NEW 25.1 (0 %); take-off damage 0 both. Worktree removed. Queue EMPTY; W3 free.
 [06:06Z] * A0 REDS: pilot-ref334-8 STARTED 06:05Z ALONE. claude/pilot-ref334-8-job = cf28c6b42841982cdb2142780073fbd10d4f7e00 (on 21e7c16afb); fresh detached tree, HEAD checked; from the root: bash ci/ref334-8/run.sh "$PWD/out-ref334-8" as committed (pushed at ci/pilot-ref334-8/out-ref334-8/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-8.
+[06:07Z] * A0 REDS: pilot-ref334-8 DONE 06:06Z, PUSHED: claude/ci-results-pilot-ref334-8 a44d4da09c (ci/pilot-ref334-8/out-ref334-8/{summary.txt,build.log,ref334.txt (66 lines)} + run_stdout.txt, cmds.txt, run.log). !! PROBE exit 1 (the PROBE CRASHED; run.sh itself exits 0 because its last line is an echo - the commit subject 'run.sh exit 0' is run.sh's, not the probe's). CHECK 0 | BUILD 0 | PROBE 1 | DONE ref334-8; wall 32 s.
+  THE CRASH, word for word: ref334.js:137 'const ok = flyS(mph * MPH, 35, CF.gear, (A, s) => {' -> ReferenceError: flyS is not defined. The script has no flyS at all: ref334-7's had it at line 124 ('const flyS = (Vt, sec, gear, acc, cut = true) => {'), ref334-8 dropped it with the rest of the old climb. So (B), the trim table, did not run; only LIVE got as far as (B), NEW never started.
+  THE GOOD NEWS (LIVE, climb-1 a verbatim) - word for word:
+    TAKE-OFF + CLIMB (climb-1 a): lift-off at 17.8 s, 46.4 m/s; FIRST YIELD none; FIRST BREAK none
+    after the climb: yields 0, breaks 0; the largest rudder step in a frame 0.03 deg; nz in the climb 0.81..1.20; the pitch at its start 6.0
+    climbed to 300 m in 32 s at 70.3 m/s
+  So climb-1 a's climb keeps the bay whole here too (nz 0.81..1.20, rudder ~9 deg steady). Fix = put flyS back (from ref334-7) and resend. Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
