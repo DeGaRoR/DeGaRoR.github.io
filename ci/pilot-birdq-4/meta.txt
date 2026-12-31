@@ -1,0 +1,6 @@
+job: pilot-birdq-4 (* A0 REDS for Pilot)
+ref: claude/pilot-birdq-4-job = 283414728a599a26fdab6f4ff10aba0aa5a0c3c8 (worktree HEAD 283414728a599a26fdab6f4ff10aba0aa5a0c3c8)
+command (from the worktree root /workspace/wt-pilot-birdq-4): bash ci/birdq-4/run.sh /workspace/worker6/out-pilot-birdq-4/ci/pilot-birdq-4/OUT
+nproc 4, node v22.24.0, git 2.43.0
+start 2026-12-31T02:20:31Z; free disk 9.3G, clone shallow: false, size-pack 15.55 GiB
+WORKER-6 watchdog: stops the job if free disk < 2.5 GB (the unshallow fetches +refs/heads/* : every branch)
