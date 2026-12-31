@@ -119,3 +119,6 @@ ws889-3 (WORKER-5) - ref claude/ready/ws889-3 = 3b3dea9d7a91a873dd9bfbf5f2e0ed64
       GREENGRASS count |   ok   5b snow (SURFACE 9): bare whatever the colour  (182650 tufts)
       GREENGRASS count |   ok   5c the sea code (0) on green-drawn ground: none  (158970 tufts)
       GREENGRASS count |   ok   6 a bare type grows the meadow row (h 0.3); 60753 instances, mean scale 0.0080
+02:43:35    m2 row 10c as printed:   FAIL 10c no edgeD, or ?forestedge=0: today's field exactly  (76078 / 76078 / 75859) 
+02:43:35    m2: row 10c FAILS - the mutant is caught
+02:43:38 DONE ws889-3: A PASS 4 / FAIL 1 / NV 0; mutants M1 M2 above
