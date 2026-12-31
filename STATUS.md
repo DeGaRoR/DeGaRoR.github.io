@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T18:15:34Z)
+# WORKER-3 status (2026-12-31T18:27:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3162,6 +3162,13 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
     metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
   VERDICT FOR THE HUNT: groundstore-1 alone on master turns NEITHER POSETOL NOR DMGUPLOAD shard 0 red. Queue EMPTY; W3 free.
+[18:27Z] * A0 REDS: f2-posetol STARTED 18:27Z ALONE. claude/ready/brutus6-final-2 = 7024da201706ccf8cb104858b112b7c5f8ce8020 checked (parent ffba225a6a). rm -rf tools/.joincache; node tools/build.js: exit 0, 4 s (never committed). sha256 of the built files:
+    5f466c642e0d267836784ccc74493fc0d89f510030e5da505ed411c9dbc30880  index.html
+    f3777869aa8daf6f1fb70d5b95a9df4f92603a969cf3deb0e791c167883bbd67  dev.html
+    cfeab6d3186871a5c1c39de1517517bf21cc004f8d32c1186e86df315b7c6fd6  sw.js
+    4925005342b46c5b69615d2e14c2e2291e5f6a371a78cce57005434692b197f5  version.json
+    da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
+  POSETOL alone (--jobs=1, 3 h copy, 13000 MB) running, ~11 min; push -> claude/ci-results-f2-posetol the moment it ends.
 
 ## Running now
 none
