@@ -29,3 +29,5 @@ A COVERBOOT | exit 0 | GATE COVERBOOT: PASS | peak RSS 5679 MiB summed tree / 56
   A COVERBOOT PASS   252.7 s
 A ROCKMAP | exit 0 | GATE ROCKMAP: PASS | peak RSS 5906 MiB summed tree / 5868 MiB largest process | wall 305.0 s | 07:33:32-07:38:37Z
   A ROCKMAP   PASS   304.5 s
+A ROCKS | exit 0 | GATE ROCKS: PASS | peak RSS 266 MiB summed tree / 233 MiB largest process | wall 16.6 s | 07:38:39-07:38:56Z
+  A ROCKS     PASS    16.3 s
