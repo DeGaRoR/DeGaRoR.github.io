@@ -1,1 +1,1 @@
-RUNNING b6s-1 (started 12:15:35): claude/ci/b6s-1 9185378d8b, NODE_OPTIONS=--max-old-space-size=13000, bash ci/b6s/run.sh 1 "/workspace/wt-job-b6s-1/out-b6s-1" as written from the repo root, list ci/b6s/b6s-W1.txt as committed, alone; out-b6s-1/ pushed in place after every list line
+=== CMD exit=0 2026-12-31T13:15:37Z
