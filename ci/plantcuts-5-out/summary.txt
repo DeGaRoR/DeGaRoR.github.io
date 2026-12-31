@@ -1,1 +1,10 @@
-RUNNING plantcuts-5 on WORKER-7 since 09:23:20
+plantcuts-5 HEAD 89f02bce0ceed1b90683659c65c6d33e5a3f547e node v22.24.0 nproc 4 start 2026-12-31T09:23:22Z; e7faf15733 ancestor: yes; 07d1b78259 (plantcuts-4) ancestor: yes
+CHECK src/viewer/cover_ring.js | exit 0
+BUILD | exit 0 | 4 s (never committed)
+LONG COPY | cmp: differs (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957)
+== A (the branch as it is)
+== COMMITHYGIENE start 09:23:26: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   COMMITHYGIENE exit 0 09:23:32; peak RSS of all node processes 136 MB, of the biggest one 98 MB (100472 /opt/node22/bin/node _commit_hygiene.js); OOM kills during 0
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     5.7 s
+== COVER start 09:23:32: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
