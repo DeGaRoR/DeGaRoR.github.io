@@ -1,0 +1,114 @@
+b6t-WA HEAD 0638c566c5845d4b862716392ceecba3e4866325 start 2026-12-31T10:18:25Z
+== line 1 start 10:18:25: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 10:18:27
+== line 2 start 10:18:27: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 10:18:27
+== line 3 start 10:18:27: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE,BUILT
+   line 3 exit 0 10:18:38
+GATE COMMITHYGIENE: PASS
+GATE BUILT: PASS
+COMMITHYGIENE PASS     8.3 s
+BUILT     PASS     2.7 s
+== line 4 start 10:18:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
+   line 4 exit 0 10:19:49
+GATE COVER
+GATE COVER: PASS
+COVER     PASS    71.2 s
+== line 5 start 10:19:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 5 exit 0 10:28:44
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   534.4 s
+== line 6 start 10:28:44: COVERBLOCKS_CONTROL=nodrop node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS   # the control: must print FAIL 15b
+   line 6 exit 1 10:37:45
+GATE COVERBLOCKS
+  FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))
+GATE COVERBLOCKS: FAIL (1)
+COVERBLOCKS FAIL   541.1 s
+== line 7 start 10:37:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+   line 7 exit 0 10:40:56
+GATE COVERGROW
+GATE COVERGROW: PASS
+COVERGROW PASS   190.6 s
+== line 8 start 10:40:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   line 8 exit 0 10:45:22
+GATE COVERBOOT: PASS
+COVERBOOT PASS   266.0 s
+== line 9 start 10:45:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GREENGRASS
+   line 9 exit 0 10:46:11
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GREENGRASS PASS    49.3 s
+== line 10 start 10:46:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE
+   line 10 exit 0 10:54:13
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1); children 242 s / 241 s
+GATE TOWNSLICE: PASS
+TOWNSLICE PASS   482.5 s
+== line 11 start 10:54:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TARR
+   line 11 exit 0 10:54:15
+GATE TARR: PASS
+TARR      PASS     1.1 s
+== line 12 start 10:54:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TARRPACE
+   line 12 exit 0 10:54:15
+GATE TARRPACE: PASS
+TARRPACE  PASS     0.0 s
+== line 13 start 10:54:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REGGRID
+   line 13 exit 0 10:55:29
+GATE REGGRID: PASS
+REGGRID   PASS    74.4 s
+== line 14 start 10:55:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYSRC
+   line 14 exit 0 10:56:06
+GATE RWYSRC: PASS
+RWYSRC    PASS    36.6 s
+== line 15 start 10:56:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SURF
+   line 15 exit 0 10:56:07
+GATE SURF: PASS
+SURF      PASS     0.9 s
+== line 16 start 10:56:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HANGARVIEW
+   line 16 exit 0 10:56:07
+GATE HANGARVIEW: PASS
+HANGARVIEW PASS     0.1 s
+== line 17 start 10:56:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   line 17 exit 0 11:02:18
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   371.0 s
+== line 18 start 11:02:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LOOKS
+   line 18 exit 0 11:02:25
+GATE LOOKS
+GATE LOOKS: PASS
+LOOKS     PASS     7.5 s
+== line 19 start 11:02:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   line 19 exit 0 11:02:25
+GATE BOOT: PASS
+BOOT      PASS     0.1 s
+== line 20 start 11:02:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+   line 20 exit 0 11:04:58
+GATE UISMOKE: PASS
+UISMOKE   PASS   152.9 s
+== line 21 start 11:04:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAKEOFF
+   line 21 exit 0 11:10:32
+GATE TAKEOFF: PASS
+TAKEOFF   PASS   333.2 s
+== per gate (b6t-WA, 11:10:32)
+COMMITHYGIENE PASS       1 PASS;
+BUILT PASS       1 PASS;
+COVER PASS       1 PASS;
+COVERBLOCKS FAIL       1 FAIL (1);      1 PASS;
+COVERBLOCKS FAIL       1 FAIL (1);      1 PASS;
+COVERGROW PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+GREENGRASS PASS       1 PASS;
+TOWNSLICE PASS       1 PASS;
+TARR PASS       1 PASS;
+TARRPACE PASS       1 PASS;
+REGGRID PASS       1 PASS;
+RWYSRC PASS       1 PASS;
+SURF PASS       1 PASS;
+HANGARVIEW PASS       1 PASS;
+FRAMECOST PASS       1 PASS;
+LOOKS PASS       1 PASS;
+BOOT PASS       1 PASS;
+UISMOKE PASS       1 PASS;
+TAKEOFF PASS       1 PASS;
+REDS C30F W A DONE 11:10:32: PASS 18 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

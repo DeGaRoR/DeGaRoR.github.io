@@ -1,2 +1,66 @@
-RUNNING b6t-A on WORKER-4, 11:05Z; run.sh's summary so far: ci/b6t-A/out-b6t-A/summary.txt; its last line:
-== line 21 start 11:04:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAKEOFF
+run.sh exit 0; its per-gate rows word for word (whole summary: ci/b6t-A/out-b6t-A/summary.txt):
+== per gate (b6t-WA, 11:10:32)
+COMMITHYGIENE PASS       1 PASS;
+BUILT PASS       1 PASS;
+COVER PASS       1 PASS;
+COVERBLOCKS FAIL       1 FAIL (1);      1 PASS;
+COVERBLOCKS FAIL       1 FAIL (1);      1 PASS;
+COVERGROW PASS       1 PASS;
+COVERBOOT PASS       1 PASS;
+GREENGRASS PASS       1 PASS;
+TOWNSLICE PASS       1 PASS;
+TARR PASS       1 PASS;
+TARRPACE PASS       1 PASS;
+REGGRID PASS       1 PASS;
+RWYSRC PASS       1 PASS;
+SURF PASS       1 PASS;
+HANGARVIEW PASS       1 PASS;
+FRAMECOST PASS       1 PASS;
+LOOKS PASS       1 PASS;
+BOOT PASS       1 PASS;
+UISMOKE PASS       1 PASS;
+TAKEOFF PASS       1 PASS;
+REDS C30F W A DONE 11:10:32: PASS 18 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+== WORKER-4, by line (each line's own GATE lines, exit and times from run.sh's summary; a control line is read on its own):
+line 1 | exit 0 | 10:18:25:-10:18:27 | rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on thi
+line 2 | exit 0 | 10:18:27:-10:18:27 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_0
+line 3 | exit 0 | 10:18:27:-10:18:38 | node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE,BUILT
+line 4 | exit 0 | 10:18:38:-10:19:49 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
+line 5 | exit 0 | 10:19:49:-10:28:44 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+line 6 | exit 1 | 10:28:44:-10:37:45 | COVERBLOCKS_CONTROL=nodrop node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS   # the control: must print FAIL 15
+line 7 | exit 0 | 10:37:45:-10:40:56 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+line 8 | exit 0 | 10:40:56:-10:45:22 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+line 9 | exit 0 | 10:45:22:-10:46:11 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GREENGRASS
+line 10 | exit 0 | 10:46:11:-10:54:13 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE
+line 11 | exit 0 | 10:54:13:-10:54:15 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TARR
+line 12 | exit 0 | 10:54:15:-10:54:15 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TARRPACE
+line 13 | exit 0 | 10:54:15:-10:55:29 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REGGRID
+line 14 | exit 0 | 10:55:29:-10:56:06 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYSRC
+line 15 | exit 0 | 10:56:06:-10:56:07 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SURF
+line 16 | exit 0 | 10:56:07:-10:56:07 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HANGARVIEW
+line 17 | exit 0 | 10:56:07:-11:02:18 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+line 18 | exit 0 | 11:02:18:-11:02:25 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LOOKS
+line 19 | exit 0 | 11:02:25:-11:02:25 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+line 20 | exit 0 | 11:02:25:-11:04:58 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
+line 21 | exit 0 | 11:04:58:-11:10:32 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAKEOFF
+line1: NO GATE LINE FAIL rows 0
+line2: NO GATE LINE FAIL rows 0
+line3: GATE COMMITHYGIENE: PASS;GATE BUILT: PASS; FAIL rows 0
+line4: GATE COVER: PASS; FAIL rows 0
+line5: GATE COVERBLOCKS: PASS; FAIL rows 0
+line6: GATE COVERBLOCKS: FAIL (1); FAIL rows 1
+line7: GATE COVERGROW: PASS; FAIL rows 0
+line8: GATE COVERBOOT: PASS; FAIL rows 0
+line9: GATE GREENGRASS: PASS; FAIL rows 0
+line10: GATE TOWNSLICE: PASS; FAIL rows 0
+line11: GATE TARR: PASS; FAIL rows 0
+line12: GATE TARRPACE: PASS; FAIL rows 0
+line13: GATE REGGRID: PASS; FAIL rows 0
+line14: GATE RWYSRC: PASS; FAIL rows 0
+line15: GATE SURF: PASS; FAIL rows 0
+line16: GATE HANGARVIEW: PASS; FAIL rows 0
+line17: GATE FRAMECOST: PASS; FAIL rows 0
+line18: GATE LOOKS: PASS; FAIL rows 0
+line19: GATE BOOT: PASS; FAIL rows 0
+line20: GATE UISMOKE: PASS; FAIL rows 0
+line21: GATE TAKEOFF: PASS; FAIL rows 0
