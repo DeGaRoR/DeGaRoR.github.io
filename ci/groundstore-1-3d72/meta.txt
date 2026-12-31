@@ -1,0 +1,6 @@
+groundstore-1 (WORKER-5): claude/groundstore-1 = 3d72cb4324d295099fe76f3d72615a9efddde9c6 (parent 3de0cae44e; brutus5-final-3 e7faf15733 an ancestor - checked before the run); this run's folder ci/groundstore-1-3d72/ (the earlier folders stay)
+started 2026-12-31T07:08:48Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone; NODE_OPTIONS=--max-old-space-size=13000
+fresh tree w_g1: node --check src/viewer/cover_ring.js, src/viewer/render_world.js, src/viewer/app.js, tools/_coverblocks_check.js (one call each); rm -rf tools/.joincache && node tools/build.js (not committed)
+every gate alone: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (run_gates_long = 'job.gate.timeout || 1800_000' -> 10800_000, nothing else); order: COVERBLOCKS; COVERBLOCKS with COVERBLOCKS_CONTROL=nodrop (the control: must print FAIL 15b and end GATE COVERBLOCKS: FAIL - counted apart, not in the PASS/FAIL count); COMMITHYGIENE COVER COVERGROW COVERBOOT GREENGRASS GRASSSIDES LAWN ROCKMAP PACKINPUTS HANGARVIEW UISMOKE BOOT FRAMECOST
+a gate with no GATE line: its last 20 lines quoted, then the lone rerun once (A0's standing rule)
+peak RSS: /proc VmRSS sampled every 1 s over the gate's process tree (sum, and the largest single process)
