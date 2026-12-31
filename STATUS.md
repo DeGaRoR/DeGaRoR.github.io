@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T05:46:40Z)
+# WORKER-3 status (2026-12-31T05:51:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2916,6 +2916,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     ##### f THE CARD AS IT IS (2488 kg), THE GAME'S AUTOPILOT from HOME: lift-off 304.8 s; FIRST YIELD beam 484 at 303.9 s (ROLL, before lift-off), 36.7 m/s, nz 1.07; FIRST BREAK none; status: [object Object]
         phases: 0 TAXI, 287 STOP, 287 HOLD, 289 ROLL, 304 LIFTOFF, 308 CLIMB, 320 CROSSWIND, 356 DOWNWIND
   Plain reads (data only): no variant BROKE anything; d (throttle 0.3) and f (the card as it is, the game's autopilot) YIELD beam 484. The probe printed 'status: [object Object]' in row f (its own print of an object, not my cut). Worktree removed; run.sh restored flyDiy/ itself. Queue EMPTY; W3 free.
+[05:51Z] * A0 REDS: pilot-ref334-5 STARTED 05:50Z ALONE. claude/pilot-ref334-5-job = 788255b4f0767e803d4caa8acb771038aae0f03e (on 21e7c16afb; +ci/ref334-5/{run.sh,ref334.js}); fresh detached tree, HEAD checked; from the root: bash ci/ref334-5/run.sh "$PWD/out-ref334-5" as committed (only 'usage: run.sh OUT' documented; out-ref334-5, pushed at ci/pilot-ref334-5/out-ref334-5/). CHECK ref334.js 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-5.
 
 ## Running now
 none
