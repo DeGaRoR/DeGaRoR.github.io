@@ -60,3 +60,7 @@ SIMDIVERGE PASS   407.0 s
    line 15 exit 0 00:29:18 wall 1313 s, peak RSS one process 9038 MB, all processes 9082 MB (ps every 10 s)
 GATE SIMWORKER-EDGES: PASS
 SIMWORKER-EDGES PASS  1305.0 s
+== line 16 start 00:29:20: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
+   line 16 exit 0 00:36:21 wall 421 s, peak RSS one process 7906 MB, all processes 7945 MB (ps every 10 s)
+GATE SIMWORKER-FLOAT: PASS
+SIMWORKER-FLOAT PASS   414.4 s
