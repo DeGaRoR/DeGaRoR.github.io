@@ -1,0 +1,12 @@
+NOTES (WORKER-6, read by hand) on birdq-2's bisect:
+- The two ends flew as in birdq-1: bad 72ca00452a exit 1 (never airborne), WS-088 4ab59993cf exit 0 (completed).
+- The bisect then SKIPPED 433 of its 433 steps: every one "SKIP build exit 1", build_last.log
+  "Error: Cannot find module '/tmp/birdq-wt-14089/flyDiy/tools/build.js'". It ended "There are only 'skip'ped commits left to test.
+  The first bad commit could be any of: f6d88d5ca4... 72ca00452a..." - BISECT exit 2. NO step after the ends gave a verdict.
+- What the bisect worktree held (seen at ~00:08Z, mid-run, with git -C /tmp/birdq-wt-14089): HEAD = BISECT_HEAD = 98d9356629;
+  its flyDiy/ directory listed the REPOSITORY ROOT's entries (ArduinoSketches, CLAUDE.md, ContribuerVoler, HANDOVER.md, KiCad, ...);
+  git status showed 'D  .github/workflows/pages.yml', 'D  .github/workflows/pages-restart.yml' (staged) and ' D flyDiy/BACKLOG.md',
+  ' D flyDiy/CREDITS.md', ' M flyDiy/.gitignore'. So the steps' checkout wrote the commit's tree INTO flyDiy/ (the step's cwd): a
+  checkout / reset run from the flyDiy subdirectory of a --no-checkout bisect, as step.sh does after its 'cd "$WT/flyDiy"', is the
+  likely cause - the script's, not the box's. The worktree was removed by run.sh at its end, as written.
+- The job ran exactly as committed; the clone was already full (birdq-1 unshallowed it), so it fetched nothing.
