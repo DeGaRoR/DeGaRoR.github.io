@@ -1,0 +1,1 @@
+node --check src/viewer/render_world.js ok
