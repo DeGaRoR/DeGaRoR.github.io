@@ -26,3 +26,7 @@ pushed (after IMPHOLD): bd399f4dff
 IMPSHARE exit 0, wall 610 s
 IMPSHARE peak tree RSS 10401972 kB; peak single process 6663060 kB (chrome)
 GATE IMPSHARE: PASS
+pushed (after IMPSHARE): 9c90971d4a
+TREE exit 0, wall 8 s
+TREE peak tree RSS 255204 kB; peak single process 215484 kB (node)
+GATE TREE: PASS
