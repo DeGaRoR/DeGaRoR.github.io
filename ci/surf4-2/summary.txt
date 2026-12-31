@@ -38,3 +38,12 @@ TESTFIELD | exit 0 | GATE TESTFIELD: PASS | peak RSS 1667 MiB summed tree / 259 
   TESTFIELD timed row:   made in 14 ms, 0.4 MB of heap (the analytic world: 5008 ms)
   TESTFIELD timed row:   ok   the test field is made in < 100 ms (14)
 TESTFIELD PASS   217.3 s
+  TESTFIELD, WORKER-4's addition: its circuit rows with times, word for word (my automatic grep caught only the ms rows):
+  TESTFIELD timed row:   cub: STOPPED completed at HOME, 356 s, touchdown 0.92 m/s at 56 km/h (98 s wall)
+  TESTFIELD timed row:   jodel: STOPPED completed at HOME, 384 s, touchdown 1.41 m/s at 66 km/h (156 s wall)
+  TESTFIELD timed row:   c172: STOPPED completed at HOME, 367 s, touchdown 1.13 m/s at 85 km/h (170 s wall)
+  TESTFIELD timed row:   c172f (floats, the water lane): STOPPED completed at SEA, 376 s; run on the water 350.3 m (23.7 s), touch -553.9, -319 (3 m deep) at 0.39 m/s, stop -919,-320, widest 1.2 m off the centreline afloat, top 308 m
+  TESTFIELD timed row:   cub on the analytic world: STOPPED completed at HOME, 363 s
+  TESTFIELD timed row:   cub on the test field, analytic strip: STOPPED completed at HOME, 366 s
+  TESTFIELD timed row:   ok   the Cub flies the same circuit on the analytic world as on the flat field, same strip (363 s vs 366 s, the same phases)
+  TESTFIELD timed row:   ok   the 2325 m circuit has the same phases as the analytic one (356 s vs 363 s)
