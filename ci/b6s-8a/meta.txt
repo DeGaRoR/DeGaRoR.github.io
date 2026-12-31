@@ -4,3 +4,4 @@ line 1 (the build) run by hand first, as committed in the list, from flyDiy/: ex
 command (repo root): START=4 NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6s/run.sh 8 /workspace/worker6/raw-b6s-8a
 nproc 4, node v22.24.0; all 5 gates + _derived_check.js read by hand: node only, no wall-clock verdict
 start 2026-12-31T14:31:55Z
+end 2026-12-31T16:30:16Z, run.sh exit 0

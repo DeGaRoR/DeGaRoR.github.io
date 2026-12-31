@@ -1,1 +1,1 @@
-RUNNING 16:30Z: lines done 6 of 6 (lines 4-9):    line 9 exit 0 16:30:04
+DONE 16:30Z 31 Dec, run.sh exit 0: REDS C30F W 8 DONE 16:30:04: PASS 4 / FAIL 1 / NO VERDICT 1 (run_gates gates; DERIVED rows above) (FLOATBITS is read on W8 and WETFX-PAGE/GPSFACE on W1, as A0 said: any NO VERDICT row for them here is expected)
