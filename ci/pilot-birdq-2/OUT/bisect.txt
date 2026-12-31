@@ -166,3 +166,189 @@ running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.s
 Bisecting: 216 revisions left to test after this (roughly 8 steps)
 [27b6e8ca6e016308eaf9f5611e1244e23ea443ef] train L40U: merge claude/ready/ws140b-station-scans (WS-140 snow on buildings + WS-140b station scans, 6c50a4376)
 running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[e39d1b22e588a8955e752f7af3b7acb75fe68149] world-cover-look: ?covercut=0 (the 6 Dec planting) and the plant time on ground_cost's rows, for the user's stills page
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[42d4d11cabb5ee41dfc3147f3072aae42179b2f8] train L40U (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, career_core.f6da136b.js built from 4e69f03ca (build 1ab1f4242477)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[6925d4bdb21d03b4d4d1de33a568b3b649e336a6] TERRAIN STEP 2, first piece: v2 stage 1 'quick+' (the splat's patches on the plain colours, noise in registers)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[dcdbcb465a93279860e14ce00d6ce387e2e484f9] hotfix 173 - mapreds-r39-fix-1 (17aaa7cf0, World map reds): DRIVE-TRIP TEE measured to r59's drawn line (pin 4.22 -> 3.91, tolerance unchanged)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[afb817d26439a5c7fa929e41d97e3d83fa82db60] Merge remote-tracking branch 'origin/master' into claude/reds-5
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[4f6ce350c70dea115cc4cf463194d181b9bdd39e] Merge remote-tracking branch 'origin/master' into train/L40U
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[e436171881f7481ebccbdc1b8ad732b4eee509d6] hotfix 74: WS-225 the belly pod's landing law (ready ws225-pod-1 5023b6b63)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[dfebbc18975ba86b774055216291c1bcf2bc1db8] Merge remote-tracking branch 'origin/claude/ready/ws109-final-probe-load' into train/L40U
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[f4648f9f9e047338ebf5aa4ed36aec27194801b5] hotfix 76: merge claude/ready/ws171-cones-1 (WS-171 black polygonal trees, GATE NOCONES)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[5f221f1c461ea4bbe8c8c5b4c275551aa5236691] HOTFIX 29 (built): soft-lift-1 (the soft classes' own lift: gravel back to its 0.34 look, dirt / sand / mud at 0.76 - the user 1 Dec) on 6db7c7313; Jolene's cook record re-recorded on the merged fixture (the ramp + sfGravelK)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[3443800fa603ba0c474279a6b0924e34742ea17c] hotfix 77 (built)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[37dd63efe96692bd189d68e2703d9680c03cead2] HANDOVER: hotfix 166 - the aircraft detail row (C18) and the cliff rocks (WS-218)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[cb7d86fa4e9e40e7992591b7cafd1b30289333ac] hotfix 80: merge claude/ready/fin-fold-1
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[a35a07868e0fd32dc238cff5bd3368df5e2eb0a4] PLANE-MAT (C18): ?planemat=full|balanced|lite - the plane skin's test switch on any profile (lite = the phone tier, balanced = no weathering); GATE SKIN runs it
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[186b27019b020b0cadb8f3bd84bfb06d4c1d717d] hotfix 88: merge claude/ready/reds-10
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[9240c1266df6585a1a312206dbc6cbc1de41d29d] Merge remote-tracking branch 'origin/codex/graphics-screen' into claude/hotfix-165
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[e6f28a1338f102238deed6795d5eee4c478dc271] hotfix 83-85 (built)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[6c221d4c9a41367e14bbb634590794e3a5103e38] WS-321 Track live WebGL allocation bytes in flight logs
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[cc856084d7454cf2c365fb087e0dceb13f8fde7b] train L40P: merge origin/claude/ready/perf-trace-11
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[78ca97073df28040d64e539daf3ad0f149022a71] REVERT tree-sway (built): index.html, dev.html, sw.js, version.json
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[1cf0912bc87005595476684f69e265335fd2552d] Merge commit '6cbbbd51fd4d85d8c018d91cce0e272f536b04d6' into HEAD
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[8b86593e40cd06419770c1b596d4715fd1bc45ea] Merge remote-tracking branch 'origin/claude/ready/editor-wins-20' into hotfix/ew20
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[ac659feff60590e0c6b4394274797a00f9900163] HANDOVER: pilot-landing-way-1, the way in that does not go through the hill (fix 1 of 2)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[eb1367072140b0e53c6ed6a4a3b7cb39d2b971fd] hotfix 157 - reds-22 (41d3a52e2): SCENERYLIGHTS, CLOUDGHOST and FLOWNBAKE read the code by name and order again
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[b5ecd331a963c002e2d7c61d0b3dd0abac0ea0c7] ONE-WAY-LAND: the story's final takes a one-way strip's named way outright (its default limits still refused w2's)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[4b5c57dd4ab376603fcfb8f24c69b16f19c50a5a] 0 Phone flies at 50 % (the laptop preset only), the gates that held it at 100 % restated; HANDOVER
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[bf034246b3d161863c168d341033750459a76d57] train L40S: profile.js back to LF (mobile-loop-4 b6e1bbf4e wrote CRLF - COMMITHYGIENE); GATE PWA W1 asks orientation landscape (WS-097, the user 29 Nov: the phone is landscape; mobile-loop-4's manifest)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[4392cdd8eef01e6ef7c8d1edeb8ec056750a5679] REDS: GATE MISSIONS - the bush pack's choose leg re-pinned on strips the C172 can use
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[66fc5e2540a7f01d1d11510501e2fc5e3c9acf0a] train L40T: merge origin/claude/ready/ws076-tailwheel-model
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[c7feea721d9ac4ae54ac0bb1f40c442cf0379d25] hotfix batch 44-53: merge claude/ready/ws171-hold-1
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[8590941bbc32f32027dd64f7d59c6770edbc1856] (built) field-wide-2
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[7ae351d5c321139db9eb78ad9f5ff2b68d7299a6] world-bench-3: the eye is placed at the roll-out's cut (the +5 parked draws); the two "rocks" rows renamed
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[da5c661f7268d01d3bf9fc470e5c8afa5472004c] Merge remote-tracking branch 'origin/claude/mown-k' into claude/mown-k-r
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[79904f2fa322c468aeaa7e4c51d94d6dba8f17d0] Merge remote-tracking branch 'origin/claude/ready/user-stickers-1' into hotfix/h55
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[19ecf1d7a0336993710f11779ebaa95d551b9f3d] hotfix 179: rebuild for mirdots-1 + town-props-1 (built)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[48190d68a02beb7ba085236940a6085bd386bf2a] DEBRIS-NEW (debris-1): the new fallen wood as a graphics option, classic / new
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[14bb2b98cbd04927ed41f0f5b1f363586e8eef61] AB-SWEEP garage: the room split - no props / no shell (the room is ~60 % of the garage's scene pass on the 3080)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[a811d0be4841ac572ee4b09f929d0be2a1971261] ground_cost: rows carry the cover ring's per-species tally and the rock map's sprites (the rocks study, 8 Dec)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[4162234b1cae1a1ed91526ac5019a6035a3f330e] hotfix 176 - perf-lead-craftshadow-1 (9882a6fff, Perf Lead, G3110): GATE FRAMECOST counts the aeroplane's shadow draws by owner
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[13c50e49a6f41975a2a6644f269b1288bcf7a92e] Merge branch 'claude/cover-split' into claude/world-bench
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[c2fd5768e87f0b233998f7f9fd19d350c57148d2] hotfix 173 (built)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5] hotfix 109: pages-guard-1 (the size guard measures the uncompressed tar, 3.5 GiB; deploy-pages' default timeout)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[ef374950747e6495951e684bef49e47a1284a61f] train L40U (built): after master 23936eedb (hotfixes 13-15: scenery clean-up 1+2, editor-wins-13 DC-3, spit-fix-1)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[689dc935d04f5c6f797db294458ea44723323212] hotfix 73: WS-247 the retractable skis answer the selector in the worker (ready ws247-skisel-1 e35367bc6)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[e5ffaf480a091ea7591cc071672f192b3e1404b0] Merge remote-tracking branch 'origin/claude/ready/ws109-final-gate-verdict' into train/L40U
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[b46dcb9b7b8ec9390feaad8e294aa2088ae227e9] hotfix 95: merge claude/ready/contracts-stol-2
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[8d31079e660de8d99c51df5fdfcafaaca8878687] hotfix 167 - perf-lead-logread-1 (24217f1c6, Perf Lead, WS-206): the reader for the user's flight logs, tools/perf/log_read.js (no build)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[7da4f58361d2d56ef89652f01003b087883bf652] hotfix 92: merge claude/ready/editor-wins-29
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[b7bba6b23567145210d27b5a85957dec24f7a2a1] hotfix 167 - open-order-1 (f4608b1c7, Garage, WS-273): no leftover engine, the drawn tail's limits, GATE OPENORDER
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[7465cec01b893a3fd509594546203916ea22437b] hotfix 81: merge claude/ready/reds-7
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[31527c644e7d069ecb9e99db716acdc5cd4f407c] Merge remote-tracking branch 'origin/claude/ready/editor-wins-17' into hotfix/ew17
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[999071c802c8898cb4d30796b1d073a53301a128] hotfix 87: merge claude/ready/world-ground-1
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[e312b032e9258ad310612e583a878ae2c11d186d] Merge remote-tracking branch 'origin/claude/ready/editor-wins-18' into hotfix/batch36
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[76769ae605bc3987fe8f27f5d1b38aabd1f45246] hotfix 83: merge claude/ready/ws224-cloud-depth-1
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[81906fa0d9d044d33f98a1fdbe05107c56bd27c2] HOTFIX 36: HANDOVER's CR endings restored (hotas-fix-1's branch had normalised the whole file to LF, 206414 -> 0 CRs); its entry appended as written
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[2c010b6539f01a320acf6ba7a01a80480b5a2106] hotfix 197: rebuild for the hangar floor (built)
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[46388ff18e11c76b8db82914a8d950e08a00cca7] HANDOVER: hotfix 163 - the ground cover at speed, STOL's record, BUILD green
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[1f7b1c86bbb5c569239898935f366f2cb50d5a30] train L40R: merge origin/claude/ready/ws092-068-chinook
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[c9eee90fe419f42057d36c473d35afedfcdb4d76] BETA unstick (built): index.html, dev.html, sw.js, version.json
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[ed20a638e99a1379e63173c3e916a0fe308b12c6] Revert "train L40R: merge origin/claude/ready/ws068-mount 875482d01 (64b/64c/_aids_check: both FLAGSHIP rows kept - WS-092 aid.sim + WS-068 aid.mount; HANDOVER union)"
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[b2238d0cbed0bccef2016fc9d7dc1fa80a0324ea] Preserve the aircraft source file ending for the DC-3
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[e723d4d08f6add68e4b7cdf29ae53dd3f74fea77] HANDOVER: hotfix 185
+running 'bash' '/workspace/worker6/out-pilot-birdq-2/ci/pilot-birdq-2/OUT/step.sh'
