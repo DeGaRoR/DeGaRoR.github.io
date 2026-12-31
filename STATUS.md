@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:59:51Z)
+# WORKER-3 status (2026-12-31T07:00:01Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3064,6 +3064,25 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
  NEW gear up: 110 (flew 127) | 10.0 | 6.3 (22 %) 
   Not flown (under 1.2 Vs, 95 mph): 81 gear down; 87, 80, 77 gear up.
   !! Read against the FLOWN speed: several points flew well off target - 135->148, 120->130, 107->117, 97->108; 220->202, 142->160, 110->127 (the speed hold still misses by 10-18 mph), so each rudder belongs to its flown speed, not the L-334 row's. Bank -0.8..-3.5 deg (wings-level loop with no heading hold: the bank grows as the speed drops). Worktree removed. Queue EMPTY; W3 free.
+[07:00Z] * A0 REDS: CORRECTION to my ref334-16 note just above: my own label script mislabelled every row 'gear up'. The real split (straight from ref334.txt): GEAR DOWN = 170 / 135 / 120 / 107 / 97 mph; GEAR UP = 220 / 180 / 142 / 110 mph. Corrected rows:
+ LIVE: gear down: 170 (flew 171) | 3.0 | 4.5 (16 %) 
+ LIVE: gear down: 135 (flew 148) | 5.0 | 6.3 (22 %) 
+ LIVE: gear down: 120 (flew 130) | 7.0 | 7.9 (28 %) 
+ LIVE: gear down: 107 (flew 117) | 12.0 | 9.4 (34 %) 
+ LIVE: gear down: 97 (flew 108) | 17.0 | 10.6 (38 %) 
+ LIVE: gear up: 220 (flew 202) | 1.5 | 3.2 (12 %) 
+ LIVE: gear up: 180 (flew 190) | 3.5 | 3.8 (14 %) 
+ LIVE: gear up: 142 (flew 160) | 6.0 | 5.6 (20 %) 
+ LIVE: gear up: 110 (flew 127) | 10.0 | 8.2 (29 %) 
+ NEW gear down: 170 (flew 171) | 3.0 | 3.4 (12 %) 
+ NEW gear down: 135 (flew 148) | 5.0 | 4.8 (17 %) 
+ NEW gear down: 120 (flew 130) | 7.0 | 6.0 (22 %) 
+ NEW gear down: 107 (flew 117) | 12.0 | 7.2 (26 %) 
+ NEW gear down: 97 (flew 108) | 17.0 | 8.1 (29 %) 
+ NEW gear up: 220 (flew 202) | 1.5 | 2.4 (9 %) 
+ NEW gear up: 180 (flew 189) | 3.5 | 2.9 (10 %) 
+ NEW gear up: 142 (flew 159) | 6.0 | 4.3 (15 %) 
+ NEW gear up: 110 (flew 127) | 10.0 | 6.3 (22 %) 
 
 ## Running now
 none
