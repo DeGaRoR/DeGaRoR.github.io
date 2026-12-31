@@ -8,3 +8,4 @@ A the 3 h copy | exit 0
 A COMMITHYGIENE | exit 0 | wall 7.4 s | GATE COMMITHYGIENE: PASS;
 A COVER | exit 0 | wall 49.4 s | peak RSS 1308940 kB | GATE COVER: PASS;
 A GREENGRASS | exit 1 | wall 29.3 s | peak RSS 658144 kB | GATE GREENGRASS: FAIL (2);
+A COVERBLOCKS | exit 0 | wall 424.3 s | peak RSS 4467788 kB | GATE COVERBLOCKS: PASS;
