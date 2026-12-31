@@ -35,3 +35,8 @@ COVERGROW PASS   190.6 s
 GATE COVERBOOT: PASS
 COVERBOOT PASS   266.0 s
 == line 9 start 10:45:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GREENGRASS
+   line 9 exit 0 10:46:11
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GREENGRASS PASS    49.3 s
+== line 10 start 10:46:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE
