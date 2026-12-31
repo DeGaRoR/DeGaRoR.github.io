@@ -1,0 +1,3 @@
+# pilot-ref334-8 (W3): from the ROOT of a fresh detached worktree at cf28c6b42841982cdb2142780073fbd10d4f7e00, the committed script untouched:
+bash ci/ref334-8/run.sh "$PWD/out-ref334-8"
+# run.sh documents only 'usage: run.sh OUT' (no name): OUT = out-ref334-8 at the tree root, pushed at ci/pilot-ref334-8/out-ref334-8/ (its summary.txt, build.log, ref334.txt); the build is never committed (run.sh restores flyDiy/ itself at its end)
