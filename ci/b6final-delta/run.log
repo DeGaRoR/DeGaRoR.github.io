@@ -1,0 +1,9 @@
+HEADCHECK git rev-parse HEAD = 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 = the job's ref 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8
+MASTERFETCH origin/master = 6758e30af59175d5cf6f466f64d63c3ee72989ca (2026-12-31T13:51:11Z)
+=== CMD 2026-12-31T13:51:11Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/qm_b6final-delta ci/b6final-delta/commands.txt; cp /tmp/claude-0/s/347597138356/scratchpad/b6f_list.sh /tmp/claude-0/s/347597138356/scratchpad/b6f_cmp.sh /tmp/claude-0/s/347597138356/scratchpad/rss_one.sh ci/b6final-delta/; bash /tmp/claude-0/s/347597138356/scratchpad/b6f_cmp.sh $PWD; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD b6final-delta "cmp"
+BUILD (on the copy) exit 0, wall 2 s
+cmp flyDiy/index.html: IDENTICAL
+cmp flyDiy/sw.js: IDENTICAL
+cmp flyDiy/version.json: IDENTICAL
+cmp flyDiy/tools/flight_core.js: IDENTICAL
+copy deleted

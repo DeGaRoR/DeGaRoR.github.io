@@ -1,0 +1,11 @@
+job b6final-delta
+ref 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 -> 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8
+start 2026-12-31T13:51:11Z
+nproc 4
+build 0
+cwd /workspace/wt-job-b6final-delta
+cmd:
+cp /tmp/claude-0/s/347597138356/scratchpad/q/qm_b6final-delta ci/b6final-delta/commands.txt; cp /tmp/claude-0/s/347597138356/scratchpad/b6f_list.sh /tmp/claude-0/s/347597138356/scratchpad/b6f_cmp.sh /tmp/claude-0/s/347597138356/scratchpad/rss_one.sh ci/b6final-delta/; bash /tmp/claude-0/s/347597138356/scratchpad/b6f_cmp.sh $PWD; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD b6final-delta "cmp"
+( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed; the tested tree NOT rebuilt" | tee ../ci/b6final-delta/long_copy.txt; git -C .. status --porcelain --untracked-files=no | sed 's/^/tracked change: /' | tee -a ../ci/b6final-delta/long_copy.txt )
+bash /tmp/claude-0/s/347597138356/scratchpad/b6f_list.sh
+HEADCHECK git rev-parse HEAD = 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 = the job's ref 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8

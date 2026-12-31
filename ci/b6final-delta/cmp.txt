@@ -1,0 +1,6 @@
+BUILD (on the copy) exit 0, wall 2 s
+cmp flyDiy/index.html: IDENTICAL
+cmp flyDiy/sw.js: IDENTICAL
+cmp flyDiy/version.json: IDENTICAL
+cmp flyDiy/tools/flight_core.js: IDENTICAL
+copy deleted
