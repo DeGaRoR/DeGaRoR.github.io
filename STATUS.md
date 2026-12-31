@@ -1,14 +1,13 @@
-2026-12-31T11:24:49Z
-RUNNING: b6t-5 since 10:22Z 31 Dec (A0: the Brutus-6 TRIAL fast half, N=5; claude/ci/b6t-1 = 0638c566c5, parent 05d1a4a4db checked; alone; bash ci/b6t/run.sh 5 as committed; claude/ci-results-b6t-5, halfway push done 10:38Z): build + copy exit 0; lines 3-13 all exit 0 - AUDIO WATERDAMP HYDRODYN CREWSEATS SNOWMUDFX WORLD PAGERIG SETTLE DMGSETTLE POSEBACK PASS, line 13's ten (HITBOX DRAGPAUSE STORESPOT PLAN RECDIVERGE TAILSKIN SKIS FLOATKIT DMGPOD LODS) PASS (40 min); line 14 (12 gates) running since 11:23Z, then 15 (12) and 16 (3) | then: IDLE (kept free) | DONE: gs-rows13 a77a5db4f (13b cover FAILS in all six, BASE 3/3 and BR 3/3: not the change; '--rows' stops after row 8), groundstore-1 edc5c43de (3d72: PASS 13 / FAIL 1), coverlayers-2 1888aa0d9, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 b6t-5 (here)
+2026-12-31T11:40:10Z
+RUNNING: IDLE since 11:42Z 31 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: b6t-5 6a5685fa0 PUSHED 11:41Z (claude/ci/b6t-1 = 0638c566c5, parent 05d1a4a4db ok; run.sh 5 as committed, exit 0, 10:22-11:38Z: 'REDS C30F W 5 DONE 11:38:48: PASS 46 / FAIL 1 / NO VERDICT 0'; the one FAIL: FLIGHTQ (1) - '  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: ' - word for word the row c30f-W5 had on Brutus-5; build + copy exit 0; logs pushed: line1, line2, line14), gs-rows13 a77a5db4f (13b cover FAILS 6/6, BASE 3/3 and BR 3/3: not the change; '--rows' stops after row 8), groundstore-1 edc5c43de (3d72: PASS 13 / FAIL 1), coverlayers-2 1888aa0d9, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 329; every result is on its claude/ci-results-<id> branch)
-ep2g9-5
+(last 36 of 330; every result is on its claude/ci-results-<id> branch)
 cr2-5
 ws8592-B
 c30tv-5
@@ -44,3 +43,4 @@ coverlayers-1
 coverlayers-2
 groundstore-1-3d72
 gs-rows13
+b6t-5
