@@ -51,3 +51,7 @@ DMGOCCUPANT PASS   356.3 s
 GATE TREEWALK: PASS
 TREEWALK  PASS   400.4 s
 == line 11 start 16:21:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TANKMOUNT
+   line 11 exit 0 16:26:20
+GATE TANKMOUNT: PASS
+TANKMOUNT PASS   291.4 s
+== line 12 start 16:26:20: for n in 123 9 53 21; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
