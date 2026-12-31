@@ -55,3 +55,32 @@ TREEWALK  PASS   400.4 s
 GATE TANKMOUNT: PASS
 TANKMOUNT PASS   291.4 s
 == line 12 start 16:26:20: for n in 123 9 53 21; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 12 exit 0 16:47:57
+## DERIVED list:123
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:9
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:53
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:21
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W9, 16:47:57)
+TOUR PASS       1 PASS;
+GDSLICE PASS       1 PASS;
+EDITFASTEQ PASS       4 PASS;
+DMGUPLOAD FAIL       1 FAIL;      2 PASS;
+ENGUNITS PASS       1 PASS;
+TREECRASH FAIL       2 FAIL;      1 PASS;
+DMGOCCUPANT PASS       1 PASS;
+TREEWALK PASS       1 PASS;
+TANKMOUNT PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:123 PASS
+list:9 PASS
+list:53 PASS
+list:21 PASS
+REDS C30F W 9 DONE 16:47:57: PASS 7 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
