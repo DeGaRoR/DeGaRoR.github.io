@@ -850,6 +850,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // geometry's sub-pixel twigs do at the hand-over. THE LEVEL: a bare snag barely shades itself, so its geometry's
   // match is uILit 0.9 on every preset (the leafy one is 1.242 without tree shadows) - barkLit is that ABSOLUTE 0.9 (it
   // replaces uILit on a bark sheet, so the shadowed presets' uILit 0.9 + shade x1.38 keep it matched too)
+  // WS-903 (the user via A0 31 Dec: "the impostors need their alpha cutout a little tighter... they all look fluffier than their 3D counterpart";
+  // counted on the wood across the lake: the cards cover 8-10 % more than the 3D rung, L0's own crown only 2-3 of it): THE CROWN'S CUT
+  // MOVES TO A HALF AS THE TILE IS MINIFIED. A mip of the sheet is the coverage box-filtered, and a box-filtered edge crosses one half at
+  // the true edge: a cut under it moves every edge outward (the rung's 0.40, the far ramp widened by TREE_SOFT.w, the 3 view taps' blend
+  // all grow the crown), a cut of one half keeps its area. Magnified (one texel or more a pixel) the cut stays the row's, as the user
+  // tuned it near; the stand's and the snag's low cuts (thin branches, WS-850's floor) and the bark sheets keep theirs - a thin branch
+  // at a half would vanish where no alpha-to-coverage brings it back. ?impcut=old = as before
+  let IMPCUT_OLD = false; try { IMPCUT_OLD = /[?&]impcut=old(?:&|$)/.test(location.search || ''); } catch (e) {}
   let TREELIGHT_OLD = false; try { TREELIGHT_OLD = /[?&]treelight=old(?:&|$)/.test(location.search || ''); } catch (e) {}
   const IMPK = { flat: 1.30, mean: 0.05, vary: 0.10, barkWrap: 1, barkSSS: 0, barkFlat: 1, barkSolid: 0, barkCut: 0.4, barkLit: 0.9, far: TREELIGHT_OLD ? 1 : 0, soft: 1 };   // far 0 (TREELIGHT, the user 30 Dec 15:13: the cards "cast on ground, but not on each other"): no tree shadow on the cards, the ground keeps it; ?treelight=old = 1
   const uBarkW = { value: IMPK.barkWrap }, uBarkS = { value: IMPK.barkSSS }, uBarkF = { value: IMPK.barkFlat },
@@ -5578,15 +5586,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // sparser than the specimen's and wants a lower cut too. Then a 0.01
     // floor on the hard test and alpha-to-coverage, as on the leaves.
     const IMP_CUT = [0.40, 0.15, 0.10];      // rungs, stand, snag
+    const uICutF = { value: IMPCUT_OLD ? 0 : 0.5 }, uICutR = { value: IMP_CUT[0] };   // WS-903: the crown's cut once minified, and the rung's own cut (which sheets take it)
     // the alpha gain rides on the COLLECTION now (`place.impa`, 6 or 6.5 in
     // the tuning); uIGainK is the panel's dial over all of them
     // IMP-SPEC (the user 26 Dec: the impostors' rim light "is the same thing" as the grass's shine into a low sun): live dials, the card's specular
     // (direct and environment) x uISpec and its leaf wrap / sun-through-leaf x uIWrapK; 1 = as before. TREE_LOD.impSpec / impWrapK
     const uISpec = { value: 0.21 }, uIWrapK = { value: 1 }, uITone = { value: new THREE.Vector4(1.08, 0, 1, 0) };   // (the user's look, PLANT-DESK 26 Dec 21:31: trees.js THE USER'S LOOK)   // (PLANT-DESK tone: x brightness, warmth, saturation; 1 0 1 = as before)
     // WS-903 (the user 31 Dec: the impostors "all look fluffier than their 3D counterpart"): ?impsolid= sets the share of the three taps' union
-    // (uISolid; 1 = today, the max of three views: holes close and the outline grows) for the A / B pictures; TREE_LOD.imp().solid reads it back
-    const IMP_SOLID_Q = (() => { try { const m = /[?&]impsolid=([0-9.]+)/.exec(location.search || ''); return m && isFinite(+m[1]) ? Math.max(0, Math.min(1, +m[1])) : 1; } catch (e) { return 1; } })();
-    const uIGainK = { value: 1 }, uISolid = { value: IMP_SOLID_Q }, uIFar = { value: L1_OFF ? 0 : IMPK.far }, uISoft = { value: 0 };
+    // (uISolid) for the A / B pictures; absent = the default below; TREE_LOD.imp().solid reads it back
+    const IMP_SOLID_Q = (() => { try { const m = /[?&]impsolid=([0-9.]+)/.exec(location.search || ''); return m && isFinite(+m[1]) ? Math.max(0, Math.min(1, +m[1])) : null; } catch (e) { return null; } })();
+    const uIGainK = { value: 1 }, uISolid = { value: IMP_SOLID_Q !== null ? IMP_SOLID_Q : IMPCUT_OLD ? 1 : 0 },   // (WS-903: the 3 taps' blend, not their union - the union grew the crown by 2-3 %)
+      uIFar = { value: L1_OFF ? 0 : IMPK.far }, uISoft = { value: 0 };
     TREE_SOFT_U = uISoft;
     const uSoftT0 = { value: new THREE.Vector4(150, 600, 5, 4) };   // (LOOK-1: only when trees.js is absent - its TREE_SOFT is the dial)
     const impaOf = key => { const e = (typeof treeList === 'function') && treeList().find(x => x.key === key);
@@ -5782,7 +5792,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           sh.uniforms.uWrapK = { get value() { return W0.value * uIWrapK.value; } }; sh.uniforms.uSSSK = { get value() { return S0.value * uIWrapK.value; } }; sh.uniforms.uISpec = uISpec; sh.uniforms.uITone = uITone;
           if (/[?&]plantspec=off(&|$)/.test(location.search) && THREE.ShaderChunk.lights_physical_pars_fragment) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>',   // (PLANT-NOSPEC: the cards too)
             THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;', '').replace('reflectedLight.indirectSpecular += indirectSpecular;', '')); }
-        sh.uniforms.uBarkW = uBarkW; sh.uniforms.uBarkS = uBarkS; sh.uniforms.uBarkF = uBarkF; sh.uniforms.uBarkSol = uBarkSol; sh.uniforms.uBarkCut = uBarkCut; sh.uniforms.uBarkL = uBarkL;
+        sh.uniforms.uBarkW = uBarkW; sh.uniforms.uBarkS = uBarkS; sh.uniforms.uBarkF = uBarkF; sh.uniforms.uBarkSol = uBarkSol; sh.uniforms.uBarkCut = uBarkCut; sh.uniforms.uBarkL = uBarkL; sh.uniforms.uICutF = uICutF; sh.uniforms.uICutR = uICutR;
         sh.uniforms.uLeaf = { value: 1 };
         sh.uniforms.uSSSP = LEAF ? LEAF.uniforms.uSSSP : { value: 3 };
         sh.vertexShader = sh.vertexShader
@@ -5863,7 +5873,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'uniform float uG, uILit, uLeaf, uWrapK, uSSSK, uSSSP, uISpec, uNearB, uFadeW, uIGainK, uISolid, uTile;\nuniform vec4 uITone;\n' +
             (inst ? 'flat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uIGain, uICut, uHue, uSat, uLight, uLightB, uLayerK;\n' : 'uniform float uIGain, uICut, uHue, uSat, uLight, uBark, uLightB, uLayerK;\n') +
             '#include <packing>\nuniform float uTrunkOn, uIFar, uFarOn, uISoft;\nuniform vec4 uSoftT;\nuniform sampler2D uFarMap;\nuniform mat4 uFarVP;\nvarying vec3 vFarP;\n' +
-            'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit;\nuniform highp sampler2DArray uImpC, uImpN;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH; varying vec2 vImpR;\nuniform vec4 uIRoot;\nuniform float uICrown;\n' +
+            'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit, _iCF;\nuniform float uICutF, uICutR;\nuniform highp sampler2DArray uImpC, uImpN;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH; varying vec2 vImpR;\nuniform vec4 uIRoot;\nuniform float uICrown;\n' +
             // (impSRGB is kept for the bench's dials; the sheet itself is decoded by
             // the sampler since r186 - see the map_fragment replacement)
             'vec3 impSRGB(vec3 c) { return mix(pow((c + 0.055) / 1.055, vec3(2.4)), c / 12.92, step(c, vec3(0.04045))); }')
@@ -5874,7 +5884,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // most of its life) and straight-down at the centre.
             inst ? 'uIGain = vImpP.x; uICut = max(vImpP.y, 0.1); uHue = vImpT.x; uSat = vImpT.y; uLight = vImpT.z; uLightB = vImpB.x; uLayerK = vImpB.y;' : '',
             // a bark-only sheet takes its own share of the leaf terms and its own contrast (G1975)
-            '{ bool _bk = ' + (inst ? 'vImpT.w' : 'uBark') + ' > 0.5; uWrap = _bk ? uWrapK * uBarkW : uWrapK; uSSS = _bk ? uSSSK * uBarkS : uSSSK; uFlat = _bk ? uBarkF : uFlatK; _iSol = _bk ? uBarkSol : uISolid; _iCut = _bk ? max(uICut, uBarkCut) : uICut; _iLit = (_bk ? uBarkL : uILit) * uLayerK; }',
+            '{ bool _bk = ' + (inst ? 'vImpT.w' : 'uBark') + ' > 0.5; uWrap = _bk ? uWrapK * uBarkW : uWrapK; uSSS = _bk ? uSSSK * uBarkS : uSSSK; uFlat = _bk ? uBarkF : uFlatK; _iSol = _bk ? uBarkSol : uISolid; _iCut = _bk ? max(uICut, uBarkCut) : uICut; _iCF = !_bk && abs(uICut - uICutR) < 0.01 ? uICutF : 0.0; _iLit = (_bk ? uBarkL : uILit) * uLayerK; }',
             'vec3 dI = vImpDir;',
             'vec2 pp = vec2(dI.x, dI.z) / (abs(dI.x) + abs(dI.z) + max(dI.y, 0.0) + 1e-5);',
             'vec2 oc = clamp(vec2(pp.x + pp.y, pp.x - pp.y), -1.0, 1.0);',
@@ -5912,6 +5922,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // curve's cut re-thresholded it: a far crown thinned and crawled at each level. Where a pixel covers more than a texel the curve lets go toward that coverage. It needs
             // samples to mean anything (alpha-to-coverage): uISoft is 0 at a zero-sample tier, where the picture stays as it was
             'float _ta = mix(texelColor.a, aSol, _iSol), _tp = max(length(dFdx(vUvI)), length(dFdy(vUvI))) * uTile;',
+            '_iCut = mix(_iCut, max(_iCut, _iCF), smoothstep(1.0, 2.5, _tp));',   // WS-903: the crown's cut to a half once minified (IMPCUT_OLD above)
             // (+ LOOK-1 8 Nov: the far edge wider by TREE_SOFT.w - the gain is the ramp's steepness, divided with the distance)
             'texelColor.a = mix(clamp((_ta - _iCut) * uIGain * uIGainK / mix(1.0, uSoftT.w, smoothstep(uSoftT.x, uSoftT.y, vImpD)) + 0.5, 0.0, 1.0), _ta, uISoft * smoothstep(1.0, 2.5, _tp));',
             // the incoming half of the last rung's window: keep n >= 1 - t
@@ -6023,12 +6034,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // and the card share the instance colour), so a crown that is dark up close is dark as a card too.
     const treeVary = (x, z) => { const v = IMPK.vary; if (!(v > 0)) return 1;
       const h = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return 1 + (2 * (h - Math.floor(h)) - 1) * v; };
-    treeLod.imp = o => { if (o) { if (o.gain !== undefined) uIGainK.value = +o.gain; if (o.solid !== undefined) uISolid.value = +o.solid; if (o.far !== undefined) uIFar.value = +o.far; if (o.soft !== undefined) IMPK.soft = +o.soft; if (o.root !== undefined) uIRoot.value.x = +o.root; if (o.crown !== undefined) uICrown.value = +o.crown; if (o.leaf !== undefined) LEAFK.crown = +o.leaf; if (o.rootH !== undefined) uIRoot.value.z = +o.rootH; if (o.rootLo !== undefined) uIRoot.value.y = +o.rootLo; if (o.rootVar !== undefined) uIRoot.value.w = +o.rootVar; if (o.root3d !== undefined && typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRootK) TREE_LEAF.treeRootK.value = +o.root3d; if (o.lit !== undefined) uILit.value = +o.lit;
+    treeLod.imp = o => { if (o) { if (o.gain !== undefined) uIGainK.value = +o.gain; if (o.solid !== undefined) uISolid.value = +o.solid; if (o.cutF !== undefined) uICutF.value = +o.cutF; if (o.far !== undefined) uIFar.value = +o.far; if (o.soft !== undefined) IMPK.soft = +o.soft; if (o.root !== undefined) uIRoot.value.x = +o.root; if (o.crown !== undefined) uICrown.value = +o.crown; if (o.leaf !== undefined) LEAFK.crown = +o.leaf; if (o.rootH !== undefined) uIRoot.value.z = +o.rootH; if (o.rootLo !== undefined) uIRoot.value.y = +o.rootLo; if (o.rootVar !== undefined) uIRoot.value.w = +o.rootVar; if (o.root3d !== undefined && typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRootK) TREE_LEAF.treeRootK.value = +o.root3d; if (o.lit !== undefined) uILit.value = +o.lit;
         if (o.trunk !== undefined) uTrunkOn.value = +o.trunk ? 1 : 0;   // G2590
         for (const k of ['flat', 'mean', 'vary', 'barkWrap', 'barkSSS', 'barkFlat', 'barkSolid', 'barkCut', 'barkLit']) if (o[k] !== undefined) IMPK[k] = +o[k];
         uIFlat.value = IMPK.flat; uIFlatMean.value = IMPK.mean;
         uBarkW.value = IMPK.barkWrap; uBarkS.value = IMPK.barkSSS; uBarkF.value = IMPK.barkFlat; uBarkSol.value = IMPK.barkSolid; uBarkCut.value = IMPK.barkCut; uBarkL.value = IMPK.barkLit; }
-      return { gain: uIGainK.value, solid: uISolid.value, flat: IMPK.flat, mean: IMPK.mean, vary: IMPK.vary,
+      return { gain: uIGainK.value, solid: uISolid.value, cutF: uICutF.value, flat: IMPK.flat, mean: IMPK.mean, vary: IMPK.vary,
                barkWrap: IMPK.barkWrap, barkSSS: IMPK.barkSSS, barkFlat: IMPK.barkFlat, barkSolid: IMPK.barkSolid, barkCut: IMPK.barkCut, barkLit: IMPK.barkLit, trunk: uTrunkOn.value }; };
     treeLod.impVary = () => IMPK.vary;
     // G2591: a baked sheet's level ('key|series', e.g. 'larch_tree.glb|Larch_LOD0|rungs'): k sets it live, null drops the
