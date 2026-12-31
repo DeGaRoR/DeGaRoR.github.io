@@ -30,6 +30,11 @@
 //      at this stand: rows 1-12 hold it)
 //  14. COVER-ROOM (30 Dec, ?coverroom=1, off by default - 14a): a take-off with no room in the picture, with the rings on the room left and
 //      without - the same plants at the end, pictures cut and less planted, the nearest gap within the floor no nearer; the real clock by speed printed
+//  15. GROUND-STORE (WS-909, 31 Dec, on by default since the home legs, ?groundstore=0 = the old asking - 15e): the grass rings' 1 m lattice beside paving kept for the session.
+//      The game's plants standing, 11 s later flown 160 m out and back at 40 m/s (the first squares asked again past the 10 s keep) - with
+//      the store and without, the same to the byte, and the store answered (15a); every kept square is what a fresh ask gives (15c); a
+//      replantBox drops the squares in its box and keeps the rest (15b; COVERBLOCKS_CONTROL=nodrop keeps them: red), a new ground key
+//      drops all (15d); the warm asks the paved squares round a stand into the store within its budget (15f)
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -91,7 +96,7 @@ function stage(ringFile, game) {   // game: the game's own ground plants (trees_
   function set(free, gamer, rung) {   // (gamer: no lawn, the plants grow - the game on its gamer preset)   // the three rings round one eye; free: no budget
     const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000), scene = new THREE.Scene(), world = { terrainH: () => 0, waterH: () => -10, island: null }, R = {};
     const base = { scene, world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null, biomeAt: mixAt, codeAt: () => 2, okAt: () => true, coverAt, groundMeanAt: () => GRASS.slice(),
-      floorAt: (x, z) => !!floor.box && x > floor.box[0] && x < floor.box[2] && z > floor.box[1] && z < floor.box[3] };
+      floorAt: (x, z) => !!floor.box && x > floor.box[0] && x < floor.box[2] && z > floor.box[1] && z < floor.box[3], groundSig: () => floor.sig || '' };   // (sig: row 15's ground key)
     R.cover = K.make(THREE, Object.assign({}, base, { owned: n => n === 'grass_reed' || n === 'grass_plates' || (PK && K.FIELD_SPECIES && K.FIELD_SPECIES.includes(n)) }));
     R.grass = K.make(THREE, Object.assign({}, base, { layer: 'grass', lawnOn: () => !gamer, lawnTall: () => 0 }));
     R.lawn = K.make(THREE, Object.assign({}, base, { layer: 'lawn' }));
@@ -416,6 +421,36 @@ if (want('14')) {
   for (const [bi, b] of BANDS.entries()) { const f = (X, k) => (X.band[bi].ms[k] / Math.max(1, X.band[bi].n)).toFixed(2), qq = (X, k) => (X.band[bi].q[k] / Math.max(1, X.band[bi].n)).toFixed(0);
     console.log('  (real clock, ' + b[0] + ', ' + R0.band[bi].n + ' pictures: planting ms a picture without -> with: ' + NAMES.map((n, k) => n + ' ' + f(R0, k) + ' -> ' + f(R1, k) + ' (queued ' + qq(R0, k) + ' -> ' + qq(R1, k) + ')').join(', ') + ')'); }
   console.log('  (real clock, nearest gap during the take-off without -> with: ' + NAMES.map((n, k) => n + ' ' + R0.gap[k] + ' -> ' + R1.gap[k] + ' m').join(', ') + ')');
+}
+if (want('15')) {
+  console.log('15. GROUND-STORE: the grass rings\' 1 m lattice kept for the session gives the same plants, and an edit drops it');
+  const CTL = process.env.COVERBLOCKS_CONTROL === 'nodrop';
+  const run = on => { const T = stage(null, true); T.K.GSTORE.on = on; T.K.GSTORE.noBoxDrop = on && CTL; const W = T.set(true, true);
+    const go = z => { T.frame(); W.eye(10, 2.5, z); W.update(); };
+    for (let i = 0; i < 6; i++) go(0);
+    T.frame(11000);   // (past the sub-grid's 10 s keep: the squares are asked again on the way back)
+    for (let f = 1; f <= 120; f++) go(40 * f / 30);
+    for (let f = 119; f >= 0; f--) go(40 * f / 30);
+    for (let i = 0; i < 6; i++) go(0);
+    return { T, W, h: ['cover', 'grass'].map(n => W.R[n].hash()), gs: W.R.grass.groundStore() }; };
+  const A = run(false), B = run(true);
+  ['cover', 'grass'].forEach((n, i) => ok(B.h[i].cells > 0 && A.h[i].hash === B.h[i].hash && A.h[i].cells === B.h[i].cells, '15a ' + n + ': standing, 11 s later out and back at 40 m/s, the store off and on, the same', A.h[i].cells + ' cells ' + A.h[i].hash + ' / ' + B.h[i].cells + ' ' + B.h[i].hash));
+  const g = B.gs;
+  ok(g && g.on && g.hits > 0 && g.miss > 0 && A.gs && A.gs.hits === 0 && A.gs.cells === 0, '15a the store answered (and only when on)', g ? g.hits + ' squares answered, ' + g.miss + ' asked, ' + g.cells + ' kept (' + g.mb + ' MB), ' + g.buildMs + ' ms asking; of the answered squares\' points PT-MEMO held ' + g.ptmSaw + ' of ' + g.ptmPts : 'none');
+  const C = B.W.R.grass.groundStoreCheck();
+  ok(C && C.n > 0 && C.bad === 0, '15c every kept square is what a fresh ask gives', C ? C.n + ' squares, ' + C.bad + ' differ' : 'none');
+  const R = B.W.R.grass, n0 = R.groundStore().cells, d0 = R.groundStore().dropped; R.replantBox(0, -8, 24, 8); const n1 = R.groundStore().cells, d1 = R.groundStore().dropped;
+  ok(n1 < n0 && n1 > 0 && d1 - d0 === n0 - n1, '15b a replantBox drops the squares in its box, keeps the rest', n0 + ' -> ' + n1 + ' kept, ' + (d1 - d0) + ' dropped' + (CTL ? ' (CONTROL nodrop)' : ''));
+  B.T.floor.sig = 'wet'; R.groundWarm(10, 400, { rad: 40 }).step(1e9); const n2 = R.groundStore();
+  ok(n2.dropped >= d1 + n1, '15d a new ground key drops every kept square', (n2.dropped - d1) + ' dropped of ' + n1);
+  { const T = stage(null, true), W = T.set(true, true), q = W.R.grass.groundStore();
+    T.K.GSTORE.on = false; const off = W.R.grass.groundStore(), wOff = W.R.grass.groundWarm(10, 0); T.K.GSTORE.on = true;
+    ok(q && q.on === true && off && off.on === false && wOff === null, '15e on by default; ?groundstore=0 gives the old asking: no store, no warm'); }
+  { const T = stage(null, true); T.K.GSTORE.on = true; const W = T.set(true, true), w = W.R.grass.groundWarm(10, 0, { rad: 120, ms: 2000 }); let k = 0; while (!w.step(5) && k < 1e5) k++;
+    const q = W.R.grass.groundStore();
+    const v = W.R.grass.groundWarm(10, 0, { rad: 40, seg: [10, 0, 10, 400] });   // (a runway up +z: its squares past the 40 m asked, nearest the stand or the line first)
+    ok(v && v.seg && v.cells > w.cells && v.first.every(f => Math.abs(f[0] + 8 - 10) < 24), '15f with the stand\'s runway: its squares along its length asked too, those by its line first', (v ? v.cells : 0) + ' squares (' + w.cells + ' within 120 m alone)');
+    ok(w.cells > 0 && w.asked === w.cells && q.cells > 0 && q.cells <= w.cells && w.ms <= 2000 && W.R.grass.groundStoreCheck().bad === 0, '15f the warm asks the paved squares round the stand into the store, within its budget', w.cells + ' squares by the paving within 120 m, ' + w.asked + ' asked in ' + k + ' slices, ' + q.cells + ' kept, ' + w.ms + ' ms (probe ' + w.probeMs + ')'); }
 }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
