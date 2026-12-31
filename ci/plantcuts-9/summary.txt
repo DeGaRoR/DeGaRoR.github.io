@@ -129,3 +129,17 @@ build: exit 0, 4 s (never committed)
   the 15d / 15e / 10e rows:
       FAIL 10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and 1.2 m, the lakeshore's at its own cap 1.4 m (PLANTCUTS-9); ?typecap=0 its own; the meadow the same either way  ({"capped":[1,1.2,12],"typecap0":[3,2,36],"shore":[1,1.2,12],"shore0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":1.2})
   undone; source diff now: '' EMPTY
+
+===== M16: "typeCap: 1, hCap: 1.2," -> "typeCap: 1, hCap: 0," (expected count 1; GREENGRASS MUST FAIL 10e)
+  replacement count: 1 (expected 1)
+  source diff after the mutation:  1 file changed, 1 insertion(+), 1 deletion(-)
+  build: exit 0
+  ----- [M16] GREENGRASS FAIL (wall 52 s, exit 1; peak tree RSS 751 MB at 12:21:03; peak single process 713 MB (/opt/node22/bin/node _greengrass_check.js ))
+  GATE lines:
+    GATE GREENGRASS
+    GATE GREENGRASS: FAIL (1)
+  FAIL rows (word for word):
+      FAIL 10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and 1.2 m, the lakeshore's at its own cap 1.4 m (PLANTCUTS-9); ?typecap=0 its own; the meadow the same either way  ({"capped":[1,2,12],"typecap0":[3,2,36],"shore":[1,1.4,12],"shore0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":0})
+  the 15d / 15e / 10e rows:
+      FAIL 10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and 1.2 m, the lakeshore's at its own cap 1.4 m (PLANTCUTS-9); ?typecap=0 its own; the meadow the same either way  ({"capped":[1,2,12],"typecap0":[3,2,36],"shore":[1,1.4,12],"shore0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":0})
+  undone; source diff now: '' EMPTY
