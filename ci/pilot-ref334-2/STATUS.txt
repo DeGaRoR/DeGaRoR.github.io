@@ -1,1 +1,1 @@
-RUNNING 05:24Z 30 Dec: run.sh (the clone is no longer shallow: no fetch)
+DONE: run.sh exit 0, DONE ref334-2

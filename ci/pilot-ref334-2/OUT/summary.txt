@@ -1,0 +1,33 @@
+ref334-2 HEAD 958c1148f2f4eace5f02b84e32a494b898ff65e7 node v22.24.0 nproc 4
+CHECK ref334.js | exit 0
+BUILD | exit 0
+PROBE | exit 1
+card: Rolls-Royce Merlin 66 1721 hp; thr 0.680 = 1,170 bhp; the card's Vs 33.5 m/s (75 mph)
+##### LIVE: mass 2488 -> 2805 kg
+  (A1 assist) TAKE-OFF   t | V m/s (mph) | pitch deg (rest 8.5) | rudder deg right (% of 28) | heading off deg | fin yaw N m
+  END (A1 assist) LIVE: lift-off at 17.9 s, 45.0 m/s (101 mph), |rudder| at most 57.3 deg, at the 28 deg stop 57 % of the time, PAST it 12 %
+    the rudder (deg right) on the ground by speed: 0-5 m/s 12.5 (-8.9..42.2) | 5-10 m/s 17.5 (-31.2..51.1) | 10-15 m/s 9.2 (-28.0..28.0) | 15-20 m/s 24.7 (-28.0..28.0) | 20-25 m/s 21.1 (-28.0..28.0) | 25-30 m/s 15.4 (-28.0..28.0) | 30-35 m/s 13.2 (-28.0..28.0) | 35-40 m/s 11.6 (-28.0..28.0) | 40-45 m/s 7.1 (-28.0..28.0)
+    L-334 fig. 23: ~10 deg at the start, ~0 at 1.5-3 s, peaks 19-20 deg at 4.3 / 5.5 / 9.5 s, mostly 12-18 from 4 to 9 s, ~10 at lift-off (11.1 s, ~76 mph)
+  (A2 smooth) TAKE-OFF   t | V m/s (mph) | pitch deg (rest 6.3) | rudder deg right (% of 28) | heading off deg | fin yaw N m
+  END (A2 smooth) LIVE: lift-off at 0.0 s, 47.7 m/s (107 mph), |rudder| at most 5.7 deg, at the 28 deg stop 0 % of the time, PAST it 0 %
+    the rudder (deg right) on the ground by speed: 
+    L-334 fig. 23: ~10 deg at the start, ~0 at 1.5-3 s, peaks 19-20 deg at 4.3 / 5.5 / 9.5 s, mostly 12-18 from 4 to 9 s, ~10 at lift-off (11.1 s, ~76 mph)
+  climbed to 300 m in 34 s at 63.7 m/s
+  (B) take-off condition (gear down)   mph | L-334 deg right | rudder deg right (% of 28) | sideslip deg | bank | yaw rate deg/s rms | climb m/s | fin yaw | P-factor | torque | gyro  (N m)
+/workspace/wt-pilot-ref334-2/ci/ref334-2/ref334.js:97
+      const A = att(sim), thd = (A.th - lastA.th) / DT, phd = (A.ph - lastA.ph) / DT, lastA = A;
+                                        ^
+
+ReferenceError: Cannot access 'lastA' before initialization
+    at flyS (/workspace/wt-pilot-ref334-2/ci/ref334-2/ref334.js:97:41)
+    at Object.<anonymous> (/workspace/wt-pilot-ref334-2/ci/ref334-2/ref334.js:125:18)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+DONE ref334-2

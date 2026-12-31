@@ -1,0 +1,71 @@
+card: Rolls-Royce Merlin 66 1721 hp; thr 0.680 = 1,170 bhp; the card's Vs 33.5 m/s (75 mph)
+##### LIVE: mass 2488 -> 2805 kg
+  (A1 assist) TAKE-OFF   t | V m/s (mph) | pitch deg (rest 8.5) | rudder deg right (% of 28) | heading off deg | fin yaw N m
+      0.5 | 0.1 (0) | 8.5 | 57.3 (205 %) | -0.1 | -1037
+      1.0 | 0.5 (1) | 8.5 | 21.8 (78 %) | -0.7 | 3645
+      1.5 | 1.2 (3) | 8.5 | 37.8 (135 %) | 0.1 | 1487
+      2.0 | 2.3 (5) | 8.6 | 22.9 (82 %) | 0.3 | 6277
+      2.5 | 3.6 (8) | 8.6 | 7.3 (26 %) | 0.1 | 10408
+      3.0 | 4.9 (11) | 8.6 | 3.2 (12 %) | 0.1 | 10963
+      3.5 | 6.2 (14) | 8.6 | 1.2 (4 %) | 0.2 | 11224
+      4.0 | 7.4 (16) | 8.6 | -29.6 (-106 %) | 0.5 | 16663
+      4.5 | 8.6 (19) | 8.6 | 24.3 (87 %) | 1.0 | 3825
+      5.0 | 9.9 (22) | 8.6 | 28.6 (102 %) | 2.3 | 1639
+      5.5 | 11.1 (25) | 8.7 | 17.0 (61 %) | 2.0 | 3577
+      6.0 | 12.4 (28) | 8.7 | -28.0 (-100 %) | 0.8 | 14245
+      6.5 | 13.6 (30) | 8.7 | 19.8 (71 %) | 1.6 | 3968
+      7.0 | 14.8 (33) | 8.7 | 28.0 (100 %) | 3.5 | 377
+      7.5 | 16.1 (36) | 7.3 | 28.0 (100 %) | 4.0 | -3071
+      8.0 | 17.5 (39) | 5.9 | 28.0 (100 %) | 9.1 | -1680
+      8.5 | 18.9 (42) | 5.3 | 28.0 (100 %) | 11.9 | -3084
+      9.0 | 20.2 (45) | 4.8 | 28.0 (100 %) | 15.3 | -2971
+      9.5 | 21.6 (48) | 4.3 | 28.0 (100 %) | 16.2 | -2958
+     10.0 | 23.1 (52) | 3.8 | 28.0 (100 %) | 14.5 | -2494
+     10.5 | 24.5 (55) | 3.5 | 14.9 (53 %) | 12.7 | 266
+     11.0 | 25.9 (58) | 3.0 | 23.0 (82 %) | 12.0 | -577
+     11.5 | 27.3 (61) | 2.7 | 28.0 (100 %) | 13.6 | -5099
+     12.0 | 28.6 (64) | 2.1 | -15.7 (-56 %) | 12.2 | 11616
+     12.5 | 29.9 (67) | 1.6 | 28.0 (100 %) | 14.6 | -4477
+     13.0 | 31.3 (70) | 1.7 | 11.0 (39 %) | 14.4 | -874
+     13.5 | 32.7 (73) | 1.5 | 26.9 (96 %) | 15.3 | -4412
+     14.0 | 34.0 (76) | 1.3 | 28.0 (100 %) | 18.0 | -7643
+     14.5 | 35.4 (79) | 1.2 | -28.0 (-100 %) | 16.9 | 14781
+     15.0 | 36.7 (82) | 1.0 | 28.0 (100 %) | 19.7 | -5758
+     15.5 | 38.0 (85) | 3.3 | 28.0 (100 %) | 20.7 | -10386
+     16.0 | 39.2 (88) | 5.9 | -28.0 (-100 %) | 19.3 | 16668
+     16.5 | 40.4 (90) | 5.6 | 28.0 (100 %) | 21.7 | -6926
+     17.0 | 41.6 (93) | 5.5 | 28.0 (100 %) | 21.6 | -11912
+     17.5 | 42.8 (96) | 5.5 | -28.0 (-100 %) | 20.0 | 17355
+     18.0 | 43.9 (98) | 5.4 | -0.2 (-1 %) | 22.7 | 6081
+     18.5 | 45.1 (101) | 5.4 | -0.2 (-1 %) | 25.0 | 262
+     19.0 | 46.3 (104) | 5.6 | -0.2 (-1 %) | 30.6 | -934
+     19.5 | 47.3 (106) | 6.0 | -0.2 (-1 %) | 32.0 | -1927
+  END (A1 assist) LIVE: lift-off at 17.9 s, 45.0 m/s (101 mph), |rudder| at most 57.3 deg, at the 28 deg stop 57 % of the time, PAST it 12 %
+    the rudder (deg right) on the ground by speed: 0-5 m/s 12.5 (-8.9..42.2) | 5-10 m/s 17.5 (-31.2..51.1) | 10-15 m/s 9.2 (-28.0..28.0) | 15-20 m/s 24.7 (-28.0..28.0) | 20-25 m/s 21.1 (-28.0..28.0) | 25-30 m/s 15.4 (-28.0..28.0) | 30-35 m/s 13.2 (-28.0..28.0) | 35-40 m/s 11.6 (-28.0..28.0) | 40-45 m/s 7.1 (-28.0..28.0)
+    L-334 fig. 23: ~10 deg at the start, ~0 at 1.5-3 s, peaks 19-20 deg at 4.3 / 5.5 / 9.5 s, mostly 12-18 from 4 to 9 s, ~10 at lift-off (11.1 s, ~76 mph)
+  (A2 smooth) TAKE-OFF   t | V m/s (mph) | pitch deg (rest 6.3) | rudder deg right (% of 28) | heading off deg | fin yaw N m
+      0.5 | 47.7 (107) | 6.7 | -4.8 (-17 %) | -4.1 | 836
+      1.0 | 47.7 (107) | 6.7 | -5.0 (-18 %) | -7.9 | 3702
+      1.5 | 48.0 (107) | 7.0 | -3.7 (-13 %) | -7.1 | 3481
+      2.0 | 48.7 (109) | 7.2 | -0.8 (-3 %) | -2.6 | 9
+  END (A2 smooth) LIVE: lift-off at 0.0 s, 47.7 m/s (107 mph), |rudder| at most 5.7 deg, at the 28 deg stop 0 % of the time, PAST it 0 %
+    the rudder (deg right) on the ground by speed: 
+    L-334 fig. 23: ~10 deg at the start, ~0 at 1.5-3 s, peaks 19-20 deg at 4.3 / 5.5 / 9.5 s, mostly 12-18 from 4 to 9 s, ~10 at lift-off (11.1 s, ~76 mph)
+  climbed to 300 m in 34 s at 63.7 m/s
+  (B) take-off condition (gear down)   mph | L-334 deg right | rudder deg right (% of 28) | sideslip deg | bank | yaw rate deg/s rms | climb m/s | fin yaw | P-factor | torque | gyro  (N m)
+/workspace/wt-pilot-ref334-2/ci/ref334-2/ref334.js:97
+      const A = att(sim), thd = (A.th - lastA.th) / DT, phd = (A.ph - lastA.ph) / DT, lastA = A;
+                                        ^
+
+ReferenceError: Cannot access 'lastA' before initialization
+    at flyS (/workspace/wt-pilot-ref334-2/ci/ref334-2/ref334.js:97:41)
+    at Object.<anonymous> (/workspace/wt-pilot-ref334-2/ci/ref334-2/ref334.js:125:18)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
