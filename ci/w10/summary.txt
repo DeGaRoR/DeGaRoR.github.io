@@ -2,3 +2,9 @@ rudassist-1hb start 2026-12-31T07:38:39Z
 node --check tools/_rudderassist_check.js | exit 0
 BUILD | exit 0 | 4 s | tools/flight_core.js (5496.6 KB), index.html (22569.3 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8
 FLIGHTREC | exit 0 | 1 s | GATE FLIGHTREC: PASS;
+_rudderassist_check.js direct | exit 0 | 840 s | GATE RUDDERASSIST: PASS | stdout 63 lines in rudderassist_stdout.txt
+== the GATE lines, word for word
+GATE FLIGHTREC: PASS
+GATE RUDDERASSIST: PASS
+== every row holding FAIL in rudderassist_stdout.txt (the trace lines and the GATE line aside)
+UTC end 2026-12-31T07:53:25Z
