@@ -63,3 +63,8 @@ pushed (after WORLDRENDER): 2c005962ef
 TREEROOM exit 0, wall 2 s
 TREEROOM peak tree RSS 20960 kB; peak single process 20960 kB (node)
 GATE TREEROOM: PASS
+pushed (after TREEROOM): a1dd9958eb
+FRAMECOST exit 0, wall 374 s
+FRAMECOST peak tree RSS 11266852 kB; peak single process 5714444 kB (node)
+GATE FRAMECOST
+GATE FRAMECOST: PASS
