@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T07:48:21Z (UTC)
+- updated: 2026-12-31T07:54:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: swirlnew-9 (closed): finishing SIMWORKER-EDGES, then stopping; then plantcuts-4
-- last progress: 07:48Z plantcuts-4 queued (ancestor e7faf15733 yes; M5 and M6 texts found 2 times each)
-- queue: swirlnew-9 (c518c437ba; CLOSED by A0): RUNNING HERE - SIMWORKER-EDGES finishes, then it stops (rest skipped)
-plantcuts-4 (Brutus-6 pieces 1/2; 07d1b78259 on plantcuts-3 8117fb1d9a; e7faf15733 ancestor: yes; M5/M6 counts 2/2): NEXT, by itself after swirlnew-9's stop is pushed
+- running job: plantcuts-4 HERE (alone)
+- last progress: 07:54Z swirlnew-9 STOPPED at REDS' ask and PUSHED (191b17387: 7 PASS, rest not run); plantcuts-4 started
+- queue: plantcuts-4 (Brutus-6 pieces 1/2; 07d1b78259 on plantcuts-3 8117fb1d9a; e7faf15733 ancestor: yes; M5/M6 counts 2/2): RUNNING HERE since 07:53Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -247,6 +246,7 @@ plantcuts-4 (Brutus-6 pieces 1/2; 07d1b78259 on plantcuts-3 8117fb1d9a; e7faf157
 - swirlnew-7 (* A0 REDS, Engines WS-899; 0dd6041601; 04:11-05:19Z 31 Dec, alone): DONE all 11 PASS + SWIRL=new ENGCONFIG PASS; selftest 15 caught, 59/59; UISMOKE SKIPPED-BROWSER; out a9b16a75a
 - groundstore-1 on 8ea8bac674 (* A0 REDS; WITHDRAWN): STOPPED after ROCKMAP on order; COVERBLOCKS FAIL (15d, 15f), control FAIL (3) with 15b as required, 8 PASS; 5 not run; out a2d457976
 - groundstore-1 RERUN on 3de0cae44e (* A0 REDS; 05:55-06:36Z 31 Dec, alone): 11 PASS / HANGARVIEW FAIL 3a (app.js revealPlant 4th arg since 8e9411e55a vs the gate's pattern) / both COVERBLOCKS runs NO VERDICT (ReferenceError i is not defined, cover_ring.js:2669: line 2667's // comment swallows 'let i = 0') / UISMOKE SKIPPED-BROWSER; out f83fc9677 ci/groundstore-1-3de0/
+- swirlnew-9 (* A0 REDS; c518c437ba; CLOSED): STOPPED at REDS' ask after SIMWORKER-EDGES; 7 PASS (selftest 15 caught, 59/59), 5 not run; out 191b17387
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
