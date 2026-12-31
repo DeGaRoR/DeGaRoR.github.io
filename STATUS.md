@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T05:40:40Z)
+# WORKER-3 status (2026-12-31T05:46:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2907,6 +2907,15 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     NEW (-3) rise 5 s: peak pitch rate 4.3 deg/s; PEAK RUDDER 24.1 deg right (86 % of 28) at 1.6 s into the rise, 19.2 m/s, pitch rate there -2.2 deg/s
   Every run: lift-off 17.7-17.9 s at 46.4 m/s, nz max 1.08, no yield, breaks 0; I = H / Om 12.26 kg m2; gyro by hand within a few N m of the solver's. Worktree removed; run.sh restored flyDiy/ itself (no tracked change). Queue EMPTY; W3 free.
 [05:40Z] * A0 REDS: pilot-climb-1 STARTED 05:40Z ALONE. claude/pilot-climb-1-job = 236e5a455fe0cd9ee8b9f088568c289387487c7b (on 21e7c16afb; +ci/climb-1/{run.sh,climb.js}); fresh detached tree, HEAD checked; from the root: bash ci/climb-1/run.sh "$PWD/out-climb-1" as committed (again only 'usage: run.sh OUT' documented; out-climb-1, pushed at ci/pilot-climb-1/out-climb-1/). CHECK climb.js 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-climb-1.
+[05:46Z] * A0 REDS: pilot-climb-1 DONE 05:46Z, PUSHED: claude/ci-results-pilot-climb-1 6a4af1d342 (ci/pilot-climb-1/out-climb-1/{summary.txt,build.log,climb.txt (742 lines)} + run_stdout.txt, cmds.txt, run.log). run.sh exit 0, wall 359 s: CHECK climb.js 0 | BUILD 0 | PROBE 0 | DONE probe | DONE climb-1. The variant rows, word for word:
+    ##### a as ref334-4: lift-off 17.8 s; FIRST YIELD none; FIRST BREAK none
+    ##### b aileron free: lift-off 17.8 s; FIRST YIELD none; FIRST BREAK none
+    ##### c rudder free: lift-off 17.8 s; FIRST YIELD none; FIRST BREAK none
+    ##### d throttle 0.3: lift-off 17.8 s; FIRST YIELD beam 484 at 19.6 s (1.8 s after lift-off), 47.3 m/s, nz 1.48; FIRST BREAK none
+    ##### e pitch held (no pull): lift-off 17.8 s; FIRST YIELD none; FIRST BREAK none
+    ##### f THE CARD AS IT IS (2488 kg), THE GAME'S AUTOPILOT from HOME: lift-off 304.8 s; FIRST YIELD beam 484 at 303.9 s (ROLL, before lift-off), 36.7 m/s, nz 1.07; FIRST BREAK none; status: [object Object]
+        phases: 0 TAXI, 287 STOP, 287 HOLD, 289 ROLL, 304 LIFTOFF, 308 CLIMB, 320 CROSSWIND, 356 DOWNWIND
+  Plain reads (data only): no variant BROKE anything; d (throttle 0.3) and f (the card as it is, the game's autopilot) YIELD beam 484. The probe printed 'status: [object Object]' in row f (its own print of an object, not my cut). Worktree removed; run.sh restored flyDiy/ itself. Queue EMPTY; W3 free.
 
 ## Running now
 none
