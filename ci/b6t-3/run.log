@@ -1,2 +1,4 @@
 10:14:29 fresh detached worktree /workspace/wt-b6t-3 HEAD 0638c566c5845d4b862716392ceecba3e4866325, parent 05d1a4a4db45c3c3551f7eddd5128e26fe92124b
 10:28:02 HALFWAY (lines 1-5 done)
+10:28:05 run.sh exit 0, wall 813 s; git status (tracked, built aside): 
+10:28:11 worktree removed
