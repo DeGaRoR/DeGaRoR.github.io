@@ -1,1 +1,2 @@
 no     cessnaMetal (1).json | completed | quality pass air 262.2 s | pitch 1.7 pass, bank 5.8 pass, speed 1.36 pass, att 24 / 16 / -4 pass, vs 0.27 pass | roll: rudder max 0.22, heading max 3.5 deg | - | wall 51 s
+no     flydiy-build (3).json | forced-landing | quality warn air 185.7 s | pitch - -, bank - -, speed 1.27 pass, att 27 / 11 / -3 pass, vs - - | roll: rudder max 0.01, heading max 0.1 deg | - | wall 37 s
