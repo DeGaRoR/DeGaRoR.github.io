@@ -139,3 +139,9 @@ STRIPWORKER PASS   661.2 s
    timing: 1. asked 27 (asked), stood from the worker 27, built on the page 0, missed 0; the worker 34104 ms; strips of the island 27
    timing: 7. the end state: 27 strip meshes, 0 merged, 5 on their refined vertices; 27 landings, 947 ms in all, the longest 135.1 ms (w20) on this machine
 == INSTANT start 03:49:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+   INSTANT exit 0 04:09:47; peak RSS of all node processes 10670 MB, of the biggest one 10631 MB (10886160 /opt/node22/bin/node _instant_check.js); OOM kills during 0
+GATE INSTANT: PASS
+INSTANT   PASS  1198.9 s
+   timing:   wall cub: 474 s (boot 221 s; slowest rows dashBack 14 s, seatH 14 s, halfW 14 s)
+   timing:   wall metal: 725 s (boot 331 s; slowest rows dashBack 22 s, rimW 22 s, roofY 21 s)
+== NACLAG start 04:09:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG
