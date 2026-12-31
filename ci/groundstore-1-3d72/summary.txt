@@ -103,3 +103,17 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
       GREENGRASS count |   ok   5b snow (SURFACE 9): bare whatever the colour  (182650 tufts)
       GREENGRASS count |   ok   5c the sea code (0) on green-drawn ground: none  (158970 tufts)
       GREENGRASS count |   ok   6 a bare type grows the meadow row (h 0.3); 60753 instances, mean scale 0.0032
+07:51:50 B GRASSSIDES start
+07:52:08    B GRASSSIDES exit 0, wall 18.6 s, peak RSS whole tree 1158 MB / largest process 1119 MB: GATE GRASSSIDES: PASS   GRASSSIDES PASS 17.6 s
+      GRASSSIDES count |   ok   1 the default law is 'sides' (train 44, the user: grass on the sides and the grass runway); 'today' stays a dial
+      GRASSSIDES count |   ok   1 under 'today': HOME bare on its surface and across its 40 m band, the grass strip's surface bare (G665), no cut / surf in the answer  (HOME +30 m kill 1, tw_ski surface kill 1)
+      GRASSSIDES count |   ok   2 the pave half (rocks, debris, trees) answers the same under both laws  (168 probes)
+      GRASSSIDES count |   ok   3 'sides': HOME bare on its surface and its drawn side (0 m)  (at -930 m along: surface 1, +0.0 m 1)
+      GRASSSIDES count |   ok   3 'sides': cut grass across the 40 m band and the 1.5 m mow band past it  (+30 m cut 1, +40.5 m cut 1)
+      GRASSSIDES count |   ok   3 'sides': wild past the blend  (+44.5 m cut 0)
+      GRASSSIDES count |   ok   3 'sides': the grass strip's running surface is cut grass (surf 1)  (tw_ski kill 0 surf 1)
+      GRASSSIDES count |   ok   3 'sides': the grass strip's trail - its wheel lanes nearly bare, its middle thinned, cut grass beside  (tw_ski lane 0.85, middle 0.17, 5 m out 0)
+      GRASSSIDES count |   ok   3 'sides': past the narrow drawn track (trackW 2.7 m) the trail strip grows the wild grass  (tw_ski 2.85 m off the centreline (on its 6 m surface): cut 0 surf 0)
+      GRASSSIDES count |   ok   3 'sides': a soft (gravel) strip's torn edge lets the grass in past 0.3 m (wild since GRASS TO THE EDGE, 7)  (w3 +1 m kill 0 cut 1)
+      GRASSSIDES count |   ok   3 'sides' with stripGrass 0: the grass strip's surface bare again (G665's answer)
+      GRASSSIDES count |   ok   4 the dials: an unknown law and key refused, a negative clamped to 0, a number read
