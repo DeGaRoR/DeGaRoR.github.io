@@ -2,3 +2,4 @@ job plantcuts-1 (* A0 REDS): claude/ready/plantcuts-1 = a72048e5cb13d039f841e9ca
 peak RSS from rsswall.py: the summed RSS of run_gates_long.js's whole process tree polled every 0.5 s, and the largest single process (getrusage of the waited children); wall = rsswall.py's own clock
 claude/ready/plantcuts-1 = a72048e5cb13d039f841e9ca6ebc91c9c8841607 (ls-remote: a72048e5cb13d039f841e9ca6ebc91c9c8841607)
 HEAD a72048e5cb13d039f841e9ca6ebc91c9c8841607 (fresh detached worktree); final-3 e7faf15733 an ancestor: yes
+kernel kills during the job: 0; end 2026-12-31T04:02:01Z
