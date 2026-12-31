@@ -1,0 +1,31 @@
+=== IMPHOLD ===
+ok   1 a forced EMPTY bake: hidden from its copy, still hidden on the verdict (uniform -1, diameter 0), the retry scheduled at 2 s, a tree event  [pending true, verdict retry, uniform -1, diameter 0, scheduled 2000, log tree: impostor layer 3 EMPTY (drawn 0.00 %, mean byte 0.0): hidden, retry 1 in 2 s]
+ok   1 the scheduled retry bakes the layer again  [1 rebake(s)]
+ok   2 a forced BLACK bake: hidden, the retry scheduled  [verdict retry, uniform -1, diameter 0]
+ok   2b a forced FULL bake (97 % drawn, its background opaque): hidden, the retry scheduled, logged FULL with its cover; 23.85 % and 79 % shown  [verdict retry, diameter 0, log tree: impostor layer 2 FULL (drawn 97.00 %, mean byte 96.0): hidden, retry 1 in 2 s; 23.85 % shown, 79 % shown]
+ok   3 four failed retries (2 / 4 / 8 / 16 s), then the layer STAYS hidden and nothing more is scheduled - never black cards  [retry,retry,retry,retry,hidden; {"held":1,"retries":4,"gaveUp":1}]
+ok   3 the retries' delays are BAKE-RETRY's 2 / 4 / 8 / 16 s  [2000/4000/8000/16000]
+ok   4 good after a retry: shown (the uniform back to its layer, the diameter restored), logged  [verdict shown, uniform 7, diameter 14]
+ok   4 a good first bake: shown, no retry, no log  [verdict shown]
+ok   5 no read-back (or a failed one): shown as before  [verdict unknown]
+ok   6 retry off (FLYDIY_BAKE_RETRY = false): no retry, the layer STAYS hidden  [verdict hidden]
+ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held  [{"snag":"shown shown","lampi":"shown shown","dead":"shown shown","live":"retry held","none":"retry held","snagEmpty":"retry held","snagBlack":"retry held","deadEmpty":"retry held"}]
+ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
+ok   9 the pool reads what three's own readRenderTargetPixelsAsync reads: the same floats in the same order, the same GL calls bar the buffer's making and deleting, polls every 4 ms, three's current target bound back  [floats true, calls true, polls 4,4 / 4,4, bound fb7>cur]
+ok   9 the finder: the probe renamed (vm -> Zq_9) is found by its shape and 9a passes on it; the probe without its clientWaitSync, or a read that awaits no probe, is red  [renamed Zq_9 9a true | missing the read awaits vm, which is no fence probe (0 shaped as one: ) | no probe awaited the read awaits Nope_1, which is no fence probe (1 shaped as one: vm)]
+ok   9 four mutants of three's read / probe (poll 8 ms; no bind back; TIMEOUT_EXPIRED taken as done; read at offset 4) each turn 9a RED  [poll 4 -> 8 ms: red; no bind back to the current target: red; TIMEOUT_EXPIRED taken as done: red; getBufferSubData at offset 4: red]
+ok   9 the d33a three (fixture): the finder recovers G,y,P,rf,mt,st,mm and 9a passes on it  [G,y,P,rf,mt,st,mm | 9a true floats true, calls true, polls 4,4 / 4,4, bound fb7>cur]
+ok   9 ten checks one after another make ONE buffer (nine reused); a batch of six in flight keeps four (two deleted), the next batch reuses them; rbStats { pool, made, reused, kept }  [{"pool":"on","made":1,"reused":9,"kept":1} {"pool":"on","made":6,"reused":10,"kept":4} {"pool":"on","made":8,"reused":14,"kept":4}]
+ok   9 ?rbpool=0 calls three's readRenderTargetPixelsAsync(rt, 0, 0, w, h, px) and nothing of its own; so do no fenceSync, a lost context, an UnsignedByte target, a read out of bounds  [off true, fallbacks true,true,true,true]
+ok   9 another gl object starts an empty pool (the old buffer not reused); webglcontextlost empties it, and the read in flight across the loss deletes its buffer  [1 {"pool":"on","made":2,"reused":0,"kept":1} at loss 0 {"pool":"on","made":3,"reused":0,"kept":0} {"pool":"on","made":4,"reused":0,"kept":1}]
+ok   9 WAIT_FAILED: the fence and the buffer deleted, rejected as three rejects, nothing kept  [rejected, deleteSync,deleteBuffer]
+ok   9 wired in render_world.js (6 source rows)  [6 of 6]
+GATE IMPHOLD: PASS
+
+──────── summary ────────
+IMPHOLD   PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
+IMPHOLD exit 0, wall 2 s
+IMPHOLD peak tree RSS 22404 kB; peak single process 22404 kB (node)
