@@ -1,1 +1,1 @@
-5696 5696 5696 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+5801028 5761124 5761124 /opt/node22/bin/node _coverboot_check.js

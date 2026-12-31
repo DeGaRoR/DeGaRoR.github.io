@@ -93,3 +93,7 @@ GATE COVERGROW: PASS
 COVERGROW PASS   203.2 s
    timing:   ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (9826 popped, 6 frames with over 50)
 == COVERBOOT start 05:43:27: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   COVERBOOT exit 0 05:47:47; peak RSS of all node processes 5665 MB, of the biggest one 5626 MB (5761124 /opt/node22/bin/node _coverboot_check.js); OOM kills during 0
+GATE COVERBOOT: PASS
+COVERBOOT PASS   258.3 s
+== GREENGRASS start 05:47:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GREENGRASS
