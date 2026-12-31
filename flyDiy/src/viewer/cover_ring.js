@@ -429,6 +429,10 @@ var COVER_RING = (() => {
     lakeshore:     { h: 0.85, sigma: 0.30, dens: 1.8, tint: [0.85, 1.25, 0.75], minAlb: 0.10 },
   };
   const FIELD_MEADOW = FIELD_TYPES.grassland;
+  // WS-912 (A0 31 Dec, the take-off's open ground at home: muskeg 73 % and young conifer 16 % of it, whose biome card rows plant the field's
+  // grass at dens 0.2 - 4 tufts a m2 on Gamer against the meadow's 20; the user "almost don't see any grass" there): ?muskegdens= puts
+  // those two rows' dens at the value given, for the pictures and the price (0.2 = today, the cards' own). The card is the user's: no default moves
+  const MUSKEG_DENS = (() => { try { const m = /[?&]muskegdens=([0-9.]+)/.exec(location.search); return m && isFinite(+m[1]) ? Math.max(0.02, Math.min(2, +m[1])) : null; } catch (e) { return null; } })();
   // GRASS ON GREEN (LOOK-1 15 Nov; the user: "everything green should get some grass ... Flight simulator would spawn grass on
   // anything colored greenish. Green ground without grass looks bad"): the ground AS DRAWN decides too, not only its type's row.
   // greenOf(linear rgb) -> 0..1: how green the drawn ground reads - its green over its red past `lo` across `span`, its blue
@@ -1427,7 +1431,7 @@ var COVER_RING = (() => {
           // row is the densest any type plants - a factor ABOVE 1 comes down to 1 (lakeshore 1.8, borders and subalpine 1.1), those below
           // stay (the forest floor 0.35, village 0.6, scree 0.2: lifting them would plant the woods three times over); the length's cap
           // below. typeCap 0 (?typecap=0) = before
-          const dT = pick('dens', 1) * cov;
+          const dT = (MUSKEG_DENS !== null && (mix === 'muskeg' || mix === 'conifer_young') ? MUSKEG_DENS : pick('dens', 1)) * cov;   // (WS-912's switch)
           T = { h: pick('h', 0.3), sigma: pick('sigma', 0.35), dens: S.typeCap && dT > 1 ? 1 : dT, clumpM: pick('clumpM', S.clumpM), clumpAmp: pick('clumpAmp', S.clumpAmp),
                 fieldPatch: pick('fieldPatch', 0), fieldShare: pick('fieldShare', 1), tint: pick('tint', null), minAlb: pick('minAlb', 0) }; }   // MOUNTAIN-VEG: the type's grass patches (the subalpine), its colour lift and floor (the lakeshore)
         types.set(mix, T); return T; };
