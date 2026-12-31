@@ -1,3 +1,16 @@
 gs-rows13 (WORKER-5) - A/B: BASE e7faf15733 / BR 3d72cb4324, interleaved; the whole check per run (--rows stops after row 8, see meta.txt)
 08:49:58 BASE tree: HEAD e7faf15733003d270e918d59c9cc1a7e53a397a7; build exit 0
 08:50:19 BR tree: HEAD 3d72cb4324d295099fe76f3d72615a9efddde9c6; build exit 0
+09:06:41 run 1 BASE (e7faf15733) start 08:50:23, whole check (no flag): exit 1, wall 977.8 s; GATE COVERBLOCKS: FAIL (1)
+      run 1 BASE |   ok   13 cover: standing, the corridor was planted (and only with it on)  (6 cells planted ahead, 6 held; 202 live against 196)
+      run 1 BASE |   ok   13 cover: after the roll and the settle, without it, what is drawn is what a fresh planting shows  (shown 19332, missing 0.00, extra 0)
+      run 1 BASE |   ok   13 cover: after the roll and the settle, with it, what is drawn is what a fresh planting shows  (shown 19332, missing 0.00, extra 0)
+      run 1 BASE |   ok   13 cover: the whole cells the same with and without, on the squares both hold  (217 squares, 0 differ)
+      run 1 BASE |   ok   13 cover: the roll at 20 m/s keeps no more cells waiting in reach with it  (cells waiting summed over the roll's pictures: without 93, with 72)
+      run 1 BASE |   ok   13 grass: standing, the corridor was planted (and only with it on)  (182 cells planted ahead, 182 held; 562 live against 380)
+      run 1 BASE |   ok   13 grass: after the roll and the settle, without it, what is drawn is what a fresh planting shows  (shown 30346, missing 0.00, extra 0)
+      run 1 BASE |   ok   13 grass: after the roll and the settle, with it, what is drawn is what a fresh planting shows  (shown 30346, missing 0.00, extra 0)
+      run 1 BASE |   ok   13 grass: the whole cells the same with and without, on the squares both hold  (12 squares, 0 differ)
+      run 1 BASE |   ok   13 grass: the roll at 20 m/s keeps no more cells waiting in reach with it  (cells waiting summed over the roll's pictures: without 104, with 13)
+      run 1 BASE |   FAIL 13b cover: after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor  (past the reach (9.7 cells): along the old nose 0 before the turn, 0 after; along the new 102; planted ahead 142)
+      run 1 BASE |   ok   13b grass: after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor  (past the reach (12.9 cells): along the old nose 12 before the turn, 0 after; along the new 248; planted ahead 349)
