@@ -48,3 +48,15 @@ GATE COVERGROW: PASS
 COVERGROW PASS   191.5 s
    timing:   ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (9826 popped, 6 frames with over 50)
 == GREENGRASS start 08:07:11: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GREENGRASS
+   GREENGRASS exit 0 08:07:54; peak RSS of all node processes 697 MB, of the biggest one 658 MB (674716 /opt/node22/bin/node _greengrass_check.js); OOM kills during 0
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GREENGRASS PASS    42.1 s
+   timing:   ok   7b feather 1: it runs into the next node and no further, the meadow itself unchanged  (524 tufts over 30.5-34 m, 0 past 36 m, meadow 30813 -> 30813)
+   timing:   ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (76078 tufts, green / red 0.83)
+   15e row(s) of COVER, word for word:
+       FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7651 (x0.31, 74.2 % where today's stood), its neighbours within 1 m x1.05; fireweed 94 -> 23 (x0.24))
+== M5: in src/viewer/cover_ring.js, every 'if (kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk)' -> 'if (false && hsh(ci * 43 + seed, cj * 47 - seed) >= kk)' (working tree only, nothing committed)
+   M5 replacements: 2 (2 expected); git diff --stat:  1 file changed, 2 insertions(+), 2 deletions(-)
+   BUILD (M5) | exit 0 | 3 s
+== COVER_M5 start 08:07:57: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER

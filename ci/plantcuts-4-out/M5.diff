@@ -1,0 +1,22 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index f2c86b6e26..b282229ce7 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -146,7 +146,7 @@ var COVER_RING = (() => {
+     let best = 0, near = 0;
+     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+       const ci = cx0 + i, cj = cz0 + j;
+-      if (kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk) continue;   // (WS-908: the bed's own draw)
++      if (false && hsh(ci * 43 + seed, cj * 47 - seed) >= kk) continue;   // (WS-908: the bed's own draw)
+       const bx = (ci + 0.15 + 0.7 * hsh(ci * 3 + seed, cj * 5 - seed)) * sp;
+       const bz = (cj + 0.15 + 0.7 * hsh(ci * 7 - seed, cj * 11 + seed)) * sp;
+       const sc = 0.7 + 0.6 * hsh(ci * 13 + seed * 3, cj * 17 + 1);
+@@ -182,7 +182,7 @@ var COVER_RING = (() => {
+     const ni = Math.floor((x0 + C) / sp) + 2 - i0, nj = Math.floor((z0 + C) / sp) + 2 - j0, beds = new Array(ni * nj);
+     for (let j = 0; j < nj; j++) for (let i = 0; i < ni; i++) {
+       const ci = i0 + i, cj = j0 + j;
+-      if (kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk) { beds[j * ni + i] = null; continue; }   // (WS-908, as bedKeep)
++      if (false && hsh(ci * 43 + seed, cj * 47 - seed) >= kk) { beds[j * ni + i] = null; continue; }   // (WS-908, as bedKeep)
+       const bx = (ci + 0.15 + 0.7 * hsh(ci * 3 + seed, cj * 5 - seed)) * sp;
+       const bz = (cj + 0.15 + 0.7 * hsh(ci * 7 - seed, cj * 11 + seed)) * sp;
+       const sc = 0.7 + 0.6 * hsh(ci * 13 + seed * 3, cj * 17 + 1);
