@@ -2319,6 +2319,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // scene input of a lit program's key. A host that matches this label hands PAVEMENT.warmMesh(THREE) to its compiler
   // here, ~40 s before the first strip's draw would key it. This step does nothing itself.
   yield 'pavement program';
+  // GEN-COMP (gen_comp.js, ?gencomp=1): a compressed colour grid back from the worker before the build has ended waits here - the
+  // ground's materials are still being made from the raw texture's handles - and takes its place as the build returns (genFlush)
+  let genBuilt = false; const genQueue = [];
+  const genFlush = () => { genBuilt = true; while (genQueue.length) { try { genQueue.shift()(); } catch (e) { console.warn('gen_comp swap:', e && e.message); } } };
   yield 'terrain';
   { // terrain (24 km domain, W6): two-ring mesh — 17.6 m polys over the
     // home ±4500 so river carves resolve, coarse ~100 m strips out to
@@ -2659,14 +2663,57 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // way) and keeps the DERIVATION instead - on webglcontextrestored each texture's bytes are made again from the
     // grids (which the core and the CPU readers keep) before three's next upload of it.
     const gpuTex = [];
-    const gpuOnly = (t, derive) => { t.onUpdate = () => { t.image.data = null; }; gpuTex.push([t, derive]); return t; };
+    const gpuOnly = (t, derive, comp) => { t.onUpdate = () => { const d = t.image.data; t.image.data = null; if (comp && d) comp(t, d); }; gpuTex.push([t, derive]); return t; };
+    // GEN-COMP (A0 31 Dec, the user: "compress the textures that we generate"; gen_comp.js, ?gencomp=1, OFF by default): a colour
+    // grid's bytes, free once uploaded, go to the worker instead of the bin (transferred: no copy). Its BC7 blocks come back as a
+    // message - between two pictures - and, once the build has returned (genFlush), the compressed texture is uploaded and takes the
+    // raw one's place wherever this file holds it: the ground's uniforms (gU, every ground program's), the materials' map (the scene,
+    // the ground family, the mirror's twins), the albedo's own handles. The raw one is freed only if nothing still holds it. Same
+    // filtering (no mips: the raw ones have none), the same sRGB decode in the hardware: no program changes. A lost context first
+    // puts the raw ones back (their derivation re-uploads them), then the compressed ones go.
+    const genSwaps = [];
+    const genMats = cb => { const seen = new Set(), one = m => { if (m && !seen.has(m)) { seen.add(m); cb(m); } };
+      scene.traverse(o => { const m = o.material; if (Array.isArray(m)) m.forEach(one); else one(m); });
+      if (typeof GROUND_FAMILY !== 'undefined') for (const m of GROUND_FAMILY) { one(m); } };
+    const genReplace = (from, to) => { let n = 0;
+      if (typeof gU !== 'undefined') for (const k in gU) if (gU[k] && gU[k].value === from) { gU[k].value = to; n++; }
+      genMats(m => { if (m.map === from) { m.map = to; n++; } if (m.uniforms) for (const k in m.uniforms) if (m.uniforms[k] && m.uniforms[k].value === from) { m.uniforms[k].value = to; n++; } });
+      if (islandTex === from) { islandTex = to; n++; } if (islandTexReal === from) { islandTexReal = to; n++; } if (outerTexShared === from) { outerTexShared = to; n++; }
+      return n; };
+    const genHeld = t => { let n = 0; if (typeof gU !== 'undefined') for (const k in gU) if (gU[k] && gU[k].value === t) n++;
+      genMats(m => { if (m.map === t) n++; if (m.uniforms) for (const k in m.uniforms) if (m.uniforms[k] && m.uniforms[k].value === t) n++; }); return n; };
+    const genComp = (name, ready) => (t, d) => {
+      const w = t.image.width, h = t.image.height;
+      if (t.userData.genSent || w * h < 4096 || (ready && !ready()) || typeof GEN_COMP === 'undefined' || !GEN_COMP.on(renderer)) return;
+      t.userData.genSent = true;
+      GEN_COMP.encode(name, d, w, h).then(r => {
+        const swap = () => {
+          if (t.userData.genDead) return;   // (a lost context or a new world meanwhile: the raw one stays)
+          const c = new THREE.CompressedTexture([{ data: r.data, width: w, height: h }], w, h, THREE.RGBA_BPTC_Format, THREE.UnsignedByteType);
+          c.colorSpace = t.colorSpace; c.magFilter = t.magFilter; c.minFilter = t.minFilter; c.wrapS = t.wrapS; c.wrapT = t.wrapT;
+          c.generateMipmaps = false; c.flipY = false; c.anisotropy = t.anisotropy; c.name = name + ':bc7'; c.needsUpdate = true;
+          c.onUpdate = () => { c.mipmaps = []; };   // (the card's now: a lost context swaps the raw one back, below)
+          const t0 = performance.now();
+          try { renderer.initTexture(c); } catch (e) { console.warn('gen_comp upload:', e && e.message); return; }
+          const upMs = performance.now() - t0, held = genReplace(t, c), left = genHeld(t);
+          if (!left) t.dispose();
+          genSwaps.push({ t, c });
+          GEN_COMP.stats.swaps.push({ name, w, h, rawMB: +(w * h * 4 / 1048576).toFixed(1), bc7MB: +(r.data.length / 1048576).toFixed(1), workerMs: r.ms,
+            swapMs: +(performance.now() - t0).toFixed(1), uploadMs: +upMs.toFixed(1), held, left, freed: !left, q: r.q });
+        };
+        if (genBuilt) swap(); else genQueue.push(swap);
+      }, e => { console.warn('gen_comp ' + name + ':', e && e.message); });
+    };
     // G1230 (MEM-BUDGET): UPLOADED AS THE STEP ENDS, NOT AT FIRST LIGHT. The four island textures (~162 MiB of derived
     // bytes) were the GPU's only at the loading's 'upload' step - held through the whole load, the town's and the forest's
     // peak included. initTexture now: onUpdate drops the bytes there and then (the derivation stays for a lost context)
     const gpuUploadNow = (one) => { if (!renderer || typeof renderer.initTexture !== 'function') return 0; let n = 0;   // (one: that texture alone - the island ground's step in parts)
       for (const [t] of gpuTex) if ((!one || t === one) && t.image && t.image.data && t.version > 0) { try { renderer.initTexture(t); n++; } catch (e) { console.warn('island texture upload:', e && e.message); } }
       return n; };
-    const gpuRestore = () => { let n = 0; for (const [t, derive] of gpuTex) if (!t.image.data) { t.image.data = derive(); t.needsUpdate = true; n++; } return n; };
+    const gpuRestore = () => { let n = 0;
+      for (const [t] of gpuTex) t.userData.genDead = true;   // (GEN-COMP: a job still in the worker swaps nothing now)
+      while (genSwaps.length) { const s = genSwaps.pop(); genReplace(s.c, s.t); s.c.dispose(); }   // (GEN-COMP: the raw ones back first)
+      for (const [t, derive] of gpuTex) if (!t.image.data) { t.image.data = derive(); t.needsUpdate = true; n++; } return n; };
     { const cv = renderer && renderer.domElement;
       if (cv && cv.addEventListener) {
         if (cv.__islandTexRestore) cv.removeEventListener('webglcontextrestored', cv.__islandTexRestore);   // a rebuilt world's list replaces the old one
@@ -2692,7 +2739,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // (G1230: read at the call, not captured - a budget that drops the colour grids once drawn (app.js) leaves this a
       // flat mid grey on a lost context instead of holding 35 MB for it)
       const albedoRGBA = () => rgbTexels(ISLA.albedo);
-      const albedoTex = (w, h, derive) => { const t = gpuOnly(new THREE.DataTexture(derive(), w, h, THREE.RGBAFormat, THREE.UnsignedByteType), derive);
+      const albedoTex = (w, h, derive) => { const t = gpuOnly(new THREE.DataTexture(derive(), w, h, THREE.RGBAFormat, THREE.UnsignedByteType), derive, genComp('albedo'));
         t.colorSpace = THREE.SRGBColorSpace; t.magFilter = t.minFilter = THREE.LinearFilter;
         t.generateMipmaps = false; t.anisotropy = MAX_ANISO; t.flipY = false; t.needsUpdate = true; return t; };
       // PERF-MEM (19 Dec 2026; MEM_TRIAL, by the preset): THE BAKED ALBEDO IS NOT SENT WHERE THE GROUND'S HOOK PAINTS OVER IT.
@@ -2834,7 +2881,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (a) for (let k = 0, j = 3; k < a.length; k++, j += 4) o[j] = a[k];
         else if (rockLate) for (let j = 3; j < o.length; j += 4) o[j] = 0;   // (the bake in flight: 'no field' - the macro texture near the eye meanwhile)
         return o; };
-      const tintTex = gpuOnly(new THREE.DataTexture(tintRGBA(), W2, H2, THREE.RGBAFormat, THREE.UnsignedByteType), tintRGBA);
+      const tintTex = gpuOnly(new THREE.DataTexture(tintRGBA(), W2, H2, THREE.RGBAFormat, THREE.UnsignedByteType), tintRGBA, genComp('tint', () => !rockLate));   // (GEN-COMP: once the rock bias is in its alpha)
       tintTex.colorSpace = THREE.SRGBColorSpace; tintTex.magFilter = tintTex.minFilter = THREE.LinearFilter;
       tintTex.generateMipmaps = false; tintTex.flipY = false; tintTex.anisotropy = MAX_ANISO; tintTex.needsUpdate = true;
       if (rockLate) rockBiasJob.onDone = () => {   // the bias lands: written into the tint (its bytes, or re-derived if the upload dropped them)

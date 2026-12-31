@@ -402,6 +402,7 @@ const MANIFEST = {
     // (src/viewer/house_worker.js) imports it RAW by its URL, so it stays a file the page can fetch
     ['src/viewer', 'premises_build.js'],
     ['src/viewer', 'bc7_enc.js'],   // HOUSE-BC7: the compressor house_tarr.js pastes into its pack worker
+    ['src/viewer', 'gen_comp.js'],  // GEN-COMP (?gencomp=1): the pictures the game makes itself (the island's colour grids) compressed behind, in a worker
     // THE TOWN ON TEXTURE ARRAYS (G574): the stack, the slot table and the town materials the near bake draws with
     ['src/viewer', 'house_tarr.js'],
     // THE NEAR RING (G3416, CITY-B): the list the town's per-frame walks visit (render_premises, scenery_life, townkit.js)
