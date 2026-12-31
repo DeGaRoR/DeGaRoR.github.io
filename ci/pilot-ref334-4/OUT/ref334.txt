@@ -148,3 +148,8 @@ beam 488 {"a":112,"b":1,"k":4240234.022059316,"c":402.26391965532275,"gear":fals
     the rudder (deg right) on the ground by speed: 0-5 m/s 4.5 (3.8..4.8) | 5-10 m/s 4.4 (4.0..4.8) | 10-15 m/s 3.5 (3.2..4.0) | 15-20 m/s 20.5 (3.2..26.5) | 20-25 m/s 13.3 (7.6..22.6) | 25-30 m/s 10.1 (7.5..13.9) | 30-35 m/s 13.8 (11.0..15.2) | 35-40 m/s 8.1 (6.8..10.9) | 40-45 m/s 8.0 (7.1..8.3)
     damage after the take-off: {"yields":0,"breaks":0,"work":0,"broken":[],"firstBreak":null,"firstYield":null,"crashed":false,"reason":null,"at":null,"dented":false,"propStrike":false,"propAt":null,"rest":null,"restFrom":null,"fall":false,"sinking":false,"sunk":null,"wreckAt":null,"deep":null,"deepCg":null,"deepAt":null,"gPeak":
     L-334 fig. 23: ~10 deg at the start, ~0 at 1.5-3 s, peaks 19-20 deg at 4.3 / 5.5 / 9.5 s, mostly 12-18 from 4 to 9 s, ~10 at lift-off (11.1 s, ~76 mph)
+  after the climb: yields 10209, breaks 6, first yield beam 484 (fus) at 23.3 s, FIRST BREAK beam 488 (fus, kink) at 23.7 s
+  climbed to 300 m in 34 s at 63.9 m/s
+  (B) take-off condition (gear down)   mph | L-334 deg right | rudder deg right (% of 28) | sideslip deg | bank | yaw rate deg/s rms | climb m/s | fin yaw | P-factor | torque | gyro  (N m)
+    (the 300 m state could not be restored: the aeroplane is not whole - {"yields":10209,"breaks":6,"work":1987.7600796528175,"broken":[488,483,484,487,485,482],"firstBreak":{"beam":488,"cls":"fus","t":23.696274509783436,"seam":null,"grp":-1,"how":"kink"},"firstYield":{"be)
+DONE probe

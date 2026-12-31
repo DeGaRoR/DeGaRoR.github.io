@@ -1,1 +1,1 @@
-RUNNING 05:34Z: 0 cards flown; free disk 9 GB; BUILD | exit 0
+DONE: run.sh exit 0, DONE ref334-4
