@@ -4,3 +4,24 @@ BUILD | exit 0 | 3 s | tools/flight_core.js (5482.8 KB), index.html (22556.6 KB)
 the 3 h copy | made; diff lines 2
 COVERBLOCKS | exit 0 | wall 572.2 s | peak RSS 4138324 kB | GATE COVERBLOCKS: PASS;
 COVERGROW | exit 0 | wall 199.9 s | peak RSS 1132304 kB | GATE COVERGROW: PASS;
+
+== COVERBLOCKS' row-10 lines, word for word (every line numbered 10 / 10a..)
+10. BED-TABLE: the flowers from the cell's table are bedKeep's, to the byte
+
+== every line naming cvC or a cover ms figure, word for word (COVERBLOCKS, then COVERGROW)
+-- COVERBLOCKS
+-- COVERGROW
+
+== every GATE line, word for word
+-- COVERBLOCKS
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+-- COVERGROW
+GATE COVERGROW
+GATE COVERGROW: PASS
+
+== every FAIL row, word for word (any line holding FAIL; the GATE lines, run_gates' table and BATTERY aside)
+-- COVERBLOCKS
+-- COVERGROW
+
+UTC end 2026-12-31T12:24:07Z
