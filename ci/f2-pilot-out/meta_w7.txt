@@ -1,0 +1,1 @@
+job f2-pilot (* A0 REDS); ref 7024da201706ccf8cb104858b112b7c5f8ce8020 (claude/ready/brutus6-final-2 7024da2017); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash /tmp/claude-0/s/037449165271/scratchpad/f2pjob/job.sh "$PWD/out-f2p" (read first, node only); one lane; WORKER-7 start 2026-12-31T19:12:19Z
