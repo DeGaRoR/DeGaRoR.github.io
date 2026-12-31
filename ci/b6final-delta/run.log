@@ -50,3 +50,8 @@ pushed (after COVERGROW): 9f230a09bc
 COVERBOOT exit 0, wall 285 s
 COVERBOOT peak tree RSS 5918092 kB; peak single process 5878660 kB (node)
 GATE COVERBOOT: PASS
+pushed (after COVERBOOT): 0a047b1ac7
+GREENGRASS exit 0, wall 67 s
+GREENGRASS peak tree RSS 768468 kB; peak single process 728704 kB (node)
+GATE GREENGRASS
+GATE GREENGRASS: PASS
