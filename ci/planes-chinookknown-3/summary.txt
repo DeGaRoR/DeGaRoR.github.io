@@ -8,3 +8,6 @@ JSON ok wingflex_baseline.json
 BUILD exit 0
 == A2_long start 06:36:08: sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js && grep -q 10800_000 tools/run_gates_long.js && echo "run_gates_long.js made"
    A2_long exit 0, wall 0 s
+== A3_COMMITHYGIENE start 06:36:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   A3_COMMITHYGIENE exit 0, wall 7 s
+GATE COMMITHYGIENE: PASS
