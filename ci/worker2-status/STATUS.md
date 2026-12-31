@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-31 17:46Z
+# WORKER-2 status, 2026-12-31 18:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -47,6 +47,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **yawgrow-2**, started 22:21Z: yawgrow-2 HEAD 3cc266cbaaf94e7bfbeb4003ee13cef8da1ee8a3 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; ##### SUMMARY; DONE probe; DONE yawgrow-2
 - **spitnose-1**, started 22:24Z: spitnose-1 HEAD 52b5b125825809d8ce0714ded548d394a7a826c8 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; card: engine Rolls-Royce Merlin 66 1283 kW (1721 hp); prop Tstatic 14588 N; ##### (1) BY HAND (on the brakes, full power 2 s); ##### (2) FLOWN; DONE probe; DONE spitn
 - **spitnose-2**, started 22:28Z: spitnose-2 HEAD 265fab396383796991d9cdf550a210a7e0a2ad49 node v22.23.5 nproc 4; CHECK probe | exit 0; BUILD | exit 0; PROBE | exit 0; card: engine Rolls-Royce Merlin 66 1283 kW (1721 hp); prop Tstatic 14588 N; ##### (1) BY HAND (on the brakes, full power 2 s); ##### (2) FLOWN; DONE probe; DONE spitn
+- **bis-f**, started 17:47Z: RUN posetol: node tools/_posetol_check.js | exit 0 | wall 866 s | GATE POSETOL: PASS; RUN dmgupload: node tools/_dmg_upload_check.js --shard=0/3 | exit 0 | wall 1468 s | GATE DMGUPLOAD: PASS
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1482,6 +1483,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:36 b6s-2 pass 1 done to line 7 (CABINFIRST, RESTCAREFUL, CESSNAVREF, FLOATCG, CABINFAR: PASS); pass 2 from line 8 (SKIP-AMPHIB) whole
 - 15:00 DONE b6s-2 (9185378d8): REDS C30F W 2 DONE 15:00:19: PASS 13 / FAIL 1 / NO VERDICT 0; DERIVED 106/113/6 PASS; FAIL: LINEUP (1) = 'jolene HOME cub ... (G772)' as before, copied into w2_note. 2 passes (pass 1's stop cut line 8 SKIP-AMPHIB, rerun whole in pass 2: PASS). Pushed claude/ci-results-b6s-2. W2 IDLE
 - 17:46 A0 URGENT: bis-f (TREE f = master 6758e30af5 + claude/ready/ws866p2-1 63ff6f914a; 2 diagnostic edits; POSETOL, then DMGUPLOAD shard 0, alone) STARTED
+- 18:28 DONE bis-f: TREE f = master 6758e30af5 + ws866p2-1 63ff6f914a (clean merge; src: house_tarr.js only): POSETOL PASS (exit 0, 866 s), DMGUPLOAD --shard=0/3 PASS (exit 0, 1468 s); no FAIL rows; DIAG f144-146 game = ref. Pushed claude/ci-results-bis-f. W2 IDLE
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
