@@ -33,3 +33,6 @@ GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for i
 GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
 GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar
 GATE WINGFLEX: PASS
+== M1_build start 06:46:18: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e
+   M1_build exit 0, wall 3 s
+BUILD exit 0
