@@ -4316,14 +4316,18 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       return top;
     },
     materialWeight: (m, lx, lz) => matWeight(m, lx, lz),
+    // REG-GRID's road half (* Engines · heat, 29 Dec 2026; the w8 profile: roadDist ~0.7 ms a step at the Hiking Strip - a wheel
+    // far from a long road whose box holds it walked up to SEG_RINGS rings of cells for an exact distance nobody uses): the
+    // question is only "within w / 2?", so roadDistNear (G3081: within lim it is roadDist to the bit, past lim roadDist is too)
+    // answers it from the cells within w / 2 - the same boolean by construction. surfaceAtScan keeps roadDist (GATE PREMRASTER)
     surfaceAt(x, z) {
       const L = F.toLocal(x, z);
       const G = gsCells.get(gsKey(Math.floor(L[0] / GS_C), Math.floor(L[1] / GS_C)));   // (G614: the cell's own lists, the same order)
       if (!G) return -1;
       for (let n = G.S.length - 1; n >= 0; n--) { const s = surf[G.S[n]]; if (!inBB(s.bbox, L[0], L[1]) || !inPoly(s.poly, L[0], L[1])) continue;
-        if (s.z <= 0) for (let k = 0; k < G.R.length; k++) { const i = G.R[k]; if (feltOver(roadObjs[i]) && inBB(roadBB[i], L[0], L[1]) && roadDist(roadObjs[i], L[0], L[1]) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
+        if (s.z <= 0) for (let k = 0; k < G.R.length; k++) { const i = G.R[k]; if (feltOver(roadObjs[i]) && inBB(roadBB[i], L[0], L[1]) && roadDistNear(roadObjs[i], L[0], L[1], roadObjs[i].w / 2) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
         return s.surface; }
-      for (let n = 0; n < G.R.length; n++) { const i = G.R[n]; if (inBB(roadBB[i], L[0], L[1]) && roadDist(roadObjs[i], L[0], L[1]) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
+      for (let n = 0; n < G.R.length; n++) { const i = G.R[n]; if (inBB(roadBB[i], L[0], L[1]) && roadDistNear(roadObjs[i], L[0], L[1], roadObjs[i].w / 2) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
       return -1;
     },
     excludeAt(x, z, what) {
@@ -4333,7 +4337,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       if (exIdxN !== excl.length) { exIdx.clear(); exIdxN = excl.length; excl.forEach(e => gsAddTo(exIdx, e.bbox, e)); }
       const list = exIdx.get(gsKey(Math.floor(L[0] / GS_C), Math.floor(L[1] / GS_C)));
       if (!list) return false;
-      for (const e of list) if (inBB(e.bbox, L[0], L[1]) && (!what || e.what.indexOf(what) >= 0) && !(what === 'trees' && treeOff(e)) && (e.bandRoad ? roadDist(e.bandRoad, L[0], L[1]) <= e.half : inPoly(e.poly, L[0], L[1]))) return true;
+      for (const e of list) if (inBB(e.bbox, L[0], L[1]) && (!what || e.what.indexOf(what) >= 0) && !(what === 'trees' && treeOff(e)) && (e.bandRoad ? roadDistNear(e.bandRoad, L[0], L[1], e.half) <= e.half : inPoly(e.poly, L[0], L[1]))) return true;   // (REG-GRID: "within e.half?" - roadDistNear, the same boolean)
       return false;
     },
     // (G614) the linear scans the indexes replaced - the reference GATE PREMRASTER holds them to

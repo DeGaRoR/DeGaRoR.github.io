@@ -1395,6 +1395,7 @@ const GATES = [
   { id: 'STEERNEW', file: '_steernew_check.js', tier: 'core', shards: 4, shardAlone: true, wall: 900 },
   // RWYSRC (WS-811, A0 28 Dec, the Plateau C172 Gamer vs Retro): the take-off way of every land aerodrome, C172 + DC-3, unmoved by the viewer's drawn trunks and streamed houses
   { id: 'RWYSRC', file: '_rwysrc_check.js', tier: 'core', wall: 600 },
+  { id: 'REGGRID', file: '_reggrid_check.js', tier: 'core' },   // REG-GRID (29 Dec, A0): the registry's grid = the full scan after the world's own paths (the editor's move, setSteps, a career's stage view, in-place + registryChanged); an in-place move WITHOUT the call is seen; the road cut = surfaceAtScan / excludeAtScan
   { id: 'GROUNDCEIL', file: '_groundceil_check.js', tier: 'core' },   // GROUND-CEIL (Perf Lead 26 Dec, the user's yes): the tight ceiling under the raster - a true bound on every strip and modifier (raster on/off), the 1 cm mutant red, never above the old, the C172 at w15 to the bit
   // G835: the premises' DATA COOK (tools/premises_cook.js) - the committed cook equals a fresh one (the fixture, the
   // generators, the page's placement code lifted from render_premises.js: a red here is a STALE cook - re-cook), the
