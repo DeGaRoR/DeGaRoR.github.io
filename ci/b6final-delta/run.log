@@ -7,3 +7,13 @@ cmp flyDiy/sw.js: IDENTICAL
 cmp flyDiy/version.json: IDENTICAL
 cmp flyDiy/tools/flight_core.js: IDENTICAL
 copy deleted
+pushed (cmp): bb78ba0381
+=== CMD exit=0 2026-12-31T13:51:22Z
+=== CMD 2026-12-31T13:51:22Z: ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed; the tested tree NOT rebuilt" | tee ../ci/b6final-delta/long_copy.txt; git -C .. status --porcelain --untracked-files=no | sed 's/^/tracked change: /' | tee -a ../ci/b6final-delta/long_copy.txt )
+3-hour copy: 1 line(s) changed; the tested tree NOT rebuilt
+tracked change:  M ci/b6final-delta/run.log
+=== CMD exit=0 2026-12-31T13:51:22Z
+=== CMD 2026-12-31T13:51:22Z: bash /tmp/claude-0/s/347597138356/scratchpad/b6f_list.sh
+COMMITHYGIENE exit 0, wall 2 s
+COMMITHYGIENE peak tree RSS 24376 kB; peak single process 24376 kB (node)
+GATE COMMITHYGIENE: PASS
