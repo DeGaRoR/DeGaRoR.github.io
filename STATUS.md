@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T05:21:04Z (UTC)
+- updated: 2026-12-31T05:52:06Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: groundstore-1 HERE (alone)
-- last progress: 05:21Z swirlnew-7 PUSHED: all 11 PASS (+ SWIRL=new ENGCONFIG), UISMOKE SKIPPED-BROWSER; groundstore-1 running
-- queue: groundstore-1 (Airfields WS-909 for Brutus-6; the FINAL SHA 8ea8bac674 (parent 8e9411e55a, on dfe025fb45, on final-3 e7faf15733: ancestors checked); not started on any earlier SHA): RUNNING HERE since 05:20Z (UISMOKE will be SKIPPED-BROWSER)
+- running job: groundstore-1 (8ea8bac674, finishing ROCKMAP then stopping); rerun on 3de0cae44e next
+- last progress: 05:52Z groundstore-1 8ea8bac674 withdrawn: stopping after ROCKMAP; rerun on 3de0cae44e queued
+- queue: groundstore-1 on 8ea8bac674 (WITHDRAWN by its owner): RUNNING HERE - its running gate ROCKMAP finishes, then it stops (PACKINPUTS on not run)
+groundstore-1 RERUN on 3de0cae44e (whole job; same branch, folder ci/groundstore-1-3de0/): NEXT, by itself
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
