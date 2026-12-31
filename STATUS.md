@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T07:08:36Z (UTC)
+- updated: 2026-12-31T07:28:00Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: swirlnew-9 HERE (alone)
-- last progress: 07:08Z swirlnew-9 started on c518c437ba (ancestor 0dd6041601: yes)
-- queue: swirlnew-9 (Engines WS-899; c518c437ba on swirlnew-7 0dd6041601 - ancestor checked: yes): RUNNING HERE since 07:07Z
+- running job: swirlnew-9 (closed): finishing SIMWORKER-EDGES, then stopping
+- last progress: 07:28Z swirlnew-9 closed at REDS' ask: stopping after SIMWORKER-EDGES
+- queue: swirlnew-9 (c518c437ba; CLOSED by A0): RUNNING HERE - SIMWORKER-EDGES finishes, then it stops (rest skipped)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
