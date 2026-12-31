@@ -1,0 +1,145 @@
+=== Stock single (GEN_DEFAULT, one disc) | swirl live | hands 1 | Vs 17.5 | taildragger   t | V | hdg deg (+ left) | yaw deg/s | lateral m
+   0.5 |   0.1 |    0.0 |    0.1 | -0.0
+   1.0 |   0.3 |    0.1 |    0.1 | -0.0
+   1.5 |   1.0 |    0.2 |    0.3 | -0.0
+   2.0 |   2.0 |    0.6 |    0.7 | 0.0
+   2.5 |   3.2 |    1.1 |    1.1 | 0.0
+   3.0 |   4.4 |    1.8 |    1.5 | 0.1
+   3.5 |   5.6 |    2.7 |    1.8 | 0.1
+   4.0 |   6.7 |    3.8 |    2.2 | 0.3
+   4.5 |   7.8 |    5.4 |    3.2 | 0.6
+   5.0 |   8.9 |    7.8 |    4.8 | 1.0
+   5.5 |   9.9 |   11.3 |    6.9 | 1.6
+   6.0 |  10.9 |   16.7 |   10.9 | 2.7
+   6.5 |  11.9 |   25.6 |   17.8 | 4.4
+   7.0 |  12.6 |   38.7 |   26.1 | 7.0
+   7.5 |  13.2 |   54.7 |   32.1 | 10.9
+   8.0 |  13.5 |   71.1 |   32.8 | 16.0
+   8.5 |  13.7 |   85.9 |   29.6 | 22.1
+   9.0 |  13.9 |   98.9 |   26.0 | 28.8
+   9.5 |  13.9 |  109.4 |   21.1 | 35.7
+  10.0 |   9.3 |  110.6 |    2.3 | 41.7
+  10.5 |   8.1 |   98.2 |  -24.7 | 45.8
+  11.0 |   3.8 |   69.8 |  -57.0 | 48.6
+  END Stock single (GEN_DEFAULT, one disc) | swirl live: lift-off at 11.4 s, 1.5 m/s, heading -15.9 deg, peak yaw rate 57.0 deg/s, lateral 49.5 m
+=== Stock single (GEN_DEFAULT, one disc) | swirl new | hands 1 | Vs 17.5 | taildragger   t | V | hdg deg (+ left) | yaw deg/s | lateral m | fin yaw N m
+   0.5 |   0.1 |    0.0 |    0.1 | -0.0 | 199
+   1.0 |   0.3 |    0.1 |    0.1 | -0.0 | 391
+   1.5 |   1.0 |    0.2 |    0.2 | -0.0 | 567
+   2.0 |   2.0 |    0.5 |    0.6 | 0.0 | 721
+   2.5 |   3.2 |    1.1 |    1.1 | 0.0 | 684
+   3.0 |   4.4 |    1.8 |    1.5 | 0.1 | 640
+   3.5 |   5.6 |    2.7 |    1.9 | 0.1 | 595
+   4.0 |   6.7 |    3.9 |    2.3 | 0.3 | 552
+   4.5 |   7.8 |    5.6 |    3.4 | 0.6 | 471
+   5.0 |   8.9 |    8.3 |    5.3 | 1.0 | 416
+   5.5 |  10.0 |   11.9 |    7.3 | 1.7 | 337
+   6.0 |  11.0 |   17.4 |   11.0 | 2.8 | 186
+   6.5 |  11.9 |   26.2 |   17.6 | 4.5 | -64
+   7.0 |  12.6 |   39.1 |   25.9 | 7.2 | -337
+   7.5 |  13.2 |   55.5 |   32.7 | 11.2 | -608
+   8.0 |  13.5 |   72.8 |   34.7 | 16.4 | -810
+   8.5 |  13.6 |   88.9 |   32.2 | 22.5 | -857
+   9.0 |  13.6 |  103.1 |   28.4 | 29.1 | -769
+   9.5 |  13.4 |  114.1 |   21.9 | 35.8 | -357
+  10.0 |   8.7 |  111.4 |   -5.4 | 41.3 | 436
+  10.5 |   7.2 |   98.0 |  -26.7 | 44.9 | 343
+  11.0 |   2.7 |   62.7 |  -70.7 | 47.2 | 53
+  END Stock single (GEN_DEFAULT, one disc) | swirl new: lift-off at 11.4 s, 1.2 m/s, heading 11.2 deg, peak yaw rate 70.7 deg/s, lateral 47.8 m
+=== Plain push-pull, counter-rotating as built (centreline fin) | swirl live | hands 1 -1 | Vs 19.6 | taildragger   t | V | hdg deg (+ left) | yaw deg/s | lateral m
+   0.5 |   0.1 |    0.0 |    0.0 | -0.0
+   1.0 |   0.6 |    0.0 |    0.0 | -0.0
+   1.5 |   1.7 |    0.0 |   -0.0 | -0.0
+   2.0 |   3.3 |   -0.1 |   -0.2 | 0.0
+   2.5 |   5.2 |   -0.5 |   -0.8 | 0.0
+   3.0 |   7.0 |   -1.3 |   -1.7 | -0.0
+   3.5 |   8.8 |   -3.1 |   -3.6 | -0.1
+   4.0 |  10.5 |   -8.0 |   -9.7 | -0.4
+   4.5 |  12.1 |  -16.3 |  -16.7 | -1.3
+   5.0 |  13.7 |  -27.3 |  -22.0 | -3.1
+   5.5 |  15.1 |  -39.9 |  -25.2 | -6.4
+   6.0 |  16.4 |  -52.9 |  -26.1 | -11.4
+   6.5 |  17.7 |  -65.5 |  -25.2 | -18.1
+   7.0 |  18.9 |  -77.1 |  -23.2 | -26.3
+   7.5 |  19.7 |  -87.6 |  -20.9 | -35.7
+   8.0 |  19.9 |  -92.3 |   -9.5 | -45.6
+   8.5 |  20.9 |  -90.9 |    2.8 | -55.8
+   9.0 |  22.1 |  -92.7 |   -3.6 | -66.6
+   9.5 |  22.9 |  -95.2 |   -4.9 | -77.8
+  10.0 |  24.0 |  -96.5 |   -2.6 | -89.5
+  10.5 |  25.4 |  -99.9 |   -7.0 | -101.8
+  11.0 |  26.5 |  -98.7 |    2.4 | -114.7
+  11.5 |  27.8 |  -96.0 |    5.4 | -128.1
+  12.0 |  28.8 |  -97.1 |   -2.1 | -142.2
+  12.5 |  28.4 |  -97.8 |   -1.4 | -156.4
+  13.0 |  28.3 | -106.0 |  -16.5 | -170.4
+  13.5 |  28.7 | -113.4 |  -14.7 | -184.4
+  14.0 |  28.3 | -114.9 |   -3.2 | -198.2
+  14.5 |  28.8 | -119.4 |   -8.8 | -211.2
+  15.0 |  27.3 | -128.3 |  -17.9 | -223.5
+  END Plain push-pull, counter-rotating as built (centreline fin) | swirl live: GROUND LOOP at 15.0 s, 27.4 m/s, heading -128.3 deg, peak yaw rate 26.1 deg/s, lateral -223.5 m
+=== Plain push-pull, counter-rotating as built (centreline fin) | swirl new | hands 1 -1 | Vs 19.6 | taildragger   t | V | hdg deg (+ left) | yaw deg/s | lateral m | fin yaw N m
+   0.5 |   0.1 |   -0.0 |   -0.0 | 0.0 | -9
+   1.0 |   0.6 |   -0.0 |   -0.0 | -0.0 | -38
+   1.5 |   1.7 |   -0.1 |   -0.1 | 0.0 | -104
+   2.0 |   3.3 |   -0.1 |   -0.1 | 0.0 | -185
+   2.5 |   5.2 |   -0.4 |   -0.5 | -0.0 | -207
+   3.0 |   7.0 |   -0.7 |   -0.7 | -0.0 | -214
+   3.5 |   8.8 |   -1.3 |   -1.2 | -0.1 | 264
+   4.0 |  10.5 |   -0.9 |    0.9 | -0.2 | 166
+   4.5 |  12.2 |    1.5 |    4.7 | -0.3 | 12
+   5.0 |  13.9 |    5.6 |    8.2 | -0.1 | -165
+   5.5 |  15.6 |   11.3 |   11.3 | 0.6 | -347
+   6.0 |  17.2 |   18.0 |   13.5 | 2.2 | -514
+   6.5 |  18.7 |   25.4 |   14.7 | 4.9 | -648
+   7.0 |  20.2 |   32.8 |   14.8 | 9.0 | -730
+   7.5 |  21.6 |   39.7 |   14.0 | 14.5 | -751
+   8.0 |  23.0 |   46.0 |   12.5 | 21.5 | -723
+   8.5 |  24.4 |   51.3 |   10.6 | 29.8 | -666
+   9.0 |  25.7 |   55.7 |    9.0 | 39.5 | -531
+   9.5 |  26.3 |   59.8 |    8.2 | 50.3 | -386
+  10.0 |  27.6 |   62.1 |    4.5 | 61.7 | -482
+  END Plain push-pull, counter-rotating as built (centreline fin) | swirl new: lift-off at 10.3 s, 28.6 m/s, heading 61.5 deg, peak yaw rate 14.8 deg/s, lateral 69.7 m
+=== Plain push-pull, rear forced to the front hand (centreline fin) | swirl live | hands 1 1 | Vs 19.6 | taildragger   t | V | hdg deg (+ left) | yaw deg/s | lateral m
+   0.5 |   0.1 |    0.1 |    0.2 | -0.0
+   1.0 |   0.6 |    0.2 |    0.3 | -0.0
+   1.5 |   1.8 |    0.7 |    0.9 | -0.0
+   2.0 |   3.4 |    1.8 |    2.3 | 0.0
+   2.5 |   5.3 |    3.8 |    4.0 | 0.1
+   3.0 |   7.2 |    6.7 |    5.8 | 0.3
+   3.5 |   9.0 |   12.8 |   12.2 | 0.8
+   4.0 |  10.6 |   28.6 |   31.5 | 2.0
+   4.5 |  11.7 |   54.5 |   51.8 | 4.7
+   5.0 |  12.0 |   84.6 |   60.1 | 8.8
+   5.5 |  11.5 |  112.0 |   54.9 | 14.0
+   6.0 |  10.5 |  135.3 |   46.6 | 19.4
+  END Plain push-pull, rear forced to the front hand (centreline fin) | swirl live: GROUND LOOP at 6.0 s, 10.4 m/s, heading 135.3 deg, peak yaw rate 60.1 deg/s, lateral 19.4 m
+=== Plain push-pull, rear forced to the front hand (centreline fin) | swirl new | hands 1 1 | Vs 19.6 | taildragger   t | V | hdg deg (+ left) | yaw deg/s | lateral m | fin yaw N m
+   0.5 |   0.1 |    0.0 |    0.1 | 0.0 | 239
+   1.0 |   0.6 |    0.1 |    0.1 | -0.0 | 468
+   1.5 |   1.7 |    0.3 |    0.4 | 0.0 | 671
+   2.0 |   3.4 |    0.8 |    1.1 | 0.0 | 837
+   2.5 |   5.3 |    1.7 |    1.7 | 0.0 | 776
+   3.0 |   7.1 |    2.8 |    2.2 | 0.1 | 711
+   3.5 |   8.9 |    4.6 |    3.7 | 0.4 | 475
+   4.0 |  10.7 |    8.5 |    7.8 | 0.8 | 249
+   4.5 |  12.4 |   15.6 |   14.1 | 1.7 | -134
+   5.0 |  13.9 |   26.7 |   22.3 | 3.5 | -557
+   5.5 |  15.2 |   41.4 |   29.4 | 6.6 | -975
+   6.0 |  16.3 |   57.4 |   31.9 | 11.5 | -1288
+   6.5 |  17.2 |   71.6 |   28.5 | 18.0 | -1394
+   7.0 |  18.1 |   83.0 |   22.8 | 25.9 | -1313
+   7.5 |  19.1 |   91.6 |   17.2 | 34.9 | -1136
+   8.0 |  20.2 |   98.4 |   13.7 | 44.7 | -825
+   8.5 |  21.3 |  105.5 |   14.1 | 55.0 | -502
+   9.0 |  22.5 |  113.7 |   16.4 | 65.6 | -629
+   9.5 |  23.7 |  122.3 |   17.2 | 76.3 | -831
+  END Plain push-pull, rear forced to the front hand (centreline fin) | swirl new: GROUND LOOP at 9.5 s, 23.7 m/s, heading 122.3 deg, peak yaw rate 31.9 deg/s, lateral 76.3 m
+##### SUMMARY
+  Stock single (GEN_DEFAULT, one disc) | swirl live: lift-off at 11.4 s, 1.5 m/s, heading -15.9 deg, peak yaw rate 57.0 deg/s, lateral 49.5 m
+  Stock single (GEN_DEFAULT, one disc) | swirl new: lift-off at 11.4 s, 1.2 m/s, heading 11.2 deg, peak yaw rate 70.7 deg/s, lateral 47.8 m
+  Plain push-pull, counter-rotating as built (centreline fin) | swirl live: GROUND LOOP at 15.0 s, 27.4 m/s, heading -128.3 deg, peak yaw rate 26.1 deg/s, lateral -223.5 m
+  Plain push-pull, counter-rotating as built (centreline fin) | swirl new: lift-off at 10.3 s, 28.6 m/s, heading 61.5 deg, peak yaw rate 14.8 deg/s, lateral 69.7 m
+  Plain push-pull, rear forced to the front hand (centreline fin) | swirl live: GROUND LOOP at 6.0 s, 10.4 m/s, heading 135.3 deg, peak yaw rate 60.1 deg/s, lateral 19.4 m
+  Plain push-pull, rear forced to the front hand (centreline fin) | swirl new: GROUND LOOP at 9.5 s, 23.7 m/s, heading 122.3 deg, peak yaw rate 31.9 deg/s, lateral 76.3 m
+DONE probe

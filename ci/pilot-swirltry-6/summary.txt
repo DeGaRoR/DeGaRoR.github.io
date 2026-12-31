@@ -104,3 +104,13 @@ wash1 | exit 0
   C172 mirrored (hand -1) | swirl live: GROUND LOOP at 8.5 s, 12.1 m/s, heading -131.2 deg, peak yaw rate 26.7 deg/s, lateral -37.0 m
   C172 mirrored (hand -1) | swirl new: GROUND LOOP at 9.5 s, 13.1 m/s, heading -121.3 deg, peak yaw rate 22.0 deg/s, lateral -45.7 m
 DONE probe
+wash2 | exit 0
+##### SUMMARY
+  Stock single (GEN_DEFAULT, one disc) | swirl live: lift-off at 11.4 s, 1.5 m/s, heading -15.9 deg, peak yaw rate 57.0 deg/s, lateral 49.5 m
+  Stock single (GEN_DEFAULT, one disc) | swirl new: lift-off at 11.4 s, 1.2 m/s, heading 11.2 deg, peak yaw rate 70.7 deg/s, lateral 47.8 m
+  Plain push-pull, counter-rotating as built (centreline fin) | swirl live: GROUND LOOP at 15.0 s, 27.4 m/s, heading -128.3 deg, peak yaw rate 26.1 deg/s, lateral -223.5 m
+  Plain push-pull, counter-rotating as built (centreline fin) | swirl new: lift-off at 10.3 s, 28.6 m/s, heading 61.5 deg, peak yaw rate 14.8 deg/s, lateral 69.7 m
+  Plain push-pull, rear forced to the front hand (centreline fin) | swirl live: GROUND LOOP at 6.0 s, 10.4 m/s, heading 135.3 deg, peak yaw rate 60.1 deg/s, lateral 19.4 m
+  Plain push-pull, rear forced to the front hand (centreline fin) | swirl new: GROUND LOOP at 9.5 s, 23.7 m/s, heading 122.3 deg, peak yaw rate 31.9 deg/s, lateral 76.3 m
+DONE probe
+DONE swirltry-6
