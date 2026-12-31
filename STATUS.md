@@ -1,14 +1,13 @@
-2026-12-31T07:09:35Z
-RUNNING: groundstore-1 since 07:09Z 31 Dec (A0, Airfields; claude/groundstore-1 = 3d72cb4324, e7faf15733 an ancestor - checked; alone; every gate alone, 3-hour copy, NODE_OPTIONS 13000; claude/ci-results-groundstore-1, NEW folder ci/groundstore-1-3d72/): 4 checks, build; COVERBLOCKS; COVERBLOCKS with COVERBLOCKS_CONTROL=nodrop (must FAIL 15b); COMMITHYGIENE COVER COVERGROW COVERBOOT GREENGRASS GRASSSIDES LAWN ROCKMAP PACKINPUTS HANGARVIEW UISMOKE BOOT FRAMECOST | then: IDLE (kept free) | DONE: coverlayers-2 1888aa0d9 (PASS 6 / FAIL 0; all nine COVERBLOCKS '7 ' rows ok), coverlayers-1 2d2bd8f30 (PASS 4 / FAIL 2), ws889-3 aba73b952, b5f3-rollanim acf95e44c, pilot-swirltry-6 c1766d8d0, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 groundstore-1 (here)
+2026-12-31T08:14:48Z
+RUNNING: IDLE since 08:15Z 31 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: groundstore-1 edc5c43de PUSHED 08:15Z in ci/groundstore-1-3d72/ (3d72cb4324, e7faf15733 ancestor ok; 4 checks + build ok; DONE PASS 13 / FAIL 1: COVERBLOCKS FAIL (1) 859.5 s - 'FAIL 13b cover: after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor  (past the reach (9.7 cells): along the old nose 0 before the turn, 0 after; along the new 119; planted ahead 168)'; every row-15 ok; the control (COVERBLOCKS_CONTROL=nodrop) FAIL (3): 13, 13b, 15b '(96 -> 96 kept, 0 dropped (CONTROL nodrop))' - as asked; COMMITHYGIENE COVER COVERGROW COVERBOOT GREENGRASS GRASSSIDES LAWN ROCKMAP PACKINPUTS HANGARVIEW (3a PASS) UISMOKE BOOT FRAMECOST (512.7 s, peak tree 10.5 GB) PASS), coverlayers-2 1888aa0d9 (PASS 6 / FAIL 0), coverlayers-1 2d2bd8f30, ws889-3 aba73b952, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 327; every result is on its claude/ci-results-<id> branch)
-ep2g8-5
+(last 36 of 328; every result is on its claude/ci-results-<id> branch)
 covr-3
 ep2g9-5
 cr2-5
@@ -44,3 +43,4 @@ b5f3-rollanim
 ws889-3
 coverlayers-1
 coverlayers-2
+groundstore-1-3d72
