@@ -1,0 +1,5 @@
+coverlayers-1 (WORKER-5): claude/ready/coverlayers-1 = d83ff281862c9a057c4b697015d25111af72b54f
+started 2026-12-31T02:43:41Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone; NODE_OPTIONS=--max-old-space-size=13000
+fresh tree w_c2: node --check src/viewer/flight_recorder.js (A0 wrote src/core/flight_recorder.js; the diff names src/viewer/ - A0 said use the diff's path), src/viewer/cover_ring.js, src/viewer/render_world.js (one call each); rm -rf tools/.joincache && node tools/build.js (not committed)
+every gate alone: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G>, in order COMMITHYGIENE FLIGHTREC RECDIVERGE CITYHOST COVER COVERBLOCKS
+peak RSS: /proc VmRSS sampled every 1 s over the gate's process tree (sum, and the largest single process)
