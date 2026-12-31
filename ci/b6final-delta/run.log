@@ -46,3 +46,7 @@ COVERGROW exit 0, wall 198 s
 COVERGROW peak tree RSS 1120384 kB; peak single process 1081036 kB (node)
 GATE COVERGROW
 GATE COVERGROW: PASS
+pushed (after COVERGROW): 9f230a09bc
+COVERBOOT exit 0, wall 285 s
+COVERBOOT peak tree RSS 5918092 kB; peak single process 5878660 kB (node)
+GATE COVERBOOT: PASS
