@@ -3,3 +3,5 @@ started 2026-12-30T23:46:20Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone
 command, from the root of a fresh detached worktree: bash ci/swirltry-6/run.sh "$PWD/out-swirltry-6"  (exactly as committed: its own timeouts 4000 s a gate, 2400 s a probe, not capped; its own run_gates_long copy and cmp check); the out folder is pushed whole, as ci/pilot-swirltry-6/
 HEAD 9b872459cc356fe7270fe5ecc300acb8ea8ec814
 ended 2026-12-31T00:22:02Z; run.sh exit 0
+
+== WORKER-5 00:22:44 (in WORKER5-meta.txt, not in the script's summary.txt): ci/swirltry-6/run.sh ran exactly as committed, alone; run.sh exit 0. Every step exit 0: 9 CHECKs, BUILD, GATE RUDDERASSIST: PASS (its own time 824.0 s), GATE FLIGHTREC: PASS (1.3 s), pull swirl=new, travel swirl=new, wash1, wash2. The cmp check printed nothing (the long copy differs from run_gates.js, as it should). No line in any file holds 'FAIL'. The probes print no times; their walls from this runner's 30 s push polls (each about +-30 s): RUDDERASSIST + FLIGHTREC 23:47:42 -> 01:15 (~13.5 min), pull ~3.5 min, travel ~14 min, wash1 ~2 min, wash2 ~1 min; whole run 23:46:20 -> 00:22:02 (35.7 min).
