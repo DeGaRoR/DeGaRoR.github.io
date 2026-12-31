@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T07:05:31Z)
+# WORKER-3 status (2026-12-31T07:23:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3084,6 +3084,19 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
  NEW gear up: 142 (flew 159) | 6.0 | 4.3 (15 %) 
  NEW gear up: 110 (flew 127) | 10.0 | 6.3 (22 %) 
 [07:05Z] * A0 REDS: pilot-coremath-1b STARTED 07:03Z ALONE (no other Chrome). claude/ready/pilot-coremath-1 = 20e4022313b02e3f2b194a1641ba5867302c5e10; e7faf15733 (brutus5-final-3) IS an ancestor (1 file, 1+/1-: 43_pilot.js:4155 Math.sin/cos -> CORE_MATH.sin/cos). Fresh detached tree; node --check 43_pilot.js exit 0; build exit 0 (never committed). Playwright's Chromium: Chromium 158.0.8127.88 | playwright 1.63.0 | /opt/pw-browsers/chromium-1243/chrome-linux64/chrome. Each ALONE on the 3 h copy, --no-build --jobs=1 --verbose, NODE_OPTIONS=--max-old-space-size=13000: COMMITHYGIENE PASS (5 s, exit 0, peak tree RSS 138 MB); DMGDETERMINISM running, then PILOT (3 shards), FLIGHTREC. Out: claude/ci-results-pilot-coremath-1b.
+[07:23Z] * A0 REDS: pilot-coremath-1b PARTIAL: DMGDETERMINISM FAIL (wall 1127 s, exit 1; peak tree RSS 2077 MB, peak single process 1444 MB). GATE DMGDETERMINISM: FAIL.
+  THE CURE WORKED ON THE CENSUS - word for word:
+    ok    the census: 630 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), none stray
+    (b5-final-DD's was: '  FAIL  the census: 628 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:4155 hAt sin, 43_pilot.js:4155 hAt cos (node tools/_core_math_sites.js --apply)'). No STRAY line anywhere in the log.
+  BUT THE PAGE HALF STILL FAILS: the same 18 Chromium-vs-node hash FAILs (every card x scenario, even the 0-broken ones; the node half all 18 ok, one hash per scenario). The first 3 FAIL rows word for word:
+    FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+    FAIL  cub/noseover/on: Chromium 158.0.8127.88 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+    FAIL  cub/trunk0/on: Chromium 158.0.8127.88 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+  THE CORE'S Math line, word for word:
+    FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+    REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+    ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
+  Plain read: sin/cos/pow now match (the core's own), but the core in the page still uses the BUILTIN tan, atan, atan2, asin, acos, exp, log, cbrt, tanh, which differ in Chrome's last bit - e.g. this very line 4155 keeps Math.atan2 three times. All 18 FAIL rows are in summary.txt. PILOT (3 shards) running now, then FLIGHTREC.
 
 ## Running now
 none
