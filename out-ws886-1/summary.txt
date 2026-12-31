@@ -14,3 +14,51 @@ BOOTLIFT | exit 0 | wall 1661.7 s | peak RSS 8524040 kB | GATE BOOTLIFT: PASS;
 CLOUD | exit 0 | wall 1068.4 s | peak RSS 5501704 kB | GATE CLOUD: PASS;
 RWYLIGHTS | exit 0 | wall 7.7 s | peak RSS 725388 kB | GATE RWYLIGHTS: PASS;
 TREEWALK | exit 0 | wall 367.6 s | peak RSS 5743252 kB | GATE TREEWALK: PASS;
+
+== THE CONTROL (A0: MUST print a FAIL row starting "under the loading screen" and end "GATE TREEROOM: FAIL (1)"): FAIL rows starting 'under the loading screen': 1; every FAIL row: FAIL under the loading screen (worldAtRest's slice, FLYDIY_SLICE.until) the fill asks no room and keeps no room reading - the flat budget there, the room once the picture shows (WS-886) (CONTROL screen);; its GATE line(s): GATE TREEROOM: FAIL (1);
+
+== TREEROOM's row 7 of TREEROOM, word for word (every line numbered 7 / 7a..)
+
+== TREEROOM's row 7 of TREEROOM_screen, word for word (every line numbered 7 / 7a..)
+
+== every GATE line, word for word
+-- BOOT
+GATE BOOT: PASS
+-- BOOTLIFT
+GATE BOOTLIFT: PASS
+-- CLOUD
+GATE CLOUD: PASS
+-- COMMITHYGIENE
+GATE COMMITHYGIENE: PASS
+-- FRAMECOST
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+-- ROUNDTRIP
+GATE ROUNDTRIP
+GATE ROUNDTRIP: PASS
+-- RWYLIGHTS
+GATE RWYLIGHTS: PASS
+-- TREEROOM
+GATE TREEROOM: PASS
+-- TREEROOM_screen
+GATE TREEROOM: FAIL (1)
+-- TREEWALK
+GATE TREEWALK: PASS
+-- UISMOKE
+GATE UISMOKE: PASS
+
+== every FAIL row, word for word (any line holding FAIL; the GATE lines, run_gates' table and BATTERY aside)
+-- BOOT
+-- BOOTLIFT
+-- CLOUD
+-- COMMITHYGIENE
+-- FRAMECOST
+-- ROUNDTRIP
+-- RWYLIGHTS
+-- TREEROOM
+-- TREEROOM_screen
+FAIL under the loading screen (worldAtRest's slice, FLYDIY_SLICE.until) the fill asks no room and keeps no room reading - the flat budget there, the room once the picture shows (WS-886) (CONTROL screen)
+-- TREEWALK
+-- UISMOKE
+
+UTC end 2026-12-31T12:06:37Z
