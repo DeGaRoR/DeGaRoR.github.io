@@ -1,0 +1,32 @@
+final2-pn-B on claude/ci-input-b5-final2 = cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 ([CLOUD] WORKER-9; NO build, run_gates_long.js, NODE_OPTIONS 13000 MB, each alone)
+per gate: the GATE line | wall time of the line (10 s poll) | peak RSS of the largest process | FAIL rows
+
+PARKED           GATE PARKED: PASS | wall 451 s | peak 8263 MB | exit 0
+PAVEXACT         GATE PAVEXACT: PASS | wall 351 s | peak 7509 MB | exit 0
+PBLUR            GATE PBLUR: PASS | wall 701 s | peak 4916 MB | exit 0
+PHONEFX          GATE PHONEFX: PASS | wall 80 s | peak 2406 MB | exit 0
+PHONETRIP        GATE PHONETRIP: PASS | wall 220 s | peak 6118 MB | exit 0
+POSEHIDDEN       GATE POSEHIDDEN: PASS | wall 471 s | peak 5389 MB | exit 0
+POSETOL          GATE POSETOL: PASS | wall 501 s | peak 9802 MB | exit 0
+RECDIVERGE       GATE RECDIVERGE: PASS | wall 211 s | peak 5433 MB | exit 0
+ROOMMERGE        GATE ROOMMERGE: PASS | wall 160 s | peak 6306 MB | exit 0
+RWYTREES         GATE RWYTREES: PASS | wall 1754 s | peak 5748 MB | exit 0
+SEATCULL         GATE SEATCULL: PASS | wall 1083 s | peak 6027 MB | exit 0
+SHEDSHADOW       GATE SHEDSHADOW: PASS | wall 141 s | peak 4860 MB | exit 0
+SIMDIVERGE       GATE SIMDIVERGE: PASS | wall 411 s | peak 7836 MB | exit 0
+SIMWORKER-EDGES  GATE SIMWORKER-EDGES: PASS | wall 1313 s | peak 9038 MB | exit 0
+SIMWORKER-FLOAT  GATE SIMWORKER-FLOAT: PASS | wall 421 s | peak 7906 MB | exit 0
+SIMWORKER-PAGE   GATE SIMWORKER-PAGE: PASS | wall 982 s | peak 7982 MB | exit 0
+SIMWORKER-PLACE  GATE SIMWORKER-PLACE: PASS | wall 892 s | peak 7888 MB | exit 0
+SKIP-AMPHIB      GATE SKIP-AMPHIB: PASS | wall 581 s | peak 8400 MB | exit 0
+SKISEL           GATE SKISEL: PASS | wall 581 s | peak 7882 MB | exit 0
+STRIPINC         GATE STRIPINC: PASS | wall 291 s | peak 9223 MB | exit 0
+TREEHIT          GATE TREEHIT: PASS | wall 240 s | peak 5530 MB | exit 0
+TREEWALK         GATE TREEWALK: PASS | wall 300 s | peak 5623 MB | exit 0
+WAKELOCK         GATE WAKELOCK: PASS | wall 291 s | peak 3731 MB | exit 0
+WALKSKIP         GATE WALKSKIP: PASS | wall 260 s | peak 7896 MB | exit 0
+WETFX-PAGE       GATE WETFX-PAGE: PASS | wall 270 s | peak 6066 MB | exit 0
+WS087            GATE WS087: PASS | wall 241 s | peak 5654 MB | exit 0
+
+HELD (not run, HELD.txt): ROLLANIM (timed: hrtime 'us < 200', _rollanim_check.js:655), FLOATDUP (starts headless Chrome, _floatdup_check.js:57)
+TOTAL: PASS 26 / FAIL 0 / NO VERDICT 0 of 26 run; 2 held
