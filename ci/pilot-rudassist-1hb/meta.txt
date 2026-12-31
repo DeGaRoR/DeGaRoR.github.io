@@ -1,0 +1,6 @@
+job: pilot-rudassist-1hb (* A0 REDS for Pilot)
+ref: claude/pilot-rudassist-1hb-job = f835073afabd2cad4028080e66bfae38d50763cb (worktree HEAD f835073afabd2cad4028080e66bfae38d50763cb)
+command (from the worktree root /workspace/wt-pilot-rudassist-1hb): bash ci/rudassist-1hb/run.sh /workspace/worker6/out-pilot-rudassist-1hb/ci/pilot-rudassist-1hb/OUT
+nproc 4, node v22.24.0, git 2.43.0
+start 2026-12-31T07:23:22Z; free disk 9.3G, clone shallow: false, size-pack 15.55 GiB
+WORKER-6 watchdog: stops the job if free disk < 2.5 GB (the unshallow fetches +refs/heads/* : every branch)
