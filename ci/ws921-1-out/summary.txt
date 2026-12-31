@@ -296,3 +296,16 @@ CONTACT   FAIL   420.0 s
    timing:   ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 362087, mean 0.4, p5 -5.6, p95 8.9 mm)
    timing:   ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 117630, mean -0.2, p5 -3.4, p95 1.4 mm)
 == LOOKS start 12:33:10: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LOOKS
+   LOOKS exit 0 12:33:20; peak RSS of all node processes 758 MB, of the biggest one 716 MB (733696 /opt/node22/bin/node _looks_check.js); OOM kills during 0
+GATE LOOKS
+GATE LOOKS: PASS
+LOOKS     PASS     8.3 s
+   timing:   ok   2 the field is made in the scene's build time  (407 ms)
+== BOOT start 12:33:20: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   BOOT exit 0 12:33:22; peak RSS of all node processes 19 MB, of the biggest one 15 MB (16120 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT); OOM kills during 0
+GATE BOOT: PASS
+BOOT      PASS     0.1 s
+   timing:   ok: the bar never went back over 108 samples (a falling ring count, sub(), the landing), full at the lift
+   timing:   ok: the weights are the kept ms (4500 ms for the list), the words cold then warm
+   timing:   ok: a step timed in another list of its set weighs that time (ring 4321 ms)
+== UISMOKE start 12:33:22: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE
