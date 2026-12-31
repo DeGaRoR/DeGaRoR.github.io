@@ -4,3 +4,24 @@ node --check tools/_greengrass_check.js: exit 0
 node --check tools/_cover_check.js: exit 0
 build: exit 0, 4 s (never committed)
 3 h copy: 1 line(s) at 10800_000
+===== A (the branch as it is)
+  ----- [A] COMMITHYGIENE PASS (wall 2 s, exit 0; peak tree RSS 168 MB at 12:08:40; peak single process 95 MB (/opt/node22/bin/node _commit_hygiene.js ))
+  GATE lines:
+    GATE COMMITHYGIENE: PASS
+  FAIL rows (word for word):
+  the 15d / 15e / 10e rows:
+  ----- [A] COVER PASS (wall 77 s, exit 0; peak tree RSS 1372 MB at 12:09:59; peak single process 1334 MB (/opt/node22/bin/node _cover_check.js ))
+  GATE lines:
+    GATE COVER
+    GATE COVER: PASS
+  FAIL rows (word for word):
+  the 15d / 15e / 10e rows:
+      ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+      ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec 12:54: "You keep all the beds, but within the beds, 1/10 of the density"): every bed stands, a tenth of the fern and a quarter of the flowers inside, those that stay where they stood  (fern 24940 -> 2546 (x0.10, 100.0 % where today's stood), squares with a fern 437 -> 342 (78 % kept); fireweed 94 -> 23 (x0.24))
+  ----- [A] GREENGRASS PASS (wall 55 s, exit 0; peak tree RSS 762 MB at 12:10:42; peak single process 724 MB (/opt/node22/bin/node _greengrass_check.js ))
+  GATE lines:
+    GATE GREENGRASS
+    GATE GREENGRASS: PASS
+  FAIL rows (word for word):
+  the 15d / 15e / 10e rows:
+      ok   10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and 1.2 m, the lakeshore's at its own cap 1.4 m (PLANTCUTS-9); ?typecap=0 its own; the meadow the same either way  ({"capped":[1,1.2,12],"typecap0":[3,2,36],"shore":[1,1.4,12],"shore0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":1.2})
