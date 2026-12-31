@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:01:55Z)
+# WORKER-3 status (2026-12-31T06:06:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2943,6 +2943,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     (the 300 m state could not be restored: the aeroplane is not whole - {"yields":10050,"breaks":6,"work":1875.409496457949,"broken":[488,483,487,484,485,482],"firstBreak":{"beam":488,"cls":"fus","t"
     (the 300 m state could not be restored: the aeroplane is not whole - {"yields":9854,"breaks":5,"work":1725.6258148145657,"broken":[488,483,484,487,485],"firstBreak":{"beam":488,"cls":"fus","t":24.
   So the step was not the cause: the first yield only moved ~0.4 s later (23.5 -> 24.0 s LIVE), nz still 0.96..1.09. (A) take-off: lift-off 17.8 s at 46.2 / 46.3 m/s (was 46.4), LIVE |rudder| max 33.5 (6 % at / past the stop), NEW 25.1 (0 %); take-off damage 0 both. Worktree removed. Queue EMPTY; W3 free.
+[06:06Z] * A0 REDS: pilot-ref334-8 STARTED 06:05Z ALONE. claude/pilot-ref334-8-job = cf28c6b42841982cdb2142780073fbd10d4f7e00 (on 21e7c16afb); fresh detached tree, HEAD checked; from the root: bash ci/ref334-8/run.sh "$PWD/out-ref334-8" as committed (pushed at ci/pilot-ref334-8/out-ref334-8/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-8.
 
 ## Running now
 none
