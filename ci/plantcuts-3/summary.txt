@@ -86,3 +86,5 @@ M4 GREENGRASS | exit 1 | GATE GREENGRASS: FAIL (1) | peak RSS 751 MiB summed tre
   M4 GREENGRASS FAIL row:   FAIL 10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and hCap; ?typecap=0 its own; the meadow the same either way  ({"capped":[3,2,36],"typecap0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":1.2})
   M4 GREENGRASS row 10e:   FAIL 10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and hCap; ?typecap=0 its own; the meadow the same either way  ({"capped":[3,2,36],"typecap0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":1.2})
   M4 GREENGRASS FAIL    48.1 s
+  M4 as meant (FAIL 10e and GATE GREENGRASS: FAIL): yes / yes
+DONE plantcuts-3 07:46:14Z
