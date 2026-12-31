@@ -1,1 +1,1 @@
-2640 2640 2640 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+1161260 1121628 1121628 /opt/node22/bin/node _covergrow_check.js
