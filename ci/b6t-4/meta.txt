@@ -1,0 +1,4 @@
+job b6t-4 (* A0 REDS, the Brutus-6 TRIAL): claude/ci/b6t-1 = 0638c566c5845d4b862716392ceecba3e4866325 (parent b6-trial-1 05d1a4a4db required); list ci/b6t/b6t-W4.txt as committed; from the repo root: NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 4 "$PWD/out-b6t-4" (the runner builds and makes the 3 h copy itself; builds never committed); WORKER-4, nproc 4, 16087 MiB, nothing else running; start 2026-12-31T11:10:44Z
+pushed: summary.txt and every line log under 50 MB (a superset of 'the log of any line with a FAIL or no GATE line') in ci/b6t-4/out-b6t-4/; nothing built is pushed
+claude/ci/b6t-1 = 0638c566c5845d4b862716392ceecba3e4866325
+HEAD 0638c566c5845d4b862716392ceecba3e4866325 (fresh detached worktree); parent 05d1a4a4db: ok
