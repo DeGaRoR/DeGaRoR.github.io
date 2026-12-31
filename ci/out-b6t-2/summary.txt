@@ -86,3 +86,43 @@ FLIGHTEVIDENCE PASS     0.1 s
 HWCOV     PASS     0.1 s
 WS156     PASS     0.2 s
 == line 9 start 10:32:03: env -i PATH="$PATH" HOME="$HOME" PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAZY   # the browser half, W2 only (30 Dec); :345 accepted by name = WS-871
+   line 9 exit 0 10:34:01
+GATE LAZY: PASS
+LAZY      PASS   117.9 s
+== per gate (b6t-W2, 10:34:01)
+DMGTYRE FAIL       1 FAIL (3);
+DMGPLOUGH PASS       1 PASS;
+STAGES PASS       1 PASS;
+VILLAGE PASS       1 PASS;
+SNAPSAME PASS       1 PASS;
+COWL PASS       1 PASS;
+BUGBATCH PASS       1 PASS;
+TANKBAYS PASS       1 PASS;
+MAPBAKE PASS       1 PASS;
+INTERIORCUT PASS       1 PASS;
+SUBSTEP PASS       1 PASS;
+WINGROWS PASS       1 PASS;
+PILOTCANFLY PASS       1 PASS;
+KNIFE PASS       1 PASS;
+FIN PASS       1 PASS;
+WEATHER PASS       1 PASS;
+TREEROOM PASS       1 PASS;
+SUNHZ PASS       1 PASS;
+GARAGEVIEW PASS       1 2 packs (jolene_cabin, jolene_home);      1 PASS;
+FENCES PASS       1 PASS;
+CONTRACTS PASS       1 PASS;
+FLAPS PASS       1 PASS;
+STARTCHOOSER PASS       1 PASS;
+STORAGE PASS       1 PASS;
+HANGAR PASS       1 PASS;
+HYPOT PASS       1 PASS;
+RAYINDEX PASS       1 PASS;
+SCENEDETAIL PASS       1 PASS;
+PROJECTS PASS       1 PASS;
+EXPERIENCE PASS       1 PASS;
+LIVERYTEXT PASS       1 PASS;
+FLIGHTEVIDENCE PASS       1 PASS;
+HWCOV PASS       1 PASS;
+WS156 PASS       1 PASS;
+LAZY PASS       1 PASS;
+REDS C30F W 2 DONE 10:34:01: PASS 34 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

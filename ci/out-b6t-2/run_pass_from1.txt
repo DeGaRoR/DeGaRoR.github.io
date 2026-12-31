@@ -1,0 +1,129 @@
+b6t-W2 HEAD 0638c566c5845d4b862716392ceecba3e4866325 start 2026-12-31T10:18:58Z
+== line 1 start 10:18:58: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 10:19:01
+== line 2 start 10:19:01: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 10:19:01
+== line 3 start 10:19:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
+   line 3 exit 1 10:22:12
+GATE DMGTYRE: FAIL (3)
+DMGTYRE   FAIL   191.0 s
+== line 4 start 10:22:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+   line 4 exit 0 10:24:40
+GATE DMGPLOUGH: PASS
+DMGPLOUGH PASS   148.0 s
+== line 5 start 10:24:40: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAGES,VILLAGE,SNAPSAME,COWL,BUGBATCH
+   line 5 exit 0 10:29:12
+GATE BUGBATCH: PASS
+GATE COWL: PASS
+GATE SNAPSAME: PASS
+GATE VILLAGE: PASS
+GATE STAGES
+GATE STAGES: PASS
+BUGBATCH  PASS    83.0 s
+COWL      PASS    63.0 s
+SNAPSAME  PASS   125.9 s
+VILLAGE   PASS    90.8 s
+STAGES    PASS   169.9 s
+== line 6 start 10:29:12: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TANKBAYS,MAPBAKE,INTERIORCUT,SUBSTEP,WINGROWS,PILOTCANFLY,KNIFE,FIN,WEATHER,TREEROOM,SUNHZ,GARAGEVIEW
+   line 6 exit 0 10:31:24
+GATE SUBSTEP: PASS
+GATE SUNHZ: PASS
+GATE PILOTCANFLY: PASS
+GATE MAPBAKE: PASS
+GATE WEATHER: PASS
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GATE KNIFE: PASS
+GATE INTERIORCUT: PASS
+GATE FIN: PASS
+GATE WINGROWS: PASS
+GATE TREEROOM: PASS
+GATE TANKBAYS: PASS
+SUBSTEP   PASS    29.8 s
+SUNHZ     PASS    10.0 s
+PILOTCANFLY PASS    38.3 s
+MAPBAKE   PASS    42.8 s
+WEATHER   PASS    10.8 s
+GARAGEVIEW PASS     7.7 s
+KNIFE     PASS    14.6 s
+INTERIORCUT PASS    18.6 s
+FIN       PASS    15.4 s
+WINGROWS  PASS    25.5 s
+TREEROOM  PASS     0.0 s
+TANKBAYS  PASS    47.2 s
+== line 7 start 10:31:24: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FENCES,CONTRACTS,FLAPS,STARTCHOOSER,STORAGE,HANGAR,HYPOT,RAYINDEX,SCENEDETAIL,PROJECTS,EXPERIENCE,LIVERYTEXT
+   line 7 exit 0 10:32:02
+GATE SCENEDETAIL: PASS
+GATE HYPOT: PASS
+GATE FLAPS: PASS
+GATE EXPERIENCE: PASS
+GATE LIVERYTEXT: PASS
+GATE RAYINDEX: PASS
+GATE STARTCHOOSER: PASS
+GATE FENCES: PASS
+GATE STORAGE: PASS
+GATE CONTRACTS: PASS
+GATE PROJECTS: PASS
+GATE HANGAR: PASS
+SCENEDETAIL PASS     0.6 s
+HYPOT     PASS     0.9 s
+FLAPS     PASS     2.8 s
+EXPERIENCE PASS     0.2 s
+LIVERYTEXT PASS     0.2 s
+RAYINDEX  PASS     0.9 s
+STARTCHOOSER PASS     1.9 s
+FENCES    PASS     6.5 s
+STORAGE   PASS     2.0 s
+CONTRACTS PASS    30.6 s
+PROJECTS  PASS     0.5 s
+HANGAR    PASS     1.5 s
+== line 8 start 10:32:02: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTEVIDENCE,HWCOV,WS156
+   line 8 exit 0 10:32:03
+GATE FLIGHTEVIDENCE: PASS
+GATE HWCOV: PASS
+GATE WS156: PASS
+FLIGHTEVIDENCE PASS     0.1 s
+HWCOV     PASS     0.1 s
+WS156     PASS     0.2 s
+== line 9 start 10:32:03: env -i PATH="$PATH" HOME="$HOME" PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAZY   # the browser half, W2 only (30 Dec); :345 accepted by name = WS-871
+   line 9 exit 0 10:34:01
+GATE LAZY: PASS
+LAZY      PASS   117.9 s
+== per gate (b6t-W2, 10:34:01)
+DMGTYRE FAIL       1 FAIL (3);
+DMGPLOUGH PASS       1 PASS;
+STAGES PASS       1 PASS;
+VILLAGE PASS       1 PASS;
+SNAPSAME PASS       1 PASS;
+COWL PASS       1 PASS;
+BUGBATCH PASS       1 PASS;
+TANKBAYS PASS       1 PASS;
+MAPBAKE PASS       1 PASS;
+INTERIORCUT PASS       1 PASS;
+SUBSTEP PASS       1 PASS;
+WINGROWS PASS       1 PASS;
+PILOTCANFLY PASS       1 PASS;
+KNIFE PASS       1 PASS;
+FIN PASS       1 PASS;
+WEATHER PASS       1 PASS;
+TREEROOM PASS       1 PASS;
+SUNHZ PASS       1 PASS;
+GARAGEVIEW PASS       1 2 packs (jolene_cabin, jolene_home);      1 PASS;
+FENCES PASS       1 PASS;
+CONTRACTS PASS       1 PASS;
+FLAPS PASS       1 PASS;
+STARTCHOOSER PASS       1 PASS;
+STORAGE PASS       1 PASS;
+HANGAR PASS       1 PASS;
+HYPOT PASS       1 PASS;
+RAYINDEX PASS       1 PASS;
+SCENEDETAIL PASS       1 PASS;
+PROJECTS PASS       1 PASS;
+EXPERIENCE PASS       1 PASS;
+LIVERYTEXT PASS       1 PASS;
+FLIGHTEVIDENCE PASS       1 PASS;
+HWCOV PASS       1 PASS;
+WS156 PASS       1 PASS;
+LAZY PASS       1 PASS;
+REDS C30F W 2 DONE 10:34:01: PASS 34 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh (START=1) exit 0 10:34:01
