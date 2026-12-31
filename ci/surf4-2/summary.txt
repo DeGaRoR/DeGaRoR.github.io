@@ -23,3 +23,5 @@ SUNHZ | exit 0 | GATE SUNHZ: PASS | peak RSS 762 MiB summed tree / 730 MiB large
 SUNHZ     PASS    13.9 s
 GROUNDCEIL | exit 0 | GATE GROUNDCEIL: PASS | peak RSS 2224 MiB summed tree / 2185 MiB largest process | wall 1503.1 s | 02:06:24-02:31:27Z
 GROUNDCEIL PASS  1503.0 s
+GE | exit 0 | GATE GE: PASS | peak RSS 832 MiB summed tree / 793 MiB largest process | wall 664.7 s | 02:31:29-02:42:34Z
+GE        PASS   664.5 s
