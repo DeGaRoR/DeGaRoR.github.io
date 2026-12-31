@@ -129,3 +129,10 @@ HANGARVIEW FAIL     0.1 s
    timing:   PASS 3e hangar.js outdoorsShow: the outdoors' span off, the walls' polish stays; the live sky kept behind the view (HANGAR-VIEW C)
 UISMOKE | SKIPPED-BROWSER: tools/test_ui_smoke.js drives a real browser page; this cloud worker runs node only (a box gate)
 == BOOT start 06:30:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
+   BOOT exit 0 06:30:49; peak RSS of all node processes 16 MB, of the biggest one 16 MB (16972 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT); OOM kills during 0
+GATE BOOT: PASS
+BOOT      PASS     0.1 s
+   timing:   ok: the bar never went back over 108 samples (a falling ring count, sub(), the landing), full at the lift
+   timing:   ok: the weights are the kept ms (4500 ms for the list), the words cold then warm
+   timing:   ok: a step timed in another list of its set weighs that time (ring 4321 ms)
+== FRAMECOST start 06:30:49: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
