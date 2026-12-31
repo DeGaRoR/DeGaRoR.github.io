@@ -1,1 +1,1 @@
-RUNNING 13:19Z: lines done 6 of 12:    line 6 exit 0 13:18:48
+RUNNING 13:28Z: HALFWAY - lines done 7 of 12:    line 7 exit 0 13:28:27

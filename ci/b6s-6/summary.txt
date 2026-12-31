@@ -20,3 +20,7 @@ SIMDIVERGE PASS   642.9 s
 GATE GEN: PASS
 GEN       PASS  1159.9 s
 == line 7 start 13:18:48: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGNOSE
+   line 7 exit 0 13:28:27
+GATE DMGNOSE: PASS
+DMGNOSE   PASS   579.2 s
+== line 8 start 13:28:27: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,RODROW
