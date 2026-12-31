@@ -4,3 +4,4 @@ start UTC: 2026-12-31T12:17:25Z
 nproc: 4
 command: from the repo root, NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6s/run.sh 9 /tmp/claude-0/s/877877209957/scratchpad/b6s9_run (alone on the box)
 pushed: summary.txt + the log of every line with a FAIL or no GATE line, after every line
+end UTC: 2026-12-31T16:48:12Z; run.sh exit 0
