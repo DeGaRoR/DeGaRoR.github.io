@@ -1,0 +1,9 @@
+WORKER-7, 06:06Z 31 Dec - an early note on the rerun on 3de0cae44e (the job runs on as ordered):
+COVERBLOCKS = NO VERDICT (no "GATE COVERBLOCKS: PASS/FAIL" line; run_gates: "COVERBLOCKS FAIL 566.2 s", exit 1): _coverblocks_check.js threw after row 15b:
+  cover_ring.js:2669  while (i < list.length && ...   ReferenceError: i is not defined
+      at W.step (src/viewer/cover_ring.js:2669:20)
+      at Object.<anonymous> (tools/_coverblocks_check.js:444:61)
+The cause as read (not changed by me): in 3de0cae44e, cover_ring.js line 2667 now reads
+  list.sort((a, b) => a[0] - b[0]); W.cells = list.length; W.first = list.slice(0, 8).map(q => [q[1], q[2]]);   // (W.first: the order's head, the gate's read) W.probeMs = +(performance.now() - t0).toFixed(1); W.ms = W.probeMs; let i = 0;
+  - the new "//" comment was put in front of "W.probeMs = ...; W.ms = W.probeMs; let i = 0;", which are now comment text: `i` is never declared, so groundWarm's W.step throws at its first call (and W.probeMs / W.ms start at 0).
+Rows 15d-15f of this run were therefore never reached; rows 15a-15c and 15b are ok (in summary.txt). A throw in the code is deterministic: no rerun of the gate by me. The nodrop control and the other gates run on as ordered.
