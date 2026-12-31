@@ -780,7 +780,9 @@ function exclRing() {
   const inPoly = (x, z) => Math.abs(z) < 20;   // the 'no trees' polygon: a 40 m band across the forest's edge
   const CR = ctx.COVER_RING.make(THREE, { scene: new THREE.Scene(), world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null,
     biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true, edgeD: (x, z) => x - 60, vegOut: (x, z) => st.out && inPoly(x, z) });
-  CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0 });
+  // (31 Dec: the fixture plants the flower and fern beds as before WS-908 - flowerBeds / fernBeds 1 - so every kind the rows name stands in the
+  // outline and the strip before the rule; at the quarter beds the edge band left no fireweed there and 15a / 15d had nothing to keep out. The rule is untouched)
+  CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0, flowerBeds: 1, fernBeds: 1 });
   const take = () => { for (let i = 0; i < 4; i++) CR.update(); const w = CR.who(), o = []; for (let i = 0; i < w.length; i += 4) o.push({ n: w[i], x: w[i + 1], y: w[i + 2], z: w[i + 3] }); return o; };
   CR.who(true); const A = take();
   st.out = true; CR.replant(); const Bp = take();
