@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T12:15:29Z)
+# WORKER-3 status (2026-12-31T12:22:01Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3121,6 +3121,11 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   -7 for the record (f7fb9fa52d; checks 0/0, build 0), each alone: A: COMMITHYGIENE PASS 1 s 221 MB | COVER PASS 73 s 1376 MB (15d ok, 15e ok: fern 24940 -> 7528 x0.30, 100.0 % where today's stood; fireweed 94 -> 23 x0.24) | GREENGRASS PASS 45 s 724 MB (10e ok). Mutants, every count as given, every undo's source diff EMPTY: M1 COVER FAIL (1) on 15d only | M5 FAIL (1) 15e (fern x1.00) | M6 FAIL (1) 15e (x0.06, 8.6 %) | M7 FAIL (1) 15e (74.2 %) | M8 FAIL (1) 15e (82.2 %) | M9 GREENGRASS FAIL (1) 10e (hCap 1.2) | M10 COVER PASS + GREENGRASS PASS. ALL SEVEN AS PREDICTED. Queue EMPTY; W3 free, ready for plantcuts-9.
 [12:08Z] * A0 REDS: plantcuts-9 STARTED 12:08Z ALONE. claude/ready/plantcuts-9 = 0f8d6cff72ccd337c52980c3c7a03dcf3191809f (parent 791e87d39e); e7faf15733 IS an ancestor. node --check cover_ring.js / _greengrass_check.js / _cover_check.js: exit 0 / 0 / 0; build exit 0 (never committed). Mutant counts on the committed file: M1 M8 M11 M12 M13 M14 M15 M16 all 1, as given. A: COMMITHYGIENE PASS (2 s, 168 MB); COVER, GREENGRASS running, then the 8 mutants (same method as -7). Out: claude/ci-results-plantcuts-9.
 [12:15Z] * A0 REDS: b6s-3 QUEUED behind plantcuts-9 (now on M12 of 8 mutants; ~10 min left). Ref read: claude/ci/b6s-1 = 9185378d8b, parent 0638c566c5 (b6t-1), GRANDPARENT 05d1a4a4db = b6-trial-1 as required; ci/b6s/run.sh = b6t's runner, names only. W3 has 11 lines: build, the 3 h copy, HUDQUIET, NOSELEG, SIMWORKER-PAGE, SIMWORKER-PLACE, GLARESEAT, ENGHEADS-PAGE, STEERNEW (each --jobs=1), POSETOL,LOAD,WALKSKIP,ENGINELESS (--jobs=2), DERIVED list:12,126,25,61,109,13. It starts by itself when plantcuts-9 ends, from the worktree root, NODE_OPTIONS=--max-old-space-size=13000, alone; halfway push after line 6, final at the end -> claude/ci-results-b6s-3.
+[12:22Z] * A0 REDS: plantcuts-9 DONE 12:21Z, PUSHED: claude/ci-results-plantcuts-9 567cfa80e7 (summary.txt has every GATE line, FAIL row and 15d/15e/10e row word for word; gate logs, peaks). NB the subject's '3 pass 0 fail' is push.sh's regex, not the verdicts. On 0f8d6cff72; checks 0/0/0; build 0; each alone, 3 h copy, 13000 MB.
+  A: COMMITHYGIENE PASS 2 s 168 MB | COVER PASS 77 s 1372 MB (15d ok; 15e ok: fern 24940 -> 2546 x0.10, 100.0 % where today's stood, squares with a fern 437 -> 342 (78 % kept); fireweed 94 -> 23 x0.24) | GREENGRASS PASS 55 s 762 MB (10e ok: capped [1,1.2,12]).
+  Mutants: every count 1 as given, every undo's source diff EMPTY; each gate FAIL (1) = ONLY the named row:
+   M1 COVER FAIL 15d (with it = before) | M8 FAIL 15e (45.2 % where today's stood) | M11 FAIL 15e (fern x0.30, squares 38 % kept) | M12 FAIL 15e (fern x1.00, 100 % kept) | M13 FAIL 15e (22.5 % where today's stood) | M14 FAIL 15e, squares 437 -> 54 = 12 % kept (under 50 %, as required) | M15 GREENGRASS FAIL 10e | M16 GREENGRASS FAIL 10e (capped [1,2,12]). Walls 52-77 s, peaks 751-1410 MB. ALL EIGHT AS PREDICTED.
+  b6s-3 started by itself after it (see next note).
 
 ## Running now
 none
