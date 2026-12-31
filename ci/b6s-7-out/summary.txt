@@ -1,3 +1,13 @@
+DONE b6s-7 (the Brutus-6 TRIAL slow half, list ci/b6s/b6s-W7.txt: 10 lines - build, the 3 h copy, DMGCERT, SEATCULL, BOOTLIFT, ARMLOAD, TAXICLEAR, DMGCLUSTERS, SOAR+GE (--jobs=2), DERIVED list:8,10,1,17,23,57; claude/ci/b6s-1 9185378d8b = b6t-1 + ci/b6s/, tree = b6-trial-1 05d1a4a4db - grandparent checked: yes; fresh worktree, HEAD checked before and after; WORKER-7, nothing else running; from the repo root: NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6s/run.sh 7 <out>; builds never committed; 12:52:11-15:33:34Z 31 Dec): REDS C30F W 7 DONE 15:33:34: PASS 7 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+  Lines: every one exit 0 but line 8 (DMGCLUSTERS, exit 1). DERIVED: all 6 planes PASS (each '## exit 0'). 0 OOM kills; no browser process (the 8 gates are node; SOAR's hits were its own launch()).
+  DMGCLUSTERS' 3 FAIL rows (line8.log), word for word - the SAME rows, word for word, as c30f-W7's DMGCLUSTERS (claude/ci-results-c30f-W7, the only FAIL rows there): known, not new:
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  run_gates' own wall-time rows: DMGCERT PASS 474.2s, SEATCULL PASS 1466.0s, BOOTLIFT PASS 1932.0s, ARMLOAD PASS 546.9s, TAXICLEAR PASS 708.3 s [4 shards], DMGCLUSTERS FAIL 573.6s, GE PASS 534.3s, SOAR PASS 470.0s; DERIVED's six planes 14:57:41-15:33:34Z (line 10).
+  Every line's log is here (line1.log - line10.log), line8.log being the one with FAIL rows.
+
+== the runner's summary.txt, word for word:
 b6s-W7 HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e start 2026-12-31T12:52:11Z
 == line 1 start 12:52:11: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
    line 1 exit 0 12:52:14
