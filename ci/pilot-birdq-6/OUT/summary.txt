@@ -1,2 +1,7 @@
 birdq-6 HEAD 8f38abf7731b60002f0f6f236748a80f2a0ab17c node v22.24.0 nproc 4
 BUILD | exit 0
+CENSUS | exit 0
+no     cessnaMetal (1).json | completed | quality pass air 262.2 s | pitch 1.7 pass, bank 5.8 pass, speed 1.36 pass, att 24 / 16 / -4 pass, vs 0.27 pass | roll: rudder max 0.22, heading max 3.5 deg | - | wall 51 s
+no     flydiy-build (3).json | forced-landing | quality warn air 185.7 s | pitch - -, bank - -, speed 1.27 pass, att 27 / 11 / -3 pass, vs - - | roll: rudder max 0.01, heading max 0.1 deg | - | wall 37 s
+no     flydiy-build (4).json | forced-landing | quality pass air 196.5 s | pitch 0.3 pass, bank 3.9 pass, speed 1.27 pass, att 27 / 11 / -7 pass, vs 0.07 pass | roll: rudder max 0.01, heading max 0.1 deg | - | wall 40 s
+DONE birdq-6
