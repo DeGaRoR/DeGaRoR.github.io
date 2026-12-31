@@ -26,3 +26,7 @@ gs-rows13 (WORKER-5) - A/B: BASE e7faf15733 / BR 3d72cb4324, interleaved
       run 5 BASE: no row-13 line; its last 20 lines:
       | GATE COVERBLOCKS
       | rows 13,13b alone: 0 failed
+08:48:42 run 6 BR (3d72cb4324) start 08:48:42, --rows 13,13b: exit 0, wall 0.0 s; last line: rows 13,13b alone: 0 failed
+      run 6 BR: no row-13 line; its last 20 lines:
+      | GATE COVERBLOCKS
+      | rows 13,13b alone: 0 failed
