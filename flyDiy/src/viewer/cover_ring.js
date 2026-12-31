@@ -281,6 +281,9 @@ var COVER_RING = (() => {
     lily: { flat: 1.60, light: 0.28, sat: 0.55, hue: -0.04 },
     red: { light: 1.30, deep: 0.20, floor: 0.0285 },   // the red bushes (alp_greyred) alone: 0.41 was too dark on them
     lawn: { round: 0.5, light: 1, sat: 1 } };   // the mown cards and the other grasses: as they were (not judged)
+  // ?fernsat= (A0 31 Dec, for the user's A / B in both lights - the fern glows against the grass in the evening): the fern pick's saturation
+  // at load; absent = the user's 20 Dec row (1.2)
+  try { const m = /[?&]fernsat=([0-9.]+)(?:&|$)/.exec(location.search || ''); if (m && isFinite(+m[1])) PICK.fern.sat = Math.max(0, Math.min(2, +m[1])); } catch (e) {}
   const ROOT_DEEP = 0.41, PLANT_FLOOR = { value: 0.0158 };   // every flower and bush (not the water lilies: they have no root)
   const pickOf = c => c.kind !== 'cover' || (c.maps && c.maps.length) ? null : FIELD_SPECIES.includes(c.name) ? PICK.grass : c.name === 'reed_marsh' ? PICK.fern : PICK.lawn;
   ROOT_LEVEL.fern = [0.845, 1.183]; ROOT_SPECIES.reed_marsh = 'fern';
