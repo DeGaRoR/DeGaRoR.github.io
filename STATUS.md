@@ -1,6 +1,6 @@
-2026-12-31T18:23:38Z
-RUNNING: IDLE since 18:24Z 31 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: b6s-5 c6ff2910c PUSHED 18:24Z, STOPPED on A0's order after line 8 (claude/ci/b6s-1 = 9185378d8b, grandparent 05d1a4a4db ok; build + copy exit 0; AFB0220 STANDYIELD RWYTREES GARAGEIDS DESTTO OPENORDER PASS 6 / FAIL 0; OPENORDER 1607.0 s over 4 shards; line 9 DMGSCAR had started 18:07:36 and was stopped 18:23:03 - no verdict, not counted; lines 9-12 (DMGSCAR APSMOOTH GAUGECULL DERIVED) to W10; summary.txt + line8.log on the branch), b6t-5 ea6079d27+ (PASS 46 / FAIL 1: FLIGHTQ Birdman row as on Brutus-5), gs-rows13 a77a5db4f (13b cover FAILS 6/6: not the change), groundstore-1 edc5c43de, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: (empty)
+2026-12-31T19:02:17Z
+RUNNING: WAITING since 19:02Z 31 Dec for f2-built (A0, urgent: Brutus-6's publish candidate 7218b43b3f on 647762c6a9): 7218b43b3f is on NO remote ref (git ls-remote, all 8467 refs; a full fetch doesn't have it) - its parent 647762c6a9 is (claude/ci/brutus6-final-2-built). Checking the remote every minute; it starts the moment the commit is pushed (BUILT, COMMITHYGIENE, sha256s -> claude/ci-results-f2-built) | DONE: b6s-5 c6ff2910c (stopped after line 8 on A0's order; lines 3-8 PASS 6 / FAIL 0), b6t-5 ea6079d27+ (PASS 46 / FAIL 1: FLIGHTQ Birdman row), gs-rows13 a77a5db4f, groundstore-1 edc5c43de, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 f2-built (waiting for 7218b43b3f to be pushed)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
