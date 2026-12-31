@@ -1,0 +1,10 @@
+b6s-9 at [CLOUD] WORKER-9 - 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e (grandparent 05d1a4a4db checked), alone, NODE_OPTIONS=--max-old-space-size=13000.
+RESULT: PASS 7 / FAIL 2 / NO VERDICT 0 + DERIVED list:123/9/53/21 all PASS; run.sh exit 0; 12:17:25 -> 16:47:57 UTC (4 h 31 min). Nothing HELD.
+FAIL TREECRASH (2 of 3 shards): its 3 FAIL rows are IDENTICAL word for word to c30f-W9 on 17e83898 (line8_TREECRASH_vs_c30f-W9.diff is empty) - base.
+FAIL DMGUPLOAD (shard 0/3; shards 1, 2 PASS) - NEW against c30f-W9, where all 3 shards passed:
+    FAIL  metal: THE WRECK RIDES THE NEXT FLIGHT (crash -> the shed -> roll-out): 0 cut-copy twins, 0 wing-structure meshes, drawn beyond the fresh aeroplane: Mesh 149 -> 150 (bake off)
+  The same shard on this tree also differs in its crash: {"br":178,"wreck":10} (c30f: 159 / 9), 1211 buffers checked after the roll-out (c30f 1203),
+  "after the crash - {"frames":0,"worst":0,"shot":0}" + "metal (note: no roll-out shot frames seen after the crash - the shot row tests nothing)"
+  (c30f: frames 678), wreck objects after the roll-out {"twins":0,"ws":0,"extra":["Mesh 149 -> 150"]}. Whole diff: line6_DMGUPLOAD_vs_c30f-W9.diff.
+  Not re-run (a real FAIL, not an OOM or timeout). Logs pushed: line6, line8 (the FAILs), line1, line2 (no GATE line by design).
+The last line reads "REDS C30F W 9 DONE": the committed runner keeps c30f's label (not edited).
