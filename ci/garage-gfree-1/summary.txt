@@ -1,1 +1,1 @@
-QUEUED garage-gfree-1 (* A0 REDS) on WORKER-4 at 12:30:08Z: right after b6s-4.
+DROPPED garage-gfree-1 at 12:41:52Z: * A0 REDS said drop it (A0 took it out of the release). It never started: it was waiting behind b6s-4; no worktree, no build, no gate was run. Nothing to read here.
