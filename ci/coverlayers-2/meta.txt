@@ -1,0 +1,5 @@
+coverlayers-2 (WORKER-5): claude/ready/coverlayers-2 = a1506f1d064e978975725d4a4b068fa3c5df4609; plantcuts-2 093bc4223a and brutus5-final-3 e7faf15733 both its ancestors (checked before the run)
+started 2026-12-31T06:41:47Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone; NODE_OPTIONS=--max-old-space-size=13000
+fresh tree w_c3: node --check src/viewer/flight_recorder.js, src/viewer/render_world.js, src/viewer/cover_ring.js, tools/_cover_check.js, tools/_matlib_check.js (one call each); rm -rf tools/.joincache && node tools/build.js (not committed)
+every gate alone: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (run_gates_long = 'job.gate.timeout || 1800_000' -> 10800_000, nothing else), in order COMMITHYGIENE FLIGHTREC RECDIVERGE CITYHOST COVER COVERBLOCKS
+peak RSS: /proc VmRSS sampled every 1 s over the gate's process tree (sum, and the largest single process)
