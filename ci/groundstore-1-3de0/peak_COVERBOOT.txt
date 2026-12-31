@@ -1,0 +1,1 @@
+11288 11288 11288 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
