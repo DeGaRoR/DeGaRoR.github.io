@@ -3,3 +3,5 @@ A CHECK tools/_cover_check.js | exit 0
 A CHECK tools/_matlib_check.js | exit 0
 A BUILD | exit 0 (log A/build.log; never committed)
 A 3 h COPY | 10800_000 appears 1 time(s) | cmp exit 1 (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957) - changed: yes
+A COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | peak RSS 204 MiB summed tree / 166 MiB largest process | wall 8.6 s | 06:44:11-06:44:19Z
+  A COMMITHYGIENE PASS     8.1 s
