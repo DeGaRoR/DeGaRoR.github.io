@@ -1,0 +1,1 @@
+diag_POSETOL | node tools/_posetol_DIAGCOPY_w6.js | exit 0 | wall 637 s (17:47:31-17:58:08) | GATE POSETOL: PASS
