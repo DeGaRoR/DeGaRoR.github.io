@@ -129,10 +129,13 @@ ok(bareB.length === 0, '3 a bare type on brown (dry) ground: none', bareB.length
 // 10 THE WEEDS BAND (16 Nov, FOREST-EDGE with MOUNTAIN-VEG; the user's 25 Oct spec: weeds 6-3 m OUTSIDE a forest's edge): a meadow,
 //   the forest's edge at x 40 (edgeD = x - 40, + inside). In the band (x 34-37) the wild grass is ~1.3 x denser and ~1.8 x taller;
 //   away from it (x < 32) nothing moves; no edgeD, weeds 0 or BIOMES.edgeOn false (?forestedge=0): today's field exactly
+//   (WS-889, REDS 31 Dec: the band is measured at the row's own minH 0.3 - under the user's 0.8 m floor the meadow's 0.30 m and the band's
+//   0.54 m both stand at 0.8, so in the game the band is denser, no longer taller; the floor is COVER 8b's and row 11's. And edgeD now
+//   also thins the field from 15 m inside the edge (forestIn): today's field is the one with neither, so `off` sets forestIn [0, 0])
 { const o = { col: LIB.lush, mixAt: () => 'grassland', edgeD: (x) => x - 40 };
   const tufts = F => { const r = []; F.CR.root.traverse(m => { if (!m.isInstancedMesh) return; const M = m.instanceMatrix.array; for (let i = 0; i < m.count; i++) r.push([M[i * 16 + 12], M[i * 16 + 14], Math.hypot(M[i * 16 + 4], M[i * 16 + 5], M[i * 16 + 6])]); }); return r; };
-  const T = set => { try { return tufts(field(Object.assign({}, o, set))); } catch (e) { ok(false, '10 the field plants: ' + String(e && e.stack || e).slice(0, 300)); return []; } };
-  const on = T({}), off = T({ set: { weeds: 0 } }), noEd = T({ edgeD: null }), offB = T({ edgeOn: false });
+  const T = q => { try { return tufts(field(Object.assign({}, o, q, { set: Object.assign({ minH: 0.3 }, q.set) }))); } catch (e) { ok(false, '10 the field plants: ' + String(e && e.stack || e).slice(0, 300)); return []; } };
+  const on = T({}), off = T({ set: { weeds: 0, forestIn: [0, 0] } }), noEd = T({ edgeD: null }), offB = T({ edgeOn: false });
   const inB = P => P.filter(p => p[0] > 34.3 && p[0] < 36.7 && Math.abs(p[1]) < 40), away = P => P.filter(p => p[0] > 8 && p[0] < 31 && Math.abs(p[1]) < 40);
   const mh = P => P.reduce((a, p) => a + p[2], 0) / Math.max(1, P.length), key = P => P.map(p => p.map(v => v.toFixed(4)).join(',')).sort().join(';');
   const rD = inB(on).length / Math.max(1, inB(off).length), rH = mh(inB(on)) / Math.max(1e-9, mh(inB(off)));
