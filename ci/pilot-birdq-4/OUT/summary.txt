@@ -61,3 +61,102 @@ ROLL   t | phase | V | acc | thrust N | pitch deg | thr de dr brake | wheels | d
   11.5 | STOPPED | 0.13 | -0.13 | -0 | 5.9 | 0.00 0.35 0.00 0.25 | 3 | gPeak=1.5925469133267947,armedN=2
   12.0 | STOPPED | 0.07 | -0.13 | -0 | 5.9 | 0.00 0.35 0.00 0.25 | 3 | gPeak=1.5925469133267947,armedN=2
 VERDICTS 8 rejected-takeoff: not accelerating (-0.39 m/s^2 at V=6.1) — thrust is going nowhere
+== 19c27d9b65 2026-12-30 17:33:35 +0100 GRASS V160: the user's row with reach 160 (was 310, then 220) and block 4, all else theirs - COVER 8n / 22a state  | build exit 0
+  diag exit 0
+BUILD nodes 91 beams 391 node mass 386.4 kg, CG x 1.598 y 0.533
+ENGINE node 46 ENGL at 2.486,1.004,-0.154 bearers 8: ENGR@2.49,1.00,0.15 | S3TL@2.53,0.27,-0.05 | S3BL@2.53,0.18,-0.05 | S3BR@2.53,0.18,0.05 | S3TR@2.53,0.27,0.05 | S2TL@1.85,1.12,-0.27 | S2TR@1.85,1.12,0.27 | CGE@2.32,1.00,0.00
+ENGINE node 47 ENGR at 2.486,1.004,0.154 bearers 8: ENGL@2.49,1.00,-0.15 | S3TR@2.53,0.27,0.05 | S3BR@2.53,0.18,0.05 | S3BL@2.53,0.18,-0.05 | S3TL@2.53,0.27,-0.05 | S2TR@1.85,1.12,0.27 | S2TL@1.85,1.12,-0.27 | CGE@2.32,1.00,0.00
+ROLL   t | phase | V | acc | thrust N | pitch deg | thr de dr brake | wheels | damage
+   0.5 | ROLL | 0.00 | 0.00 | 0 | 5.9 | 0.00 -0.00 0.00 0.00 | 3 | gPeak=1.5925469133267947,armedN=2
+   1.0 | ROLL | 1.14 | 2.27 | 1007 | 5.3 | 1.00 0.00 0.27 0.00 | 3 | gPeak=1.5925469133267947,armedN=2
+   1.5 | ROLL | 2.27 | 2.27 | 1007 | 5.7 | 1.00 -0.00 0.41 0.00 | 3 | gPeak=1.5925469133267947,armedN=2
+   2.0 | ROLL | 3.41 | 2.28 | 1006 | 5.7 | 1.00 0.00 0.31 0.00 | 3 | gPeak=1.5925469133267947,armedN=2
+   2.5 | ROLL | 4.56 | 2.30 | 1005 | 5.2 | 1.00 0.02 0.29 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   3.0 | ROLL | 5.66 | 2.18 | 1004 | 4.5 | 1.00 0.03 0.06 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   3.5 | ROLL | 6.73 | 2.15 | 1002 | 3.1 | 1.00 0.06 0.05 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   4.0 | ROLL | 7.74 | 2.02 | 1000 | 2.4 | 1.00 0.04 0.61 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   4.5 | ROLL | 8.58 | 1.68 | 999 | 2.7 | 1.00 0.04 0.21 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   5.0 | ROLL | 9.19 | 1.23 | 998 | 0.2 | 1.00 0.11 -0.34 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   5.5 | ROLL | 9.58 | 0.77 | 997 | -0.1 | 1.00 0.05 -0.79 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   6.0 | ROLL | 9.31 | -0.53 | 999 | -0.5 | 1.00 0.10 -0.23 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   6.5 | ROLL | 7.91 | -2.80 | 1002 | -1.2 | 1.00 0.08 0.33 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   7.0 | ROLL | 6.09 | -3.65 | 1003 | 0.3 | 1.00 0.03 0.88 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   7.5 | ROLL | 6.00 | -0.17 | 1003 | 2.6 | 1.00 0.00 0.95 0.00 | 2 | gPeak=1.5925469133267947,armedN=2
+   8.0 | ROLL | 6.11 | 0.22 | 1003 | 5.6 | 1.00 -0.04 0.88 0.00 | 3 | gPeak=1.5925469133267947,armedN=2
+   8.5 | ABORT | 4.83 | -2.57 | -1 | 5.9 | 0.00 0.35 0.64 0.06 | 3 | gPeak=1.5925469133267947,armedN=2
+   9.0 | ABORT | 2.54 | -4.58 | -0 | 5.7 | 0.00 0.35 0.19 0.07 | 3 | gPeak=1.5925469133267947,armedN=2
+   9.5 | ABORT | 0.95 | -3.17 | -0 | 5.8 | 0.00 0.35 -0.36 0.00 | 3 | gPeak=1.5925469133267947,armedN=2
+  10.0 | STOPPED | 0.39 | -1.12 | -0 | 6.0 | 0.00 0.35 -0.33 0.25 | 3 | gPeak=1.5925469133267947,armedN=2
+  10.5 | STOPPED | 0.25 | -0.29 | -0 | 6.0 | 0.00 0.35 0.00 0.25 | 3 | gPeak=1.5925469133267947,armedN=2
+  11.0 | STOPPED | 0.20 | -0.09 | -0 | 5.9 | 0.00 0.35 0.00 0.25 | 3 | gPeak=1.5925469133267947,armedN=2
+  11.5 | STOPPED | 0.13 | -0.13 | -0 | 5.9 | 0.00 0.35 0.00 0.25 | 3 | gPeak=1.5925469133267947,armedN=2
+  12.0 | STOPPED | 0.07 | -0.13 | -0 | 5.9 | 0.00 0.35 0.00 0.25 | 3 | gPeak=1.5925469133267947,armedN=2
+VERDICTS 8 rejected-takeoff: not accelerating (-0.39 m/s^2 at V=6.1) — thrust is going nowhere
+== PARAMS and OUT@7.5 that differ, before (dffa6a78b9) -> after (00251b5d22)
+  PARAMS < stabTrim=0.0740
+  PARAMS > stabTrim=0.0748
+  OUT@7.5 < V=15.2952
+  OUT@7.5 < Veas=15.2945
+  OUT@7.5 < Vg=15.2952
+  OUT@7.5 < aeroFy=817.0311
+  OUT@7.5 < alpha=-0.0198
+  OUT@7.5 < alt=0.9163
+  OUT@7.5 < beta=-0.0001
+  OUT@7.5 < dbgAl=-0.0824
+  OUT@7.5 > V=5.9999
+  OUT@7.5 > Veas=5.9997
+  OUT@7.5 > Vg=5.9999
+  OUT@7.5 > aeroFy=378.5867
+  OUT@7.5 > alpha=0.0351
+  OUT@7.5 > alt=0.9237
+  OUT@7.5 > beta=0.0948
+  OUT@7.5 > dbgAl=0.2418
+  OUT@7.5 < densityAlt=0.9163
+  OUT@7.5 > densityAlt=0.9237
+  OUT@7.5 < gndSampled=453.0000
+  OUT@7.5 < gndSkipped=7555.0000
+  OUT@7.5 < hdg=-3.1412
+  OUT@7.5 < nz=1.0245
+  OUT@7.5 < nzMax=1.2836
+  OUT@7.5 < nzMin=0.7408
+  OUT@7.5 > gndSampled=286.0000
+  OUT@7.5 > gndSkipped=7722.0000
+  OUT@7.5 > hdg=-1.7389
+  OUT@7.5 > nz=1.0026
+  OUT@7.5 > nzMax=1.3002
+  OUT@7.5 > nzMin=0.7404
+  OUT@7.5 < pitch=-0.0097
+  OUT@7.5 < planeFy=[803.813]
+  OUT@7.5 > pitch=0.0451
+  OUT@7.5 > planeFy=[237.164]
+  OUT@7.5 < r=-0.0010
+  OUT@7.5 > r=-0.1999
+  OUT@7.5 < roll=0.0016
+  OUT@7.5 < rpm=[2309.017]
+  OUT@7.5 < rpmEng=[6049.623]
+  OUT@7.5 > roll=0.0163
+  OUT@7.5 > rpm=[2286.499]
+  OUT@7.5 > rpmEng=[5990.627]
+  OUT@7.5 < stabFy=13.5307
+  OUT@7.5 < tailEps=0.0293
+  OUT@7.5 < thrust=980.9957
+  OUT@7.5 > stabFy=271.7819
+  OUT@7.5 > tailEps=0.0343
+  OUT@7.5 > thrust=1003.1374
+  OUT@7.5 < thrustPer=[980.996]
+  OUT@7.5 < twAng=[0.007,0.000]
+  OUT@7.5 < twF=[0.045,0.000]
+  OUT@7.5 < twFmax=[0.034,0.000]
+  OUT@7.5 < twGrip=201.6840
+  OUT@7.5 > thrustPer=[1003.137]
+  OUT@7.5 > twAng=[0.475,0.000]
+  OUT@7.5 > twF=[0.099,0.000]
+  OUT@7.5 > twFmax=[0.074,0.000]
+  OUT@7.5 > twGrip=204.9051
+  OUT@7.5 < vs=0.0271
+  OUT@7.5 < wash=20.1985
+  OUT@7.5 > vs=0.0016
+  OUT@7.5 > wash=26.9656
+  OUT@7.5 < wingFy=803.8134
+  OUT@7.5 > wingFy=237.1642
+DONE birdq-4
