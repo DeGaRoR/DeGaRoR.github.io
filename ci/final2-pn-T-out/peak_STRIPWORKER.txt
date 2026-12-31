@@ -1,1 +1,1 @@
-1459376 1379440 1379440 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_stripworker_check.js --ch
+8501624 8421688 8421688 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_stripworker_check.js --ch
