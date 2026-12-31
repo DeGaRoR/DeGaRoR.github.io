@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-31T12:53:11Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-31T15:34:15Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: b6s-7 HERE (alone); then idle
-- last progress: 12:53Z ws921-1 STOPPED and PUSHED (2f9a7f8a9): 8 PASS incl. UISMOKE (node), TERRAINMATCH FAIL (11 rows), CONTACT FAIL (7 rows), 4 not run. b6s-7 started.
-- queue: b6s-7 (Brutus-6 TRIAL slow half W7; 9185378d8b, grandparent 05d1a4a4db checked): RUNNING HERE since 12:52Z; then idle (REDS: nothing more)
+- running job: idle - queue empty (REDS: nothing more after b6s-7)
+- last progress: 15:34Z b6s-7 PUSHED (42c792d94): REDS C30F W 7 DONE 15:33:34: PASS 7 / FAIL 1 / NO VERDICT 0 - DMGCLUSTERS' 3 FAIL rows are c30f-W7's word for word; DERIVED list:8,10,1,17,23,57 all PASS; 0 OOM kills.
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -252,6 +252,7 @@
 - plantcuts-6 (* A0 REDS; 57521a2908; 09:44-10:07Z): A all 5 PASS (15e 100.0 %); M1 FAIL 15d; M5/M6/M7/M8 FAIL 15e (M7 74.2 %, M8 82.2 %); counts 1/2/2/1/1; out 66442c58f
 - b6t-7 (* A0 REDS; Brutus-6 TRIAL fast half W7, 0638c566c5; 10:16-10:50Z): PASS 46 / FAIL 0 / NO VERDICT 0, 18/18 lines exit 0, 0 kills; out 250965eda
 - ws921-1 (* A0 REDS; 23a105e10c; TAKEN OUT): STOPPED after PREMISES; 8 PASS (UISMOKE ran, node), TERRAINMATCH FAIL 11 rows, CONTACT FAIL 7 rows; ROADLOD/SMALLFAR/COMPSTEPS/M1 not run; out 2f9a7f8a9
+- b6s-7 (* A0 REDS; Brutus-6 TRIAL slow half W7, 9185378d8b; 12:52-15:33Z): PASS 7 / FAIL 1 (DMGCLUSTERS = c30f-W7's 3 rows word for word) / NO VERDICT 0; DERIVED 6/6 PASS; out 42c792d94
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
