@@ -55,3 +55,5 @@ final2-pn-A HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 start 2026-12-30T22:17
    FLOATCG exit 0 04:22:28, wall 985 s: GATE FLOATCG: PASS;
 == FLYPOSE start 04:22:31
    FLYPOSE exit 0 04:23:45, wall 74 s: GATE FLYPOSE: PASS;
+== FLYTANK start 04:23:47
+   FLYTANK exit 0 04:33:46, wall 599 s: GATE FLYTANK: PASS;
