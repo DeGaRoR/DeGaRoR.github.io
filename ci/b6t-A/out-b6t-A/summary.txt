@@ -20,3 +20,9 @@ GATE COVERBLOCKS
 GATE COVERBLOCKS: PASS
 COVERBLOCKS PASS   534.4 s
 == line 6 start 10:28:44: COVERBLOCKS_CONTROL=nodrop node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS   # the control: must print FAIL 15b
+   line 6 exit 1 10:37:45
+GATE COVERBLOCKS
+  FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))
+GATE COVERBLOCKS: FAIL (1)
+COVERBLOCKS FAIL   541.1 s
+== line 7 start 10:37:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
