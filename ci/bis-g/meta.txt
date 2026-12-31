@@ -1,0 +1,15 @@
+TREE g: worktree /workspace/wt-bis-g, HEAD 10c223d3d8318f95983216b88f0ad798b91050dc = merge --no-ff of f21c9f56be into 6758e30af5 (local only, never pushed)
+== git log --oneline 6758e30af5..f21c9f56be
+f21c9f56be WS-897 THE CARD TURNS WITH ITS TREE: the impostor reads the instance's yaw - the view into the tree's own frame before the fold, the quad and the sheet's normal turned back out (the user 30 Dec: "impostors often look lined up ... they all show the same side to the camera")
+== git diff --stat 6758e30af5 HEAD -- flyDiy/src
+ flyDiy/src/viewer/render_world.js | 62 +++++++++++++++++++++++++++------------
+ flyDiy/src/viewer/stand_cards.js  |  2 +-
+ 2 files changed, 45 insertions(+), 19 deletions(-)
+merge: clean, no conflicts; then rm -rf flyDiy/tools/.joincache; node tools/build.js | exit 0 (built files left uncommitted)
+== the gate files, untouched (sha256):
+ee168284d46c1ec99e9eb605c4aecc10620115aebb547f29123a20eec5d356cc  _posetol_check.js
+40d556a74db136630ce33a77875dd2fc3e8f3f8b3a219569d731fa602b0d2cb9  _dmg_upload_check.js
+== DIAG: WORKER-6 does not edit gate files (its user's rule). A0's 5 replacements (each count 1) were made in COPIES:
+   tools/_posetol_DIAGCOPY_w6.js, tools/_dmg_upload_DIAGCOPY_w6.js (untracked, never committed). Their runs give the DIAG lines;
+   the VERDICTS of record are the untouched gates' own runs (gate_*.log). The copies re-spawn themselves (__filename) as the gates do.
+nproc 4, node v22.24.0; NODE_OPTIONS=--max-old-space-size=13000; every run alone
