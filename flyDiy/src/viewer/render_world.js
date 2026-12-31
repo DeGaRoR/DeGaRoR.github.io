@@ -6379,6 +6379,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // same material, the same band edges, the same program - is made once per planting (`memo`), not once per
     // subject and series. A planting disposes what it made (plantedKit / SHAPE.kit), so the two plantings keep
     // their own memo: neither disposes a clone the other still draws.
+    // WS-903 (A0 31 Dec): ?impfrom=2 bakes the card from the rung it takes over from (L2) instead of L0, for the A / B pictures (a one-rung series
+    // keeps its only rung); 0 / absent = L0 as before
+    const IMP_FROM = (() => { try { const m = /[?&]impfrom=([0-9])(?:&|$)/.exec(location.search || ''); return m ? +m[1] : 0; } catch (e) { return 0; } })();
     const ladderFor = (key, ser, memo) => {
       const S = treeList().find(e => e.key === key).sub;
       const list = (S[ser] && S[ser].length) ? S[ser] : S.rungs;
@@ -6391,8 +6394,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           geo: q.geo, mat: once('m' + q.mat.uuid + '|' + r + '|' + n, () => bandMat(q.mat, r, n)),
           depth: once('d' + q.mat.uuid + '|' + r + '|' + n, () => bandDepth(q.mat, r, n)) })) });
       }
-      const B0 = treeBuild(THREE, key, 0, ser);
-      return { name: ser, ladder, parts: B0.parts, scaleY: B0.scaleY || 1, made: IH.made(ser, TREE_MIX.furnished) };   // made: is its sheet made (TREE-SHEETS)
+      const B0 = treeBuild(THREE, key, 0, ser), BI = IMP_FROM > 0 && n > 1 ? treeBuild(THREE, key, Math.min(IMP_FROM, n - 1), ser) : B0;   // (WS-903 ?impfrom=)
+      return { name: ser, ladder, parts: BI.parts, scaleY: B0.scaleY || 1, made: IH.made(ser, TREE_MIX.furnished) };   // made: is its sheet made (TREE-SHEETS)
     };
     // The streamed fill below dresses its own material with this too, so it
     // lives outside the replant, with the registers.
