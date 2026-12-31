@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-31 12:17Z
+# WORKER-2 status, 2026-12-31 13:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1479,6 +1479,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:16 A0: b6t-2 (the Brutus-6 TRIAL fast half, N=2, claude/ci/b6t-1 0638c566c; parent 05d1a4a4db checked by the runner) STARTED, pass 1; → claude/ci-results-b6t-2
 - 10:34 DONE b6t-2 (0638c566c): REDS C30F W 2 DONE 10:34:01: PASS 34 / FAIL 1 / NO VERDICT 0, one pass. FAIL: DMGTYRE (3) = the same 3 taxi-turn radii as c30f (x0.779/0.689/0.780 vs 0.80-1.10), rows copied into w2_note (the runner's grep missed them). LAZY PASS (row :345 now ok). Pushed claude/ci-results-b6t-2. W2 IDLE
 - 12:17 A0: b6s-2 (the Brutus-6 TRIAL slow half, N=2, claude/ci/b6s-1 9185378d8; grandparent 05d1a4a4db checked by the runner) STARTED, pass 1; → claude/ci-results-b6s-2
+- 13:36 b6s-2 pass 1 done to line 7 (CABINFIRST, RESTCAREFUL, CESSNAVREF, FLOATCG, CABINFAR: PASS); pass 2 from line 8 (SKIP-AMPHIB) whole
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
