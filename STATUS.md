@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T18:27:44Z)
+# WORKER-3 status (2026-12-31T18:38:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3169,6 +3169,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     4925005342b46c5b69615d2e14c2e2291e5f6a371a78cce57005434692b197f5  version.json
     da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
   POSETOL alone (--jobs=1, 3 h copy, 13000 MB) running, ~11 min; push -> claude/ci-results-f2-posetol the moment it ends.
+[18:38Z] * A0 REDS: f2-posetol DONE 18:38Z, PUSHED: claude/ci-results-f2-posetol c62557a974 (summary.txt with every row, sha256s; run1.log in full). On brutus6-final-2 7024da2017, built from sources here. POSETOL alone: exit 0, wall 644 s, GATE POSETOL: PASS, peak tree RSS 9958 MB. No FAIL row. Cockpit: 'PASS 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [60 frames, 0.038 px]'. 'PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]'. So with pilot-rwysrc-7 reverted, POSETOL is GREEN (it was red 2/2 on final 5821f9cdfc). Queue EMPTY; W3 free.
 
 ## Running now
 none
