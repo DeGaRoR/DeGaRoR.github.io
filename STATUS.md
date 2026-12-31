@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T02:21:55Z (UTC)
+- updated: 2026-12-31T02:27:42Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T02:21:55Z pilot-birdq-4 ended; holding
+- running: pilot-birdq-5 (the Birdman census, ~73 cards, 2 shards)
+- last progress: 2026-12-31T02:27:42Z pilot-birdq-5 starts: run.sh as committed
 
 ## Queue (in order)
-RUNNING: pilot-birdq-4 (283414728a, the Birdman diag in 3 worktrees, ~10 min) -> then HOLDING. HELD for a decision: ws846u-1n.
+RUNNING: pilot-birdq-5 (6962acace3, the census of ~73 test copies, 2 shards, ~1-1.5 h) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -203,6 +203,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - pilot-birdq-1 (* A0 REDS for Pilot): DONE 23:59Z 30 Dec, run.sh exit 0: unshallowed (exit 0, ~2 GB); ends master 19c27d9b65 exit 1 (rejected-takeoff), WS-088 4ab59993cf exit 0 (completed); BISECT exit 1 (the second checkout refused: local changes to HANDOVER.md - the script's) -> claude/ci-results-pilot-birdq-1
 - pilot-birdq-2 (* A0 REDS for Pilot): DONE 00:11Z 31 Dec, run.sh exit 0: ends bad 72ca00452a exit 1, WS-088 exit 0; BISECT exit 2 - all 433 steps SKIP (tools/build.js not found: the worktree's flyDiy/ held the repo root's tree), 'first bad could be any of f6d88d5ca4, 72ca00452a' -> claude/ci-results-pilot-birdq-2 (NOTES_worker6.txt)
 - pilot-birdq-3 (* A0 REDS for Pilot): DONE 01:48Z 31 Dec, run.sh exit 0: ends bad 72ca00452a exit 1, WS-088 exit 0; BISECT exit 0, 9 steps, 0 skips: FIRST BAD 00251b5d22 (HOTFIX 54: merge claude/ready/ws068-mount-reland-1 - 61_gen_frame.js, 64b_gen_design.js, 64c_gen_aids.js ...); last good dffa6a78b9 -> claude/ci-results-pilot-birdq-3
+- pilot-birdq-4 (* A0 REDS for Pilot): DONE 02:2xZ 31 Dec, run.sh exit 0: the diag on dffa6a78b9 (lifts off at 12.0 s, 22.7 m/s), 00251b5d22 and 19c27d9b65 (identical: swing r -0.20, rudder to 0.95, decelerates from 9.6 m/s, ABORT 8.5 s); the after build has 8 engine bearers (S2TL/S2TR added) -> claude/ci-results-pilot-birdq-4
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
