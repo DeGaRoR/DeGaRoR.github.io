@@ -52,3 +52,7 @@ SEATCULL  PASS  1077.0 s
    line 13 exit 0 00:00:30 wall 141 s, peak RSS one process 4860 MB, all processes 4860 MB (ps every 10 s)
 GATE SHEDSHADOW: PASS
 SHEDSHADOW PASS   139.0 s
+== line 14 start 00:00:32: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMDIVERGE
+   line 14 exit 0 00:07:23 wall 411 s, peak RSS one process 7836 MB, all processes 7929 MB (ps every 10 s)
+GATE SIMDIVERGE: PASS
+SIMDIVERGE PASS   407.0 s
