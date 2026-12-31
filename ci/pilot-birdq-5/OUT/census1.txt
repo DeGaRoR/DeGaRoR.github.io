@@ -19,3 +19,6 @@ no     build_v8_twin-boom_2026-09-11.json | completed | quality pass air 267.5 s
 no     c172r_wipline2350_landprop_2026-10-20.json | rejected-takeoff | quality null air 0.0 s | pitch - -, bank - -, speed - -, att - -, vs - - | roll: rudder max 0.30, heading max 2.3 deg | 40 rejected-takeoff: stuck on the hump at V=0.0 (-0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats) | wall 28 s
 no     carbon_cub_ss_pod.json | completed | quality pass air 240.8 s | pitch 1.6 pass, bank 5 pass, speed 1.21 pass, att 24 / 16 / -8 pass, vs 0.25 pass | roll: rudder max 0.60, heading max 5.2 deg | - | wall 43 s
 no     cessna172_2026-09-20_corrected.json | completed | quality pass air 302.6 s | pitch 3 pass, bank 4.9 pass, speed 1.24 pass, att 24 / 12 / -2 pass, vs 0.32 pass | roll: rudder max 0.23, heading max 2.6 deg | - | wall 71 s
+no     cessna172r_pre_refit_2026-11-08.json | completed | quality pass air 305.3 s | pitch 2.4 pass, bank 6.2 pass, speed 1.24 pass, att 24 / 12 / -2 pass, vs 0.23 pass | roll: rudder max 0.22, heading max 2.4 deg | - | wall 74 s
+ERROR  cessnaMetal | ENOENT: no such file or directory, open '/workspace/wt-pilot-birdq-5/flyDiy/tools/fixtures/test_copies/cessnaMetal' | wall 0 s
+ERROR  (1).json | ENOENT: no such file or directory, open '/workspace/wt-pilot-birdq-5/flyDiy/(1).json' | wall 0 s
