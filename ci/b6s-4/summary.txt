@@ -1,2 +1,2 @@
-RUNNING b6s-4 on WORKER-4, 12:46Z; run.sh's summary so far: ci/b6s-4/out-b6s-4/summary.txt; its last line:
-== line 4 start 12:46:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS109
+RUNNING b6s-4 on WORKER-4, 13:16Z; run.sh's summary so far: ci/b6s-4/out-b6s-4/summary.txt; its last line:
+== line 5 start 13:16:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ALTIPORT

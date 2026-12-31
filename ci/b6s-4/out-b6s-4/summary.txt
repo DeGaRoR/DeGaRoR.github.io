@@ -8,3 +8,7 @@ b6s-W4 HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e start 2026-12-31T12:15:52Z
 GATE SIMWORKER-EDGES: PASS
 SIMWORKER-EDGES PASS  1807.9 s
 == line 4 start 12:46:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS109
+   line 4 exit 0 13:16:07
+GATE WS109: PASS
+WS109     PASS  1804.2 s
+== line 5 start 13:16:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ALTIPORT
