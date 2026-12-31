@@ -1,1 +1,2 @@
 job plantcuts-5 (* A0 REDS); ref 89f02bce0ceed1b90683659c65c6d33e5a3f547e (claude/ready/plantcuts-5); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash /tmp/claude-0/s/037449165271/scratchpad/pc5job/job.sh "$PWD/out-pc5" (read first, node only); one lane; WORKER-7 start 2026-12-31T09:23:20Z
+run.sh rc 0 end 2026-12-31T09:43:47Z; HEAD after 89f02bce0ceed1b90683659c65c6d33e5a3f547e; tracked files changed after: 8; OOM kills during 0
