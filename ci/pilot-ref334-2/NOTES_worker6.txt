@@ -1,0 +1,12 @@
+NOTES (WORKER-6) on ref334-2:
+- CHECK ref334.js exit 0, BUILD exit 0, PROBE exit 1 (a THROW, 32 s in); run.sh exit 0. 05:24:10-05:24:42Z.
+- The probe THREW at the first (B) point (take-off condition, gear down, variant LIVE):
+    ci/ref334-2/ref334.js:97  const A = att(sim), thd = (A.th - lastA.th) / DT, phd = (A.ph - lastA.ph) / DT, lastA = A;
+    ReferenceError: Cannot access 'lastA' before initialization   (at flyS, called from line 125)
+  'lastA' is declared by the same const statement that reads it (temporal dead zone). node --check cannot see this.
+- Before the throw, variant LIVE only:
+  (A1 assist): lift-off 17.9 s at 45.0 m/s (101 mph); |rudder| max 57.3 deg, at the 28 deg stop 57 % of the time, past it 12 %.
+  (A2 smooth): "lift-off at 0.0 s, 47.7 m/s (107 mph)", |rudder| max 5.7 deg, and an EMPTY rudder-by-speed row: it reads as
+    starting already airborne (no ground roll recorded) - worth a look by the harness's author.
+  Climb: "climbed to 300 m in 34 s at 63.7 m/s" (the 60 m cut no longer fires).
+- So NO (B) row, and neither NEW variant, was measured: NO VERDICT on (B).
