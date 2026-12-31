@@ -1,14 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T12:31:30Z (UTC)
+- updated: 2026-12-31T12:49:58Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws921-1 HERE; then a TERRAINMATCH base run on master; then b6s-7
-- last progress: 12:31Z ws921-1: PATCHFAR PASS (32 checks), COMMITHYGIENE PASS, TERRAINMATCH FAIL (11 rows: strip heights w16/w17/w18 x2 profiles, '0 parks', 4 budget rows vs d1a754b94) - a base run on master follows. CORRECTION stands: UISMOKE is node (vm), not a browser gate.
-- queue: ws921-1 (WS-921; 23a105e10c): RUNNING HERE since 12:16Z
-ws921-1 base: TERRAINMATCH alone on master 6758e30af5 (my addition, ~10 min, to read its 11 reds row for row) - into ci/ws921-1-base-master/ of the same branch
-b6s-7 (Brutus-6 TRIAL slow half W7; 9185378d8b, grandparent 05d1a4a4db checked): NEXT after those
+- running job: ws921-1 (stopping after PREMISES); then b6s-7; then idle
+- last progress: 12:49Z ws921-1 stopped at REDS' ask after PREMISES; master TERRAINMATCH base run CANCELLED (unstarted); b6s-7 next
+- queue: ws921-1 (WS-921; 23a105e10c; TAKEN OUT by A0): RUNNING HERE - PREMISES finishes, then it stops
+b6s-7 (Brutus-6 TRIAL slow half W7; 9185378d8b, grandparent 05d1a4a4db checked): NEXT, straight after; then idle (REDS: nothing more)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
