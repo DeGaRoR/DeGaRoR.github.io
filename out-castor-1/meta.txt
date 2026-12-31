@@ -1,0 +1,3 @@
+castor-1 (A0 REDS), WORKER-10, its own container, ALONE, node only; UTC start 2026-12-31T05:53:23Z; nproc 4; node v22.24.0
+HEAD ddd6e8d27e9827764ade667339caa3f61f321ac3 (want ddd6e8d27e9827764ade667339caa3f61f321ac3); brutus5-final-3 e7faf15733 an ancestor: yes
+each gate: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<ID> (the 3 h copy: sed 1800_000 -> 10800_000, cmp'd), from flyDiy/
