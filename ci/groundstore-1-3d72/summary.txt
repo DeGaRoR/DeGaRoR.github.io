@@ -156,3 +156,5 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
       BOOT count |   ok: 67 cards well-formed (now 6, island 10, game 10, fly 18, garage 23)
 08:05:28 B FRAMECOST start
 08:14:01    B FRAMECOST exit 0, wall 512.9 s, peak RSS whole tree 10542 MB / largest process 5341 MB: GATE FRAMECOST: PASS   FRAMECOST PASS 512.7 s
+08:14:06 HANGARVIEW row 3a (ok or FAIL), word for word:
+08:14:06 DONE PASS 13 / FAIL 1 / NO VERDICT 0 (14 gates; the control apart: control OK: printed FAIL 15b and ended GATE COVERBLOCKS: FAIL (3))
