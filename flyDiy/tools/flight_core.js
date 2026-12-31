@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 75142c3b5c09f07d
+// body-sha256: 3f269ee6943777dc
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -5451,6 +5451,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   //  new overlay taken - so that its stepped form below runs the SAME statements round a composition spread over slices)
   function premisesDrop() {
     for (let i = aerodromes.length - 1; i >= 0; i--) if (aerodromes[i].premises) aerodromes.splice(i, 1);
+    REG_VER++;   // (REG-GRID: the registry changed - its grid is re-made at the next query)
     PM = null; PMrec = null;
     aeroTreeBox = null; aeroBushRect = null;   // G1091: the aerodromes change with the premises
     if (typeof terrainClear === 'function') terrainClear();   // the ground moved (G407: the height memo)
@@ -5485,6 +5486,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     if (ISL && PM.aerodromes.some(a => a.id === 'HOME')) { const i = aerodromes.findIndex(a => a.id === 'HOME' && !a.premises); if (i >= 0) aerodromes.splice(i, 1); }
     PM.aerodromes.forEach((a, i) => { aerodromes.push(a); if (typeof AIRFIELD_SITES !== 'undefined') { const st = PM.runways[i] && PM.runways[i].site; if (st) AIRFIELD_SITES[a.id] = st; else delete AIRFIELD_SITES[a.id]; } });
     if (gmW.want && ISL && ISL.hMaxRect) gmWorldPM();   // (WS-862: the world-wide ceiling's premises part, here in the set - never in a frame)
+    REG_VER++;   // (REG-GRID: the registry changed)
     return PM;
   }
   function setPremises(rec0, extra) {
@@ -5644,23 +5646,63 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // strip's own footprint (strips: the hdg-rotated box with the same kind of
   // margin the pad carve uses; meadows: their radius), and everything
   // outside it still belongs to the classifier.
-  const regSurf = (x, z) => {
-    for (const a of aerodromes) {
-      if (a.surface == null) continue;
-      if (a.kind === 'meadow') {
-        const dx = x - a.x, dz = z - a.z;
-        if (dx * dx + dz * dz <= a.r * a.r) return a.surface;
-      } else {
-        // (G614: past the box's corner radius no rotation can bring the point inside it - no trig; the same answer)
-        const ex = x - a.x, ez = z - a.z, hl = a.len / 2 + 20, hw = a.wid / 2 + 6;
-        if (ex * ex + ez * ez > (hl * hl + hw * hw) * (1 + 1e-9)) continue;
-        const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg);
-        const u = (x - a.x) * c + (z - a.z) * s,
-              v = -(x - a.x) * s + (z - a.z) * c;
-        if (Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6)
-          return a.surface;
-      }
+  //
+  // THE REGISTRY'S GRID - CONTRACT, READ BEFORE CHANGING AN AERODROME RECORD (REG-GRID, * Engines · heat, 29 Dec 2026; A0):
+  // the registry (`aerodromes`) changes ONLY in this world - its build, and premisesDrop / premisesTake (setPremises and its
+  // stepped form: the editor's moves and a career's stages recompose through them) - and each bumps REG_VER. A caller that
+  // changes a record IN PLACE (a.x, a.z, a.hdg, a.len, a.wid, a.r, a.kind, a.surface) MUST call world.registryChanged() after
+  // it, or the three queries below answer for the record where it was. GATE REGGRID walks those paths and holds the grid to
+  // the full scan (regSurfScan / regMarginScan / inRunBoxScan), so a future in-place move without the call turns it red.
+  // Why (the w8 profile, w8probe-2 / surf3c-1): off every premises surface each wheel query walked EVERY record here - regSurf
+  // twice, regMargin, inRunBox - ~0.7 ms a step at the Hiking Strip on the cloud's core. THE SAME ANSWERS BY CONSTRUCTION:
+  // each record with a surface is filed, in the registry's order, in every RG_C cell its REACH meets - a strip: the circle
+  // round its margin box's corners (no rotation brings a point past it into the box), a meadow: its radius, each grown by
+  // 1 ppm + 1 m - and a query walks its own cell's records in that order with the scan's own per-record tests (regSurfHit,
+  // regMarginOf, inRunBoxHit: one copy of each, shared). A point outside a record's reach passes none of its tests, so the
+  // records the cell leaves out answer nothing the scan would. A record with a non-finite centre, size or heading, a reach
+  // over 4096 cells, or a query at a non-finite point: the scan answers. Re-made when REG_VER or the registry's length moves.
+  const RG_C = 256, RG_NONE = Object.freeze([]);
+  var REG_VER = 0, regGrid = null;   // (`var`, as aeroTreeBox: setPremises bumps it during the build, before this line - which then starts both afresh)
+  const registryChanged = () => { REG_VER++; };
+  function regCells() {
+    const n = aerodromes.length;
+    if (regGrid && regGrid.ver === REG_VER && regGrid.n === n) return regGrid.cells;
+    let cells = new Map();
+    for (let i = 0; i < n && cells; i++) {
+      const a = aerodromes[i]; if (a.surface == null) continue;
+      const mead = a.kind === 'meadow';
+      if (!(isFinite(a.x) && isFinite(a.z) && (mead ? isFinite(a.r) : isFinite(a.len) && isFinite(a.wid) && isFinite(a.hdg)))) { cells = null; break; }
+      const hl = a.len / 2 + 20, hw = a.wid / 2 + 6, R = (mead ? Math.abs(a.r) : Math.sqrt(hl * hl + hw * hw)) * (1 + 1e-6) + 1;
+      const i0 = Math.floor((a.x - R) / RG_C), i1 = Math.floor((a.x + R) / RG_C), j0 = Math.floor((a.z - R) / RG_C), j1 = Math.floor((a.z + R) / RG_C);
+      if ((i1 - i0 + 1) * (j1 - j0 + 1) > 4096) { cells = null; break; }
+      for (let ci = i0; ci <= i1; ci++) for (let cj = j0; cj <= j1; cj++) { const k = ci * 65536 + cj; let l = cells.get(k); if (!l) cells.set(k, l = []); l.push(i); }
     }
+    regGrid = { ver: REG_VER, n, cells };
+    return cells;
+  }
+  // the record indices to walk for (x, z), in the registry's order; null = walk them all (the scan)
+  const regList = (x, z) => { if (!(isFinite(x) && isFinite(z))) return null; const cells = regCells(); return cells ? (cells.get(Math.floor(x / RG_C) * 65536 + Math.floor(z / RG_C)) || RG_NONE) : null; };
+  // (the scan's own per-record test, unchanged: does the point fall in this record's declared box - margin included - or circle)
+  const regSurfHit = (a, x, z) => {
+    if (a.kind === 'meadow') {
+      const dx = x - a.x, dz = z - a.z;
+      return dx * dx + dz * dz <= a.r * a.r;
+    }
+    // (G614: past the box's corner radius no rotation can bring the point inside it - no trig; the same answer)
+    const ex = x - a.x, ez = z - a.z, hl = a.len / 2 + 20, hw = a.wid / 2 + 6;
+    if (ex * ex + ez * ez > (hl * hl + hw * hw) * (1 + 1e-9)) return false;
+    const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg);
+    const u = (x - a.x) * c + (z - a.z) * s,
+          v = -(x - a.x) * s + (z - a.z) * c;
+    return Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6;
+  };
+  const regSurfScan = (x, z) => {
+    for (const a of aerodromes) { if (a.surface == null) continue; if (regSurfHit(a, x, z)) return a.surface; }
+    return -1;
+  };
+  const regSurf = (x, z) => {
+    const L = regList(x, z); if (L === null) return regSurfScan(x, z);
+    for (let k = 0; k < L.length; k++) { const a = aerodromes[L[k]]; if (a.surface == null) continue; if (regSurfHit(a, x, z)) return a.surface; }
     return -1;
   };
   // GRASS-ON-GREEN (LOOK-1 with DIRT-STRIP, 16 Nov; the user: "green ground without grass looks bad"; WYSIWYG): THE MARGIN GIVES WAY.
@@ -5674,15 +5716,22 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   const drawnAt = (x, z) => { const c = coverAt(x, z); return !!(c && (c.kill >= 1 || c.surf)); };
   // the point is in SOME strip box's margin AND in NO strip's declared running box (DIRT-STRIP's review: where boxes overlap or abut,
   // a point on strip B's own running box may sit in A's margin - a declared, undrawn B has no kill to save it)
-  const regMargin = (x, z) => {
+  // (the scan's own per-record test: 2 = on its declared running box or in its meadow (the answer is false), 1 = in its margin, 0 = neither)
+  const regMarginOf = (a, x, z) => {
+    if (a.kind === 'meadow') { const dx = x - a.x, dz = z - a.z; return dx * dx + dz * dz <= a.r * a.r ? 2 : 0; }
+    const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg), u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
+    if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return 2;
+    return Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6 ? 1 : 0;
+  };
+  const regMarginScan = (x, z) => {
     let inMargin = false;
-    for (const a of aerodromes) {
-      if (a.surface == null) continue;
-      if (a.kind === 'meadow') { const dx = x - a.x, dz = z - a.z; if (dx * dx + dz * dz <= a.r * a.r) return false; continue; }
-      const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg), u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
-      if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return false;
-      if (Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6) inMargin = true;
-    }
+    for (const a of aerodromes) { if (a.surface == null) continue; const m = regMarginOf(a, x, z); if (m === 2) return false; if (m === 1) inMargin = true; }
+    return inMargin;
+  };
+  const regMargin = (x, z) => {
+    const L = regList(x, z); if (L === null) return regMarginScan(x, z);
+    let inMargin = false;
+    for (let k = 0; k < L.length; k++) { const a = aerodromes[L[k]]; if (a.surface == null) continue; const m = regMarginOf(a, x, z); if (m === 2) return false; if (m === 1) inMargin = true; }
     return inMargin;
   };
   // SURF-COST (* Engines · heat, 27 Dec 2026; the 1060's physics on home's taxi: the wheels' surface query, ~3 a substep, cost
@@ -5694,10 +5743,16 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // wid are read live every call. A NaN size skips no test (NaN compares false), as before
   const RUNBOX_TRIG = new WeakMap();
   const runBoxTrig = a => { let t = RUNBOX_TRIG.get(a); if (!t || t.h !== a.hdg) { t = { h: a.hdg, c: CORE_MATH.cos(a.hdg), s: CORE_MATH.sin(a.hdg) }; RUNBOX_TRIG.set(a, t); } return t; };
-  const inRunBox = (x, z) => { for (const a of aerodromes) { if (a.surface == null || a.kind === 'meadow') continue;
-    const R = (a.len + a.wid) / 2 + 1, dx = x - a.x, dz = z - a.z; if (dx > R || dx < -R || dz > R || dz < -R) continue;
+  // (the scan's own per-record test, unchanged; a running box lies inside its margin box, so inside the grid's reach)
+  const inRunBoxHit = (a, x, z) => {
+    const R = (a.len + a.wid) / 2 + 1, dx = x - a.x, dz = z - a.z; if (dx > R || dx < -R || dz > R || dz < -R) return false;
     const t = runBoxTrig(a), c = t.c, s = t.s, u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
-    if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return true; } return false; };
+    return Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2; };
+  const inRunBoxScan = (x, z) => { for (const a of aerodromes) { if (a.surface == null || a.kind === 'meadow') continue; if (inRunBoxHit(a, x, z)) return true; } return false; };
+  const inRunBox = (x, z) => {
+    const L = regList(x, z); if (L === null) return inRunBoxScan(x, z);
+    for (let k = 0; k < L.length; k++) { const a = aerodromes[L[k]]; if (a.surface == null || a.kind === 'meadow') continue; if (inRunBoxHit(a, x, z)) return true; }
+    return false; };
   // -> the island's own class where the margin / a shoulder gives way, else -1. Only a NATURAL class takes over (grass, the forest
   // floor, scree, rock): where the island calls the airfield built-up (HOME, w2: PAVED) the declared gravel stays
   // (SURF-COST: `ps` = PM.surfaceAt(x, z) when the caller has read it already - aeroSurfRaw - else it is read here, as before)
@@ -6386,6 +6441,9 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     wearScales: () => ({ 20: wearScale(20), 21: wearScale(21), 22: wearScale(22) }), setWearScales: o => { wearHold = o || null; },
     wxAt: (x, z) => { const s = aeroSurfRaw(x, z); return s >= 20 && s <= 22 && typeof GROUND_WX !== 'undefined' ? GROUND_WX.state(s, soilNow()) : null; },   // a weather strip's rung here (null off one)
     get slopeMax() { return PM ? undefined : SLOPE_MAX; },   // the cone's bound (30_solver.js); none under a premises layer
+    // REG-GRID (29 Dec): registryChanged() after any IN-PLACE edit of an aerodrome record (the contract above regSurf); the three
+    // registry queries through the grid and as the full scan, for GATE REGGRID and the probes
+    registryChanged, registryQueries: { regSurf, regMargin, inRunBox, regSurfScan, regMarginScan, inRunBoxScan },
     TILE, tile, aerodromes, marginGrassAt, settlements: SET.settlements,   // marginGrassAt: GRASS-ON-GREEN (16 Nov) the margin gives way
     treesNear, canopyH,
     // G1481 (WOODLAND): whether the solver tests the woodland's cylinders (world.trees). True in a world no viewer
@@ -15022,14 +15080,18 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       return top;
     },
     materialWeight: (m, lx, lz) => matWeight(m, lx, lz),
+    // REG-GRID's road half (* Engines · heat, 29 Dec 2026; the w8 profile: roadDist ~0.7 ms a step at the Hiking Strip - a wheel
+    // far from a long road whose box holds it walked up to SEG_RINGS rings of cells for an exact distance nobody uses): the
+    // question is only "within w / 2?", so roadDistNear (G3081: within lim it is roadDist to the bit, past lim roadDist is too)
+    // answers it from the cells within w / 2 - the same boolean by construction. surfaceAtScan keeps roadDist (GATE PREMRASTER)
     surfaceAt(x, z) {
       const L = F.toLocal(x, z);
       const G = gsCells.get(gsKey(Math.floor(L[0] / GS_C), Math.floor(L[1] / GS_C)));   // (G614: the cell's own lists, the same order)
       if (!G) return -1;
       for (let n = G.S.length - 1; n >= 0; n--) { const s = surf[G.S[n]]; if (!inBB(s.bbox, L[0], L[1]) || !inPoly(s.poly, L[0], L[1])) continue;
-        if (s.z <= 0) for (let k = 0; k < G.R.length; k++) { const i = G.R[k]; if (feltOver(roadObjs[i]) && inBB(roadBB[i], L[0], L[1]) && roadDist(roadObjs[i], L[0], L[1]) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
+        if (s.z <= 0) for (let k = 0; k < G.R.length; k++) { const i = G.R[k]; if (feltOver(roadObjs[i]) && inBB(roadBB[i], L[0], L[1]) && roadDistNear(roadObjs[i], L[0], L[1], roadObjs[i].w / 2) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
         return s.surface; }
-      for (let n = 0; n < G.R.length; n++) { const i = G.R[n]; if (inBB(roadBB[i], L[0], L[1]) && roadDist(roadObjs[i], L[0], L[1]) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
+      for (let n = 0; n < G.R.length; n++) { const i = G.R[n]; if (inBB(roadBB[i], L[0], L[1]) && roadDistNear(roadObjs[i], L[0], L[1], roadObjs[i].w / 2) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
       return -1;
     },
     excludeAt(x, z, what) {
@@ -15039,7 +15101,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       if (exIdxN !== excl.length) { exIdx.clear(); exIdxN = excl.length; excl.forEach(e => gsAddTo(exIdx, e.bbox, e)); }
       const list = exIdx.get(gsKey(Math.floor(L[0] / GS_C), Math.floor(L[1] / GS_C)));
       if (!list) return false;
-      for (const e of list) if (inBB(e.bbox, L[0], L[1]) && (!what || e.what.indexOf(what) >= 0) && !(what === 'trees' && treeOff(e)) && (e.bandRoad ? roadDist(e.bandRoad, L[0], L[1]) <= e.half : inPoly(e.poly, L[0], L[1]))) return true;
+      for (const e of list) if (inBB(e.bbox, L[0], L[1]) && (!what || e.what.indexOf(what) >= 0) && !(what === 'trees' && treeOff(e)) && (e.bandRoad ? roadDistNear(e.bandRoad, L[0], L[1], e.half) <= e.half : inPoly(e.poly, L[0], L[1]))) return true;   // (REG-GRID: "within e.half?" - roadDistNear, the same boolean)
       return false;
     },
     // (G614) the linear scans the indexes replaced - the reference GATE PREMRASTER holds them to
