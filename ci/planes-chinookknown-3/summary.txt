@@ -6,3 +6,5 @@ JSON ok wingflex_baseline.json
 == A1_build start 06:36:02: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e
    A1_build exit 0, wall 4 s
 BUILD exit 0
+== A2_long start 06:36:08: sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js && grep -q 10800_000 tools/run_gates_long.js && echo "run_gates_long.js made"
+   A2_long exit 0, wall 0 s
