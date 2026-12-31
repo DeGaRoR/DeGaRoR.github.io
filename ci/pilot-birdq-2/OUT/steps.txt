@@ -1099,3 +1099,177 @@ Node.js v22.24.0
 === 2dc38f21c0 2026-11-28 19:41:35 +0100 Improve manual control precision and HOTAS takeover without physics changes
   SKIP build exit 1: 
 Node.js v22.24.0
+=== 542b256e43 2026-12-13 22:13:50 +0100 HANDOVER: hotfix 172
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 0fec24b898 2026-11-29 00:59:57 +0100 train L40Q: merge origin/claude/ready/ws001-newplane (HANDOVER union, built re-made)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 9adefcf643 2026-12-01 22:41:08 +0100 Merge remote-tracking branch 'origin/claude/ready/ws135-taxi-ease' into train/L40U
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== ae0ea13a9d 2026-11-29 01:00:18 +0100 train L40Q: merge 6d624d1ec (HANDOVER union, built re-made)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 682946da45 2026-12-13 02:52:26 +0100 hotfix 169 - h166-reds-1 (f6c46ff62, A0): MEDIA reads trees.js's cliff pictures, SKINMAT allows C18's balanced term
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 5187a8abcb 2026-11-29 10:39:18 +0100 train L40R: merge origin/claude/ready/mobile-loop-3b
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 9ebd6c5848 2026-12-02 14:29:44 +0100 Merge remote-tracking branch 'origin/claude/ready/soft-lift-1' into hotfix/softlift
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 07e2147f7b 2026-11-29 10:57:51 +0100 train L40R: merge origin/claude/ready/perf-lead-14 9a26f22ab (farslots fix, holds -13)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== e88d4d9b59 2026-12-12 20:20:58 +0100 hotfix 167 - shed-wash-1 (1080a5a81): mud, dust and wet washed off once a garage visit
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== fa0c5ba9ac 2026-12-16 04:57:10 +0100 APPROACH-LEAST: of two ways in past the aeroplane's slope the one that asks least; never the way into the hill for a go-arou
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 95f9512e7d 2026-12-02 16:43:43 +0100 Merge remote-tracking branch 'origin/claude/ready/hotas-2' into hotfix/hotas2
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 77ab92c44b 2026-12-16 04:56:48 +0100 ONE-WAY-LAND: a one-way strip is landed its one way, whatever its go-around asks (GATE ONEWAYLAND, 160 cases; 14 chose the c
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== c2e18c7ce5 2026-12-02 17:04:06 +0100 HOTFIX 33 (built): + hotas-3 (FLAGSHIP: a curve per action on every source, the stick-feel option retired and migrated, the 
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 5108133826 2026-11-30 01:11:15 +0100 train L40S: merge origin/claude/ready/wing-fillet-option
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== d752fa14a0 2026-12-12 05:57:38 +0100 HOTFIX 165: the car's livery after the near maps' aim (G1080) and the drive's way back in driveToShed (G1490 holds no block 
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== c0819f4c21 2026-11-30 15:54:34 +0100 train L40S: HANDOVER entry (merges, the phone fixes, the bisect ties by check name, WS-134/135 carried)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== eb1cf3dff5 2026-12-03 03:55:58 +0100 Merge remote-tracking branch 'origin/claude/ready/dc3-hand-taxi-1' into hotfix/batch36
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== b94c9bbfb8 2026-12-15 20:04:29 +0100 GRASS-TENTH (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 14c0096a82 2026-12-12 02:49:24 +0100 LOG-CENSUS (built): node flyDiy/tools/build.js
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 881193056f 2026-11-30 17:14:30 +0100 train L40T: merge origin/claude/ready/ws123-pillar
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== e6714e293e 2026-12-03 14:21:35 +0100 BETA: beta.html (or ?beta=1, remembered) - the welcome menu shows Sandbox and Settings only (the user 3 Dec, first outside t
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 9d96650083 2026-11-30 17:19:05 +0100 train L40T: merge origin/claude/ready/tail-thrust
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 14354427c1 2026-12-10 15:07:37 +0100 hotfix 163 - planes-ventral-absent-1 (7c9976f6c): the stock Chinook leaves finVentralLand out at 0, as a save does (GATE BUI
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 50b258b962 2026-12-01 07:44:50 +0100 Merge remote-tracking branch 'origin/claude/ready/scenery-ship-30' into HEAD
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 8003cb4758 2026-12-10 15:07:27 +0100 hotfix 163 - reds-23-1 (b4bc3d8e0): GATE STOL's stored record of the metal Cessna, re-taken after hotfix 80's fin repair
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== d10ab1d8b8 2026-12-15 04:58:16 +0100 (built) mown-k-r
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 0aba98bf3a 2026-12-04 12:18:56 +0100 HOTFIX 40 (built): editor-wins-20 (BETA-TRIAGE: the list's own Cub on a fresh profile, the beta's pickers hold only its plan
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== fd6637a6e1 2026-12-01 10:49:53 +0100 train L40T (built): the old career core (e12674ff) removed with its rebuild
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 536c82967b 2026-12-12 03:39:59 +0100 Merge remote-tracking branch 'origin/claude/ready/no-sky-1' into claude/hotfix-165
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 38d1e94ce9 2026-12-14 21:54:04 +0100 hotfix 180: rebuild for bump-ladder-1 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 170a99080c 2026-12-04 16:26:04 +0100 Preserve an explicit calm in older saved weather
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 06a71cedc3 2026-12-14 20:54:30 +0100 HANDOVER: hotfix 179
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 8cf32efc56 2026-12-03 01:28:30 +0100 HOTFIX 35 (built): rec-diverged-1 (SEAPLANES: a flight that diverges in its first frames is announced and writes a 'diverged
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 81b13f30a2 2026-12-01 14:39:13 +0100 train L40U: merge claude/ready/green-6 (MASTER-GREEN, 9a9b78629 on 0fde9d243)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 18b9098d1a 2026-12-02 17:03:56 +0100 Merge remote-tracking branch 'origin/claude/ready/hotas-3' into hotfix/hotas2
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== b12eaea556 2026-12-14 14:50:31 +0100 AB-SWEEP garage: the AA ladder's rows - 4 samples, the budget's cap at 2, none
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 14b22ee17f 2026-12-16 17:09:21 +0100 HANDOVER: hotfix 198, the tree sheets
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 886d71f4ac 2026-12-14 14:45:55 +0100 AB-SWEEP wip (Codex studies #3 / #1 / the strip, A0 job 2): ?absweep=garage|strip|lake - the paired A/B sweeps in the page, 
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 7e2b1a26ff 2026-12-16 16:36:53 +0100 HANDOVER: hotfix 197, the hangar floor
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 4e69f03ca7 2026-12-01 16:59:15 +0100 train L40U: jolene premises re-cooked on the train tree (node tools/premises_cook.js --island jolene)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== d089fa630a 2026-12-16 16:21:22 +0100 Merge master (hotfix 195) into EVEN-WAIT
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== acb06da565 2026-12-01 19:40:56 +0100 train L40U: merge claude/ready/editor-wins-12 (WS-129 the strut foot on the main axle = the pillar's fifth stop, bce75a974)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 30f0d2468a 2026-11-29 10:39:03 +0100 train L40R: merge origin/claude/ready/perf-lead-13
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 0fa7090f3e 2026-12-01 19:41:29 +0100 train L40U: merge claude/ready/ws152-rocksync-2 (stand cards OFF, GATE COVERBOOT, bf9935524)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 5989cbe3e8 2026-11-29 10:47:24 +0100 train L40R: merge origin/claude/ready/ws068-mount 875482d01 (64b/64c/_aids_check: both FLAGSHIP rows kept - WS-092 aid.sim +
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 52f75606c4 2026-12-13 22:10:34 +0100 hotfix 172 - reds-27-1 (16d298b1b, REDS): TREECRASH and DMGUPLOAD in three shards, no check changed
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== c0f1de0691 2026-11-29 10:47:25 +0100 train L40R: merge origin/claude/ready/radio-live-1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== dbd9cc3d69 2026-12-13 06:26:27 +0100 hotfix 170 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== d50a04dc3c 2026-12-16 06:13:50 +0100 LANDING-WAY (built): career_core, index.html, dev.html, sw.js, version.json, tools/flight_core.js
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== f1af65518d 2026-12-13 03:26:48 +0100 hotfix 169 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 174a89b0f5 2026-11-30 01:09:51 +0100 train L40S: merge origin/claude/ready/perf-lead-18
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 6605aa3923 2026-12-13 02:52:26 +0100 hotfix 169 - reds-24-1 (993f86294, REDS): CARDS #gfxScreen allowed, WETFX-PAGE without the node re-bake, STRIPWORKER/TOW mes
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 7e6a239eb8 2026-11-30 01:10:32 +0100 train L40S: merge origin/claude/ready/ws068-axes
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 83f0a28884 2026-12-13 01:15:14 +0100 HANDOVER: hotfix 167 - the leftover engine, the dry bottom, the shed wash, the pages restart, the log reader
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 9fe29d77f7 2026-12-16 01:47:53 +0100 HANDOVER: hotfix 184b (the clump grass)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== fe6b237833 2026-12-14 05:02:06 +0100 hotfix 175 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 732ef3fdf8 2026-12-16 01:47:51 +0100 hotfix 184b: the build for grass-trio-2 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 747576a501 2026-12-12 20:32:19 +0100 hotfix 167 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
