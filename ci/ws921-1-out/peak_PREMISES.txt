@@ -1,1 +1,1 @@
-18320 18320 18320 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
+1737500 1697548 1697548 /opt/node22/bin/node _premises_check.js

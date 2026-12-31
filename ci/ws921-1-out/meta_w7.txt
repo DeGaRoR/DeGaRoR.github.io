@@ -1,1 +1,2 @@
 job ws921-1 (* A0 REDS); ref 23a105e10c298858661d957d37be0c2c1f4f1cb9 (claude/ws921-1); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash /tmp/claude-0/s/037449165271/scratchpad/ws921job/job.sh "$PWD/out-ws921" (read first, node only); one lane; WORKER-7 start 2026-12-31T12:16:35Z
+run.sh rc 137 end 2026-12-31T12:50:49Z; HEAD after 23a105e10c298858661d957d37be0c2c1f4f1cb9; tracked files changed after: 6; OOM kills during 0

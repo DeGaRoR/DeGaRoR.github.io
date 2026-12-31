@@ -335,3 +335,8 @@ GATE PATCHWORKER: PASS
 PATCHWORKER PASS   472.2 s
    timing:   the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 1523 ms in the worker)
 == PREMISES start 12:49:24: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
+   PREMISES exit 0 12:50:49; peak RSS of all node processes 1696 MB, of the biggest one 1657 MB (1697548 /opt/node22/bin/node _premises_check.js); OOM kills during 0
+GATE PREMISES: PASS
+PREMISES  PASS    83.3 s
+== ROADLOD start 12:50:49: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROADLOD
+2026-12-31T12:50:49Z STOPPED at REDS' ask (A0 took WS-921 out of the release): PREMISES, the gate running at the ask, finished and is above; ROADLOD was killed within a second of its start; ROADLOD, SMALLFAR, COMPSTEPS and the mutant M1 were NOT RUN.
