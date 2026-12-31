@@ -26,3 +26,8 @@ GATE COVERBLOCKS
 GATE COVERBLOCKS: FAIL (1)
 COVERBLOCKS FAIL   541.1 s
 == line 7 start 10:37:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+   line 7 exit 0 10:40:56
+GATE COVERGROW
+GATE COVERGROW: PASS
+COVERGROW PASS   190.6 s
+== line 8 start 10:40:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
