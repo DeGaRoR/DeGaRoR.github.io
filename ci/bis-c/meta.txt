@@ -1,0 +1,2 @@
+job bis-c (* A0 REDS, urgent): TREE c = master 6758e30af5 + claude/ready/pilot-rwysrc-7 = ab62348a7fc08b45adf88f6a0edcbe0ccbf5c5e5: fresh worktree at master, git merge --no-ff --no-edit ab62348a7fc08b45adf88f6a0edcbe0ccbf5c5e5 (local only, never pushed), build (never committed); 2 diagnostic edits on the working copies (print only); from flyDiy/, NODE_OPTIONS=--max-old-space-size=13000, alone: node tools/_posetol_check.js, then node tools/_dmg_upload_check.js --shard=0/3
+WORKER-4, nproc 4, nothing else running; start 2026-12-31T17:44:58Z
