@@ -1,3 +1,7 @@
 aircheck-1 HEAD c982e8196e472d681ffd5e48e80ba3d261360171 node v22.24.0 nproc 4
 CHECK aircheck.js | exit 0
 BUILD | exit 0
+SMOKE | exit 0
+  MUTANT C172 from the RIGHT pedal 0.2: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT C172 from the RIGHT pedal 0.4: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+DONE probe

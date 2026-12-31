@@ -1,0 +1,2 @@
+Cub calm D50 LIVE: lift-off t 10.9 | WHEELS heading 6.8 track 7.0 offset 2.8 | AIR (to the lift) heading 1.5 track 0.3 offset 2.8 | the old measure (heading to the lift) 6.8
+Cub calm D50 NEW: lift-off t 10.9 | WHEELS heading 3.6 track 3.8 offset 2.3 | AIR (to the lift) heading 1.9 track 1.2 offset 2.7 | the old measure (heading to the lift) 3.6

@@ -22,3 +22,31 @@ Jodel from the LEFT D50 LIVE: lift-off NONE | WHEELS heading 0.0 track 0.0 offse
 Jodel from the LEFT D50 NEW: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
 Jodel from the LEFT D100 LIVE: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
 Jodel from the LEFT D100 NEW: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 calm D50 LIVE: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 calm D50 NEW: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 calm D100 LIVE: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 calm D100 NEW: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 from the RIGHT D50 LIVE: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 from the RIGHT D50 NEW: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 from the RIGHT D100 LIVE: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 from the RIGHT D100 NEW: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 from the LEFT D50 LIVE: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 from the LEFT D50 NEW: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 from the LEFT D100 LIVE: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+C172 from the LEFT D100 NEW: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+LARGEST LIVE: wheels heading 0.0 (Cub -3 D100), wheels offset 0.0 (Cub -3 D50) | air track 0.0 (undefined), air offset 0.0 (undefined), air heading 0.0 (undefined)
+LARGEST NEW: wheels heading 0.0 (Cub -3 D100), wheels offset 0.0 (Cub -3 D50) | air track 0.0 (undefined), air offset 0.0 (undefined), air heading 0.0 (undefined)
+MUTANTS (NEW, a pedal held nose-left from Vs to the lift, over the assist D100):
+  MUTANT Cub calm pedal 0.2: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT Cub calm pedal 0.4: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT Cub from the RIGHT pedal 0.2: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT Cub from the RIGHT pedal 0.4: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT Jodel calm pedal 0.2: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT Jodel calm pedal 0.4: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT Jodel from the RIGHT pedal 0.2: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT Jodel from the RIGHT pedal 0.4: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT C172 calm pedal 0.2: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT C172 calm pedal 0.4: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT C172 from the RIGHT pedal 0.2: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+  MUTANT C172 from the RIGHT pedal 0.4: lift-off NONE | WHEELS heading 0.0 track 0.0 offset 0.0 | AIR (to the lift) heading 0.0 track 0.0 offset 0.0 | the old measure (heading to the lift) 0.0
+DONE probe
