@@ -158,3 +158,10 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
 08:14:01    B FRAMECOST exit 0, wall 512.9 s, peak RSS whole tree 10542 MB / largest process 5341 MB: GATE FRAMECOST: PASS   FRAMECOST PASS 512.7 s
 08:14:06 HANGARVIEW row 3a (ok or FAIL), word for word:
 08:14:06 DONE PASS 13 / FAIL 1 / NO VERDICT 0 (14 gates; the control apart: control OK: printed FAIL 15b and ended GATE COVERBLOCKS: FAIL (3))
+
+== WORKER-5 08:14:35, added after the run (nothing re-run):
+- HANGARVIEW row 3a: the gate prints its rows as "PASS n", not "ok n", so the runner's grep above found none. Word for word from gate-B-HANGARVIEW.log:
+      HANGARVIEW |   PASS 3a the boot captures after the warm draw and the stand's grass (under the screen)
+- The row-15 lines above are from gate-B-COVERBLOCKS.log (the plain run) and gate-C-COVERBLOCKS.log (the control) - one file each, so grep printed no file name.
+- The plain COVERBLOCKS fails one row, 13b. The control fails 13, 13b and 15b; row 13 is ok in the plain run.
+- HANGARVIEW (0.1 s), BOOT (0.1 s) and PACKINPUTS (0.0 s) are static checks: their logs hold their rows and a GATE line.
