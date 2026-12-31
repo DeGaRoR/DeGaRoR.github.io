@@ -243,6 +243,7 @@ const renderer = {
   // back the saved Vector4 and is not a tile
   setScissorTest() {}, setScissor() {}, setViewport(a) { if (typeof a === 'number') GLCALLS.viewport++; },
   getViewport: v => v.set(0, 0, 1920, 1080), getScissor: v => v.set(0, 0, 1920, 1080),
+  getPixelRatio: () => 1,   // (WS-894 bakes in the target's own pixels: the real renderer's ratio, 1 here; the world build crashed without it)
   render() { GLCALLS.render++; },
 };
 let WF;
