@@ -104,3 +104,8 @@ GREENGRASS PASS    36.5 s
    timing:   ok   7b feather 1: it runs into the next node and no further, the meadow itself unchanged  (524 tufts over 30.5-34 m, 0 past 36 m, meadow 30813 -> 30813)
    timing:   ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (76078 tufts, green / red 0.83)
 == GRASSSIDES start 05:48:25: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GRASSSIDES
+   GRASSSIDES exit 0 05:48:39; peak RSS of all node processes 1151 MB, of the biggest one 1112 MB (1139156 /opt/node22/bin/node _grass_sides_check.js); OOM kills during 0
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GRASSSIDES PASS    12.6 s
+== LAWN start 05:48:39: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAWN
