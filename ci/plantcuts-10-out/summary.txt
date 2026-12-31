@@ -33,3 +33,4 @@ GATE COVER: FAIL (1)
    every FAIL row:
   FAIL 15f PLANTCUTS-10 THE SHARES NEST: every fern at fernIn 0.025 stands at 0.05, every one at 0.05 at 0.1, on the same spot  (ferns 2452 > 1272 > 681; 0.05 inside 0.1: 10.9 %, 0.025 inside 0.05: 9.0 %)
    kills in dmesg so far: 0
+DONE plantcuts-10 12:44:18
