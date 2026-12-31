@@ -1,0 +1,6 @@
+# plantcuts-9 on 0f8d6cff72ccd337c52980c3c7a03dcf3191809f, from flyDiy/ of a fresh detached worktree, alone:
+node --check src/viewer/cover_ring.js; node --check tools/_greengrass_check.js; node --check tools/_cover_check.js   # one file a call
+node tools/build.js   # never committed
+sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js
+NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G>   # A: COMMITHYGIENE, COVER, GREENGRASS, each alone
+# each mutant: cp src/viewer/cover_ring.js to a backup copy; python3 replace in src/viewer/cover_ring.js (the count printed, must equal the given number, else not run); node tools/build.js; the named gate(s) alone as above; cp the backup back; the source diff (src + tools, built files aside) checked empty before the next
