@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-31T10:14:58Z (UTC)
+- updated: 2026-12-31T10:45:52Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: b6t-9. savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE, STAND BY (idle; send a JOB). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,12 +64,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- b6t-9 (A0, the Brutus-6 TRIAL fast half, N=9, 11 lines, WINGFLEX last): claude/ci/b6t-1 = 0638c566c5845d4b862716392ceecba3e4866325 (parent 05d1a4a4db b6-trial-1: checked), NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 9 <out>, alone -> claude/ci-results-b6t-9 (pushed after every line). Hold check: none of its 38 gates gained a real-clock or browser line since c30f; nothing HELD.
+- none. STAND BY.
 
 ## Queue (in order)
 - (empty)
 
 ## Finished
+- b6t-9 (A0, Brutus-6 TRIAL fast half, N=9) -> claude/ci-results-b6t-9: 0638c566c5 (parent 05d1a4a4db). PASS 36 / FAIL 2 / NO VERDICT 0, run.sh exit 0, 10:16-10:45Z. FAIL CONTACT, TERRAINMATCH: 22 FAIL rows identical word for word to c30f-W9 line14 (base). WINGFLEX PASS (280.5 s).
 - pilot-swirl9-1 (A0, for Pilot) -> claude/ci-results-pilot-swirl9-1: a6ee250218587f0f9c52b64529a6c7cadfbb5be9 as committed: run.sh exit 0, wall 470 s, peak 687 MB; CHECKs 0, BUILD 0. (1) CUB / JODEL: THREW at cub.js:53 'TypeError: C.makeRudderAssist is not a function' = NO VERDICT - the rudder-assist pair 21e7c16afb (rudassist-1g ff643991ee) is not an ancestor of this job (swirlnew-9 c518c437ba only); not patched (NOTE.txt). (2) CASTOR exit 0, (3) TRIM TABLE exit 0 (castor.txt, ref334.txt).
 - planes-chinookknown-3 (A0, Brutus-6 cure) -> claude/ci-results-planes-chinookknown-3: e91a199c5f195cb29e89189e542fab03a80e44fe. A: CHECK ok, JSON ok, BUILD 0; COMMITHYGIENE PASS (7 s); WINGFLEX PASS (597 s; 'KNOWN arch chinook: ... 1.12 % ... [baseline 1.120]'). M1 (local mutant 'arch chinook|band' 1.04, not committed): WINGFLEX FAIL (1) as required, exit 1, 616 s: '  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [WORSE than the baseline 1.040]'. Done 06:56Z.
 - pilot-cubcheck-1 (A0, for Pilot) -> claude/ci-results-pilot-cubcheck-1: ede1e6d0c0ad4e3b4fb6bc2fd999670117b0d379, bash ci/cubcheck-1/run.sh as committed: run.sh exit 0, wall 585 s, peak RSS 868 MB; CHECK 0, BUILD 0, PROBE 0; cub.txt, build.log, summary.txt in out/ (05:55Z).
