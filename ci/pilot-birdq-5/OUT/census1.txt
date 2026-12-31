@@ -27,3 +27,4 @@ no     cub_quadwin_2026-10.json | completed | quality pass air 322.4 s | pitch 2
 no     dc3_study_2026-10-23.json | capsized | quality warn air 194.1 s | pitch 1.3 pass, bank 14.5 warn, speed 1.29 pass, att 29 / 22 / -6 pass, vs 0.4 pass | roll: rudder max 0.67, heading max 4.0 deg | - | wall 89 s
 ERROR  flydiy-build | ENOENT: no such file or directory, open '/workspace/wt-pilot-birdq-5/flyDiy/tools/fixtures/test_copies/flydiy-build' | wall 0 s
 ERROR  (3).json | ENOENT: no such file or directory, open '/workspace/wt-pilot-birdq-5/flyDiy/(3).json' | wall 0 s
+no     lazair_user_2026-11-24.json | completed | quality fail air 287.7 s | pitch 11 fail, bank 7 pass, speed 1.3 pass, att 23 / 15 / -27 fail, vs 0.64 warn | roll: rudder max 0.02, heading max 1.0 deg | - | wall 66 s
