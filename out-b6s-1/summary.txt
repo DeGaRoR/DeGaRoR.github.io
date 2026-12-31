@@ -8,3 +8,7 @@ b6s-W1 HEAD 5e8d84ec6d43b7bf3264b285955bb119591faf82 start 2026-12-31T12:15:39Z
 GATE ROUTE: PASS
 ROUTE     PASS  1482.7 s
 == line 4 start 12:40:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWIND
+   line 4 exit 0 12:54:54
+GATE DMGWIND: PASS
+DMGWIND   PASS   868.9 s
+== line 5 start 12:54:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHTWING
