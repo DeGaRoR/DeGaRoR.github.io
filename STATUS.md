@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-31T10:52:35Z (UTC)
+- state: RUNNING
+- updated: 2026-12-31T12:14:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 10:52Z: b6t-8 DONE @ baee7bf39 (PASS 35 / FAIL 2: MISSIONFEAS as on cand-4, WORLDRENDER NEW: renderer.getPixelRatio is not a function); queue empty
-- queue: (empty: every job asked of W8 is done)
+- running job: - worldrender-1 RUNNING (10 runs). Note: this container restarted at ~12:12Z with nothing running
+- last progress: 12:14Z: worldrender-1 STARTED
+- queue: 1. worldrender-1 (from * A0 REDS: a check of b6t-8's WORLDRENDER red) [RUNNING since 12:1xZ]: WORLDRENDER alone twice in each of 5 fresh built trees, in turn: F3 e7faf1573 (brutus5-final-3), LIVE 6758e30af (master), TR 0638c566c (claude/ci/b6t-1), CURE 11036bd74 (claude/ready/reds-worldrender-1 = master + getPixelRatio in the test's stand-in renderer), TRC (TR + CURE's test_world_render.js, 1 line, uncommitted); out ci/worldrender-1-out/ on claude/ci-results-worldrender-1 after every run
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
