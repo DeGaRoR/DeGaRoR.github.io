@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T04:11:44Z (UTC)
+- updated: 2026-12-31T04:12:05Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: swirlnew-7 HERE; then groundstore-1
-- last progress: 04:11Z final2-pn-T PUSHED: all 9 PASS (DERIVED 18/18), 0 OOM kills; swirlnew-7 STARTED
-- queue: swirlnew-7 (Engines WS-899; 0dd6041601, its 7e1a23bc62 ancestor checked: yes): RUNNING HERE since Z (UISMOKE will be SKIPPED-BROWSER)
+- last progress: 04:12Z final2-pn-T PUSHED (all 9 PASS); swirlnew-7 running
+- queue: swirlnew-7 (Engines WS-899; 0dd6041601, its 7e1a23bc62 ancestor checked: yes): RUNNING HERE since 04:11Z (UISMOKE will be SKIPPED-BROWSER)
 groundstore-1 (Airfields WS-909 for Brutus-6; the FINAL SHA 8ea8bac674 (parent 8e9411e55a, on dfe025fb45, on final-3 e7faf15733: ancestors checked); not started on any earlier SHA): after swirlnew-7, by itself (UISMOKE will be SKIPPED-BROWSER)
 
 ## With helpers / alongside
