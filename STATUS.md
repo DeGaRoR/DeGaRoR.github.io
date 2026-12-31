@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:11:28Z)
+# WORKER-3 status (2026-12-31T06:14:09Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2959,6 +2959,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     170 | 3.0 | 0.0 (0 %) | 0.00 | 0.0 | 0.00 | 0.0 | 0 | 0 | 0 | 0 | (cut: under 60 m) | yields 83157, breaks 52, first yield beam 484 (fus) at 53.8 s, FIRST BREAK beam 488 (fus, kink) at 54.0 s
     then '(not whole: the points below stop)' and the climb table '(the 300 m state could not be restored ...)'. No trim number came out (the row is zeros: the probe's 'acc' only counts from second 29 of each 35 s point, and the flight was cut under 60 m first). LIVE broke 25 beams (the bay 482-488, then 112-131, 157, 338, 396, 399), NEW 52.
   Plain read (data only): sim time 53.6 s = lift-off 17.8 + climb 32 + ~4 s into flyS: the bay goes ~4 s after flyS takes over from 300 m at 157 mph with a 170 mph target, and the aeroplane is under 60 m within the point. flyS's pitch law is c.de = 0.02*(V-Vt)+0.004*iV-0.01*thd (V under the target = push); nz in flyS is not printed. Worktree removed. Queue EMPTY; W3 free.
+[06:14Z] * A0 REDS: pilot-ref334-10 STARTED 06:13Z ALONE. claude/pilot-ref334-10-job = 2e1b8c49a0e88cb7f322ee660c6f1d6de4883dcb (on 21e7c16afb); fresh detached tree, HEAD checked; from the root: bash ci/ref334-10/run.sh "$PWD/out-ref334-10" as committed (pushed at ci/pilot-ref334-10/out-ref334-10/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-10.
 
 ## Running now
 none
