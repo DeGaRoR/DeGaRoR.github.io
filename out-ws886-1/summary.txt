@@ -8,3 +8,4 @@ TREEROOM_screen | exit 1 | wall 0.1 s | peak RSS 44728 kB | GATE TREEROOM: FAIL 
 COMMITHYGIENE | exit 0 | wall 0.8 s | peak RSS 190788 kB | GATE COMMITHYGIENE: PASS;
 FRAMECOST | exit 0 | wall 326.1 s | peak RSS 5519296 kB | GATE FRAMECOST: PASS;
 BOOT | exit 0 | wall 0.1 s | peak RSS 49260 kB | GATE BOOT: PASS;
+UISMOKE | exit 0 | wall 132.1 s | peak RSS 497556 kB | GATE UISMOKE: PASS;
