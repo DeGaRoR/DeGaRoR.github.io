@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:17:01Z)
+# WORKER-3 status (2026-12-31T06:22:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2967,6 +2967,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     170 (flew 166) | 3.0 | 7.1 (26 %) | -1.96 | -1.0 | 5.55 | 9.1 | -1044 | -151 | 0 | 4 | yields 26144, breaks 6, firs
     81 (flew 124) | 23.0 | 9.6 (34 %) | -2.21 | -1.1 | 1.28 | 10.0 | -520 | 272 | 0 | 0 | yields 26144, breaks 6, firs
   !! (1) THE BAY STILL BREAKS ON THE FIRST POINT at the same moment as ref334-9 (LIVE first yield 484 at 53.6 s, break 483 kink 53.9 s; NEW 53.8 / 488 at 54.0 s), ~4 s after the hand-over at 300 m: 6 breaks (482-488), now NOT the 25/52 of ref334-9; the damage line is the same on every later row, so every trim number is read on a broken bay. (2) THE SLOW POINTS NEVER GOT SLOW: 107 / 97 / 81 mph flew 125 / 124 / 123-124 (it climbs 10-11 m/s instead at thr 0.68). (3) yaw rate rms 4.95 / 5.55 deg/s at 170. (B) climb (gear up) not run: '(the 300 m state could not be restored: the aeroplane is not whole ...)'. Worktree removed. Queue EMPTY; W3 free.
+[06:22Z] * A0 REDS: pilot-ref334-11 STARTED 06:21Z ALONE. claude/pilot-ref334-11-job = 67f6c977046109aa3d6b95e14a2cf69235b863f0 (on 21e7c16afb); fresh detached tree, HEAD checked; from the root: bash ci/ref334-11/run.sh "$PWD/out-ref334-11" as committed (pushed at ci/pilot-ref334-11/out-ref334-11/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-11.
 
 ## Running now
 none
