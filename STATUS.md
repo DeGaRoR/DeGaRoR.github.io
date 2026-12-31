@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T16:30:49Z (UTC)
+- updated: 2026-12-31T17:47:20Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T16:30:49Z b6s-8a DONE: PASS 4 / FAIL 1 (TAILWHEEL) / NV 1 (FLOATBITS, expected); DERIVED 6/6; holding
+- running: bis-g URGENT (POSETOL + DMGUPLOAD s0 on master+ws897-1; DIAG in copies, gates untouched)
+- last progress: 2026-12-31T17:47:20Z bis-g starts; the DIAG edits made in copies, not in the gate files (rule)
 
 ## Queue (in order)
-HOLDING (since 16:33Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: bis-g URGENT (master 6758e30af5 + ws897-1 f21c9f56be: POSETOL, DMGUPLOAD s0; DIAG copies first, then the untouched gates) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -329,3 +329,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - treelight-3-WN COVERGROW, COVERBLOCKS: HELD (rows 169 / 281 judge planting under real-ms budgets on a 'slow: 2' machine: speed-dependent); not run, HELD.txt
 - final-V160 readers: ASSETS NOCONES (browser), LOOKS SCENERYED PAVEMENT PREMISES (timing) not run - listed for a timing/Chrome worker in readers.txt
 - pilot-rudassist-1hb: the FLIGHTREC line HELD (tools/_flightrec_check.js row 6: performance.now(), own < 20 us). NB WORKER-6's earlier 'FLIGHTREC untimed' judgment was wrong; it ran FLIGHTREC in final-V160 and final-2 readers.
+- bis-g: A0's DIAG edits to tools/_posetol_check.js and tools/_dmg_upload_check.js NOT made in the gate files (never edit a gate); made in untracked copies instead, the gates run untouched for the verdicts.
