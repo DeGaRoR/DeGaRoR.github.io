@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-31T12:22:31Z (UTC)
+- updated: 2026-12-31T12:38:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - b6s-8 RUNNING (FLOATBITS alone was 86 min in final2-pn-A; the list may take 4-5 h)
-- last progress: 12:22Z: worldrender-1 DONE (F3/LIVE/TR FAIL x2 the same throw; CURE/TRC PASS x2, no FAIL row); b6s-8 STARTED
-- queue: 1. b6s-8 (from * A0 REDS: the Brutus-6 TRIAL slow half, N=8, alone) [RUNNING since 12:2xZ]: claude/ci/b6s-1 9185378d8, grandparent 05d1a4a4db (checked), fresh tree; NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6s/run.sh 8 (ci/b6s/b6s-W8.txt as committed: BUILD, copy, FLOATBITS, DMGCRASHUI, TAILWHEEL, GLIDE, DMGHEAL, DMGWALL alone, WETFX-PAGE+GPSFACE at jobs=2, DERIVED list:103 131 2 22 85 54); out ci/b6s-8-out/ on claude/ci-results-b6s-8, pushed after every line
+- running job: - plantcuts-10 RUNNING (A then M17); b6s-8 paused
+- last progress: 12:38Z: plantcuts-10 STARTED (b6s-8 paused after line 2)
+- queue: 1. plantcuts-10 (from * A0 REDS, a cut-in BEFORE b6s-8) [RUNNING since 12:4xZ]: claude/ready/plantcuts-10 d591a1485 (parent 0f8d6cff72, e7faf15733 an ancestor: ok; only tools/_cover_check.js), fresh tree: node --check, build, COVER alone (3-hour copy, 13000 MB) = A; then M17 on a working copy of src/viewer/cover_ring.js, build, COVER alone (must FAIL 15f); out claude/ci-results-plantcuts-10
+2. b6s-8 (the Brutus-6 TRIAL slow half, N=8) PAUSED after line 2 at 12:4xZ (it had started before A0's word to put plantcuts-10 first; line 3 FLOATBITS was held 15 min in and reruns whole): resume START=3 in /workspace/wt-b6s; out claude/ci-results-b6s-8 (pushed PAUSED @ 2fb232673)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
