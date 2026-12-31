@@ -1,0 +1,3 @@
+job plantcuts-10 (from * A0 REDS; WORKER-8, node only, alone; b6s-8 paused for it)
+W8 start 2026-12-31T12:38:13Z; ref claude/ready/plantcuts-10 d591a1485b441fd0518a1407a6fd6262208ad3ef (read only); parent 0f8d6cff72ccd337c52980c3c7a03dcf3191809f; e7faf15733 an ancestor: checked; nproc 4; node v22.24.0
+in flyDiy of a fresh detached worktree: node --check tools/_cover_check.js; rm -rf tools/.joincache && node tools/build.js (never committed); the 3-hour copy (sed of run_gates.js 1800_000 -> 10800_000); A: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER; M17: python edit of src/viewer/cover_ring.js (A0's line, count shown), build again, the same COVER run; the tree is removed after
