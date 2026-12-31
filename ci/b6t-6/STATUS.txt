@@ -1,1 +1,1 @@
-RUNNING 10:42Z: lines done 3 of 6:    line 3 exit 1 10:41:59
+RUNNING 10:47Z: HALFWAY - lines done 4 of 6:    line 4 exit 0 10:46:42
