@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T05:35:08Z (UTC)
+- updated: 2026-12-31T05:38:48Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T05:35:08Z pilot-ref334-4 DONE: (B) none, the climb still breaks the 6 VSN beams; holding
+- running: pilot-castor-2 (tail wheel as is vs free castor)
+- last progress: 2026-12-31T05:38:48Z pilot-castor-2 starts: run.sh as committed
 
 ## Queue (in order)
-HOLDING (since 05:37Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: pilot-castor-2 (449dc58115, node probe, ~15 min) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
