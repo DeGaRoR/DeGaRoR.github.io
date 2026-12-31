@@ -1,0 +1,3 @@
+plantcuts-9t (A0 REDS), WORKER-10, its own container, ALONE, node only; UTC start 2026-12-31T12:10:41Z; nproc 4; node v22.24.0
+HEAD 0f8d6cff72ccd337c52980c3c7a03dcf3191809f (want 0f8d6cff72ccd337c52980c3c7a03dcf3191809f); parent 791e87d39e3e36eec55d5d83809b94be3830de78; e7faf15733 an ancestor: yes
+each gate: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<ID> (the 3 h copy: sed 1800_000 -> 10800_000, cmp'd), from flyDiy/, under a python getrusage wrapper (exit, wall, peak RSS)
