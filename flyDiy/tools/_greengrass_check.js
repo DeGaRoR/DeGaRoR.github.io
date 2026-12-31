@@ -143,15 +143,17 @@ ok(bareB.length === 0, '3 a bare type on brown (dry) ground: none', bareB.length
   const F = field(o), w = F.CR.fieldAt(35.5, 0), x = F.CR.fieldAt(20, 0);
   ok(w && w.weed > 0.9 && x && x.weed === 0 && w.perM2 > x.perM2 * 1.2, '10d fieldAt reports the band (weed 1 at 4.5 m out, 0 at 20 m)', JSON.stringify([w && [w.weed, w.perM2, w.h], x && [x.weed, x.perM2, x.h]])); }
 // 10e WS-907 THE USER'S ROW IS THE CEILING (the user 31 Dec: "my grass settings brought the density to the minimum ... the density feels enormous"):
-//   a type denser than the user's row (dens 3) plants at 1, one taller than hCap (h 2) stands at hCap; ?typecap=0 = its own figures; a type
-//   under both (the meadow) the same either way
-{ const mixes = { tall: { species: { grass_reed: { proportion: 1, dens: 3, h: 2 } }, forest: { cover: 1 } } };
+//   a type denser than the user's row (dens 3) plants at 1; ?typecap=0 = its own figures; a type under it (the meadow) the same either way.
+//   PLANTCUTS-9 (the user 31 Dec 13:0x: "if we allow the grass to grow so tall, then it just swallows even the ferns ... you're probably right
+//   to cap the grass ... Nevertheless, I think we could still allow a little extra for the shores"): one taller than hCap (h 2) stands at hCap
+//   1.2, the lakeshore's at its row's own cap 1.4
+{ const mixes = { tall: { species: { grass_reed: { proportion: 1, dens: 3, h: 2 } }, forest: { cover: 1 } }, lakeshore: { species: { grass_reed: { proportion: 1, dens: 3, h: 2 } }, forest: { cover: 1 } } };
   const at = (mix, set) => { const F = field({ mixes, mixAt: () => mix, set }); return [F.CR.fieldAt(20, 0), F.CR.get()]; };
-  const [c, S] = at('tall'), [u] = at('tall', { typeCap: 0 }), [m] = at('grassland'), [m0] = at('grassland', { typeCap: 0 });
+  const [c, S] = at('tall'), [u] = at('tall', { typeCap: 0 }), [m] = at('grassland'), [m0] = at('grassland', { typeCap: 0 }), [l] = at('lakeshore'), [l0] = at('lakeshore', { typeCap: 0 });
   const v = q => q && [q.dType, q.h, q.perM2];
-  ok(!!(c && u && m && m0) && c.dType === 1 && u.dType === 3 && Math.abs(c.h - S.hCap) < 0.002 && u.h > S.hCap + 0.1 && JSON.stringify(v(m)) === JSON.stringify(v(m0)),
-     '10e WS-907 THE USER\'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and hCap; ?typecap=0 its own; the meadow the same either way',
-     JSON.stringify({ capped: v(c), typecap0: v(u), meadow: v(m), meadow0: v(m0), hCap: S.hCap })); }
+  ok(!!(c && u && m && m0) && c.dType === 1 && u.dType === 3 && Math.abs(S.hCap - 1.2) < 1e-9 && Math.abs(c.h - 1.2) < 0.002 && u.h > 1.3 && l && l0 && Math.abs(l.h - 1.4) < 0.002 && l0.h > 1.5 && JSON.stringify(v(m)) === JSON.stringify(v(m0)),
+     '10e WS-907 THE USER\'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and 1.2 m, the lakeshore\'s at its own cap 1.4 m (PLANTCUTS-9); ?typecap=0 its own; the meadow the same either way',
+     JSON.stringify({ capped: v(c), typecap0: v(u), shore: v(l), shore0: v(l0), meadow: v(m), meadow0: v(m0), hCap: S.hCap })); }
 
 // 11 GRASS TO THE EDGE (16 Nov eve, the user: "taller grass on the strip side"): a cut the premises mark TALL (beside a soft strip)
 //    stands at tallH, the plain cut (a paved field's lawn) at cutH - fieldAt's height, the same node otherwise

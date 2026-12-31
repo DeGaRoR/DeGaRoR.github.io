@@ -373,7 +373,7 @@ var COVER_RING = (() => {
   // no"), grass x a grass row's density (the ring's grass_* cards), flowers x a flower row's (flower_*, and the forest edge's weeds).
   // The field's tufts are its own grass: full 70 -> 49, lean 42 -> 29 (x 0.7). A proposal judged on stills (Tue 11:00 GPU window)
   // and measured against * Perf Lead's WS-215 rows (Tue 14:00); the numbers move here, and nowhere else.
-  const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5, flowerBeds: 0.25, fernBeds: 0.25 };
+  const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5, flowerBeds: 1, fernBeds: 1, fernIn: 0.1, flowerIn: 0.25 };
   // WS-908 (the user 31 Dec 01:2x: "fern density is too high too. I bet flowers and ferns can still look good at a quarter of their current
   // density"): flowerBeds / fernBeds, the share of the flowers' (flower_*) and the fern's (reed_marsh) BEDS kept - a quarter of the clumps,
   // each as dense as before, not thin clumps (the planting divides the beds' area share and the density alike: bedKeep's lattice widens,
@@ -381,7 +381,13 @@ var COVER_RING = (() => {
   // under the player's own sliders (flowers; bushes & ferns). ?flowerk= / ?fernk= set them for the A / B (1 = before WS-908)
   // ?covercut=0: the 6 Dec planting (every cut 1, the field's 70 / 42 tufts) - the 'before' of the user's stills page (8 Dec)
   try { if (/[?&]covercut=0(?:&|$)/.test(location.search)) { CUT.debris = 1; CUT.grass = 1; CUT.flowers = 1; } } catch (e) {}
-  try { for (const [q, k] of [['flowerk', 'flowerBeds'], ['fernk', 'fernBeds']]) { const m = new RegExp('[?&]' + q + '=([0-9.]+)').exec(location.search); if (m && isFinite(+m[1])) CUT[k] = Math.max(0.01, Math.min(1, +m[1])); } } catch (e) {}   // WS-908's A / B
+  // FERN-IN / FLOWER-IN (the user 31 Dec 12:54: "you misunderstood me. You keep all the beds, but within the beds, 1/10 of the density"; the
+  // flowers' "a quarter" read the same way, A0): EVERY bed of before WS-908 stands where it stood (flowerBeds / fernBeds 1), and fernIn / flowerIn
+  // are the share of the plants kept INSIDE them - a tenth of the fern, a quarter of the flowers (flower_*). A subset of the same draws: a
+  // plant dropped by a hash of its own position once its draws are taken (the planter's early exit, before the dear part), so the cell's
+  // stream and every other species stay; the forest edge's weeds (no beds) go evenly by flowerIn. ?fernin= / ?flowerin= set them (1 = the
+  // beds as before WS-908); ?fernk= / ?flowerk= still cut whole beds for an A / B
+  try { for (const [q, k] of [['flowerk', 'flowerBeds'], ['fernk', 'fernBeds'], ['fernin', 'fernIn'], ['flowerin', 'flowerIn']]) { const m = new RegExp('[?&]' + q + '=([0-9.]+)').exec(location.search); if (m && isFinite(+m[1])) CUT[k] = Math.max(0.01, Math.min(1, +m[1])); } } catch (e) {}   // WS-908's A / B
   // VEG-FAR (WS-393, the user 20 Dec 2026, judged live on Gamer at midday; the full rung alone, the one Gamer and Ultra take): the grass to 100 m with no
   // thinning (taper 0; was 90 m, 1) and half its tufts beyond 45 m, each wider (wideSparse: the field is already sparse x0.1 there - judged together); the
   // bigger rocks' own ring to 800 m, whole to 200 (was 300 / 100), and higher up. The lean rung's are the numbers as they were, said out loud so a change
@@ -440,7 +446,7 @@ var COVER_RING = (() => {
     subalpine:     { h: 0.50, sigma: 0.35, dens: 1.1, fieldPatch: 12, fieldShare: 0.75 },
     // 18 LAKESHORE (the user 17 Nov, the floatplane lake: "Tall, lush grass is what strikes me first"): tall, dense, lifted toward a lush
     // green over the ground's colour (tint, a multiplier) and never dark (its own floor over the field's minAlb)
-    lakeshore:     { h: 0.85, sigma: 0.30, dens: 1.8, tint: [0.85, 1.25, 0.75], minAlb: 0.10 },
+    lakeshore:     { h: 0.85, sigma: 0.30, dens: 1.8, tint: [0.85, 1.25, 0.75], minAlb: 0.10, hCap: 1.4 },   // (hCap: its own length cap, PLANTCUTS-9 - the shore a little taller than the common 1.2)
   };
   const FIELD_MEADOW = FIELD_TYPES.grassland;
   // GRASS ON GREEN (LOOK-1 15 Nov; the user: "everything green should get some grass ... Flight simulator would spawn grass on
@@ -571,7 +577,7 @@ var COVER_RING = (() => {
           texGrass: 0 }   // (16 Nov) the density floor by the texture drawn: texGrass x SET_GRASS over the near sets' weights (0 = today)   // (16 Nov; the user: "maybe you have a cut grass setting that does not work") a MOWN node's density floor, whatever the type it is cut from (0 = today: the type's, 0.2 by a forest strip)   // (16 Nov) the density blended across class boundaries, 0..1 - off until the user's frame says (the A/B)
       : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockFarK: 2, rockTone: 0.9, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
           // rockSkin: the rocks wear the rock ring's boulder skin when it runs (17 Nov; 0 = their scans' pictures)   // farBush: the bushes' far tier, n cards a sprite (0 = off; 17 Nov: 6 -> 3, a finer grain - the user: "smooth out rather than looking like blotches")
-        debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers, flowerBeds: CUT.flowerBeds, fernBeds: CUT.fernBeds,   // (WS-908: the beds' cuts)   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
+        debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers, flowerBeds: CUT.flowerBeds, fernBeds: CUT.fernBeds, fernIn: CUT.fernIn, flowerIn: CUT.flowerIn,   // (WS-908: the beds' cuts; FERN-IN / FLOWER-IN)   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
         aglOff: 150, density: 2, shrubs: 1, rocks: 1, budgetMs: 4, maxCells: 400, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0, batch: true,
           aglPre: 260, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 140, trunc: 1 };   // G670/G671: the grow, the pre-grow and the lead (update)   // density 2 (2026-09-22, the user: "the grass is really too sparse")
     // THE FIELD SHIPS OFF until its cost is cut (A0, train 43: the dials early, the field behind its editor switch - VEGETATION > the
@@ -580,6 +586,11 @@ var COVER_RING = (() => {
     if (FIELD && !LAWN) { S.on = FIELD_ON; try { const m = /[?&]grassfield=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {}
       try { const m = /[?&]mownk=([0-9.]+)/.exec(location.search); if (m && isFinite(+m[1])) S.mownK = Math.max(0, Math.min(1, +m[1])); } catch (e) {}   // MOWN-K's rig (above the lawn's take)
       try { if (/[?&]typecap=0(?:&|$)/.test(location.search)) S.typeCap = 0; } catch (e) {}   // WS-907's A / B
+      // PLANTCUTS-9 (the user 31 Dec 13:0x: "if we allow the grass to grow so tall, then it just swallows even the ferns ... you're probably
+      // right to cap the grass ... Nevertheless, I think we could still allow a little extra for the shores"): hCap 1.2 m again for every type,
+      // and a type may name its own (its row's hCap: the lakeshore 1.4). ?hcap= sets the common one (0 = none); ?shorecap= the lakeshore's
+      try { const m = /[?&]hcap=([0-9.]+)(?:&|$)/.exec(location.search); if (m && isFinite(+m[1])) S.hCap = +m[1]; } catch (e) {}
+      try { const m = /[?&]shorecap=([0-9.]+)(?:&|$)/.exec(location.search); if (m && isFinite(+m[1])) FIELD_TYPES.lakeshore.hCap = +m[1]; } catch (e) {}
       try { const m = /[?&]fieldwide=([0-9.]+)/.exec(location.search); if (m && isFinite(+m[1])) S.wideRig = Math.max(0.1, Math.min(1, +m[1])); } catch (e) {} }   // FIELD-WIDE's rig: wins over the menu's row
     // the lawn's own dials over the field's (its cards a square metre of FULLY cut ground, the mown lengths, a short reach - a card is
     // small - and the size fade's reference at the lawn's own length, so an 8 cm card is drawn to the whole reach). ?lawn=1 / 0 forces it
@@ -625,6 +636,10 @@ var COVER_RING = (() => {
     const dialK = k => (S[k] === undefined ? 1 : Math.max(0, +S[k]));
     // (COVER-SLIDERS, the user 9 Dec: "sliders per type") the bushes dial: the shaped bushes' cards (not the floating lily) and a cover
     // mesh that is neither grass nor flower (the ferns, the reeds); the shrubs and the forest edge's shrubs below
+    const inK = c => c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernIn') : /^flower_/.test(c.name) ? dialK('flowerIn') : 1;   // FERN-IN / FLOWER-IN: the share kept inside a bed
+    const evenK = (c, row, place) => (row.patch !== undefined ? row.patch : (place.patch || 0)) ? 1 : inK(c);   // (a fern or flower planted WITHOUT beds: the share goes on its count, evenly - as bedsK did before)
+    const capOf = T => (T && T.hCap !== undefined ? T.hCap : S.hCap);   // PLANTCUTS-9: a grass type's length cap - its own (the lakeshore 1.4), else the common hCap
+    const fernOut = (c, x, z) => { const k = inK(c); return k < 1 && hsh(Math.round(x * 23.3) + 71, Math.round(z * 21.7) - 59) >= k; };   // a fern or a flower dropped inside its bed (its own position's hash)
     const bedsK = c => c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernBeds') : /^flower_/.test(c.name) ? dialK('flowerBeds') : 1;   // WS-908: the beds kept
     const coverK = c => c.kind !== 'cover' ? 1 : shapedOf(c) ? (c.place.shape === 'float' ? 1 : dialK('bushes')) : /^flower_/.test(c.name) ? dialK('flowers') : /^grass/.test(c.name) ? dialK('grass') : dialK('bushes');
     // THE ROCK SKIN (MOUNTAIN-VEG 17 Nov; the user: "keep your models, which are good and different ... and texture them using the
@@ -1344,12 +1359,13 @@ var COVER_RING = (() => {
       // on the same beds the ring plants them (bedKeep), their own stream, farK as one sprite sqrt(farK) wider, their own colour
       if (S.farBush > 0 && !ref) for (const c of speciesOf()) { if (!shapedOf(c)) continue; const row = M.species && M.species[c.name]; if (!row) continue;
         const place = c.place || {}, P = protosOf(c); if (!P.length) continue;
-        const per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density * bedsK(c); if (!(per > 0)) continue;   // (WS-908: the far tier on the near ring's beds - the same bedsK on its count and its beds)
+        const per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density * bedsK(c) * evenK(c, row, place); if (!(per > 0)) continue;   // (WS-908: the far tier on the near ring's beds - the same bedsK on its count and its beds)
         const K = Math.max(1, +S.farBush, +F.farBushK || 0), patch = row.patch !== undefined ? row.patch : (place.patch || 0), share = place.patchShare || row.patchShare || 0.35;
         const bedFrac = patch ? Math.min(1, 0.25 * share) * bedsK(c) : 1, sSeed = hashStr(c.name), n = Math.round(per * C * C / K * (patch ? 1 / bedFrac : 1));
         const Rq = rng((((hsh(cx + 7, cz - 7) * 4294967295) >>> 0) ^ sSeed ^ 0x5eed) >>> 0), mu = place.mul || [1, 1, 1];
         for (let i = 0; i < n; i++) { const x = x0 + Rq() * C, z = z0 + Rq() * C, r1 = Rq(), r2 = Rq(), r3 = Rq();
           if (patch && !(bedKeep(x, z, patch, sSeed % 1000, bedFrac, bedsK(c)) >= r1)) continue;
+          if (patch && fernOut(c, x, z)) continue;   // (FERN-IN: the far tier's draws are taken at the top)
           const gk = G.at(x, z); if (G.need) G.need(gk); if (!G.ok[gk] || G.mix[gk] !== centreMix || G.kind[gk] === 1 || G.kind[gk] === 3 || G.cut[gk] > 0.05 || (bushOff ? bushOff(x, z) : G.bush[gk])) continue;   // (WS-139: the strip's outline asked at the sprite, not its node)
           out.push({ p: draw(P, r2), x, z, s: (place.size || 1) * Math.sqrt(K) * (0.85 + 0.3 * r3), yaw: r3 * 6.2831853, col: mu }); }
       }
@@ -1465,7 +1481,7 @@ var COVER_RING = (() => {
           // below. typeCap 0 (?typecap=0) = before
           const dT = pick('dens', 1) * cov;
           T = { h: pick('h', 0.3), sigma: pick('sigma', 0.35), dens: S.typeCap && dT > 1 ? 1 : dT, clumpM: pick('clumpM', S.clumpM), clumpAmp: pick('clumpAmp', S.clumpAmp),
-                fieldPatch: pick('fieldPatch', 0), fieldShare: pick('fieldShare', 1), tint: pick('tint', null), minAlb: pick('minAlb', 0) }; }   // MOUNTAIN-VEG: the type's grass patches (the subalpine), its colour lift and floor (the lakeshore)
+                fieldPatch: pick('fieldPatch', 0), fieldShare: pick('fieldShare', 1), tint: pick('tint', null), minAlb: pick('minAlb', 0), hCap: pick('hCap', S.hCap) }; }   // MOUNTAIN-VEG: the type's grass patches (the subalpine), its colour lift and floor (the lakeshore)
         types.set(mix, T); return T; };
     }
     // THE FIELD AT A POINT (the instrument, 16 Nov - the false-colour frame): what the field plants at (x, z) by the same rules as
@@ -1494,7 +1510,7 @@ var COVER_RING = (() => {
       const cutF = cut > 0 ? 1 + ((surf ? S.stripDens : S.cutDens) - 1) * cut : 1;
       const live = ok && kill < 1 && kind !== 1 && kind !== 3;
       const wd = E.W && !surf ? E.W[k] * (1 - cut) : 0, wD = 1 + (S.weedsD - 1) * wd;
-      const tl = G.tall ? G.tall[k] : 0, T = T0 || FIELD_MEADOW, hw0 = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = S.typeCap && hw0 > S.hCap ? S.hCap : hw0, hc = surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl);
+      const tl = G.tall ? G.tall[k] : 0, T = T0 || FIELD_MEADOW, hw0 = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = S.typeCap && capOf(T) > 0 && hw0 > capOf(T) ? capOf(T) : hw0, hc = surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl);
       return { mix: G.mix[k], code: G.code[k], ok, kill: +kill.toFixed(3), cut: +cut.toFixed(3), tall: +tl.toFixed(3), surf: !!surf, cls: !!G.cls[k], kind,
         green: G.green ? +G.green[k].toFixed(3) : 0, col: [G.col[k * 3], G.col[k * 3 + 1], G.col[k * 3 + 2]],
         dType: dT, dGreen: +dG.toFixed(3), dTex: +dX.toFixed(3), weed: +wd.toFixed(3), perM2: live ? +(S.on ? S.tufts * d * cutF * wD * (1 - kill) * (1 + boost) * (ctx.lawnOn && ctx.lawnOn() ? 1 - cut * (1 - (G.tall ? G.tall[k] : 0) * (1 - (ctx.lawnTall ? +ctx.lawnTall() || 0 : 0))) : 1) * (S.sparse < 1 ? S.sparse * (1 - cut * (1 - tl) * (1 - Math.min(1, S.mownK / S.sparse))) : 1) : 0).toFixed(2) : 0,
@@ -1578,7 +1594,7 @@ var COVER_RING = (() => {
         const clump = 1 + T.clumpAmp * (vnoise(x, z, T.clumpM, 977) - 0.5) * 2;
         // WS-907: the type's median length x the user's hK at most hCap (1.2 m: lakeshore 0.85 x 2.2 = 1.87 m; lush = taller and greener, not
         // a hedge) - the median, so the spread and the clumps still vary round it
-        const hM = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = (S.typeCap && hM > S.hCap ? S.hCap : hM) * Math.exp(T.sigma * S.sigmaK * nz) * clump, hc = (surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl)) * Math.exp((surf ? S.cutSigma : S.cutSigma + (S.tallSigma - S.cutSigma) * tl) * nz);
+        const hM = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = (S.typeCap && capOf(T) > 0 && hM > capOf(T) ? capOf(T) : hM) * Math.exp(T.sigma * S.sigmaK * nz) * clump, hc = (surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl)) * Math.exp((surf ? S.cutSigma : S.cutSigma + (S.tallSigma - S.cutSigma) * tl) * nz);
         const h = hw + (hc - hw) * cut;
         // THE TIER: what this tuft's own size can show from dTier (the size fade: a short one fades nearer) - its scale over the
         // reference exactly as FADE_VS reads it (h / its variant's top, over hRef / the variants' mean top). Every test is the
@@ -1752,7 +1768,7 @@ var COVER_RING = (() => {
         for (const [n, w] of L) { const c = cols.find(q => q.name === n), P = c && protosOf(c); if (P && P.length) { out.push([c, P, w]); tot += w; } }
         return { out, tot }; };
       const SH = set(EDGE_SHRUB), WD = set(EDGE_WEED);
-      const nS = Math.round(K.edgeShrubDens * C * C * dialK('bushes')), nW = Math.round(K.edgeWeedDens * C * C * dialK('flowers') * dialK('flowerBeds'));   // (WS-908: the weeds - flowers and the fern - evenly)
+      const nS = Math.round(K.edgeShrubDens * C * C * dialK('bushes')), nW = Math.round(K.edgeWeedDens * C * C * dialK('flowers') * dialK('flowerBeds') * dialK('flowerIn'));   // (WS-908: the weeds - flowers and the fern - evenly; FLOWER-IN: the quarter now lives here, the beds at 1)
         // (density-1: the weeds band is the flowers' cut)   // drawn over the cell, kept in their band: the density there
       const ix0 = Math.round(x0), iz0 = Math.round(z0);
       for (let i = 0; i < nS + nW; i++) {
@@ -1912,7 +1928,7 @@ var COVER_RING = (() => {
           // THE BENCH'S COUNT: a cover's density times the MIX's own `forest.cover` (1 for every
           // shipped mix), then the ring's global `density` dial on top. The game used to skip the
           // mix's multiplier and lean on S.density alone.
-          else per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density * coverK(c) * bedsK(c);   // no proportion, as the bench (density-1: x the grass / flowers cut)
+          else per = (row.density !== undefined ? row.density : (place.density || 0)) * (F.cover === undefined ? 1 : F.cover) * S.density * coverK(c) * bedsK(c) * evenK(c, row, place);   // no proportion, as the bench (density-1: x the grass / flowers cut)
           if (per <= 0) continue;
           const patch = row.patch !== undefined ? row.patch : (place.patch || 0), share = place.patchShare || row.patchShare || 0.35;
           // the bench's beds: centres for 0.25 x patchShare of the area, each of radius `patch`,
@@ -1955,7 +1971,7 @@ var COVER_RING = (() => {
             // PLANTCUTS-5 (A0 31 Dec: a dropped plant must cost its draws only): a bed's plant that goes at the end (a dropped bed, the clump
             // field's gap) takes here exactly the draws it would take below - the size (one, either branch) and the colour's vary (one, any
             // non-shrub with vary) - and goes: no walk, no height, no colour, no matrix, no write. The cell's stream is the same
-            if (patch && !keepMine) { RR(); if (!isShrub && vary) RR(); continue; }
+            if (patch && (!keepMine || fernOut(c, x, z))) { RR(); if (!isShrub && vary) RR(); continue; }   // (+ FERN-IN: a fern dropped inside its bed, the same exit)
             // BERRY-THICKETS (the user 8 Nov, via A0: "keep optimizing what we have, the flowers and the berry bushes"): the bushes
             // stood as an even scatter. A clump field of the species' own (16 m) gathers them into thickets with open ground
             // between, WITHOUT ONE BUSH MORE: a bush in a gap walks up the field (three steps at most, inside its cell, each landing
@@ -2654,7 +2670,7 @@ var COVER_RING = (() => {
       fadeSet: () => FSET,   // the field's own fade uniforms (null: the shared set) - GATE COVER reads them
       lakeMargin: () => (FIELD ? Math.max(0, +S.lakeMargin || 0) : 0.3),   // G2572: render_world okAt reads it (both rings), no copy a call
       field: FIELD, lawn: LAWN, alp: ALP_ON, alpStat: () => Object.assign({ cells: cells.size }, ALP),
-      fieldAt: LAWN ? lawnAt : fieldAt, fieldAtReset: () => FA.clear(),   // (16 Nov) the instrument: what the field plants at a point, and why
+      fieldAt: LAWN ? lawnAt : fieldAt, fieldAtReset: () => FA.clear(), fieldTypes: () => FIELD_TYPES,   // (PLANTCUTS-9: the types' rows, live - fieldTypes().lakeshore.hCap, then replant)   // (16 Nov) the instrument: what the field plants at a point, and why
       replant: () => { FA.clear(); SGC.clear(); ptClear(); gstDrop(); poolDrop(true); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
       // WORLD-RAIL-VEG: a shaped species re-built (the world editor's alpine shrub rows moved its pack row's place - size, aspect,
       // bend, lean, tilt, upright - or its cut, tint.alpha): its prototypes dropped (geometry and material; the picture is kept),
