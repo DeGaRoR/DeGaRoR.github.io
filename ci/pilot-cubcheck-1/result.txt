@@ -1,0 +1,4 @@
+run.sh exit 0, wall 585 s, peak RSS 868 MB (largest process, ps every 2 s)
+CHECK cub.js | exit 0
+BUILD | exit 0
+PROBE | exit 0

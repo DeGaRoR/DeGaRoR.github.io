@@ -1,0 +1,30 @@
+cubcheck-1 HEAD ede1e6d0c0ad4e3b4fb6bc2fd999670117b0d379 node v22.24.0 nproc 4
+CHECK cub.js | exit 0
+BUILD | exit 0
+PROBE | exit 0
+Cub calm OFF swirl LIVE: worst 9.9 m off the start's line, heading 90.9 deg (tail down 74.4, tail up 90.9), ground yaw rate 56.1 deg/s, LOOPED, tail up at 6.1 s 9.0 m/s
+Cub calm OFF swirl NEW: worst 16.0 m off the start's line, heading 90.0 deg (tail down 31.2, tail up 90.0), ground yaw rate 39.9 deg/s, LOOPED, tail up at 6.2 s 9.9 m/s
+Cub calm Direction 50 % swirl LIVE: worst 2.8 m off the start's line, heading 6.8 deg (tail down 6.8, tail up 4.0), ground yaw rate 9.7 deg/s, lift-off t 10.9 s, tail up at 6.1 s 10.0 m/s | at the stop: tail down 0 %, tail up 0 %
+Cub calm Direction 50 % swirl NEW: worst 2.7 m off the start's line, heading 3.6 deg (tail down 3.6, tail up 2.6), ground yaw rate 4.8 deg/s, lift-off t 10.9 s, tail up at 6.1 s 10.0 m/s | at the stop: tail down 0 %, tail up 0 %
+Cub calm Direction 100 % swirl LIVE: worst 2.9 m off the start's line, heading 4.0 deg (tail down 4.0, tail up 1.4), ground yaw rate 7.9 deg/s, lift-off t 10.9 s, tail up at 6.1 s 10.0 m/s | at the stop: tail down 0 %, tail up 0 %
+Cub calm Direction 100 % swirl NEW: worst 2.2 m off the start's line, heading 2.3 deg (tail down 2.3, tail up 1.1), ground yaw rate 4.0 deg/s, lift-off t 10.9 s, tail up at 6.1 s 10.0 m/s | at the stop: tail down 0 %, tail up 0 %
+Cub 3 m/s across OFF swirl LIVE: worst 7.4 m off the start's line, heading 90.3 deg (tail down 90.3, tail up 0.0), ground yaw rate 59.5 deg/s, LOOPED, tail up never
+Cub 3 m/s across OFF swirl NEW: worst 11.0 m off the start's line, heading 90.6 deg (tail down 47.0, tail up 90.6), ground yaw rate 47.0 deg/s, LOOPED, tail up at 5.7 s 8.8 m/s
+Cub 3 m/s across Direction 50 % swirl LIVE: worst 8.3 m off the start's line, heading 7.3 deg (tail down 7.3, tail up 6.6), ground yaw rate 6.3 deg/s, lift-off t 10.8 s, tail up at 5.8 s 9.4 m/s | at the stop: tail down 0 %, tail up 0 %
+Cub 3 m/s across Direction 50 % swirl NEW: worst 7.7 m off the start's line, heading 8.0 deg (tail down 8.0, tail up 7.5), ground yaw rate 7.4 deg/s, lift-off t 10.9 s, tail up at 5.9 s 9.6 m/s | at the stop: tail down 0 %, tail up 0 %
+Cub 3 m/s across Direction 100 % swirl LIVE: worst 4.8 m off the start's line, heading 6.3 deg (tail down 5.4, tail up 2.4), ground yaw rate 9.8 deg/s, lift-off t 10.8 s, tail up at 5.8 s 9.6 m/s | at the stop: tail down 1 %, tail up 0 %
+Cub 3 m/s across Direction 100 % swirl NEW: worst 5.0 m off the start's line, heading 5.9 deg (tail down 4.9, tail up 3.0), ground yaw rate 7.5 deg/s, lift-off t 10.9 s, tail up at 5.9 s 9.6 m/s | at the stop: tail down 1 %, tail up 0 %
+Jodel calm OFF swirl LIVE: worst 19.2 m off the start's line, heading 90.1 deg (tail down 90.1, tail up 0.0), ground yaw rate 44.9 deg/s, LOOPED, tail up never
+Jodel calm OFF swirl NEW: worst 19.0 m off the start's line, heading 90.4 deg (tail down 90.4, tail up 0.0), ground yaw rate 47.4 deg/s, LOOPED, tail up never
+Jodel calm Direction 50 % swirl LIVE: worst 2.1 m off the start's line, heading 9.4 deg (tail down 1.7, tail up 0.9), ground yaw rate 10.4 deg/s, lift-off t 15.2 s, tail up at 9.1 s 13.9 m/s | at the stop: tail down 0 %, tail up 0 %
+Jodel calm Direction 50 % swirl NEW: worst 1.9 m off the start's line, heading 5.9 deg (tail down 3.5, tail up 1.9), ground yaw rate 8.4 deg/s, lift-off t 15.2 s, tail up at 9.2 s 14.0 m/s | at the stop: tail down 0 %, tail up 0 %
+Jodel calm Direction 100 % swirl LIVE: worst 2.7 m off the start's line, heading 6.6 deg (tail down 4.5, tail up 0.8), ground yaw rate 13.5 deg/s, lift-off t 15.1 s, tail up at 9.1 s 13.9 m/s | at the stop: tail down 0 %, tail up 0 %
+Jodel calm Direction 100 % swirl NEW: worst 2.1 m off the start's line, heading 6.3 deg (tail down 1.7, tail up 1.1), ground yaw rate 6.7 deg/s, lift-off t 15.2 s, tail up at 9.2 s 13.9 m/s | at the stop: tail down 0 %, tail up 0 %
+Jodel 3 m/s across OFF swirl LIVE: worst 13.2 m off the start's line, heading 90.4 deg (tail down 90.4, tail up 0.0), ground yaw rate 53.1 deg/s, LOOPED, tail up never
+Jodel 3 m/s across OFF swirl NEW: worst 14.2 m off the start's line, heading 90.7 deg (tail down 90.7, tail up 0.0), ground yaw rate 53.7 deg/s, LOOPED, tail up never
+Jodel 3 m/s across Direction 50 % swirl LIVE: worst 5.3 m off the start's line, heading 4.3 deg (tail down 2.9, tail up 2.2), ground yaw rate 20.0 deg/s, lift-off t 14.8 s, tail up at 9.2 s 14.1 m/s | at the stop: tail down 0 %, tail up 0 %
+Jodel 3 m/s across Direction 50 % swirl NEW: worst 6.3 m off the start's line, heading 5.8 deg (tail down 5.8, tail up 4.6), ground yaw rate 19.7 deg/s, lift-off t 14.8 s, tail up at 9.2 s 14.0 m/s | at the stop: tail down 0 %, tail up 0 %
+Jodel 3 m/s across Direction 100 % swirl LIVE: worst 4.1 m off the start's line, heading 5.6 deg (tail down 2.2, tail up 1.8), ground yaw rate 17.0 deg/s, lift-off t 14.7 s, tail up at 9.2 s 14.1 m/s | at the stop: tail down 0 %, tail up 0 %
+Jodel 3 m/s across Direction 100 % swirl NEW: worst 4.9 m off the start's line, heading 8.1 deg (tail down 3.6, tail up 2.3), ground yaw rate 16.4 deg/s, lift-off t 14.7 s, tail up at 9.3 s 14.1 m/s | at the stop: tail down 0 %, tail up 0 %
+DONE probe
+DONE cubcheck-1

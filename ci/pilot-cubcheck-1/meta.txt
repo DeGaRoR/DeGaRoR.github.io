@@ -1,0 +1,8 @@
+id: pilot-cubcheck-1 (from * A0 REDS, for Pilot)
+ref: claude/pilot-cubcheck-1-job = ede1e6d0c0ad4e3b4fb6bc2fd999670117b0d379 (on the pair 21e7c16afb: an ancestor, checked)
+HEAD: ede1e6d0c0ad4e3b4fb6bc2fd999670117b0d379
+start UTC: 2026-12-31T05:45:53Z
+nproc: 4
+runner: [CLOUD] WORKER-9, fresh worktree, alone
+command (repo root): bash ci/cubcheck-1/run.sh "/tmp/claude-0/s/877877209957/scratchpad/out_cub/ci/pilot-cubcheck-1/out"   (as committed; OUT = this folder's out/)
+end UTC: 2026-12-31T05:55:38Z
