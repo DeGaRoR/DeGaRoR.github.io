@@ -28,3 +28,5 @@ A ROCKMAP | exit 0 | GATE ROCKMAP: PASS | peak RSS 5897 MiB summed tree / 5864 M
   A ROCKMAP   PASS   314.5 s
 A ROCKS | exit 0 | GATE ROCKS: PASS | peak RSS 271 MiB summed tree / 232 MiB largest process | wall 16.1 s | 07:07:48-07:08:04Z
   A ROCKS     PASS    15.9 s
+A MATLIB | exit 0 | GATE MATLIB: PASS | peak RSS 2998 MiB summed tree / 2981 MiB largest process | wall 46.3 s | 07:08:06-07:08:52Z
+  A MATLIB    PASS    46.1 s
