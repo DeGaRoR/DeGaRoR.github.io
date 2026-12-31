@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T17:46:01Z)
+# WORKER-3 status (2026-12-31T17:56:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3142,6 +3142,14 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   The SAME TO THE LAST DIGIT as b6s-3's --jobs=2 line (by 2.8505238059989323e-5, d 1.150667667388916e-3, bound 1.1221624293289267e-3, mesh 57, frame 145): so not load, it is deterministic on this tree. The cockpit bracket: '(cockpit: 60 frames, largest gap 2.965 mm / 0.264 px past the floors; forced 0 ...; why {"cockpit":60}; negative 0 over, 0.00 px)' - 0.264 px > 0.25. NB a row reads 'PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1', and every bracket says 'negative 0 over, 0.00 px'. Pushed partial to claude/ci-results-posetol-final; run 2 running, ~17:15Z.
 [17:14Z] * A0 REDS: posetol-final DONE 17:14Z, PUSHED: claude/ci-results-posetol-final e429669e03 (summary.txt = per run: exit, GATE line, wall, peak RSS, every row word for word with its brackets; run1.log, run2.log in full). On 5821f9cdfc as committed, NOT rebuilt, alone, --jobs=1, 3 h copy, 13000 MB. RUN 1: exit 1, 681 s, GATE POSETOL: 2 FAIL, peak 9993 MB. RUN 2: exit 1, 657 s, GATE POSETOL: 2 FAIL, peak 9975 MB. Every row of run 2 IDENTICAL to run 1 (diff empty), and both identical to b6s-3's --jobs=2 run: the two FAILs are '1 cockpit ... [by 2.85e-5, d 0.0011507, bound 0.0011222, mesh 57, frame 145]' and 'NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 ... [0 mesh-frames over]'. So POSETOL is a DETERMINISTIC red on brutus6-final-built, not load or flake. NB (subject '0 pass 0 fail' = push.sh's regex). Peak ~10 GB: it needs the 13000 MB heap. Queue EMPTY; W3 free.
 [17:46Z] * A0 REDS: bis-b STARTED 17:44Z ALONE. TREE = master 6758e30af5 + claude/ready/groundstore-1 7255f9e739 (6 commits WS-909 -1..-6), merge --no-ff CLEAN (no conflict; local only, never pushed). git diff --stat 6758e30af5 HEAD -- flyDiy/src: app.js 20, cover_ring.js 64, render_world.js 18 (3 files, +92 -10). Build exit 0 (never committed). The 5 diagnostic edits: counts 1/1/1/1/1. Now: _posetol_check.js, then _dmg_upload_check.js --shard=0/3, alone, 13000 MB. Push -> claude/ci-results-bis-b the moment both end (~25-30 min).
+[17:56Z] * A0 REDS: bis-b POSETOL (master + groundstore-1): exit 0, 690 s, GATE POSETOL: PASS (partial pushed). Cockpit row: 'PASS 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [60 frames, 0.038 px]'. NEGATIVE CONTROL: 'PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]'. So groundstore-1 alone does NOT turn POSETOL red. DIAG f144-146 (game = ref):
+    DIAG f144 game taxi cg -151.8187,31.7339,614.8874 t 2.7333
+    DIAG f144 ref taxi cg -151.8187,31.7339,614.8874 t 2.7333
+    DIAG f145 game cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+    DIAG f145 ref cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+    DIAG f146 game cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+    DIAG f146 ref cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+  DMGUPLOAD shard 0 running, ~15 min.
 
 ## Running now
 none
