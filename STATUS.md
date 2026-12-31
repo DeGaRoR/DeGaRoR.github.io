@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T00:01:17Z (UTC)
+- updated: 2026-12-31T00:11:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-birdq-2 (FLIGHTQ Birdman bisect, fixed)
-- last progress: 2026-12-31T00:01:17Z pilot-birdq-2 starts: run.sh as committed
+- running: none: HOLDING
+- last progress: 2026-12-31T00:11:17Z pilot-birdq-2 ended; holding
 
 ## Queue (in order)
 RUNNING: pilot-birdq-2 (21f8038536, the Birdman bisect fixed, ~1 h) -> then HOLDING. HELD for a decision: ws846u-1n.
