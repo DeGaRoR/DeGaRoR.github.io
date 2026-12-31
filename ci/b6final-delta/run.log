@@ -81,3 +81,7 @@ pushed (after ROUNDTRIP): 8393a25380
 BOOTLIFT exit 0, wall 1979 s
 BOOTLIFT peak tree RSS 8438280 kB; peak single process 8356776 kB (node)
 GATE BOOTLIFT: PASS
+pushed (after BOOTLIFT): 65f18e85c8
+CLOUD exit 0, wall 1234 s
+CLOUD peak tree RSS 5881740 kB; peak single process 5738292 kB (node)
+GATE CLOUD: PASS
