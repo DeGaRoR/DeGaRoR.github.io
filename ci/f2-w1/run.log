@@ -15,3 +15,8 @@ pushed (build + sha256): 12e1af467a
 BOOT exit 0, wall 2 s
 BOOT peak tree RSS 20604 kB; peak single process 20604 kB (node)
 GATE BOOT: PASS
+pushed (after BOOT): dc91a47465
+COVER exit 0, wall 122 s
+COVER peak tree RSS 1482872 kB; peak single process 1443740 kB (node)
+GATE COVER
+GATE COVER: PASS
