@@ -7,3 +7,5 @@ coverlayers-2 (WORKER-5) - ref claude/ready/coverlayers-2 = a1506f1d064e97897572
 06:43:27 CHECK tools/_matlib_check.js exit 0
 06:43:31 B BUILD exit 0
 06:43:31    3-hour copy: 1 line(s)
+06:43:55 B COMMITHYGIENE start
+06:44:02    B COMMITHYGIENE exit 0, wall 7.3 s, peak RSS whole tree 154 MB / largest process 116 MB: GATE COMMITHYGIENE: PASS   COMMITHYGIENE PASS 6.6 s
