@@ -1,0 +1,4 @@
+HEADCHECK git rev-parse HEAD = 4bda3ec029b2de8d977a0b63e3aa438134750b1c = the job's ref 4bda3ec029b2de8d977a0b63e3aa438134750b1c
+MASTERFETCH origin/master = 6758e30af59175d5cf6f466f64d63c3ee72989ca (2026-12-31T09:47:04Z)
+=== CMD 2026-12-31T09:47:04Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/qh_ws917-1 ci/ws917-1/commands.txt; cp /tmp/claude-0/s/347597138356/scratchpad/ws917_list.sh /tmp/claude-0/s/347597138356/scratchpad/rss_one.sh ci/ws917-1/; ( cd flyDiy && node --check src/viewer/render_world.js ) > ci/ws917-1/check.txt 2>&1; e=$?; if [ $e = 0 ]; then echo 'node --check src/viewer/render_world.js ok' | tee -a ci/ws917-1/check.txt; touch ci/ws917-1/CHECK_OK; else echo "CHECK FAIL: STOPPED, nothing else run" | tee -a ci/ws917-1/check.txt; fi; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD ws917-1 check
+node --check src/viewer/render_world.js ok
