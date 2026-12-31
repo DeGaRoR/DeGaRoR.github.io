@@ -11,3 +11,10 @@ END WS-088 4ab59993cf | exit 0
   verdicts 20.1 vx-climb: ground ahead above the aeroplane — climbing at Vx 19.8 m/s until clear || 405.9 wings-level: the rudder eased off: the aileron on its stop against 10 deg of bank (0 deg of sideslip) || 410.8 out-of-energy: the engine seized at t=411 s — engines stopped
   sim 411.3 s, max agl - m, wall 86.9 s
   exit 0
+BISECT | exit 2
+There are only 'skip'ped commits left to test.
+The first bad commit could be any of:
+2c88d9bab428efa7ed952cb6829e4e79cff46a0f
+7b5d47e430581aa3b06288ee2ddbf0cef7558e64
+e6f28a1338f102238deed6795d5eee4c478dc271
+DONE birdq-2

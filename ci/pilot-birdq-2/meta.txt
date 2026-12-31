@@ -4,3 +4,4 @@ command (from the worktree root /workspace/wt-pilot-birdq-2): bash ci/birdq-2/ru
 nproc 4, node v22.24.0, git 2.43.0
 start 2026-12-31T00:01:32Z; free disk 9.4G, clone shallow: false, size-pack 15.55 GiB
 WORKER-6 watchdog: stops the job if free disk < 2.5 GB (the unshallow fetches +refs/heads/* : every branch)
+end 2026-12-31T00:11:12Z, run.sh exit 0; free disk 9.4G, shallow now: false, size-pack 15.55 GiB

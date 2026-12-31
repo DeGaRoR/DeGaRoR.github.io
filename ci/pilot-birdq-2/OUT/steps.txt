@@ -1273,3 +1273,39 @@ Node.js v22.24.0
 === 747576a501 2026-12-12 20:32:19 +0100 hotfix 167 (built)
   SKIP build exit 1: 
 Node.js v22.24.0
+=== 89e09531f8 2026-12-15 22:31:17 +0100 GRASS-TRIO: three clumps a card is the default (the user, 15 Dec: "3 clumps"), seven a pick in the menu beside the full carp
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 6acc86d0ec 2026-12-01 16:27:52 +0100 train L40U: merge claude/ready/bugs-looks-1 (WS-034 / WS-071 / WS-073, 471453135)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== ff238a4f2c 2026-12-16 08:58:17 +0100 ONE-WAY-LAND: the named way in is not charged for its approach either (the Cub from East Point landed over w2's closed end);
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== ad1d60f4f1 2026-12-15 04:35:41 +0100 MOWN-K default 0.1 (WS-341, A0's pending pick for the user, S3 stills 15 Dec): with no lawn on the mown ground the field kee
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 0192e77e80 2026-12-15 21:23:48 +0100 GRASS-GAPS: the event's row waits for the event's second (the test ran whole inside one)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 6c43b5db8a 2026-11-30 17:19:51 +0100 train L40T (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 4d43aea94
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== f2e385d465 2026-11-29 01:00:14 +0100 train L40Q: merge origin/claude/ready/ref-wizard-1 (HANDOVER union, built re-made)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 697398d4c3 2026-12-15 18:45:03 +0100 merge master 2d66eb3ff (hotfix 182) into grass-tenth: the sources; the built files follow
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== f42c383087 2026-11-29 10:43:41 +0100 train L40R: merge origin/claude/ready/editor-wins-5 (aeroskin exports: both sides kept - mobile-loop's glass room + editor-w
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 245e5c3c76 2026-11-30 17:14:23 +0100 train L40T: merge origin/claude/ready/editor-wins-8
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 1a948fe8b6 2026-11-29 01:00:02 +0100 train L40Q: merge origin/claude/ready/ws087-ap-restart (HANDOVER union, built re-made)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 22ba7c5c76 2026-12-16 16:54:39 +0100 Merge world-tree-sheets-1 into hotfix 198
+  SKIP build exit 1: 
+Node.js v22.24.0
