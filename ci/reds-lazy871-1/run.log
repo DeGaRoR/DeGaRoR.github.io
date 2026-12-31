@@ -40,3 +40,5 @@ LAZY exit 1, wall 116 s
   FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it (page 2, worker 1)
 GATE LAZY: FAIL (1)
 M1 copy removed
+pushed (M1 LAZY): 92ac29b728
+=== CMD exit=0 2026-12-31T06:43:50Z

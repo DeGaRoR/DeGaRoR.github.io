@@ -12,3 +12,4 @@ cp /tmp/claude-0/s/347597138356/scratchpad/q/qf_reds-lazy871-1 ci/reds-lazy871-1
 [ -f ci/reds-lazy871-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/lz_one.sh $PWD/flyDiy LAZY $PWD/ci/reds-lazy871-1/A_LAZY_run2.log; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD reds-lazy871-1 "A LAZY run 2"
 [ -f ci/reds-lazy871-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/lz_m1.sh $PWD; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD reds-lazy871-1 "M1 LAZY"
 HEADCHECK git rev-parse HEAD = 7dfa464562e349b8b2b03d795f88cba904775af5 = the job's ref 7dfa464562e349b8b2b03d795f88cba904775af5
+end 2026-12-31T06:43:50Z
