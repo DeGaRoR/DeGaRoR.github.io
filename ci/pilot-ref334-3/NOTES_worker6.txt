@@ -1,0 +1,13 @@
+NOTES (WORKER-6, read by hand) on ref334-3:
+- CHECK exit 0, BUILD exit 0, PROBE exit 0, run.sh exit 0. 05:28:23-05:29:58Z (1 min 35 s).
+- (A) both take-offs now start on the ground, in all three variants:
+    A1 assist: lift-off 17.8-17.9 s, ~45 m/s (100-101 mph), |rudder| max 57.3 deg, at the stop 57-67 %, past it 5-12 %;
+               the fuselage YIELDS during the roll (13 611 / 13 887 / 18 799 yields, first beam 484 'fus' at 9.6-10.2 s; 0 breaks).
+    A2 smooth: lift-off 17.5 s, 45.6 m/s (102 mph), |rudder| max 35.3 / 34.6 / 26.5 deg; no yield, no damage.
+    L-334 fig. 23: lift-off 11.1 s, ~76 mph, rudder peaks 19-20 deg.
+- Climb: "climbed to 300 m in 34 s" at ~64 m/s in all three.
+- (B): NO ROW MEASURED, again, in any variant. Each prints only
+    "(the 300 m state could not be restored: the aeroplane is not whole - ... breaks 6 ... broken [482..488] ... firstBreak
+     beam 483 (488 in NEW -3=-6) cls 'fus' t 23.86-23.88 s how 'kink')".
+  t ~23.9 s is ~6 s after the 17.5 s lift-off, so the six fuselage beams kink IN THE CLIMB (or its pull-up) from A2, not
+  on the ground. The 'climb (gear up)' table never printed. NO VERDICT on (B).
