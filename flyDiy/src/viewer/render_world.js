@@ -10168,7 +10168,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       try { const xA = FLIGHT_PROBE.sim().axes()[0]; COVER_RING.ahead(cg[0], cg[2], -xA[0], -xA[2]); } catch (e) {} }
     if (FRw) FRw.push(FRw.S.cover);
     if (coverRing) coverRing.update();
-    if (rockRing) rockRing.update();
+    if (rockRing) { const tR = FRw ? performance.now() : 0; rockRing.update(); if (FRw && FRw.cover) FRw.cover(4, performance.now() - tR, 0, 0); }   // COVER-LAYERS: cvR
     if (grassField) grassField.update();
     if (lawnField) lawnField.update();
     if (rockLayer) rockLayer.update();
