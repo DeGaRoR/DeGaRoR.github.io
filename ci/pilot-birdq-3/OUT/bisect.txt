@@ -13,3 +13,12 @@ running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.s
 Bisecting: 13 revisions left to test after this (roughly 4 steps)
 [dffa6a78b9b50bb58879c2d13211c03138054d0d] HOTFIX 44-53 (built): index.html, dev.html, sw.js, version.json, flight_core.js after radio-loading-1, ws171-hold-1, spitfire-radiators-1, editor-wins-21/22, perf-lead-30/31, reds-3/4, dmgtyre-settle-1 on master 1e57761cf
 running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[32f2ce61864c7fe5729fe01b2425c67bfedff6a7] REDS: GATE WATER - the mirror re-pinned to AUTO on current, gamer and ultra (USER 4 Dec: the new base of the ladder, 4f176f1f8)
+running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[0b92a1fdcef3685c4415c05e4ffaf149b9c050c5] Merge remote-tracking branch 'origin/claude/ready/bench-one-1' into hotfix/h55
+running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[fac8216b3f4ef0aa7b15728c98a097fff53614c8] HOTFIX 54 (built): index.html, dev.html, sw.js, version.json, flight_core.js after ws068-mount-reland-1 on master dffa6a78b
+running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
