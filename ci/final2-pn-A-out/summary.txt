@@ -76,3 +76,4 @@ final2-pn-A HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 start 2026-12-30T22:17
 == OPENORDER start 06:25:52
    OPENORDER exit 0 07:21:19, wall 3327 s: GATE OPENORDER [shard 0/4]: 40 rows;GATE OPENORDER: PASS;GATE OPENORDER [shard 1/4]: 40 rows;GATE OPENORDER: PASS;GATE OPENORDER [shard 2/4]: 40 rows;GATE OPENORDER: PASS;GATE OPENORDER [shard 3/4]: 40 rows;GATE OPENORDER: PASS;
 DONE final2-pn-A 07:21:22: PASS 27 / FAIL 1 / NO VERDICT 0 (of 30)
+W8 CORRECTION 07:25:59: the DONE line above miscounts - its counter read only each gate's FIRST 'GATE' line, and DRAGPAUSE (a title line first) and OPENORDER (a '[shard 0/4]: 40 rows' line first) end in GATE ...: PASS. Counted from run_gates' own summary row per gate (<GATE>.log): DONE final2-pn-A PASS 29 / FAIL 1 / NO VERDICT 0 (of 30); the one red: FLOATBITS
