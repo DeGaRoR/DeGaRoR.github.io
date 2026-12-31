@@ -8,3 +8,5 @@ start 23:45:44
 00:30:27 (+2683 s) build_before 0
 00:36:50 (+3066 s) page_before 0
 00:58:34 (+4370 s) survey_before 0
+00:58:47 (+4383 s) control_diff 0 (0 lines; 0 = equal)
+00:58:47 (+4383 s) ALL DONE 2026-12-31T00:58:38Z
