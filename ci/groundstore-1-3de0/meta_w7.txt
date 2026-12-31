@@ -1,0 +1,1 @@
+job groundstore-1 (* A0 REDS); ref 3de0cae44ed76484f4f7d1eccfe803a794075fc6 (claude/groundstore-1 rerun on 3de0cae44e); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash /tmp/claude-0/s/037449165271/scratchpad/gsjob2/job.sh "$PWD/out-gs2" (read first, node only); one lane; WORKER-7 start 2026-12-31T05:55:53Z
