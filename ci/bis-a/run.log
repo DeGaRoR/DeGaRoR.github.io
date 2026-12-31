@@ -15,3 +15,7 @@ tools/_dmg_upload_check.js: count 1 OK
 tools/_dmg_upload_check.js: count 1 OK
 tools/_dmg_upload_check.js: count 1 OK
 applied 5 replacement(s)
+pushed (diag edits): 8aebdd2982
+=== CMD exit=0 2026-12-31T17:45:05Z
+=== CMD 2026-12-31T17:45:05Z: [ -f ci/bis-a/DIAG_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/bis_run.sh $PWD/flyDiy POSETOL $PWD/ci/bis-a/POSETOL.log -- node tools/_posetol_check.js; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD bis-a "after POSETOL"
+POSETOL exit 1, wall 742 s, peak tree RSS 10246676 kB
