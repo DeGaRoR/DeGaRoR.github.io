@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T01:30:39Z)
+# WORKER-3 status (2026-12-31T05:35:48Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2895,6 +2895,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     01:30:17 (+1324 s) ALL DONE 2026-12-31T01:30:09Z
     job13.sh exit 0, wall 1327 s
   Files at ci/ws772-13/: exit.txt, check.txt, build.txt, survey_v4.txt (21 card rows, 0 ERR, no thinCert error), + job_stdout.txt, walls.txt, cmds.txt, run.log. Built files never committed; worktree removed. Queue EMPTY; W3 free.
+[05:35Z] * A0 REDS: pilot-tailrise-1 STARTED 05:35Z ALONE. claude/pilot-tailrise-1-job = e121aec8f365535e18e6ae092237d70c6fafe9a5 (on the pair 21e7c16afb; +ci/tailrise-1/{run.sh,tailrise.js}); fresh detached tree, HEAD checked; from the root: bash ci/tailrise-1/run.sh "$PWD/out-tailrise-1" as committed (run.sh documents only 'usage: run.sh OUT', no name; I used out-tailrise-1, pushed at ci/pilot-tailrise-1/out-tailrise-1/). CHECK tailrise.js exit 0; BUILD + PROBE running. Out: claude/ci-results-pilot-tailrise-1 with summary.txt, build.log, tailrise.txt, exit codes, wall.
 
 ## Running now
 none
