@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-31T05:07:58Z (UTC)
+- updated: 2026-12-31T06:29:54Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - final2-pn-A RUNNING: 22 of 30 by 05:06Z (21 PASS, FLOATBITS FAIL - its 4 rows the same as c30f-W8's); GAUGECULL now; 8 left before 07:00Z
-- last progress: 05:07Z: final2-pn-A 22/30
+- running job: - final2-pn-A RUNNING: 29 of 30 PUSHED by 06:26Z (28 PASS, FLOATBITS FAIL - the same 4 rows as c30f-W8); the last, OPENORDER (4 shards in turn), started 06:25Z and may land after 07:00Z
+- last progress: 06:29Z: final2-pn-A 29/30 pushed (28 PASS / FLOATBITS FAIL); OPENORDER running
 - queue: 1. final2-pn-A (from * A0 REDS: HALF A of the page-node gates, due 07:00Z) [RUNNING since 22:1xZ]: claude/ci-input-b5-final2 cd3d1f5c6 (read only), fresh tree, NO build, the 3-hour copy, NODE_OPTIONS=--max-old-space-size=13000, each alone: APHONEST BOOTLIFT CABINFAR CABINFIRST CLOCKBAKE COMPSTEPS COVERBOOT CTXRESTORE DMGCRASHUI DMGHEAL DMGOCCUPANT DMGUPLOAD DRAGPAUSE EDITFASTEQ ENGHEADS ENGHEADS-PAGE FETCHQUIET FLOATBITS FLOATCG FLYPOSE FLYTANK GARAGEIDS GAUGECULL GLARESEAT HITBOX HUDQUIET IDLELAYOUT LINKFLEX NOSELEG OPENORDER (30); out ci/final2-pn-A-out/ on claude/ci-results-final2-pn-A, pushed after every gate (GATE line, wall time, FAIL rows word for word)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
