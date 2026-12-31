@@ -1,0 +1,5 @@
+WORKER-7, 08:04Z 31 Dec - an early note (the job runs on as ordered):
+A (07d1b78259 as it is): GATE COVER: FAIL (1), exit 1. The one FAIL row, word for word:
+  FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7651 (x0.31, 74.2 % where today's stood), its neighbours within 1 m x1.05; fireweed 94 -> 23 (x0.24))
+As read against _cover_check.js row 15e in 07d1b78259 (lines 830-832): the clause that fails is the one plantcuts-4 added, sub > 0.98 (the share of the shipped ferns standing where today's stood) - 74.2 % here. The rest hold: fB 24940 > 200, wB 94 > 8, rF 0.31 in (0.15, 0.4), rW 0.24 in (0.12, 0.4), rN 1.05 in (0.7, 1.4).
+So M5 / M6 "FAIL 15e" cannot show the guard catching them: 15e is red before them. Gate not touched.
