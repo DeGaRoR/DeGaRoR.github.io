@@ -51,3 +51,5 @@ final2-pn-A HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 start 2026-12-30T22:17
   FAIL  list:58 edited: the same rows built twice are the same bits (2 objects differ)
   FAIL  list:58 edited: three walks to the same rows are the same bits (A/B 2, A/C 2 objects differ)
   FAIL  list:27 as loaded: the third and fourth builds are the same bits (300 objects differ)
+== FLOATCG start 04:06:03
+   FLOATCG exit 0 04:22:28, wall 985 s: GATE FLOATCG: PASS;
