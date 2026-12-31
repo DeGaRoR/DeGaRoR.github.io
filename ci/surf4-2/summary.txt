@@ -53,3 +53,5 @@ ASSETBUDGET | exit 0 | GATE ASSETBUDGET: PASS | peak RSS 206 MiB summed tree / 1
 ASSETBUDGET PASS     2.2 s
 MICRO | exit 0 | GATE MICRO: PASS | peak RSS 2980 MiB summed tree / 2946 MiB largest process | wall 200.6 s | 03:16:31-03:19:52Z
 MICRO     PASS   200.0 s
+UISMOKE | exit 0 | GATE UISMOKE: PASS | peak RSS 519 MiB summed tree / 481 MiB largest process | wall 237.9 s | 03:19:54-03:23:52Z
+UISMOKE   PASS   237.7 s
