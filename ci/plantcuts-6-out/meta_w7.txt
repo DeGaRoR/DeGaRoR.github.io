@@ -1,0 +1,1 @@
+job plantcuts-6 (* A0 REDS); ref 57521a29083dd67727012517924b4a15700d2e13 (claude/ready/plantcuts-6); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash /tmp/claude-0/s/037449165271/scratchpad/pc6job/job.sh "$PWD/out-pc6" (read first, node only); one lane; WORKER-7 start 2026-12-31T09:44:54Z
