@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T11:57:27Z)
+# WORKER-3 status (2026-12-31T12:08:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3119,6 +3119,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [11:45Z] * A0 REDS: plantcuts-7 STARTED 11:44Z ALONE. claude/ready/plantcuts-7 = f7fb9fa52de026e99388617bbea73168b15491e0 (parent 57521a2908); e7faf15733 IS an ancestor. node --check src/viewer/cover_ring.js exit 0; node --check tools/_greengrass_check.js exit 0; build exit 0 (never committed). Pre-check of the mutant counts on the committed file: M1 1, M5 2, M6 2, M7 1, M8 1, M9 1, M10 1 = all as given. A: COMMITHYGIENE, COVER, GREENGRASS running alone, then M1, M5-M10 (each: the live src/viewer/cover_ring.js mutated with a backup copy kept, rebuilt, gate(s) alone, restored, source diff checked empty). Out: claude/ci-results-plantcuts-7.
 [11:57Z] * A0 REDS: plantcuts-7 / -8 DROP read. -7 was already on its LAST gate (M10 GREENGRASS) when it came, so it ran to its end at 11:57Z (nothing new started); PUSHED: claude/ci-results-plantcuts-7 92ac2d5564 (summary.txt has every GATE line, FAIL row and 15d/15e/10e row word for word; gate logs, peaks). NB its subject's '5 pass 0 fail' is push.sh's regex, not the verdicts. -8 (791e87d39e) NEVER STARTED (ref read: e7faf15733 an ancestor, all 5 mutant counts 1 as given; no worktree, no branch).
   -7 for the record (f7fb9fa52d; checks 0/0, build 0), each alone: A: COMMITHYGIENE PASS 1 s 221 MB | COVER PASS 73 s 1376 MB (15d ok, 15e ok: fern 24940 -> 7528 x0.30, 100.0 % where today's stood; fireweed 94 -> 23 x0.24) | GREENGRASS PASS 45 s 724 MB (10e ok). Mutants, every count as given, every undo's source diff EMPTY: M1 COVER FAIL (1) on 15d only | M5 FAIL (1) 15e (fern x1.00) | M6 FAIL (1) 15e (x0.06, 8.6 %) | M7 FAIL (1) 15e (74.2 %) | M8 FAIL (1) 15e (82.2 %) | M9 GREENGRASS FAIL (1) 10e (hCap 1.2) | M10 COVER PASS + GREENGRASS PASS. ALL SEVEN AS PREDICTED. Queue EMPTY; W3 free, ready for plantcuts-9.
+[12:08Z] * A0 REDS: plantcuts-9 STARTED 12:08Z ALONE. claude/ready/plantcuts-9 = 0f8d6cff72ccd337c52980c3c7a03dcf3191809f (parent 791e87d39e); e7faf15733 IS an ancestor. node --check cover_ring.js / _greengrass_check.js / _cover_check.js: exit 0 / 0 / 0; build exit 0 (never committed). Mutant counts on the committed file: M1 M8 M11 M12 M13 M14 M15 M16 all 1, as given. A: COMMITHYGIENE PASS (2 s, 168 MB); COVER, GREENGRASS running, then the 8 mutants (same method as -7). Out: claude/ci-results-plantcuts-9.
 
 ## Running now
 none
