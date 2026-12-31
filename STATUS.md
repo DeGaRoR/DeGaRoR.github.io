@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T05:55:32Z)
+# WORKER-3 status (2026-12-31T05:56:39Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2928,6 +2928,13 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     END (A2 smooth) NEW (-3 = -6): lift-off at 17.8 s, 46.4 m/s (104 mph), |rudder| at most 25.1 deg, at the 28 deg stop 0 % of the time, PAST it 0 %
     take-off damage both: yields 0, breaks 0; climbed to 300 m in 34 s (63.9 / 64.0 m/s) - and the climb broke beams 482-488 (fus) both times, first yield 484 at 23.5 / 23.6 s, first break 488 (kink) at 24.0 s. So the harness copy breaks in ITS climb here, where climb-1's variants a-e did not (different climb in this script?). Worktree removed; run.sh restored flyDiy/. Queue EMPTY; W3 free.
 [05:55Z] * A0 REDS: pilot-ref334-6 STARTED 05:55Z ALONE. claude/pilot-ref334-6-job = 3ac18d089ff3e497336982f3037374b8f9499c28 (on 21e7c16afb; +ci/ref334-6/{run.sh,ref334.js}); fresh detached tree, HEAD checked; from the root: bash ci/ref334-6/run.sh "$PWD/out-ref334-6" as committed (out-ref334-6, pushed at ci/pilot-ref334-6/out-ref334-6/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-6.
+[05:56Z] * A0 REDS: pilot-ref334-6 DONE 05:56Z, PUSHED: claude/ci-results-pilot-ref334-6 036066adaa (ci/pilot-ref334-6/out-ref334-6/{summary.txt,build.log,ref334.txt} + run_stdout.txt, cmds.txt, run.log). run.sh exit 0, wall 61 s: CHECK 0 | BUILD 0 | PROBE 0 | DONE probe | DONE ref334-6.
+  !! STILL BROKEN IN THE CLIMB, (B) NOT RUN in either variant - word for word:
+    after the climb: yields 10563, breaks 5, first yield beam 484 (fus) at 23.5 s, FIRST BREAK beam 483 (fus, kink) at 24.0 s; the largest rudder step in a frame 9.66 deg; nz in the climb 0.96..1.09; the pitch at its start 7.3
+    after the climb: yields 10195, breaks 5, first yield beam 484 (fus) at 23.4 s, FIRST BREAK beam 488 (fus, kink) at 24.0 s; the largest rudder step in a frame 7.26 deg; nz in the climb 0.96..1.09; the pitch at its start 7.3
+    (the 300 m state could not be restored: the aeroplane is not whole - {"yields":10563,"breaks":5,"work":1818.516091512324,"broken":[483,488,484,487,485],"firstBreak":{"beam":483,"cls":"fus","t":23.
+    (the 300 m state could not be restored: the aeroplane is not whole - {"yields":10195,"breaks":5,"work":1732.604511939778,"broken":[488,483,484,487,485],"firstBreak":{"beam":488,"cls":"fus","t":23.
+  (A) the take-off rows are the same as ref334-5's word for word (lift-off 17.8 s 46.4 m/s; LIVE |rudder| max 33.5, 6 % at / 6 % past the stop; NEW max 25.1, 0 %); take-off damage 0 both. The climb: nz 0.96..1.09, the largest rudder step in one frame 9.66 deg (LIVE) / 7.26 deg (NEW) - a rudder jump of that size each frame may be what kinks 482-488 (climb-1's variants did not break). Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
