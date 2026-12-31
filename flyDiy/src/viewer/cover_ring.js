@@ -196,6 +196,10 @@ var COVER_RING = (() => {
   // ?ptmemo=0 = every read asked (the A/B; GATE COVERBLOCKS row 11 holds the two plantings to the byte)
   const PTM = { on: true, maps: new Map(), t: 0, hits: 0, miss: 0 };
   const MESHPOOL = { off: false };
+  // WS-909 GROUND-STORE (the switch; each grass ring keeps its own store, GST in make): ?groundstore=1 on, OFF by default until proven.
+  // noBoxDrop: GATE COVERBLOCKS row 15's control alone (a store an edit does not drop must go red)
+  const GSTORE = { on: false, noBoxDrop: false };
+  try { if (/[?&]groundstore=1(?:&|$)/.test(location.search)) GSTORE.on = true; } catch (e) {}
   // PLANT-AHEAD (WS-767, A0 28 Dec; the airstrip test: the cover 0.5 -> 5.4-6.2 ms a picture on the take-off roll, every strip, 9-10.4 ms for
   // the big planes at the Plateau): while the aeroplane STANDS, the cells along its nose past the reach are planted in the picture's spare
   // time, so the roll finds them ready. The direction is the aeroplane's own (render_world passes the CG and the nose each world update:
@@ -985,6 +989,21 @@ var COVER_RING = (() => {
     //   ?sgkeep=0   a new sample every time (the A/B)
     const SG_KEEP_MS = 10000, SG_KEEP = !(typeof location !== 'undefined' && /[?&]sgkeep=0(&|$)/.test(location.search || ''));
     const SGC = new Map(); let sgcSweep = 0; STAT.sgKept = 0; STAT.sgMade = 0;
+    // WS-909 GROUND-STORE, PIECE 1 (A0 31 Dec, the planting study's step 2: the ground's answers never change for a world version): THE 1 m
+    // LATTICE BESIDE PAVING KEPT FOR THE SESSION. A grass cell with a paved node asks the premises, the land test and the puddles at every
+    // metre (subGridNow below: 289 points, ~580 calls - more than its 25 nodes); the sub-grid keep holds it 10 s, and a square is asked
+    // again past that (a tier, a return, the next pass). Here the SAME arrays that code made (G.fine), kept per square (x0, z0, C) in this
+    // ring's own store (each ring its own land test: the grass field's okField, the lawn's), until the answers may change: replant drops
+    // it whole, replantBox the squares in its box (a premises edit, a shed: the moments the keep is dropped), and a change of
+    // ctx.groundSig() (what the lattice reads that a dial or the weather moves: the puddles' live knobs, the ground's pools, the lake
+    // margin, the grass-sides law, the weather's rungs) drops it whole. A square not kept is asked as before, then kept; at most GST.max
+    // squares (the oldest dropped first, rocks & ground: ~5.5 KB each, 11 MB). groundWarm (the api) asks the squares round the stand
+    // behind the loading bar on a budget (app.js revealPlant). hits / miss / ptm*: how many asks it saved, and how many of a kept
+    // square's points PT-MEMO still held (those were no saving: GATE COVERBLOCKS row 15, the ready's count)
+    const GST = { cells: new Map(), sig: null, max: 2000, hits: 0, miss: 0, dropped: 0, capped: 0, ptmPts: 0, ptmSaw: 0, buildMs: 0 };
+    const gstSig = () => { const g = ctx.groundSig ? ctx.groundSig() : ''; if (g !== GST.sig) { GST.dropped += GST.cells.size; GST.cells.clear(); GST.sig = g; } };
+    const gstDrop = () => { GST.dropped += GST.cells.size; GST.cells.clear(); };
+    const gstDropBox = (x0, z0, x1, z1) => { if (GSTORE.noBoxDrop) return; for (const [k, e] of [...GST.cells]) if (e.x0 <= x1 && e.x0 + e.C >= x0 && e.z0 <= z1 && e.z0 + e.C >= z0) { GST.cells.delete(k); GST.dropped++; } };
     function subGrid(x0, z0, C, far, sg) {
       if (!SG_KEEP) return subGridNow(x0, z0, C, far, sg);
       const key = x0 + ',' + z0 + ',' + C + ',' + (far ? 1 : 0) + ',' + (sg || SG0), t = performance.now(), e = SGC.get(key);
@@ -1085,7 +1104,12 @@ var COVER_RING = (() => {
           return (hg[k] * (1 - tx) + hg[k + 1] * tx) * (1 - tz) + (hg[k + NH] * (1 - tx) + hg[k + NH + 1] * tx) * tz; };
         // A CELL BY A PAVEMENT ASKS THE PREMISES EVERY METRE (the 4 m node is 2.8 m from the tuft it decides, and the drawn side
         // is 1.8 m): kill, cut, surf, boost, kind and the land test on a 1 m lattice, the tuft reads the nearest
-        if (paved && ctx.coverAt) {
+        const gk = (FIELD && paved && ctx.coverAt && GSTORE.on) ? (gstSig(), x0 + ',' + z0 + ',' + C) : null, gE = gk !== null ? GST.cells.get(gk) : null;
+        if (gE) { GST.hits++; G.fine = gE.F;   // (WS-909: kept - the very arrays an earlier ask made, never written after)
+          const m = PM ? PTM.maps.get(ctx.coverAt) : null; GST.ptmPts += (C + 1) * (C + 1);
+          if (m) for (let j = 0; j <= C; j++) for (let i = 0; i <= C; i++) if (m.has((x0 + i) * 8388608 + z0 + j)) GST.ptmSaw++; }
+        else if (paved && ctx.coverAt) {
+          const gt = gk !== null ? performance.now() : 0;
           const NF = C + 1, F = { NF, kill: new Float32Array(NF * NF), cut: new Float32Array(NF * NF), surf: new Uint8Array(NF * NF), tall: new Float32Array(NF * NF), boost: new Float32Array(NF * NF), kind: new Uint8Array(NF * NF), ok: new Uint8Array(NF * NF) };
           for (let j = 0; j < NF; j++) for (let i = 0; i < NF; i++) {
             const x = x0 + i, z = z0 + j, k = j * NF + i, cd = code[at(x, z)];
@@ -1095,6 +1119,8 @@ var COVER_RING = (() => {
           }
           F.at = (x, z) => Math.round(z - z0) * NF + Math.round(x - x0);
           G.fine = F;
+          if (gk !== null) { GST.miss++; GST.buildMs += performance.now() - gt; GST.cells.set(gk, { F, x0, z0, C });
+            while (GST.cells.size > GST.max) { GST.cells.delete(GST.cells.keys().next().value); GST.capped++; } }   // (a Map keeps its order: the oldest first)
         }
       }
       return G;
@@ -2595,7 +2621,7 @@ var COVER_RING = (() => {
       lakeMargin: () => (FIELD ? Math.max(0, +S.lakeMargin || 0) : 0.3),   // G2572: render_world okAt reads it (both rings), no copy a call
       field: FIELD, lawn: LAWN, alp: ALP_ON, alpStat: () => Object.assign({ cells: cells.size }, ALP),
       fieldAt: LAWN ? lawnAt : fieldAt, fieldAtReset: () => FA.clear(),   // (16 Nov) the instrument: what the field plants at a point, and why
-      replant: () => { FA.clear(); SGC.clear(); ptClear(); poolDrop(true); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
+      replant: () => { FA.clear(); SGC.clear(); ptClear(); gstDrop(); poolDrop(true); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
       // WORLD-RAIL-VEG: a shaped species re-built (the world editor's alpine shrub rows moved its pack row's place - size, aspect,
       // bend, lean, tilt, upright - or its cut, tint.alpha): its prototypes dropped (geometry and material; the picture is kept),
       // the ring replanted. A shaped card is a per-block InstancedMesh (kind cover, never batched), so nothing else holds them
@@ -2610,10 +2636,32 @@ var COVER_RING = (() => {
         return Object.assign({}, CARD_DEF); },   // the shaped cards' defaults where a species' place says nothing
       // SHED-FLOOR: only the cells a box touches (a shed stood or came down: render_world floorsChanged) - dropped, so the
       // ring plants them again on its budget, nearest first, with what the land test now says
-      replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0; SGC.clear(); ptClear(); markStale();   // (perf-lead-30: the kept samples too - the box's answers moved)
+      replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0; SGC.clear(); ptClear(); gstDropBox(x0, z0, x1, z1); markStale();   // (perf-lead-30: the kept samples too - the box's answers moved)
         for (const [k, cell] of [...cells]) { const ax = cell.cx * C, az = cell.cz * C; if (ax <= x1 && ax + C >= x0 && az <= z1 && az + C >= z0) { dropCell(k); n++; } }
         return n; },
       rockPlan,                                                           // the rock map's read (above)
+      // WS-909: the ground store's tally (null where the ring keeps none) and, for the gate, each kept square against a fresh ask
+      groundStore: () => FIELD ? { on: GSTORE.on, cells: GST.cells.size, max: GST.max, hits: GST.hits, miss: GST.miss, dropped: GST.dropped, capped: GST.capped,
+        ptmPts: GST.ptmPts, ptmSaw: GST.ptmSaw, buildMs: +GST.buildMs.toFixed(1), mb: +(GST.cells.size * (S.cell + 1) * (S.cell + 1) * 19 / 1048576).toFixed(2) } : null,
+      groundStoreCheck: () => { if (!FIELD) return null; let n = 0, bad = 0; const on = GSTORE.on;
+        for (const e of [...GST.cells.values()]) { GSTORE.on = false; let G; try { G = subGridNow(e.x0, e.z0, e.C); } finally { GSTORE.on = on; } n++;
+          const A = e.F, B = G.fine; if (!B || ['kill', 'cut', 'surf', 'tall', 'boost', 'kind', 'ok'].some(k => A[k].length !== B[k].length || A[k].some((v, i) => !Object.is(v, B[k][i])))) bad++; }
+        return { n, bad }; },
+      // WS-909 THE WARM (behind the loading bar, app.js revealPlant): the squares within `rad` m of (x, z) that touch a pavement - the
+      // premises' cheap half asked at the square's middle and corners, a square it misses is asked in flight as before - nearest first,
+      // through subGrid itself (the same code: the store fills as a flight would fill it). A stepper: step(ms) plants nothing, returns
+      // done once every square is asked or `o.ms` of work is spent (A0: 2 s or less on the 1060; the rest waits for the flight)
+      groundWarm: (x, z, o) => { if (!FIELD || !GSTORE.on || !ctx.coverAt) return null;
+        const C = S.cell, rad = (o && o.rad) || 1500, cap = (o && o.ms) || 2000, n = Math.ceil(rad / C), cx0 = Math.floor(x / C), cz0 = Math.floor(z / C), list = [];
+        const W = { cells: 0, asked: 0, ms: 0, probeMs: 0, done: false, rad, cap }, t0 = performance.now();
+        const hit = (px, pz) => { const c = ctx.coverAt(px, pz, 1); return !!(c && (c.kill > 0 || c.boost > 0)); };
+        for (let dz = -n; dz <= n; dz++) for (let dx = -n; dx <= n; dx++) { const ax = (cx0 + dx) * C, az = (cz0 + dz) * C, d = Math.hypot(ax + C / 2 - x, az + C / 2 - z); if (d > rad) continue;
+          if (hit(ax + C / 2, az + C / 2) || hit(ax, az) || hit(ax + C, az) || hit(ax, az + C) || hit(ax + C, az + C)) list.push([d, ax, az]); }
+        list.sort((a, b) => a[0] - b[0]); W.cells = list.length; W.probeMs = +(performance.now() - t0).toFixed(1); W.ms = W.probeMs; let i = 0;
+        W.step = ms => { const t1 = performance.now();
+          while (i < list.length && W.ms + (performance.now() - t1) < cap && performance.now() - t1 < ms) { subGrid(list[i][1], list[i][2], C); i++; W.asked++; }
+          W.ms = +(W.ms + performance.now() - t1).toFixed(1); W.done = i >= list.length || W.ms >= cap; W.left = list.length - i; return W.done; };
+        return W; },
       // G2358 (DMG-SCAR): a crash's scar (its primitives; null or [] lets it go) - the cull above, once; scarIn(x, z, kind):
       // is an instance of that kind cut there (the gate's read)
       scar: prims => scarApply(prims), scarNow: () => SCR.prims, scarCut: (kind, x, z) => SCR.n > 0 && scarCut(kind, x, z),
@@ -2661,6 +2709,6 @@ var COVER_RING = (() => {
     for (const g of rings) if (g && g.scar) { const a = g.scar(prims); for (const k in r) r[k] += a[k]; }
     return r;
   }
-  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, ROOM, BEDTAB, PTM, MESHPOOL, AHEAD, ahead: setAhead };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, ROOM, BEDTAB, PTM, MESHPOOL, GSTORE, AHEAD, ahead: setAhead };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;

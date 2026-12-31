@@ -18786,12 +18786,17 @@
   function revealPlant(sliceMs, gapMs, alive) {
     if (REVEAL_PLANT_OFF || !WF || !WF.coverPlant) return Promise.resolve(null);
     const eyes = revealEyes(); if (!eyes) return Promise.resolve(null);
-    const t00 = performance.now(); let built = 0, tasks = 0;
+    const t00 = performance.now(); let built = 0, tasks = 0, GW, gw0 = 0;   // (GW: the ground store's warm, WS-909)
     return new Promise(res => {
       const tick = () => {
         if (alive && !alive()) return res({ built, done: false });
         let r; try { r = WF.coverPlant(eyes, sliceMs); } catch (e) { console.warn('reveal plant:', e && e.message); return res(null); }
         built += r.built; tasks++;
+        // WS-909: then the grass's ground store round the stand (?groundstore=1; null off), a slice a task as the planting, its own budget
+        // (cover_ring groundWarm: 2 s of work at most, A0) - what it spent in FLYDIY_GROUND_WARM, beside the planting's
+        if (r.done && GW === undefined) { const a = standAnchor(); GW = a && WF.groundWarm ? WF.groundWarm(a[0], a[2]) : null; gw0 = performance.now(); }
+        if (r.done && GW) { let d = false; try { d = GW.step(sliceMs); } catch (e) { console.warn('ground warm:', e && e.message); d = true; }
+          if (d) { window.FLYDIY_GROUND_WARM = { wall: Math.round(performance.now() - gw0), rings: GW.stat() }; GW = null; } else { setTimeout(tick, gapMs || 0); return; } }
         if (r.done) { window.FLYDIY_REVEAL_PLANT = { built, tasks, ms: Math.round(performance.now() - t00) }; return res(window.FLYDIY_REVEAL_PLANT); }
         setTimeout(tick, gapMs || 0);
       };
