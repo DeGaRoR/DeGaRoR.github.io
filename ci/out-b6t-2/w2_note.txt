@@ -1,1 +1,6 @@
 -- WORKER-2: HEAD 0638c566c5845d4b862716392ceecba3e4866325 (checked = 0638c566c5845d4b862716392ceecba3e4866325); run from the repo root in fresh env -i shells; passes: 1; end 2026-12-31T10:34:13Z; OOM kills: 0
+-- WORKER-2 reading: REDS C30F W 2 DONE 10:34:01: PASS 34 / FAIL 1 / NO VERDICT 0, one pass (15 min). The one FAIL is DMGTYRE (3); its rows start in column 0 ('FAIL Jodel ...'), so the runner's '^\s+FAIL' grep did not copy them into summary.txt. Word for word from line3.log:
+   FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+   FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+   FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+   (the same 3 rows and ratios x0.779 / 0.689 / 0.780 as c30f-W2 on cand-4.) LAZY PASS, its row 'ok   default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it (page 1, worker 1)' (the :345 row FAILED in every earlier run here). Line 9 runs under its own env -i, so NODE_OPTIONS did not reach LAZY (as committed).
