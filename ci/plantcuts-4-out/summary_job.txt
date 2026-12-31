@@ -1,0 +1,108 @@
+plantcuts-4 HEAD 07d1b7825907c814942437091e8752f3485c8101 node v22.24.0 nproc 4 start 2026-12-31T07:53:40Z; e7faf15733 ancestor: yes; 8117fb1d9a (plantcuts-3) ancestor: yes
+CHECK src/viewer/cover_ring.js | exit 0
+CHECK tools/_cover_check.js | exit 0
+BUILD | exit 0 | 4 s (never committed)
+LONG COPY | cmp: differs (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957)
+== A (the branch as it is)
+== COMMITHYGIENE start 07:53:44: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   COMMITHYGIENE exit 0 07:53:48; peak RSS of all node processes 82 MB, of the biggest one 43 MB (44476 /opt/node22/bin/node _commit_hygiene.js); OOM kills during 0
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     3.8 s
+== COVER start 07:53:48: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
+   COVER exit 1 07:54:58; peak RSS of all node processes 1339 MB, of the biggest one 1300 MB (1332040 /opt/node22/bin/node _cover_check.js); OOM kills during 0
+GATE COVER
+  FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7651 (x0.31, 74.2 % where today's stood), its neighbours within 1 m x1.05; fireweed 94 -> 23 (x0.24))
+GATE COVER: FAIL (1)
+(exit code 1)
+COVER     FAIL    70.3 s
+   timing:   ok   3 the tufts draw as before  (cover 9)
+   timing:   ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (964 cut, median 0.301; 945 wild, median 0.325)
+   timing:   ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1194 updates)
+   timing:   ok   21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003  (1 1.05 2.5043 1 1.4 0.003)
+   timing:   ok   21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072  (0.8 1 0.1464 1.3746; 0.8450 1.1830 0.0072)
+   timing:   ok   21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture's own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158  (0.76 2.21 0.11 0.3577 1.08; bark light 0.4927)
+   timing:   ok   21h the flowers' and small bushes' roots 0.41 of the way to 1 over 1.4, down to 0.0158; the water lilies none  (0.9705 1.3410 0.0158; 0.9410 1.1050 0.0158)
+   timing:   ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
+   timing:   ok   22a the full rung: the user's GRASS-PANEL row (30 Dec 14:54: "Look at that, easier on the graphics card, looks denser IMHO and much farther") - 20 tufts a m2 x2.2 tall, even, from 5 to 160 m, taper 1.1, no far thinning, 64 m blocks (the user's row of 30 Dec, reach and block cut after the flights: +1.6 ms work at the take-off with 310 / 6, +1.5 ms at home with 220; the user: reduce the length until it's not possible anymore), cut grass floored at 0.8 m; the bigger rocks to 800 m  (160 1.1 1 27 100 160 5 20 2.2 4 15,110 0 0.8 4000; 800 200 64 3000 536 1064 1144)
+   timing:   ok   22c Gamer's trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs  (retro off mid, current lean mid, gamer full mid80, ultra full far)
+== COVERBLOCKS start 07:54:58: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   COVERBLOCKS exit 0 08:03:59; peak RSS of all node processes 4109 MB, of the biggest one 4070 MB (4168628 /opt/node22/bin/node _coverblocks_check.js); OOM kills during 0
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   539.0 s
+   timing:   ok   2 the memory is steady over 480 m  (120.3..133.6 MB)
+   timing:   ok   2 the memory is steady on the budgets of the game at 40 m/s  (84 MB at first, at most 96)
+   timing:   ok   12 40 m/s: the pool lent meshes back and kept under its cap  (cover 87 reused, 44 held, 0.72 MB; grass 249 reused, 35 held, 9.59 MB; lawn 398 reused, 62 held, 17.01 MB)
+   timing:   ok   12 20 m/s: the pool lent meshes back and kept under its cap  (cover 46 reused, 44 held, 0.73 MB; grass 119 reused, 26 held, 3.65 MB; lawn 187 reused, 77 held, 23.31 MB)
+   timing:   (standing: planting 2.197 ms a picture without, 6.241 ms with (node, the three rings); memory 23.975074768066406 MB without, 24.795547485351562 MB with the corridor)
+   timing:   ok   14c with it the rings waited on pictures with no room (and only with it), and planted no more in all on the take-off than without (the work moved, none added)  (pictures cut 401 (without 0); planting a picture 6.560 -> 6.560 look-ms (cover 3.486 -> 3.486, grass 1.245 -> 1.245, lawn 1.829 -> 1.829))
+   timing:   (real clock, stand..20 m/s, 171 pictures: planting ms a picture without -> with: cover 1.18 -> 1.41 (queued 0 -> 0), grass 0.84 -> 0.98 (queued 0 -> 0), lawn 2.77 -> 2.09 (queued 1 -> 1))
+   timing:   (real clock, 20..28 m/s, 68 pictures: planting ms a picture without -> with: cover 3.76 -> 2.18 (queued 0 -> 0), grass 2.35 -> 2.79 (queued 0 -> 0), lawn 4.31 -> 4.93 (queued 7 -> 3))
+   timing:   (real clock, 28..35 m/s, 61 pictures: planting ms a picture without -> with: cover 3.32 -> 3.62 (queued 0 -> 0), grass 3.14 -> 4.02 (queued 0 -> 0), lawn 4.51 -> 6.25 (queued 33 -> 34))
+   timing:   (real clock, climb, 180 pictures: planting ms a picture without -> with: cover 3.37 -> 3.24 (queued 0 -> 0), grass 1.91 -> 2.02 (queued 0 -> 0), lawn 0.71 -> 0.68 (queued 57 -> 56))
+   timing:   (real clock, nearest gap during the take-off without -> with: cover 245 -> 245 m, grass 174 -> 174 m, lawn 4 -> 4 m)
+== COVERGROW start 08:03:59: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+   COVERGROW exit 0 08:07:11; peak RSS of all node processes 1118 MB, of the biggest one 1079 MB (1105256 /opt/node22/bin/node _covergrow_check.js); OOM kills during 0
+GATE COVERGROW
+GATE COVERGROW: PASS
+COVERGROW PASS   191.5 s
+   timing:   ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (9826 popped, 6 frames with over 50)
+== GREENGRASS start 08:07:11: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GREENGRASS
+   GREENGRASS exit 0 08:07:54; peak RSS of all node processes 697 MB, of the biggest one 658 MB (674716 /opt/node22/bin/node _greengrass_check.js); OOM kills during 0
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GREENGRASS PASS    42.1 s
+   timing:   ok   7b feather 1: it runs into the next node and no further, the meadow itself unchanged  (524 tufts over 30.5-34 m, 0 past 36 m, meadow 30813 -> 30813)
+   timing:   ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (76078 tufts, green / red 0.83)
+   15e row(s) of COVER, word for word:
+       FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7651 (x0.31, 74.2 % where today's stood), its neighbours within 1 m x1.05; fireweed 94 -> 23 (x0.24))
+== M5: in src/viewer/cover_ring.js, every 'if (kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk)' -> 'if (false && hsh(ci * 43 + seed, cj * 47 - seed) >= kk)' (working tree only, nothing committed)
+   M5 replacements: 2 (2 expected); git diff --stat:  1 file changed, 2 insertions(+), 2 deletions(-)
+   BUILD (M5) | exit 0 | 3 s
+== COVER_M5 start 08:07:57: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
+   COVER_M5 exit 1 08:09:13; peak RSS of all node processes 1488 MB, of the biggest one 1449 MB (1483888 /opt/node22/bin/node _cover_check.js); OOM kills during 0
+GATE COVER
+  FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 24861 (x1.00, 100.0 % where today's stood), its neighbours within 1 m x1.00; fireweed 94 -> 23 (x0.24))
+GATE COVER: FAIL (1)
+(exit code 1)
+COVER     FAIL    75.1 s
+   timing:   ok   3 the tufts draw as before  (cover 9)
+   timing:   ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (964 cut, median 0.301; 945 wild, median 0.325)
+   timing:   ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1330 updates)
+   timing:   ok   21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003  (1 1.05 2.5043 1 1.4 0.003)
+   timing:   ok   21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072  (0.8 1 0.1464 1.3746; 0.8450 1.1830 0.0072)
+   timing:   ok   21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture's own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158  (0.76 2.21 0.11 0.3577 1.08; bark light 0.4927)
+   timing:   ok   21h the flowers' and small bushes' roots 0.41 of the way to 1 over 1.4, down to 0.0158; the water lilies none  (0.9705 1.3410 0.0158; 0.9410 1.1050 0.0158)
+   timing:   ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
+   timing:   ok   22a the full rung: the user's GRASS-PANEL row (30 Dec 14:54: "Look at that, easier on the graphics card, looks denser IMHO and much farther") - 20 tufts a m2 x2.2 tall, even, from 5 to 160 m, taper 1.1, no far thinning, 64 m blocks (the user's row of 30 Dec, reach and block cut after the flights: +1.6 ms work at the take-off with 310 / 6, +1.5 ms at home with 220; the user: reduce the length until it's not possible anymore), cut grass floored at 0.8 m; the bigger rocks to 800 m  (160 1.1 1 27 100 160 5 20 2.2 4 15,110 0 0.8 4000; 800 200 64 3000 536 1064 1144)
+   timing:   ok   22c Gamer's trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs  (retro off mid, current lean mid, gamer full mid80, ultra full far)
+   15e row(s) of COVER_M5, word for word:
+       FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 24861 (x1.00, 100.0 % where today's stood), its neighbours within 1 m x1.00; fireweed 94 -> 23 (x0.24))
+   M5 must print 'FAIL 15e' and end 'GATE COVER: FAIL': FAIL 15e rows 1, GATE line: GATE COVER: FAIL (1) 
+   M5 undone: cover_ring.js back to HEAD (git diff empty)
+== M6: in src/viewer/cover_ring.js, every '(kk < 1 ? frac / kk : frac)' -> '(frac)' (working tree only, nothing committed)
+   M6 replacements: 2 (2 expected); git diff --stat:  1 file changed, 2 insertions(+), 2 deletions(-)
+   BUILD (M6) | exit 0 | 3 s
+== COVER_M6 start 08:09:17: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
+   COVER_M6 exit 1 08:10:28; peak RSS of all node processes 1356 MB, of the biggest one 1317 MB (1349408 /opt/node22/bin/node _cover_check.js); OOM kills during 0
+GATE COVER
+  FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 1514 (x0.06, 8.6 % where today's stood), its neighbours within 1 m x1.06; fireweed 94 -> 23 (x0.24))
+GATE COVER: FAIL (1)
+(exit code 1)
+COVER     FAIL    69.9 s
+   timing:   ok   3 the tufts draw as before  (cover 9)
+   timing:   ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (964 cut, median 0.301; 945 wild, median 0.325)
+   timing:   ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1324 updates)
+   timing:   ok   21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003  (1 1.05 2.5043 1 1.4 0.003)
+   timing:   ok   21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072  (0.8 1 0.1464 1.3746; 0.8450 1.1830 0.0072)
+   timing:   ok   21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture's own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158  (0.76 2.21 0.11 0.3577 1.08; bark light 0.4927)
+   timing:   ok   21h the flowers' and small bushes' roots 0.41 of the way to 1 over 1.4, down to 0.0158; the water lilies none  (0.9705 1.3410 0.0158; 0.9410 1.1050 0.0158)
+   timing:   ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
+   timing:   ok   22a the full rung: the user's GRASS-PANEL row (30 Dec 14:54: "Look at that, easier on the graphics card, looks denser IMHO and much farther") - 20 tufts a m2 x2.2 tall, even, from 5 to 160 m, taper 1.1, no far thinning, 64 m blocks (the user's row of 30 Dec, reach and block cut after the flights: +1.6 ms work at the take-off with 310 / 6, +1.5 ms at home with 220; the user: reduce the length until it's not possible anymore), cut grass floored at 0.8 m; the bigger rocks to 800 m  (160 1.1 1 27 100 160 5 20 2.2 4 15,110 0 0.8 4000; 800 200 64 3000 536 1064 1144)
+   timing:   ok   22c Gamer's trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs  (retro off mid, current lean mid, gamer full mid80, ultra full far)
+   15e row(s) of COVER_M6, word for word:
+       FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 1514 (x0.06, 8.6 % where today's stood), its neighbours within 1 m x1.06; fireweed 94 -> 23 (x0.24))
+   M6 must print 'FAIL 15e' and end 'GATE COVER: FAIL': FAIL 15e rows 1, GATE line: GATE COVER: FAIL (1) 
+   M6 undone: cover_ring.js back to HEAD (git diff empty)
+tracked files changed after (the build only): 8; cover_ring.js vs HEAD: same
+DONE plantcuts-4 2026-12-31T08:10:28Z

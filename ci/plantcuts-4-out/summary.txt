@@ -1,3 +1,24 @@
+DONE plantcuts-4 (Brutus-6 pieces 1/2; claude/ready/plantcuts-4 07d1b78259 on plantcuts-3 8117fb1d9a; e7faf15733 ancestor: yes; fresh worktree, HEAD checked before and after; WORKER-7, every gate ALONE, the 3 h copy (cmp: differs at line 1957), NODE_OPTIONS=--max-old-space-size=13000, --no-build --jobs=1 --verbose; 07:53-08:10Z 31 Dec; builds never committed): A = 4 PASS / COVER FAIL (1: row 15e); M5 and M6 both print FAIL 15e and end 'GATE COVER: FAIL (1)'; 0 OOM kills, no browser process.
+  1. node --check src/viewer/cover_ring.js exit 0; node --check tools/_cover_check.js exit 0. BUILD exit 0 (4 s).
+  2. A (the branch as it is):
+    COMMITHYGIENE: GATE COMMITHYGIENE: PASS | run_gates PASS 3.8 s | exit 0, end 07:53:48Z, peak 82 MB, OOM kills 0
+    COVER: GATE COVER: FAIL (1) | run_gates FAIL 70.3 s | exit 1, end 07:54:58Z, peak 1339 MB, OOM kills 0
+    COVERBLOCKS: GATE COVERBLOCKS: PASS | run_gates PASS 539.0 s | exit 0, end 08:03:59Z, peak 4109 MB, OOM kills 0
+    COVERGROW: GATE COVERGROW: PASS | run_gates PASS 191.5 s | exit 0, end 08:07:11Z, peak 1118 MB, OOM kills 0
+    GREENGRASS: GATE GREENGRASS: PASS | run_gates PASS 42.1 s | exit 0, end 08:07:54Z, peak 697 MB, OOM kills 0
+    A's one FAIL row (COVER 15e), word for word: FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7651 (x0.31, 74.2 % where today's stood), its neighbours within 1 m x1.05; fireweed 94 -> 23 (x0.24))
+    As read against _cover_check.js 15e (07d1b78259 lines 830-832): the clause that fails is the one plantcuts-4 added, 'sub > 0.98' (the share of the shipped ferns standing where today's stood): 74.2 %. Every other clause holds: fB 24940 > 200, wB 94 > 8, rF 0.31 in (0.15, 0.4), rW 0.24 in (0.12, 0.4), rN 1.05 in (0.7, 1.4). Gate not touched.
+  3. The mutants, one after the other in the same fresh worktree, working tree only (exact text replaced by node, count printed, diffs M5.diff / M6.diff here), build again, COVER alone, then cover_ring.js checked out back to HEAD (git diff empty after each; same at the end):
+    M5 ('if (kk < 1 && hsh(ci * 43 + seed, cj * 47 - seed) >= kk)' -> 'if (false && ...)'): 2 replacements (2 expected); build exit 0; COVER: GATE COVER: FAIL (1) | run_gates FAIL 75.1 s | exit 1, end 08:09:13Z, peak 1488 MB, OOM kills 0
+      15e: FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 24861 (x1.00, 100.0 % where today's stood), its neighbours within 1 m x1.00; fireweed 94 -> 23 (x0.24))
+      -> fails on rF x1.00 (not < 0.4): the cut gone; 'sub' 100.0 %.
+    M6 ('(kk < 1 ? frac / kk : frac)' -> '(frac)'): 2 replacements (2 expected); build exit 0; COVER: GATE COVER: FAIL (1) | run_gates FAIL 69.9 s | exit 1, end 08:10:28Z, peak 1356 MB, OOM kills 0
+      15e: FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 1514 (x0.06, 8.6 % where today's stood), its neighbours within 1 m x1.06; fireweed 94 -> 23 (x0.24))
+      -> fails on rF x0.06 (not > 0.15) and sub 8.6 %.
+    Each prints FAIL 15e and ends 'GATE COVER: FAIL (1)', as ordered. Both mutants fail 15e on clauses A passes (M5 rF, M6 rF), so the guard does catch them; A alone fails only the new sub > 0.98 clause (74.2 %).
+  NOTE_W7_COVER_15e.txt = the early note written during the run.
+
+== the job's own summary (word for word, with timing and info rows):
 plantcuts-4 HEAD 07d1b7825907c814942437091e8752f3485c8101 node v22.24.0 nproc 4 start 2026-12-31T07:53:40Z; e7faf15733 ancestor: yes; 8117fb1d9a (plantcuts-3) ancestor: yes
 CHECK src/viewer/cover_ring.js | exit 0
 CHECK tools/_cover_check.js | exit 0
