@@ -1,0 +1,1 @@
+1341916 1158648 1158648 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_gdslice_check.js --child
