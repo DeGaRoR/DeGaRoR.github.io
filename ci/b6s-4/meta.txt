@@ -1,0 +1,4 @@
+job b6s-4 (* A0 REDS, the Brutus-6 TRIAL SLOW HALF): claude/ci/b6s-1 = 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e (grandparent b6-trial-1 05d1a4a4db required); list ci/b6s/b6s-W4.txt as committed (8 gate lines + DERIVED list:129 58 18 26); from the repo root: NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6s/run.sh 4 "$PWD/out-b6s-4" (the runner builds and makes the 3 h copy itself; builds never committed); WORKER-4, nproc 4, 16087 MiB, nothing else running; start 2026-12-31T12:15:30Z
+pushed: summary.txt and every line log under 50 MB (a superset of 'the log of any line with a FAIL or no GATE line') in ci/b6s-4/out-b6s-4/; nothing built is pushed
+claude/ci/b6s-1 = 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e
+HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e (fresh detached worktree); parent 0638c566c5, grandparent 05d1a4a4db: ok
