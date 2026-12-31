@@ -317,3 +317,15 @@ UISMOKE   PASS   147.6 s
    timing: the sandbox without the flag: no FLYDIY_ECON, no wallet line
    timing: G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
 == FRAMECOST start 12:35:51: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   FRAMECOST exit 0 12:41:32; peak RSS of all node processes 10774 MB, of the biggest one 5535 MB (5668448 /opt/node22/bin/node --max-old-space-size=6144 --expose-gc /tmp/claude-0/s/037449165271/scratchpad/ws921/wt/flyDiy/tools/_framecost_); OOM kills during 0
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   339.7 s
+   timing:   ok   cub: the page booted, rolled out and rendered its views  (garage 225.8 s, roll-out 43.6 s, total 329.4 s wall; 357 programs; page errors 1)
+   timing:        crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+   timing:   ok   cub: the forest bake's sheet reads answer a real GPU's stats (3080, 21 Dec 2026 / 1060, 19 Dec 2026 logs: cover 0.04935, mean 67.4); the one planted EMPTY sheet is judged EMPTY and baked again once, GOOD on its retry  (37 reads, 36 answered, 1 planted (of 1), 1 judged EMPTY, 0 bad on a retry)
+   timing:   ok   cessna: the page booted, rolled out and rendered its views  (garage 245.1 s, roll-out 72.5 s, total 339.3 s wall; 358 programs; page errors 0)
+   timing:        crew (reported, AS6): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
+   timing:   ok   cessna: the forest bake's sheet reads answer a real GPU's stats (3080, 21 Dec 2026 / 1060, 19 Dec 2026 logs: cover 0.04935, mean 67.4); none planted, none EMPTY  (36 reads, 36 answered, 0 planted (of 0), 0 judged EMPTY, 0 bad on a retry)
+   timing:   wall 339.6 s
+== PATCHWORKER start 12:41:32: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER
