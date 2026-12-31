@@ -1,1 +1,1 @@
-RUNNING 02:20Z 30 Dec: run.sh (the clone is no longer shallow: no fetch)
+RUNNING 02:21Z:  steps flown; free disk 5 GB; VERDICTS 8 rejected-takeoff: not accelerating (-0.39 m/s^2 at V=6.1) — thrust is going nowhere
