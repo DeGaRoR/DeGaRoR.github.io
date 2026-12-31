@@ -10,8 +10,9 @@
 //   2  THE TAKE-OFF RUN, NO FEET, per aeroplane (the Cub and the Jodel: taildraggers, their tails coming up; the C172: a
 //      tricycle) at HOME in calm air and with 3 m/s across: OFF printed (today's swing, the baseline); Direction 50 % keeps
 //      the wheels in the middle half of the strip to lift-off (Direction 50 / 100 %: off the start's line; Direction and
-//      position 100 %: off the middle, + where it started, and no further than Direction alone + POS_SLACK); the heading
-//      within HDG_DEG of the runway's; every run lifts off, none ground-loops (|yaw rate| under LOOP_DPS); an assisted run
+//      position 100 %: off the middle, + where it started, and no further than Direction alone + POS_SLACK); ON THE WHEELS
+//      the heading within HDG_DEG of the runway's; IN THE AIR to the lift the heading within HDG_DEG OUTSIDE THE CRAB BAND
+//      (between 0 and the crab the wind asks) and the track within TRACK_DEG (the RESTATEMENT below); every run lifts off, none ground-loops (|yaw rate| under LOOP_DPS); an assisted run
 //      no worse than OFF when OFF did not loop. An OFF run stops once it loops past LOOP_DEG (the cloud wall)
 //   2b THE RUNWAY'S DIRECTION (the Cub and the C172, calm, Direction 50 % and Direction and position 100 %): HOME the other
 //      way (the line-up mirrored about the strip's middle), HOME lined up SKEW_DEG off the strip and -SKEW_DEG the other way
@@ -23,7 +24,17 @@
 //      a pedal held at 0.6 (a turn asked) keeps it under 0.02 for as long as it is held; let go, the assist's rudder moves
 //      no faster than KICK per s
 //   A0 THE ROWS GO RED: a run planted half the strip's width off the middle, and a share that stays at 0.1 under a moving pedal,
-//      must each fail their row
+//      must each fail their row; and FOUR AIR-ONLY MUTANTS (a pedal of 0.4 from the lift-off frame to the lift, Direction 100 %:
+//      the Cub and the C172 in calm air, and the same into a 3 m/s crosswind, the nose past the crab) must each fail IN THE AIR
+//      with the wheels' own rows passing
+// THE RESTATEMENT (REDS 31 Dec, aircheck-1..3): the heading row was one limit from the line-up to the lift, the first second
+// in the air included - where a crab into the wind is right and the wing-low slip as well. Now the wheels keep exactly the
+// limit they had (8 / sqrt(k), on the frames on the ground); in the air the measure is the heading's distance OUTSIDE THE
+// BAND between 0 (wing low, slipping) and the crab the wind asks (asin(the crosswind / the airspeed), into the wind; no
+// slip), against the same 8 / sqrt(k): in calm air the band is 0 and the row is the plain heading, as before. The bar from
+// the rows (aircheck-3, 36 runs, LIVE and -3): LIVE's largest 9.4 deg outside the band (the Jodel calm, Direction 50 %,
+// limit 11.3); the track within TRACK_DEG on every run (largest 4.9) as the backstop; the band's free side proven by the
+// into-wind mutants (22.1 / 23.7 deg outside it)
 //   node tools/_rudderassist_check.js   -> "GATE RUDDERASSIST: PASS|FAIL (n)"
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -33,7 +44,7 @@ const C = require(path.join(T, 'flight_core.js')), IN = require(path.join(T, 'is
 // deg on these runs, so the gate asks of the assist what the autopilot itself does, by the RUNWAY: the wheels in the middle
 // half of the strip (a quarter of its width each side of the line), the heading within HDG_DEG (8 / sqrt(k) below 100 %: a loop k times as firm; a swing a pilot sees, no loop);
 // Direction and position no further from the middle than Direction alone, POS_SLACK more)
-const QW = 0.25, POS_SLACK = 0.5, MONO_M = 0.3, HDG_DEG = 8, LOOP_DPS = 30, KICK = 3.0, DT = 1 / 60, CAP_S = 60, LOOP_DEG = 90;
+const QW = 0.25, POS_SLACK = 0.5, MONO_M = 0.3, HDG_DEG = 8, TRACK_DEG = 6, LOOP_DPS = 30, KICK = 3.0, DT = 1 / 60, CAP_S = 60, LOOP_DEG = 90;
 const SKEW_DEG = 8, SETTLE_S = 6, LIFT_DEG = 2;   // row 2b's crooked line-up
 
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
@@ -60,7 +71,8 @@ function poseOf(card, at) {
 }
 
 // one take-off by hand. o: { mode: null (no assist) | 'off' | 'dir' | 'pos', s: the strength 0.1..1, xw: m/s across, ped: t => pedal,
-// at: the aerodrome ('HOME'), flip: the other direction (the pose mirrored about the strip's middle), skew: deg off it }
+// at: the aerodrome ('HOME'), flip: the other direction (the pose mirrored about the strip's middle), skew: deg off it,
+// airKick: the air-only mutant's pedal, held from the lift-off frame (off the ground above 0.9 Vs) to the lift }
 function takeoff(card, o) {
   const def = defOf(card), A = aeroOf(o.at || 'HOME'), p0 = poseOf(card, A.id);
   if (!p0) return { err: 'no line-up pose at ' + A.id };
@@ -88,7 +100,7 @@ function takeoff(card, o) {
   c.brake = 0;
   const HB = new Float64Array(1), HU = new Uint32Array(HB.buffer); let hash = 2166136261 >>> 0;
   const mix = v => { HB[0] = v; hash = Math.imul(hash ^ HU[0], 16777619) >>> 0; hash = Math.imul(hash ^ HU[1], 16777619) >>> 0; };
-  let looped = false, worst = 0, worstC = 0, hdgW = 0, hdLift = null, loop = 0, lift = null, air = 0, t = 0, shares = [], shPrev = null, kick = 0, hdPrev = null;
+  let kicking = false, band = 0, bandHd = 0, bandCr = 0, trA = 0, looped = false, worst = 0, worstC = 0, hdgW = 0, hdLift = null, loop = 0, lift = null, air = 0, t = 0, shares = [], shPrev = null, kick = 0, hdPrev = null;
   const settle = o.skew ? SETTLE_S : 0;
   for (let s = 0; s < CAP_S * 60; s++) {
     t = s * DT;
@@ -100,6 +112,7 @@ function takeoff(card, o) {
     const ped = o.ped ? o.ped(t) : 0;
     c.dr = ped; c.brakeD = 0;
     if (RA) RA.step(DT, c, ped, o.mode, o.s);
+    if (o.airKick && lift === null && (kicking || (sim.wheelsOnGround() === 0 && V > 0.9 * Vs))) { kicking = true; c.dr = o.airKick; }   // the air-only mutant
     if (RA) {
       shares.push([t, RA.share, ped]);
       // the assist's own rudder after the foot lets go (the player's step is theirs): no faster than KICK
@@ -115,7 +128,14 @@ function takeoff(card, o) {
     let nx = -xA[0], nz = -xA[2];
     const hd = Math.atan2(nz * ux - nx * uz, nx * ux + nz * uz) * 57.2958;
     const onG = sim.wheelsOnGround();
-    if (lift === null) { worst = Math.max(worst, Math.abs(off)); worstC = Math.max(worstC, Math.abs(offC)); if (t >= settle) hdgW = Math.max(hdgW, Math.abs(hd)); }
+    if (lift === null) { worst = Math.max(worst, Math.abs(off)); worstC = Math.max(worstC, Math.abs(offC));
+      if (onG > 0) { if (t >= settle) hdgW = Math.max(hdgW, Math.abs(hd)); }   // the wheels: the limit as it was
+      else {   // the air to the lift: the crab band (the wind is xw along l = (-uz, ux), so the nose goes toward -l by asin(xw / Va))
+        const v2 = sim.cgVel(), al = v2[0] * ux + v2[2] * uz, la = -v2[0] * uz + v2[2] * ux;
+        if (Math.hypot(al, la) > 1) trA = Math.max(trA, Math.abs(Math.atan2(la, al) * 57.2958));
+        const Va = Math.hypot(v2[0] + xw * uz, v2[1], v2[2] - xw * ux) || 1, cr = -Math.asin(Math.max(-1, Math.min(1, xw / Va))) * 57.2958;
+        const bx = Math.max(0, hd - Math.max(0, cr), Math.min(0, cr) - hd);
+        if (bx > band || (bx === band && band === 0)) { band = bx; bandHd = hd; bandCr = cr; } } }
     const r = hdPrev === null ? 0 : Math.abs(((hd - hdPrev + 540) % 360) - 180) / DT;   // the heading's rate, deg/s
     hdPrev = hd;
     if (onG > 0 && r > loop) loop = r;
@@ -124,11 +144,11 @@ function takeoff(card, o) {
     if (lift === null && Math.abs(hd) > LOOP_DEG) { looped = true; break; }   // (a ground loop is decided: no 60 s of spinning)
     if (!Number.isFinite(cg[1])) return { err: 'diverged at t ' + t.toFixed(1) };
   }
-  return { wid: WH.aero.wid || 20, looped, worst, worstC, lat0, hdgW, hdLift, loop, lift, hash: hash.toString(16), shares, kick, Vs, skew: o.skew || 0 };
+  return { band, bandHd, bandCr, trA, wid: WH.aero.wid || 20, looped, worst, worstC, lat0, hdgW, hdLift, loop, lift, hash: hash.toString(16), shares, kick, Vs, skew: o.skew || 0 };
 }
 const f1 = v => (v == null ? '-' : v.toFixed(1));
 const runLine = (n, r) => r.err ? n + ': ' + r.err : n + ': worst ' + f1(r.worst) + ' m off the start\'s line, ' + f1(r.worstC) + ' m off the middle (start ' + f1(r.lat0) +
-  '), heading ' + f1(r.hdgW) + ' deg' + (r.skew ? ' from ' + SETTLE_S + ' s, ' + f1(r.hdLift) + ' at lift-off' : '') + ', ground yaw rate ' + f1(r.loop) + ' deg/s, lift-off ' + (r.lift == null ? 'NONE' : 't ' + f1(r.lift) + ' s');
+  '), heading on the wheels ' + f1(r.hdgW) + ' deg, in the air ' + f1(r.band) + ' outside the crab band (heading ' + f1(r.bandHd) + ', crab ' + f1(r.bandCr) + '), track ' + f1(r.trA) + (r.skew ? ' from ' + SETTLE_S + ' s, ' + f1(r.hdLift) + ' at lift-off' : '') + ', ground yaw rate ' + f1(r.loop) + ' deg/s, lift-off ' + (r.lift == null ? 'NONE' : 't ' + f1(r.lift) + ' s');
 // the runs a row flies: [label, options]
 const LV = { off: { mode: null }, d50: { mode: 'dir', s: 0.5 }, d100: { mode: 'dir', s: 1 }, p100: { mode: 'pos', s: 1 } };
 const LBL = { d50: 'DIR 50 ', d100: 'DIR 100', p100: 'POS 100' };
@@ -145,6 +165,8 @@ function rowRun(r, lv, off, dir) {
   // 11.3 deg at 50 %. The position limits above stay whole: where the wheels are is what counts
   const hLim = HDG_DEG / Math.sqrt(Math.max(0.1, (LV[lv] && LV[lv].s) || 1));
   if (r.hdgW > hLim) return 'heading ' + f1(r.hdgW) + ' deg > ' + f1(hLim) + (hLim > HDG_DEG ? ' (8 / sqrt of the strength)' : '');
+  if (r.band > hLim) return 'IN THE AIR the heading ' + f1(r.band) + ' deg outside the crab band (heading ' + f1(r.bandHd) + ', crab ' + f1(r.bandCr) + ') > ' + f1(hLim);
+  if (r.trA > TRACK_DEG) return 'IN THE AIR the track ' + f1(r.trA) + ' deg > ' + TRACK_DEG;
   if (r.skew && !(r.hdLift <= LIFT_DEG)) return 'heading at lift-off ' + f1(r.hdLift) + ' deg > ' + LIFT_DEG + ' (the crooked line-up not straightened)';
   if (r.loop > LOOP_DPS) return 'ground loop ' + f1(r.loop) + ' deg/s';
   if (off && !off.err && !off.looped && r.worst > off.worst) return 'worse than OFF (' + f1(r.worst) + ' > ' + f1(off.worst) + ' m)';
@@ -210,6 +232,13 @@ for (const [nm, card] of [CARDS[0], CARDS[2]]) for (const [tag, w] of [['HOME th
   const p1 = rowRun(Object.assign(planted, { worstC: 2 * QW * (planted.wid || 20) }), 'p100', null), p2 = rowFeet(pShares, 4, 7, 9);
   say('  A0 THE ROWS GO RED: a run half the strip\'s width off the middle -> ' + (p1 || 'PASSED') + '; a share of 0.1 under the pedal -> ' + (p2 || 'PASSED') + ' - ' + (p1 && p2 ? 'ok' : 'FAIL'));
   if (!(p1 && p2)) fails.push('A0');
+  // the four air-only mutants (REDS 31 Dec): red IN THE AIR, the wheels' own rows passing
+  for (const [nm, card] of [CARDS[0], CARDS[2]]) for (const xw of [0, 3]) {
+    const m = takeoff(card, Object.assign({}, LV.d100, { xw, airKick: 0.4 })), v = rowRun(m, 'd100', null);
+    const wheels = rowRun(Object.assign({}, m, { band: 0, trA: 0 }), 'd100', null), ok = !!v && /^IN THE AIR/.test(v) && !wheels;
+    say('  A0 AIR MUTANT ' + nm + (xw ? ' 3 m/s across, into the wind' : ' calm') + ' (pedal 0.4 from the lift-off frame): ' + (v || 'PASSED') + (wheels ? ' | the WHEELS failed too: ' + wheels : '') + ' - ' + (ok ? 'ok' : 'FAIL'));
+    if (!ok) fails.push('A0 air ' + nm + (xw ? ' across' : ' calm'));
+  }
 }
 console.log('GATE RUDDERASSIST: ' + (fails.length ? 'FAIL (' + fails.length + ') ' + fails.join(', ') : 'PASS'));
 process.exit(fails.length ? 1 : 0);
