@@ -364,7 +364,7 @@ var COVER_RING = (() => {
   // no"), grass x a grass row's density (the ring's grass_* cards), flowers x a flower row's (flower_*, and the forest edge's weeds).
   // The field's tufts are its own grass: full 70 -> 49, lean 42 -> 29 (x 0.7). A proposal judged on stills (Tue 11:00 GPU window)
   // and measured against * Perf Lead's WS-215 rows (Tue 14:00); the numbers move here, and nowhere else.
-  const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5, flowerBeds: 0.25, fernBeds: 0.25 };
+  const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5, flowerBeds: 0.25, fernBeds: 0.25, fernIn: 0.5 };
   // WS-908 (the user 31 Dec 01:2x: "fern density is too high too. I bet flowers and ferns can still look good at a quarter of their current
   // density"): flowerBeds / fernBeds, the share of the flowers' (flower_*) and the fern's (reed_marsh) BEDS kept - a quarter of the clumps,
   // each as dense as before, not thin clumps (the planting divides the beds' area share and the density alike: bedKeep's lattice widens,
@@ -372,7 +372,10 @@ var COVER_RING = (() => {
   // under the player's own sliders (flowers; bushes & ferns). ?flowerk= / ?fernk= set them for the A / B (1 = before WS-908)
   // ?covercut=0: the 6 Dec planting (every cut 1, the field's 70 / 42 tufts) - the 'before' of the user's stills page (8 Dec)
   try { if (/[?&]covercut=0(?:&|$)/.test(location.search)) { CUT.debris = 1; CUT.grass = 1; CUT.flowers = 1; } } catch (e) {}
-  try { for (const [q, k] of [['flowerk', 'flowerBeds'], ['fernk', 'fernBeds']]) { const m = new RegExp('[?&]' + q + '=([0-9.]+)').exec(location.search); if (m && isFinite(+m[1])) CUT[k] = Math.max(0.01, Math.min(1, +m[1])); } } catch (e) {}   // WS-908's A / B
+  // FERN-IN (A0 for the user 31 Dec, after the shore sheet: the fern bed left by WS-908 stands as dense a carpet as before, and the capped grass
+  // no longer hides it): fernIn, the share of the fern's plants kept INSIDE the beds it keeps - a subset of the same draws, one hash of a
+  // plant's own position, so 1 = before and the cell's stream and every other species stay. ?fernin= sets it (1 = as WS-908 shipped)
+  try { for (const [q, k] of [['flowerk', 'flowerBeds'], ['fernk', 'fernBeds'], ['fernin', 'fernIn']]) { const m = new RegExp('[?&]' + q + '=([0-9.]+)').exec(location.search); if (m && isFinite(+m[1])) CUT[k] = Math.max(0.01, Math.min(1, +m[1])); } } catch (e) {}   // WS-908's A / B
   // VEG-FAR (WS-393, the user 20 Dec 2026, judged live on Gamer at midday; the full rung alone, the one Gamer and Ultra take): the grass to 100 m with no
   // thinning (taper 0; was 90 m, 1) and half its tufts beyond 45 m, each wider (wideSparse: the field is already sparse x0.1 there - judged together); the
   // bigger rocks' own ring to 800 m, whole to 200 (was 300 / 100), and higher up. The lean rung's are the numbers as they were, said out loud so a change
@@ -562,7 +565,7 @@ var COVER_RING = (() => {
           texGrass: 0 }   // (16 Nov) the density floor by the texture drawn: texGrass x SET_GRASS over the near sets' weights (0 = today)   // (16 Nov; the user: "maybe you have a cut grass setting that does not work") a MOWN node's density floor, whatever the type it is cut from (0 = today: the type's, 0.2 by a forest strip)   // (16 Nov) the density blended across class boundaries, 0..1 - off until the user's frame says (the A/B)
       : { on: true, cell: 32, reach: 220, near: 50, taper: 0.5, aglFull: 60, farBush: 3, farGrid: 4, rockFarK: 2, rockTone: 0.9, rockSkin: 1,   // farGrid: the rock map's lattice for a thinned mix (m; WS-139: 4 = the ring's own, its rocks exactly; 8 cheaper, ~4 % differ)
           // rockSkin: the rocks wear the rock ring's boulder skin when it runs (17 Nov; 0 = their scans' pictures)   // farBush: the bushes' far tier, n cards a sprite (0 = off; 17 Nov: 6 -> 3, a finer grain - the user: "smooth out rather than looking like blotches")
-        debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers, flowerBeds: CUT.flowerBeds, fernBeds: CUT.fernBeds,   // (WS-908: the beds' cuts)   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
+        debris: CUT.debris, grass: CUT.grass, flowers: CUT.flowers, flowerBeds: CUT.flowerBeds, fernBeds: CUT.fernBeds, fernIn: CUT.fernIn,   // (WS-908: the beds' cuts; FERN-IN)   // density-1 (WS-220 / WS-221): the full rung's cuts (DENSITY above)
         aglOff: 150, density: 2, shrubs: 1, rocks: 1, budgetMs: 4, maxCells: 400, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0, batch: true,
           aglPre: 260, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 140, trunc: 1 };   // G670/G671: the grow, the pre-grow and the lead (update)   // density 2 (2026-09-22, the user: "the grass is really too sparse")
     // THE FIELD SHIPS OFF until its cost is cut (A0, train 43: the dials early, the field behind its editor switch - VEGETATION > the
@@ -616,6 +619,7 @@ var COVER_RING = (() => {
     const dialK = k => (S[k] === undefined ? 1 : Math.max(0, +S[k]));
     // (COVER-SLIDERS, the user 9 Dec: "sliders per type") the bushes dial: the shaped bushes' cards (not the floating lily) and a cover
     // mesh that is neither grass nor flower (the ferns, the reeds); the shrubs and the forest edge's shrubs below
+    const fernOut = (c, x, z) => c.kind === 'cover' && c.name === 'reed_marsh' && dialK('fernIn') < 1 && hsh(Math.round(x * 23.3) + 71, Math.round(z * 21.7) - 59) >= dialK('fernIn');   // FERN-IN: a fern dropped inside its bed
     const bedsK = c => c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernBeds') : /^flower_/.test(c.name) ? dialK('flowerBeds') : 1;   // WS-908: the beds kept
     const coverK = c => c.kind !== 'cover' ? 1 : shapedOf(c) ? (c.place.shape === 'float' ? 1 : dialK('bushes')) : /^flower_/.test(c.name) ? dialK('flowers') : /^grass/.test(c.name) ? dialK('grass') : dialK('bushes');
     // THE ROCK SKIN (MOUNTAIN-VEG 17 Nov; the user: "keep your models, which are good and different ... and texture them using the
@@ -1319,6 +1323,7 @@ var COVER_RING = (() => {
         const Rq = rng((((hsh(cx + 7, cz - 7) * 4294967295) >>> 0) ^ sSeed ^ 0x5eed) >>> 0), mu = place.mul || [1, 1, 1];
         for (let i = 0; i < n; i++) { const x = x0 + Rq() * C, z = z0 + Rq() * C, r1 = Rq(), r2 = Rq(), r3 = Rq();
           if (patch && !(bedKeep(x, z, patch, sSeed % 1000, bedFrac, bedsK(c)) >= r1)) continue;
+          if (fernOut(c, x, z)) continue;   // (FERN-IN)
           const gk = G.at(x, z); if (G.need) G.need(gk); if (!G.ok[gk] || G.mix[gk] !== centreMix || G.kind[gk] === 1 || G.kind[gk] === 3 || G.cut[gk] > 0.05 || (bushOff ? bushOff(x, z) : G.bush[gk])) continue;   // (WS-139: the strip's outline asked at the sprite, not its node)
           out.push({ p: draw(P, r2), x, z, s: (place.size || 1) * Math.sqrt(K) * (0.85 + 0.3 * r3), yaw: r3 * 6.2831853, col: mu }); }
       }
@@ -1984,7 +1989,7 @@ var COVER_RING = (() => {
               const jj = 1 + (hsh(Math.round(x * 3.1) + 41, Math.round(z * 2.7) - 19) * 2 - 1) * 0.18, hv2 = hsh(Math.round(x * 2.3) - 5, Math.round(z * 3.9) + 23);
               const m = hv2 < 0.22 ? [1.0, 1.14, 1.12] : hv2 > 0.84 ? [0.7, 0.7, 0.7] : [1, 1, 1], b = col || [1, 1, 1];
               col = [b[0] * jj * m[0], b[1] * jj * m[1], b[2] * jj * m[2]];
-              if (!keepMine) continue;
+              if (!keepMine || fernOut(c, x, z)) continue;   // (FERN-IN: after the draws, as a bed's own drop)
             }
             push(p, px, yy, pz, s, yaw, col, 0, 0); STAT.by[c.name] = (STAT.by[c.name] || 0) + 1; cell.by[c.name] = (cell.by[c.name] || 0) + 1;
           }
