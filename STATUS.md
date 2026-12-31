@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T00:12:14Z (UTC)
+- updated: 2026-12-31T01:35:49Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T00:12:14Z pilot-birdq-2 DONE: ends disagree again; bisect all-skip (build.js not found in the step worktree: the script's checkout), BISECT exit 2; holding
+- running: pilot-birdq-3 (Birdman bisect, fixed again)
+- last progress: 2026-12-31T01:35:48Z pilot-birdq-3 starts: run.sh as committed
 
 ## Queue (in order)
-HOLDING (since 00:13Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: pilot-birdq-3 (325565ddd2, the Birdman bisect, git -C fixed, ~1 h) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
