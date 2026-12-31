@@ -1,0 +1,22 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index d7019bdc54..6c36eb60c4 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -142,7 +142,7 @@ var COVER_RING = (() => {
+   // WS-908 (A0 31 Dec: "a quarter" = three of four of TODAY'S beds gone, the rest in place): `keep` < 1 keeps today's lattice (frac / keep)
+   // and drops a bed by a hash of its own (kept if under keep) - a quarter is a subset of a half, of today; at keep 1 the same numbers as before
+   const bedKeep = (x, z, patch, seed, frac, keep) => {
+-    const kk = keep > 0 && keep < 1 ? keep : 1, sp = patch * Math.sqrt(Math.PI / (kk < 1 ? frac / kk : frac)), cx0 = Math.floor(x / sp), cz0 = Math.floor(z / sp);
++    const kk = keep > 0 && keep < 1 ? keep : 1, sp = patch * Math.sqrt(Math.PI / (frac)), cx0 = Math.floor(x / sp), cz0 = Math.floor(z / sp);
+     let best = 0, near = 0, all = 0;
+     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+       const ci = cx0 + i, cj = cz0 + j;
+@@ -180,7 +180,7 @@ var COVER_RING = (() => {
+   const BEDTAB = { on: true };
+   try { if (/[?&]bedtab=0(?:&|$)/.test(location.search)) BEDTAB.on = false; } catch (e) {}
+   const bedTable = (patch, seed, frac, x0, z0, C, keep) => {
+-    const kk = keep > 0 && keep < 1 ? keep : 1, sp = patch * Math.sqrt(Math.PI / (kk < 1 ? frac / kk : frac)), i0 = Math.floor(x0 / sp) - 1, j0 = Math.floor(z0 / sp) - 1;
++    const kk = keep > 0 && keep < 1 ? keep : 1, sp = patch * Math.sqrt(Math.PI / (frac)), i0 = Math.floor(x0 / sp) - 1, j0 = Math.floor(z0 / sp) - 1;
+     const ni = Math.floor((x0 + C) / sp) + 2 - i0, nj = Math.floor((z0 + C) / sp) + 2 - j0, beds = new Array(ni * nj);
+     for (let j = 0; j < nj; j++) for (let i = 0; i < ni; i++) {
+       const ci = i0 + i, cj = j0 + j;
