@@ -32,3 +32,16 @@ DUST      PASS     5.3 s
 GATE DRIVE-TRIP: PASS
 DRIVE-TRIP PASS    93.2 s
 == line 10 start 10:24:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM
+   line 10 exit 0 10:25:11
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: PASS
+ROLLANIM  PASS    39.0 s
+== line 11 start 10:25:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MUDCOAT
+   line 11 exit 0 10:25:15
+GATE MUDCOAT: PASS
+MUDCOAT   PASS     4.7 s
+== line 12 start 10:25:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HYDRO
+   line 12 exit 0 10:25:20
+GATE HYDRO: PASS
+HYDRO     PASS     4.1 s
+== line 13 start 10:25:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFALL
