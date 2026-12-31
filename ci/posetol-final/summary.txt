@@ -1,0 +1,2 @@
+posetol-final HEAD 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 (claude/ci/brutus6-final-built; built files as committed, no rebuild; tracked diff before the runs: '')
+3 h copy: 1 line(s) at 10800_000
