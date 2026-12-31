@@ -1,7 +1,7 @@
 DONE swirlnew-7 (Engines WS-899; claude/ready/swirlnew-7 0dd6041601 on swirlnew-6 7e1a23bc62 - ancestor checked: yes; fresh worktree, HEAD checked before and after; WORKER-7, every gate ALONE on the box, the 3 h copy (sed as given; cmp: differs at line 1952 '|| 1800_000' -> '|| 10800_000'; removed after), --no-build --jobs=1 --verbose; 04:11-05:19Z 31 Dec; my job script job_w7.sh here; build never committed): ALL 11 run gates PASS, no FAIL row anywhere, 0 OOM kills, no browser process; UISMOKE SKIPPED-BROWSER.
   1. node --check src/core/30_solver.js exit 0; node --check tools/_engtorque_check.js exit 0.  2. BUILD exit 0 (3 s).
-  COMMITHYGIENE: GATE COMMITHYGIENE: PASS | run_gates 4.4 s | , end Z, peak  MB, OOM kills 
-  ENGTORQUE: GATE ENGTORQUE: PASS | run_gates 379.2 s | , end Z, peak  MB, OOM kills 
+  COMMITHYGIENE: GATE COMMITHYGIENE: PASS | run_gates 4.4 s | exit 0, end 04:12:01Z, peak 146 MB, OOM kills 0
+  ENGTORQUE: GATE ENGTORQUE: PASS | run_gates 379.2 s | exit 0, end 04:18:21Z, peak 1243 MB, OOM kills 0
   5. _engtorque_check.js --selftest: exit 0, 301 s. It prints no 'caught N of N' line; it prints a 'selftest caught: <mutant>' line for each mutant - 15 such lines, 0 lines of missed / not caught - then '59/59 checks' and 'GATE ENGTORQUE: PASS'. The caught list, word for word:
      selftest caught: torque wrong way
      selftest caught: gyro unmirrored
@@ -18,16 +18,16 @@ DONE swirlnew-7 (Engines WS-899; claude/ready/swirlnew-7 0dd6041601 on swirlnew-
      selftest caught: SWIRL-NEW (c) the tube integral off
      selftest caught: CASE 1a the opposite pair not cancelling
      selftest caught: SWIRL-NEW share out of range
-  ENGCONFIG: GATE ENGCONFIG: PASS | run_gates 168.9 s | , end Z, peak  MB, OOM kills 
-  HEADING: GATE HEADING: PASS | run_gates 45.1 s | , end Z, peak  MB, OOM kills 
-  RPM: GATE RPM: PASS | run_gates 9.7 s | , end Z, peak  MB, OOM kills 
-  SIMWORKER: GATE SIMWORKER: PASS | run_gates 51.6 s | , end Z, peak  MB, OOM kills 
-  SIMWORKER-EDGES: GATE SIMWORKER-EDGES: PASS | run_gates 1739.4 s | , end Z, peak  MB, OOM kills 
-  SIMWORKER-PAGE: GATE SIMWORKER-PAGE: PASS | run_gates 1171.3 s | , end Z, peak  MB, OOM kills 
-  SIMWORKER-START: GATE SIMWORKER-START: PASS | run_gates 23.6 s | , end Z, peak  MB, OOM kills 
-  FLIGHTREC: GATE FLIGHTREC: PASS | run_gates 1.3 s | , end Z, peak  MB, OOM kills 
+  ENGCONFIG: GATE ENGCONFIG: PASS | run_gates 168.9 s | exit 0, end 04:26:12Z, peak 1884 MB, OOM kills 0
+  HEADING: GATE HEADING: PASS | run_gates 45.1 s | exit 0, end 04:26:58Z, peak 873 MB, OOM kills 0
+  RPM: GATE RPM: PASS | run_gates 9.7 s | exit 0, end 04:27:08Z, peak 217 MB, OOM kills 0
+  SIMWORKER: GATE SIMWORKER: PASS | run_gates 51.6 s | exit 0, end 04:28:00Z, peak 1477 MB, OOM kills 0
+  SIMWORKER-EDGES: GATE SIMWORKER-EDGES: PASS | run_gates 1739.4 s | exit 0, end 04:57:01Z, peak 9058 MB, OOM kills 0
+  SIMWORKER-PAGE: GATE SIMWORKER-PAGE: PASS | run_gates 1171.3 s | exit 0, end 05:16:32Z, peak 7919 MB, OOM kills 0
+  SIMWORKER-START: GATE SIMWORKER-START: PASS | run_gates 23.6 s | exit 0, end 05:16:56Z, peak 2209 MB, OOM kills 0
+  FLIGHTREC: GATE FLIGHTREC: PASS | run_gates 1.3 s | exit 0, end 05:16:59Z, peak 4 MB, OOM kills 0
   UISMOKE: SKIPPED-BROWSER (tools/test_ui_smoke.js drives a real browser page: a box gate; this worker runs node only).
-  7. FLYDIY_SWIRL=new ENGCONFIG: GATE ENGCONFIG: PASS | run_gates 133.6 s | , end Z, peak  MB, OOM kills .
+  7. FLYDIY_SWIRL=new ENGCONFIG: GATE ENGCONFIG: PASS | run_gates 133.6 s | exit 0, end 05:19:14Z, peak 1127 MB, OOM kills 0.
   ENGTORQUE's full log is ENGTORQUE.log (116 lines); its 48 INFO rows are word for word in the job's summary below ('info:').
 
 == the job's own summary (word for word):
