@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-31T18:14:55Z (UTC)
+- state: RUNNING
+- updated: 2026-12-31T18:27:26Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 18:14Z: bis-e DONE - TREE e: POSETOL PASS, DMGUPLOAD 0/3 PASS (plantcuts-10 is not the piece); idle
-- queue: (empty: every job asked of W8 is done; A0: stay idle)
+- running job: - f2-dmg2 RUNNING (urgent, ~16 min). Note: the container restarted ~18:26Z with nothing running
+- last progress: 18:27Z: f2-dmg2 started
+- queue: 1. f2-dmg2 (from * A0 REDS, URGENT: Brutus-6 final-2, DMGUPLOAD shard 2) [RUNNING since 18:27Z]: claude/ready/brutus6-final-2 7024da201 (checked; parent ffba225a6), fresh tree, sources built, sha256 of the built files, NODE_OPTIONS=--max-old-space-size=13000 node tools/_dmg_upload_check.js --shard=2/3 directly, alone; out claude/ci-results-f2-dmg2
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started; b6s-8 lines 4-10 moved to other workers)
 
