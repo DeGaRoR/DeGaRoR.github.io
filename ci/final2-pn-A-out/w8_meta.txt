@@ -2,3 +2,4 @@ job final2-pn-A (from * A0 REDS: node gates that load dev.html's scripts via _pa
 W8 start 2026-12-30T22:17:10Z; ref claude/ci-input-b5-final2 cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (read only); HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5; nproc 4; node v22.24.0
 cmd per gate (from flyDiy/, NO build, the committed built files): NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=X; run_gates_long.js = sed 's/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/' tools/run_gates.js (uncommitted)
 out ci/final2-pn-A-out/ on claude/ci-results-final2-pn-A: summary.txt (per gate: GATE line, wall time, every FAIL row word for word), <GATE>.log each whole; pushed after every gate (A0 asked every 5 at least)
+W8 end 2026-12-31T07:21:22Z
