@@ -1,0 +1,24 @@
+437c437
+<   { id: 'BOOTSTALL', file: '_bootstall_check.js', tier: 'full', timeout: 1800_000, weight: 2, wall: 900 },   // WS-770 (A0 28 Dec): a loading that has stopped before run() says so in plain words (the HP's 18 % in 'vendor'); the parser held on purpose, two pages; --selftest three mutants
+---
+>   { id: 'BOOTSTALL', file: '_bootstall_check.js', tier: 'full', timeout: 10800_000, weight: 2, wall: 900 },   // WS-770 (A0 28 Dec): a loading that has stopped before run() says so in plain words (the HP's 18 % in 'vendor'); the parser held on purpose, two pages; --selftest three mutants
+1308c1308
+<   { id: 'APSMOOTH', file: '_apsmooth_check.js', tier: 'full', timeout: 1800_000, weight: 4, wall: 600 },
+---
+>   { id: 'APSMOOTH', file: '_apsmooth_check.js', tier: 'full', timeout: 10800_000, weight: 4, wall: 600 },
+1485c1485
+<   { id: 'MUDFLY', file: '_mudfly_check.js', tier: 'full', timeout: 1800_000, wall: 600 },
+---
+>   { id: 'MUDFLY', file: '_mudfly_check.js', tier: 'full', timeout: 10800_000, wall: 600 },
+1489c1489
+<   { id: 'SNOWFLY', file: '_snowfly_check.js', tier: 'full', timeout: 1800_000, wall: 600 },
+---
+>   { id: 'SNOWFLY', file: '_snowfly_check.js', tier: 'full', timeout: 10800_000, wall: 600 },
+1657c1657
+<   { id: 'MISSIONFEAS', file: '_missionfeas_check.js', tier: 'full', weight: 1, wall: 600, timeout: 1800_000 },
+---
+>   { id: 'MISSIONFEAS', file: '_missionfeas_check.js', tier: 'full', weight: 1, wall: 600, timeout: 10800_000 },
+1957c1957
+<     const timeoutMs = job.gate.timeout || 1800_000;
+---
+>     const timeoutMs = job.gate.timeout || 10800_000;

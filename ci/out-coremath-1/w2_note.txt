@@ -1,0 +1,1 @@
+-- WORKER-2: git rev-parse HEAD = 20e4022313b02e3f2b194a1641ba5867302c5e10 (checked); e7faf15733 (brutus5-final-3) an ancestor (checked); the diff:  1 file changed, 1 insertion(+), 1 deletion(-)
