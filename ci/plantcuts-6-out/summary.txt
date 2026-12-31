@@ -160,3 +160,5 @@ COVER     FAIL    80.3 s
    M7 undone: cover_ring.js back to HEAD (git diff empty)
 == M8: in src/viewer/cover_ring.js (HEAD's copy), every 'if (!isShrub && vary) RR(); ' -> '' (working tree only, nothing committed)
    M8 replacements: 1 (1 expected); git diff --stat:  1 file changed, 1 insertion(+), 1 deletion(-)
+   BUILD (M8) | exit 0 | 4 s
+== COVER_M8 start 10:05:57: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
