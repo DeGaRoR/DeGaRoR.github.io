@@ -28,3 +28,6 @@ ROCKMAP | exit 0 | GATE ROCKMAP: PASS | peak RSS 5912 MiB summed tree / 5879 MiB
 ROCKMAP   PASS   445.3 s
 ROCKS | exit 0 | GATE ROCKS: PASS | peak RSS 256 MiB summed tree / 221 MiB largest process | wall 24.7 s | 04:01:14-04:01:39Z
 ROCKS     PASS    24.3 s
+MATLIB | exit 1 | GATE MATLIB: FAIL | peak RSS 599 MiB summed tree / 591 MiB largest process | wall 13.1 s | 04:01:42-04:01:55Z
+  MATLIB FAIL row:   FAIL ReferenceError: grassField is not defined
+MATLIB    FAIL    12.9 s

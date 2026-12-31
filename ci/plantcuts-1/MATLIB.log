@@ -1,0 +1,24 @@
+=== MATLIB ===
+GATE MATLIB
+  ok   1 every prop / pier / totem / animal part drawn both ways  (1129 of 1129 parts, 455 props, 16 animal meshes)
+  ok   1 every part drawn with the same uniforms, textures and program key  (1129 parts, 42+ uniforms a draw)
+  ok   1 a merged geometry is its parts, vertex for vertex  (38 merged draws)
+  ok   1 fewer materials and draws  (materials 1127 -> 300, draws 1218 -> 1142; records asked 1127, made 301)
+  ok   SELF-TEST a record's colour nudged 1/256 turns check 1 red  (car_covered#0 - diffuse: 1,1,1 vs 1.00390625,1,1)
+  ok   2 every tree part (subject x series x rung) drawn both ways  (317 of 317)
+  ok   2 every tree part drawn with the same uniforms (tint, cutoff, leaf), map and program key  (317 parts)
+  ok   2 fewer tree materials  (317 -> 92)
+  FAIL ReferenceError: grassField is not defined
+    at stoneGrassR (eval at stonesSide (/workspace/wt-plantcuts-1/flyDiy/tools/_matlib_check.js:240:14), <anonymous>:194:54)
+    at L.to (eval at stonesSide (/workspace/wt-plantcuts-1/flyDiy/tools/_matlib_check.js:240:14), <anonymous>:295:101)
+    at stonesSide (/workspace/wt-plantcuts-1/flyDiy/tools/_matlib_check.js:278:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /workspace/wt-plantcuts-1/flyDiy/tools/_matlib_check.js:462:44
+GATE MATLIB: FAIL
+(exit code 1)
+
+──────── summary ────────
+MATLIB    FAIL    12.9 s
+total             12.9 s
+
+BATTERY: FAIL — never deliver red.
