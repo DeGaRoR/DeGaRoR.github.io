@@ -3,3 +3,6 @@ chinookknown-3 HEAD A e91a199c5f195cb29e89189e542fab03a80e44fe, M1 e91a199c5f195
    A0_checks exit 0, wall 0 s
 CHECK ok _wingflex_check.js
 JSON ok wingflex_baseline.json
+== A1_build start 06:36:02: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e
+   A1_build exit 0, wall 4 s
+BUILD exit 0
