@@ -1,1 +1,1 @@
-RUNNING 01:38Z: 2 steps flown; free disk 5 GB;   exit 1
+RUNNING 01:40Z: 4 steps flown; free disk 5 GB;   exit 0

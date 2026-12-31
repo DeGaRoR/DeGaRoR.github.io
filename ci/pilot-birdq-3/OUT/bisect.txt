@@ -1,0 +1,6 @@
+Bisecting: 216 revisions left to test after this (roughly 8 steps)
+[2c88d9bab428efa7ed952cb6829e4e79cff46a0f] hotfix 85: merge claude/ready/contracts-stol-1
+running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
+Bisecting: 108 revisions left to test after this (roughly 7 steps)
+[5f221f1c461ea4bbe8c8c5b4c275551aa5236691] HOTFIX 29 (built): soft-lift-1 (the soft classes' own lift: gravel back to its 0.34 look, dirt / sand / mud at 0.76 - the user 1 Dec) on 6db7c7313; Jolene's cook record re-recorded on the merged fixture (the ramp + sfGravelK)
+running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
