@@ -115,3 +115,17 @@ build: exit 0, 4 s (never committed)
       ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
       FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec 12:54: "You keep all the beds, but within the beds, 1/10 of the density"): every bed stands, a tenth of the fern and a quarter of the flowers inside, those that stay where they stood  (fern 24940 -> 2600 (x0.10, 100.0 % where today's stood), squares with a fern 437 -> 54 (12 % kept); fireweed 94 -> 23 (x0.24))
   undone; source diff now: '' EMPTY
+
+===== M15: ", minAlb: 0.10, hCap: 1.4 }," -> ", minAlb: 0.10 }," (expected count 1; GREENGRASS MUST FAIL 10e)
+  replacement count: 1 (expected 1)
+  source diff after the mutation:  1 file changed, 1 insertion(+), 1 deletion(-)
+  build: exit 0
+  ----- [M15] GREENGRASS FAIL (wall 52 s, exit 1; peak tree RSS 780 MB at 12:20:01; peak single process 742 MB (/opt/node22/bin/node _greengrass_check.js ))
+  GATE lines:
+    GATE GREENGRASS
+    GATE GREENGRASS: FAIL (1)
+  FAIL rows (word for word):
+      FAIL 10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and 1.2 m, the lakeshore's at its own cap 1.4 m (PLANTCUTS-9); ?typecap=0 its own; the meadow the same either way  ({"capped":[1,1.2,12],"typecap0":[3,2,36],"shore":[1,1.2,12],"shore0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":1.2})
+  the 15d / 15e / 10e rows:
+      FAIL 10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and 1.2 m, the lakeshore's at its own cap 1.4 m (PLANTCUTS-9); ?typecap=0 its own; the meadow the same either way  ({"capped":[1,1.2,12],"typecap0":[3,2,36],"shore":[1,1.2,12],"shore0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":1.2})
+  undone; source diff now: '' EMPTY
