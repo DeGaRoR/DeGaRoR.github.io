@@ -1,0 +1,5 @@
+src/viewer/cover_ring.js: count 1 OK
+applied 1 replacement(s)
+ flyDiy/src/viewer/cover_ring.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+BUILD exit 0

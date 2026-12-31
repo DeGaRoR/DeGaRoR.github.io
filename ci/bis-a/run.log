@@ -1,0 +1,8 @@
+HEADCHECK git rev-parse HEAD = 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 = the job's ref 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8
+MASTERFETCH origin/master = 6758e30af59175d5cf6f466f64d63c3ee72989ca (2026-12-31T17:44:53Z)
+=== CMD 2026-12-31T17:44:53Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/qp_bis-a ci/bis-a/commands.txt; cp /tmp/claude-0/s/347597138356/scratchpad/bis_edit.py /tmp/claude-0/s/347597138356/scratchpad/bis_run.sh ci/bis-a/; ( python3 /tmp/claude-0/s/347597138356/scratchpad/bis_edit.py tree-a $PWD/flyDiy && cd flyDiy && git diff --stat -- src && rm -rf tools/.joincache && node tools/build.js > ../ci/bis-a/build.txt 2>&1; e=$?; echo "BUILD exit $e"; exit $e ) > ci/bis-a/tree.txt 2>&1 && touch ci/bis-a/TREE_OK; cat ci/bis-a/tree.txt; [ -f ci/bis-a/TREE_OK ] || echo "TREE STEP FAILED: STOPPED" | tee -a ci/bis-a/tree.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD bis-a "tree a: groundstore forced off, built"
+src/viewer/cover_ring.js: count 1 OK
+applied 1 replacement(s)
+ flyDiy/src/viewer/cover_ring.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+BUILD exit 0
