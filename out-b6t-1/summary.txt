@@ -25,3 +25,7 @@ GATE GLLOSS
 GATE GLLOSS: PASS
 GLLOSS    PASS     0.1 s
 == line 8 start 11:32:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY
+   line 8 exit 0 11:34:21
+GATE DMGINTEGRITY: PASS
+DMGINTEGRITY PASS   123.1 s
+== line 9 start 11:34:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGLOOK
