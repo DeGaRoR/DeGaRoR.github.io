@@ -1,1 +1,6 @@
 == line 4 start 14:31:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+   line 4 exit 0 14:54:22
+GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev.html, the user's Cub; worker and inline)
+GATE DMGCRASHUI: PASS
+DMGCRASHUI PASS  1345.0 s
+== line 5 start 14:54:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
