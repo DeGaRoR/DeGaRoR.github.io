@@ -3,3 +3,4 @@ ref: claude/ready/planes-chinookknown-3 = e91a199c5f195cb29e89189e542fab03a80e44
 start UTC: 2026-12-31T06:35:27Z
 nproc: 4
 runner: [CLOUD] WORKER-9, alone; A in fresh worktree w_ck3a; M1 in a second fresh worktree w_ck3m at the same SHA (the copy), the fixture edited there only, nothing committed
+end UTC: 2026-12-31T06:56:45Z
