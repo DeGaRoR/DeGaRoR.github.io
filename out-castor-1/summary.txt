@@ -11,3 +11,4 @@ the 3 h copy | made; cmp: tools/run_gates.js tools/run_gates_long.js differ: cha
 COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;
 TAILWHEEL | exit 1 | 906 s | GATE TAILWHEEL: FAIL (1);
 MONOWHEEL | exit 0 | 240 s | GATE MONOWHEEL: PASS;
+SPECFIX | exit 0 | 118 s | GATE SPECFIX: PASS;
