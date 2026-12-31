@@ -203,3 +203,44 @@ total             18.2 s
 
 BATTERY: PASS
    --- end of block
+######## TRC = 0638c566c5845d4b862716392ceecba3e4866325 (HEAD 0638c566c5845d4b862716392ceecba3e4866325) - REDS: the Brutus-6 TRIAL fast half on b6-trial-1 05d1a4a4db (A0 31 Dec): ci/b6t/ = run.sh + b6t-W1..
+TRC: git diff (the one line applied, uncommitted):
+ flyDiy/tools/test_world_render.js | 1 +
+ 1 file changed, 1 insertion(+)
++  getPixelRatio: () => 1,   // (WS-894 bakes in the target's own pixels: the real renderer's ratio, 1 here; the world build crashed without it)
+BUILD exit 0
+== TRC run 1: exit 0, wall 23 s, 12:19:23
+   GATE line(s): GATE WORLDRENDER: PASS;
+   check count: 
+   FAIL rows:
+   --- the === WORLDRENDER === block, word for word:
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+the ring planted: 295 frames, 58 fill chunks entered the scene, 0 of them not whole
+tree meshes: 282 chunks | trunks 1600 cones 20993 blobs 64324
+cull check: 172234 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/188 chunks on (furthest 1448 m) | impostor 90/94 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 353 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 12 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3343 m (dense band 2500 m), near parts' worst wait 27 frames / 144 ms, parts 60, urgent false
+S5 24 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 17 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S6a the default room (one line); ?treepace= words: no location->flat, (none)->flat, ?treepace=0->flat, ?a=1&treepace=0&b=2->flat, ?treepace=flat->flat, ?treepace=pace->pace, ?x=2&treepace=1->pace, ?treepace=spare->flat, ?treepace=00->flat, ?mytreepace=pace->flat, ?treepace=room->room, ?a=1&treepace=room->room; the line flipped to pace: true
+S6b the allowance standing / taxiing (budget 4, paceMaxMs 10): flat 16 ms 4/4, flat 20 ms 4/4, flat 25 ms 4/4, flat 33 ms 4/4, flat 42 ms 4/4, flat 60 ms 4/4, flat 77 ms 4/4, flat 300 ms 4/4, pace 16 ms 4/4, pace 20 ms 4.8/4, pace 25 ms 6/4, pace 33 ms 7.92/4, pace 42 ms 10/4, pace 60 ms 10/4, pace 77 ms 10/4, pace 300 ms 10/4
+S6c the fake clock (walk 0.012 + tree 0.012 ms a point, 0.002 ms a tree written, 0.0003 ms a mesh slot): flat 598 steps (559 at the grant), most past the grant 1.539 ms, largest unit 2.563; pace 248 steps (234 at the grant), most past 1.192, largest unit 2.563 | the cap 3.319 ms (a 32-point segment 1.536, a mesh of 5945 + 256 trees 3.319)
+S6d the woods after a whole-ring replant: 60 fill impostors, 5015197 bytes; flat on the fake clock the same, pace the same
+S6e FOREST-EDGE in slices: 4104 reads, 25 cold tiles thrown, 1200 warm calls of 48-48 cells (a row: 48); the same distances true, the same 57600 ground reads in order true; a half-warmed tile finished by a plain read: 2304 reads (a tile 2304), the same distance true
+
+GATE WORLDRENDER: PASS
+
+──────── summary ────────
+WORLDRENDER PASS    22.6 s
+total             22.6 s
+
+BATTERY: PASS
+   --- end of block
