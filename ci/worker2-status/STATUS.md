@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-31 06:57Z
+# WORKER-2 status, 2026-12-31 07:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1475,6 +1475,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:29 DONE Pilot spitnose-2 (265fab396): CHECK 0, build 0, PROBE exit 0, wall 49 s; probe.txt + summary pushed on claude/ci-results-pilot-spitnose-2. END rows the same as spitnose-1. New columns: (1) 'PROP STRIKE (ground at 5.00 s)'; (2)a damage 'PROP STRIKE (ground at 4.00 s)' on every row from t 0.1, prop rpm 1317 flat on a/b/c, d/e 463 -> 897 rpm by 1.2 s, b-e damage '-'. Thrust readout still 0 N (noted). W2 IDLE
 - 06:37 A0: Pilot coremath-1 (claude/ready/pilot-coremath-1 20e402231 on brutus5-final-3 e7faf15733, ancestor checked; one line in 43_pilot.js) STARTED: check, build, the 3-hour copy, then ALONE --jobs=1: COMMITHYGIENE, DMGDETERMINISM, PILOT, FLIGHTREC (one task each, cap 6600 s)
 - 06:57 coremath-1: CHECK 0, BUILD 0, long copy 6 lines; COMMITHYGIENE PASS (4 s); DMGDETERMINISM FAIL (1049 s, exit 1, peak tree RSS 2018 MB): census 'ok ... 630 sin / cos / pow sites ... none stray'; all 18 page-vs-node replays FAIL (hashes differ, broken counts equal or 1 apart); row 'THE CORE'S Math in the page against node's builtins: ... atan2 35952 ... differ'. PILOT running
+- 07:06 DONE Pilot coremath-1 (20e402231): COMMITHYGIENE PASS (4 s); DMGDETERMINISM FAIL (1049 s, 18 replay rows + the page-Math row; census 'none stray', no STRAY line); PILOT PASS (499 s, unsharded under --jobs=1 = the whole battery, peak tree 995 MB); FLIGHTREC PASS (1 s). Pushed on claude/ci-results-pilot-coremath-1 (34a09aa96) with every FAIL row in w2_note. Worktree removed. W2 IDLE
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
