@@ -1,2 +1,2 @@
-RUNNING b6s-4 on WORKER-4, 13:52Z; run.sh's summary so far: ci/b6s-4/out-b6s-4/summary.txt; its last line:
-== line 7 start 13:52:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+RUNNING b6s-4 on WORKER-4, 14:02Z; run.sh's summary so far: ci/b6s-4/out-b6s-4/summary.txt; its last line:
+== line 8 start 14:02:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ULTRALIGHT
