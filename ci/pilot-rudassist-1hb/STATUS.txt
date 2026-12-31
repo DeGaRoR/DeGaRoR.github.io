@@ -1,1 +1,1 @@
-RUNNING 07:35Z: 22 gate-log lines; free disk 9 GB; DONE rudassist-1hb
+DONE: run.sh exit 0, DONE rudassist-1hb
