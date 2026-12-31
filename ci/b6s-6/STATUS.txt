@@ -1,1 +1,1 @@
-RUNNING 14:29Z: lines done 10 of 12:    line 10 exit 0 14:29:21
+DONE 14:29Z 31 Dec, run.sh exit 0: REDS C30F W 6 DONE 14:29:21: PASS 8 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

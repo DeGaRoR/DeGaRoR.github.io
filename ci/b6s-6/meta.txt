@@ -4,3 +4,4 @@ command (from the worktree root /workspace/wt-b6s-6): NODE_OPTIONS=--max-old-spa
 list ci/b6s/b6s-W6.txt blob 77d2f406915f3a7018a1bb8abdb912ed7e3aac6e; nproc 4, node v22.24.0, RAM 15 GB
 WORKER-6 read the 8 gates and _derived_check.js by hand first: node only (WAKELOCK, SIMDIVERGE, PARKED = _page_node.js), no wall-clock verdict (CLOUD and DERIVED print times only; PARKED: 30 s loops cap a wait for the page, line 833 tests the idle-window logic) - nothing held
 start 2026-12-31T12:18:20Z
+end 2026-12-31T14:29:45Z, run.sh exit 0
