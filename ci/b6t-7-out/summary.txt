@@ -48,3 +48,7 @@ SOILWET   PASS     0.5 s
 GATE OBSTARM: PASS
 OBSTARM   PASS   205.7 s
 == line 14 start 10:35:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCOMPOSITE
+   line 14 exit 0 10:37:31
+GATE DMGCOMPOSITE: PASS
+DMGCOMPOSITE PASS    95.9 s
+== line 15 start 10:37:31: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLATPOST,WS087,WILGAGEAR,PHYSPAGES,KEYHOLD,SOFTGROUND,FLYPOSE,CABINFOLD,SCENERYED,HULL
