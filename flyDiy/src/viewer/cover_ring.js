@@ -1925,6 +1925,10 @@ var COVER_RING = (() => {
             if (G.kind[gk] === 1 || G.kind[gk] === 3) continue;
             if (G.cut[gk] > 0.05) continue;   // G2565: the mown ground by a runway ('sides' law) grows the field's cut grass, no flower, no bush
             if (G.bmax > 0 || G.kill[gk] > 0) { const keep = (1 - G.kill[gk]) * (1 + G.boost[gk]) / (1 + G.bmax); if (keep < 1 && RR() > keep) continue; }   // a rejection sampler: n was drawn at (1 + bmax) x
+            // PLANTCUTS-5 (A0 31 Dec: a dropped plant must cost its draws only): a bed's plant that goes at the end (a dropped bed, the clump
+            // field's gap) takes here exactly the draws it would take below - the size (one, either branch) and the colour's vary (one, any
+            // non-shrub with vary) - and goes: no walk, no height, no colour, no matrix, no write. The cell's stream is the same
+            if (patch && !keepMine) { RR(); if (!isShrub && vary) RR(); continue; }
             // BERRY-THICKETS (the user 8 Nov, via A0: "keep optimizing what we have, the flowers and the berry bushes"): the bushes
             // stood as an even scatter. A clump field of the species' own (16 m) gathers them into thickets with open ground
             // between, WITHOUT ONE BUSH MORE: a bush in a gap walks up the field (three steps at most, inside its cell, each landing
