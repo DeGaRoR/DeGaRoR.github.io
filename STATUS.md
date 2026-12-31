@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T07:16:37Z (UTC)
+- updated: 2026-12-31T07:17:10Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-31T07:16:37Z pilot-aircheck-3 ended; holding
+- last progress: 2026-12-31T07:17:10Z pilot-aircheck-3 DONE: exit 0; holding
 
 ## Queue (in order)
-RUNNING: pilot-aircheck-3 (ddd8ff1bf2, node probe with SMOKE, ~45 min) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 07:19Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -215,6 +215,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - pilot-cubcheck-2 (* A0 REDS for Pilot): DONE 06:04Z 31 Dec, run.sh exit 0 (CHECK 0, BUILD 0, PROBE 0), 3 min 20 s: worst of both sides - one OVER the gate's 8: Jodel Direction 100 % NEW heading 8.1 (wind from the right); Cub 50 % NEW 8.0 (not flagged) -> claude/ci-results-pilot-cubcheck-2
 - pilot-aircheck-1 (* A0 REDS for Pilot): DONE 06:34Z 31 Dec, run.sh exit 0 (CHECK 0, BUILD 0, SMOKE 0 [0.05 s cap, all zeros by design], PROBE 0), 14 min 53 s: 36 cases lifted off; LARGEST NEW wheels heading 8.0 (Cub R D50), air heading 8.1 (Jodel R D100); 12 mutants all swung 57-92 deg (4 LOOPED, 1 no lift-off) -> claude/ci-results-pilot-aircheck-1
 - pilot-aircheck-2 (* A0 REDS for Pilot): DONE 06:55Z 31 Dec, run.sh exit 0 (all steps 0), 15 min 22 s: NEW RED (air) on Cub L D100 LIVE, Jodel R D100 LIVE+NEW, Jodel L D100 LIVE; air mutants RED with wheels green; 12 ground mutants RED -> claude/ci-results-pilot-aircheck-2 (NOTES)
+- pilot-aircheck-3 (* A0 REDS for Pilot): DONE 07:16Z 31 Dec, run.sh exit 0 (all steps 0), 15 min 52 s: all 36 BAND green (Jodel R D100 NEW OLD RED -> green); air, into-wind and ground mutants all RED -> claude/ci-results-pilot-aircheck-3 (NOTES)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
