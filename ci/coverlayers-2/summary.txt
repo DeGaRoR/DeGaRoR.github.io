@@ -44,3 +44,14 @@ coverlayers-2 (WORKER-5) - ref claude/ready/coverlayers-2 = a1506f1d064e97897572
       COVERBLOCKS count |   ok   2 the memory is steady over 480 m  (120.3..133.6 MB)
       COVERBLOCKS count |   ok   2 no block left behind  (0)
       COVERBLOCKS count |   ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 33356, missing 0.00, extra 0)
+07:05:39 COVERBLOCKS '7 ' rows (ok or FAIL), word for word:
+      COVERBLOCKS 7 |   ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+      COVERBLOCKS 7 |   ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+      COVERBLOCKS 7 |   ok   7 25 m/s, late: no plant of the grass appears whole  (0 popped, the most in a frame 0)
+      COVERBLOCKS 7 |   ok   7 ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+      COVERBLOCKS 7 |   ok   7 25 m/s, a simulated slow machine: the field's planting does run late here  (9826 plants)
+      COVERBLOCKS 7 |   ok   7 25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+      COVERBLOCKS 7 |   ok   7 ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+      COVERBLOCKS 7 |   ok   7 25 m/s, a simulated slow machine: no plant of the grass appears whole  (0 popped, the most in a frame 0)
+      COVERBLOCKS 7 |   ok   7 ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+07:05:39 DONE PASS 6 / FAIL 0 / NO VERDICT 0
