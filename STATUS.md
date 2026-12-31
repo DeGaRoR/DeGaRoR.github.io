@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-31T03:24:18Z
-RUNNING: plantcuts-1 (A0 REDS, Brutus-6 plantcuts-1: 12 gates alone, 13000 MB) since 03:24Z
+2026-12-31T04:02:09Z
+RUNNING: idle
 QUEUE PLACES: 1 plantcuts-1 RUNNING since 03:24Z (A0 REDS, Brutus-6, a72048e5cb: 2 checks, build, 12 gates alone, 13000 MB) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
