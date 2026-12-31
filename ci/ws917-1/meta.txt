@@ -9,3 +9,4 @@ cp /tmp/claude-0/s/347597138356/scratchpad/q/qh_ws917-1 ci/ws917-1/commands.txt;
 [ -f ci/ws917-1/CHECK_OK ] && ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/ws917-1/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/ws917-1/build.txt; sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" | tee ../ci/ws917-1/long_copy.txt ); [ -f ci/ws917-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD ws917-1 build
 [ -f ci/ws917-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/ws917_list.sh
 HEADCHECK git rev-parse HEAD = 4bda3ec029b2de8d977a0b63e3aa438134750b1c = the job's ref 4bda3ec029b2de8d977a0b63e3aa438134750b1c
+end 2026-12-31T10:17:23Z
