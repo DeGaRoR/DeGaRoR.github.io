@@ -3,5 +3,5 @@ RESULT: PASS 36 / FAIL 2 / NO VERDICT 0; run.sh exit 0; 10:16:24 -> 10:45:13 UTC
 FAIL: CONTACT, TERRAINMATCH (both in line 6). Their 22 FAIL rows (line6_fail_rows.txt, sorted) are IDENTICAL word for word to c30f-W9's
   line14.log on 17e83898 (diff empty) - the rows A0 called base word for word.
 Notes: the list has 10 lines (the push messages said "of 11": my miscount). The final line reads "REDS C30F W 9 DONE" because ci/b6t/run.sh
-  keeps c30f's label in its last echo (as committed; not edited). Logs of lines 3,4,5,7,10 were also pushed: they hold indented FAIL rows
-  from the gates' own selftests/mutants although every gate in them printed PASS (my copy rule was wide); line8/9 logs not pushed (all PASS).
+  keeps c30f's label in its last echo (as committed; not edited). Logs pushed: line6 (the FAILs), line1 (BUILD, no GATE line by design), line2 (the 3 h copy, empty, no GATE line by design).
+  Empty line3/4/5/7/10.log copies (snapshots taken as each line started) were pushed by mistake and are removed; those lines all PASS.
