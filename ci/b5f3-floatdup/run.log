@@ -1,0 +1,4 @@
+HEADCHECK git rev-parse HEAD = 6758e30af59175d5cf6f466f64d63c3ee72989ca = the job's ref 6758e30af59175d5cf6f466f64d63c3ee72989ca
+MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-31T02:22:21Z)
+=== CMD 2026-12-31T02:22:21Z: cp /tmp/claude-0/s/347597138356/scratchpad/q/qe_b5f3-floatdup ci/b5f3-floatdup/commands.txt; echo "NO build (built commit; version.json build $(grep -o '"build":"[0-9a-f]*"' flyDiy/version.json))" | tee ci/b5f3-floatdup/nobuild.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD b5f3-floatdup "FLOATDUP starting"
+NO build (built commit; version.json build "build":"2d2107ee4ebb")
