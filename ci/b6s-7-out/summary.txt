@@ -35,3 +35,9 @@ TAXICLEAR PASS   708.3 s  [4 shards]
 GATE DMGCLUSTERS: FAIL
 DMGCLUSTERS FAIL   573.6 s
 == line 9 start 14:48:46: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,GE
+   line 9 exit 0 14:57:41
+GATE GE: PASS
+GATE SOAR: PASS
+GE        PASS   534.3 s
+SOAR      PASS   470.0 s
+== line 10 start 14:57:41: for n in 8 10 1 17 23 57; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
