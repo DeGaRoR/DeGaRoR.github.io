@@ -1,0 +1,2 @@
+P10 {"mode":"W0","build":"builds/boatlab/be103.json","settle":{"cg0":0.816,"cg1":0.5,"dY":-0.316,"vMax":0.059,"pageCg0":0.816,"sea":"SEA"},"at0":{"cg":0.816,"buoyKg":0,"t":0},"end":{"buoyPeakKg":9145.41,"peakFrame":14,"weightKg":1010.04,"ratio":9.055,"yields":759,"breaks":4,"first":{"f":13,"beam":591,"tag":"SPD-WR:gear"},"cg":0.5}}
+MODE W0 exit 0
