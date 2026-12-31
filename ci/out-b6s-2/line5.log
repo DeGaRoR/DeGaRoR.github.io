@@ -1,0 +1,14 @@
+=== CESSNAVREF ===
+the metal Cessna (the load door's): ok   HOME > w3             1026 s | dep: turned 129.5 deg, roll 553.4 m in, lift-off 164.6 m | final 2296.5 m / 156 m, clear 11 m (ground) | td sink 0.42 m/s, 29.8 m/s, run 218 m, off -0.6 m | fuel 16.9 L | warnings gave-up at 802.8 s
+    verdicts: rotate-pull: the nose will not come up at 27.9 m/s on the stop - full back stick | vx-climb: ground ahead above the aeroplane — climbing at Vx 30.7 m/s until clear | leg-timeout: ENROUTE took 204 s — moving to DOWNWIND | leg-timeout: DOWNWIND took 363 s — moving to BASE | gave-up: still in BASE at t=803 s — out of patience, not out of sky | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 28.7 m/s at this power — flying the approach faster | held-speed-short-field: the elevator holds 30.4 m/s on this final: the stop from it needs 336 m, 387 m of Fishing Village Strip are left past the aim and the float - landing short-field (aim 33 m in, the brakes from the touch) | slope: rolling up a 3.4 % grade - power on to the top, 160 m | slope-top: at the top of the strip
+    the build: Vs 22.34, Vs0 22.34, landing flap 0 (genTrim: lands flapless), approach trim 0.259 over the 0.18 budget; mass 878.8 kg, 427 s wall
+  the C172 file build (the control): ok   HOME > w3              563 s | dep: turned 145.9 deg, roll 950.9 m in, lift-off 259.9 m | final 1445.6 m / 131.3 m, clear 15.7 m (ground) | td sink 1.1 m/s, 24.4 m/s, run 194 m, off -0.5 m | fuel 208.1 L
+    verdicts: slope: rolling up a 3.4 % grade - power on to the top, 150 m | slope-top: at the top of the strip
+    the build: Vs 26.41, Vs0 21.84, landing flap 1; mass 1069.5 kg, 521 s wall
+GATE CESSNAVREF: PASS
+
+──────── summary ────────
+CESSNAVREF PASS   948.6 s
+total            948.6 s
+
+BATTERY: PASS

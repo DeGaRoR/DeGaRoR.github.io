@@ -13,3 +13,7 @@ CABINFIRST PASS  1392.9 s
 GATE RESTCAREFUL: PASS
 RESTCAREFUL PASS   218.5 s
 == line 5 start 12:46:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CESSNAVREF
+   line 5 exit 0 13:02:06
+GATE CESSNAVREF: PASS
+CESSNAVREF PASS   948.6 s
+== line 6 start 13:02:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
