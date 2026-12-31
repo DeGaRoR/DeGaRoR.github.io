@@ -15,3 +15,7 @@ TOW       FAIL   341.4 s  [3 shards]
 GATE ARCHETYPES: FAIL (1)
 ARCHETYPES FAIL  2564.1 s
 == line 5 start 13:20:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PBLUR
+   line 5 exit 0 13:35:23
+GATE PBLUR: PASS
+PBLUR     PASS   870.2 s
+== line 6 start 13:35:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGGEAR
