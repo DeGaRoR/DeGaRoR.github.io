@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: RUNNING
-- updated: 2026-12-31T06:29:54Z (UTC)
+- state: IDLE
+- updated: 2026-12-31T07:26:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - final2-pn-A RUNNING: 29 of 30 PUSHED by 06:26Z (28 PASS, FLOATBITS FAIL - the same 4 rows as c30f-W8); the last, OPENORDER (4 shards in turn), started 06:25Z and may land after 07:00Z
-- last progress: 06:29Z: final2-pn-A 29/30 pushed (28 PASS / FLOATBITS FAIL); OPENORDER running
-- queue: 1. final2-pn-A (from * A0 REDS: HALF A of the page-node gates, due 07:00Z) [RUNNING since 22:1xZ]: claude/ci-input-b5-final2 cd3d1f5c6 (read only), fresh tree, NO build, the 3-hour copy, NODE_OPTIONS=--max-old-space-size=13000, each alone: APHONEST BOOTLIFT CABINFAR CABINFIRST CLOCKBAKE COMPSTEPS COVERBOOT CTXRESTORE DMGCRASHUI DMGHEAL DMGOCCUPANT DMGUPLOAD DRAGPAUSE EDITFASTEQ ENGHEADS ENGHEADS-PAGE FETCHQUIET FLOATBITS FLOATCG FLYPOSE FLYTANK GARAGEIDS GAUGECULL GLARESEAT HITBOX HUDQUIET IDLELAYOUT LINKFLEX NOSELEG OPENORDER (30); out ci/final2-pn-A-out/ on claude/ci-results-final2-pn-A, pushed after every gate (GATE line, wall time, FAIL rows word for word)
+- running job: - none (idle, waiting for jobs)
+- last progress: 07:26Z: final2-pn-A DONE (PASS 29 / FAIL 1 FLOATBITS); queue empty
+- queue: (empty: every job asked of W8 is done)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -191,6 +191,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - c30f-W8 (THE BRUTUS-5 FULL COUNT on cand-4 572b586bf) DONE 17:35Z @ a055e85e7 (last subject 'ci c30f-W8: REDS C30F W 8 DONE 17:35:46: PASS 43 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)'; ci/c30f-W8-out/ on claude/ci-results-c30f-W8), on 17e838982, one built tree, every line exactly as committed (its 4 jobs=2 lines as jobs=2: no OOM kill), no alone rerun needed; DERIVED list:103 131 2 22 85 54 all PASS. The 3 reds: FLOATBITS (2 of 4 shards: 'list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)', 'list:58 edited ... (2 objects differ)', 'list:27 as loaded ... (300 objects differ)'), TAILWHEEL (1: '  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)'), MISSIONFEAS (2: '3d the last flight taxis in after its roll-out (TAXI-HOME)' and '3d ...and stops on the stand (920 m)'). Paused once, after line 5 (15:17:47Z), for treelight-2b-WN + treelight-4-WN; resumed 16:08:56Z with START=6
 - chinookknown-2-WN DONE 19:04Z @ 038200c00 (ci/chinookknown-2-WN-out/ on claude/ci-results-chinookknown-2-WN), claude/ready/planes-chinookknown-2 64bde48b7 (read only), fresh tree: parent ef0180cd8e (ok); diffstat '_wingflex_check.js | 4 +++-, fixtures/wingflex_baseline.json | 1 +, 2 files changed, 4 insertions(+), 1 deletion(-)'; CHECK 0; BUILD 0; COMMITHYGIENE PASS; WINGFLEX PASS (3-hour copy, 6 min), no FAIL row; the chinook row 'KNOWN arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [baseline 1.120]' - so the 1.12 % is now a KNOWN row, not red
 - b5-final2-WB DONE 19:39Z @ 6f06899e8 (ci/b5-final2-WB-out/ on claude/ci-results-b5-final2-WB), claude/ci-input-b5-final2 cd3d1f5c6 (read only), fresh tree, NO build: one parent da78e1c307345784934b4c22e4148cd2ed1f371d (ok); diff --stat da78e1c307 cd3d1f5c6d = 8 paths, every one built-only (dev.html, handbook.d79f29c5.js -> handbook.8a526809.js, index.html, lab/index.html, lab/sw.js, sw.js, tools/flight_core.js, version.json; 5661+ / 748-); BUILT PASS, COMMITHYGIENE PASS, MEDIA PASS - PASS 3 / FAIL 0 / NO VERDICT 0, no FAIL row
+- final2-pn-A DONE 07:21Z, corrected count pushed @ c490ce07b (ci/final2-pn-A-out/ on claude/ci-results-final2-pn-A), claude/ci-input-b5-final2 cd3d1f5c6 (read only), fresh tree, NO build, the 3-hour copy, NODE_OPTIONS=--max-old-space-size=13000, each alone, no OOM kill: PASS 29 / FAIL 1 / NO VERDICT 0 of 30. The one red: FLOATBITS (2 of 4 shards, the same 4 rows as c30f-W8: 'list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)', 'list:58 edited: the same rows built twice ... (2 objects differ)', 'list:58 edited: three walks ... (A/B 2, A/C 2 objects differ)', 'list:27 as loaded ... (300 objects differ)'). 29 of 30 were pushed by 06:26Z, before the 07:00Z due time; the 30th, OPENORDER (4 shards, 55 min), PASS at 07:21Z. Note: the job's own DONE line said 'PASS 27' - a W8 counter bug (read each gate's first GATE line; DRAGPAUSE and OPENORDER print a title/shard line first), corrected in summary.txt and the last subject
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
