@@ -1,2 +1,68 @@
-RUNNING b6t-4 on WORKER-4, 11:41Z; run.sh's summary so far: ci/b6t-4/out-b6t-4/summary.txt; its last line:
-== line 10 start 11:41:05: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE,REALREFS,ANIMALS,ATMOS,QUADWIN,FADES,PANEL,PLAYER,PACECADENCE,GROUNDBOX,ENGID,STEADY20
+run.sh exit 0; its per-gate rows word for word (whole summary: ci/b6t-4/out-b6t-4/summary.txt):
+== per gate (b6t-W4, 11:43:28)
+ROCKMAP PASS       1 PASS;
+IDLELAYOUT PASS       1 PASS;
+DMGHULL PASS       1 PASS;
+DMGWRECK PASS       1 PASS;
+DMGFLOATTO PASS       1 PASS;
+WATERTANK PASS       1 PASS;
+TREEHIT PASS       1 PASS;
+SHEDSHADOW PASS       1 PASS;
+COOKRETRY PASS       1 PASS;
+DESIGNCHECK FAIL       1 FAIL;
+SPECFIX PASS       1 PASS;
+HYDROTRIM PASS       1 PASS;
+LIVERYSET PASS       1 PASS;
+DASH PASS       1 PASS;
+SIMWORKER PASS       1 PASS;
+METKIT PASS       1 PASS;
+WATERRAMP PASS       1 PASS;
+FETCHQUIET PASS       1 PASS;
+WEIGHT PASS       1 PASS;
+CERTGATES PASS       1 PASS;
+CITYCOOK PASS       1 PASS;
+HONEST PASS       1 PASS;
+GRASSSIDES PASS       1 PASS;
+ZONES PASS       1 PASS;
+MISSIONS PASS       1 PASS;
+WINGSTRUCT PASS       1 PASS;
+BLDLIGHT PASS       1 PASS;
+LIVERYSTICKERS PASS       1 PASS;
+PROCURE PASS       1 PASS;
+REALREFS PASS       1 PASS;
+ANIMALS PASS       1 PASS;
+ATMOS PASS       1 PASS;
+QUADWIN PASS       1 PASS;
+FADES PASS       1 PASS;
+PANEL PASS       1 PASS;
+PLAYER PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+GROUNDBOX PASS       1 PASS;
+ENGID PASS       1 PASS;
+STEADY20 PASS       1 PASS;
+WORKSHOP PASS       1 PASS;
+BENCHREPORT PASS       1 PASS;
+REDS C30F W 4 DONE 11:43:29: PASS 41 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+== WORKER-4, by line (each line's own GATE lines, exit and times from run.sh's summary; a control line is read on its own):
+line 1 | exit 0 | 11:11:03:-11:11:05 | rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on thi
+line 2 | exit 0 | 11:11:05:-11:11:05 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_0
+line 3 | exit 0 | 11:11:05:-11:15:55 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+line 4 | exit 0 | 11:15:55:-11:17:23 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IDLELAYOUT
+line 5 | exit 0 | 11:17:23:-11:20:20 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
+line 6 | exit 0 | 11:20:20:-11:22:12 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
+line 7 | exit 0 | 11:22:12:-11:23:41 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
+line 8 | exit 1 | 11:23:41:-11:38:49 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERTANK,TREEHIT,SHEDSHADOW,COOKRETRY,DESIGNCHECK,SPECFIX,HYDROTRIM,LIVER
+line 9 | exit 0 | 11:38:49:-11:41:05 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERRAMP,FETCHQUIET,WEIGHT,CERTGATES,CITYCOOK,HONEST,GRASSSIDES,ZONES,MIS
+line 10 | exit 0 | 11:41:05:-11:43:28 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE,REALREFS,ANIMALS,ATMOS,QUADWIN,FADES,PANEL,PLAYER,PACECADENCE,GROU
+line 11 | exit 0 | 11:43:28:-11:43:28 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WORKSHOP,BENCHREPORT
+line1: NO GATE LINE FAIL rows 0
+line2: NO GATE LINE FAIL rows 0
+line3: GATE ROCKMAP: PASS; FAIL rows 0
+line4: GATE IDLELAYOUT: PASS; FAIL rows 0
+line5: GATE DMGHULL: PASS; FAIL rows 0
+line6: GATE DMGWRECK: PASS; FAIL rows 0
+line7: GATE DMGFLOATTO: PASS; FAIL rows 0
+line8: GATE WATERTANK: PASS;GATE TREEHIT: PASS;GATE LIVERYSET: PASS;GATE SHEDSHADOW: PASS;GATE DESIGNCHECK: FAIL;GATE SPECFIX: PASS;GATE SIMWORKER: PASS;GATE COOKRETRY: PASS;GATE METKIT: PASS;GATE HYDROTRIM: PASS;GATE DASH: PASS; FAIL rows 1
+line9: GATE HONEST: PASS;GATE WEIGHT: PASS;GATE GRASSSIDES: PASS;GATE FETCHQUIET: PASS;GATE LIVERYSTICKERS: PASS;GATE ZONES: PASS;GATE BLDLIGHT: PASS;GATE WATERRAMP: PASS;GATE CITYCOOK: PASS;GATE WINGSTRUCT: PASS;GATE MISSIONS: PASS;GATE CERTGATES: PASS; FAIL rows 0
+line10: GATE PACECADENCE: PASS;GATE STEADY20: PASS;GATE ATMOS: PASS;GATE ANIMALS: PASS;GATE REALREFS: PASS;GATE FADES: PASS;GATE QUADWIN: PASS;GATE ENGID: PASS;GATE GROUNDBOX: PASS;GATE PLAYER: PASS;GATE PROCURE: PASS;GATE PANEL: PASS; FAIL rows 0
+line11: GATE WORKSHOP: PASS;GATE BENCHREPORT: PASS; FAIL rows 0

@@ -1,0 +1,61 @@
+=== WORKSHOP ===
+ok   1. worldShedBox found in app.js
+  ok   1a on the test field (render_field.js draws the world: no hangar) the camera has no shed box  (null)
+  ok   1b everywhere else HOME's hangar box as before (its ridge EAVE + 2.6)  ({"x0":1,"x1":19,"z0":8,"z1":32,"y1":7.6})
+  ok   2a the roll-out sets the camera's box from worldShedBox (keepOutOfShed reads only that)
+  ok   2b worldShedBox is the camera code's one reader of the site's hangar box (siteHangarBox calls in app.js: 1)  (4 callers)
+  ok   3a profile.js WORKSHOP: hides only in the Workshop (the phone profile), nothing on the full game
+  ok   3b the menu's rows found (29)
+  ok   3c the menu: every one placed, kept or hidden (29)
+  ok   3c the menu: the table names nothing that is gone
+  ok   3d the camera page: every one placed, kept or hidden (6)
+  ok   3d the camera page: the table names nothing that is gone
+  ok   3e the graphics pages: every one placed, kept or hidden (11)
+  ok   3e the graphics pages: the table names nothing that is gone
+  ok   3f the hidden graphics rows are rows of the screen
+  ok   3g the hidden screen controls all exist (a rename would leave one showing)
+  ok   3h the Workshop's style hides every one of them, under html.phone
+  ok   3i the menu reads the table (gmRows)
+  ok   3j the camera page reads the table
+  ok   3k the graphics screen reads the table (pages)
+  ok   3l the phone profile lays the style
+  ok   4a render_field.js names the ground and adds it to the scene - in code, not in a comment
+  ok   4b ...and the runway and the sky
+  ok   5a render_field.js draws the water lane's band as a ring (the whole quad under the water only on ?labband=0) - in code
+  ok   5b the band is a ring of 8 triangles whose 4 inner corners ARE the water quad's corners (bit-equal: no crack, no overlap)  (verts 12, band tris 8, same true)
+  ok   5c no band triangle lies inside the water, and the band covers the frame alone (outer minus inner)  (inside 0, area 4581.00 want 4581.00)
+  ok   5d every band triangle faces the way the water's do (none culled)  (flipped 0, water winding -1)
+GATE WORKSHOP: PASS
+=== BENCHREPORT ===
+ok   M1 the fixes are what withholds the certificate (safe fail, not proposed; a failed gating line); the rest are notes  [pitch.sm,line.load | aid.prop,aid.thrust,ctl.rudder]
+ok   M2 the head counts the fixes; a pass reads Ready for first flight  [2 fixes before first flight | Ready for first flight]
+ok   M3 the remedy is the model's own: the sized stabiliser first, its result split off, the options kept; the wing's hero a lever that held  [Grow the stabiliser ~42 % / margin 5 % / move the wing aft ~0.31 m | move ~18 kg forward 2 m (or 0.09 m of CG) ; Lift struts / held, the tip bends 4.1 %]
+ok   M4 every "Show me" names an editor part that exists
+ok   M5 the markup escapes what it prints, carries its buttons, and shows the fixes alone when there are any
+ok   S1 the card opens from settle() only after a press (the row button, run the tests, the dev shot); runQuiet and BENCH_RUN never set it  [pressed sets 3]
+ok   S2 ?shot=bench is read on a dev page only
+ok   S3 the card is docked at the top between the columns, at most a third of the height, never centred; none on the phone
+ok   S4 the framing is a view offset (eased, cleared at 0) that resize() keeps
+ok   S5 the card is placed from the canvas box (#c), never from the column vars
+ok   S6 a click outside the card closes it (a drag does not; a click inside does not)
+ok   selftest M1 goes red on its break
+ok   selftest M2 goes red on its break
+ok   selftest M3 goes red on its break
+ok   selftest M4 goes red on its break
+ok   selftest M5 goes red on its break
+ok   selftest S1 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S3 goes red on its break
+ok   selftest S5 goes red on its break
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+
+──────── summary ────────
+WORKSHOP  PASS     0.1 s
+BENCHREPORT PASS     0.1 s
+total              0.2 s
+wall               0.1 s  (jobs 2)
+
+BATTERY: PASS

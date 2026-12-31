@@ -1,0 +1,157 @@
+b6t-W4 HEAD 0638c566c5845d4b862716392ceecba3e4866325 start 2026-12-31T11:11:03Z
+== line 1 start 11:11:03: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 11:11:05
+== line 2 start 11:11:05: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 11:11:05
+== line 3 start 11:11:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+   line 3 exit 0 11:15:55
+GATE ROCKMAP: PASS
+ROCKMAP   PASS   290.2 s
+== line 4 start 11:15:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IDLELAYOUT
+   line 4 exit 0 11:17:23
+GATE IDLELAYOUT: PASS
+IDLELAYOUT PASS    87.6 s
+== line 5 start 11:17:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
+   line 5 exit 0 11:20:20
+GATE DMGHULL: PASS
+DMGHULL   PASS   177.5 s
+== line 6 start 11:20:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
+   line 6 exit 0 11:22:12
+GATE DMGWRECK: PASS
+DMGWRECK  PASS   112.0 s
+== line 7 start 11:22:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
+   line 7 exit 0 11:23:41
+GATE DMGFLOATTO: PASS
+DMGFLOATTO PASS    88.7 s
+== line 8 start 11:23:41: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERTANK,TREEHIT,SHEDSHADOW,COOKRETRY,DESIGNCHECK,SPECFIX,HYDROTRIM,LIVERYSET,DASH,SIMWORKER,METKIT
+   line 8 exit 1 11:38:49
+GATE WATERTANK: PASS
+GATE TREEHIT: PASS
+GATE LIVERYSET: PASS
+GATE SHEDSHADOW: PASS
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE SPECFIX: PASS
+GATE SIMWORKER: PASS
+GATE COOKRETRY
+GATE COOKRETRY: PASS
+GATE METKIT: PASS
+GATE HYDROTRIM: PASS
+GATE DASH: PASS
+WATERTANK PASS   339.8 s
+TREEHIT   PASS   342.7 s
+LIVERYSET PASS    77.5 s
+SHEDSHADOW PASS   187.9 s
+DESIGNCHECK FAIL   149.8 s
+SPECFIX   PASS   146.8 s
+SIMWORKER PASS    62.2 s
+COOKRETRY PASS   146.9 s
+METKIT    PASS    46.7 s
+HYDROTRIM PASS    83.8 s
+DASH      PASS    72.9 s
+== line 9 start 11:38:49: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERRAMP,FETCHQUIET,WEIGHT,CERTGATES,CITYCOOK,HONEST,GRASSSIDES,ZONES,MISSIONS,WINGSTRUCT,BLDLIGHT,LIVERYSTICKERS
+   line 9 exit 0 11:41:05
+GATE HONEST: PASS
+GATE WEIGHT: PASS
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GATE FETCHQUIET: PASS
+GATE LIVERYSTICKERS: PASS
+GATE ZONES: PASS
+GATE BLDLIGHT: PASS
+GATE WATERRAMP: PASS
+GATE CITYCOOK
+GATE CITYCOOK: PASS
+GATE WINGSTRUCT: PASS
+GATE MISSIONS: PASS
+GATE CERTGATES: PASS
+HONEST    PASS    22.0 s
+WEIGHT    PASS    35.6 s
+GRASSSIDES PASS    13.7 s
+FETCHQUIET PASS    40.0 s
+LIVERYSTICKERS PASS     5.9 s
+ZONES     PASS    11.5 s
+BLDLIGHT  PASS     7.0 s
+WATERRAMP PASS    57.7 s
+CITYCOOK  PASS    21.3 s
+WINGSTRUCT PASS    21.0 s
+MISSIONS  PASS     8.9 s
+CERTGATES PASS    23.9 s
+== line 10 start 11:41:05: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE,REALREFS,ANIMALS,ATMOS,QUADWIN,FADES,PANEL,PLAYER,PACECADENCE,GROUNDBOX,ENGID,STEADY20
+   line 10 exit 0 11:43:28
+GATE PACECADENCE: PASS
+GATE STEADY20
+GATE STEADY20: PASS
+GATE ATMOS: PASS
+GATE ANIMALS: PASS
+GATE REALREFS: PASS
+GATE FADES
+GATE FADES: PASS
+GATE QUADWIN: PASS
+GATE ENGID: PASS
+GATE GROUNDBOX: PASS
+GATE PLAYER: PASS
+GATE PROCURE: PASS
+GATE PANEL: PASS
+PACECADENCE PASS     0.4 s
+STEADY20  PASS     0.1 s
+ATMOS     PASS     1.7 s
+ANIMALS   PASS     2.2 s
+REALREFS  PASS     2.0 s
+FADES     PASS     1.1 s
+QUADWIN   PASS     1.4 s
+ENGID     PASS     0.1 s
+GROUNDBOX PASS     0.3 s
+PLAYER    PASS     0.4 s
+PROCURE   PASS   143.4 s
+PANEL     PASS     1.1 s
+== line 11 start 11:43:28: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WORKSHOP,BENCHREPORT
+   line 11 exit 0 11:43:28
+GATE WORKSHOP: PASS
+GATE BENCHREPORT: PASS
+WORKSHOP  PASS     0.1 s
+BENCHREPORT PASS     0.1 s
+== per gate (b6t-W4, 11:43:28)
+ROCKMAP PASS       1 PASS;
+IDLELAYOUT PASS       1 PASS;
+DMGHULL PASS       1 PASS;
+DMGWRECK PASS       1 PASS;
+DMGFLOATTO PASS       1 PASS;
+WATERTANK PASS       1 PASS;
+TREEHIT PASS       1 PASS;
+SHEDSHADOW PASS       1 PASS;
+COOKRETRY PASS       1 PASS;
+DESIGNCHECK FAIL       1 FAIL;
+SPECFIX PASS       1 PASS;
+HYDROTRIM PASS       1 PASS;
+LIVERYSET PASS       1 PASS;
+DASH PASS       1 PASS;
+SIMWORKER PASS       1 PASS;
+METKIT PASS       1 PASS;
+WATERRAMP PASS       1 PASS;
+FETCHQUIET PASS       1 PASS;
+WEIGHT PASS       1 PASS;
+CERTGATES PASS       1 PASS;
+CITYCOOK PASS       1 PASS;
+HONEST PASS       1 PASS;
+GRASSSIDES PASS       1 PASS;
+ZONES PASS       1 PASS;
+MISSIONS PASS       1 PASS;
+WINGSTRUCT PASS       1 PASS;
+BLDLIGHT PASS       1 PASS;
+LIVERYSTICKERS PASS       1 PASS;
+PROCURE PASS       1 PASS;
+REALREFS PASS       1 PASS;
+ANIMALS PASS       1 PASS;
+ATMOS PASS       1 PASS;
+QUADWIN PASS       1 PASS;
+FADES PASS       1 PASS;
+PANEL PASS       1 PASS;
+PLAYER PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+GROUNDBOX PASS       1 PASS;
+ENGID PASS       1 PASS;
+STEADY20 PASS       1 PASS;
+WORKSHOP PASS       1 PASS;
+BENCHREPORT PASS       1 PASS;
+REDS C30F W 4 DONE 11:43:29: PASS 41 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
