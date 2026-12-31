@@ -273,8 +273,9 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
 
     // ---- the slots -----------------------------------------------------------------------------------------
     let SLOT = new Map(), ROWS = [];
-    function layerA(img) { if (!img) return -1; wantA.set(img, true); return ALB.has(img) ? ALB.get(img) : -2; }
-    function layerN(n, r) { if (!n && !r) return -1; const k = nrKey(idOf(n), idOf(r)); wantN.set(k, [n, r]); return NR.has(k) ? NR.get(k) : -2; }
+    // (WS-866 part 2: a layer not in the stack yet - its maps drawn into the keep now, while the flight is not seen: predraw)
+    function layerA(img) { if (!img) return -1; wantA.set(img, true); if (ALB.has(img)) return ALB.get(img); predraw(o.px, img); return -2; }
+    function layerN(n, r) { if (!n && !r) return -1; const k = nrKey(idOf(n), idOf(r)); wantN.set(k, [n, r]); if (NR.has(k)) return NR.get(k); predraw(o.px, n); predraw(o.px, r); return -2; }
     function slotPlain(m) {
       const ud = m.userData, S = ud.houseU, P = ud.paint, D = ud.dirt;
       // the scale and the wander are wanderUV's: they apply where the material has a map (hUv exists only then)
@@ -424,9 +425,17 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
       // smaller at the smaller size, and no bitmap draw in a worker gives those bytes (measured, every resize quality)
       const pd = packDrawer(px, document), mk = stats.marks = {};
       const here = x => new Promise(r => tarrPace(() => { const t = now(); r(pd(x)); const d = now() - t; mk.hereMs = (mk.hereMs || 0) + d; mk.hereMax = Math.max(mk.hereMax || 0, d); mk.here = (mk.here || 0) + 1; }, mk));
+      // WS-866 part 2 (A0 30 Dec, work before the flight, not in it): A MAP THE LAYER SHRINKS IS DRAWN ONCE. The stack is packed
+      // again whole 4-5 times a loading and whenever a town wishes for a layer, and each pack drew the same 1k maps again (40
+      // draws of 6-15 ms for 19 maps). An <img>'s picture never changes while its src and size stay, so its drawn bytes are kept
+      // for the page (window.__tarrDrawn, every packer's, keyed by the image with its src, size and the layer's px - a new src
+      // is drawn again) and every later pack sends a copy (the worker's transfer would empty the kept one). The same function's
+      // bytes (pd), drawn once. A canvas (a baked sheet: its picture may change) or a map at most the layer's size (its file goes
+      // to the worker) is as before. predraw (below) draws a wished map before the flight is seen.
+      const keepD = x => { const k = tarrKey(px, x), e = k && tarrDrawn(W).get(x); return e && e.k === k ? e.d : null; };
       const file = x => typeof x.src === 'string' && x.src && x.naturalWidth > 0 && x.naturalWidth <= px && x.naturalHeight <= px && typeof fetch === 'function';
       // A normal/rough map may feed several layer pairs. Prepare each input once
-      // per pack, preserving the page's exact resize bytes without retaining a cache.
+      // per pack, preserving the page's exact resize bytes (a shrunk <img>'s draw is kept across packs: keepD, WS-866 part 2).
       // HOUSE-BC7: the layers not compressed yet (all of them on the first pack). The kept ones are taken HERE, as the pack
       // starts: the last pack's two-minute timer may empty KEEP while this one is in the worker (a slow card, a pack just under
       // 2 min after the last; Perf Lead 21 Dec, soft Chrome: joinBc7 threw on keep.get(A[0]) undefined), and the join uses these
@@ -437,7 +446,11 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
       const bm = x => {
         if (!x || Array.isArray(x)) return Promise.resolve(x || null);
         if (prepared.has(x)) { mk.shared = (mk.shared || 0) + 1; return prepared.get(x); }
-        const job = file(x) ? fetch(x.src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).catch(() => here(x)) : here(x);
+        const kd = keepD(x);   // (WS-866 part 2: drawn by an earlier pack or the pre-draw - a copy, no draw)
+        if (kd) { mk.kept = (mk.kept || 0) + 1; const j = Promise.resolve(kd.slice()); prepared.set(x, j); return j; }
+        if (!file(x) && W.FLYDIY_FLIGHT_SEEN === true) stats.hereFlight = (stats.hereFlight || 0) + 1;   // (a draw asked while the flight is seen)
+        const job0 = file(x) ? fetch(x.src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).catch(() => here(x)) : here(x);
+        const k = tarrKey(px, x), job = k ? job0.then(v => { tarrDrawn(W).set(x, { k, d: v.slice() }); return v; }) : job0;   // (kept: a shrunk <img> only)
         prepared.set(x, job); return job;
       };
       return Promise.all([Promise.all(freshA.map(bm)), Promise.all(N.map(p => Promise.all([bm(p[0]), bm(p[1])])))]).then(([BA, BN]) => new Promise((res, rej) => {
@@ -490,6 +503,33 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
       if (!P.q.length && !on()) { setTimeout(fn, 0); return; }   // (today's)
       P.q.push(fn); P.paced++; if (mk) mk.paced = (mk.paced || 0) + 1; if (P.q.length > P.maxQ) P.maxQ = P.q.length;
       arm();
+    }
+    // WS-866 part 2: the kept draws (packOff's keepD). Only an <img> the layer SHRINKS is kept: its key is its src, its size and the px
+    function tarrDrawn(W) { return W.__tarrDrawn || (W.__tarrDrawn = new WeakMap()); }
+    function tarrKey(px, x) { return x && typeof x.src === 'string' && x.src && x.naturalWidth > 0 && (x.naturalWidth > px || x.naturalHeight > px) ? x.src + '|' + x.naturalWidth + 'x' + x.naturalHeight + '|' + px : null; }
+    // THE PRE-DRAW: a map the bake wishes for (layerA / layerN) while the flight is not seen yet (the loading, the garage) is drawn
+    // into the keep at once, a task of its own (today's timing before the reveal: the pack would draw it then too), so a pack
+    // after the reveal finds it kept. Not decoded yet: on its load. The flight seen: nothing (the pack draws it, paced). The
+    // same function (packDrawer, the layer's px), the same bytes. stats.pre: { drawn, ms }
+    function predraw(px, x) {
+      const W = typeof window !== 'undefined' ? window : {};
+      if (!x || typeof x.src !== 'string' || !x.src || typeof document === 'undefined' || W.FLYDIY_FLIGHT_SEEN === true) return;
+      if (!(x.naturalWidth > 0)) {
+        const S = W.__tarrPreWait || (W.__tarrPreWait = new WeakSet());
+        if (!S.has(x) && typeof x.addEventListener === 'function') { S.add(x); x.addEventListener('load', () => { S.delete(x); predraw(px, x); }, { once: true }); }
+        return;
+      }
+      const k = tarrKey(px, x); if (!k) return;
+      const e = tarrDrawn(W).get(x); if (e && e.k === k) return;
+      const Q = W.__tarrPreQ || (W.__tarrPreQ = new WeakSet()); if (Q.has(x)) return; Q.add(x);   // (one task a map: the bake asks for it bag after bag)
+      setTimeout(() => {
+        Q.delete(x);
+        if (W.FLYDIY_FLIGHT_SEEN === true) return;
+        const e2 = tarrDrawn(W).get(x); if ((e2 && e2.k === k) || tarrKey(px, x) !== k) return;
+        const PD = W.__tarrPD || (W.__tarrPD = {}), t = now(), d = (PD[px] || (PD[px] = packDrawer(px, document)))(x);
+        tarrDrawn(W).set(x, { k, d });
+        const P = stats.pre || (stats.pre = { drawn: 0, ms: 0 }); P.drawn++; P.ms = Math.round(P.ms + now() - t);
+      }, 0);
     }
 
     // ---- the materials -------------------------------------------------------------------------------------
