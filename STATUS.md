@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-30T23:03:51Z (UTC)
+- updated: 2026-12-31T00:17:50Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: final2-pn-B. savecyc-1 shard 4 of 6 on hold.
@@ -70,6 +70,7 @@
 - (empty)
 
 ## Finished
+- ws889-open (A0, for World-rocks) -> claude/ci-results-ws889-open: claude/ci/ws889-open = 11beaedbf288316525b2c410111b05d416020fa7. build exit 0 (2.1 s, 387 MB), node --check exit 0, ws889_open.js --json exit 0 (wall 5.2 s, peak RSS 673 MB); stdout (HOME, w15 blocks) in 3_probe.log, json out-ws889-open.json. Ran under nice beside final2-pn-B (00:17Z).
 - c30f-W9 (the Brutus-5 full count, from * A0 REDS) -> claude/ci-results-c30f-W9: 'REDS C30F W 9 DONE 19:27:47: PASS 47 / FAIL 3 / NO VERDICT 0'; DERIVED list:123 / 9 / 53 / 21 PASS. Ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0 (cand-4 572b586bf7), 13:25:46Z - 19:27:57Z, held: none.
     FAIL: TREECRASH (GATE lines PASS, FAIL, FAIL: cub/trunk25 and metal/trunk0 against the reference, the load test), CONTACT (7 rows: Jolene strip / apron / grass edge, 02/20's band, w5 tyres), TERRAINMATCH (11 rows: gamer / potato w16-w18 strip, the plane parks record, patch + pavement vs master d1a754b94) - word for word in ci/c30f-W9/fail_rows.txt.
     Paused 3 times for A0's slotted jobs (after line 3; after line 4; mid-line 5, EDITFASTEQ stopped and re-run from its start, PASS); every pause in meta.txt and out PAUSE_NOTE.txt.
