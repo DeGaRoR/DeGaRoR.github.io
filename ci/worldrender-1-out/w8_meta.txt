@@ -3,3 +3,4 @@ W8 start 2026-12-31T12:14:18Z; nproc 4; node v22.24.0
 per tree: a fresh detached worktree, cd flyDiy, rm -rf tools/.joincache && node tools/build.js (never committed), the 3-hour copy (sed of run_gates.js), then twice: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WORLDRENDER
 TRC = TR + 'git show 11036bd745:flyDiy/tools/test_world_render.js > tools/test_world_render.js' (uncommitted)
 out ci/worldrender-1-out/ on claude/ci-results-worldrender-1: summary.txt (per tree and run: exit code, GATE line, check count, FAIL rows, the whole === WORLDRENDER === block), <tree>_run<n>.log whole; pushed after every run
+W8 end 2026-12-31T12:19:53Z
