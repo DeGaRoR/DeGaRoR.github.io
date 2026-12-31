@@ -1,0 +1,1 @@
+RUNNING b6t-A (* A0 REDS) on WORKER-4 since 10:18Z, alone; run.sh's summary and line logs land in ci/b6t-A/out-b6t-A/
