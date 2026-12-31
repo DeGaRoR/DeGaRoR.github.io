@@ -9,3 +9,9 @@ cfeab6d3186871a5c1c39de1517517bf21cc004f8d32c1186e86df315b7c6fd6  sw.js
 da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
 version.json: {"build":"9fd35b984f09","date":"2026-12-31T18:27:35.172Z"}
 3-hour copy: 1 line(s) changed
+pushed (build + sha256): 12e1af467a
+=== CMD exit=0 2026-12-31T18:27:38Z
+=== CMD 2026-12-31T18:27:38Z: [ -f ci/f2-w1/BUILD_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/f2w1_list.sh
+BOOT exit 0, wall 2 s
+BOOT peak tree RSS 20604 kB; peak single process 20604 kB (node)
+GATE BOOT: PASS
