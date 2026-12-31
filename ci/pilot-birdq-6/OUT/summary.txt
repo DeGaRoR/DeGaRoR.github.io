@@ -1,0 +1,2 @@
+birdq-6 HEAD 8f38abf7731b60002f0f6f236748a80f2a0ab17c node v22.24.0 nproc 4
+BUILD | exit 0

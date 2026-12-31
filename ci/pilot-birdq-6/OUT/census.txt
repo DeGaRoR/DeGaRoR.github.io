@@ -1,0 +1,1 @@
+no     cessnaMetal (1).json | completed | quality pass air 262.2 s | pitch 1.7 pass, bank 5.8 pass, speed 1.36 pass, att 24 / 16 / -4 pass, vs 0.27 pass | roll: rudder max 0.22, heading max 3.5 deg | - | wall 51 s
