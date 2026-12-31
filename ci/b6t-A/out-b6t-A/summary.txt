@@ -69,3 +69,8 @@ SURF      PASS     0.9 s
 GATE HANGARVIEW: PASS
 HANGARVIEW PASS     0.1 s
 == line 17 start 10:56:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   line 17 exit 0 11:02:18
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   371.0 s
+== line 18 start 11:02:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LOOKS
