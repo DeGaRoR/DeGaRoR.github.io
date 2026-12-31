@@ -6,3 +6,5 @@ pushed (FLOATDUP starting): a3fcdb4417
 === CMD exit=0 2026-12-31T02:22:24Z
 === CMD 2026-12-31T02:22:24Z: ( cd flyDiy && T0=$(date +%s); node tools/run_gates.js --no-build --jobs=1 --verbose --only=FLOATDUP > ../ci/b5f3-floatdup/FLOATDUP.log 2>&1; e=$?; echo "FLOATDUP exit $e, wall $(($(date +%s)-T0)) s" | tee -a ../ci/b5f3-floatdup/FLOATDUP.log ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD b5f3-floatdup "after FLOATDUP"
 FLOATDUP exit 0, wall 164 s
+pushed (after FLOATDUP): abb40311e1
+=== CMD exit=0 2026-12-31T02:25:11Z
