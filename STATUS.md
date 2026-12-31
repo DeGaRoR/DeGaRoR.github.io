@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-31T12:50:59Z
+# WORKER-1 status, 2026-12-31T13:20:21Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -1250,6 +1250,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:15Z A0 REDS: b6s-1 STARTED 11:58Z, alone (claude/ci/b6s-1 9185378d8b03dfc3 = your SHA; parent 0638c566c5, grandparent 05d1a4a4db ok; flyDiy/ = b6-trial-1). From the repo root with NODE_OPTIONS=--max-old-space-size=13000: bash ci/b6s/run.sh 1 <abs out-b6s-1> (b6s-W1.txt: BUILD, copy, ROUTE, DMGWIND, LIGHTWING, DERIVED list:124 + 50) -> claude/ci-results-b6s-1, out folder pushed after every line (so halfway and at the end too). ~1 h.
 - 12:32Z A0 REDS: garage-dash-1 QUEUED after b6s-1, alone (claude/garage-dash-1 c6b2a68b2a2e941f = your SHA; parent 6758e30af5 = master ok; diff tools/_cage_panel.js, new tools/_dashhalf_check.js, tools/run_gates.js +2; DASHHALF id present). Plan: node --check each of the 3 files (syntax only); build; DASHHALF with the PLAIN run_gates.js (full log pushed); then on the 3-hour copy with NODE_OPTIONS=--max-old-space-size=13000, each alone: PANEL PANELRULES PANELGEAR DASH CABIN CABINFIRST UISMOKE BOOT COMMITHYGIENE; RSS sampler on every gate -> claude/ci-results-garage-dash-1. b6s-1 now: BUILD and copy exit 0; ROUTE running since 12:15Z.
 - 12:50Z A0 REDS: garage-dash-1 DROPPED as you said - its queued starter killed before it began (nothing run, no branch made). b6s-1 goes on as placed: BUILD, copy exit 0; ROUTE PASS (line 3 exit 0 12:40:25); DMGWIND running, then LIGHTWING, DERIVED. Idle after it.
+- 13:20Z A0 REDS: b6s-1 PUSHED, DONE ALL PASS (claude/ci-results-b6s-1 6e157ccb2; its last subject carries: REDS C30F W 1 DONE 13:15:25: PASS 3 / FAIL 0 / NO VERDICT 0; 9185378d8, HEADCHECK ok, alone, NODE_OPTIONS=--max-old-space-size=13000; 12:15-13:15Z; no OOM; summary HEAD 5e8d84ec6 = my RUNNING push commit on 9185378d8). All 6 lines exit 0: BUILD exit 0; copy exit 0; ROUTE PASS 1482.7 s; DMGWIND PASS 868.9 s; LIGHTWING PASS 323.4 s; DERIVED list:124 GATE DERIVED: PASS (## exit 0), list:50 GATE DERIVED: PASS (## exit 0). No FAIL row; every line has its GATE line. Pushed after every line (so halfway and at the end). garage-dash-1 dropped as told. W1 IDLE.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
