@@ -14,3 +14,36 @@ APSMOOTH  PASS   947.1 s
 GATE GAUGECULL: PASS
 GAUGECULL PASS   675.2 s
 == line 12 start 19:04:13: for n in 56 125 11 104 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 12 exit 0 19:35:50
+## DERIVED list:56
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:125
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:11
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:104
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:7
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W5, 19:35:50)
+AFB0220 NO VERDICT (no GATE line)
+STANDYIELD NO VERDICT (no GATE line)
+RWYTREES NO VERDICT (no GATE line)
+GARAGEIDS NO VERDICT (no GATE line)
+DESTTO NO VERDICT (no GATE line)
+OPENORDER NO VERDICT (no GATE line)
+DMGSCAR FAIL       1 FAIL (2 of 111);
+APSMOOTH PASS       1 PASS;
+GAUGECULL PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:56 PASS
+list:125 PASS
+list:11 PASS
+list:104 PASS
+list:7 PASS
+REDS C30F W 5 DONE 19:35:50: PASS 2 / FAIL 1 / NO VERDICT 6 (run_gates gates; DERIVED rows above)
