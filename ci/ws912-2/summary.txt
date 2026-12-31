@@ -1,1 +1,3 @@
 RUNNING ws912-2 on WORKER-4 since 07:11Z, alone
+CHECK src/viewer/cover_ring.js | exit 0
+BUILD | exit 0 (log build.log; never committed)
