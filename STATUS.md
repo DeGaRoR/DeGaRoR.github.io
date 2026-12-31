@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: RUNNING
-- updated: 2026-12-31T13:52:33Z (UTC)
+- state: IDLE
+- updated: 2026-12-31T15:19:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - b6s-8 line 3 (FLOATBITS alone, ~86 min) RUNNING since 13:50Z, then STOP and idle
-- last progress: 13:52Z: b6s-8 line 3 restarted after a container restart; A0: stop after it
-- queue: 1. b6s-8 (the Brutus-6 TRIAL slow half, N=8) [RUNNING: line 3 only, FLOATBITS, its third start 13:50Z] - A0 13:4xZ: finish line 3, push summary.txt + the FLOATBITS log, then STOP; lines 4-10 moved to other workers. (Line 3 was held 12:37Z for plantcuts-10/-11 and killed ~13:49Z by a container restart, ~53 min in; partial logs kept apart.) Out claude/ci-results-b6s-8
+- running job: - none (idle, waiting for jobs)
+- last progress: 15:19Z: b6s-8 STOPPED after line 3 (FLOATBITS FAIL, the same 4 rows); idle
+- queue: (empty: every job asked of W8 is done; A0 13:4xZ: stay idle)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started; b6s-8 lines 4-10 moved to other workers)
 
@@ -196,6 +196,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - worldrender-1 DONE 12:20Z @ b075ad07e (ci/worldrender-1-out/ on claude/ci-results-worldrender-1: summary.txt with every run's exit code, GATE line, FAIL rows and whole === WORLDRENDER === block; each run's log whole; TRC_diff.txt). WORLDRENDER alone twice in 5 fresh built trees: F3 e7faf1573 FAIL x2, LIVE (master) 6758e30af FAIL x2, TR 0638c566c FAIL x2 - all 6 the same throw, 'world build threw: TypeError: renderer.getPixelRatio is not a function at bakeImpostorAtlasNow', exit 1, ~6 s; CURE 11036bd74 PASS x2 and TRC (TR + CURE's test_world_render.js, git diff = the one line '+  getPixelRatio: () => 1, ...', uncommitted) PASS x2, exit 0, 18-23 s, the gate runs through to its 27 report lines (S1..S6e; it prints no 'N checks' count) and NO FAIL row. So the red is not the trial's: it stands on final-3 and master too, and the one line cures it on both
 - plantcuts-10 DONE 12:44Z @ 048728bfe (ci/plantcuts-10-out/ on claude/ci-results-plantcuts-10), claude/ready/plantcuts-10 d591a1485 (parent 0f8d6cff72, e7faf15733 an ancestor), fresh tree, built: node --check exit 0. A: COVER alone exit 0, 163 s, GATE COVER: PASS, 15e ok, 15f ok ('...ferns 2546 > 1280 > 664; 0.05 inside 0.1: 100.0 %...'), no FAIL row. M17 (count 1, applied, built again): COVER alone exit 1, 168 s, GATE COVER: FAIL (1), 15e ok, the ONE FAIL row '15f PLANTCUTS-10 THE SHARES NEST: ... (ferns 2452 > 1272 > 681; 0.05 inside 0.1: 10.9 %, 0.025 inside 0.05: 9....' - as A0 required. No kill
 - plantcuts-11 DONE 12:55Z @ 1d95dfa27 (ci/plantcuts-11-out/ on claude/ci-results-plantcuts-11), claude/ready/plantcuts-11 96a9ee60d (parent d591a1485b), fresh tree, built: node --check exit 0. A: COVER alone exit 0, 170 s, GATE COVER: PASS, 15e ok, 15f ok (100.0 % / 100.0 %), no FAIL row. M17 (count 1): exit 1, 170 s, GATE COVER: FAIL (1), 15e ok, the one FAIL row 15f ('...half inside the pick: 10.9 %, a quarter inside half: 9.0 %'). M18 fernIn 0.1 -> 0.12 (count 1): exit 1, 166 s, GATE COVER: FAIL (1), 15f ok, the one FAIL row 15e, carrying 'CUT 0.12 / 0.25 vs the pick 0.1 / 0.25; fern 24940 -> 3073 (x0.12, ...'. All three as A0 required; no kill
+- b6s-8 (the Brutus-6 TRIAL slow half, N=8) STOPPED after line 3 at A0's word, 15:19Z @ 0c69d1d94 (ci/b6s-8-out/ on claude/ci-results-b6s-8: summary.txt, line3.log = the FLOATBITS log, lines 1-2, the two partial logs apart), claude/ci/b6s-1 9185378d8 (grandparent 05d1a4a4db: ok), built, alone, 13000 MB, no kill. Line 3 FLOATBITS (third start 13:50Z: held 12:37Z for plantcuts-10/-11, killed ~13:49Z by a container restart): exit 1, GATE FLOATBITS: FAIL (2 of 4 shards FAIL, 2 PASS), the same 4 rows as c30f-W8 and final2-pn-A: 'list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)', 'list:58 edited: the same rows built twice are the same bits (2 objects differ)', 'list:58 edited: three walks to the same rows are the same bits (A/B 2, A/C 2 objects differ)', 'list:27 as loaded: the third and fourth builds are the same bits (300 objects differ)'. Lines 4-10 NOT RUN here (moved by A0 to other workers)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
