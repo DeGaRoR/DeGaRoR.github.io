@@ -21,3 +21,10 @@ BOOTLIFT  PASS  1932.0 s
 GATE ARMLOAD: PASS
 ARMLOAD   PASS   546.9 s
 == line 7 start 14:05:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
+   line 7 exit 0 14:39:13
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+TAXICLEAR PASS   708.3 s  [4 shards]
+== line 8 start 14:39:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
