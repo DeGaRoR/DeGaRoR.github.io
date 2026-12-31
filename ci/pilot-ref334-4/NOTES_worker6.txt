@@ -1,0 +1,11 @@
+NOTES (WORKER-6, read by hand) on ref334-4:
+- CHECK exit 0, BUILD exit 0, PROBE exit 0, run.sh exit 0. 05:33:04-05:34:23Z (1 min 19 s).
+- The six beams, as the probe prints them: all cls 'fus', vis 'inner', sec 'vessel', k 4.24e6, c 402, not gear. They join
+  the two nodes VSNL (111, at [-0.62, 1.27, -0.38]) and VSNR (112, at [-0.62, 1.27, 0.38]) to the four corners of the
+  section-0 ring at x = 0 (S0TL, S0TR, S0BL, S0BR): 482 VSNL-S0TR 0.98 m, 483 VSNL-S0BL 1.42 m, 484 VSNL-S0BR 1.61 m,
+  485 VSNR-S0TL 0.98 m, 487 VSNR-S0BL 1.61 m, 488 VSNR-S0BR 1.42 m. (Beam 486 is not in the list.)
+- (A2 smooth), the only take-off flown now: as in ref334-3, lift-off 17.5 s, 45.6 m/s (102 mph), |rudder| max
+  35.3 / 34.6 / 26.5 deg, no damage on the ground.
+- After the climb, all three variants: ~10 200-10 700 yields, 6 breaks; first yield beam 484 at 23.2-23.3 s, FIRST BREAK
+  beam 488 ('kink') at 23.7 s, i.e. ~6 s after lift-off, in the climb. 300 m reached in 34-35 s at ~64 m/s.
+- (B): still NO ROW in any variant ("the 300 m state could not be restored: the aeroplane is not whole"). NO VERDICT on (B).
