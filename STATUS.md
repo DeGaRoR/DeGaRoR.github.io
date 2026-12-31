@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T18:31:47Z (UTC)
+- updated: 2026-12-31T18:37:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: f2-w6 URGENT (brutus6-final-2 7024da2017: LINEUP; PILOT HELD - wall-clock row)
-- last progress: 2026-12-31T18:31:47Z f2-w6 starts
+- running: none: HOLDING
+- last progress: 2026-12-31T18:37:17Z f2-w6 ended; holding
 
 ## Queue (in order)
 RUNNING: f2-w6 URGENT (LINEUP on brutus6-final-2; PILOT HELD - wall-clock row) -> then HOLDING. HELD for a decision: ws846u-1n.
