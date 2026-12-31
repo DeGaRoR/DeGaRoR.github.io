@@ -97,3 +97,10 @@ COVERGROW PASS   203.2 s
 GATE COVERBOOT: PASS
 COVERBOOT PASS   258.3 s
 == GREENGRASS start 05:47:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GREENGRASS
+   GREENGRASS exit 0 05:48:25; peak RSS of all node processes 682 MB, of the biggest one 643 MB (658976 /opt/node22/bin/node _greengrass_check.js); OOM kills during 0
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GREENGRASS PASS    36.5 s
+   timing:   ok   7b feather 1: it runs into the next node and no further, the meadow itself unchanged  (524 tufts over 30.5-34 m, 0 past 36 m, meadow 30813 -> 30813)
+   timing:   ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (76078 tufts, green / red 0.83)
+== GRASSSIDES start 05:48:25: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GRASSSIDES
