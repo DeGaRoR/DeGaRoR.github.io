@@ -21,3 +21,7 @@ pushed (after COMMITHYGIENE): 0ead7932bf
 BUILT exit 0, wall 4 s
 BUILT peak tree RSS 435812 kB; peak single process 396688 kB (node)
 GATE BUILT: PASS
+pushed (after BUILT): 68ea06a259
+BOOT exit 0, wall 2 s
+BOOT peak tree RSS 22148 kB; peak single process 22148 kB (node)
+GATE BOOT: PASS
