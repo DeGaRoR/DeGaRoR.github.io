@@ -574,6 +574,12 @@ if (typeof window !== 'undefined') {
 
 // ---- the build ------------------------------------------------------------
 let group = null;
+// WS-784 (FLOATBITS list:58): ONE WHEEL-WELL MATERIAL for every build. The amphibian float's wheel well took a NEW
+// MeshStandardMaterial on each rebuild (and `dispose` frees geometry only, so each was kept): the PC-6 on Wiplines' two
+// wells were a fresh object every build - the only difference GATE FLOATBITS found between its third and fourth builds
+// (ws784-6-diag: the material's uuid, nothing else). Made once, shared like GG.gearMat's; the same colour, roughness, sides
+let WELL_MAT = null;
+const wellMat = () => WELL_MAT || (WELL_MAT = new THREE.MeshStandardMaterial({ userData: { progOwner: 'aircraft / floats / wheel well' }, color: 0x55585c, roughness: 0.8, side: THREE.DoubleSide }));
 const dispose = o => {
   if (!o) return;
   o.traverse(c => { if (c.geometry) c.geometry.dispose(); });
@@ -957,7 +963,7 @@ function amphib(HP, HY, at, mirror, ug, tag, hullMesh, P, rec, out) {
     const ceil = C3([0, top2 + 0.02, 0])[1];
     const r = KG.knifeWellsGeo(THREE, hullMesh.geometry, [{ units: [tag], mode: 'box', outline, ceil }], null, null);
     if (r.skin) { hullMesh.geometry.dispose(); hullMesh.geometry = r.skin; }
-    if (r.well) { const wm = new THREE.Mesh(r.well, new THREE.MeshStandardMaterial({ userData: { progOwner: 'aircraft / floats / wheel well' }, color: 0x55585c, roughness: 0.8, side: THREE.DoubleSide })); wm.name = 'edFloatWell' + tag; ug.add(wm); }
+    if (r.well) { const wm = new THREE.Mesh(r.well, wellMat()); wm.name = 'edFloatWell' + tag; ug.add(wm); }
   }
   rec.amph = rec.amph || { style: Math.round(+P.fltAmph) === 2 ? 'EDO (photographs)' : 'Wipline', model: A.name, est: A.est, main: A.main, mainN: A.mainN, nose: A.nose, dKg: A.dKg, assumed: ['stowFlush', 'trunnionH', 'noseTravel', 'noseRake'], measured: { keelClearance: +(ykS - yg).toFixed(3) }, fitWhy };
   // AMPH-FLOATS (GEAR-LEVER 13 Nov): THE WHEELS FOR THE PHYSICS, in the float's own frame BEFORE the rigging's incidence

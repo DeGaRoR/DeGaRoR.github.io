@@ -323820,3 +323820,15 @@ ONLY THE TIME LIMIT AND shardAlone CHANGE: no row, no bound, no file of the gate
   A/C 2), list:27 as loaded (300). Their cause is NOT the station (identical to the bit, builds 3-4): list:27's seats' materials
   (userData aeroD) settle one build late; list:58's edFloatWellL/R material (userData cageUniOf) differs on EVERY build. Master reds
   until a named cure (ws784-6-diag prints the text; Fleet's SAMEBITS takes both as cases). The bar stays at builds 3 vs 4 (REDS).
+
+## WS-784 follow-up: ONE WHEEL-WELL MATERIAL (GATE FLOATBITS list:58) - Planes seaplanes, 31 Dec
+- the cause (ws784-6-diag, 29 Dec): the amphibian float's wheel well (tools/_cage_float.js, edFloatWellL/R) took a NEW
+  MeshStandardMaterial on every rebuild, and the layer's `dispose` frees geometry only, so each one was kept. The PC-6 on Wiplines'
+  two wells were a fresh object every build: FLOATBITS' list:58 rows (as loaded builds 3 vs 4, edited twice, three walks) differed
+  in those 2 objects alone, the material's uuid and nothing else (floatcraft-1, Fleet: 2 objects on every row once the craft frame
+  follows the mount).
+- the cure: one material made on first use (wellMat(), module scope), shared by both wells and every build, like GG.gearMat's.
+  Its colour (0x55585c), roughness 0.8, DoubleSide and progOwner are the old ones word for word: no picture changes.
+- the pair: with Fleet's WS-752 (CAGE_UI.sitMoved at placeEditor's end: list:27 as loaded 300 -> 0 objects) FLOATBITS' last four
+  base rows go; each alone cures its own (this one list:58's three, WS-752 list:27's).
+- guard: GATE FLOATBITS (list:58's three rows pass: 0 objects), with FLOATS, RETRACT, PARKED, LIVERYREACH, COMMITHYGIENE.
