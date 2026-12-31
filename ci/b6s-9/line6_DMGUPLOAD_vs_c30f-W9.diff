@@ -1,0 +1,22 @@
+3c3
+<   metal: fresh - 396 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":10,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 396 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19287,"subs":29699,"contexts":3}; drawn meshes by class {"mesh":55,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":161,"merge":{"ext":{"from":100,"to":3,"bones":33,"verts":526956,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+---
+>   metal: fresh - 396 drawn buffers checked, 0 stale; the crash {"br":178,"wreck":11,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 396 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19055,"subs":32785,"contexts":3}; drawn meshes by class {"mesh":55,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":161,"merge":{"ext":{"from":100,"to":3,"bones":33,"verts":526956,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+6c6
+<   metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+---
+>   metal: the wreck objects at the crash {"twins":24,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+8,10c8,11
+<   metal: fresh - 1203 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1203 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20711,"subs":57175,"contexts":3}; drawn meshes by class {"mesh":160,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+<   metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+<   metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+---
+>   metal: fresh - 1203 drawn buffers checked, 0 stale; the crash {"br":178,"wreck":10,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1211 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20563,"subs":55728,"contexts":3}; drawn meshes by class {"mesh":161,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+>   metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":0,"worst":0,"shot":0} (the shot’s wreck resets 0)
+>   metal (note: no roll-out shot frames seen after the crash - the shot row tests nothing)
+>   metal: the wreck objects at the crash {"twins":57,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":["Mesh 149 -> 150"]}
+13c14,15
+< GATE DMGUPLOAD: PASS
+---
+>   FAIL  metal: THE WRECK RIDES THE NEXT FLIGHT (crash -> the shed -> roll-out): 0 cut-copy twins, 0 wing-structure meshes, drawn beyond the fresh aeroplane: Mesh 149 -> 150 (bake off)
+> GATE DMGUPLOAD: FAIL
