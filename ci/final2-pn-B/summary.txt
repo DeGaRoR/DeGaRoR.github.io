@@ -56,3 +56,7 @@ SHEDSHADOW PASS   139.0 s
    line 14 exit 0 00:07:23 wall 411 s, peak RSS one process 7836 MB, all processes 7929 MB (ps every 10 s)
 GATE SIMDIVERGE: PASS
 SIMDIVERGE PASS   407.0 s
+== line 15 start 00:07:25: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+   line 15 exit 0 00:29:18 wall 1313 s, peak RSS one process 9038 MB, all processes 9082 MB (ps every 10 s)
+GATE SIMWORKER-EDGES: PASS
+SIMWORKER-EDGES PASS  1305.0 s
