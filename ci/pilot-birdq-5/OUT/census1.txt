@@ -23,3 +23,4 @@ no     cessna172r_pre_refit_2026-11-08.json | completed | quality pass air 305.3
 ERROR  cessnaMetal | ENOENT: no such file or directory, open '/workspace/wt-pilot-birdq-5/flyDiy/tools/fixtures/test_copies/cessnaMetal' | wall 0 s
 ERROR  (1).json | ENOENT: no such file or directory, open '/workspace/wt-pilot-birdq-5/flyDiy/(1).json' | wall 0 s
 no     composite_jodel_2026-10-07.json | completed | quality pass air 340.9 s | pitch 2.6 pass, bank 2.8 pass, speed 1.24 pass, att 24 / 12 / -3 pass, vs 0.23 pass | roll: rudder max 0.17, heading max 1.0 deg | - | wall 79 s
+no     cub_quadwin_2026-10.json | completed | quality pass air 322.4 s | pitch 2.2 pass, bank 4.7 pass, speed 1.21 pass, att 24 / 7 / -11 pass, vs 0.25 pass | roll: rudder max 0.40, heading max 1.5 deg | - | wall 41 s
