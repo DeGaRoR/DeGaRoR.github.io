@@ -70,3 +70,18 @@ build: exit 0, 4 s (never committed)
       ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
       FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec 12:54: "You keep all the beds, but within the beds, 1/10 of the density"): every bed stands, a tenth of the fern and a quarter of the flowers inside, those that stay where they stood  (fern 24940 -> 7528 (x0.30, 100.0 % where today's stood), squares with a fern 437 -> 165 (38 % kept); fireweed 94 -> 23 (x0.24))
   undone; source diff now: '' EMPTY
+
+===== M12: "(!keepMine || fernOut(c, x, z))" -> "!keepMine" (expected count 1; COVER MUST FAIL 15e)
+  replacement count: 1 (expected 1)
+  source diff after the mutation:  1 file changed, 1 insertion(+), 1 deletion(-)
+  build: exit 0
+  ----- [M12] COVER FAIL (wall 73 s, exit 1; peak tree RSS 1410 MB at 12:16:29; peak single process 1371 MB (/opt/node22/bin/node _cover_check.js ))
+  GATE lines:
+    GATE COVER
+    GATE COVER: FAIL (1)
+  FAIL rows (word for word):
+      FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec 12:54: "You keep all the beds, but within the beds, 1/10 of the density"): every bed stands, a tenth of the fern and a quarter of the flowers inside, those that stay where they stood  (fern 24940 -> 24861 (x1.00, 100.0 % where today's stood), squares with a fern 437 -> 435 (100 % kept); fireweed 94 -> 23 (x0.24))
+  the 15d / 15e / 10e rows:
+      ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+      FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec 12:54: "You keep all the beds, but within the beds, 1/10 of the density"): every bed stands, a tenth of the fern and a quarter of the flowers inside, those that stay where they stood  (fern 24940 -> 24861 (x1.00, 100.0 % where today's stood), squares with a fern 437 -> 435 (100 % kept); fireweed 94 -> 23 (x0.24))
+  undone; source diff now: '' EMPTY
