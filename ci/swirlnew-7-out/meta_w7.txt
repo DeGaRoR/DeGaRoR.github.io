@@ -1,0 +1,1 @@
+job swirlnew-7 (* A0 REDS); ref 0dd60416015abc6cce98aacdf253c0e84db56a8c (claude/ready/swirlnew-7); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash /tmp/claude-0/s/037449165271/scratchpad/swjob/job.sh "$PWD/out-sw7" (read first, node only); one lane; WORKER-7 start 2026-12-31T04:11:50Z
