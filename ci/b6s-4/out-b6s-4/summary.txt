@@ -32,3 +32,7 @@ POSEHIDDEN PASS   621.5 s
 GATE ULTRALIGHT: PASS
 ULTRALIGHT PASS   658.5 s
 == line 9 start 14:13:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
+   line 9 exit 0 14:22:38
+GATE FLEX: PASS
+FLEX      PASS   545.0 s
+== line 10 start 14:22:38: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-FLOAT

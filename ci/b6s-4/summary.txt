@@ -1,2 +1,2 @@
-RUNNING b6s-4 on WORKER-4, 14:13Z; run.sh's summary so far: ci/b6s-4/out-b6s-4/summary.txt; its last line:
-== line 9 start 14:13:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
+RUNNING b6s-4 on WORKER-4, 14:22Z; run.sh's summary so far: ci/b6s-4/out-b6s-4/summary.txt; its last line:
+== line 10 start 14:22:38: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-FLOAT
