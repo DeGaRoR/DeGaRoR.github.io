@@ -8,3 +8,12 @@ sha256sum of the built files:
    da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
 LONG COPY | cmp: differs
 == PILOT start 19:12:25: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOT
+   PILOT exit 0 19:21:19; peak RSS of all node processes 1145 MB, of the biggest one 647 MB (662992 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/f2p/wt/flyDiy/tools/_load_build.js --child); OOM kills during 0
+GATE PILOT: PASS
+PILOT     PASS   533.0 s
+   timing:    [STOL part: 44 s wall]
+   timing:    the shakedown's stolGain {"gain":0.8477895824646486,"VsPlain0":13.92303536164501}, the first ap.stol read with it 0 ms
+   timing:   ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   timing:    [STOL-QUAL part: 94 s wall]
+tracked files changed after (the build only): 7
+DONE f2-pilot 2026-12-31T19:21:19Z
