@@ -1,1 +1,10 @@
 RUNNING f2-dmg0 on WORKER-4 since 18:27Z, alone
+HEAD 7024da201706ccf8cb104858b112b7c5f8ce8020 checked
+BUILD | exit 0 (never committed)
+sha256sum after the build (from flyDiy/):
+  c6f72bbb032d2f605f1ddabbbb3c146b99340ab98000e3734953ca2840424e9b  index.html
+  aa433db7836716600bb93a1328a8831c4bc1fa3b6559a76281ccaa66ef31511f  dev.html
+  cfeab6d3186871a5c1c39de1517517bf21cc004f8d32c1186e86df315b7c6fd6  sw.js
+  caf67aaa23ad2abc469b04de355deffeb3f38d0a71bca4cf7421afdfd4b94826  version.json
+  da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
+  version.json: {"build":"9fd35b984f09","date":"2026-12-31T18:27:46.874Z"}
