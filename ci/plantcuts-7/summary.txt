@@ -84,3 +84,18 @@ build: exit 0, 3 s (never committed)
       ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
       FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7651 (x0.31, 74.2 % where today's stood), its neighbours within 1 m x1.05; fireweed 94 -> 23 (x0.24))
   undone; source diff now: '' EMPTY
+
+===== M8: "if (!isShrub && vary) RR(); " -> "" (expected count 1; COVER MUST FAIL 15e)
+  replacement count: 1 (expected 1)
+  source diff after the mutation:  1 file changed, 1 insertion(+), 1 deletion(-)
+  build: exit 0
+  ----- [M8] COVER FAIL (wall 72 s, exit 1; peak tree RSS 1385 MB at 11:53:54; peak single process 1346 MB (/opt/node22/bin/node _cover_check.js ))
+  GATE lines:
+    GATE COVER
+    GATE COVER: FAIL (1)
+  FAIL rows (word for word):
+      FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24903 -> 7495 (x0.30, 82.2 % where today's stood), its neighbours within 1 m x1.02; fireweed 94 -> 23 (x0.24))
+  the 15d / 15e / 10e rows:
+      ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+      FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24903 -> 7495 (x0.30, 82.2 % where today's stood), its neighbours within 1 m x1.02; fireweed 94 -> 23 (x0.24))
+  undone; source diff now: '' EMPTY
