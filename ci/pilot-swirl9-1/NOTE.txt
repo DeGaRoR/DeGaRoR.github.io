@@ -1,0 +1,9 @@
+pilot-swirl9-1 at [CLOUD] WORKER-9 - run exactly as committed on a6ee250218587f0f9c52b64529a6c7cadfbb5be9.
+(1) CUB / JODEL: exit 1, a THROW before any run = NO VERDICT:
+    ci/swirl9-1/cub.js:53  const RA = o.mode ? C.makeRudderAssist(sim, def, W) : null   ->   TypeError: C.makeRudderAssist is not a function
+    Why: makeRudderAssist lives in src/core/39d_rudder_assist.js of the pair 21e7c16afb (claude/pilot-rudassist-1g ff643991ee);
+    neither is an ancestor of this job commit (it sits on Engines' swirlnew-9 c518c437ba only); `git grep makeRudderAssist` finds
+    nothing under flyDiy/src or flyDiy/tools at a6ee250218. W9 did not patch the job (run as committed); the job needs a tree with
+    the assist, e.g. swirlnew-9 merged with the pair.
+(2) SPITFIRE ON THE GROUND, CASTOR: exit 0 (castor.txt).  (3) TRIM TABLE: exit 0 (ref334.txt).
+run.sh exit 0, wall 470 s (not the ~70 min expected, because (1) threw at once), peak RSS 687 MB.
