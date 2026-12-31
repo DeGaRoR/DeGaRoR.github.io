@@ -6,3 +6,21 @@ UISMOKE | exit 0 | 120 s | GATE UISMOKE: PASS;
 PANEL | exit 0 | 1 s | GATE PANEL: PASS;
 PARTS | exit 0 | 9 s | GATE PARTS: PASS;
 GARAGEIDS | exit 0 | 1858 s | GATE GARAGEIDS: PASS;
+
+== every GATE line, word for word
+-- UISMOKE
+GATE UISMOKE: PASS
+-- PANEL
+GATE PANEL: PASS
+-- PARTS
+GATE PARTS: PASS
+-- GARAGEIDS
+GATE GARAGEIDS: PASS
+
+== every FAIL row, word for word (any line holding FAIL; the GATE lines, run_gates' table and BATTERY aside)
+-- UISMOKE
+-- PANEL
+-- PARTS
+-- GARAGEIDS
+
+UTC end 2026-12-31T07:13:24Z
