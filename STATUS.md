@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-30T23:46:19Z)
+# WORKER-3 status (2026-12-31T00:59:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2865,6 +2865,26 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     ok   PRECISE: WS-554 E - the Lab's knob is amber while Shift holds it  ([false,false,false,true,true,true,false,false,false])
   No gate edited; worktrees removed. Queue EMPTY; W3 free.
 [23:46Z] * A0 REDS: ws772-12 STARTED 23:45Z ALONE, NO cap of mine (each leg keeps only job12.sh's own timeouts; nothing cut). claude/ci-input-ws772-12 = a8bd5c469df95f9fa5d0082f17cdd202b10b5f43 (parent 95fa59dfed; +ci_input/ws772/{job12.sh,probe10.js,survey2.js}); fresh detached tree, HEAD checked; from flyDiy/: bash ci_input/ws772/job12.sh <out> exactly as committed (it makes the BEFORE tree 46c25b6488 itself). Every file it writes lands at the ROOT of ci/ws772-12/ on claude/ci-results-ws772-12 (exit.txt there, ending 'ALL DONE' as the script writes it), pushed at each new exit.txt line, + walls.txt (each exit line's UTC time and seconds from the start). Note: a first start at 23:44Z wrote into ci/ws772-12/out/; I stopped it at minute 2 (in page_after) only to put exit.txt where Seaplanes' waiter reads it - the stale ci/ws772-12/out/ (2 lines, superseded) stays on the branch, ignore it. build_after 0; page_after (probe10 W0) running. ~2 h.
+[00:59Z] * A0 REDS: ws772-12 DONE 00:58Z, PUSHED: claude/ci-results-ws772-12 1598921c8f; ci/ws772-12/exit.txt ends 'ALL DONE 2026-12-31T00:58:38Z' (Seaplanes' waiter). job12.sh as committed, exit 0, wall 4386 s, no cap of mine, nothing cut. exit.txt word for word with each line's time (walls.txt):
+    start 23:45:44
+    23:45:54 (+10 s) tree a8bd5c469df95f9fa5d0082f17cdd202b10b5f43 before 46c25b648884d8dc0376a0f20ef7b0fa76adcd53 2026-12-30T23:45:44Z
+    23:45:54 (+10 s) build_after 0
+    23:52:17 (+393 s) page_after 0
+    00:13:11 (+1647 s) survey_after 0
+    00:30:14 (+2670 s) survey_after_old 0
+    00:30:27 (+2683 s) before tree 46c25b648884d8dc0376a0f20ef7b0fa76adcd53
+    00:30:27 (+2683 s) build_before 0
+    00:36:50 (+3066 s) page_before 0
+    00:58:34 (+4370 s) survey_before 0
+    00:58:47 (+4383 s) control_diff 0 (0 lines; 0 = equal)
+    00:58:47 (+4383 s) ALL DONE 2026-12-31T00:58:38Z
+    job12.sh exit 0, wall 4386 s
+  Files (all at ci/ws772-12/): exit.txt, build_after.txt, page_after.txt, survey_after.txt, survey_after_old.txt, before_wt.txt, build_before.txt, page_before.txt, survey_before.txt, control_diff.txt (EMPTY: 0 lines), + job_stdout.txt, walls.txt, cmds.txt, run.log. (The stale ci/ws772-12/out/ is my first, superseded start; ignore it.)
+  Plain reads (data only): each survey 21 rows, 0 ERR; the control holds (BEFORE == AFTER-OLD, stamps stripped). probe10 W0, end rows word for word:
+    AFTER : "end":{"buoyPeakKg":10508.095,"peakFrame":14,"weightKg":1009.997,"ratio":10.404,"yields":0,"breaks":0,"first":null,"cg":0.474}
+    BEFORE: "end":{"buoyPeakKg":9145.41,"peakFrame":14,"weightKg":1010.04,"ratio":9.055,"yields":759,"breaks":4,"first":{"f":13,"beam":591,"tag":"SPD-WR:gear"} "first":{"f":13,"beam":591,"tag":"SPD-WR:gear"}
+    both settle: "settle":{"cg0":0.816,"cg1":0.5,"dY":-0.316,"vMax":0.059,"pageCg0":0.816,"sea":"SEA"}
+  Built files never committed; worktrees (mine and the script's BEFORE) removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
