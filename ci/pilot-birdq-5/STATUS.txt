@@ -1,1 +1,1 @@
-RUNNING 03:05Z: 75 cards flown; free disk 9 GB; DONE birdq-5
+DONE: run.sh exit 0, DONE birdq-5
