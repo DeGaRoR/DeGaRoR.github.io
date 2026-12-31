@@ -11,3 +11,4 @@ BOOT | exit 0 | wall 0.1 s | peak RSS 49260 kB | GATE BOOT: PASS;
 UISMOKE | exit 0 | wall 132.1 s | peak RSS 497556 kB | GATE UISMOKE: PASS;
 ROUNDTRIP | exit 0 | wall 1133.4 s | peak RSS 8705784 kB | GATE ROUNDTRIP: PASS;
 BOOTLIFT | exit 0 | wall 1661.7 s | peak RSS 8524040 kB | GATE BOOTLIFT: PASS;
+CLOUD | exit 0 | wall 1068.4 s | peak RSS 5501704 kB | GATE CLOUD: PASS;
