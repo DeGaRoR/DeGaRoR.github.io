@@ -5,3 +5,4 @@ WORKER-4, nproc 4, 16087 MiB, nothing else running; start 2026-12-31T06:42:25Z
 peak RSS from rsswall.py: the summed RSS of the whole process tree polled every 0.5 s, and the largest single process; wall = rsswall.py's own clock
 claude/ready/plantcuts-2 = 093bc4223aa37d646753d04a0635217101730180
 A: HEAD 093bc4223aa37d646753d04a0635217101730180 (fresh detached worktree); e7faf15733 an ancestor: ok; parent a72048e5cb
+kernel kills during the job: 0; end 2026-12-31T07:11:45Z
