@@ -64,3 +64,7 @@ posetol-final HEAD 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 (claude/ci/brutus6-f
       PASS 4 ?posetol=0: no link-only frame, no rig kept  [link-only 0, rigs kept 0]
       FAIL NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [0 mesh-frames over]
       PASS   no new page errors  [0 vs 0]
+
+== SUMMARY:
+run 1: exit 1, wall 681 s, GATE POSETOL: 2 FAIL; peak tree RSS 9993 MB at 17:03:30; peak single process 9956 MB (/opt/node22/bin/node _posetol_check.js )
+run 2: exit 1, wall 657 s, GATE POSETOL: 2 FAIL; peak tree RSS 9975 MB at 17:14:25; peak single process 9936 MB (/opt/node22/bin/node _posetol_check.js )
