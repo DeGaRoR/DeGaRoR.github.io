@@ -44,3 +44,16 @@ M1 COVER | exit 0 | GATE COVER: PASS | peak RSS 1224 MiB summed tree / 1196 MiB 
   M1 COVER     PASS    59.8 s
   M1 as meant (FAIL 15d and GATE COVER: FAIL): no / no
   M1, WORKER-4's reading (data, not a verdict): the edit was made (M1/diff.txt) and built, yet 15d stays ok. At this SHA tools/_cover_check.js:790 sets its own 'world.stripPlantBlocked = (x, z, reach) => Math.abs(z) < 8 + (reach || 0)' before row 15d, so that row does not reach the function the mutant changed in src/core/20_world.js:925 (cover_ring.js:1807-1809 calls world.stripPlantBlocked).
+M2 EDIT src/viewer/cover_ring.js | line 603: 1 in a comment, left as it is line 1804: 1 call(s) replaced calls replaced: 1 ; comment mentions left: 1 |  1 file changed, 1 insertion(+), 1 deletion(-)
+M2 CHECK src/viewer/cover_ring.js after the edit | exit 0
+M2 BUILD | exit 0 (log M2/build.log; never committed)
+M2 3 h COPY | 10800_000 appears 1 time(s) | cmp exit 1 (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957) - changed: yes
+M2 COVER | exit 1 | GATE COVER: FAIL (2) | peak RSS 1471 MiB summed tree / 1443 MiB largest process | wall 58.4 s | 07:10:41-07:11:39Z
+  M2 COVER FAIL row:   FAIL 15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  M2 COVER FAIL row:   FAIL 15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept  (24 cells replanted, 7589 plants over the box, the worst root 0.000 m off)
+  M2 COVER count row:   ok   8o GRASS-TRIO: the mown ground keeps today's count of today's tufts, as tall (never a tenth of a tenth)  (mown 1020 -> 1024, width x1.000, height x1.001)
+  M2 COVER count row:   ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  M2 COVER count row:   ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock 0.9 as bright as undarkened  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  M2 COVER row 15a:   FAIL 15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  M2 COVER row 15d:   ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+  M2 COVER     FAIL    57.9 s

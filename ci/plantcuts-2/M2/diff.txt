@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index 82e5d502a9..c6a94abbd7 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -1801,7 +1801,7 @@ var COVER_RING = (() => {
+       const items = new Map();   // proto -> { pos: [], col: [] | null }
+       // the instance record: x y z s yaw tx tz - tx/tz the ground's slope under a rock that `tilt`s to it (0 0 = upright)
+       // (G2358: none where a crash scarred the ground - after the draws, so the cell's stream is the same either way)
+-      const push = (p, x, y, z, s, yaw, col, tx, tz) => { if (SCR.n && scarCut(p.kind, x, z)) { STAT.scarSkip++; return; } if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; return; } if (p.out && ctx.vegOut && ctx.vegOut(x, z)) { STAT.outSkip++; return; }
++      const push = (p, x, y, z, s, yaw, col, tx, tz) => { if (SCR.n && scarCut(p.kind, x, z)) { STAT.scarSkip++; return; } if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; return; } if (p.out && ctx.vegOut && false && ctx.vegOut(x, z)) { STAT.outSkip++; return; }
+         // NO PLANT ON A STRIP (the user 19 Dec: the ferns were gone, "but I can still see small flowers/bushes. It should go through
+         // everything"): every species of this ring but the mown lawn, by its own reach; the rocks and the debris keep their own test
+         if (!LAWN && p.kind !== 'rock' && p.kind !== 'debris' && world.stripPlantBlocked) {
