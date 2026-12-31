@@ -102,3 +102,11 @@ SIMWORKER-EDGES PASS  1739.4 s
    timing:   simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 3000 seen 2999, wvBad 0, strays 0, the world made in the shed in 8081 ms
    timing:   wall: inline 503 s, simw 448 s; rss 6797 / 8964 MB
 == SIMWORKER-PAGE start 04:57:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+   SIMWORKER-PAGE exit 0 05:16:32; peak RSS of all node processes 7919 MB, of the biggest one 7837 MB (8025648 /opt/node22/bin/node --max-old-space-size=6000 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_simworker_page_check.js); OOM kills during 0
+GATE SIMWORKER-PAGE: PASS
+SIMWORKER-PAGE PASS  1171.3 s
+   timing:   simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 445 ms (boot fetch 3788 ms, 79.0 MiB), held 1 frames for it
+   timing:   phases: inline ends TAXI, simw ends TAXI; wall: inline 275 s (roll-out 39 s, flight 36 s), simw 263 s (roll-out 40 s, flight 22 s); rss 5597 / 7562 MB
+   timing:   simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 477 ms (boot fetch 3514 ms, 79.0 MiB), held 1 frames for it
+   timing:   phases: inline ends TAXI, simw ends TAXI; wall: inline 328 s (roll-out 60 s, flight 49 s), simw 305 s (roll-out 60 s, flight 31 s); rss 5727 / 7814 MB
+== SIMWORKER-START start 05:16:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-START
