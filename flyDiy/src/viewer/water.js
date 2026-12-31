@@ -1247,6 +1247,8 @@ const WATER = (() => {
     // G2836 (?wrefl=ring): full to ringD0 m from land and ringH0 m over the water, gone by ringD1 / ringH1 (the fades OUTSIDE the
     // user's 1 km / 300 m - A0); the cost's dials: nth (a capture every nth frame), ringSkip (no grass / cover / route helpers in
     // the capture), scissor (only the rows under the water's horizon rasterised), ringSamples (no clouds in it: no MSAA needed)
+    // WS-795 THE RING'S SAMPLES BY PRESET (A0 29 Dec): 4 is the default and stays on Current and above (the 3080 read 2 against 4 as no saving);
+    // gfx_settings hands 2 to Retro and below through WATER.set (the 1060 held over the sea: -22.7 ms of GPU, the same picture); ?wsmp=2|4|8 a rig over it
     ringD0: 1000, ringD1: 1300, ringH0: 300, ringH1: 400, nth: 1, ringSkip: true, scissor: true, ringSamples: 4, ringW: 0, landD: Infinity, landAt: null, frameN: 0,
     // (round 2, 19 Oct: the capture is GEOMETRY-bound - 4.6-5.9 ms GPU at any resolution, ~11 M triangles): ringOffset narrows the mirror
     // camera's FRUSTUM to the rows under the water's horizon (setViewOffset: culling drops what no water pixel reads, not just the fill);
@@ -1355,6 +1357,7 @@ const WATER = (() => {
     MIR.craftWalk = /[?&]mirwalk=1(?:&|$)/.test(S);   // HULL-WALK (mirrorRender): the aeroplane's own walk only when the scene is not already held; ?mirwalk=1 = before
     MIR.premFlat = !/[?&]mirprem=0(?:&|$)/.test(S);   // FLAT PARTS OUT (tree 2; ON since prem-3, the DC-3 roll 29 Dec: ~20 % fewer mirror draw calls; ?mirprem=0 = off)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
+    { const ws = /[?&]wsmp=([248])(?:&|$)/.exec(S); MIR.wsmpQ = !!ws; if (ws) MIR.ringSamples = +ws[1]; }   // WS-795: a rig's ring samples (2 / 4 / 8 only), over the preset's
     MIR.plainG = /[?&]mirplain=1(?:&|$)/.test(S);
     MIR.warm = !/[?&]mirwarm=0(?:&|$)/.test(S);   // MIRROR WARM (the boot's ask, mirrorRender)
     MIR.reach = !/[?&]mirreach=0(?:&|$)/.test(S);   // WS-731   // THE MIRROR'S PLAIN GROUND (mirrorCull's visit, mirrorUncull)
@@ -2578,6 +2581,7 @@ const WATER = (() => {
     if ('tier' in o) setTier(o.tier);
     // (G2830: an unknown value is OFF - the menu offers off / auto / live ('on'); 'periodic' only when a rig names it)
     if ('mirPlants' in o && !MIR.cutQ) MIR.cutCover = o.mirPlants !== 'on';   // MIRROR CUT: the menu's 'plants in lake reflections' (gfx_settings), live
+    if ('ringSamples' in o && !MIR.wsmpQ && (o.ringSamples === 2 || o.ringSamples === 4 || o.ringSamples === 8)) MIR.ringSamples = o.ringSamples;   // WS-795: the preset's ring samples (gfx_settings), live (the capture's target is remade on a new count)
     if ('lakeReach' in o && !MIR.lakeInQ) MIR.lakeIn = o.lakeReach === 'far' ? MIR.ringIn : Math.min(MIR.ringIn, MIR.lakeNear);   // LAKE-REACH (gfx_settings)
     if ('mirror' in o) { const m0 = MIR.mode; MIR.mode = o.mirror === 'live' || o.mirror === 'auto' || o.mirror === 'periodic' ? o.mirror : 'off';
       if (MIR.mode === 'off' || MIR.mode !== m0) mirrorOff();   // (a change of mode starts from no capture, no plane)

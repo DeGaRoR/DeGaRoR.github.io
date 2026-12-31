@@ -461,6 +461,15 @@ console.log('\n3. THE LAWS');
         verdict(M.split === false && M.everyN === 1 && M.nth === 1
           && /MIR\.split = \/\[\?&\]mirsplit=1\(\?:&\|\$\)\/\.test\(S\);/.test(w) && !/mirsplit=0/.test(w.replace(/\/\/[^\n]*/g, '')),
           'mirror parts off: no capture shown twice while the eye moves over the water - split false (?mirsplit=1 = on), every N 1, the ring\'s nth 1'); }
+      // WS-795 THE RING'S SAMPLES BY PRESET (A0 29 Dec; the 1060 held over the sea: -22.7 ms GPU at 2, the same picture; the 3080: nothing): 4 by default, 2 handed
+      // in by gfx_settings for Retro and below, 2 / 4 / 8 only (never under 2: the capture's depth is a resolve), a rig's ?wsmp wins over the preset
+      { const M = W.mirror, r0 = M.ringSamples, q0 = M.wsmpQ, g = src('src/viewer/gfx_settings.js');
+        W.set({ ringSamples: 2 }); const a = M.ringSamples; W.set({ ringSamples: 3 }); const b = M.ringSamples; W.set({ ringSamples: 4 }); const c = M.ringSamples;
+        M.wsmpQ = true; W.set({ ringSamples: 2 }); const d = M.ringSamples; M.wsmpQ = q0; M.ringSamples = r0;
+        verdict(r0 === 4 && !q0 && a === 2 && b === 2 && c === 4 && d === 4 && /scissor: true, ringSamples: 4, ringW: 0,/.test(w)
+          && /const smp = RG \? MIR\.ringSamples : 2;/.test(w) && /MIR\.wsmpQ = !!ws; if \(ws\) MIR\.ringSamples = \+ws\[1\];/.test(w)
+          && /const RINGSMP_OF = \{ retro: 2, potato: 2, laptop: 2 \};/.test(g) && /W\.WATER\.set\(\{ ringSamples: rs \}\)/.test(g),
+          `WS-795 the ring's samples by preset: 4 by default (${r0}), the preset's 2 taken (${a}), 3 refused (${b}), 4 back (${c}), a rig's ?wsmp held over it (${d}); Retro, laptop, phone at 2 (gfx_settings)`); }
       // THE YIELD (tree 2, A0 28 Dec): a refresh due on a busy picture (FRAME_BUSY.any, or the big sun map this picture) waits, at most 2 pictures, ONLY where
       // pace keeps (the eye within 2 x pace's own limit, inside the guard band, on the same water); moving, the mirror refreshes every picture (the user's rule):
       // the moving variant (?miryield=2) is off, ?miryield=0 = before

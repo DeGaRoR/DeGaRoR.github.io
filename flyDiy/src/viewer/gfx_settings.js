@@ -773,6 +773,11 @@
   const PAVFAST_OF = { retro: true };
   const fastRung = () => !!(PAVFAST_OF[S.preset] || !PRESETS[S.preset] && PAVFAST_OF[S.build]);
   let BOOT_PAVFAST = false;   // set right after load(), like BOOT_PAVD
+  // WS-795 THE RING'S SAMPLES BY PRESET (A0 29 Dec, World-water's pairs): the sea ring's mirror capture at 2 samples on Retro and below - the GTX 1060
+  // held over the sea off w20 drew it 22.7 ms faster a frame (82.6 -> 59.9), the same picture - and at 4 above (the user's 19 Dec pick: on the 3080 2 against 4
+  // saved nothing). Live, no reload; a custom mix follows its build; ?wsmp=2|4|8 a rig over it (water.js)
+  const RINGSMP_OF = { retro: 2, potato: 2, laptop: 2 };
+  const ringSmp = () => RINGSMP_OF[S.preset] || (!PRESETS[S.preset] && RINGSMP_OF[S.build]) || 4;
   // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
   // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
   // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
@@ -984,6 +989,7 @@
     if (W.BOOT && W.BOOT.hb && W.BOOT.hb.setOff) W.BOOT.hb.setOff(S.lessons === 'off', true);   // HANDBOOK-4
     if (W.WATER && applied.lakeReach !== S.lakeReach) { W.WATER.set({ lakeReach: S.lakeReach }); applied.lakeReach = S.lakeReach; }   // LAKE-REACH
     if (W.WATER && applied.mirPlants !== S.mirPlants) { W.WATER.set({ mirPlants: S.mirPlants }); applied.mirPlants = S.mirPlants; }   // MIRROR CUT (WS-575)
+    { const rs = ringSmp(); if (W.WATER && applied.ringSmp !== rs) { W.WATER.set({ ringSamples: rs }); applied.ringSmp = rs; } }   // WS-795: the ring's samples by preset
     if (W.CLOUDS && applied.clouds !== S.clouds) { W.CLOUDS.S.mode = S.clouds; if (AA && AA.needRT) AA.needRT(S.clouds !== 'off'); applied.clouds = S.clouds; }
     // the compositing (G448.3): the resolve target's space, the panes' blend, the post passes' input
     if (AA && AA.setLinear && applied.compositing !== S.compositing) {
