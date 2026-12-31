@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-31T11:10:38Z
-RUNNING: idle
+2026-12-31T11:10:42Z
+RUNNING: b6t-4 (A0 REDS, Brutus-6 trial, list b6t-W4) since 11:10Z
 QUEUE PLACES: 1 b6t-A RUNNING since 10:16Z (A0 REDS, Brutus-6 TRIAL on b6t-1 0638c566c5: the touched set, every gate alone) / 2 b6t-4 (A0 REDS, the fast half, list W4) right after / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
