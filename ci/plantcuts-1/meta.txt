@@ -1,2 +1,4 @@
 job plantcuts-1 (* A0 REDS): claude/ready/plantcuts-1 = a72048e5cb13d039f841e9ca6ebc91c9c8841607 (Brutus-6; on final-3 e7faf15733); node --check of cover_ring.js then render_world.js, one per call (stop at the first error), build, the 3 h copy, then 12 gates each alone, --jobs=1, NODE_OPTIONS=--max-old-space-size=13000; WORKER-4, nproc 4, 16087 MiB, nothing else running; start 2026-12-31T03:24:09Z
 peak RSS from rsswall.py: the summed RSS of run_gates_long.js's whole process tree polled every 0.5 s, and the largest single process (getrusage of the waited children); wall = rsswall.py's own clock
+claude/ready/plantcuts-1 = a72048e5cb13d039f841e9ca6ebc91c9c8841607 (ls-remote: a72048e5cb13d039f841e9ca6ebc91c9c8841607)
+HEAD a72048e5cb13d039f841e9ca6ebc91c9c8841607 (fresh detached worktree); final-3 e7faf15733 an ancestor: yes
