@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-31T18:11:32Z (UTC)
+- updated: 2026-12-31T18:36:14Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: bis-i (urgent). savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE, STAND BY (idle; send a JOB). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,12 +64,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- bis-i (A0, URGENT, diagnostic): master 6758e30af5 + claude/ready/ws903-2 bed9391638 merged locally; build; the 5 print-only DIAG edits; POSETOL then DMGUPLOAD shard 0/3 -> claude/ci-results-bis-i.
+- none. STAND BY.
 
 ## Queue (in order)
 - (empty)
 
 ## Finished
+- bis-i (A0, diagnostic) -> claude/ci-results-bis-i: master 6758e30af5 + claude/ready/ws903-2 bed9391638. POSETOL PASS (exit 0, 555 s); DMGUPLOAD shard 0/3 PASS (exit 0, 899 s; crash br 159; roll-out shot after the crash frames 678; extra []; no DIAG rows).
 - bis-h (A0, diagnostic) -> claude/ci-results-bis-h: master 6758e30af5 + 297bd1b682 (claude/ws886-1). POSETOL PASS (exit 0, 566 s); DMGUPLOAD shard 0/3 PASS (exit 0, 951 s; crash br 159; roll-out shot after the crash frames 678; extra []; no DIAG rows).
 - b6s-9 (A0, Brutus-6 TRIAL SLOW half, N=9) -> claude/ci-results-b6s-9: 9185378d8b (grandparent 05d1a4a4db). PASS 7 / FAIL 2 / NO VERDICT 0; DERIVED list:123/9/53/21 PASS; run.sh exit 0, 12:17-16:48Z. FAIL TREECRASH: 3 rows identical to c30f-W9 (base). FAIL DMGUPLOAD shard 0/3, NEW vs c30f-W9: 'FAIL  metal: THE WRECK RIDES THE NEXT FLIGHT ... drawn beyond the fresh aeroplane: Mesh 149 -> 150 (bake off)' (NOTE.txt, diff).
 - b6t-9 (A0, Brutus-6 TRIAL fast half, N=9) -> claude/ci-results-b6t-9: 0638c566c5 (parent 05d1a4a4db). PASS 36 / FAIL 2 / NO VERDICT 0, run.sh exit 0, 10:16-10:45Z. FAIL CONTACT, TERRAINMATCH: 22 FAIL rows identical word for word to c30f-W9 line14 (base). WINGFLEX PASS (280.5 s).
