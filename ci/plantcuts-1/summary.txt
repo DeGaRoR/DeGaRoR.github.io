@@ -22,3 +22,5 @@ GRASSSIDES | exit 0 | GATE GRASSSIDES: PASS | peak RSS 1158 MiB summed tree / 11
 GRASSSIDES PASS    17.4 s
 LAWN | exit 0 | GATE LAWN: PASS | peak RSS 2892 MiB summed tree / 2963 MiB largest process | wall 62.3 s | 03:46:00-03:47:03Z
 LAWN      PASS    62.0 s
+COVERBOOT | exit 0 | GATE COVERBOOT: PASS | peak RSS 5500 MiB summed tree / 5461 MiB largest process | wall 397.3 s | 03:47:05-03:53:43Z
+COVERBOOT PASS   396.9 s
