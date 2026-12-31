@@ -1,0 +1,6 @@
+tools/_posetol_check.js: count 1 OK
+tools/_dmg_upload_check.js: count 1 OK
+tools/_dmg_upload_check.js: count 1 OK
+tools/_dmg_upload_check.js: count 1 OK
+tools/_dmg_upload_check.js: count 1 OK
+applied 5 replacement(s)

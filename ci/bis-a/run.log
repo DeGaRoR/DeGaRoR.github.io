@@ -6,3 +6,12 @@ applied 1 replacement(s)
  flyDiy/src/viewer/cover_ring.js | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 BUILD exit 0
+pushed (tree a: groundstore forced off, built): c35f39d268
+=== CMD exit=0 2026-12-31T17:45:01Z
+=== CMD 2026-12-31T17:45:01Z: [ -f ci/bis-a/TREE_OK ] && { python3 /tmp/claude-0/s/347597138356/scratchpad/bis_edit.py diag $PWD/flyDiy > ci/bis-a/diag_edits.txt 2>&1 && touch ci/bis-a/DIAG_OK; cat ci/bis-a/diag_edits.txt; [ -f ci/bis-a/DIAG_OK ] || echo "DIAG EDIT COUNT NOT 1: STOPPED" | tee -a ci/bis-a/diag_edits.txt; }; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD bis-a "diag edits"
+tools/_posetol_check.js: count 1 OK
+tools/_dmg_upload_check.js: count 1 OK
+tools/_dmg_upload_check.js: count 1 OK
+tools/_dmg_upload_check.js: count 1 OK
+tools/_dmg_upload_check.js: count 1 OK
+applied 5 replacement(s)
