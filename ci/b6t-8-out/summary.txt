@@ -8,3 +8,8 @@ b6t-W8 HEAD 0638c566c5845d4b862716392ceecba3e4866325 start 2026-12-31T10:17:51Z
 GATE PILOTACT: PASS
 PILOTACT  PASS   212.1 s
 == line 4 start 10:21:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
+   line 4 exit 0 10:22:08
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+GATE QSPARITY: PASS
+QSPARITY  PASS    40.4 s
+== line 5 start 10:22:08: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONFEAS,STOL,BOATLAB,POD,PHONEFX,LABEND,NACELLE,PANELRULES,BIPLANE
