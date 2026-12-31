@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T06:33:42Z (UTC)
+- updated: 2026-12-31T06:34:18Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-31T06:33:42Z pilot-aircheck-1 ended; holding
+- last progress: 2026-12-31T06:34:18Z pilot-aircheck-1 DONE: exit 0; holding
 
 ## Queue (in order)
-RUNNING: pilot-aircheck-1 (c982e8196e, node probe with SMOKE, ~25 min) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 06:36Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -213,6 +213,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - pilot-castor-2 (* A0 REDS for Pilot): DONE 05:40Z 31 Dec, run.sh exit 0 (CHECK 0, BUILD 0, PROBE 0), 1 min 19 s: 8 take-offs, all lift off 17.6-17.8 s 104 mph, no yield; peak rudder AS IS 35.3/33.5 (LIVE) 26.5/25.1 (-3), CASTOR 25.7/24.7 (LIVE) 19.5/18.6 (-3); breakout none -> claude/ci-results-pilot-castor-2
 - pilot-rollf-1 (* A0 REDS for Pilot): DONE 05:57Z 31 Dec, run.sh exit 0 (CHECK 0, BUILD 0, PROBE 0), 3 min 49 s: the autopilot's roll - throttle cut to 0.25 at 2.2 s (6.8 m/s, heading -17 deg) until 8.5 s, then up again; rudder peaks 41-43 deg at 18/25/33 m/s; lift-off 15.5 s into the roll, worst 4.8 m off, heading 18 deg -> claude/ci-results-pilot-rollf-1
 - pilot-cubcheck-2 (* A0 REDS for Pilot): DONE 06:04Z 31 Dec, run.sh exit 0 (CHECK 0, BUILD 0, PROBE 0), 3 min 20 s: worst of both sides - one OVER the gate's 8: Jodel Direction 100 % NEW heading 8.1 (wind from the right); Cub 50 % NEW 8.0 (not flagged) -> claude/ci-results-pilot-cubcheck-2
+- pilot-aircheck-1 (* A0 REDS for Pilot): DONE 06:34Z 31 Dec, run.sh exit 0 (CHECK 0, BUILD 0, SMOKE 0 [0.05 s cap, all zeros by design], PROBE 0), 14 min 53 s: 36 cases lifted off; LARGEST NEW wheels heading 8.0 (Cub R D50), air heading 8.1 (Jodel R D100); 12 mutants all swung 57-92 deg (4 LOOPED, 1 no lift-off) -> claude/ci-results-pilot-aircheck-1
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
