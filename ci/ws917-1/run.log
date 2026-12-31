@@ -7,3 +7,9 @@ pushed (check): dc1fc9d495
 === CMD 2026-12-31T09:47:08Z: [ -f ci/ws917-1/CHECK_OK ] && ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/ws917-1/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/ws917-1/build.txt; sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed" | tee ../ci/ws917-1/long_copy.txt ); [ -f ci/ws917-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD ws917-1 build
 BUILD exit 0
 3-hour copy: 1 line(s) changed
+pushed (build): 1c23eac125
+=== CMD exit=0 2026-12-31T09:47:14Z
+=== CMD 2026-12-31T09:47:14Z: [ -f ci/ws917-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/ws917_list.sh
+COMMITHYGIENE exit 0, wall 2 s
+COMMITHYGIENE peak tree RSS 23092 kB; peak single process 23092 kB (node)
+GATE COMMITHYGIENE: PASS
