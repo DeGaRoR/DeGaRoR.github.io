@@ -35,16 +35,18 @@ const getJSON = u => new Promise((res, rej) => { http.get(u, r => { let b = ''; 
 const SHEETS = `(() => {
   const CUT = { rungs: 0.40, stand: 0.15, snag: 0.10 };
   const lin = v => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
-  const R = WORLD.renderer, out = {};
+  const RR = () => WORLD.renderer, out = {}, errs = {};   // (31 Dec: read only when a sheet has no read() of its own - line 3's throw on Assist's run sat here)
   for (const a of WORLD.treeAtlases()) { if (!a.rt && !a.read) continue;
-    const N = a.N || a.rt.width, px = new Uint8Array(N * N * 4);
-    if (a.read) a.read(px); else R.readRenderTargetPixels(a.rt, 0, 0, N, N, px);
+    const N = a.N || (a.rt && a.rt.width), px = new Uint8Array(N * N * 4);
+    // (31 Dec: one sheet whose read throws is named and left out - the gate's verdict is the screen's, the sheets are its report)
+    try { if (a.read) a.read(px); else RR().readRenderTargetPixels(a.rt, 0, 0, N, N, px); }
+    catch (e) { errs[(a.key || '?') + '|' + (a.series || '?')] = String(e && (e.message || e.stack) || e).slice(0, 160) || typeof e; out[(a.key || '?') + '|' + (a.series || '?')] = null; continue; }
     let r = 0, g = 0, b = 0, n = 0;
     for (let p = 0; p < px.length; p += 4) if (px[p + 3] >= 255 * (CUT[a.series] || 0.4)) { r += lin(px[p]); g += lin(px[p + 1]); b += lin(px[p + 2]); n++; }
     out[(a.key || '?') + '|' + (a.series || '?')] = n ? [r / n, g / n, b / n, n] : null; }
   const SC = TREE_FILL.stands(), mixKey = SC.get().mixKey, M = TREE_FILL.biomes().mixOf(mixKey);
   const st = SC.stat ? SC.stat() : {};
-  return JSON.stringify({ sheets: out, mixKey, species: Object.keys(M.species || {}), level: st.level, levelSrc: st.levelSrc }); })()`;
+  return JSON.stringify({ sheets: out, errs, mixKey, species: Object.keys(M.species || {}), level: st.level, levelSrc: st.levelSrc }); })()`;
 // one frame of the held view, read back: the canvas pixels (the frame as drawn)
 const GRAB = `(async () => { await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   const R = WORLD.renderer, gl = R.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
@@ -75,7 +77,8 @@ const MODE = m => `(() => { const SC = TREE_FILL.stands(); const fillMat = [];
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && waits.has(m.id)) { waits.get(m.id)(m); waits.delete(m.id); } };
   const cmd = (method, params) => new Promise(r => { const i = ++id; waits.set(i, r); ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
   const ev = async x => { const r = await cmd('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }); const d = r.result;
-    if (!d || d.exceptionDetails) throw new Error('page: ' + JSON.stringify(d && d.exceptionDetails).slice(0, 400)); return d.result.value; };
+    if (!d || d.exceptionDetails) { const X = d && d.exceptionDetails, xs = X && X.exception ? (X.exception.description || X.exception.value || X.exception.className) : null;
+      throw new Error('page: ' + (xs ? String(xs).slice(0, 600) + ' | ' : '') + JSON.stringify(X).slice(0, 400)); } return d.result.value; };
   await cmd('Page.enable'); await cmd('Runtime.enable');
   await cmd('Page.addScriptToEvaluateOnNewDocument', { source: require('../_stock_pin.js').pinScript() });
   await cmd('Page.navigate', { url: URL });
@@ -125,10 +128,11 @@ const MODE = m => `(() => { const SC = TREE_FILL.stands(); const fillMat = [];
   ws.close(); kill();
   fs.writeFileSync(OUT, JSON.stringify(res, null, 1));
   for (const P of res.passes) {
-    const S = P.sheets, card = Object.entries(S.sheets).find(([k]) => k.startsWith('stand:'));
+    const S = P.sheets, card = Object.entries(S.sheets).find(([k, v]) => k.startsWith('stand:') && v);
     const spp = Object.entries(S.sheets).filter(([k, v]) => v && S.species.some(sp => k.startsWith(sp + '|')));
     const y = v => 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
     const sy = spp.length ? spp.reduce((a, [, v]) => a + y(v), 0) / spp.length : NaN;
+    if (S.errs && Object.keys(S.errs).length) console.log(`${P.tag}: sheets that would not read: ${JSON.stringify(S.errs)}`);
     console.log(`${P.tag}: the card's level ${S.level === undefined ? "(none: master)" : S.level + " (" + S.levelSrc + ")"}`);
     console.log(`${P.tag}: card sheet ${card ? card[0] + ' luma ' + y(card[1]).toFixed(4) : 'none'} vs its species' sheets (${spp.length}) mean luma ${sy.toFixed(4)} -> ${card ? (y(card[1]) / sy).toFixed(2) : '-'}x`);
     const R = P.screen.ratio; console.log(`   on screen cards / impostors: r ${R && R.r.toFixed(2)} g ${R && R.g.toFixed(2)} b ${R && R.b.toFixed(2)} luma ${R && R.y.toFixed(2)} (cover imps ${P.screen.imps && P.screen.imps.cover.toFixed(2)}, cards ${P.screen.cards && P.screen.cards.cover.toFixed(2)})`);
