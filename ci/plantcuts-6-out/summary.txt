@@ -23,3 +23,19 @@ COVER     PASS    70.7 s
    timing:   ok   22a the full rung: the user's GRASS-PANEL row (30 Dec 14:54: "Look at that, easier on the graphics card, looks denser IMHO and much farther") - 20 tufts a m2 x2.2 tall, even, from 5 to 160 m, taper 1.1, no far thinning, 64 m blocks (the user's row of 30 Dec, reach and block cut after the flights: +1.6 ms work at the take-off with 310 / 6, +1.5 ms at home with 220; the user: reduce the length until it's not possible anymore), cut grass floored at 0.8 m; the bigger rocks to 800 m  (160 1.1 1 27 100 160 5 20 2.2 4 15,110 0 0.8 4000; 800 200 64 3000 536 1064 1144)
    timing:   ok   22c Gamer's trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs  (retro off mid, current lean mid, gamer full mid80, ultra full far)
 == COVERBLOCKS start 09:46:16: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   COVERBLOCKS exit 0 09:55:41; peak RSS of all node processes 4013 MB, of the biggest one 3974 MB (4070168 /opt/node22/bin/node _coverblocks_check.js); OOM kills during 0
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   564.0 s
+   timing:   ok   2 the memory is steady over 480 m  (120.3..133.6 MB)
+   timing:   ok   2 the memory is steady on the budgets of the game at 40 m/s  (85 MB at first, at most 93)
+   timing:   ok   12 40 m/s: the pool lent meshes back and kept under its cap  (cover 96 reused, 48 held, 0.77 MB; grass 244 reused, 35 held, 10.07 MB; lawn 398 reused, 62 held, 17.01 MB)
+   timing:   ok   12 20 m/s: the pool lent meshes back and kept under its cap  (cover 50 reused, 47 held, 0.71 MB; grass 115 reused, 26 held, 3.37 MB; lawn 187 reused, 77 held, 23.31 MB)
+   timing:   (standing: planting 3.408 ms a picture without, 6.548 ms with (node, the three rings); memory 24.80508041381836 MB without, 25.152992248535156 MB with the corridor)
+   timing:   ok   14c with it the rings waited on pictures with no room (and only with it), and planted no more in all on the take-off than without (the work moved, none added)  (pictures cut 401 (without 0); planting a picture 6.559 -> 6.559 look-ms (cover 3.486 -> 3.486, grass 1.245 -> 1.245, lawn 1.828 -> 1.828))
+   timing:   (real clock, stand..20 m/s, 171 pictures: planting ms a picture without -> with: cover 1.53 -> 1.56 (queued 0 -> 0), grass 1.07 -> 1.00 (queued 0 -> 0), lawn 2.09 -> 2.15 (queued 1 -> 1))
+   timing:   (real clock, 20..28 m/s, 68 pictures: planting ms a picture without -> with: cover 5.01 -> 2.71 (queued 0 -> 0), grass 3.76 -> 2.62 (queued 0 -> 0), lawn 2.74 -> 5.23 (queued 8 -> 5))
+   timing:   (real clock, 28..35 m/s, 61 pictures: planting ms a picture without -> with: cover 8.36 -> 4.40 (queued 0 -> 0), grass 3.00 -> 4.95 (queued 1 -> 0), lawn 2.60 -> 4.50 (queued 101 -> 36))
+   timing:   (real clock, climb, 180 pictures: planting ms a picture without -> with: cover 4.09 -> 4.82 (queued 1 -> 1), grass 1.28 -> 1.35 (queued 1 -> 1), lawn 0.60 -> 0.66 (queued 80 -> 75))
+   timing:   (real clock, nearest gap during the take-off without -> with: cover 244 -> 242 m, grass 172 -> 171 m, lawn 3 -> 4 m)
+== COVERGROW start 09:55:41: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
