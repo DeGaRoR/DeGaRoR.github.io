@@ -1,0 +1,6 @@
+job: b6t-6 (* A0 REDS, Brutus-6 TRIAL fast half, N=6)
+ref: claude/ci/b6t-1 = 0638c566c5845d4b862716392ceecba3e4866325, worktree HEAD 0638c566c5845d4b862716392ceecba3e4866325, parent 05d1a4a4db45c3c3551f7eddd5128e26fe92124b (wanted 05d1a4a4db45c3c3551f7eddd5128e26fe92124b)
+command (from the worktree root /workspace/wt-b6t-6): NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 6 /workspace/worker6/raw-b6t-6
+list ci/b6t/b6t-W6.txt blob 56362e976fb5ad582f22c9bb408f9b876d685b2a; nproc 4, node v22.24.0, RAM 15 GB
+WORKER-6 read all 40 gates of the list by hand first: node only, no wall-clock verdict (clock reads only printed; "headless" = _scene_headless.js; PHONETRIP = _page_node.js; PACE virtual clock) - nothing held
+start 2026-12-31T10:17:24Z
