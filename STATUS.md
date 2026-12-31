@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T10:15:31Z (UTC)
+- updated: 2026-12-31T10:47:41Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: b6t-6 (Brutus-6 TRIAL fast half, 40 gates, 4 gate lines)
-- last progress: 2026-12-31T10:15:31Z b6t-6 starts: run.sh 6 as committed, nothing held
+- running: none: HOLDING
+- last progress: 2026-12-31T10:47:41Z b6t-6 ended; holding
 
 ## Queue (in order)
 RUNNING: b6t-6 (0638c566c5 on b6-trial-1 05d1a4a4db, 6 lines, 40 gates, nothing held) -> then HOLDING. HELD for a decision: ws846u-1n.
