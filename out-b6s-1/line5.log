@@ -1,0 +1,34 @@
+[run_gates] 0/1 jobs done · running LIGHTWING 30 s
+[run_gates] 0/1 jobs done · running LIGHTWING 60 s
+[run_gates] 0/1 jobs done · running LIGHTWING 90 s
+[run_gates] 0/1 jobs done · running LIGHTWING 120 s
+[run_gates] 0/1 jobs done · running LIGHTWING 150 s
+[run_gates] 0/1 jobs done · running LIGHTWING 180 s
+[run_gates] 0/1 jobs done · running LIGHTWING 210 s
+[run_gates] 0/1 jobs done · running LIGHTWING 240 s
+[run_gates] 0/1 jobs done · running LIGHTWING 270 s
+[run_gates] 0/1 jobs done · running LIGHTWING 300 s
+=== LIGHTWING ===
+A. THE ROW AND THE TILE
+  ok   A the Wing structure tile's 9th option (wgCons 8) writes 'dtube'; the row is built for 250 kg, carbon's phys, no floor
+B. LIGHT
+  ok   B the Archaeopteryx's wing 44.99 kg moulded -> 31.17 kg D-tube, its empty 97.13 -> 81.14 kg; its gauge 0.94 under its cap 1.14
+C. CERTIFIED WHERE IT BELONGS
+  ok   C the Archaeopteryx (W0 166 kg) on its D-tube wing holds the ultimate: BROKE AT 6.21 g (moulded: BROKE AT 6.12 g)
+D. IT BREAKS ON HEAVIER AEROPLANES
+  ok   D cub (W0 494 kg) on the D-tube wing (30.25 kg): BROKE AT 4.92 g, at wing0R:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D c172 (W0 779 kg) on the D-tube wing (30.92 kg): BROKE AT 2.73 g, at wing0L:root - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D caravan (W0 1631 kg) on the D-tube wing (44.68 kg): BROKE AT 1.09 g, at wing0R:strut - under the 5.7 g ultimate (not certifiable), cleanly
+  ok   D the heavier the sooner: archaeopteryx 6.21 g, cub 4.92 g, c172 2.73 g, caravan 1.09 g
+E. SOFTER
+  ok   E on the C172 its wing springs average 3500 kN/m against the moulded carbon's 6448 (x0.54)
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+
+──────── summary ────────
+LIGHTWING PASS   323.4 s
+total            323.4 s
+wall             323.4 s  (jobs 2)
+
+BATTERY: PASS
