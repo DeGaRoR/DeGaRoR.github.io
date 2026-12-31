@@ -20,3 +20,9 @@ GATE DMGUPLOAD: PASS
        cub THE ROLL-OUT SHOT: fresh - {"frames":667,"worst":0,"shot":666}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
        cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
 == TAKEOFF start 18:37:23: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAKEOFF
+   TAKEOFF exit 0 18:42:41; peak RSS of all node processes 1052 MB, of the biggest one 901 MB (923260 /opt/node22/bin/node _takeoff_check.js); OOM kills during 0
+GATE TAKEOFF: PASS
+TAKEOFF   PASS   316.4 s
+   timing: crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 17.0 s CPU, 16.4 s wall
+tracked files changed after (the build only): 7
+DONE f2-w7 2026-12-31T18:42:41Z
