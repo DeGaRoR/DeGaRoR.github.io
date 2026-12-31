@@ -8,6 +8,7 @@ BUILD | exit 0
 RWYSRC | exit 0 | 31 s | GATE RWYSRC: PASS;
 LINEUP | exit 1 | 226 s | GATE LINEUP: FAIL (1);
 TAXICLEAR | exit 0 | 1710 s | GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;
+TAKEOFF | exit 0 | 290 s | GATE TAKEOFF: PASS;
 == FAIL rows, word for word
 TAXICLEAR | KNOWN list:12 parks on no tie-down spot: 14.5 / 0.3 / 17.2 over 8 / 2.1 / 7.1 (the DC-3-alike: 29 m span, 17.2 m tail)
 TAXICLEAR |   KNOWN list:57 parks on no tie-down spot: 8 / 3 / 7.5 over 8 / 2.1 / 7.1 (the PC-6: nose 3.0 m, tail 7.5 m)
