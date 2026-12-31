@@ -1,3 +1,20 @@
+DONE f2-pilot (URGENT, the last gate before tonight's go; claude/ready/brutus6-final-2 7024da2017. The f2-w7 worktree had been removed at the end of that job, so a FRESH worktree at 7024da2017, HEAD checked before and after, built from sources as before (rm -rf tools/.joincache, node tools/build.js exit 0, never committed); WORKER-7, nothing else running; node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOT on the 3 h copy, NODE_OPTIONS=--max-old-space-size=13000; 19:12-19:21Z 31 Dec).
+  PILOT: exit 0, start 19:12:25Z, end 19:21:19Z, run_gates wall 533.0 s (3 shards), peak 1145 MB, OOM kills 0.
+  GATE lines:  1 GATE PILOT: PASS;
+  FAIL rows: none (0 in PILOT.log).
+  The wall-clock-timed rows (word for word, from PILOT.log):
+    [STOL part: 44 s wall]
+    the shakedown's stolGain {"gain":0.8477895824646486,"VsPlain0":13.92303536164501}, the first ap.stol read with it 0 ms
+    ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+    [STOL-QUAL part: 94 s wall]
+  sha256 of this build: index.html, dev.html and version.json differ from f2-w7's build of the same commit, sw.js and flight_core.js are the same - version.json carries the build time ('date', build.js line 2004: new Date().toISOString()), which the pages embed. Hashes:
+    134f106d486c6e8896e3ab42a0bc9a8150f3be2557872326a63dc8547322e500  index.html
+    93150ebb120ddfe3322385260073107c5e9f54dc295d47753f8e48251025960d  dev.html
+    cfeab6d3186871a5c1c39de1517517bf21cc004f8d32c1186e86df315b7c6fd6  sw.js
+    da695f9cf70ebf6495b8b7009fef629f832f25a76cc72afc95bec99038692cfc  version.json
+    da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
+
+== the job's own summary (word for word):
 f2-pilot HEAD 7024da201706ccf8cb104858b112b7c5f8ce8020 node v22.24.0 nproc 4 start 2026-12-31T19:12:21Z
 BUILD (sources only, .joincache removed) | exit 0 | 4 s (never committed)
 sha256sum of the built files:
