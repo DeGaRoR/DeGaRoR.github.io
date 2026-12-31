@@ -1,0 +1,5 @@
+POSETOL PASS (direct)
+POSETOL PASS (direct)
+=== CMD exit=0 2026-12-31T16:51:54Z
+=== CMD exit=0 2026-12-31T17:04:32Z
+=== CMD exit=0 2026-12-31T17:15:41Z
