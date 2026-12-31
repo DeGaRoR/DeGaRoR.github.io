@@ -118,3 +118,13 @@ LAWN      PASS    38.5 s
    timing:   ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
    timing:   ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 7.21 ms (the near grass 2.01, the lawn 5.19))
 == ROCKMAP start 05:49:19: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+   ROCKMAP exit 0 05:54:37; peak RSS of all node processes 5866 MB, of the biggest one 5827 MB (5967036 /opt/node22/bin/node _rockmap_check.js); OOM kills during 0
+GATE ROCKMAP: PASS
+ROCKMAP   PASS   316.1 s
+   timing: ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+   timing: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.93 ms (max 27.0), total 1509 ms, instances 66428]
+   timing: ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 8978, rocks 59855, renders 3, sprites 45, last plan 0.01 ms]
+   timing: ok   9c ...for at most the share and the cell it had started: 1.5 ms on any frame, 1.00 on the mean (a cell = 1 ms)  [mean 0.42, most 1.09 ms]
+   timing: ok   9f ...with a share four times too big it costs more than 9c allows  [mean 1.15, most 2.62 ms]
+== PACKINPUTS start 05:54:37: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PACKINPUTS
+2026-12-31T05:54:37Z STOPPED by WORKER-7 on * A0 REDS' order (8ea8bac674 withdrawn by its owner): ROCKMAP, the gate running at the order, finished and is above; PACKINPUTS was killed within a second of its start; PACKINPUTS, HANGARVIEW, UISMOKE, BOOT, FRAMECOST NOT RUN on 8ea8bac674. The whole job reruns on 3de0cae44e in ci/groundstore-1-3de0/.
