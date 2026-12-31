@@ -12,3 +12,4 @@ COVERBLOCKS | exit 1 | GATE COVERBLOCKS: FAIL (1) | peak RSS 4391 MiB summed tre
 COVERBLOCKS FAIL   811.2 s
 COVERGROW | exit 0 | GATE COVERGROW: PASS | peak RSS 1164 MiB summed tree / 1139 MiB largest process | wall 271.2 s | 23:59:41-00:04:12Z
 COVERGROW PASS   270.8 s
+DONE ws889-1 00:04:20Z
