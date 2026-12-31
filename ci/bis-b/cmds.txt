@@ -1,0 +1,6 @@
+# bis-b from flyDiy/ of a fresh detached worktree at master 6758e30af5, alone:
+git merge --no-ff --no-edit 7255f9e739ede48165f72d4171b52d40dc8e13af   # local, never pushed
+rm -rf tools/.joincache; node tools/build.js   # never committed
+python3 diag.py   # A0's 5 print-only replacements, counts shown
+NODE_OPTIONS=--max-old-space-size=13000 node tools/_posetol_check.js
+NODE_OPTIONS=--max-old-space-size=13000 node tools/_dmg_upload_check.js --shard=0/3

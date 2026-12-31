@@ -1,0 +1,19 @@
+$ git log --oneline 6758e30af5..7255f9e739ede48165f72d4171b52d40dc8e13af
+7255f9e739 WS-909 -6: the ground store ON BY DEFAULT (A0 31 Dec: measured and wanted - the 1 m lattice 0.94 -> 0.58 ms a picture at home); ?groundstore=0 = the old asking, the way back. GATE COVERBLOCKS 15e: 'on by default; ?groundstore=0 gives the old asking: no store, no warm' (was: off by default)
+3d72cb4324 WS-909 -5: the warm's counter out of the comment (W.probeMs, W.ms and 'let i = 0' had landed behind the order's // note: COVERBLOCKS threw at 15d, i is not defined); HANGARVIEW 3a's pinned boot line word for word again - the warm is revealPlant's default, the roll-out shot's call passes false (REDS W7, 3de0cae44e)
+3de0cae44e WS-909 -4: the warm asks the stand's runway too (A0 31 Dec after the legs: 676 of 2,644 squares in the 1 s, the misses cost) - the order is the nearer of the stand and the runway's line, its squares along its whole length within 200 m asked past the radius; app.js gives the runway from the stand's aerodrome record (centre, heading, length: any strip). The probe also takes a full answer's cut / kind (the gate's stub has no kill: rows 15d / 15f had no square to ask)
+8ea8bac674 WS-909 -3: the warm's budget is WALL time, 1 s at most (the user via A0: 2 s on the 1060, 1 s on the 3080 - fewer squares by the strip before more seconds); the probe included in it
+8e9411e55a WS-909 -2: the ground store's warm only under the loading screen (the boot's revealPlant and the harness's FLYDIY_REVEAL_PLANT_NOW); the roll-out shot plants alone, the store kept from the boot - A0 31 Dec: never in sight
+dfe025fb45 WS-909 GROUND-STORE piece 1: the grass rings' 1 m lattice beside paving kept for the session (?groundstore=1, OFF by default)
+Merge made by the 'ort' strategy.
+ flyDiy/src/viewer/app.js           | 20 +++++++++---
+ flyDiy/src/viewer/cover_ring.js    | 64 +++++++++++++++++++++++++++++++++++---
+ flyDiy/src/viewer/render_world.js  | 18 +++++++++--
+ flyDiy/tools/_coverblocks_check.js | 37 +++++++++++++++++++++-
+ 4 files changed, 128 insertions(+), 11 deletions(-)
+merge exit 0; HEAD 0da7e2d952895c78b97bff1a90b0fd293db41d75 (local merge commit, never pushed)
+$ git diff --stat 6758e30af5 HEAD -- flyDiy/src
+ flyDiy/src/viewer/app.js          | 20 +++++++++---
+ flyDiy/src/viewer/cover_ring.js   | 64 ++++++++++++++++++++++++++++++++++++---
+ flyDiy/src/viewer/render_world.js | 18 +++++++++--
+ 3 files changed, 92 insertions(+), 10 deletions(-)
