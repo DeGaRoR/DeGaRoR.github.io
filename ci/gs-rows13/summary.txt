@@ -80,3 +80,14 @@ gs-rows13 (WORKER-5) - A/B: BASE e7faf15733 / BR 3d72cb4324, interleaved; the wh
       run 6 BR |   FAIL 13b cover: after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor  (past the reach (9.7 cells): along the old nose 0 before the turn, 0 after; along the new 107; planted ahead 150)
       run 6 BR |   ok   13b grass: after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor  (past the reach (12.9 cells): along the old nose 45 before the turn, 0 after; along the new 212; planted ahead 372)
 10:21:51 DONE gs-rows13 (6 runs)
+
+== WORKER-5 reading (from the rows above; nothing re-run). Every FAIL row of each run is a row-13 or 13b row (the GATE count equals them).
+run | tree | GATE         | 13 rows         | 13b cover (new / ahead) | 13b grass | wall
+1   | BASE | FAIL (1)     | all 10 ok       | FAIL (102 / 142)        | ok        | 977.8 s
+2   | BR   | FAIL (1)     | all 10 ok       | FAIL (118 / 168)        | ok        | 907.5 s
+3   | BASE | FAIL (1)     | all 10 ok       | FAIL (118 / 167)        | ok        | 800.3 s
+4   | BR   | FAIL (4)     | 2 FAIL (cover 'standing, the corridor was planted': 0 planted ahead; grass 'the roll at 20 m/s keeps no more cells waiting': without 186, with 278) | FAIL (97 / 137) | FAIL (new 218 / ahead 276) | 896.0 s
+5   | BASE | FAIL (1)     | all 10 ok       | FAIL (91 / 133)         | ok        | 966.6 s
+6   | BR   | FAIL (1)     | all 10 ok       | FAIL (107 / 150)        | ok        | 915.1 s
+- 13b cover fails in all six, BASE (e7faf15733) 3 of 3 and BR (3d72cb4324) 3 of 3: it is not the change.
+- Row 13 and 13b grass failed once, in run 4 (BR), and in none of the other five; the 3d72 run's control (COVERBLOCKS_CONTROL=nodrop) had also failed one row-13 line ('the roll at 20 m/s ... without 57, with 91').
