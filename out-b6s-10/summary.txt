@@ -37,3 +37,8 @@ UNIFY     FAIL  1054.2 s
 GATE SKISEL: PASS
 SKISEL    PASS   843.8 s
 == line 9 start 14:27:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+   line 9 exit 0 14:38:50
+GATE STRIPWORKER
+GATE STRIPWORKER: PASS
+STRIPWORKER PASS   691.9 s
+== line 10 start 14:38:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
