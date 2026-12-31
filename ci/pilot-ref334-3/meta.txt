@@ -1,0 +1,6 @@
+job: pilot-ref334-3 (* A0 REDS for Pilot)
+ref: claude/pilot-ref334-3-job = e2046f4e383eb6845090d439809fb88eec2a5bb9 (worktree HEAD e2046f4e383eb6845090d439809fb88eec2a5bb9)
+command (from the worktree root /workspace/wt-pilot-ref334-3): bash ci/ref334-3/run.sh /workspace/worker6/out-pilot-ref334-3/ci/pilot-ref334-3/OUT
+nproc 4, node v22.24.0, git 2.43.0
+start 2026-12-31T05:28:23Z; free disk 9.3G, clone shallow: false, size-pack 15.55 GiB
+WORKER-6 watchdog: stops the job if free disk < 2.5 GB (the unshallow fetches +refs/heads/* : every branch)
