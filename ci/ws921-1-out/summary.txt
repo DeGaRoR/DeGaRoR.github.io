@@ -1,1 +1,15 @@
-RUNNING ws921-1 on WORKER-7 since 12:16:35
+ws921-1 HEAD 23a105e10c298858661d957d37be0c2c1f4f1cb9 node v22.24.0 nproc 4 start 2026-12-31T12:16:37Z; master 6758e30af5 ancestor: yes, commits on it: 2
+CHECK src/viewer/render_premises.js | exit 0
+CHECK tools/_patchfar_check.js | exit 0
+BUILD | exit 0 | 4 s (never committed)
+LONG COPY | cmp: differs (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957)
+== A (the branch as it is)
+== PATCHFAR start 12:16:41: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHFAR
+   PATCHFAR exit 0 12:16:43; peak RSS of all node processes 15 MB, of the biggest one 15 MB (15740 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHFAR); OOM kills during 0
+GATE PATCHFAR: PASS
+PATCHFAR  PASS     0.1 s
+== COMMITHYGIENE start 12:16:43: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   COMMITHYGIENE exit 0 12:16:45; peak RSS of all node processes 6 MB, of the biggest one 6 MB (7124 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE); OOM kills during 0
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     0.8 s
+== TERRAINMATCH start 12:16:45: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TERRAINMATCH
