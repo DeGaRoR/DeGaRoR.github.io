@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-31T07:14:18Z
+2026-12-31T07:14:31Z
 RUNNING: plantcuts-3 (A0 REDS, plantcuts-3: A 12 gates, M1-M4) since 07:14Z
-QUEUE PLACES: 1 ws912-2 RUNNING since 07:11Z (A0 REDS, 4556590b21: check, build, COMMITHYGIENE COVER GREENGRASS) / 2 plantcuts-3 (A0 REDS, 8117fb1d9a: A 12 gates, then M1-M4) next / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 plantcuts-3 RUNNING since 07:14Z (A0 REDS, 8117fb1d9a: A 12 gates, then M1-M4) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-ws836-1 DONE 04:22Z (A0 REDS, Perf WS-836, 3fc7a65e50): DONE ALL PASS (COMMITHYGIENE, build, 9 gates incl. new TREEROOM, node --check x3) (43c6beec16)
 ws772-8 DONE 04:48Z (A0 REDS, seaplanes probe, scratch): build 0, probe8 0, modes A B D E F exit 0 (1df6ab6814)
 ceilgrid-8 STOPPED BY REDS 05:27Z (superseded by ceilgrid-9): straight GROUNDCEIL FAIL (1 row: 11e mk_sea Petrel, shore not reached); run_gates copy killed: NO VERDICT (c2e487625e)
 ceilgrid-9 DONE 05:58Z (A0 REDS): build 0; GROUNDCEIL FAIL in both the straight run and run_gates_long (1 row: 11e mk_sea Petrel, 6.02 m from the shore) (a49aec3c75)
@@ -56,3 +55,4 @@ ws889-1 DONE 00:04Z (A0 REDS, cover_ring 02e409d744): check 0, build 0, COVER PA
 surf4-2 DONE 03:24Z (A0 REDS, Engines 1c82e5fffa): 4 checks 0, build 0, 17 PASS / TOW FAIL (1: ALTIPORT; shard 0/3); PREMRASTER and PREMCOOK 1 row PARKED each (aae89f2808)
 plantcuts-1 DONE 04:02Z (A0 REDS, Brutus-6, a72048e5cb): 2 checks 0, build 0, 10 PASS / COVER FAIL (2: 15a, 15d) / MATLIB FAIL (ReferenceError grassField) (f8c802640e)
 plantcuts-2 DONE 07:11Z (A0 REDS, Brutus-6, 093bc4223a): A 12/12 PASS; M1 NOT as meant (COVER PASS, 15d ok: _cover_check.js:790 stubs stripPlantBlocked); M2 as meant (FAIL 15a + 15b, GATE COVER: FAIL (2)) (42984f463a)
+ws912-2 DONE 07:14Z (A0 REDS, 4556590b21): check 0, build 0, COMMITHYGIENE, COVER (15a, 15d ok), GREENGRASS PASS (b80f0f11a6)
