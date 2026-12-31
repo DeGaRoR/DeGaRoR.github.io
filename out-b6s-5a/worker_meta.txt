@@ -1,0 +1,5 @@
+b6s-5a (A0 REDS), WORKER-10, its own container, ALONE (nothing else running)
+HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e (want 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e); parent 0638c566c5845d4b862716392ceecba3e4866325 (want 0638c566c5), grandparent 05d1a4a4db45c3c3551f7eddd5128e26fe92124b (want 05d1a4a4db)
+UTC start 2026-12-31T18:25:39Z; nproc 4; node v22.24.0
+command, from the repo root: START=9 NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6s/run.sh 5 "/workspace/wt/b65/out-b6s-5a" (as committed: ci/b6s/b6s-W5.txt from START=9: DMGSCAR, APSMOOTH, GAUGECULL, the DERIVED loop over list:56 125 11 104 7; per A0 the per-gate block's NO VERDICT rows for lines 3-8 are to be ignored: they ran on W5)
+pushed: summary.txt + the log of every line with a GATE ... FAIL or no GATE PASS/FAIL line (lines 1-2: only if not exit 0), after every line
