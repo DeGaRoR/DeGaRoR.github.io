@@ -17731,7 +17731,7 @@
         handover: !!handover, audioPose: window.AUDIO && AUDIO.space ? AUDIO.space.shotPose : null,   // G1715: the start, the space
         onDone: hh => { raBusy = false; placeIndicators(); done(cage, hh); } });   // (hh: the handle - a skip calls this before play returns)
       placeIndicators();                 // (G1115: the CG marks off for the shot - placeIndicators reads ROLLANIM.busy)
-      revealPlant(6, 30, () => raBusy && inGarage);   // REVEAL-HITCH: the stand's grass, a cell a slice while the shot plays
+      revealPlant(6, 30, () => raBusy && inGarage, false);   // REVEAL-HITCH: the stand's grass, a cell a slice while the shot plays
     } catch (e) { console.warn('rollanim:', e && e.message); raBusy = false; done(cage, null); }
     return h;
   }
@@ -18786,7 +18786,7 @@
   // WS-909: the runway the stand belongs to, as a line (its record's centre, heading and length - any strip, nothing by name; null without)
   function warmSeg() { try { const f = aeroById(inGarage ? rollFromId() : fromId); if (!f || !(f.len > 0) || !Number.isFinite(f.hdg) || !Number.isFinite(f.x) || !Number.isFinite(f.z)) return null;
     const c = Math.cos(f.hdg) * f.len / 2, s = Math.sin(f.hdg) * f.len / 2; return [f.x - c, f.z - s, f.x + c, f.z + s]; } catch (e) { return null; } }
-  function revealPlant(sliceMs, gapMs, alive, warm) {   // (warm: the ground store's warm too - the boot's call alone, behind the loading screen)
+  function revealPlant(sliceMs, gapMs, alive, warm = true) {   // (warm: the ground store's warm too - false for the roll-out shot's call, in sight)
     if (REVEAL_PLANT_OFF || !WF || !WF.coverPlant) return Promise.resolve(null);
     const eyes = revealEyes(); if (!eyes) return Promise.resolve(null);
     const t00 = performance.now(); let built = 0, tasks = 0, GW, gw0 = 0;   // (GW: the ground store's warm, WS-909)
@@ -18810,7 +18810,7 @@
       tick();
     });
   }
-  window.FLYDIY_REVEAL_PLANT_NOW = () => revealPlant(1e9, 0, null, true);   // (the harness's boot: the warm as the boot's)
+  window.FLYDIY_REVEAL_PLANT_NOW = () => revealPlant(1e9);   // (the harness's boot: the warm as the boot's)
   window.FLYDIY_REVEAL_EYES = () => revealEyes();   // (the probe's view of them)   // (tools/perf/reveal_probe.js: the harness's boot takes the synchronous path)
   // G1998e (HWCOV, CLOUD-MRT-WARM): the clouds' march drawn once into its two-target layout under the screen (clouds.js
   // warmDraw: ANGLE links the first output only, and the first live march built the two-output shader on the GPU process -
@@ -19291,7 +19291,7 @@
         .then(() => { if (inGarage && gfLive()) { const t0 = performance.now();
             return (LAB.gfS.warm ? worldViewWarmDraw(craftInWorldNow).then(n => { LAB.gfS.warmDrawn = n; return shadowWarm(); }).then(() => LAB.gfS.bufWarm ? worldBuffersWarm() : null).then(() => { LAB.gfS.cloudLate = Math.round(performance.now()); cloudsWarm(); LAB.gfS.warmMs = Math.round(performance.now() - t0); })
               .catch(e => { LAB.gfS.warmErr = String(e && e.message); }) : Promise.resolve()).then(() => hviewBoot()); }
-          if (inGarage) return Promise.resolve(worldWarmDraw()).then(shadowWarm).then(cloudsWarm).then(() => revealPlant(120, 0, () => inGarage, true)).then(() => hviewBoot());
+          if (inGarage) return Promise.resolve(worldWarmDraw()).then(shadowWarm).then(cloudsWarm).then(() => revealPlant(120, 0, () => inGarage)).then(() => hviewBoot());
           return shadowWarm().then(() => { cloudsWarm(); mirrorWarmAsk(); holdRender = false; return framesRendered(2); }); }));   // (REVEAL-HITCH: the stand's grass; W6: the shadow pass's first draws, every program's first use; G1998e: the clouds' march; G3630: the view out of the door)
     } },
   ];

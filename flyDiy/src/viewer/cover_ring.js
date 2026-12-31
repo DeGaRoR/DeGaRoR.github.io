@@ -2664,7 +2664,7 @@ var COVER_RING = (() => {
         for (let cz = bz0; cz <= bz1; cz++) for (let cx = bx0; cx <= bx1; cx++) { const ax = cx * C, az = cz * C, ds = Math.hypot(ax + C / 2 - x, az + C / 2 - z), dr = dSeg(ax + C / 2, az + C / 2);
           if (ds > rad && dr > SEG_R) continue; const d = Math.min(ds, dr);
           if (hit(ax + C / 2, az + C / 2) || hit(ax, az) || hit(ax + C, az) || hit(ax, az + C) || hit(ax + C, az + C)) list.push([d, ax, az]); }
-        list.sort((a, b) => a[0] - b[0]); W.cells = list.length; W.first = list.slice(0, 8).map(q => [q[1], q[2]]);   // (W.first: the order's head, the gate's read) W.probeMs = +(performance.now() - t0).toFixed(1); W.ms = W.probeMs; let i = 0;
+        list.sort((a, b) => a[0] - b[0]); W.cells = list.length; W.first = list.slice(0, 8).map(q => [q[1], q[2]]); W.probeMs = +(performance.now() - t0).toFixed(1); W.ms = W.probeMs; let i = 0;   // (W.first: the order's head, the gate's read)
         W.step = ms => { const t1 = performance.now();
           while (i < list.length && W.ms + (performance.now() - t1) < cap && performance.now() - t1 < ms) { subGrid(list[i][1], list[i][2], C); i++; W.asked++; }
           W.ms = +(W.ms + performance.now() - t1).toFixed(1); W.done = i >= list.length || W.ms >= cap; W.left = list.length - i; return W.done; };
