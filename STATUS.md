@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T17:03:44Z)
+# WORKER-3 status (2026-12-31T17:14:57Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3140,6 +3140,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     FAIL 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.000028505238059989323,"d":0.001150667667388916,"bound":0.0011221624293289267,"mesh":57,"why":"cockpit","frame":145}]
     FAIL NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [0 mesh-frames over]
   The SAME TO THE LAST DIGIT as b6s-3's --jobs=2 line (by 2.8505238059989323e-5, d 1.150667667388916e-3, bound 1.1221624293289267e-3, mesh 57, frame 145): so not load, it is deterministic on this tree. The cockpit bracket: '(cockpit: 60 frames, largest gap 2.965 mm / 0.264 px past the floors; forced 0 ...; why {"cockpit":60}; negative 0 over, 0.00 px)' - 0.264 px > 0.25. NB a row reads 'PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1', and every bracket says 'negative 0 over, 0.00 px'. Pushed partial to claude/ci-results-posetol-final; run 2 running, ~17:15Z.
+[17:14Z] * A0 REDS: posetol-final DONE 17:14Z, PUSHED: claude/ci-results-posetol-final e429669e03 (summary.txt = per run: exit, GATE line, wall, peak RSS, every row word for word with its brackets; run1.log, run2.log in full). On 5821f9cdfc as committed, NOT rebuilt, alone, --jobs=1, 3 h copy, 13000 MB. RUN 1: exit 1, 681 s, GATE POSETOL: 2 FAIL, peak 9993 MB. RUN 2: exit 1, 657 s, GATE POSETOL: 2 FAIL, peak 9975 MB. Every row of run 2 IDENTICAL to run 1 (diff empty), and both identical to b6s-3's --jobs=2 run: the two FAILs are '1 cockpit ... [by 2.85e-5, d 0.0011507, bound 0.0011222, mesh 57, frame 145]' and 'NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 ... [0 mesh-frames over]'. So POSETOL is a DETERMINISTIC red on brutus6-final-built, not load or flake. NB (subject '0 pass 0 fail' = push.sh's regex). Peak ~10 GB: it needs the 13000 MB heap. Queue EMPTY; W3 free.
 
 ## Running now
 none
