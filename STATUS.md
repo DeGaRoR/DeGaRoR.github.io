@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T05:28:08Z (UTC)
+- updated: 2026-12-31T05:30:03Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-ref334-3 (L-334 referee flight, third try)
-- last progress: 2026-12-31T05:28:08Z pilot-ref334-3 starts: run.sh as committed
+- running: none: HOLDING
+- last progress: 2026-12-31T05:30:03Z pilot-ref334-3 ended; holding
 
 ## Queue (in order)
 RUNNING: pilot-ref334-3 (e2046f4e38, node probe, ~20-30 min) -> then HOLDING. HELD for a decision: ws846u-1n.
