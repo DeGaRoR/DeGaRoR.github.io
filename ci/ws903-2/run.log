@@ -30,3 +30,7 @@ pushed (after IMPSHARE): 83a0da8ff8
 TREE exit 0, wall 8 s
 TREE peak tree RSS 253952 kB; peak single process 214076 kB (node)
 GATE TREE: PASS
+pushed (after TREE): 0f803be090
+TREES exit 0, wall 12 s
+TREES peak tree RSS 983072 kB; peak single process 943204 kB (node)
+GATE TREES: PASS
