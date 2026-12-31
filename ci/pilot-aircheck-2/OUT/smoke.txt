@@ -22,3 +22,35 @@ Jodel from the LEFT D50 LIVE: lift-off NONE | WHEELS heading 0.0 | AIR heading 0
 Jodel from the LEFT D50 NEW: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 11.3 | OLD (heading to the lift 0.0) green | NEW green
 Jodel from the LEFT D100 LIVE: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
 Jodel from the LEFT D100 NEW: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+C172 calm D50 LIVE: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 11.3 | OLD (heading to the lift 0.0) green | NEW green
+C172 calm D50 NEW: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 11.3 | OLD (heading to the lift 0.0) green | NEW green
+C172 calm D100 LIVE: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+C172 calm D100 NEW: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+C172 from the RIGHT D50 LIVE: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 11.3 | OLD (heading to the lift 0.0) green | NEW green
+C172 from the RIGHT D50 NEW: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 11.3 | OLD (heading to the lift 0.0) green | NEW green
+C172 from the RIGHT D100 LIVE: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+C172 from the RIGHT D100 NEW: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+C172 from the LEFT D50 LIVE: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 11.3 | OLD (heading to the lift 0.0) green | NEW green
+C172 from the LEFT D50 NEW: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 11.3 | OLD (heading to the lift 0.0) green | NEW green
+C172 from the LEFT D100 LIVE: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+C172 from the LEFT D100 NEW: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+LARGEST LIVE: wheels heading 0.0 (Cub from the LEFT D100 LIVE) | air heading less crab 0.0 (undefined) | air track 0.0 (undefined)
+LARGEST NEW: wheels heading 0.0 (Cub from the LEFT D100 NEW) | air heading less crab 0.0 (undefined) | air track 0.0 (undefined)
+ROWS WHOSE VERDICT CHANGES OLD -> NEW: none
+AIR-ONLY MUTANTS (NEW, D100, calm: a pedal of 0.4 from the lift-off frame to the lift; must be RED on the air rows with the wheels green):
+  AIR MUTANT Cub calm pedal 0.4: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  AIR MUTANT C172 calm pedal 0.4: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+THE 12 GROUND MUTANTS (NEW, D100, a pedal held nose-left from Vs to the lift):
+  MUTANT Cub calm pedal 0.2: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT Cub calm pedal 0.4: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT Cub from the RIGHT pedal 0.2: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT Cub from the RIGHT pedal 0.4: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT Jodel calm pedal 0.2: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT Jodel calm pedal 0.4: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT Jodel from the RIGHT pedal 0.2: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT Jodel from the RIGHT pedal 0.4: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT C172 calm pedal 0.2: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT C172 calm pedal 0.4: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT C172 from the RIGHT pedal 0.2: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+  MUTANT C172 from the RIGHT pedal 0.4: lift-off NONE | WHEELS heading 0.0 | AIR heading 0.0 crab 0.0 -> heading less crab 0.0, track 0.0, offset 0.0 | limit 8.0 | OLD (heading to the lift 0.0) green | NEW green
+DONE probe

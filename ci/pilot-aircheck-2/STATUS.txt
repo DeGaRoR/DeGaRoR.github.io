@@ -1,1 +1,1 @@
-RUNNING 06:40Z: 0 cards flown; free disk 9 GB; BUILD | exit 0
+RUNNING 06:41Z: 0 cards flown; free disk 9 GB; DONE probe

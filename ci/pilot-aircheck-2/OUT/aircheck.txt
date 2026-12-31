@@ -1,0 +1,1 @@
+Cub calm D50 LIVE: lift-off t 10.9 | WHEELS heading 6.8 | AIR heading -1.5 crab 0.0 -> heading less crab 1.5, track 0.3, offset 2.8 | limit 11.3 | OLD (heading to the lift 6.8) green | NEW green
