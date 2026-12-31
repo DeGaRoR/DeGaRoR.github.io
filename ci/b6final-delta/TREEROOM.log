@@ -1,0 +1,17 @@
+=== TREEROOM ===
+PASS no reading: the flat 4 ms before the pacer's first frame (work 0) or without a picture length
+PASS moving: a light picture (work 20 of 33.3 ms) 4 ms, a heavy one (34) the floor 1 ms, between (29) exactly the room 3.33 ms
+PASS standing: up to paceMaxMs (10) in a light picture, the room (2.33 ms) in a heavy one - never past it
+PASS never more for a slower picture: over work 1-80 ms the grant rose 0 times; moving outside [1, 4] 0 times
+PASS the wiring: fillUpdate asks fillRoomGrant only in 'room' mode with the pacer's workAvg / frameMs, the fill's own average kept; ?treepace=room read; the default as set: 'room' (the user's call)
+PASS the controls: a grant that ignores the room (always 4: heavy false, mid false) and TREE-PACE's sign (rose 384 times) are both caught
+PASS under the loading screen (worldAtRest's slice, FLYDIY_SLICE.until) the fill asks no room and keeps no room reading - the flat budget there, the room once the picture shows (WS-886)
+GATE TREEROOM: PASS
+
+──────── summary ────────
+TREEROOM  PASS     0.0 s
+total              0.0 s
+
+BATTERY: PASS
+TREEROOM exit 0, wall 2 s
+TREEROOM peak tree RSS 20960 kB; peak single process 20960 kB (node)

@@ -59,3 +59,7 @@ pushed (after GREENGRASS): f000c24201
 WORLDRENDER exit 0, wall 14 s
 WORLDRENDER peak tree RSS 467736 kB; peak single process 428000 kB (node)
 GATE WORLDRENDER: PASS
+pushed (after WORLDRENDER): 2c005962ef
+TREEROOM exit 0, wall 2 s
+TREEROOM peak tree RSS 20960 kB; peak single process 20960 kB (node)
+GATE TREEROOM: PASS
