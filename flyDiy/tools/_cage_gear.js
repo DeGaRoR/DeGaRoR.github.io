@@ -168,7 +168,7 @@ const station = (i, name) => [name, [
   // absent = computed from the wheelbase and the span (steerAutoDeg, the row shows it); untick to set it by hand
   // (spec.gear.steerDeg, _cage_join). REGISTERED ONLY under ?steer=new (REDS 27 Dec: live's row lists stay byte for byte - the
   // panel, GATE PARTS, GARAGEIDS), read off the URL at load (the page's app.js sets FLYDIY_STEER later); live flies today's constant.
-  // A steering third wheel only (a tricycle's nose, a steerable or lockable tail; not fixed, not a skid)
+  // A steering third wheel only (a tricycle's nose, a steerable or lockable tail; not fixed, not a skid, not a free castor)
   ...(i === 2 && ((typeof window !== 'undefined' && window.FLYDIY_STEER === 'new') || (typeof location !== 'undefined' && /[?&]steer=new(&|$)/.test(location.search || ''))) ? [['s2SteerDeg', 'steering angle at full pedal (deg)', 2, 45, 0.5,
                   { when: P => typeof window !== 'undefined' && window.FLYDIY_STEER === 'new' && +P.s2On && Math.round(+P.s2Steer || 1) <= 2,
                     follow: () => (typeof window !== 'undefined' && typeof window.FLYDIY_STEER_AUTO === 'function' ? window.FLYDIY_STEER_AUTO() : null),
@@ -217,7 +217,7 @@ const station = (i, name) => [name, [
   ...(i === 1 ? [['s1Stiff', 'suspension stiffness ×', 0.35, 3.0, 0.01, sOn(1)]] : []),
   // (G3575, the user 26 Oct: "remove fixed" - on the THIRD wheel: it flew as 'linked' anyway; the mains keep their 'fixed',
   // their own and only value. A saved third wheel at 0 still flies linked, as it always did)
-  // G3800: the third wheel's own four kinds (GP.TW_STEERS; 0 an old save's, shown and flown as 1)
+  // G3800: the third wheel's own five kinds (GP.TW_STEERS; 0 an old save's, shown and flown as 1)
   ['s' + i + 'Steer', i === 2 ? 'tail contact' : 'steering', i === 2 ? 1 : 0, i === 2 ? 5 : 2, 1, i === 2 ? GP.TW_STEERS : GP.STEERS,
    i === 2 ? Object.assign(sOn(i), { optOrder: () => [1, 2, 3, 4, 5] }) : sOn(i)],
   // G133: the castor exclusion is GONE — legTailwheel draws its own shell

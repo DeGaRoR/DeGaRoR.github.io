@@ -2294,7 +2294,7 @@ const DESIGN_ROWS = [
       { value: 2, label: 'Castor', icon: iconSteer(2),
         note: 'free to swivel, trailing its pivot', writes: { cage: { s1Steer: 2 } } },
     ] },
-  // G3800 (TAILWHEELS): THE TAIL CONTACT, the four kinds that fly (30_solver twLine; the gear page's TW_STEERS). An old
+  // G3800 (TAILWHEELS): THE TAIL CONTACT, the five kinds that fly (30_solver twLine; the gear page's TW_STEERS). An old
   // save's 0 reads as the steerable wheel it always flew
   { key: 'thirdSteerT',
     label: 'Tail contact', kind: 'discriminator',
@@ -2310,8 +2310,9 @@ const DESIGN_ROWS = [
       { value: 3, label: 'Fixed', icon: iconSteer(0), note: 'always straight', writes: { cage: { s2Steer: 3 } } },
       { value: 4, label: 'Skid', icon: iconSteer(4),
         note: 'a sprung skid on a steel shoe: it drags, and that is the brake', writes: { cage: { s2Steer: 4 } } },
-      { value: 5, label: 'Castor', icon: iconSteer(2),   // (WS-915)
-        note: 'free to swivel, no link to the pedals and no lock (brake and power steer it)', writes: { cage: { s2Steer: 5 } } },
+      { value: 5, label: 'Free castor', icon: iconSteer(2),   // (WS-915)
+        note: 'swivels freely all the time: never locks, no link to the pedals - steer it with the brakes and power, and the rudder once there is airflow',
+        writes: { cage: { s2Steer: 5 } } },
     ] },
   // THE BRAKES (GEN_BRAKES, the user 9 Nov: "if you want better brakes, then it's gonna add weight to your plane"): the
   // brakes' hold row's twin - and the drawn brake follows (drums drawn as drums, discs as discs)
