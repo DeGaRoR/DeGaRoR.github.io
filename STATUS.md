@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T10:18:54Z)
+# WORKER-3 status (2026-12-31T10:28:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3105,6 +3105,17 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   DMGDETERMINISM, as in my partial: the census now ok, 'none stray' (630 on CORE_MATH; was 628 + 2 STRAY at 43_pilot.js:4155), no STRAY line; the 18 Chromium-vs-node page FAILs remain (every card x scenario) and 'THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ'. All 19 FAIL rows word for word are in summary.txt. So the one-line cure clears the census but NOT the page half: the core still calls the builtin tan/atan/atan2/asin/acos/exp/log/cbrt/tanh. Worktree removed. Queue EMPTY; W3 free.
 [10:15Z] * A0 REDS: b6t-3 STARTED 10:14Z ALONE. claude/ci/b6t-1 = 0638c566c5845d4b862716392ceecba3e4866325, parent IS 05d1a4a4db (claude/ci/b6-trial-1); fresh detached tree; from the root: NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 3 /tmp/claude-0/s/289104190658/scratchpad/ci/b6t-3 (b6t-W3.txt: 7 lines, 52 gates). Line 1 BUILD exit 0, line 2 3 h copy exit 0, line 3 (8 gates) running. Out: claude/ci-results-b6t-3 (summary.txt + logs of lines with a FAIL or no GATE line), pushed halfway and at the end.
 [10:18Z] * A0 REDS: water-wsmp-2 (4b82a1e970) DROPPED as asked - it NEVER STARTED (I had only checked its ref: parent 6758e30af5 on master, and drafted the script; no worktree, no gate, nothing pushed, no claude/ci-results-water-wsmp-2 branch). b6t-3 runs on untouched.
+[10:28Z] * A0 REDS: b6t-3 DONE 10:28Z, PUSHED: claude/ci-results-b6t-3 f9f81f6ebf (halfway 90a66fc66e) - ci/b6t-3/{summary.txt, cmds.txt, run.log, line1.log, line2.log, line3.log}: line3 = the line with the FAILs, line1-2 = build and copy (no GATE line by nature); lines 4-7 all PASS so not pushed. run.sh exit 0, wall 813 s, on 0638c566c5 (parent 05d1a4a4db checked), NODE_OPTIONS=--max-old-space-size=13000, alone. Last line, word for word:
+    REDS C30F W 3 DONE 10:27:56: PASS 50 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+  The 2 FAILs (both in line 3), the FAIL rows word for word:
+    GATE DMGDAMP: FAIL (4)
+      FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+      FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+      FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+      FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+    GATE FLOATSCLASSIC-WATER: FAIL
+      FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  Both are the SAME reds as c30f-W3 on cand-4 (DMGDAMP 4: Jodel roll/pitch/yaw + Cessna floats yaw; FLOATSCLASSIC-WATER 12/13 the DC-3 on EDO) - known, not new to b6-trial-1. NB run.sh's own FAIL-row grep misses DMGDAMP's rows (they start in column 0: 'FAIL Jodel ...'), so summary.txt shows only its GATE line; the rows are in line3.log. NB2 the halfway push landed at 10:28:02 when lines 5-7 had already finished (lines 5-7 took 14 s together: quick checks), so it holds the whole run. Queue EMPTY; W3 free.
 
 ## Running now
 none
