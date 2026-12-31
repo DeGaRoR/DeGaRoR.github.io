@@ -1,1 +1,2 @@
-RUNNING b6t-A (* A0 REDS) on WORKER-4 since 10:18Z, alone; run.sh's summary and line logs land in ci/b6t-A/out-b6t-A/
+RUNNING b6t-A on WORKER-4, 10:18Z; run.sh's summary so far: ci/b6t-A/out-b6t-A/summary.txt; its last line:
+== line 4 start 10:18:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
