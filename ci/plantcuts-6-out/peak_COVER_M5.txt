@@ -1,1 +1,1 @@
-15932 15932 15932 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
+1413508 1373872 1373872 /opt/node22/bin/node _cover_check.js
