@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-31T08:12:50Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-31T09:23:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: idle - queue empty
-- last progress: 08:12Z plantcuts-4 PUSHED (claude/ci-results-plantcuts-4 f0d33548f): A = COVER FAIL (1) row 15e - 'fern 24940 -> 7651 (x0.31, 74.2 % where today's stood)': plantcuts-4's new sub > 0.98 clause fails, the rest hold; COMMITHYGIENE, COVERBLOCKS, COVERGROW, GREENGRASS PASS. M5 (2 replacements): FAIL 15e (fern x1.00), GATE COVER: FAIL (1). M6 (2): FAIL 15e (fern x0.06, 8.6 %), GATE COVER: FAIL (1). 0 OOM kills.
-- queue: (empty)
+- running job: plantcuts-5 HERE (alone)
+- last progress: 09:23Z plantcuts-5 started (ancestor e7faf15733 yes; mutant counts 1/2/2/1 match)
+- queue: plantcuts-5 (89f02bce0c on plantcuts-4 07d1b78259; e7faf15733 ancestor: yes; M1/M5/M6/M7 counts 1/2/2/1 as given): RUNNING HERE since 09:21Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
