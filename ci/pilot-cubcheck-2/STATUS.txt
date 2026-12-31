@@ -1,1 +1,1 @@
-RUNNING 06:01Z: 0 cards flown; free disk 9 GB; BUILD | exit 0
+DONE: run.sh exit 0, DONE cubcheck-2
