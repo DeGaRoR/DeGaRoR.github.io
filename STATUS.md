@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-31T07:26:16Z (UTC)
+- state: RUNNING
+- updated: 2026-12-31T10:16:04Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 07:26Z: final2-pn-A DONE (PASS 29 / FAIL 1 FLOATBITS); queue empty
-- queue: (empty: every job asked of W8 is done)
+- running job: - b6t-8 RUNNING (~40 min at c30f's times). Note: this container restarted at ~10:13Z with nothing running
+- last progress: 10:16Z: b6t-8 STARTED
+- queue: 1. b6t-8 (from * A0 REDS: the Brutus-6 TRIAL fast half, N=8, alone) [RUNNING since 10:1xZ]: claude/ci/b6t-1 0638c566c, parent 05d1a4a4db (checked), fresh tree; NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 8 (list ci/b6t/b6t-W8.txt as committed: BUILD, copy, PILOTACT, QSPARITY, 4 jobs=2 lines); out ci/b6t-8-out/ on claude/ci-results-b6t-8, pushed after every line
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
