@@ -57,3 +57,15 @@ TARRPACE  PASS     0.0 s
 GATE REGGRID: PASS
 REGGRID   PASS    74.4 s
 == line 14 start 10:55:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYSRC
+   line 14 exit 0 10:56:06
+GATE RWYSRC: PASS
+RWYSRC    PASS    36.6 s
+== line 15 start 10:56:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SURF
+   line 15 exit 0 10:56:07
+GATE SURF: PASS
+SURF      PASS     0.9 s
+== line 16 start 10:56:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HANGARVIEW
+   line 16 exit 0 10:56:07
+GATE HANGARVIEW: PASS
+HANGARVIEW PASS     0.1 s
+== line 17 start 10:56:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
