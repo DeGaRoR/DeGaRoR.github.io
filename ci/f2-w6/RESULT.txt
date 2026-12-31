@@ -1,3 +1,5 @@
 == LINEUP | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LINEUP | exit 1 | wall 300 s (18:32:09-18:37:09)
 GATE LINEUP: FAIL (1)
+FAIL row (word for word; the row starts at column 0, so the first filter missed it):
+FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>@lbl0a>@lbl0b>@lbl0c>@lbd0>@lbhold0 | calm 0.0 m/s, taxi 404 m
 == PILOT: HELD, not run (HELD.txt)
