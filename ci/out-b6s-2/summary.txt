@@ -28,3 +28,7 @@ CABINFAR  PASS   958.6 s
    line 8 exit 143 13:36:04
 == line 9 start 13:36:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDRIVE
 == line 8 start 13:36:48: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+   line 8 exit 0 13:51:43
+GATE SKIP-AMPHIB: PASS
+SKIP-AMPHIB PASS   894.8 s
+== line 9 start 13:51:43: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDRIVE
