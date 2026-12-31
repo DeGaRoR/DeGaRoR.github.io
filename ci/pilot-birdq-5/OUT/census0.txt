@@ -24,3 +24,4 @@ no     cessna172_stol_kit.json | completed | quality pass air 232.8 s | pitch 1.
 no     cessna172r_stol_kit.json | completed | quality pass air 336.0 s | pitch 2.1 pass, bank 3.1 pass, speed 1.19 pass, att 26 / 12 / -2 pass, vs 0.23 pass | roll: rudder max 0.22, heading max 3.6 deg | - | wall 86 s
 no     cessnaMetal_pod_2026-10-22.json | completed | quality pass air 262.0 s | pitch 1.7 pass, bank 6.2 pass, speed 1.35 pass, att 24 / 16 / -5 pass, vs 0.28 pass | roll: rudder max 0.21, heading max 3.5 deg | - | wall 63 s
 no     cool_heads_out_cub.json | completed | quality pass air 353.7 s | pitch 3.1 pass, bank 4.5 pass, speed 1.3 pass, att 24 / 7 / -10 pass, vs 0.23 pass | roll: rudder max 0.34, heading max 1.5 deg | - | wall 41 s
+no     dc3_2026-10.json | completed | quality pass air 212.6 s | pitch 1.9 pass, bank 9 pass, speed 1.23 pass, att 25 / 16 / -5 pass, vs 0.48 pass | roll: rudder max 0.11, heading max 1.2 deg | - | wall 76 s
