@@ -1,0 +1,14 @@
+NOTES (WORKER-6, read by hand) on aircheck-2:
+- CHECK 0, BUILD 0, SMOKE 0, PROBE 0, run.sh exit 0. 06:39:39-06:55:01Z (15 min 22 s).
+- SMOKE: 50 'lift-off NONE' lines, all zeros - by design (aircheck.js:37 CAP_S = SMOKE ? 0.05 : 60).
+- 36 take-offs, all lifted off (same lift-off times and wheel headings as aircheck-1).
+- NEW RED (air) rows: Cub LEFT D100 LIVE (8.4 vs 8.0), Jodel RIGHT D100 LIVE (8.0 vs 8.0), Jodel RIGHT D100 NEW (8.5;
+  the only one OLD also calls RED, 8.1), Jodel LEFT D100 LIVE (8.9). The OLD -> NEW change list names the three LIVE ones.
+- Read by hand: in the three that only NEW reds, the measured AIR heading is small (0.4, 0.5, -1.5 deg) and the crab the
+  wind demands is 7.5-8.8 deg, so 'heading less crab' is mostly the crab that was NOT flown (the track is 0.5-2.9 deg).
+  Same pattern in Jodel RIGHT D50 NEW (air heading +2.7 vs crab -7.5 -> 10.2, the LARGEST NEW air figure, green under 11.3).
+  Whether a straight-flying aeroplane in a crosswind should read as a heading error is for the measure's author.
+- One arithmetic edge: GROUND MUTANT Jodel RIGHT pedal 0.4 prints crab -90.0 -> heading less crab 180.4 (asin saturated:
+  airspeed at or under the crosswind after the loop). Its verdict is RED (loop) either way.
+- AIR-ONLY MUTANTS: both RED on the air rows with the wheels green, as the job wants (Cub 23.8, C172 25.0 vs 8.0).
+- All 12 GROUND MUTANTS RED (4 loop, 8 wheels), OLD and NEW.
