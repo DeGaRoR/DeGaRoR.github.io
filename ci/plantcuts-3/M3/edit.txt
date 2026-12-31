@@ -1,0 +1,2 @@
+occurrences of 'const bedsK = c => c.kind': 1
+replaced: 1

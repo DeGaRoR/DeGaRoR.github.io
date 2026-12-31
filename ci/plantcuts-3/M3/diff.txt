@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index 537dc82470..2b72699dc8 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -611,7 +611,7 @@ var COVER_RING = (() => {
+     const dialK = k => (S[k] === undefined ? 1 : Math.max(0, +S[k]));
+     // (COVER-SLIDERS, the user 9 Dec: "sliders per type") the bushes dial: the shaped bushes' cards (not the floating lily) and a cover
+     // mesh that is neither grass nor flower (the ferns, the reeds); the shrubs and the forest edge's shrubs below
+-    const bedsK = c => c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernBeds') : /^flower_/.test(c.name) ? dialK('flowerBeds') : 1;   // WS-908: the beds kept
++    const bedsK = c => 1 || c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernBeds') : /^flower_/.test(c.name) ? dialK('flowerBeds') : 1;   // WS-908: the beds kept
+     const coverK = c => c.kind !== 'cover' ? 1 : shapedOf(c) ? (c.place.shape === 'float' ? 1 : dialK('bushes')) : /^flower_/.test(c.name) ? dialK('flowers') : /^grass/.test(c.name) ? dialK('grass') : dialK('bushes');
+     // THE ROCK SKIN (MOUNTAIN-VEG 17 Nov; the user: "keep your models, which are good and different ... and texture them using the
+     // method of the rocks there"): a rock's material (not the debris) takes the ROCK RING's boulder look - rock_ring.js skin(sh): the

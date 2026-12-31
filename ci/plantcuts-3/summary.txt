@@ -63,3 +63,17 @@ M2 COVER | exit 1 | GATE COVER: FAIL (2) | peak RSS 1379 MiB summed tree / 1351 
   M2 COVER row 15d:   ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
   M2 COVER row 15e:   ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 6078 (x0.24), its neighbours within 1 m x1.07; fireweed 94 -> 23 (x0.24))
   M2 COVER     FAIL    73.6 s
+  M2 as meant (FAIL 15a and GATE COVER: FAIL): yes / yes
+M3 EDIT src/viewer/cover_ring.js | occurrences of 'const bedsK = c => c.kind': 1 replaced: 1 |  1 file changed, 1 insertion(+), 1 deletion(-)
+M3 CHECK src/viewer/cover_ring.js after the edit | exit 0
+M3 BUILD | exit 0 (log M3/build.log; never committed)
+M3 3 h COPY | 10800_000 appears 1 time(s) | cmp exit 1 (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957) - changed: yes
+M3 COVER | exit 1 | GATE COVER: FAIL (1) | peak RSS 1405 MiB summed tree / 1377 MiB largest process | wall 81.6 s | 07:43:37-07:44:58Z
+  M3 COVER FAIL row:   FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 24861 (x1.00), its neighbours within 1 m x1.00; fireweed 94 -> 23 (x0.24))
+  M3 COVER count row:   ok   8o GRASS-TRIO: the mown ground keeps today's count of today's tufts, as tall (never a tenth of a tenth)  (mown 1020 -> 1024, width x1.000, height x1.001)
+  M3 COVER count row:   ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  M3 COVER count row:   ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock 0.9 as bright as undarkened  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  M3 COVER row 15a:   ok   15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  M3 COVER row 15d:   ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+  M3 COVER row 15e:   FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 24861 (x1.00), its neighbours within 1 m x1.00; fireweed 94 -> 23 (x0.24))
+  M3 COVER     FAIL    81.2 s
