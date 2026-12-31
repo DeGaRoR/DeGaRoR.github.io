@@ -1,0 +1,1 @@
+1355972 1277116 1277116 /opt/node22/bin/node --max-old-space-size=6000 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_simworker_edges_check.js
