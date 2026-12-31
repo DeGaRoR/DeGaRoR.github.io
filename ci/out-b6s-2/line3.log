@@ -1,0 +1,46 @@
+=== CABINFIRST ===
+GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the world
+ok   M1 the sort: from the seat the plain aeroplane parts first, the alpha-tested and ordered ones in place, the world untouched; outside and switched off SOLID-FIRST's order | seat [cab:7 cab:10 cab:8 cab:9 tree:2 tree:1 house:3 cover:4 alpha:11 a2c:12 nodw:15 own:13 ground:5 road:6 own:14] | outside [tree:2 tree:1 house:3 cover:4 cab:7 cab:10 cab:8 alpha:11 a2c:12 cab:9 nodw:15 own:13 ground:5 road:6 own:14]
+ok   M1 ?cabinfirst=0 reads the switch off | cabinFirst false
+ok   M2 the broken copy "no -2" fails M1 | caught
+ok   M2 the broken copy "an order of its own moves" fails M1 | caught
+ok   M2 the broken copy "a part that writes no depth moves" fails M1 | caught
+ok   M2 the broken copy "the alpha-tested parts move" fails M1 | caught
+ok   M2 the broken copy "the prep kept across a cabin change" fails M1 | caught
+ok   S app.js sets the cabin right before the main picture (the seat, not the shed or the garage) and takes it off right after
+ok   S the switch: ?cabinfirst=0, FLYDIY_SOLIDFIRST.setCabinFirst
+ok   P cessna172r_2026-11-08 the seat: every plain aeroplane part first, no world item before the last of them, the disc and the alpha-tested parts in place, nothing else re-keyed, the cabin off between pictures | 171 parts first of 819 opaque, 0 world before the last (first by an order of their own below -2: Mesh -1000); 2 aeroplane items kept their place (0 disc, 2 alpha-tested); re-keyed otherwise 0
+ok   P cessna172r_2026-11-08 the chase view: no item moved | 0 moved of 817
+     cessna172r_2026-11-08: SOLID-FIRST drew 447 world items before the cabin's last part from the seat (Mesh 205, treeRungs 60, roads 39, cover 26, kit 21, houses 15, town 13, animal 11) - each shaded where the cabin then covered it
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P cub_2026-09-20_corrected the seat: every plain aeroplane part first, no world item before the last of them, the disc and the alpha-tested parts in place, nothing else re-keyed, the cabin off between pictures | 167 parts first of 810 opaque, 0 world before the last (first by an order of their own below -2: Mesh -1000); 0 aeroplane items kept their place (0 disc, 0 alpha-tested); re-keyed otherwise 0
+ok   P cub_2026-09-20_corrected the chase view: no item moved | 0 moved of 795
+     cub_2026-09-20_corrected: SOLID-FIRST drew 445 world items before the cabin's last part from the seat (Mesh 206, treeRungs 60, roads 39, cover 26, kit 22, houses 14, town 13, animal 11) - each shaded where the cabin then covered it
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P twin_otter_v2_2026-12-24 the seat: every plain aeroplane part first, no world item before the last of them, the disc and the alpha-tested parts in place, nothing else re-keyed, the cabin off between pictures | 134 parts first of 775 opaque, 0 world before the last (first by an order of their own below -2: Mesh -1000); 3 aeroplane items kept their place (0 disc, 3 alpha-tested); re-keyed otherwise 0
+ok   P twin_otter_v2_2026-12-24 the chase view: no item moved | 0 moved of 803
+     twin_otter_v2_2026-12-24: SOLID-FIRST drew 438 world items before the cabin's last part from the seat (Mesh 200, treeRungs 60, roads 39, cover 26, kit 22, town 13, houses 13, animal 11) - each shaded where the cabin then covered it
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P camel_2026-10 the seat: every plain aeroplane part first, no world item before the last of them, the disc and the alpha-tested parts in place, nothing else re-keyed, the cabin off between pictures | 149 parts first of 787 opaque, 0 world before the last (first by an order of their own below -2: Mesh -1000); 0 aeroplane items kept their place (0 disc, 0 alpha-tested); re-keyed otherwise 0
+ok   P camel_2026-10 the chase view: no item moved | 0 moved of 784
+     camel_2026-10: SOLID-FIRST drew 441 world items before the cabin's last part from the seat (Mesh 202, treeRungs 60, roads 39, cover 26, kit 22, houses 14, town 13, animal 11) - each shaded where the cabin then covered it
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P pa18_floats_2026-10-23 the seat: every plain aeroplane part first, no world item before the last of them, the disc and the alpha-tested parts in place, nothing else re-keyed, the cabin off between pictures | 163 parts first of 481 opaque, 0 world before the last (first by an order of their own below -2: Mesh -1000); 0 aeroplane items kept their place (0 disc, 0 alpha-tested); re-keyed otherwise 0
+ok   P pa18_floats_2026-10-23 the chase view: no item moved | 0 moved of 432
+     pa18_floats_2026-10-23: SOLID-FIRST drew 180 world items before the cabin's last part from the seat (Mesh 83, animal 23, roads 16, town 13, animalFar 10, kit 9, poles 6, tram 6) - each shaded where the cabin then covered it
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P ls4_2026-11 the seat: every plain aeroplane part first, no world item before the last of them, the disc and the alpha-tested parts in place, nothing else re-keyed, the cabin off between pictures | 149 parts first of 627 opaque, 0 world before the last (first by an order of their own below -2: Mesh -1000); 0 aeroplane items kept their place (0 disc, 0 alpha-tested); re-keyed otherwise 0
+ok   P ls4_2026-11 the chase view: no item moved | 0 moved of 558
+     ls4_2026-11: SOLID-FIRST drew 325 world items before the cabin's last part from the seat (Mesh 122, treeRungs 84, cover 26, shell 18, rocks 14, propInst 13, poles 12, animal 12) - each shaded where the cabin then covered it
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   P dc3_2026-10 the seat: every plain aeroplane part first, no world item before the last of them, the disc and the alpha-tested parts in place, nothing else re-keyed, the cabin off between pictures | 137 parts first of 799 opaque, 0 world before the last (first by an order of their own below -2: Mesh -1000); 2 aeroplane items kept their place (0 disc, 2 alpha-tested); re-keyed otherwise 0
+ok   P dc3_2026-10 the chase view: no item moved | 0 moved of 896
+     dc3_2026-10: SOLID-FIRST drew 482 world items before the cabin's last part from the seat (Mesh 200, treeRungs 72, roads 40, cover 26, propInst 22, kit 18, houses 17, life 14) - each shaded where the cabin then covered it
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CABINFIRST: PASS
+
+──────── summary ────────
+CABINFIRST PASS  1392.9 s
+total           1392.9 s
+
+BATTERY: PASS
