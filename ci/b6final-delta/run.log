@@ -89,3 +89,7 @@ pushed (after CLOUD): 52cae6f89e
 RWYLIGHTS exit 0, wall 10 s
 RWYLIGHTS peak tree RSS 713268 kB; peak single process 673180 kB (node)
 GATE RWYLIGHTS: PASS
+pushed (after RWYLIGHTS): 8e3e7ef3f9
+TREEWALK exit 0, wall 457 s
+TREEWALK peak tree RSS 5971876 kB; peak single process 5931772 kB (node)
+GATE TREEWALK: PASS
