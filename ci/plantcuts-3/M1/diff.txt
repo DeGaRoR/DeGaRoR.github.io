@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/core/20_world.js b/flyDiy/src/core/20_world.js
+index 56928fec22..caaef7b171 100644
+--- a/flyDiy/src/core/20_world.js
++++ b/flyDiy/src/core/20_world.js
+@@ -922,7 +922,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
+ 
+   // ANY plant, flowers too (the user 19 Dec: "check all vegetation the ground strip ignores ... it should go through everything"): nothing
+   // within a strip's own outline, the plant's own reach included (m)
+-  function stripPlantBlocked(x, z, reach) {
++  function stripPlantBlocked(x, z, reach) { return false;
+     const r = reach || 0;
+     for (const e of bushRects()) { const dx = x - e.x, dz = z - e.z; if (Math.abs(dx * e.cx + dz * e.sz) < e.rl + r && Math.abs(-dx * e.sz + dz * e.cx) < e.rw - 1 + r) return true; }
+     return false;

@@ -35,3 +35,15 @@ A MATLIB | exit 0 | GATE MATLIB: PASS | peak RSS 2994 MiB summed tree / 2965 MiB
   A MATLIB    PASS    49.7 s
 A WORLDRAIL | exit 0 | GATE WORLDRAIL: PASS | peak RSS 5 MiB summed tree / 50 MiB largest process | wall 0.5 s | 07:39:52-07:39:53Z
   A WORLDRAIL PASS     0.1 s
+M1 EDIT src/core/20_world.js | occurrences of 'function stripPlantBlocked(x, z, reach) {': 1 replaced: 1 |  1 file changed, 1 insertion(+), 1 deletion(-)
+M1 CHECK src/core/20_world.js after the edit | exit 0
+M1 BUILD | exit 0 (log M1/build.log; never committed)
+M1 3 h COPY | 10800_000 appears 1 time(s) | cmp exit 1 (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957) - changed: yes
+M1 COVER | exit 0 | GATE COVER: PASS | peak RSS 1376 MiB summed tree / 1348 MiB largest process | wall 76.6 s | 07:40:16-07:41:33Z
+  M1 COVER count row:   ok   8o GRASS-TRIO: the mown ground keeps today's count of today's tufts, as tall (never a tenth of a tenth)  (mown 1020 -> 1024, width x1.000, height x1.001)
+  M1 COVER count row:   ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  M1 COVER count row:   ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock 0.9 as bright as undarkened  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  M1 COVER row 15a:   ok   15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  M1 COVER row 15d:   ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+  M1 COVER row 15e:   ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 6078 (x0.24), its neighbours within 1 m x1.07; fireweed 94 -> 23 (x0.24))
+  M1 COVER     PASS    76.3 s

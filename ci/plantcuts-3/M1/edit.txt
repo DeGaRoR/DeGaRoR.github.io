@@ -1,0 +1,2 @@
+occurrences of 'function stripPlantBlocked(x, z, reach) {': 1
+replaced: 1
