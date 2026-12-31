@@ -34,3 +34,7 @@ PREMCOOK | exit 0 | GATE PREMCOOK: PASS | peak RSS 6521 MiB summed tree / 6486 M
 PREMCOOK  PASS   872.0 s  [1 row PARKED]
 STAGES | exit 0 | GATE STAGES: PASS | peak RSS 2773 MiB summed tree / 2735 MiB largest process | wall 251.5 s | 03:07:36-03:11:47Z
 STAGES    PASS   251.4 s
+TESTFIELD | exit 0 | GATE TESTFIELD: PASS | peak RSS 1667 MiB summed tree / 259 MiB largest process | wall 217.8 s | 03:11:50-03:15:28Z
+  TESTFIELD timed row:   made in 14 ms, 0.4 MB of heap (the analytic world: 5008 ms)
+  TESTFIELD timed row:   ok   the test field is made in < 100 ms (14)
+TESTFIELD PASS   217.3 s
