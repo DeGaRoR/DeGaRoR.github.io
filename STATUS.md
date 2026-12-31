@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-31T06:42:25Z
+2026-12-31T06:55:39Z
 RUNNING: plantcuts-2 (A0 REDS, Brutus-6 plantcuts-2: A 12 gates, M1, M2) since 06:42Z
-QUEUE PLACES: 1 plantcuts-2 RUNNING since 06:42Z (A0 REDS, Brutus-6, 093bc4223a: A 12 gates, then mutants M1, M2 with COVER) / 2 ws912-2 (A0 REDS, 4556590b21: check, build, COMMITHYGIENE COVER GREENGRASS) right after / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 plantcuts-2 RUNNING since 06:42Z (A0 REDS, 093bc4223a: A 12 gates, then M1, M2) / 2 ws912-2 (A0 REDS, 4556590b21: check, build, COMMITHYGIENE COVER GREENGRASS) next / 3 plantcuts-3 (A0 REDS, 8117fb1d9a: A 12 gates, then M1-M4) third / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
