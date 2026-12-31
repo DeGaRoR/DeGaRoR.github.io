@@ -1,0 +1,3 @@
+# pilot-tailrise-1 (W3): from the ROOT of a fresh detached worktree at e121aec8f365535e18e6ae092237d70c6fafe9a5, the committed script untouched:
+bash ci/tailrise-1/run.sh "$PWD/out-tailrise-1"
+# run.sh documents only 'usage: run.sh OUT' (no name): OUT = out-tailrise-1 at the tree root, pushed at ci/pilot-tailrise-1/out-tailrise-1/ (its summary.txt, build.log, tailrise.txt); the build is never committed (run.sh restores flyDiy/ itself at its end)
