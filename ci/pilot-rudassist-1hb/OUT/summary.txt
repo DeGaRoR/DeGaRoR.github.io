@@ -3,3 +3,9 @@ CHECK tools/_rudderassist_check.js | exit 0
 CHECK src/core/39d_rudder_assist.js | exit 0
 BUILD | exit 0
 LONG COPY | 10800_000 count 6
+RUNGATES_LONG RUDDERASSIST | exit 0 | GATE RUDDERASSIST: PASS
+RUNGATES FLIGHTREC | exit 137 | 
+RUNGATES COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS
+  A0 AIR MUTANT C172 calm (pedal 0.4 from the lift-off frame): IN THE AIR the heading 27.8 deg outside the crab band (heading -27.8, crab 0.0) > 8.0 - ok
+  A0 AIR MUTANT C172 3 m/s across, into the wind (pedal 0.4 from the lift-off frame): IN THE AIR the heading 26.6 deg outside the crab band (heading -32.1, crab -5.5) > 8.0 - ok
+DONE rudassist-1hb

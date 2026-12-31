@@ -1,1 +1,1 @@
-RUNNING 07:24Z: 1 gate-log lines; free disk 9 GB; LONG COPY | 10800_000 count 6
+RUNNING 07:35Z: 22 gate-log lines; free disk 9 GB; DONE rudassist-1hb

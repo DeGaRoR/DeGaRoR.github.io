@@ -1,1 +1,11 @@
 tools/flight_core.js (5496.6 KB), index.html (22569.3 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8a526809.js (185.7 KB) — syntax OK, build 18022f17142b (576 named inputs), 2455 ms
+=== RUDDERASSIST ===
+  A0 AIR MUTANT C172 calm (pedal 0.4 from the lift-off frame): IN THE AIR the heading 27.8 deg outside the crab band (heading -27.8, crab 0.0) > 8.0 - ok
+  A0 AIR MUTANT C172 3 m/s across, into the wind (pedal 0.4 from the lift-off frame): IN THE AIR the heading 26.6 deg outside the crab band (heading -32.1, crab -5.5) > 8.0 - ok
+GATE RUDDERASSIST: PASS
+
+──────── summary ────────
+RUDDERASSIST PASS   703.5 s
+total            703.5 s
+
+BATTERY: PASS

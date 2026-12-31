@@ -1,0 +1,1 @@
+ci/rudassist-1hb/run.sh: line 11: 11874 Killed                  timeout 2400 node tools/run_gates.js --jobs=1 --only=$g > "$OUT/gate_$g.txt" 2>&1
