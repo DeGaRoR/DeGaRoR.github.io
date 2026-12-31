@@ -36,3 +36,4 @@ GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.htm
   metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
   metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
 GATE DMGUPLOAD: PASS
+DONE bis-h 18:11:08: POSETOL GATE POSETOL: PASS | DMGUPLOAD s0 GATE DMGUPLOAD: PASS
