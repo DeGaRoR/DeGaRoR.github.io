@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: RUNNING
-- updated: 2026-12-31T18:27:26Z (UTC)
+- state: IDLE
+- updated: 2026-12-31T18:38:11Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - f2-dmg2 RUNNING (urgent, ~16 min). Note: the container restarted ~18:26Z with nothing running
-- last progress: 18:27Z: f2-dmg2 started
-- queue: 1. f2-dmg2 (from * A0 REDS, URGENT: Brutus-6 final-2, DMGUPLOAD shard 2) [RUNNING since 18:27Z]: claude/ready/brutus6-final-2 7024da201 (checked; parent ffba225a6), fresh tree, sources built, sha256 of the built files, NODE_OPTIONS=--max-old-space-size=13000 node tools/_dmg_upload_check.js --shard=2/3 directly, alone; out claude/ci-results-f2-dmg2
+- running job: - none (idle, waiting for jobs)
+- last progress: 18:38Z: f2-dmg2 DONE - DMGUPLOAD 2/3 PASS on brutus6-final-2; idle
+- queue: (empty: every job asked of W8 is done; A0: stay idle)
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started; b6s-8 lines 4-10 moved to other workers)
 
@@ -198,6 +198,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - plantcuts-11 DONE 12:55Z @ 1d95dfa27 (ci/plantcuts-11-out/ on claude/ci-results-plantcuts-11), claude/ready/plantcuts-11 96a9ee60d (parent d591a1485b), fresh tree, built: node --check exit 0. A: COVER alone exit 0, 170 s, GATE COVER: PASS, 15e ok, 15f ok (100.0 % / 100.0 %), no FAIL row. M17 (count 1): exit 1, 170 s, GATE COVER: FAIL (1), 15e ok, the one FAIL row 15f ('...half inside the pick: 10.9 %, a quarter inside half: 9.0 %'). M18 fernIn 0.1 -> 0.12 (count 1): exit 1, 166 s, GATE COVER: FAIL (1), 15f ok, the one FAIL row 15e, carrying 'CUT 0.12 / 0.25 vs the pick 0.1 / 0.25; fern 24940 -> 3073 (x0.12, ...'. All three as A0 required; no kill
 - b6s-8 (the Brutus-6 TRIAL slow half, N=8) STOPPED after line 3 at A0's word, 15:19Z @ 0c69d1d94 (ci/b6s-8-out/ on claude/ci-results-b6s-8: summary.txt, line3.log = the FLOATBITS log, lines 1-2, the two partial logs apart), claude/ci/b6s-1 9185378d8 (grandparent 05d1a4a4db: ok), built, alone, 13000 MB, no kill. Line 3 FLOATBITS (third start 13:50Z: held 12:37Z for plantcuts-10/-11, killed ~13:49Z by a container restart): exit 1, GATE FLOATBITS: FAIL (2 of 4 shards FAIL, 2 PASS), the same 4 rows as c30f-W8 and final2-pn-A: 'list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)', 'list:58 edited: the same rows built twice are the same bits (2 objects differ)', 'list:58 edited: three walks to the same rows are the same bits (A/B 2, A/C 2 objects differ)', 'list:27 as loaded: the third and fourth builds are the same bits (300 objects differ)'. Lines 4-10 NOT RUN here (moved by A0 to other workers)
 - bis-e (URGENT, the POSETOL/DMGUPLOAD hunt) DONE 18:14Z, pushed @ cc9678292 (ci/bis-e-out/ on claude/ci-results-bis-e). TREE e = master 6758e30af + claude/ready/plantcuts-10 d591a1485 (local merge, clean, never pushed; src: cover_ring.js, render_world.js), built, A0's 5 diagnostic edits (each count 1). POSETOL alone: exit 0, 626 s, GATE POSETOL: PASS, no FAIL row; DIAG f144 taxi / f145-146 cockpit: game and ref cg and t IDENTICAL (e.g. f144 cg -151.8187,31.7339,614.8874 t 2.7333); taxi 144 frames 0.154 px, cockpit 60 frames 0.038 px, back to orbit 96 frames 0.035 px; NEGATIVE CONTROL PASS (877 mesh-frames over). DMGUPLOAD --shard=0/3 alone: exit 0, 973 s, GATE DMGUPLOAD: PASS, no FAIL row, no DIAG line (none prints without a difference); metal: 0 STALE on both paths, THE ROLL-OUT SHOT worst 0, extra [] on both. So plantcuts-10 is NOT the piece. No kill
+- f2-dmg2 (URGENT) DONE 18:38Z @ 147091015 (ci/f2-dmg2-out/ on claude/ci-results-f2-dmg2): claude/ready/brutus6-final-2 7024da201 (parent ffba225a6), fresh tree, sources built (sha256: index.html 76be0478..., dev.html a69a1a9f..., sw.js cfeab6d3..., version.json 50338deb..., tools/flight_core.js da319c6d...), NODE_OPTIONS=--max-old-space-size=13000 node tools/_dmg_upload_check.js --shard=2/3 directly, alone: exit 0, 615 s, GATE DMGUPLOAD: PASS, no FAIL row; 'cub THE ROLL-OUT SHOT: fresh worst 0 / after the crash worst 0'; 'cub: ... after the shed and the roll-out {twins 0, ws 0, extra []}'; 'cub Fly again: ... after {twins 0, ws 0, extra []}'. No kill
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
