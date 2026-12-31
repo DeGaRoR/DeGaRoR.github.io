@@ -1,0 +1,3 @@
+MUTANT: 16: "arch chinook|band": 1.04,
+MUTANT diff:  flyDiy/tools/fixtures/wingflex_baseline.json | 2 +-
+MUTANT diff:  1 file changed, 1 insertion(+), 1 deletion(-)

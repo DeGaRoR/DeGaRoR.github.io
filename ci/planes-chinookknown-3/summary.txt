@@ -38,3 +38,8 @@ GATE WINGFLEX: PASS
 BUILD exit 0
 == M1_long start 06:46:23: sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js && grep -q 10800_000 tools/run_gates_long.js && echo "run_gates_long.js made"
    M1_long exit 0, wall 0 s
+== M1_mutate start 06:46:25: f=tools/fixtures/wingflex_baseline.json; grep -c "\"arch chinook|band\": 1.1197," $f | grep -qx 1 || { echo "MUTANT: the line is not there once"; exit 1; }; sed -i "s/\"arch chinook|band\": 1.1197,/\"arch chinook|band\": 1.04,/" $f && echo "MUTANT: $(grep -n "arch chinook|band" $f)" && git diff --stat -- $f | sed "s/^/MUTANT diff: /"
+   M1_mutate exit 0, wall 0 s
+MUTANT: 16: "arch chinook|band": 1.04,
+MUTANT diff:  flyDiy/tools/fixtures/wingflex_baseline.json | 2 +-
+MUTANT diff:  1 file changed, 1 insertion(+), 1 deletion(-)
