@@ -28,3 +28,7 @@ CLIMATE   PASS    23.3 s
 GATE DUST: PASS
 DUST      PASS     5.3 s
 == line 9 start 10:22:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DRIVE-TRIP
+   line 9 exit 0 10:24:32
+GATE DRIVE-TRIP: PASS
+DRIVE-TRIP PASS    93.2 s
+== line 10 start 10:24:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM
