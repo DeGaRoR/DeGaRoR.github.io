@@ -1,5 +1,5 @@
-2026-12-31T08:47:08Z
-RUNNING: gs-rows13 since 08:47Z 31 Dec (A0: an A/B to tell the clock from the change; BASE e7faf15733 / BR 3d72cb4324, two fresh built trees; node tools/_coverblocks_check.js --rows 13, interleaved BASE BR BASE BR BASE BR, alone; claude/ci-results-gs-rows13) | then: IDLE (kept free) | DONE: groundstore-1 edc5c43de in ci/groundstore-1-3d72/ (PASS 13 / FAIL 1: COVERBLOCKS 13b; control FAIL (3) incl 15b as asked), coverlayers-2 1888aa0d9 (PASS 6 / FAIL 0), coverlayers-1 2d2bd8f30, ws889-3 aba73b952, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+2026-12-31T08:49:37Z
+RUNNING: gs-rows13 since 08:47Z 31 Dec (A0's A/B; BASE e7faf15733 / BR 3d72cb4324; alone; claude/ci-results-gs-rows13). NOTE for A0: '--rows 13' (and 13,13b) runs NO row 13 in either tree - the check ends any --rows run after row 8 ('if (ROWS) ... process.exit' before row 10: e7faf15733 line 299, 3d72cb4324 line 304); the six such runs printed only 'rows 13,13b alone: 0 failed' in 0.1 s (kept in void/). My call (no gate edit): the same six runs, same order, as the whole check with no flag (~14 min each, ~85 min), rows 13 / 13b read from each; restarted 08:53Z | then: IDLE (kept free) | DONE: groundstore-1 edc5c43de in ci/groundstore-1-3d72/ (PASS 13 / FAIL 1: COVERBLOCKS 13b; control as asked), coverlayers-2 1888aa0d9 (PASS 6 / FAIL 0), coverlayers-1 2d2bd8f30, ws889-3 aba73b952, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
 QUEUE PLACES: 1 gs-rows13 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
