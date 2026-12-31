@@ -33,3 +33,5 @@ A ROCKS | exit 0 | GATE ROCKS: PASS | peak RSS 266 MiB summed tree / 233 MiB lar
   A ROCKS     PASS    16.3 s
 A MATLIB | exit 0 | GATE MATLIB: PASS | peak RSS 2994 MiB summed tree / 2965 MiB largest process | wall 49.9 s | 07:39:00-07:39:50Z
   A MATLIB    PASS    49.7 s
+A WORLDRAIL | exit 0 | GATE WORLDRAIL: PASS | peak RSS 5 MiB summed tree / 50 MiB largest process | wall 0.5 s | 07:39:52-07:39:53Z
+  A WORLDRAIL PASS     0.1 s
