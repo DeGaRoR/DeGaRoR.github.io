@@ -150,6 +150,10 @@
   "list:50": {
    "file": "builds/cessna172r_2026-12-26.json",
    "blob": "6a85a7b212c9cab567c6bd63f25056f046dfab75"
+  },
+  "list:109": {
+   "file": "builds/player/pa28_cherokee_2026-12-04.json",
+   "blob": "882785e0751de98dcead18e356ca553b752bdc7a"
   }
  }
 }
