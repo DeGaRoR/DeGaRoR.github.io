@@ -110,3 +110,12 @@ SIMWORKER PASS    51.5 s
    timing:   the host: 254 steps in 3.5 s + the freeze, step 3.374 ms (eased), dilation 0.992, dropped 0.000 s (0 turns), 253 snapshots, buffers allocated 0 (0 after the first second), 240 frames drawn
    timing:   ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (490 ms)
 == SIMWORKER-EDGES start 07:23:31: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+   SIMWORKER-EDGES exit 0 07:52:46; peak RSS of all node processes 9147 MB, of the biggest one 9058 MB (9275640 /opt/node22/bin/node --max-old-space-size=6000 /tmp/claude-0/s/037449165271/scratchpad/sw9/wt/flyDiy/tools/_simworker_edges_check.js); OOM kills during 0
+GATE SIMWORKER-EDGES: PASS
+SIMWORKER-EDGES PASS  1753.7 s
+   timing:   simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 7861 ms
+   timing:   wall: inline 399 s, simw 394 s; rss 6614 / 8966 MB
+   timing:   simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 3000 seen 2999, wvBad 0, strays 0, the world made in the shed in 7846 ms
+   timing:   wall: inline 496 s, simw 465 s; rss 6835 / 9058 MB
+== SIMWORKER-PAGE start 07:52:46: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+2026-12-31T07:52:46Z STOPPED at REDS' ask: -9 closed (A0 dropped the version). SIMWORKER-EDGES, the gate running at the ask, finished and is above; SIMWORKER-PAGE was killed within a second of its start; SIMWORKER-PAGE, SIMWORKER-START, FLIGHTREC, UISMOKE and ENGCONFIG under FLYDIY_SWIRL=new were NOT RUN.
