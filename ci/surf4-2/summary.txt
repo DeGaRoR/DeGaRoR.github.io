@@ -7,3 +7,5 @@ BUILD | exit 0 (log build.log; never committed)
 3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s) | cmp run_gates.js run_gates_long.js: exit 1 (tools/run_gates.js tools/run_gates_long.js differ: char 209699, line 1958) - changed: yes
 COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | peak RSS 151 MiB summed tree / 185 MiB largest process | wall 6.1 s | 00:50:02-00:50:08Z
 COMMITHYGIENE PASS     5.9 s
+REGGRID | exit 0 | GATE REGGRID: PASS | peak RSS 1286 MiB summed tree / 1248 MiB largest process | wall 101.7 s | 00:50:11-00:51:53Z
+REGGRID   PASS   101.4 s
