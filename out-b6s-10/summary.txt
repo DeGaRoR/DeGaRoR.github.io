@@ -33,3 +33,7 @@ DMGGEAR   FAIL  1217.3 s
 GATE UNIFY: FAIL
 UNIFY     FAIL  1054.2 s
 == line 8 start 14:13:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+   line 8 exit 0 14:27:18
+GATE SKISEL: PASS
+SKISEL    PASS   843.8 s
+== line 9 start 14:27:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
