@@ -1,1 +1,1 @@
-12820 12820 12820 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER
+7805712 7716204 7716204 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/ws921/wt/flyDiy/tools/_patchworker_check.js -

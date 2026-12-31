@@ -329,3 +329,9 @@ FRAMECOST PASS   339.7 s
    timing:   ok   cessna: the forest bake's sheet reads answer a real GPU's stats (3080, 21 Dec 2026 / 1060, 19 Dec 2026 logs: cover 0.04935, mean 67.4); none planted, none EMPTY  (36 reads, 36 answered, 0 planted (of 0), 0 judged EMPTY, 0 bad on a retry)
    timing:   wall 339.6 s
 == PATCHWORKER start 12:41:32: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER
+   PATCHWORKER exit 0 12:49:24; peak RSS of all node processes 7622 MB, of the biggest one 7535 MB (7716204 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/ws921/wt/flyDiy/tools/_patchworker_check.js -); OOM kills during 0
+GATE PATCHWORKER - build aa6f86c07604; the worker child: {"on":true,"seq":2,"asked":4523,"used":4523,"here":0,"batches":142,"workerMs":13259.125864999914,"waitMs":48.989999999955444,"why":"asked","matmap":"worker","matMs":1523} | the house worker {"kept":0}
+GATE PATCHWORKER: PASS
+PATCHWORKER PASS   472.2 s
+   timing:   the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 1523 ms in the worker)
+== PREMISES start 12:49:24: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PREMISES
