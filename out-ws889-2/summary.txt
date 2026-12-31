@@ -10,3 +10,11 @@ A COVER | exit 0 | wall 49.4 s | peak RSS 1308940 kB | GATE COVER: PASS;
 A GREENGRASS | exit 1 | wall 29.3 s | peak RSS 658144 kB | GATE GREENGRASS: FAIL (2);
 A COVERBLOCKS | exit 0 | wall 424.3 s | peak RSS 4467788 kB | GATE COVERBLOCKS: PASS;
 A COVERGROW | exit 0 | wall 145.3 s | peak RSS 1149992 kB | GATE COVERGROW: PASS;
+B HEAD e7faf15733003d270e918d59c9cc1a7e53a397a7 (want e7faf15733003d270e918d59c9cc1a7e53a397a7)
+B copy in tools/_cover_check.js: blob at final-3 156754fa718b09e618981100e6ec0a41539804b0 -> ws889-2's blob f700b24494961bb677906e517d34f629d4382f5d
+  now in the tree: f700b24494961bb677906e517d34f629d4382f5d
+B copy in tools/_greengrass_check.js: blob at final-3 182fbe8a7850a221b62348f69e334ba798ff52a3 -> ws889-2's blob e2e350079232377e96260dac91e7499e85961667
+  now in the tree: e2e350079232377e96260dac91e7499e85961667
+  B tree:  M flyDiy/tools/_cover_check.js
+  B tree:  M flyDiy/tools/_greengrass_check.js
+B BUILD | exit 0 | 2 s | tools/flight_core.js (5482.8 KB), index.html (22546.6 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8
