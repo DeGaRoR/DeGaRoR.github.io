@@ -1,0 +1,2 @@
+occurrences of 'S.typeCap &&': 3
+replaced: 3

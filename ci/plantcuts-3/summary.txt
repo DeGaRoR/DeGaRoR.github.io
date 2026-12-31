@@ -77,3 +77,12 @@ M3 COVER | exit 1 | GATE COVER: FAIL (1) | peak RSS 1405 MiB summed tree / 1377 
   M3 COVER row 15d:   ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
   M3 COVER row 15e:   FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 24861 (x1.00), its neighbours within 1 m x1.00; fireweed 94 -> 23 (x0.24))
   M3 COVER     FAIL    81.2 s
+  M3 as meant (FAIL 15e and GATE COVER: FAIL): yes / yes
+M4 EDIT src/viewer/cover_ring.js | occurrences of 'S.typeCap &&': 3 replaced: 3 |  1 file changed, 3 insertions(+), 3 deletions(-)
+M4 CHECK src/viewer/cover_ring.js after the edit | exit 0
+M4 BUILD | exit 0 (log M4/build.log; never committed)
+M4 3 h COPY | 10800_000 appears 1 time(s) | cmp exit 1 (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957) - changed: yes
+M4 GREENGRASS | exit 1 | GATE GREENGRASS: FAIL (1) | peak RSS 751 MiB summed tree / 731 MiB largest process | wall 48.3 s | 07:45:20-07:46:09Z
+  M4 GREENGRASS FAIL row:   FAIL 10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and hCap; ?typecap=0 its own; the meadow the same either way  ({"capped":[3,2,36],"typecap0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":1.2})
+  M4 GREENGRASS row 10e:   FAIL 10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and hCap; ?typecap=0 its own; the meadow the same either way  ({"capped":[3,2,36],"typecap0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":1.2})
+  M4 GREENGRASS FAIL    48.1 s

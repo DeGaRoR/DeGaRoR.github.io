@@ -1,0 +1,31 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index 537dc82470..0087036f77 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -1428,7 +1428,7 @@ var COVER_RING = (() => {
+           // stay (the forest floor 0.35, village 0.6, scree 0.2: lifting them would plant the woods three times over); the length's cap
+           // below. typeCap 0 (?typecap=0) = before
+           const dT = pick('dens', 1) * cov;
+-          T = { h: pick('h', 0.3), sigma: pick('sigma', 0.35), dens: S.typeCap && dT > 1 ? 1 : dT, clumpM: pick('clumpM', S.clumpM), clumpAmp: pick('clumpAmp', S.clumpAmp),
++          T = { h: pick('h', 0.3), sigma: pick('sigma', 0.35), dens: false && dT > 1 ? 1 : dT, clumpM: pick('clumpM', S.clumpM), clumpAmp: pick('clumpAmp', S.clumpAmp),
+                 fieldPatch: pick('fieldPatch', 0), fieldShare: pick('fieldShare', 1), tint: pick('tint', null), minAlb: pick('minAlb', 0) }; }   // MOUNTAIN-VEG: the type's grass patches (the subalpine), its colour lift and floor (the lakeshore)
+         types.set(mix, T); return T; };
+     }
+@@ -1458,7 +1458,7 @@ var COVER_RING = (() => {
+       const cutF = cut > 0 ? 1 + ((surf ? S.stripDens : S.cutDens) - 1) * cut : 1;
+       const live = ok && kill < 1 && kind !== 1 && kind !== 3;
+       const wd = E.W && !surf ? E.W[k] * (1 - cut) : 0, wD = 1 + (S.weedsD - 1) * wd;
+-      const tl = G.tall ? G.tall[k] : 0, T = T0 || FIELD_MEADOW, hw0 = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = S.typeCap && hw0 > S.hCap ? S.hCap : hw0, hc = surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl);
++      const tl = G.tall ? G.tall[k] : 0, T = T0 || FIELD_MEADOW, hw0 = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = false && hw0 > S.hCap ? S.hCap : hw0, hc = surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl);
+       return { mix: G.mix[k], code: G.code[k], ok, kill: +kill.toFixed(3), cut: +cut.toFixed(3), tall: +tl.toFixed(3), surf: !!surf, cls: !!G.cls[k], kind,
+         green: G.green ? +G.green[k].toFixed(3) : 0, col: [G.col[k * 3], G.col[k * 3 + 1], G.col[k * 3 + 2]],
+         dType: dT, dGreen: +dG.toFixed(3), dTex: +dX.toFixed(3), weed: +wd.toFixed(3), perM2: live ? +(S.on ? S.tufts * d * cutF * wD * (1 - kill) * (1 + boost) * (ctx.lawnOn && ctx.lawnOn() ? 1 - cut * (1 - (G.tall ? G.tall[k] : 0) * (1 - (ctx.lawnTall ? +ctx.lawnTall() || 0 : 0))) : 1) * (S.sparse < 1 ? S.sparse * (1 - cut * (1 - tl) * (1 - Math.min(1, S.mownK / S.sparse))) : 1) : 0).toFixed(2) : 0,
+@@ -1542,7 +1542,7 @@ var COVER_RING = (() => {
+         const clump = 1 + T.clumpAmp * (vnoise(x, z, T.clumpM, 977) - 0.5) * 2;
+         // WS-907: the type's median length x the user's hK at most hCap (1.2 m: lakeshore 0.85 x 2.2 = 1.87 m; lush = taller and greener, not
+         // a hedge) - the median, so the spread and the clumps still vary round it
+-        const hM = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = (S.typeCap && hM > S.hCap ? S.hCap : hM) * Math.exp(T.sigma * S.sigmaK * nz) * clump, hc = (surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl)) * Math.exp((surf ? S.cutSigma : S.cutSigma + (S.tallSigma - S.cutSigma) * tl) * nz);
++        const hM = T.h * S.hK * (1 + (S.weedsH - 1) * wd), hw = (false && hM > S.hCap ? S.hCap : hM) * Math.exp(T.sigma * S.sigmaK * nz) * clump, hc = (surf ? S.stripH : Math.max(S.minH, S.cutH + (S.tallH - S.cutH) * tl)) * Math.exp((surf ? S.cutSigma : S.cutSigma + (S.tallSigma - S.cutSigma) * tl) * nz);
+         const h = hw + (hc - hw) * cut;
+         // THE TIER: what this tuft's own size can show from dTier (the size fade: a short one fades nearer) - its scale over the
+         // reference exactly as FADE_VS reads it (h / its variant's top, over hRef / the variants' mean top). Every test is the
