@@ -547,3 +547,186 @@ Node.js v22.24.0
 === 0d5cae5b2e 2026-12-02 15:24:01 +0100 Merge remote-tracking branch 'origin/claude/ready/perf-lead-29' into hotfix/pl28
   SKIP build exit 1: 
 Node.js v22.24.0
+=== 2dbb08aecb 2026-12-08 05:42:13 +0100 hotfix 79: merge claude/ready/ws243-bench-card-2
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 6e03ef8253 2026-12-12 13:28:48 +0100 PLANE-MAT + ROCK-CLIFF (built): node flyDiy/tools/build.js
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 71b660a3c0 2026-12-08 08:34:25 +0100 hotfix 89: merge claude/ready/pod-datum-1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 4b732ead46 2026-12-12 05:57:40 +0100 HOTFIX 165 (built): node flyDiy/tools/build.js
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== aeb577a01b 2026-11-29 00:59:52 +0100 train L40Q: merge origin/claude/ready/ws027-thrust
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 5f38498b89 2026-12-12 03:27:15 +0100 HANDOVER: hotfix 164 - the flight log's census (owners per pass) and the graphics memory (Codex C19)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 9a3445ea90 2026-11-29 06:38:51 +0100 train L40Q (built): index.html, dev.html, sw.js, version.json, flight_core.js built from 67fef7731
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== a7978bd433 2026-12-12 02:43:48 +0100 LOG-CENSUS (built): node flyDiy/tools/build.js
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 3a063a6b55 2026-12-16 09:56:37 +0100 Merge master 4b0972afc (hotfix 189) into fix 1: the sources; the built files are master's, rebuilt next
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 2702312f38 2026-12-03 16:15:56 +0100 BAKE-RETRY: an EMPTY or BLACK impostor sheet is baked again into its layer (2 / 4 / 8 / 16 s, up to 4 tries) - the user 3 De
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 2a5d93a58c 2026-11-30 01:10:23 +0100 train L40S: merge origin/claude/ready/editor-wins-7
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 4f176f1f81 2026-12-04 16:21:10 +0100 Update graphics defaults and the official aircraft roster
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 12c0e59af7 2026-11-30 02:09:05 +0100 train L40S: REALBAND re-written on the merged tree (ws068-mount, ws068-axes, wing-fillet each re-wrote it; the merge kept on
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 312bc25e0f 2026-12-10 08:06:04 +0100 deposit-cost-1 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 03ca090295 2026-12-15 20:40:46 +0100 GRASS-GAPS: the flight log says how much of the field's grass is not there yet (A0, 15 Dec: does a slow machine outrun its p
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== a5f98af321 2026-12-06 15:27:43 +0100 REDS: GATE GRASSSIDES - the 'wild past the drawn track' probe re-pinned onto tw_ski's surface
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 623ef890e5 2026-11-30 17:15:01 +0100 train L40T: merge origin/claude/ready/garage-view-5
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 9c7c7431bb 2026-12-06 15:38:27 +0100 L40V: merge train/L40V (ws109-final-2 + gear-taxi-a-1, pilotpage-legs-1, pilotpage-rig-1/-2) onto master 6da3b781f
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 0f01ea476e 2026-12-15 12:10:22 +0100 MOWN-K: the default 0.1 is the user's pick (15 Dec, from the S3 stills; -0.18 ms GPU at HOME 5K)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 288f434837 2026-12-10 00:58:55 +0100 hotfix 150 - dmgdamp-undo-1 (eb81c1c64): hotfix 139's twist-hold solver change is taken out
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 75b1dc010a 2026-12-01 13:12:00 +0100 Merge remote-tracking branch 'origin/master' into HEAD
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 917ae2b7c0 2026-12-06 18:00:28 +0100 hotfix batch 44-53: merge claude/ready/dmgtyre-settle-1
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== fe425a3fcc 2026-12-14 18:44:50 +0100 Merge perf-lead-mirdots-1 (WS-280: mirror own pass + dots default on, GATE MIRROWN) into hotfix 179
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 8a8e555829 2026-12-09 04:52:04 +0100 world-bench: rebuild (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== d66b7964df 2026-12-01 16:38:15 +0100 train L40U: merge claude/ready/perf-lead-22 (sea-lane buoys instanced, 0ebd093e7)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 905e1dcca6 2026-12-06 21:16:51 +0100 HOTFIX 58 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== be8be8596b 2026-12-01 19:39:30 +0100 train L40U: merge claude/ready/ws131-ramp-fix-2 (WS-131 fix-2: nothing grows on the deck, no plot on the ramp, e1b434d92)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 0d80374348 2026-12-06 23:55:34 +0100 HOTFIX 61: merge claude/ready/dmgcert-rough-1 (WS-234 DMGCERT a rough indicator, the user 6 Dec)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== e8579a9a65 2026-12-01 20:35:13 +0100 train L40U: merge claude/ready/ws131-ramp-fix-3 (holds fix-2: one ramp shipped at Jolene's ws131_ramp, rounded bank corners,
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== c628c9d996 2026-12-07 03:03:32 +0100 Hotfix 65: rebuild (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== ef226e8297 2026-12-13 18:08:57 +0100 hotfix 172 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 0dbaf0d8b6 2026-12-07 20:15:16 +0100 REDS: GATE STOL re-pinned - 8 cards + rufus / twinFloats re-taken whole, each tied to an accepted train merge
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 3495fa29e0 2026-12-02 13:13:50 +0100 train L40U: the ties' harness fixes - SPITFIX's verdict line, GAMEPREM reads PREM_STORE's tw_ski count, engShaftDy 0 in CAGE
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 4f9381b86c 2026-12-08 13:26:56 +0100 hotfix 98: ws246-mudfx-1 (WS-246 mud fx)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 628b13aad5 2026-12-13 02:44:05 +0100 HANDOVER: hotfix 168 - Jolene map rev 39, Pacific Airfield (WS-209)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== c956af2e78 2026-12-07 23:03:10 +0100 hotfix 72-75 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 4b2e2349f8 2026-12-02 15:23:56 +0100 Merge remote-tracking branch 'origin/claude/ready/perf-lead-28' into hotfix/pl28
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 58785f0537 2026-12-08 09:38:57 +0100 hotfix 86-91 (built)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== ab44b7d570 2026-12-02 16:43:49 +0100 HOTFIX 33 (built): hotas-2 (FLAGSHIP: maintained switches, light / electrics ON-OFF steps, 3-position flaps, dimmer axes, he
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 9a0d44d0f5 2026-11-28 19:49:18 +0100 train L40P: merge origin/claude/ready/story-11
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== c2d1b70817 2026-12-12 06:44:37 +0100 HANDOVER: hotfix 165 - no sky textures, the car fixes, the arrival card, one graphics screen
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 61fe2c4d31 2026-12-16 16:34:15 +0100 HANDOVER: hotfix 196, evenwait, the loading line, reds-35
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 0d29985444 2026-12-12 03:39:59 +0100 Merge remote-tracking branch 'origin/codex/garage-drive' into claude/hotfix-165
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 540e558169 2026-11-29 10:39:12 +0100 train L40R: merge origin/claude/ready/ws065-lazair-thrust
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 89669f703e 2026-12-03 07:17:47 +0100 Merge remote-tracking branch 'origin/claude/ready/petrel-name-1' into hotfix/sway37
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 7dd458ee60 2026-12-16 07:47:03 +0100 GATE ONEWAYLAND 5: every one-way strip is left by its own way out, the nose either way along it (planned only, A0)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 2b37a91e8e 2026-12-03 15:54:54 +0100 HOTFIX 38 (built): editor-wins-19 (the beta's plane list, a tester's canon Cub, ?beta=0, the DC-3 / Super Petrel pictures re
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 4cd84fc909 2026-12-16 04:56:25 +0100 GATE FINALCLEAR: the final the pilot plans stands over the ground (red on hotfix 185)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== a30370f11e 2026-12-10 14:21:26 +0100 hotfix 162 - prop-advice-1 (c5c05021d): the four propeller hints say a finer pitch, not a coarser propeller
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 2f04707f50 2026-12-16 00:42:59 +0100 Merge hotfix 184 (5bd83b5d7) into the clump grass: the sources; the built files are 184's, the landing builds
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== acc1e3ab41 2026-12-10 09:28:05 +0100 The flight log names a lost graphics card: where, the preset, the reason, written at once, and in the next session's header
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== b824baede8 2026-12-15 20:25:04 +0100 GRASS-TRIO: a tenth of the tufts, each card three times as wide with several whole clumps side by side, none stretched (the 
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 39d7275788 2026-12-10 07:35:13 +0100 hotfix 155 - garage-phone-4 (c0d7d94ff): JOINPARITY knows PHONETAP's door (the page's own load chain)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== c3da6db212 2026-12-15 16:24:15 +0100 FIELD-WIDE ships ON: the far grass at x0.35 by default on Current, Gamer and Ultra (the user, 15 Dec, from the S4 stills: "y
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 81732f954d 2026-12-10 03:31:58 +0100 HANDOVER: hotfix 152, the first visit's mist on potato and retro
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 5bfbea1675 2026-12-15 06:20:48 +0100 MOWN-K: the default's comment says what it is - 0.1, A0-proposed, pending the user's pick
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 1e57761cf5 2026-12-06 15:38:41 +0100 L40V: + pilotpage-rig-2 (the rigs answer the start question)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== 7b4809d22a 2026-12-14 22:14:47 +0100 Merge perf-lead-shedscreen-1 (SHED-SCREEN: the shed's settings screen waits for its own programs) into hotfix 180
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== feae58bb22 2026-12-09 21:25:40 +0100 world-bench-3: one "grass" row, the one that works (the ring's grass-card row moved nothing)
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== edd16eb088 2026-12-14 18:44:54 +0100 Merge town-props-1 (WS-301 PROP-VIEW: town props drawn only where the camera can see) into hotfix 179
+  SKIP build exit 1: 
+Node.js v22.24.0
+=== fac8216b3f 2026-12-06 19:26:42 +0100 HOTFIX 54 (built): index.html, dev.html, sw.js, version.json, flight_core.js after ws068-mount-reland-1 on master dffa6a78b
+  SKIP build exit 1: 
+Node.js v22.24.0
