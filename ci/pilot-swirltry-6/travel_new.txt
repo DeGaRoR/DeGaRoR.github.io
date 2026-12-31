@@ -1,2 +1,44 @@
 travel (deg) elevator 28 aileron 25 rudder 27 -> real ctl de 0.489 da 0.436 dr 0.471
 ##### C172 Vs 25.8 m/s, the stall's body angle clean 18.0 deg, landing 16.0 deg (the shakedown's)
+  circuit, load the card's own
+    saved dw: V 37.7 m/s (1.5 Vs), agl 349.2 m, bank -14.0, flap 0.0, de 6.2 deg
+    saved fin: V 30.5 m/s (1.2 Vs), agl 129.3 m, bank -16.1, flap 0.5, de 4.8 deg
+  circuit, load FORWARD: front seats 80 kg, full fuel, no gross known: no ballast (1069.5 kg)
+    saved dw: V 37.7 m/s (1.5 Vs), agl 349.2 m, bank -14.0, flap 0.0, de 6.2 deg
+    saved fin: V 30.5 m/s (1.2 Vs), agl 129.3 m, bank -16.1, flap 0.5, de 4.8 deg
+  (a) C172 today FLARE full back stick, power off: alpha max 40.3 deg, pitch max 33.0 deg, speed min 24.0 m/s (0.9 Vs), until 6 s
+  (b) C172 today ROLL from the downwind (1.5 Vs): peak 85.8 deg/s, 30 deg in 0.6 s, 60 deg in 0.9 s
+  (b) C172 today ROLL from the final    (1.2 Vs): peak 67.6 deg/s, 30 deg in 0.8 s, 60 deg in 1.2 s
+  (a) C172 FWD CG today FLARE full back stick, power off: alpha max 40.3 deg, pitch max 33.0 deg, speed min 24.0 m/s (0.9 Vs), until 6 s
+  (c) C172 today CROSSWIND 3.0 m/s (5.8 kt): worst 6.8 m off the line, heading 5.3 deg, the rudder at most 21 % of its travel, lift-off t 19.1 s
+  (c) C172 today CROSSWIND 5.0 m/s (9.7 kt): worst 8.5 m off the line, heading 6.9 deg, the rudder at most 25 % of its travel, lift-off t 19.1 s
+  (c) C172 today CROSSWIND 7.7 m/s (15.0 kt): worst 8.2 m off the line, heading 9.1 deg, the rudder at most 29 % of its travel, lift-off t 19.2 s
+  (a) C172 real  FLARE full back stick, power off: alpha max 25.9 deg, pitch max 6.6 deg, speed min 19.7 m/s (0.8 Vs), until 6 s
+  (b) C172 real  ROLL from the downwind (1.5 Vs): peak 49.6 deg/s, 30 deg in 0.9 s, 60 deg in 1.5 s
+  (b) C172 real  ROLL from the final    (1.2 Vs): peak 25.5 deg/s, 30 deg in 2.2 s, 60 deg in 3.6 s
+  (a) C172 FWD CG real  FLARE full back stick, power off: alpha max 25.9 deg, pitch max 6.6 deg, speed min 19.7 m/s (0.8 Vs), until 6 s
+  (c) C172 real  CROSSWIND 3.0 m/s (5.8 kt): worst 7.0 m off the line, heading 3.6 deg, the rudder at most 40 % of its travel, lift-off t 26.3 s
+  (c) C172 real  CROSSWIND 5.0 m/s (9.7 kt): worst 8.8 m off the line, heading 4.7 deg, the rudder at most 53 % of its travel, lift-off t 26.3 s
+  (c) C172 real  CROSSWIND 7.7 m/s (15.0 kt): worst 7.2 m off the line, heading 10.1 deg, the rudder at most 61 % of its travel, lift-off t 25.8 s
+##### Cub Vs 16.0 m/s, the stall's body angle clean 14.5 deg, landing 13.3 deg (the shakedown's)
+  circuit, load the card's own
+    saved dw: V 24.8 m/s (1.5 Vs), agl 312.9 m, bank 0.5, flap 0.0, de 1.4 deg
+    saved fin: V 23.5 m/s (1.5 Vs), agl 131.1 m, bank -15.4, flap 0.3, de 5.5 deg
+  circuit, load FORWARD: front seats 80 kg, full fuel, no gross known: no ballast (557.3 kg)
+    saved dw: V 26.8 m/s (1.7 Vs), agl 319.7 m, bank -0.3, flap 0.0, de -6.5 deg
+    saved fin: V 24.8 m/s (1.6 Vs), agl 134.2 m, bank -15.0, flap 0.3, de -5.5 deg
+  (a) Cub today FLARE full back stick, power off: alpha max 60.4 deg, pitch max 23.8 deg, speed min 13.6 m/s (0.8 Vs), until 6 s
+  (b) Cub today ROLL from the downwind (1.5 Vs): peak 122.0 deg/s, 30 deg in 0.4 s, 60 deg in 0.6 s
+  (b) Cub today ROLL from the final    (1.5 Vs): peak 102.9 deg/s, 30 deg in 0.4 s, 60 deg in 0.7 s
+  (a) Cub FWD CG today FLARE full back stick, power off: alpha max 77.3 deg, pitch max 41.4 deg, speed min 14.2 m/s (0.9 Vs), until 6 s
+  (c) Cub today CROSSWIND 3.0 m/s (5.8 kt): worst 5.0 m off the line, heading 5.9 deg, the rudder at most 95 % of its travel, lift-off t 10.9 s
+  (c) Cub today CROSSWIND 5.0 m/s (9.7 kt): worst 7.7 m off the line, heading 9.1 deg, the rudder at most 95 % of its travel, lift-off t 10.8 s
+  (c) Cub today CROSSWIND 6.2 m/s (12.1 kt): worst 8.9 m off the line, heading 10.6 deg, the rudder at most 95 % of its travel, lift-off t 10.8 s
+  (a) Cub real  FLARE full back stick, power off: alpha max 25.3 deg, pitch max 32.0 deg, speed min 12.1 m/s (0.8 Vs), until 6 s
+  (b) Cub real  ROLL from the downwind (1.5 Vs): peak 49.9 deg/s, 30 deg in 0.7 s, 60 deg in 1.3 s
+  (b) Cub real  ROLL from the final    (1.5 Vs): peak 51.1 deg/s, 30 deg in 0.7 s, 60 deg in 1.4 s
+  (a) Cub FWD CG real  FLARE full back stick, power off: alpha max 32.5 deg, pitch max 29.3 deg, speed min 15.9 m/s (1.0 Vs), until 6 s
+  (c) Cub real  CROSSWIND 3.0 m/s (5.8 kt): worst 4.8 m off the line, heading 5.6 deg, the rudder at most 100 % of its travel, lift-off t 11.3 s
+  (c) Cub real  CROSSWIND 5.0 m/s (9.7 kt): worst 7.5 m off the line, heading 8.4 deg, the rudder at most 100 % of its travel, lift-off t 11.3 s
+  (c) Cub real  CROSSWIND 6.2 m/s (12.1 kt): worst 10.1 m off the line, heading 10.3 deg, the rudder at most 100 % of its travel, lift-off t 11.3 s
+DONE probe
