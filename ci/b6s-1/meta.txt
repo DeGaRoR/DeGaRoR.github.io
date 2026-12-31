@@ -1,0 +1,9 @@
+job b6s-1
+ref 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e -> 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e
+start 2026-12-31T12:15:35Z
+nproc 4
+build 0
+cwd /workspace/wt-job-b6s-1
+cmd:
+W=$PWD; ID=b6s-1; O=$W/ci/$ID; X=$W/out-b6s-1; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $X; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/b6s-1 9185378d8b, NODE_OPTIONS=--max-old-space-size=13000, bash ci/b6s/run.sh 1 \"$X\" as written from the repo root, list ci/b6s/b6s-W1.txt as committed, alone; out-b6s-1/ pushed in place after every list line" > $O/summary.txt; git add -f out-b6s-1; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( export NODE_OPTIONS=--max-old-space-size=13000; bash ci/b6s/run.sh 1 "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(grep -c "^   line [0-9]* exit" $X/summary.txt 2>/dev/null); M=${M:-0}; if [ "$M" -gt "$N" ]; then N=$M; git add -f out-b6s-1; bash $FB $W $ID "after list line $M" > /dev/null 2>&1; fi; done; wait $P; tail -3 $X/summary.txt
+HEADCHECK git rev-parse HEAD = 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e = the job's ref 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e
