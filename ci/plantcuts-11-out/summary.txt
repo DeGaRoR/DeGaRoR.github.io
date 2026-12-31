@@ -1,2 +1,12 @@
 plantcuts-11 start 2026-12-31T12:46:59Z HEAD 96a9ee60d8426d0e71de4fed429e9f5035de37cd
 1. node --check tools/_cover_check.js: exit 0 
+A BUILD exit 0
+== A COVER alone: exit 0, wall 170 s, end 12:49:56
+   GATE lines:
+GATE COVER
+GATE COVER: PASS
+   the 15e / 15f rows:
+  ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec 12:54: "You keep all the beds, but within the beds, 1/10 of the density"): every bed stands, USER_FERN_IN of the fern and USER_FLOWER_IN of the flowers inside (the shipped CUT the same), those that stay where they stood  (CUT 0.1 / 0.25 vs the pick 0.1 / 0.25; fern 24940 -> 2546 (x0.10, 100.0 % where today's stood), squares with a fern 437 -> 342 (78 % kept); fireweed 94 -> 23 (x0.24))
+  ok   15f PLANTCUTS-10 THE SHARES NEST: every fern at a quarter of the pick stands at half of it, every one at half at the pick (USER_FERN_IN 0.1), on the same spot  (ferns 2546 > 1280 > 664; half inside the pick: 100.0 %, a quarter inside half: 100.0 %)
+   every FAIL row:
+   kills in dmesg so far: 0
