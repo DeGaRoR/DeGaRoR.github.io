@@ -1,0 +1,9 @@
+=== SIMWORKER-START ===
+10 checks, 0 failed
+GATE SIMWORKER-START: PASS
+
+──────── summary ────────
+SIMWORKER-START PASS    23.6 s
+total             23.6 s
+
+BATTERY: PASS
