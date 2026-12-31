@@ -116,3 +116,49 @@ ELEC      PASS     1.5 s
 GATE REFLOCK: PASS
 REFLOCK   PASS     0.0 s
 == line 10 start 10:40:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WINGFLEX
+   line 10 exit 0 10:45:13
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar
+GATE WINGFLEX: PASS
+WINGFLEX  PASS   280.5 s
+== per gate (b6t-W9, 10:45:13)
+DMGSKIN PASS       1 PASS;
+DMGFABRIC PASS       1 PASS;
+DMGMEMBERS PASS       1 PASS;
+TERRAINMATCH FAIL       1 FAIL;
+CONTACT FAIL       1 FAIL;
+TURNPAD PASS       1 PASS;
+MONOWHEEL PASS       1 PASS;
+APHONEST PASS       1 PASS;
+HANDLE PASS       1 PASS;
+CABINLAMP PASS       1 PASS;
+OBSTACLE PASS       1 PASS;
+PICKHOVER PASS       1 PASS;
+FINALCLEAR PASS       1 PASS;
+AIDS PASS       1 PASS;
+MUDLADDER PASS       1 PASS;
+CTXRESTORE PASS       1 PASS;
+LIVERY PASS       1 PASS;
+SIMWORKER-START PASS       1 PASS;
+BATTPLACE PASS       1 PASS;
+DESIGN PASS       1 PASS;
+RWYKIT PASS       1 PASS;
+STRIPSURF PASS       1 PASS;
+PARKING PASS       1 PASS;
+RWYLIGHTS PASS       1 PASS;
+DERELICT PASS       1 PASS;
+ROCKDARK PASS       1 PASS;
+ENGUNITS-SELFTEST PASS       1 PASS;
+PROPFIT PASS       1 PASS;
+ELEC PASS       1 PASS;
+FLEET PASS       1 PASS;
+PROPS PASS       1 PASS;
+ROUTES PASS       1 PASS;
+ENGINEDIALS PASS       1 PASS;
+NAV PASS       1 PASS;
+SHADOWSKY PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+REFLOCK PASS       1 PASS;
+WINGFLEX PASS       1 PASS;
+REDS C30F W 9 DONE 10:45:13: PASS 36 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
