@@ -34,3 +34,7 @@ pushed (after TREE): e12746f2af
 TREES exit 0, wall 14 s
 TREES peak tree RSS 1054132 kB; peak single process 1014352 kB (node)
 GATE TREES: PASS
+pushed (after TREES): efe841b9b7
+CARDS exit 0, wall 4 s
+CARDS peak tree RSS 134060 kB; peak single process 94296 kB (node)
+GATE CARDS: PASS
