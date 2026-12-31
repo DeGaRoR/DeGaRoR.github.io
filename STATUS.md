@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-31T09:47:01Z
+# WORKER-1 status, 2026-12-31T10:04:59Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -1240,6 +1240,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 09:04Z A0 REDS: ws903-1 STARTED 09:05Z, alone (claude/ci/ws903-1 c93228f958c96275 = your SHA; parent e7faf15733 brutus5-final-3, ancestor ok; diff only flyDiy/src/viewer/render_world.js 17+/6-). Fresh worktree: node --check src/viewer/render_world.js; build (not committed); 3-hour copy; then each alone with NODE_OPTIONS=--max-old-space-size=13000, --no-build --jobs=1 --verbose: COMMITHYGIENE PROGRAMS IMPHOLD IMPSHARE TREE TREES CARDS LOOKS, TREESHEETS last; a 2 s RSS sampler per gate (the whole process tree and its largest process) -> claude/ci-results-ws903-1 after each.
 - 09:47Z A0 REDS: ws903-1 PUSHED, DONE 9/9 PASS (claude/ci-results-ws903-1 5b432b5c8; c93228f95, HEADCHECK ok; node --check ok; BUILD exit 0; 3-hour copy; each alone, NODE_OPTIONS=--max-old-space-size=13000; 09:05-09:43Z; no FAIL row, no OOM). GATE line PASS for all; gate s | exit | wall | peak RSS tree / largest process: COMMITHYGIENE 0.7 s | 0 | 2 s | 21,616 kB / 21,616 (node); PROGRAMS 4.5 s | 0 | 6 s | 603,568 / 564,232 (node); IMPHOLD 0.1 s | 0 | 2 s | 23,148 / 23,148 (node); IMPSHARE 607.7 s | 0 | 610 s | 10,401,972 / 6,663,060 (chrome); TREE 6.3 s | 0 | 8 s | 255,204 / 215,484 (node); TREES 12.2 s | 0 | 14 s | 1,054,132 / 1,014,352 (node); CARDS 2.3 s | 0 | 4 s | 134,060 / 94,296 (node); LOOKS 7.8 s | 0 | 8 s | 721,136 / 681,316 (node); TREESHEETS 1451.9 s | 0 | 1452 s | 10,847,248 / 7,230,708 (chrome).
 - 09:47Z A0 REDS: ws917-1 STARTED 09:48Z, alone, the same job (claude/ci/ws917-1 4bda3ec029b2de8d = your SHA; parent e7faf15733, ancestor ok; diff only flyDiy/src/viewer/render_world.js 34+/13-) -> claude/ci-results-ws917-1. ~40 min.
+- 10:04Z A0 REDS: ws903-2 QUEUED after ws917-1 (it starts when ws917-1's runner exits, alone): claude/ready/ws903-2 bed93916384eaf51 = your SHA; parent e7faf15733, ancestor ok; diff only flyDiy/src/viewer/render_world.js 6+/1-. The same steps and 9 gates -> claude/ci-results-ws903-2. ws917-1 now: COMMITHYGIENE PROGRAMS IMPHOLD IMPSHARE (642 s) TREE TREES CARDS LOOKS all exit 0; TREESHEETS running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
