@@ -25,3 +25,18 @@ GATE COVERGROW: PASS
 -- COVERGROW
 
 UTC end 2026-12-31T12:24:07Z
+
+== CORRECTION by WORKER-10 (12:27Z): two greps above came out too narrow.
+-- COVERBLOCKS' section 10, word for word (its rows carry no number; the heading and the rows under it until 11.):
+10. BED-TABLE: the flowers from the cell's table are bedKeep's, to the byte
+  ok   cover: the game's plants standing, bedtab off and on, the same  (196 cells 62a7cf64 / 196 62a7cf64)
+  ok   grass: the game's plants standing, bedtab off and on, the same  (380 cells 312142bd / 380 312142bd)
+-- lines naming cvC: COVERBLOCKS 0, COVERGROW 0 (none)
+-- every line naming cover with an ms figure, word for word (COVERBLOCKS, then COVERGROW):
+   [COVERBLOCKS]
+  ok   14c with it the rings waited on pictures with no room (and only with it), and planted no more in all on the take-off than without (the work moved, none added)  (pictures cut 403 (without 0); planting a picture 6.593 -> 6.593 look-ms (cover 3.513 -> 3.513, grass 1.245 -> 1.245, lawn 1.835 -> 1.835))
+  (real clock, stand..20 m/s, 171 pictures: planting ms a picture without -> with: cover 1.94 -> 1.50 (queued 0 -> 0), grass 1.31 -> 1.37 (queued 0 -> 0), lawn 2.10 -> 2.90 (queued 2 -> 2))
+  (real clock, 20..28 m/s, 68 pictures: planting ms a picture without -> with: cover 2.75 -> 2.82 (queued 0 -> 0), grass 4.06 -> 4.36 (queued 0 -> 0), lawn 2.63 -> 2.81 (queued 26 -> 27))
+  (real clock, 28..35 m/s, 61 pictures: planting ms a picture without -> with: cover 4.52 -> 4.82 (queued 1 -> 1), grass 3.75 -> 2.80 (queued 1 -> 1), lawn 2.60 -> 4.34 (queued 59 -> 164))
+  (real clock, climb, 180 pictures: planting ms a picture without -> with: cover 4.21 -> 4.40 (queued 1 -> 1), grass 1.92 -> 1.36 (queued 1 -> 1), lawn 0.84 -> 0.51 (queued 79 -> 79))
+   [COVERGROW]
