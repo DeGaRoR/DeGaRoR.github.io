@@ -23,3 +23,5 @@ pushed (after POSETOL): a2d5ab89e8
 === CMD exit=0 2026-12-31T17:57:31Z
 === CMD 2026-12-31T17:57:31Z: [ -f ci/bis-a/DIAG_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/bis_run.sh $PWD/flyDiy DMGUPLOAD-0 $PWD/ci/bis-a/DMGUPLOAD0.log -- node tools/_dmg_upload_check.js --shard=0/3; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD bis-a "after DMGUPLOAD shard 0/3"
 DMGUPLOAD-0 exit 1, wall 1271 s, peak tree RSS 9947440 kB
+pushed (after DMGUPLOAD shard 0/3): 66e5cedab0
+=== CMD exit=0 2026-12-31T18:18:46Z

@@ -10,3 +10,4 @@ cp /tmp/claude-0/s/347597138356/scratchpad/q/qp_bis-a ci/bis-a/commands.txt; cp 
 [ -f ci/bis-a/DIAG_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/bis_run.sh $PWD/flyDiy POSETOL $PWD/ci/bis-a/POSETOL.log -- node tools/_posetol_check.js; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD bis-a "after POSETOL"
 [ -f ci/bis-a/DIAG_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/bis_run.sh $PWD/flyDiy DMGUPLOAD-0 $PWD/ci/bis-a/DMGUPLOAD0.log -- node tools/_dmg_upload_check.js --shard=0/3; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD bis-a "after DMGUPLOAD shard 0/3"
 HEADCHECK git rev-parse HEAD = 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 = the job's ref 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8
+end 2026-12-31T18:18:46Z
