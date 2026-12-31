@@ -1,2 +1,2 @@
-RUNNING b6t-4 on WORKER-4, 11:38Z; run.sh's summary so far: ci/b6t-4/out-b6t-4/summary.txt; its last line:
-== line 9 start 11:38:49: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERRAMP,FETCHQUIET,WEIGHT,CERTGATES,CITYCOOK,HONEST,GRASSSIDES,ZONES,MISSIONS,WINGSTRUCT,BLDLIGHT,LIVERYSTICKERS
+RUNNING b6t-4 on WORKER-4, 11:41Z; run.sh's summary so far: ci/b6t-4/out-b6t-4/summary.txt; its last line:
+== line 10 start 11:41:05: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE,REALREFS,ANIMALS,ATMOS,QUADWIN,FADES,PANEL,PLAYER,PACECADENCE,GROUNDBOX,ENGID,STEADY20
