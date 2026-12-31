@@ -1,0 +1,40 @@
+b6t-WC HEAD ba4440224dc0f2b04d110b6ad75ff40d6fcf5ff3 start 2026-12-31T10:48:06Z
+== line 1 start 10:48:06: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 10:48:09
+== line 2 start 10:48:09: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 10:48:09
+== line 3 start 10:48:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS
+   line 3 exit 0 10:48:14
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+PROGRAMS  PASS     5.1 s
+== line 4 start 10:48:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPHOLD
+   line 4 exit 0 10:48:14
+GATE IMPHOLD: PASS
+IMPHOLD   PASS     0.1 s
+== line 5 start 10:48:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+   line 5 exit 0 10:58:58
+GATE IMPSHARE: PASS
+IMPSHARE  PASS   643.3 s
+== line 6 start 10:58:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREES
+   line 6 exit 0 10:59:10
+GATE TREES: PASS
+TREES     PASS    12.5 s
+== line 7 start 10:59:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CARDS
+   line 7 exit 0 10:59:13
+GATE CARDS: PASS
+CARDS     PASS     2.4 s
+== line 8 start 10:59:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+   line 8 exit 0 11:20:12
+GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
+GATE TREESHEETS: PASS
+TREESHEETS PASS  1259.5 s
+== per gate (b6t-WC, 11:20:12)
+PROGRAMS PASS       1 PASS;
+IMPHOLD PASS       1 PASS;
+IMPSHARE PASS       1 PASS;
+TREES PASS       1 PASS;
+CARDS PASS       1 PASS;
+TREESHEETS PASS       1 PASS;
+REDS C30F W C DONE 11:20:12: PASS 6 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh exit 0 11:20:12

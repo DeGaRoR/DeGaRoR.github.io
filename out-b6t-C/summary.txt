@@ -25,3 +25,15 @@ TREES     PASS    12.5 s
 GATE CARDS: PASS
 CARDS     PASS     2.4 s
 == line 8 start 10:59:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+   line 8 exit 0 11:20:12
+GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
+GATE TREESHEETS: PASS
+TREESHEETS PASS  1259.5 s
+== per gate (b6t-WC, 11:20:12)
+PROGRAMS PASS       1 PASS;
+IMPHOLD PASS       1 PASS;
+IMPSHARE PASS       1 PASS;
+TREES PASS       1 PASS;
+CARDS PASS       1 PASS;
+TREESHEETS PASS       1 PASS;
+REDS C30F W C DONE 11:20:12: PASS 6 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
