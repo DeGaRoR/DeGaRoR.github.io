@@ -48,6 +48,7 @@
   // door (setAircraft) is the one path a rebuilt spec comes through.
   const AIRCRAFT = { gen: () => buildGen(genSpec) };
   let def, sim, ap, nb, curKey;
+  let travelHanded;                    // WS-904: the def.params.travel last handed to the input (input.js setTravel)
   // `rigLift` lives up here with groundY because applyEnv() reads it, and that
   // runs long before the load-test block further down is reached.
   let groundY = 0, rigLift = 0;
@@ -5903,7 +5904,7 @@
     // hand's own stop, so full stick draws the full travel - the hand only (the autopilot's ctl is today's units)
     if (!catchUp && manual && window.FLYDIY_TRAVEL === 'real' && INP && typeof INP.travelLim === 'function') {
       const D = TRAVEL_DRAWN; Object.assign(D, link);
-      for (const k of ['de', 'da', 'dr']) if (typeof D[k] === 'number') D[k] = Math.max(-1, Math.min(1, D[k] / INP.travelLim(k)));
+      for (const k of ['de', 'da', 'dr']) if (typeof D[k] === 'number') D[k] = Math.max(-1, Math.min(1, D[k] / INP.travelLim(k, D[k])));   // (WS-904: the elevator's own stop on each side)
       link = D;
     }
     model._lastLink = link;
@@ -5953,8 +5954,9 @@
       // bolted to instead of only sliding with it.
       for (const mv of model.moving || []) {
         const c = mv.c;
-        const ang = c.sgn * (c.k || 1) * (link[c.drive] || 0)
-          + (c.drive2 ? (c.sgn2 || 1) * (c.k2 || 1) * (link[c.drive2] || 0) : 0);
+        const v1 = link[c.drive] || 0, v2 = c.drive2 ? (link[c.drive2] || 0) : 0;   // (WS-904: drawnK, 50_model_codec)
+        const ang = c.sgn * drawnK(c, c.drive, v1, c.k || 1) * v1
+          + (c.drive2 ? (c.sgn2 || 1) * drawnK(c, c.drive2, v2, c.k2 || 1) * v2 : 0);
         const base = mv.base, pos = mv.posAttr.array, nv = mv.g.nv;
         const px = c.p[0], py = c.p[1], pz = c.p[2];
         const ax = c.ax[0], ay = c.ax[1], az = c.ax[2];
@@ -6263,8 +6265,9 @@
     if (model.surfParts && !still) for (const s of model.surfParts) {   // G731
       if (!s.posAttr || !s.posAttr.array) continue;
       if (brkWhole(s)) continue;                                  // G1818
-      const ang = s.sgn * (s.k || 1) * (link[s.drive] || 0)
-        + (s.drive2 ? (s.sgn2 || 1) * (s.k2 || 1) * (link[s.drive2] || 0) : 0);   // G209, B22: k2
+      const v1 = link[s.drive] || 0, v2 = s.drive2 ? (link[s.drive2] || 0) : 0;   // (WS-904: drawnK, 50_model_codec)
+      const ang = s.sgn * drawnK(s, s.drive, v1, s.k || 1) * v1
+        + (s.drive2 ? (s.sgn2 || 1) * drawnK(s, s.drive2, v2, s.k2 || 1) * v2 : 0);   // G209, B22: k2
       const b = s.base, out = s.posAttr.array;
       const ax = s.axis, ca = Math.cos(ang), sa = Math.sin(ang), C1 = 1 - ca;
       // G239: a FOWLER TRANSLATES as well as turning — aft along the chord
@@ -6409,8 +6412,9 @@
       if (!r.posAttr || !r.posAttr.array) continue;
       if (brkWhole(r)) continue;                                  // G1818
       const h = r.hinge;
-      const ang = h.sgn * (h.k || 1) * (link[h.drive] || 0)
-        + (h.drive2 ? (h.sgn2 || 1) * (h.k2 > 0 ? h.k2 : (h.drive2 === 'dr' && typeof genTravel === 'function' ? genTravel('rudder') : 1)) * (link[h.drive2] || 0) : 0);   // B22
+      const v1 = link[h.drive] || 0, v2 = h.drive2 ? (link[h.drive2] || 0) : 0;   // (WS-904: drawnK, 50_model_codec)
+      const ang = h.sgn * drawnK(h, h.drive, v1, h.k || 1) * v1
+        + (h.drive2 ? (h.sgn2 || 1) * drawnK(h, h.drive2, v2, h.k2 > 0 ? h.k2 : (h.drive2 === 'dr' && typeof genTravel === 'function' ? genTravel('rudder') : 1)) * v2 : 0);   // B22
       const ax = h.ax, p = h.p, t0 = r.tip;
       const x = t0[0] - p[0], y = t0[1] - p[1], z = t0[2] - p[2];
       const st = h.slide ? Math.abs(link[h.drive] || 0) : 0;
@@ -25490,6 +25494,13 @@
   // real travel (GEN_TRAVEL, the cockpit's stops) instead of one radian; input.js write() reads it. No parameter: today's
   try { if (/[?&]travel=real(&|$)/.test(location.search || '')) window.FLYDIY_TRAVEL = 'real'; } catch (e) {}
   // (the garage row's follow: the computed angle of the aeroplane on the stand, degrees)
+  // WS-904: the garage's travel rows show the MEASURED travel when ticked to auto (64_gen_build genControlTravel's
+  // def.params.travel.measured; degrees, to the row's half-degree step): 'eUp' / 'eDn' / 'aUp' / 'aDn' / 'rud'
+  window.FLYDIY_TRAVEL_AUTO = k => {
+    const M = def && def.params && def.params.travel ? def.params.travel.measured : null;
+    const r = M ? (k === 'aUp' || k === 'aDn' ? M.ail : M[k]) : null;
+    return Number.isFinite(r) && r > 0 ? Math.round(r * 180 / Math.PI * 2) / 2 : null;
+  };
   window.FLYDIY_STEER_AUTO = () => (def && def.nodes && typeof steerAutoDeg === 'function' ? Math.round(steerAutoDeg(def) * 2) / 2 : null);
   // AEROSTEP (dev, the user's test 22 Dec: the old stepping and the new on the same build): ?aerostep=1 the air every substep, 3 the shipped
   try { const m = /[?&]aerostep=([1-6])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_AEROSTEP = +m[1]; } catch (e) {}
@@ -25590,6 +25601,16 @@
     // TRAVEL-TRY 3: the ground speed the hand's rudder travel fades in with (input.js travelLim: the pedal also turns the
     // steered wheel, twSteer x dr - a taxi keeps today's whole wheel angle)
     if (INP && typeof INP.travelSpeed === 'function' && window.FLYDIY_TRAVEL === 'real' && sim && typeof sim.cgVel === 'function') { const v = sim.cgVel(); INP.travelSpeed(Math.hypot(v[0], v[2])); }
+    // WS-904: the hand's stops are THIS aeroplane's travel (def.params.travel: measured on its airframe or its garage rows),
+    // handed in whenever the flown def changes (a reference compare: nothing each frame but that)
+    // ...and the DRAWN surfaces turn through it in both modes (A0 31 Dec; visual only: 50_model_codec drawnK)
+    { const tv = def && def.params ? def.params.travel : null;
+      if (tv !== travelHanded) {
+        travelHanded = tv;
+        if (INP && typeof INP.setTravel === 'function') INP.setTravel(tv);
+        window.FLYDIY_DRAWN_TRAVEL = tv && tv.rud > 0 ? { eUp: tv.eUp, eDn: tv.eDn, aUp: tv.aUp, aDn: tv.aDn, rud: tv.rud,
+          stab: !!tv.stab } : null;
+      } }
     // G3325 (AP-TOGGLE): THE TAKEOVER - a hand on a flight control (the stick, the pedals, the lever, the brakes: INP.flown,
     // never a view key or a trim) while the autopilot flies takes the aeroplane, as a pilot's hand on the yoke does; the
     // toggle says so, a press gives it back

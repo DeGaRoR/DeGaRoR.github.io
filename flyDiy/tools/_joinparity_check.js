@@ -316,6 +316,7 @@ const DOORS = {
     '_dmgtyre_check', 'dmgtyre_evidence', '_taxiclear_lib',
     // (STEER-2, 28 Dec: GATE STEERNEW flies the C172 and Archaeopteryx files through PT.specOf, the game's join)
     '_steernew_check',
+    '_travel_check',                                 // WS-904: the validated set and the C172 / Cub through PT.specOf
     // (G2799, the census of 20 Oct: ALTIPORT-ARRIVAL's trace and gate, FLOAT-AP's probe, TOUR-REAL's node twin, PILOT-PROFILE)
     'altiport_trace', '_altiport_check', 'floats_probe', 'tour_real_node', '_profile_check'],
   viaTreecrash: ['_dmg_instruments_check', '_destto_check',

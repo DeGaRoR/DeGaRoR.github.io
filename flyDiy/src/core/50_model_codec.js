@@ -236,13 +236,30 @@ function makeHingeBinding(skin, surfaces) {
 }
 
 // Rodrigues rotation of (base - p) about unit axis by (angle * w), + p.
+// WS-904: THE DRAWN TRAVEL IS THE AEROPLANE'S OWN. A hinge's `k` (radians of surface per unit of ctl) is the payload's,
+// baked when the drawing was joined; the page publishes the flown aeroplane's own travel (def.params.travel: measured on
+// its airframe, or its garage rows) as window.FLYDIY_DRAWN_TRAVEL, and every drawn hinge on the stick's three drives
+// turns through THAT: the elevator its up stop going up and its down stop going down, each aileron its own up or down
+// (the left one goes up with da > 0: "da > 0 rolls right, which is right aileron DOWN", 63_gen_wing; +z is the left),
+// the rudder (and a ruddervator's rudder share) the rudder's. A stabilator keeps its own travel (its rows); a flap, a
+// water rudder, an airbrake keep theirs. Nothing published (a headless rig, a page before the def): the payload's k, the
+// same bits as before. Visual only: no force reads it
+function drawnK(s, drive, v, kDef) {
+  const T = typeof window !== 'undefined' ? window.FLYDIY_DRAWN_TRAVEL : null;
+  if (!T) return kDef;
+  if (drive === 'dr') return T.rud;
+  if (drive === 'de') return T.stab ? kDef : (v > 0 ? T.eUp : T.eDn);
+  if (drive === 'da') { const P = s.p || s.pivot; const left = !!P && P[2] > 0; return (left ? v > 0 : v < 0) ? T.aUp : T.aDn; }
+  return kDef;
+}
 function applyHinges(hb, surfaces, base, pos, ctl) {
   surfaces.forEach((s, si) => {
     // A surface may answer to TWO inputs. A V-tail ruddervator is the reason:
     // it is the elevator and the rudder at once, symmetric in one and
     // antisymmetric in the other, and a vertex can only carry one surface id.
-    const ang = s.sgn * (s.k || 1) * (ctl[s.drive] || 0)
-      + (s.drive2 ? (s.sgn2 || 1) * (s.k2 || 1) * (ctl[s.drive2] || 0) : 0);
+    const v1 = ctl[s.drive] || 0, v2 = s.drive2 ? (ctl[s.drive2] || 0) : 0;
+    const ang = s.sgn * drawnK(s, s.drive, v1, s.k || 1) * v1
+      + (s.drive2 ? (s.sgn2 || 1) * drawnK(s, s.drive2, v2, s.k2 || 1) * v2 : 0);
     const g = hb.per[si], [px, py, pz] = s.p, [ax, ay, az] = s.ax;
     for (let j = 0; j < g.idx.length; j++) {
       const i = g.idx[j], a = ang * g.w[j];

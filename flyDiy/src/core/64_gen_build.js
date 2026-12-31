@@ -1065,6 +1065,90 @@ function genSpecAtFuel(S, litres) {
 // `parts` ride along for the skin generator and the editor; the solver spreads
 // only what it knows about and ignores them.
 // ---------------------------------------------------------------------------
+// WS-904 (the user 31 Dec: "All planes calculate their figures from the structure or dedicated editor fields. Nothing hard
+// coded ever, or fitted to a single plane."): HOW FAR EACH CONTROL SURFACE MOVES, per aeroplane, MEASURED on its own
+// airframe by the probe - the same rule for every plane, no type data, no table. Each figure is the travel (radians of
+// the solver's ctl: the strip turns tau x ctl, so under ?travel=real ctl IS the surface's travel) the aeroplane needs
+// for one job, prop off, the CG as built, the cruise stab trim genTrim has just solved:
+//   ELEVATOR UP    hold the wing's stall attitude at the stall speed, clean and with the landing flap (the larger),
+//                  times TRAVEL_RULE.upMargin (the flare in ground effect and the pitch rate to get there);
+//   ELEVATOR DOWN  the elevator range across the whole lift curve at the clean stall speed: from holding the stall
+//                  attitude to holding zero lift (the push that unstalls the wing from the up stop);
+//   AILERON        a steady roll of TRAVEL_RULE.pb2V (the helix angle pb/2V, the classic roll-power figure) at
+//                  1.2 Vs clean: the travel whose rolling moment meets the wing's own roll damping at that rate;
+//                  up and down the same until a rule splits them (the solver has ONE da for both wings: the physics
+//                  takes the mean of the two rows);
+//   RUDDER         the sideslip of a crosswind of TRAVEL_RULE.xwVs0 x Vs0 straight across at 1.2 Vs, held straight
+//                  (the probe is prop off: the engine's push is not in this rule yet - the gentle side, USER 31 Dec
+//                  12:57 "a slight inaccuracy that helps players" at slow speed).
+// A garage row replaces its figure, absent = measured (degrees, * Garage 31 Dec: each in its surface's own part): the
+// rudder spec.controls.rudder.travel, the ailerons spec.controls.aileron.travelUp / travelDn, the elevator
+// spec.controls.elevator.travelUp / travelDn (the garage shows them on the stabilator's own two rows, stabUp / stabDn,
+// extended to every tail - one elevator travel, never two; clampSpec keeps tail.stabUp for a stabilator only).
+// The figures land on def.params.travel only: nothing else on the def moves (the probe runs on its own sim).
+const TRAVEL_RULE = { upMargin: 1.3, pb2V: 0.07, xwVs0: 0.2, Vroll: 1.2, Vxw: 1.2 };
+function genControlTravel(def, S) {
+  const P = def.params, g = P.gen || {};
+  const D2R = Math.PI / 180, row = v => (Number.isFinite(+v) && +v > 0 ? +v * D2R : null);
+  const C = (S && S.controls) || {}, T = (S && S.tail) || {};
+  // (a STABILATOR's stabUp / stabDn are its panel's travel, already in its tau - 62_gen_aero genStabilatorOf - so they are
+  //  not the hand's stop: its stop is measured like every other elevator's, in the same ctl the solver turns it by)
+  const R = { rud: C.rudder, ail: C.aileron, ele: T.ctl === 'stabilator' ? null : C.elevator };
+  const sim = makeSim(def, null);
+  sim.reset(0);
+  const W = sim.totalM * 9.81;
+  const Vs = g.VsMeas || g.Vs, Vs0 = g.VsFlap || Vs;
+  const aS = Number.isFinite(g.aStall) ? g.aStall : 0.85 * genStallAngle(def);
+  const ldg = P.flaps ? (P.flaps.ldg ?? 1) : 0;
+  const lin = (set, read, base) => { set(0.20); const m = read(); set(0); const d = (m - base) / 0.20; return Math.abs(d) < 1e-9 ? 0 : -base / d; };
+  // the elevator that balances the pitch at speed V and body angle a, flap f
+  const deAt = (V, a, f) => {
+    sim.ctl.flap = f;
+    const r0 = genProbeAt(sim, V, a).pitchUp;
+    const v = lin(x => { sim.ctl.de = x; }, () => genProbeAt(sim, V, a).pitchUp, r0);
+    sim.ctl.flap = 0;
+    return v;
+  };
+  const out = { measured: {} };
+  // ---- elevator ----
+  const upC = deAt(Vs, aS, 0);
+  const upL = ldg > 0 ? deAt(Vs0, Number.isFinite(g.aStallLdg) ? g.aStallLdg : aS, ldg) : upC;
+  // zero lift: the body angle where the probe's lift crosses 0 at the clean stall speed (secant from 0 and the stall)
+  let a0 = 0;
+  { const L = a => genProbeAt(sim, Vs, a).Fy;
+    let x0 = 0, f0 = L(0), x1 = aS, f1 = L(aS);
+    for (let i = 0; i < 6 && Math.abs(f1 - f0) > 1e-9; i++) { const x2 = x1 - f1 * (x1 - x0) / (f1 - f0); x0 = x1; f0 = f1; x1 = Math.max(-0.4, Math.min(0.4, x2)); f1 = L(x1); }
+    a0 = x1; }
+  const dnZ = deAt(Vs, a0, 0);
+  out.measured.eUp = Math.max(upC, upL) * TRAVEL_RULE.upMargin;
+  out.measured.eDn = Math.max(0, upC - dnZ);
+  out.parts = { upClean: upC, upLdg: upL, holdZeroLift: dnZ, aZeroLift: a0, aStall: aS };   // (the referee table's columns)
+  // ---- aileron: the roll rate pb/2V at Vroll x Vs, its damping against the aileron's moment ----
+  { const V = TRAVEL_RULE.Vroll * Vs, b = g.span || 10;
+    const a = genAlphaForLift(sim, V, W, 0.85 * genStallAngle(def));
+    const [xA, yU] = sim.axes();
+    const vel = [0, 0, 0];
+    for (let k = 0; k < 3; k++) vel[k] = -V * (CORE_MATH.cos(a) * xA[k] + CORE_MATH.sin(a) * yU[k]);
+    const p = TRAVEL_RULE.pb2V * 2 * V / b;
+    const om = [xA[0] * p, xA[1] * p, xA[2] * p];
+    const r0 = sim.probe(vel, false, om).rollLeft;
+    out.measured.ail = Math.abs(lin(x => { sim.ctl.da = x; }, () => sim.probe(vel, false, om).rollLeft, r0)); }
+  // ---- rudder: the crosswind's sideslip held straight ----
+  { const V = TRAVEL_RULE.Vxw * Vs, bet = Math.atan2(TRAVEL_RULE.xwVs0 * Vs0, V);
+    const vel = [-V * CORE_MATH.cos(bet), 0, -V * CORE_MATH.sin(bet)];
+    const r0 = sim.probe(vel).yawLeft;
+    out.measured.rud = Math.abs(lin(x => { sim.ctl.dr = x; }, () => sim.probe(vel).yawLeft, r0)); }
+  const M = out.measured;
+  out.eUp = row(R.ele && R.ele.travelUp) ?? M.eUp;
+  out.eDn = row(R.ele && R.ele.travelDn) ?? M.eDn;
+  out.aUp = row(R.ail && R.ail.travelUp) ?? M.ail;
+  out.aDn = row(R.ail && R.ail.travelDn) ?? M.ail;
+  out.rud = row(R.rud && R.rud.travel) ?? M.rud;
+  out.stab = T.ctl === 'stabilator';   // (its drawn panel keeps its own rows' travel: 50_model_codec drawnK)
+  P.travel = out;
+  return out;
+}
+
 function buildGen(specIn) {
   const R = resolveSpec(specIn || GEN_DEFAULT);
   const S = R.spec;
@@ -1203,6 +1287,7 @@ function buildGen(specIn) {
     params.gen.aStallLdg = gClean.aStall;
   }
   genTrim(def);
+  genControlTravel(def, S);   // WS-904: how far each control moves, measured (def.params.travel only)
   return def;
 }
 

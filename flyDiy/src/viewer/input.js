@@ -1063,22 +1063,33 @@
 
     // TRAVEL-TRY (WS-899, A0 30 Dec): under ?travel=real (app.js: window.FLYDIY_TRAVEL) full stick / pedal moves a surface its
     // REAL travel, not one radian: the solver turns the strip by tau x ctl (30_solver: ailTau da, elevTau de, rudTau dr), so ctl
-    // = the travel in radians is tau x travel. The travel is GEN_TRAVEL's (60_gen_spec: the cockpit's stops, one table for every
-    // aeroplane, today the drawing's only). The trims stay in today's units and shift the middle; stick + trim stops at the
+    // = the travel in radians is tau x travel. The trims stay in today's units and shift the middle; stick + trim stops at the
     // travel. The hand only: the autopilot writes ctl itself (bit-identical), the rudder assist stops at the same travel
     // (travelLim, its step's last argument). No parameter: today's, to the bit
-    const TRAVEL_DEG = { de: 28, da: 25, dr: 27 };   // (GEN_TRAVEL's elevator / aileron / rudder, read live when the core is here)
+    // WS-904 (the user 31 Dec: "nothing hard coding on these planes"): THE TRAVEL IS THE AEROPLANE'S OWN - def.params.travel
+    // (64_gen_build genControlTravel: measured on its airframe, or its garage rows), handed in by the page as a build loads
+    // (setTravel). The elevator has its up and its down apart (the stick's sign picks the stop); the ailerons' two rows reach
+    // the solver as their mean (ONE da for both wings, for now). No table: a plane without its travel (a def built before
+    // WS-904) is a GARAGE GAP, said once on the console, and flies today's units, never a made-up travel
     // TRAVEL-TRY 3: THE PEDAL ALSO STEERS THE WHEEL (30_solver: the steered wheel at twSteer x dr), so the rudder's real travel
     // would halve every taxi turn (a Cub's 28.6 deg tail wheel to 13). The rudder's stop fades in with the ground speed the
     // page reports (travelSpeed): today's whole ctl below TRAVEL_V0 (a walk: the fin has no air to speak of), the real travel
     // from TRAVEL_V1 (the take-off run, the air). The elevator and the ailerons: the real travel at any speed
     const TRAVEL_V0 = 4, TRAVEL_V1 = 10;
-    let travelV = 99;
-    function travelLim(k) {
+    let travelV = 99, travelOf = null, travelGapSaid = false;
+    const travelOk = t => !!t && ['eUp', 'eDn', 'aUp', 'aDn', 'rud'].every(x => Number.isFinite(t[x]) && t[x] > 0);
+    function setTravel(t) { travelOf = travelOk(t) ? t : null; travelGapSaid = false; }
+    // k: 'de' / 'da' / 'dr'; sgn (elevator only): > 0 the up stop (nose up, de > 0), < 0 the down stop; absent = the larger
+    function travelLim(k, sgn) {
       if (typeof window === 'undefined' || window.FLYDIY_TRAVEL !== 'real') return 1;
-      const G = typeof GEN_TRAVEL !== 'undefined' ? GEN_TRAVEL : null;
-      const d = G ? (k === 'de' ? G.elevator : k === 'da' ? G.aileron : G.rudder) : TRAVEL_DEG[k];
-      const K = Math.min(1, (Number.isFinite(d) && d > 0 ? d : TRAVEL_DEG[k]) / 57.29577951308232);
+      const t = travelOf;
+      if (!t) {
+        if (!travelGapSaid) { travelGapSaid = true; try { console.warn('[travel] GARAGE GAP: this build carries no control travel (def.params.travel) - today\'s units'); } catch (e) {} }
+        return 1;
+      }
+      const d = k === 'de' ? (sgn > 0 ? t.eUp : sgn < 0 ? t.eDn : Math.max(t.eUp, t.eDn))
+              : k === 'da' ? 0.5 * (t.aUp + t.aDn) : t.rud;
+      const K = Math.min(1, d);
       if (k !== 'dr') return K;
       const f = Math.max(0, Math.min(1, (travelV - TRAVEL_V0) / (TRAVEL_V1 - TRAVEL_V0)));
       return 1 + (K - 1) * f;
@@ -1086,8 +1097,9 @@
     // ---- write: the one door into the aeroplane -----------------------------
     function write(ctl) {
       if (!ctl) return;
-      const kE = travelLim('de'), kA = travelLim('da'), kR = travelLim('dr');
-      ctl.de = clamp(fin(S.pitch.out, 0) * kE + trim, -kE, kE);          // (HOTAS-3: the action's curve is on the value)
+      const kU = travelLim('de', 1), kD = travelLim('de', -1), kA = travelLim('da'), kR = travelLim('dr');
+      const pIn = fin(S.pitch.out, 0);                                   // (WS-904: the up and the down stop apart; 1 and 1 off)
+      ctl.de = clamp(pIn * (pIn >= 0 ? kU : kD) + trim, -kD, kU);        // (HOTAS-3: the action's curve is on the value)
       ctl.da = clamp(fin(S.roll.out, 0) * kA + trimA, -kA, kA);
       ctl.dr = clamp((fin(S.yaw.out, 0) * kR + trimR) * BY_ID.yaw.scale, -kR, kR);
       ctl.thr = clamp(fin(S.throttle.out, 0), 0, 1);
@@ -1204,6 +1216,7 @@
       // WS-291: the pedal alone in ctl units (dr > 0 nose left; no trim), and the assist's level ('auto' resolved)
       pedal: () => clamp(fin(S.yaw.out, 0) * BY_ID.yaw.scale, -1, 1),
       travelLim,
+      setTravel,                                       // WS-904: the page hands in def.params.travel as a build loads
       travelSpeed: v => { travelV = Number.isFinite(v) ? v : 99; },
       pedalsFound,
       rudderAssist: () => { const v = profile.opts && profile.opts.rudderAssist; return RA_LEVELS.includes(v) ? v : (pedalsFound() ? 'off' : 'dir'); },

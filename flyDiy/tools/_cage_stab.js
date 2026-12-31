@@ -102,8 +102,20 @@ const GROUP = ['8b · tail — stab & elevator', [
     // tailplane): the whole panel turns about its quarter chord (60_gen_spec GEN_STABILATOR: tail.ctl 'stabilator',
     // its travel up and down at full stick); no elevator is cut. Off: stab + elevator, every build before it
     ['stAllMove', 'all-moving tailplane (stabilator)', 0, 1, 1, ['no: stab + elevator', 'yes: the whole tailplane turns']],
-    ['stabUp',   'stabilator travel up (deg)',   3, 30, 0.5, { when: P => !!+P.stAllMove }],
-    ['stabDn',   'stabilator travel down (deg)', 1, 20, 0.5, { when: P => !!+P.stAllMove }],
+    // (WS-904, * Garage 31 Dec: under ?travel=real the stabilator's two say 'all-moving tail' beside the elevator's two in
+    //  the one 'travel' group, so switching stAllMove shows what changed; live keeps its words)
+    ['stabUp',   ((typeof window !== 'undefined' && window.FLYDIY_TRAVEL === 'real') || (typeof location !== 'undefined' && /[?&]travel=real(&|$)/.test(location.search || ''))) ? 'all-moving tail travel up (deg)' : 'stabilator travel up (deg)',   3, 30, 0.5, { when: P => !!+P.stAllMove }],
+    ['stabDn',   ((typeof window !== 'undefined' && window.FLYDIY_TRAVEL === 'real') || (typeof location !== 'undefined' && /[?&]travel=real(&|$)/.test(location.search || ''))) ? 'all-moving tail travel down (deg)' : 'stabilator travel down (deg)', 1, 20, 0.5, { when: P => !!+P.stAllMove }],
+    // WS-904: THE ELEVATOR'S TRAVEL, up and down apart, on a stab + elevator (a stabilator has its own two rows above:
+    // one elevator travel on any tail, never two). Ticked = absent = measured on this aeroplane (64_gen_build
+    // genControlTravel); untick to set it by hand (spec.controls.elevator.travelUp / travelDn). REGISTERED ONLY under
+    // ?travel=real, as the rudder's. A value set before the tail turned all-moving stays in the card, unread (the join
+    // writes null for a stabilator; ticking stAllMove off brings it back)
+    ...(((typeof window !== 'undefined' && window.FLYDIY_TRAVEL === 'real') || (typeof location !== 'undefined' && /[?&]travel=real(&|$)/.test(location.search || ''))) ? [
+    ['stElevUp', 'elevator travel up (deg)', 2, 45, 0.5, { when: P => !+P.stAllMove, follow: () => (typeof window !== 'undefined' && typeof window.FLYDIY_TRAVEL_AUTO === 'function' ? window.FLYDIY_TRAVEL_AUTO('eUp') : null),
+     followTitle: 'auto - measured on this aeroplane: enough to hold the wing at its stall, with a margin for the flare; untick to set it by hand' }],
+    ['stElevDn', 'elevator travel down (deg)', 2, 45, 0.5, { when: P => !+P.stAllMove, follow: () => (typeof window !== 'undefined' && typeof window.FLYDIY_TRAVEL_AUTO === 'function' ? window.FLYDIY_TRAVEL_AUTO('eDn') : null),
+     followTitle: 'auto - measured on this aeroplane: enough to push the wing from its stall down to no lift; untick to set it by hand' }]] : []),
     ['stCut',    'stab / elevator', 0, 2, 1,
      ['uncut', 'hinge only', 'horn balance'], { when: P => !+P.stAllMove }],
     ['stCutGap', 'slot width',      0, 0.05, 0.001,

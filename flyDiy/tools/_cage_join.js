@@ -1118,6 +1118,17 @@ function cageJoinSpec(P, M, T) {
     if (M.elevChord > 0) ct.elevator = { chord: M.elevChord };
     if (M.rudChord > 0) ct.rudder = { chord: M.rudChord };
   }
+  // WS-904: THE TRAVEL SET BY HAND (rows registered under ?travel=real only: finRudTravel, stElevUp / stElevDn), stated in
+  // both states once the row exists - a number when set, null when ticked to auto (the merge takes a stale one off,
+  // clampSpec deletes it: absent = measured, 64_gen_build genControlTravel). No row (live): nothing written
+  { const tv = v => (v != null && Number.isFinite(+v) && +v > 0 ? +v : null);
+    // (an uncut surface has no record of its own: a set travel opens one with chord null, which clampSpec fills with the
+    //  default chord that flies there - genNullToDefault; a travel ticked to auto on no record writes nothing)
+    const put = (srf, key, v) => { const ct = spec.controls || (spec.controls = {}); const x = tv(v);
+      if (!ct[srf]) { if (x == null) return; ct[srf] = { chord: null }; } ct[srf][key] = x; };
+    if (P.finRudTravel !== undefined) put('rudder', 'travel', P.finRudTravel);
+    if (P.stElevUp !== undefined) put('elevator', 'travelUp', +P.stAllMove ? null : P.stElevUp);
+    if (P.stElevDn !== undefined) put('elevator', 'travelDn', +P.stAllMove ? null : P.stElevDn); }
   // the V (2026-09-04): the cant the stab layer built, clampSpec's own
   // envelope (20-55) bounds it. SPEC-FIXPOINT (A3): when the join measured
   // the tail it OWNS the type and states it - 'conventional' included, with

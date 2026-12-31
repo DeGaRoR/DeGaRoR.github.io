@@ -112,6 +112,13 @@ const GROUP = ['8 · tail — fin (2D)', [
      ['uncut', 'hinge only', 'horn balance']],
     ['finCutGap',     'slot width',     0, 0.05, 0.001,
      { when: P => +P.finCut > 0 }],
+    // WS-904 (the user 31 Dec: "nothing hard coding on these planes"): THE RUDDER'S TRAVEL, each way. Ticked = absent =
+    // measured on this aeroplane (64_gen_build genControlTravel, the row shows it); untick to set it by hand
+    // (spec.controls.rudder.travel, _cage_join). REGISTERED ONLY under ?travel=real (live's row lists stay byte for byte -
+    // the panel, GATE PARTS, GARAGEIDS), as STEER-2's row is
+    ...(((typeof window !== 'undefined' && window.FLYDIY_TRAVEL === 'real') || (typeof location !== 'undefined' && /[?&]travel=real(&|$)/.test(location.search || ''))) ? [['finRudTravel', 'rudder travel each way (deg)', 2, 45, 0.5,
+     { when: P => +P.finCut > 0, follow: () => (typeof window !== 'undefined' && typeof window.FLYDIY_TRAVEL_AUTO === 'function' ? window.FLYDIY_TRAVEL_AUTO('rud') : null),
+       followTitle: 'auto - measured on this aeroplane: the rudder that holds a crosswind of a fifth of its stall speed straight at lift-off; untick to set it by hand' }]] : []),
   ], 'open', { when: P => +P.finOn }],
   // THICKNESS — post-subsurf, per part: flat sides at +-t/2, the rim
   // rounded everywhere on the outline (slot faces stay flat), thickness

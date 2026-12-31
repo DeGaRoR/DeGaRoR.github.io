@@ -1751,6 +1751,14 @@ const GEN_FLAPS = {
 //
 // VISUAL ONLY. `k` has always been a display scale (50_model_codec applyHinges,
 // app.js surfParts) and it stays one — no aerodynamic coefficient reads it.
+//
+// WS-904 (31 Dec, the user: "nothing hard coding on these planes"): THE AEROPLANE'S OWN TRAVEL NOW RULES. The hand's
+// stops under ?travel=real and every drawn aileron, elevator and rudder of the flown aeroplane turn through
+// def.params.travel (64_gen_build genControlTravel: measured on its airframe, or its garage rows; input.js setTravel,
+// 50_model_codec drawnK). What is left of the three numbers below is the PAYLOAD's baked k - the drawing a headless rig
+// poses before any def exists (GATE HINGE's cove and horn sweep, the picture rigs) - and the stabilator's tau scale
+// (genStabilatorOf's K: its live flight, kept to the bit until ?travel=real ships). Both go once the payload takes its k
+// from the def: WS-904's next step, not a source of any flown or drawn travel
 const GEN_TRAVEL = {                       // degrees, each way
   aileron:  25,
   elevator: 28,
@@ -7170,6 +7178,15 @@ function clampSpec(spec) {
   if (S.gear.twSwivel === true && S.gear.twMode == null) S.gear.twMode = 'lock';
   delete S.gear.twSwivel;
   if (!['lock', 'fixed', 'skid'].includes(S.gear.twMode)) delete S.gear.twMode;
+  // WS-904: THE CONTROL TRAVEL SET BY HAND (the garage rows under ?travel=real: the rudder's, the elevator's up / down on
+  // stabUp / stabDn, the ailerons' up / down), degrees each way: 2-45, else no key (measured: 64_gen_build genControlTravel)
+  if (S.controls) for (const [srf, keys] of [['rudder', ['travel']], ['elevator', ['travelUp', 'travelDn']], ['aileron', ['travelUp', 'travelDn']]]) {
+    const c = S.controls[srf];
+    if (c && typeof c === 'object') for (const kk of keys) if (kk in c) {
+      const v = +c[kk];
+      if (c[kk] != null && Number.isFinite(v) && v > 0) c[kk] = Math.min(45, Math.max(2, v)); else delete c[kk];
+    }
+  }
   // STEER-2: the steering angle set by hand (the garage row s2SteerDeg, ?steer=new): 2-45 deg, else no key (computed: 39_ground_path)
   if (S.gear.steerDeg != null) { const v = +S.gear.steerDeg; if (Number.isFinite(v) && v > 0) S.gear.steerDeg = Math.min(45, Math.max(2, v)); else delete S.gear.steerDeg; }
   // (19 Dec) a saved build that still carries the strut its own cage no longer draws (the merge's hole, GEN_JOIN_GEAR_WHEN_CHOSEN): the

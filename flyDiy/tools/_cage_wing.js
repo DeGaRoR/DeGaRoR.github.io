@@ -440,6 +440,15 @@ const WING_ITEMS = [
     ['wgAilOn', 'ailerons', 0, 1, 1],
     ['wgAilSpan', 'ail. span',   0.15, 0.55, 0.01, { when: P => +P.wgAilOn }],
     ['wgAilChord', 'ail. chord', 0.10, 0.35, 0.01, { when: P => +P.wgAilOn }],
+    // WS-904: THE AILERONS' TRAVEL, up and down apart. Ticked = absent = measured on this aeroplane (64_gen_build
+    // genControlTravel: the roll rate it needs against its own roll damping); untick to set it by hand
+    // (spec.controls.aileron.travelUp / travelDn). The solver has one aileron input for both wings: for now the roll
+    // uses the average of the two (the drawing shows each). REGISTERED ONLY under ?travel=real, as the rudder's
+    ...(((typeof window !== 'undefined' && window.FLYDIY_TRAVEL === 'real') || (typeof location !== 'undefined' && /[?&]travel=real(&|$)/.test(location.search || ''))) ? [
+    ['wgAilUp', 'aileron travel up (deg)', 2, 45, 0.5, { when: P => +P.wgAilOn, follow: () => (typeof window !== 'undefined' && typeof window.FLYDIY_TRAVEL_AUTO === 'function' ? window.FLYDIY_TRAVEL_AUTO('aUp') : null),
+     followTitle: 'auto - measured on this aeroplane: the travel for a brisk roll at take-off speed. For now the roll uses the average of up and down; untick to set it by hand' }],
+    ['wgAilDn', 'aileron travel down (deg)', 2, 45, 0.5, { when: P => +P.wgAilOn, follow: () => (typeof window !== 'undefined' && typeof window.FLYDIY_TRAVEL_AUTO === 'function' ? window.FLYDIY_TRAVEL_AUTO('aDn') : null),
+     followTitle: 'auto - measured on this aeroplane: the travel for a brisk roll at take-off speed. For now the roll uses the average of up and down; untick to set it by hand' }]] : []),
     // G2820: drooping ailerons ride the flap lever (only with a flap);
     // Fowler area growth only means something on a Fowler
     // G2823: an index into GEN_STOL.droopSteps (none / 10 / 20 deg), its tiles in the slot
@@ -1123,7 +1132,11 @@ function wingGSpec(P) {
       flap: { type: FLAP_KEYS[Math.round(P.wgFlapType)] || 'none',
               span: P.wgFlapSpan, chord: P.wgFlapChord },
       aileron: { span: (P.wgAilOn == null || +P.wgAilOn) ? P.wgAilSpan : 0,
-                 chord: P.wgAilChord },
+                 chord: P.wgAilChord,
+                 // WS-904: the travel set by hand (wgAilUp / wgAilDn, ?travel=real only): a number when set, null on auto
+                 // (clampSpec deletes it: measured); no row (live): no key
+                 ...(P.wgAilUp !== undefined ? { travelUp: P.wgAilUp != null && +P.wgAilUp > 0 ? +P.wgAilUp : null } : {}),
+                 ...(P.wgAilDn !== undefined ? { travelDn: P.wgAilDn != null && +P.wgAilDn > 0 ? +P.wgAilDn : null } : {}) },
     },
   };
   return gspec;

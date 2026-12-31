@@ -753,7 +753,8 @@ const CAGE_PARTS = [
     place: { type: 'wgFlapType', at: 'along the trailing edge' },
     groups: [
       ['flaps', ['wgFlapType', 'wgFlapSpan', 'wgFlapChord', 'wgFowlerGrow']],
-      ['ailerons', ['wgAilOn', 'wgAilSpan', 'wgAilChord', 'wgDroop']],
+      ['ailerons', ['wgAilOn', 'wgAilSpan', 'wgAilChord', 'wgDroop',
+                    ...(((typeof window !== 'undefined' && window.FLYDIY_TRAVEL === 'real') || (typeof location !== 'undefined' && /[?&]travel=real(&|$)/.test(location.search || ''))) ? ['wgAilUp', 'wgAilDn'] : [])]],   // WS-904: their travel (?travel=real only)
     ] },
 
   // G185: THE CABANE — the struts a parasol wing (and a biplane's upper
@@ -847,6 +848,7 @@ const CAGE_PARTS = [
       ['ventral', ['finVentralOn', 'finVentralShape', 'finVentralH', 'finVentralC', 'finVentralZ', 'finVentralTip']],
       ['construction', ['finCons']],
       ['cut', ['finCut', 'finCutGap']],
+      ...(((typeof window !== 'undefined' && window.FLYDIY_TRAVEL === 'real') || (typeof location !== 'undefined' && /[?&]travel=real(&|$)/.test(location.search || ''))) ? [['travel', ['finRudTravel']]] : []),   // WS-904: the rudder's travel (?travel=real only)
       // `tailRimN` (the rim's facet count, shared with the stab) -> `poly`
       ['thickness', ['finThick', 'finThickTE']],
       ['always solid, guard pair', ['finSolid', 'finRootGuard'], HIDDEN],
@@ -893,7 +895,10 @@ const CAGE_PARTS = [
       // (the trunk lifts out stX / stY / stZ; what stays is the seat and the
       // two angles — G2760: no second 'position' heading)
       ['seat & angles', ['stInc', 'stMount', 'stX', 'stY', 'stZ', 'stCant', 'stIvDir', 'stIvGap', 'stIvReach']],
-      ['cut', ['stCut', 'stCutGap', 'stAllMove', 'stabUp', 'stabDn']],
+      // WS-904 (* Garage 31 Dec): under ?travel=real the travel rows have their own group - the stabilator's two and the
+      // elevator's two (one pair shows on any tail); off, the cut keeps the stabilator's as live has them
+      ...(((typeof window !== 'undefined' && window.FLYDIY_TRAVEL === 'real') || (typeof location !== 'undefined' && /[?&]travel=real(&|$)/.test(location.search || ''))) ? [['cut', ['stCut', 'stCutGap', 'stAllMove']], ['travel', ['stabUp', 'stabDn', 'stElevUp', 'stElevDn']]]
+             : [['cut', ['stCut', 'stCutGap', 'stAllMove', 'stabUp', 'stabDn']]]),
       ['thickness', ['stThick', 'stThickTE']],
       ['always solid, guard pair', ['stSolid', 'stRootGuard'], HIDDEN],
       // the fin's outline laid flat — same corners, same order, "in / out"
