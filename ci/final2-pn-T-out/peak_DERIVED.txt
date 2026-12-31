@@ -1,1 +1,0 @@
-6227168 6142944 6142944 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_derived_check.js --planes
