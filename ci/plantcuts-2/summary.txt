@@ -24,3 +24,5 @@ A LAWN | exit 0 | GATE LAWN: PASS | peak RSS 2695 MiB summed tree / 2811 MiB lar
   A LAWN      PASS    39.6 s
 A COVERBOOT | exit 0 | GATE COVERBOOT: PASS | peak RSS 5651 MiB summed tree / 5617 MiB largest process | wall 248.6 s | 06:58:19-07:02:28Z
   A COVERBOOT PASS   248.6 s
+A ROCKMAP | exit 0 | GATE ROCKMAP: PASS | peak RSS 5897 MiB summed tree / 5864 MiB largest process | wall 314.7 s | 07:02:30-07:07:45Z
+  A ROCKMAP   PASS   314.5 s
