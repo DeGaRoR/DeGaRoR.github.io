@@ -1,0 +1,3 @@
+ws886-1 (A0 REDS), WORKER-10, its own container, ALONE, node only; UTC start 2026-12-31T10:47:21Z; nproc 4; node v22.24.0
+HEAD 297bd1b68257293aa11fc53cb80637bc6b62cef1 (want 297bd1b68257293aa11fc53cb80637bc6b62cef1); parent 6758e30af59175d5cf6f466f64d63c3ee72989ca; want 6758e30af5 (master)
+each gate: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<ID> (the 3 h copy: sed 1800_000 -> 10800_000, cmp'd), from flyDiy/, under a python getrusage wrapper (exit, wall, peak RSS); the control run adds TREEROOM_CONTROL=screen
