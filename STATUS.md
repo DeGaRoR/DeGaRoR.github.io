@@ -1,6 +1,6 @@
-2026-12-31T02:59:57Z
-RUNNING: IDLE since 03:00Z 31 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: coverlayers-1 2d2bd8f30 PUSHED 02:59Z (d83ff28186; 3 checks + build ok; DONE PASS 4 / FAIL 2: COMMITHYGIENE 4.0 s, FLIGHTREC 1.3 s, RECDIVERGE 243.4 s (peak 5.4 GB), CITYHOST 24.0 s PASS; COVER FAIL (2) 59.8 s - 'FAIL 15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out ...' and 'FAIL 15d NO PLANT ON A STRIP ...' (word for word on the branch); COVERBLOCKS FAIL (1) 542.2 s - 'FAIL 7 25 m/s, a simulated slow machine: the field's planting does run late here  (0 plants)'), ws889-3 aba73b952 (A PASS 4 / FAIL 1: GREENGRASS 10a red on the branch; M1 10a FAIL but already red; M2 10c FAIL, caught), b5f3-rollanim acf95e44c (ROLLANIM PASS), pilot-swirltry-6 c1766d8d0, swirlnew-6 8729e833c, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: (empty)
+2026-12-31T06:42:29Z
+RUNNING: coverlayers-2 since 06:42Z 31 Dec (A0; claude/ready/coverlayers-2 = a1506f1d06, on plantcuts-2 093bc4223a and brutus5-final-3 e7faf15733 - both ancestors, checked; alone; every gate alone, 3-hour copy, NODE_OPTIONS 13000; claude/ci-results-coverlayers-2): 5 checks, build, COMMITHYGIENE FLIGHTREC RECDIVERGE CITYHOST COVER COVERBLOCKS (+ every '7 ' row) | then: IDLE (kept free) | DONE: coverlayers-1 2d2bd8f30 (PASS 4 / FAIL 2: COVER 15a 15d, COVERBLOCKS 7), ws889-3 aba73b952 (A PASS 4 / FAIL 1: GREENGRASS 10a; M2 caught), b5f3-rollanim acf95e44c, pilot-swirltry-6 c1766d8d0, swirlnew-6 8729e833c, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 coverlayers-2 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
