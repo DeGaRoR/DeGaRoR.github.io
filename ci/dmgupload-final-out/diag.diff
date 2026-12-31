@@ -1,0 +1,21 @@
+diff --git a/flyDiy/tools/_dmg_upload_check.js b/flyDiy/tools/_dmg_upload_check.js
+index 68d1a56f0a..f71ad2203c 100644
+--- a/flyDiy/tools/_dmg_upload_check.js
++++ b/flyDiy/tools/_dmg_upload_check.js
+@@ -174,12 +174,12 @@ async function child() {
+   // the scene, the wreck's wing structure (wingStructWreck*), and the meshes drawn under the model by name against the fresh
+   // aeroplane's (a wreck object a later build adds is caught by its name's count)
+   const wreckCensus = () => { const m = W.FLIGHT_PROBE.model(); if (!m || !m.grp) return null; let root = m.grp; while (root.parent) root = root.parent;
+-    let twins = 0, ws = 0; const names = {};
++    let twins = 0, ws = 0; const names = {}, desc = {};
+     root.traverse(o => { if (o.userData && o.userData.cutTwin) twins++; if (/^wingStructWreck/.test(o.name || '')) ws++; });
+     m.grp.traverse(o => { if (!o.isMesh || !o.visible) return; let vis = true; for (let q = o.parent; q && q !== m.grp; q = q.parent) if (!q.visible) { vis = false; break; } if (!vis) return;
+-      const k = o.name || o.type; names[k] = (names[k] || 0) + 1; });
+-    return { twins, ws, names }; };
+-  const wreckExtra = (A, B) => { if (!A || !B) return ['no census']; const d = []; for (const k in B.names) if ((B.names[k] || 0) > (A.names[k] || 0)) d.push(k + ' ' + (A.names[k] || 0) + ' -> ' + B.names[k]); return d; };
++      const k = o.name || o.type; names[k] = (names[k] || 0) + 1; const dk = nameOf(o) + ' | mat ' + (o.material ? (o.material.name || '') + ':' + o.material.type : '-'); desc[dk] = (desc[dk] || 0) + 1; });
++    return { twins, ws, names, desc }; };
++  const wreckExtra = (A, B) => { if (!A || !B) return ['no census']; const d = []; for (const k in B.names) if ((B.names[k] || 0) > (A.names[k] || 0)) d.push(k + ' ' + (A.names[k] || 0) + ' -> ' + B.names[k]); if (d.length && A.desc && B.desc) for (const q in B.desc) if ((B.desc[q] || 0) > (A.desc[q] || 0)) d.push('DIAG ' + q + ' ' + (A.desc[q] || 0) + ' -> ' + B.desc[q]); return d; };
+   const hid0 = hiddenNow(); R.hidden0 = hid0 ? hid0.length : null; R.idx0 = idxCensus(); R.vis0 = visMis(); R.wk0 = wreckCensus();
+   // ---- the crash (DMGWALLPATH's): 4 m up, 30 m/s, a trunk 40 m ahead, through the worker
+   const FP = W.FLIGHT_PROBE; W.FLYDIY_SKINBREAK = true; W.FLYDIY_WRECK = true; FP.setManual(true);
