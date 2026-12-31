@@ -1,6 +1,6 @@
-2026-12-31T11:40:10Z
-RUNNING: IDLE since 11:42Z 31 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: b6t-5 6a5685fa0 PUSHED 11:41Z (claude/ci/b6t-1 = 0638c566c5, parent 05d1a4a4db ok; run.sh 5 as committed, exit 0, 10:22-11:38Z: 'REDS C30F W 5 DONE 11:38:48: PASS 46 / FAIL 1 / NO VERDICT 0'; the one FAIL: FLIGHTQ (1) - '  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: ' - word for word the row c30f-W5 had on Brutus-5; build + copy exit 0; logs pushed: line1, line2, line14), gs-rows13 a77a5db4f (13b cover FAILS 6/6, BASE 3/3 and BR 3/3: not the change; '--rows' stops after row 8), groundstore-1 edc5c43de (3d72: PASS 13 / FAIL 1), coverlayers-2 1888aa0d9, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: (empty)
+2026-12-31T12:16:12Z
+RUNNING: b6s-5 since 12:16Z 31 Dec (A0: the Brutus-6 TRIAL slow half, N=5; claude/ci/b6s-1 = 9185378d8b, grandparent b6-trial-1 05d1a4a4db - checked, flyDiy/ identical; alone; bash ci/b6s/run.sh 5 as committed, 12 lines: build, 3-hour copy, AFB0220 STANDYIELD RWYTREES GARAGEIDS DESTTO OPENORDER DMGSCAR APSMOOTH GAUGECULL, then DERIVED list:56 125 11 104 7; claude/ci-results-b6s-5, pushed halfway and at the end) | then: IDLE (kept free) | DONE: b6t-5 ea6079d27+ (PASS 46 / FAIL 1: FLIGHTQ, the Birdman row as on Brutus-5), gs-rows13 a77a5db4f (13b cover FAILS 6/6, BASE 3/3 and BR 3/3: not the change), groundstore-1 edc5c43de, coverlayers-2 1888aa0d9, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 b6s-5 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
