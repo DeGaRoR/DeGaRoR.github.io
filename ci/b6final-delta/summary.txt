@@ -1,0 +1,21 @@
+COMMITHYGIENE PASS (direct)
+BUILT PASS (direct)
+BOOT PASS (direct)
+COVER PASS (direct)
+COVERBLOCKS PASS (direct)
+COVERBLOCKS FAIL (direct) (1) | FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))
+COVERGROW PASS (direct)
+COVERBOOT PASS (direct)
+GREENGRASS PASS (direct)
+WORLDRENDER PASS (direct)
+TREEROOM PASS (direct)
+FRAMECOST PASS (direct)
+UISMOKE PASS (direct)
+ROUNDTRIP PASS (direct)
+BOOTLIFT PASS (direct)
+CLOUD PASS (direct)
+RWYLIGHTS PASS (direct)
+TREEWALK PASS (direct)
+=== CMD exit=0 2026-12-31T13:51:22Z
+=== CMD exit=0 2026-12-31T13:51:22Z
+=== CMD exit=0 2026-12-31T15:54:28Z

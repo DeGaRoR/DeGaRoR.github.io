@@ -9,3 +9,4 @@ cp /tmp/claude-0/s/347597138356/scratchpad/q/qm_b6final-delta ci/b6final-delta/c
 ( cd flyDiy && sed "s/job\.gate\.timeout || 1800_000/job.gate.timeout || 10800_000/" tools/run_gates.js > tools/run_gates_long.js; echo "3-hour copy: $(grep -c 'job.gate.timeout || 10800_000' tools/run_gates_long.js) line(s) changed; the tested tree NOT rebuilt" | tee ../ci/b6final-delta/long_copy.txt; git -C .. status --porcelain --untracked-files=no | sed 's/^/tracked change: /' | tee -a ../ci/b6final-delta/long_copy.txt )
 bash /tmp/claude-0/s/347597138356/scratchpad/b6f_list.sh
 HEADCHECK git rev-parse HEAD = 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 = the job's ref 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8
+end 2026-12-31T15:54:28Z
