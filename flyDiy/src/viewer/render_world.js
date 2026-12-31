@@ -851,6 +851,16 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // match is uILit 0.9 on every preset (the leafy one is 1.242 without tree shadows) - barkLit is that ABSOLUTE 0.9 (it
   // replaces uILit on a bark sheet, so the shadowed presets' uILit 0.9 + shade x1.38 keep it matched too)
   let TREELIGHT_OLD = false; try { TREELIGHT_OLD = /[?&]treelight=old(?:&|$)/.test(location.search || ''); } catch (e) {}
+  // WS-897 (the user 30 Dec: "impostors often look lined up ... It feels like they all show the same side to the camera"): THE CARD
+  // TURNS WITH ITS TREE. The instance matrix carries the 3D tree's random yaw and the card read only its place and size, so every tree
+  // of a kind showed the same side of its sheet, and at the hand-over a turned tree became an unturned card. The view direction goes
+  // into the tree's own frame before the fold, the quad and the sheet's normals come back out (impYawGlsl); the shadow pass and the
+  // stand cards' composer the same. ?impyaw=old = as before (the instance's axis read as unturned)
+  let IMPYAW_OLD = false; try { IMPYAW_OLD = /[?&]impyaw=old(?:&|$)/.test(location.search || ''); } catch (e) {}
+  // the instance's yaw as its x axis on the ground (cos, -sin) and its two ground axes; a tilt-free matrix is assumed, as the card's sway is a shear
+  const impYawGlsl = () => (IMPYAW_OLD ? 'vec2 impY = vec2(1.0, 0.0);'
+    : 'vec2 impY = instanceMatrix[0].xz; impY = dot(impY, impY) > 1e-12 ? normalize(impY) : vec2(1.0, 0.0);') +
+    ' vec3 impAx = vec3(impY.x, 0.0, impY.y), impAz = vec3(-impY.y, 0.0, impY.x);';   // world = impAx x + up y + impAz z; local = (impAx . v, v.y, impAz . v)
   const IMPK = { flat: 1.30, mean: 0.05, vary: 0.10, barkWrap: 1, barkSSS: 0, barkFlat: 1, barkSolid: 0, barkCut: 0.4, barkLit: 0.9, far: TREELIGHT_OLD ? 1 : 0, soft: 1 };   // far 0 (TREELIGHT, the user 30 Dec 15:13: the cards "cast on ground, but not on each other"): no tree shadow on the cards, the ground keeps it; ?treelight=old = 1
   const uBarkW = { value: IMPK.barkWrap }, uBarkS = { value: IMPK.barkSSS }, uBarkF = { value: IMPK.barkFlat },
         uBarkSol = { value: IMPK.barkSolid }, uBarkCut = { value: IMPK.barkCut },   // and its alpha: the 3-tap union's share, a floor on its cut
@@ -5429,21 +5439,25 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const cardMat = () => CARD_MAT || (CARD_MAT = new THREE.ShaderMaterial({ userData: { progOwner: 'forest / canopy cover / tree cards' },
       uniforms: { uCol: IMPA.U.col, uNrm: IMPA.U.nrm, uDir: { value: new THREE.Vector3(0, 1, 0) }, uG: { value: IMP_G }, uTile: { value: IMP_TILE }, uPass: { value: 0 } },
       vertexShader: [
-        'attribute vec3 aPos;', 'attribute float aS, aL, aCy, aDiam, aLev;', 'uniform vec3 uDir;',
-        'varying vec2 vUvI;', 'flat varying float vL, vLev;',
+        'attribute vec3 aPos;', 'attribute float aS, aL, aCy, aDiam, aLev, aYaw;', 'uniform vec3 uDir;',
+        'varying vec2 vUvI;', 'flat varying float vL, vLev;', 'flat varying vec2 vY;', 'flat varying vec3 vDir;',
         'void main() {',
         '  vec3 ctr = aPos + vec3(0.0, aCy * aS, 0.0);',
-        '  vec3 upRef = abs(uDir.y) > 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);',
-        '  vec3 rgt = normalize(cross(upRef, uDir)), upv = cross(uDir, rgt);',
-        '  vec3 wp = ctr + (rgt * position.x + upv * position.y) * (aDiam * aS);',
+        // WS-897: each tree of the block at its own yaw (stand_cards' makeRotationY): the tile's direction in the tree's frame, the quad back out
+        '  vY = vec2(cos(aYaw), -sin(aYaw)); vec3 impAx = vec3(vY.x, 0.0, vY.y), impAz = vec3(-vY.y, 0.0, vY.x);',
+        '  vec3 dL = vec3(dot(impAx, uDir), uDir.y, dot(impAz, uDir)); vDir = dL;',
+        '  vec3 upRef = abs(dL.y) > 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);',
+        '  vec3 rgt = normalize(cross(upRef, dL)), upv = cross(dL, rgt);',
+        '  vec3 off = (rgt * position.x + upv * position.y) * (aDiam * aS);',
+        '  vec3 wp = ctr + impAx * off.x + vec3(0.0, off.y, 0.0) + impAz * off.z;',
         '  vUvI = uv; vL = aL; vLev = aLev;',
         '  gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);',
         '}'].join('\n'),
       fragmentShader: [
         'uniform highp sampler2DArray uCol, uNrm;', 'uniform vec3 uDir;', 'uniform float uG, uTile, uPass;',
-        'varying vec2 vUvI;', 'flat varying float vL, vLev;',
+        'varying vec2 vUvI;', 'flat varying float vL, vLev;', 'flat varying vec2 vY;', 'flat varying vec3 vDir;',
         'void main() {',
-        '  vec3 dI = uDir;',
+        '  vec3 dI = vDir;',
         '  vec2 pp = vec2(dI.x, dI.z) / (abs(dI.x) + abs(dI.z) + max(dI.y, 0.0) + 1e-5);',
         '  vec2 oc = clamp(vec2(pp.x + pp.y, pp.x - pp.y), -1.0, 1.0);',
         '  vec2 gp = (oc * 0.5 + 0.5) * (uG - 1.0);',
@@ -5460,7 +5474,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         '  vec4 tc = t0 * wB.x + t1 * wB.y + t2 * wB.z; float cov = max(tc.a, 1e-4);',
         '  if (uPass < 0.5) { gl_FragColor = vec4(clamp(tc.rgb / cov * vLev, 0.0, 1.0), 1.0); }',
         '  else { vec4 n0 = textureLod(uNrm, vec3(uvA, vL), 0.0), n1 = textureLod(uNrm, vec3(uvB, vL), 0.0), n2 = textureLod(uNrm, vec3(uvC, vL), 0.0);',
-        '         vec4 nc = n0 * wB.x + n1 * wB.y + n2 * wB.z; gl_FragColor = vec4(clamp(nc.rgb / cov, 0.0, 1.0), clamp(nc.a / cov, 0.0, 1.0)); }',
+        '         vec4 nc = n0 * wB.x + n1 * wB.y + n2 * wB.z; vec3 nn = clamp(nc.rgb / cov, 0.0, 1.0) * 2.0 - 1.0;',
+        '         nn = vec3(vY.x * nn.x - vY.y * nn.z, nn.y, vY.y * nn.x + vY.x * nn.z);',   // (WS-897: the tree's normal turned with it, into the card's frame)
+        '         gl_FragColor = vec4(nn * 0.5 + 0.5, clamp(nc.a / cov, 0.0, 1.0)); }',
         '  #include <colorspace_fragment>',
         '}'].join('\n'),
       side: THREE.DoubleSide, depthTest: true, depthWrite: true, toneMapped: false }));
@@ -5478,8 +5494,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const rt = BAKE_RT.rt, rtN = BAKE_RT.rtN;
       const g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1, 1);
       g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv);
-      const n = E.length, P3 = new Float32Array(n * 3), S1 = new Float32Array(n), L1 = new Float32Array(n), C1 = new Float32Array(n), D1 = new Float32Array(n), V1 = new Float32Array(n);
-      E.forEach(({ e, a }, i) => { P3[i * 3] = e.x; P3[i * 3 + 1] = 0; P3[i * 3 + 2] = e.z; S1[i] = e.s; L1[i] = IMPA.sheetOf(a.layer); C1[i] = a.cy; D1[i] = a.diam; V1[i] = impLevelOf(a.key + '|rungs'); });
+      const n = E.length, P3 = new Float32Array(n * 3), S1 = new Float32Array(n), L1 = new Float32Array(n), C1 = new Float32Array(n), D1 = new Float32Array(n), V1 = new Float32Array(n), Y1 = new Float32Array(n);
+      E.forEach(({ e, a }, i) => { P3[i * 3] = e.x; P3[i * 3 + 1] = 0; P3[i * 3 + 2] = e.z; S1[i] = e.s; L1[i] = IMPA.sheetOf(a.layer); C1[i] = a.cy; D1[i] = a.diam; V1[i] = impLevelOf(a.key + '|rungs');
+                                   Y1[i] = IMPYAW_OLD ? 0 : (+e.yaw || 0); });   // (WS-897: the tree's own yaw; an entry without one stands unturned)
+      g.setAttribute('aYaw', new THREE.InstancedBufferAttribute(Y1, 1));
       g.setAttribute('aPos', new THREE.InstancedBufferAttribute(P3, 3)); g.setAttribute('aS', new THREE.InstancedBufferAttribute(S1, 1));
       g.setAttribute('aL', new THREE.InstancedBufferAttribute(L1, 1)); g.setAttribute('aCy', new THREE.InstancedBufferAttribute(C1, 1));
       g.setAttribute('aDiam', new THREE.InstancedBufferAttribute(D1, 1)); g.setAttribute('aLev', new THREE.InstancedBufferAttribute(V1, 1));
@@ -5629,13 +5647,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // the eye's distance, for the same inner collapse as the draw
             'float dCam = length((uCam - modelMatrix[3].xyz) - ctr);',
             // the quad faces the SUN, and the fold reads the sun's view
-            'vec3 L = normalize(uSunDir);',
+            // (WS-897: in the tree's own frame - the sheet is - and the quad back out by the yaw)
+            impYawGlsl(),
+            'vec3 Lw = normalize(uSunDir), L = vec3(dot(impAx, Lw), Lw.y, dot(impAz, Lw));',
             'vImpDir = normalize(vec3(L.x / sX, L.y / sY, L.z / sX));',
             'vec3 upRef = abs(vImpDir.y) > 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);',
             'vec3 rgt = normalize(cross(upRef, vImpDir));',
             'vec3 upv = cross(vImpDir, rgt);',
             'vec3 off = (rgt * position.x + upv * position.y) * uDiam;',
-            'vec3 wp = ctr + vec3(off.x * sX, off.y * sY, off.z * sX);',
+            'vec3 wp = ctr + impAx * (off.x * sX) + vec3(0.0, off.y * sY, 0.0) + impAz * (off.z * sX);',
             'vUvI = uv;',
             'vec4 mvPosition = modelViewMatrix * vec4(wp, 1.0);',
             'gl_Position = projectionMatrix * mvPosition;',
@@ -5767,12 +5787,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', '#include <common>\n' +
             'uniform vec3 uCam;\nuniform float uNearB, uFarB, uFadeB, uFadeW;\nuniform vec2 uThin;\n' + SWAY_GLSL + '\nuniform vec3 uKeyD;\nvarying vec3 vFarP;\n' +
-            'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH; varying vec2 vImpR;\n' +
+            'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH; varying vec2 vImpR;\nflat varying vec2 vImpY;\n' +
             (rdy ? 'uniform highp sampler2D uRdy;\nuniform vec4 uRdyG;\n' : '') +
             (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nuniform float uImpMaxD;\nflat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
           // The quad is built around the instance's own axes, NOT the screen's.
-          // Instances carry a random yaw for the 3D tier; impostors ignore it
-          // and read only position and scale out of the instance matrix. Scale
+          // Instances carry a random yaw for the 3D tier; the card reads it too
+          // (WS-897: the view turned into the tree's frame, the quad and the
+          // normals turned back - impYawGlsl), with position and scale. Scale
           // is non-uniform: the exact trick is to do everything in the
           // UNSCALED shape's space — pick the view with the direction divided
           // by the scale, lay the quad out there, then scale the offsets back.
@@ -5793,7 +5814,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'vec3 camL = uCam - modelMatrix[3].xyz;',    // camera in chunk-local space
             'vec3 toCam = camL - ctr;',
             'float dCam = length(toCam);',
-            'vImpDir = normalize(vec3(toCam.x / sX, toCam.y / sY, toCam.z / sX));',
+            // WS-897: THE VIEW IN THE TREE'S OWN FRAME (the sheet was baked unturned; the 3D tree stands turned by the instance's yaw)
+            impYawGlsl() + ' vImpY = impY;',
+            'vec3 toL = vec3(dot(impAx, toCam), toCam.y, dot(impAz, toCam));',
+            'vImpDir = normalize(vec3(toL.x / sX, toL.y / sY, toL.z / sX));',
             'vec3 upRef = abs(vImpDir.y) > 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);',
             'vec3 rgt = normalize(cross(upRef, vImpDir));',
             'vec3 upv = cross(vImpDir, rgt);',
@@ -5808,7 +5832,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'float hT = fract(sin(dot(floor((iPos.xz + modelMatrix[3].xz) * 4.0), vec2(12.9898, 78.233))) * 43758.5453);',
             'fade *= clamp((keep * 1.05 - hT) * 20.0, 0.0, 1.0);',
             'vec3 off = (rgt * position.x + upv * position.y) * (uDiam * fade);',
-            'vec3 wp = ctr + vec3(off.x * sX, off.y * sY, off.z * sX);',
+            'vec3 wp = ctr + impAx * (off.x * sX) + vec3(0.0, off.y * sY, 0.0) + impAz * (off.z * sX);',   // (the quad back out by the yaw)
             // THE CARD LEANS (CLIMATE K4) BY THE MESH'S OWN LAW (LOOK-1, the user 2 Dec: "it should synchronize with the
             // impostor swaying, so no jump when LOD changes"): trees.js's treeSway, with the same foot (the instance's, in the
             // world) and the same height (the card point's metres above it), so at the LOD edge the card moves as the tree
@@ -5842,7 +5866,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'uniform float uG, uILit, uLeaf, uWrapK, uSSSK, uSSSP, uISpec, uNearB, uFadeW, uIGainK, uISolid, uTile;\nuniform vec4 uITone;\n' +
             (inst ? 'flat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uIGain, uICut, uHue, uSat, uLight, uLightB, uLayerK;\n' : 'uniform float uIGain, uICut, uHue, uSat, uLight, uBark, uLightB, uLayerK;\n') +
             '#include <packing>\nuniform float uTrunkOn, uIFar, uFarOn, uISoft;\nuniform vec4 uSoftT;\nuniform sampler2D uFarMap;\nuniform mat4 uFarVP;\nvarying vec3 vFarP;\n' +
-            'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit;\nuniform highp sampler2DArray uImpC, uImpN;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH; varying vec2 vImpR;\nuniform vec4 uIRoot;\nuniform float uICrown;\n' +
+            'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit;\nuniform highp sampler2DArray uImpC, uImpN;\nflat varying vec2 vImpY;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH; varying vec2 vImpR;\nuniform vec4 uIRoot;\nuniform float uICrown;\n' +
             // (impSRGB is kept for the bench's dials; the sheet itself is decoded by
             // the sampler since r186 - see the map_fragment replacement)
             'vec3 impSRGB(vec3 c) { return mix(pow((c + 0.055) / 1.055, vec3(2.4)), c / 12.92, step(c, vec3(0.04045))); }')
@@ -5915,6 +5939,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // (the crown as a cylinder of 0.45 of the card's half width, seen from dI: the point's place round the trunk)
             'if (uICrown > 0.0) { vec3 _d = normalize(dI), _rg = normalize(cross(abs(_d.y) > 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0), _d)), _up = cross(_d, _rg); vec2 _q = vUvI * 2.0 - 1.0;',
             '  vec3 _p = _rg * _q.x + _up * _q.y + _d * sqrt(max(0.0, 0.2 - _q.x * _q.x)); nBake = normalize(mix(nBake, normalize(vec3(_p.x, length(_p.xz) * 0.55 + 0.01, _p.z)), uICrown * _lf)); }',
+            // WS-897: the sheet's normal (the tree's own frame) turned by the instance's yaw before lighting
+            'nBake = vec3(vImpY.x * nBake.x - vImpY.y * nBake.z, nBake.y, vImpY.y * nBake.x + vImpY.x * nBake.z);',
             'vec3 nImpV = normalize((viewMatrix * vec4(nBake, 0.0)).xyz);',
           ].join('\n'))
           // the substitution that buys the rig; both: r186 declares geometryNormal
