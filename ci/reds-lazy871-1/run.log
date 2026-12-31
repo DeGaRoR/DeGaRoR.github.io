@@ -24,3 +24,19 @@ pushed (A LAZY run 1): ecdd511106
 LAZY exit 0, wall 118 s
   ok   default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it (page 1, worker 1)
 GATE LAZY: PASS
+pushed (A LAZY run 2): f973e39c2a
+=== CMD exit=0 2026-12-31T06:41:46Z
+=== CMD 2026-12-31T06:41:46Z: [ -f ci/reds-lazy871-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/lz_m1.sh $PWD; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD reds-lazy871-1 "M1 LAZY"
+M1 inserted before line 344
+node --check (mutant) ok
+--- /workspace/wt-job-reds-lazy871-1/flyDiy/tools/_lazy_check.js	2026-12-31 06:37:11.099152775 +0000
++++ /workspace/wt-mut-lazy871-1/flyDiy/tools/_lazy_check.js	2026-12-31 06:41:48.496327075 +0000
+@@ -343,2 +343,3 @@
+       const dem = await r.page.evaluate(() => window.ROUTE_DRAW.ready().then(() => ({ loaded: window.ROUTE_DRAW.loaded(), ran: window.FLYDIY_ROUTE_RAN }), e => ({ err: String(e && e.message) }))).catch(e => ({ err: String(e) }));
++        await r.page.evaluate(n => fetch(n).then(x => x.text()), RNAME).catch(() => 0); await sleep(1000);
+       // WS-871: the context's requests include the service worker's own install fetch (sw true), which is not the page's; the page asks once, the worker at most once
+M1 copy: a plain cp -a of the worktree; only tools/_lazy_check.js edited (the diff above); no git command run in it, nothing committed
+LAZY exit 1, wall 116 s
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it (page 2, worker 1)
+GATE LAZY: FAIL (1)
+M1 copy removed

@@ -1,0 +1,9 @@
+M1 inserted before line 344
+node --check (mutant) ok
+--- /workspace/wt-job-reds-lazy871-1/flyDiy/tools/_lazy_check.js	2026-12-31 06:37:11.099152775 +0000
++++ /workspace/wt-mut-lazy871-1/flyDiy/tools/_lazy_check.js	2026-12-31 06:41:48.496327075 +0000
+@@ -343,2 +343,3 @@
+       const dem = await r.page.evaluate(() => window.ROUTE_DRAW.ready().then(() => ({ loaded: window.ROUTE_DRAW.loaded(), ran: window.FLYDIY_ROUTE_RAN }), e => ({ err: String(e && e.message) }))).catch(e => ({ err: String(e) }));
++        await r.page.evaluate(n => fetch(n).then(x => x.text()), RNAME).catch(() => 0); await sleep(1000);
+       // WS-871: the context's requests include the service worker's own install fetch (sw true), which is not the page's; the page asks once, the worker at most once
+M1 copy: a plain cp -a of the worktree; only tools/_lazy_check.js edited (the diff above); no git command run in it, nothing committed
