@@ -1,0 +1,1 @@
+card: mass 2488 kg, static thrust 14588 N, static T/W 0.598 (lineupTW 0.3); nose-over cap GP.cap 0.906 {"ratio":0.8278376523856271,"cap":0.9059747377262705,"hT":1.8535134761785,"hCg":1.5067041542375659,"d":0.32567187369854933}; VTailUp 26.5 m/s; thrRampS 2 s; twSteer 0.5 twMode undefined
