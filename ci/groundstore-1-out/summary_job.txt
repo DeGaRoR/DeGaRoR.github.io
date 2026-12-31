@@ -1,0 +1,130 @@
+groundstore-1 HEAD 8ea8bac6749a961876619f96dfc2cdf9740d8170 node v22.24.0 nproc 4 start 2026-12-31T05:20:09Z; e7faf15733 (final-3) ancestor: yes
+CHECK src/viewer/cover_ring.js | exit 0
+CHECK src/viewer/render_world.js | exit 0
+CHECK src/viewer/app.js | exit 0
+CHECK tools/_coverblocks_check.js | exit 0
+BUILD | exit 0 | 4 s (never committed)
+LONG COPY | cmp: differs (tools/run_gates.js tools/run_gates_long.js differ: char 209375, line 1957)
+== COVERBLOCKS start 05:20:13: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   COVERBLOCKS exit 1 05:29:34; peak RSS of all node processes 4556 MB, of the biggest one 4517 MB (4626368 /opt/node22/bin/node _coverblocks_check.js); OOM kills during 0
+GATE COVERBLOCKS
+  FAIL 15d a new ground key drops every kept square  (0 dropped of 90)
+  FAIL 15f the warm asks the paved squares round the stand into the store, within its budget  (0 squares by the paving within 120 m, 0 asked in 0 slices, 0 kept, 0 ms (probe 0))
+GATE COVERBLOCKS: FAIL (2)
+(exit code 1)
+COVERBLOCKS FAIL   558.6 s
+   timing:   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
+   timing:   ok   2 the memory is steady on the budgets of the game at 40 m/s  (88 MB at first, at most 99)
+   timing:   ok   12 40 m/s: the pool lent meshes back and kept under its cap  (cover 170 reused, 53 held, 2.8 MB; grass 246 reused, 36 held, 10.3 MB; lawn 398 reused, 62 held, 17.01 MB)
+   timing:   ok   12 20 m/s: the pool lent meshes back and kept under its cap  (cover 77 reused, 47 held, 2.91 MB; grass 117 reused, 29 held, 2.98 MB; lawn 187 reused, 77 held, 23.31 MB)
+   timing:   (standing: planting 2.974 ms a picture without, 6.228 ms with (node, the three rings); memory 31.307659149169922 MB without, 32.64018630981445 MB with the corridor)
+   timing:   ok   14c with it the rings waited on pictures with no room (and only with it), and planted no more in all on the take-off than without (the work moved, none added)  (pictures cut 403 (without 0); planting a picture 6.598 -> 6.598 look-ms (cover 3.515 -> 3.515, grass 1.245 -> 1.245, lawn 1.837 -> 1.837))
+   timing:   (real clock, stand..20 m/s, 171 pictures: planting ms a picture without -> with: cover 1.34 -> 1.49 (queued 0 -> 0), grass 0.80 -> 0.82 (queued 0 -> 0), lawn 3.26 -> 2.02 (queued 1 -> 1))
+   timing:   (real clock, 20..28 m/s, 68 pictures: planting ms a picture without -> with: cover 2.76 -> 4.65 (queued 0 -> 0), grass 4.55 -> 2.72 (queued 0 -> 0), lawn 2.73 -> 4.37 (queued 8 -> 5))
+   timing:   (real clock, 28..35 m/s, 61 pictures: planting ms a picture without -> with: cover 8.10 -> 4.61 (queued 1 -> 1), grass 2.72 -> 3.07 (queued 0 -> 1), lawn 2.55 -> 4.37 (queued 104 -> 106))
+   timing:   (real clock, climb, 180 pictures: planting ms a picture without -> with: cover 4.61 -> 4.31 (queued 1 -> 1), grass 1.36 -> 1.34 (queued 1 -> 1), lawn 0.53 -> 0.56 (queued 81 -> 77))
+   timing:   (real clock, nearest gap during the take-off without -> with: cover 235 -> 245 m, grass 173 -> 171 m, lawn 2 -> 3 m)
+   timing:   ok   15a the store answered (and only when on)  (52 squares answered, 96 asked, 96 kept (0.5 MB), 29.9 ms asking; of the answered squares' points PT-MEMO held 1336 of 15028)
+   row 15 of COVERBLOCKS, every line word for word:
+     15. GROUND-STORE: the grass rings' 1 m lattice kept for the session gives the same plants, and an edit drops it
+       ok   15a cover: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (217 cells 16ab1053 / 217 16ab1053)
+       ok   15a grass: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (410 cells 915a7a02 / 410 915a7a02)
+       ok   15a the store answered (and only when on)  (52 squares answered, 96 asked, 96 kept (0.5 MB), 29.9 ms asking; of the answered squares' points PT-MEMO held 1336 of 15028)
+       ok   15c every kept square is what a fresh ask gives  (96 squares, 0 differ)
+       ok   15b a replantBox drops the squares in its box, keeps the rest  (96 -> 90 kept, 6 dropped)
+       FAIL 15d a new ground key drops every kept square  (0 dropped of 90)
+       ok   15e off by default (?groundstore=1 = on): no store, no warm
+       FAIL 15f the warm asks the paved squares round the stand into the store, within its budget  (0 squares by the paving within 120 m, 0 asked in 0 slices, 0 kept, 0 ms (probe 0))
+== COVERBLOCKS_nodrop start 05:29:34: COVERBLOCKS_CONTROL=nodrop NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   COVERBLOCKS_nodrop exit 1 05:38:58; peak RSS of all node processes 4525 MB, of the biggest one 4486 MB (4594376 /opt/node22/bin/node _coverblocks_check.js); OOM kills during 0
+GATE COVERBLOCKS
+  FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))
+  FAIL 15d a new ground key drops every kept square  (0 dropped of 96)
+  FAIL 15f the warm asks the paved squares round the stand into the store, within its budget  (0 squares by the paving within 120 m, 0 asked in 0 slices, 0 kept, 0 ms (probe 0))
+GATE COVERBLOCKS: FAIL (3)
+(exit code 1)
+COVERBLOCKS FAIL   564.4 s
+   timing:   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
+   timing:   ok   2 the memory is steady on the budgets of the game at 40 m/s  (88 MB at first, at most 104)
+   timing:   ok   12 40 m/s: the pool lent meshes back and kept under its cap  (cover 170 reused, 53 held, 2.8 MB; grass 247 reused, 36 held, 9.88 MB; lawn 398 reused, 62 held, 17.01 MB)
+   timing:   ok   12 20 m/s: the pool lent meshes back and kept under its cap  (cover 77 reused, 47 held, 2.91 MB; grass 118 reused, 26 held, 3.67 MB; lawn 187 reused, 77 held, 23.31 MB)
+   timing:   (standing: planting 3.175 ms a picture without, 6.497 ms with (node, the three rings); memory 32.75946807861328 MB without, 31.77092742919922 MB with the corridor)
+   timing:   ok   14c with it the rings waited on pictures with no room (and only with it), and planted no more in all on the take-off than without (the work moved, none added)  (pictures cut 403 (without 0); planting a picture 6.598 -> 6.598 look-ms (cover 3.515 -> 3.515, grass 1.245 -> 1.245, lawn 1.837 -> 1.837))
+   timing:   (real clock, stand..20 m/s, 171 pictures: planting ms a picture without -> with: cover 2.05 -> 1.39 (queued 0 -> 0), grass 0.77 -> 0.95 (queued 0 -> 0), lawn 1.95 -> 3.00 (queued 0 -> 1))
+   timing:   (real clock, 20..28 m/s, 68 pictures: planting ms a picture without -> with: cover 2.57 -> 5.50 (queued 0 -> 0), grass 2.40 -> 3.78 (queued 0 -> 0), lawn 4.97 -> 2.54 (queued 2 -> 3))
+   timing:   (real clock, 28..35 m/s, 61 pictures: planting ms a picture without -> with: cover 4.62 -> 4.17 (queued 0 -> 0), grass 2.98 -> 4.59 (queued 1 -> 0), lawn 4.73 -> 2.65 (queued 94 -> 59))
+   timing:   (real clock, climb, 180 pictures: planting ms a picture without -> with: cover 4.61 -> 4.22 (queued 1 -> 1), grass 1.73 -> 1.26 (queued 1 -> 1), lawn 0.50 -> 0.58 (queued 83 -> 74))
+   timing:   (real clock, nearest gap during the take-off without -> with: cover 238 -> 245 m, grass 172 -> 174 m, lawn 0 -> 0 m)
+   timing:   ok   15a the store answered (and only when on)  (54 squares answered, 96 asked, 96 kept (0.5 MB), 24.1 ms asking; of the answered squares' points PT-MEMO held 1386 of 15606)
+   row 15 of COVERBLOCKS_nodrop, every line word for word:
+     15. GROUND-STORE: the grass rings' 1 m lattice kept for the session gives the same plants, and an edit drops it
+       ok   15a cover: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (217 cells 16ab1053 / 217 16ab1053)
+       ok   15a grass: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (410 cells 915a7a02 / 410 915a7a02)
+       ok   15a the store answered (and only when on)  (54 squares answered, 96 asked, 96 kept (0.5 MB), 24.1 ms asking; of the answered squares' points PT-MEMO held 1386 of 15606)
+       ok   15c every kept square is what a fresh ask gives  (96 squares, 0 differ)
+       FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))
+       FAIL 15d a new ground key drops every kept square  (0 dropped of 96)
+       ok   15e off by default (?groundstore=1 = on): no store, no warm
+       FAIL 15f the warm asks the paved squares round the stand into the store, within its budget  (0 squares by the paving within 120 m, 0 asked in 0 slices, 0 kept, 0 ms (probe 0))
+   the control's two lines:   FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop)) || GATE COVERBLOCKS: FAIL (3)
+== COMMITHYGIENE start 05:38:58: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   COMMITHYGIENE exit 0 05:39:02; peak RSS of all node processes 88 MB, of the biggest one 49 MB (51168 /opt/node22/bin/node _commit_hygiene.js); OOM kills during 0
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     3.6 s
+== COVER start 05:39:02: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
+   COVER exit 0 05:40:02; peak RSS of all node processes 1467 MB, of the biggest one 1428 MB (1462528 /opt/node22/bin/node _cover_check.js); OOM kills during 0
+GATE COVER
+GATE COVER: PASS
+COVER     PASS    59.5 s
+   timing:   ok   3 the tufts draw as before  (cover 9)
+   timing:   ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (964 cut, median 0.301; 945 wild, median 0.325)
+   timing:   ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1298 updates)
+   timing:   ok   21a the field grass: smoothness 1, contrast 1.05, brightness x0.86, root 1 over 1.4 of the tuft down to 0.003  (1 1.05 2.5043 1 1.4 0.003)
+   timing:   ok   21e the ferns: smoothness 0.80, contrast 1.00, brightness x0.89, colour x1.20, roots 0.845 over 1.183 down to 0.0072  (0.8 1 0.1464 1.3746; 0.8450 1.1830 0.0072)
+   timing:   ok   21f the big bushes, leaves only: smoothness 0.76, contrast 2.21 round the picture's own linear mean, brightness x1.32; the bark as it was; roots 0.764 over 1.046 down to 0.0158  (0.76 2.21 0.11 0.3577 1.08; bark light 0.4927)
+   timing:   ok   21h the flowers' and small bushes' roots 0.41 of the way to 1 over 1.4, down to 0.0158; the water lilies none  (0.9705 1.3410 0.0158; 0.9410 1.1050 0.0158)
+   timing:   ok   21k the red bushes alone: brightness x1.30, roots 0.92 over 1.00 down to 0.0285  (1.3; 0.9200 1.0000 0.0285)
+   timing:   ok   22a the full rung: the user's GRASS-PANEL row (30 Dec 14:54: "Look at that, easier on the graphics card, looks denser IMHO and much farther") - 20 tufts a m2 x2.2 tall, even, from 5 to 160 m, taper 1.1, no far thinning, 64 m blocks (the user's row of 30 Dec, reach and block cut after the flights: +1.6 ms work at the take-off with 310 / 6, +1.5 ms at home with 220; the user: reduce the length until it's not possible anymore), cut grass floored at 0.8 m; the bigger rocks to 800 m  (160 1.1 1 27 100 160 5 20 2.2 4 15,110 0 0.8 4000; 800 200 64 3000 536 1064 1144)
+   timing:   ok   22c Gamer's trees: whole to 50 m, light to 80, half the foliage to 120, the same triangle budget; Retro, Current and Ultra keep theirs  (retro off mid, current lean mid, gamer full mid80, ultra full far)
+== COVERGROW start 05:40:02: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+   COVERGROW exit 0 05:43:27; peak RSS of all node processes 1117 MB, of the biggest one 1078 MB (1104384 /opt/node22/bin/node _covergrow_check.js); OOM kills during 0
+GATE COVERGROW
+GATE COVERGROW: PASS
+COVERGROW PASS   203.2 s
+   timing:   ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (9826 popped, 6 frames with over 50)
+== COVERBOOT start 05:43:27: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   COVERBOOT exit 0 05:47:47; peak RSS of all node processes 5665 MB, of the biggest one 5626 MB (5761124 /opt/node22/bin/node _coverboot_check.js); OOM kills during 0
+GATE COVERBOOT: PASS
+COVERBOOT PASS   258.3 s
+== GREENGRASS start 05:47:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GREENGRASS
+   GREENGRASS exit 0 05:48:25; peak RSS of all node processes 682 MB, of the biggest one 643 MB (658976 /opt/node22/bin/node _greengrass_check.js); OOM kills during 0
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GREENGRASS PASS    36.5 s
+   timing:   ok   7b feather 1: it runs into the next node and no further, the meadow itself unchanged  (524 tufts over 30.5-34 m, 0 past 36 m, meadow 30813 -> 30813)
+   timing:   ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (76078 tufts, green / red 0.83)
+== GRASSSIDES start 05:48:25: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GRASSSIDES
+   GRASSSIDES exit 0 05:48:39; peak RSS of all node processes 1151 MB, of the biggest one 1112 MB (1139156 /opt/node22/bin/node _grass_sides_check.js); OOM kills during 0
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GRASSSIDES PASS    12.6 s
+== LAWN start 05:48:39: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAWN
+   LAWN exit 0 05:49:19; peak RSS of all node processes 2924 MB, of the biggest one 2885 MB (2954372 /opt/node22/bin/node _lawn_check.js); OOM kills during 0
+GATE LAWN
+GATE LAWN: PASS
+LAWN      PASS    38.5 s
+   timing:   info the lawn's cells: 194 built, mean 1.8 ms, the slowest 9.2 ms (dens 300, cell 4 m, node)
+   timing:   ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
+   timing:   ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
+   timing:   ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 7.21 ms (the near grass 2.01, the lawn 5.19))
+== ROCKMAP start 05:49:19: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+   ROCKMAP exit 0 05:54:37; peak RSS of all node processes 5866 MB, of the biggest one 5827 MB (5967036 /opt/node22/bin/node _rockmap_check.js); OOM kills during 0
+GATE ROCKMAP: PASS
+ROCKMAP   PASS   316.1 s
+   timing: ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+   timing: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.93 ms (max 27.0), total 1509 ms, instances 66428]
+   timing: ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 8978, rocks 59855, renders 3, sprites 45, last plan 0.01 ms]
+   timing: ok   9c ...for at most the share and the cell it had started: 1.5 ms on any frame, 1.00 on the mean (a cell = 1 ms)  [mean 0.42, most 1.09 ms]
+   timing: ok   9f ...with a share four times too big it costs more than 9c allows  [mean 1.15, most 2.62 ms]
+== PACKINPUTS start 05:54:37: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PACKINPUTS
+2026-12-31T05:54:37Z STOPPED by WORKER-7 on * A0 REDS' order (8ea8bac674 withdrawn by its owner): ROCKMAP, the gate running at the order, finished and is above; PACKINPUTS was killed within a second of its start; PACKINPUTS, HANGARVIEW, UISMOKE, BOOT, FRAMECOST NOT RUN on 8ea8bac674. The whole job reruns on 3de0cae44e in ci/groundstore-1-3de0/.
