@@ -1,0 +1,28 @@
+f2-w7 HEAD 7024da201706ccf8cb104858b112b7c5f8ce8020 node v22.24.0 nproc 4 start 2026-12-31T18:27:43Z
+BUILD (sources only, .joincache removed) | exit 0 | 3 s (never committed)
+sha256sum of the built files:
+   a3c38516dbb5792186e04bfe9bd3121bd26c54c64ad01547d453053a8d0bca4d  index.html
+   53d96f6f1eaa99c772ffd1b45056ce439145db58d5752353999583a395496836  dev.html
+   cfeab6d3186871a5c1c39de1517517bf21cc004f8d32c1186e86df315b7c6fd6  sw.js
+   732192d588d5d2ee204934cb73ed4ed481d5298f9e3b208aff8c34436d7caed4  version.json
+   da319c6d2c82717fa95ecf7bb6c7f254772bdb740cc21706b63f5099d5020750  tools/flight_core.js
+LONG COPY | cmp: differs
+== DMGUPLOAD1 start 18:27:46: NODE_OPTIONS=--max-old-space-size=13000 node tools/_dmg_upload_check.js --shard=1/3
+   DMGUPLOAD1 exit 0 18:37:23; peak RSS of all node processes 9834 MB, of the biggest one 9796 MB (10031564 /opt/node22/bin/node --max-old-space-size=6000 /tmp/claude-0/s/037449165271/scratchpad/f2w7/wt/flyDiy/tools/_dmg_upload_check.js --); OOM kills during 0
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 1/3]
+GATE DMGUPLOAD: PASS
+   DMGUPLOAD1 metal / extra / ROLL-OUT SHOT lines, word for word:
+     GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 1/3]
+       cub: fresh - 373 drawn buffers checked, 0 stale; the crash {"br":93,"wreck":13,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 373 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":18385,"subs":31562,"contexts":3}; drawn meshes by class {"mesh":53,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":142,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":549174,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+       cub THE ROLL-OUT SHOT: fresh - {"frames":667,"worst":0,"shot":666}; after the crash - {"frames":632,"worst":0,"shot":631} (the shot’s wreck resets 0)
+       cub: the wreck objects at the crash {"twins":28,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+       cub: fresh - 290 drawn buffers checked, 0 stale; the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 290 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":17291,"subs":20040,"contexts":3}; drawn meshes by class {"mesh":45,"still":1,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":141,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":549174,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+       cub THE ROLL-OUT SHOT: fresh - {"frames":667,"worst":0,"shot":666}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+       cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+== TAKEOFF start 18:37:23: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAKEOFF
+   TAKEOFF exit 0 18:42:41; peak RSS of all node processes 1052 MB, of the biggest one 901 MB (923260 /opt/node22/bin/node _takeoff_check.js); OOM kills during 0
+GATE TAKEOFF: PASS
+TAKEOFF   PASS   316.4 s
+   timing: crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 17.0 s CPU, 16.4 s wall
+tracked files changed after (the build only): 7
+DONE f2-w7 2026-12-31T18:42:41Z
