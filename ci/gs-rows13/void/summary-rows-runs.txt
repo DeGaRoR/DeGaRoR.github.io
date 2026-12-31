@@ -1,0 +1,33 @@
+gs-rows13 (WORKER-5) - A/B: BASE e7faf15733 / BR 3d72cb4324, interleaved
+08:47:32 BASE tree: HEAD e7faf15733003d270e918d59c9cc1a7e53a397a7; build exit 0
+08:47:53 BR tree: HEAD 3d72cb4324d295099fe76f3d72615a9efddde9c6; build exit 0
+08:48:19 run 1 BASE (e7faf15733) start 08:48:19, --rows 13: exit 0, wall 0.1 s; last line: rows 13 alone: 0 failed
+      run 1 BASE: no row-13 line; its last 20 lines:
+      | GATE COVERBLOCKS
+      | rows 13 alone: 0 failed
+08:48:23 run 1 printed no 13b line: all six run with --rows 13,13b (run 1's log kept as run0-BASE-rows13.log)
+08:48:23 run 1 BASE (e7faf15733) start 08:48:23, --rows 13,13b: exit 0, wall 0.1 s; last line: rows 13,13b alone: 0 failed
+      run 1 BASE: no row-13 line; its last 20 lines:
+      | GATE COVERBLOCKS
+      | rows 13,13b alone: 0 failed
+08:48:26 run 2 BR (3d72cb4324) start 08:48:26, --rows 13,13b: exit 0, wall 0.1 s; last line: rows 13,13b alone: 0 failed
+      run 2 BR: no row-13 line; its last 20 lines:
+      | GATE COVERBLOCKS
+      | rows 13,13b alone: 0 failed
+08:48:30 run 3 BASE (e7faf15733) start 08:48:30, --rows 13,13b: exit 0, wall 0.1 s; last line: rows 13,13b alone: 0 failed
+      run 3 BASE: no row-13 line; its last 20 lines:
+      | GATE COVERBLOCKS
+      | rows 13,13b alone: 0 failed
+08:48:34 run 4 BR (3d72cb4324) start 08:48:34, --rows 13,13b: exit 0, wall 0.1 s; last line: rows 13,13b alone: 0 failed
+      run 4 BR: no row-13 line; its last 20 lines:
+      | GATE COVERBLOCKS
+      | rows 13,13b alone: 0 failed
+08:48:38 run 5 BASE (e7faf15733) start 08:48:38, --rows 13,13b: exit 0, wall 0.1 s; last line: rows 13,13b alone: 0 failed
+      run 5 BASE: no row-13 line; its last 20 lines:
+      | GATE COVERBLOCKS
+      | rows 13,13b alone: 0 failed
+08:48:42 run 6 BR (3d72cb4324) start 08:48:42, --rows 13,13b: exit 0, wall 0.0 s; last line: rows 13,13b alone: 0 failed
+      run 6 BR: no row-13 line; its last 20 lines:
+      | GATE COVERBLOCKS
+      | rows 13,13b alone: 0 failed
+08:48:45 DONE gs-rows13 (6 runs)
