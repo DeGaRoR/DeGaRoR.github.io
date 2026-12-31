@@ -281,3 +281,18 @@ TERRAINMATCH FAIL   562.9 s
    timing:   ok   potato w24 overrun start: |drawn - terrainH| p95 1.5 mm (<= 5), worst -9.1 (<= 30) off 5 creased / stepped points  (worst at -4876.9,-15536.3 on tier (patch))
    timing:   ok   potato w24 lane: |drawn - terrainH| p95 0.2 mm (<= 5), worst -2.4 (<= 30) off 0 creased / stepped points  (worst at -4682.8,-15536 on strip:grass)
 == CONTACT start 12:26:08: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CONTACT
+   CONTACT exit 1 12:33:10; peak RSS of all node processes 2668 MB, of the biggest one 2188 MB (2240948 /opt/node22/bin/node _contact_check.js); OOM kills during 0
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202338 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110530 <= 1977)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+  FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+GATE CONTACT: FAIL
+(exit code 1)
+CONTACT   FAIL   420.0 s
+   timing:   ok   Jolene road past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 389992, mean 0, p5 -2.8, p95 2.9 mm)
+   timing:   ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 362087, mean 0.4, p5 -5.6, p95 8.9 mm)
+   timing:   ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 117630, mean -0.2, p5 -3.4, p95 1.4 mm)
+== LOOKS start 12:33:10: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LOOKS
