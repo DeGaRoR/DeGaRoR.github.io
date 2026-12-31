@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-31T10:45:52Z (UTC)
+- updated: 2026-12-31T12:16:06Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, STAND BY (idle; send a JOB). savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE. BUSY: b6s-9. savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- none. STAND BY.
+- b6s-9 (A0, the Brutus-6 TRIAL SLOW half, N=9, 12 lines: 9 slow gates + DERIVED list:123/9/53/21): claude/ci/b6s-1 = 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e (grandparent 05d1a4a4db: checked), NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6s/run.sh 9 <out>, alone -> claude/ci-results-b6s-9 (pushed after every line). Hold check: no real-clock or browser line added since c30f; nothing HELD.
 
 ## Queue (in order)
 - (empty)
