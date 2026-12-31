@@ -12,3 +12,5 @@ COVER | exit 1 | GATE COVER: FAIL (2) | peak RSS 1210 MiB summed tree / 1182 MiB
   COVER count row:   ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
   COVER count row:   ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock 0.9 as bright as undarkened  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
 COVER     FAIL   123.0 s
+COVERGROW | exit 0 | GATE COVERGROW: PASS | peak RSS 1160 MiB summed tree / 1128 MiB largest process | wall 279.7 s | 03:26:51-03:31:30Z
+COVERGROW PASS   279.3 s
