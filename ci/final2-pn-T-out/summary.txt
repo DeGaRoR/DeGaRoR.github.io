@@ -132,3 +132,10 @@ HOUSEWORKER PASS   858.0 s
    timing:   partial: garage:town 7254 ms wall here, 2 ms of it waiting on the worker (local: 11418 ms)
    timing:   partial: garage:settle 35022 ms wall here, 7 ms of it waiting on the worker (local: 33577 ms)
 == STRIPWORKER start 03:38:46: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+   STRIPWORKER exit 0 03:49:47; peak RSS of all node processes 8302 MB, of the biggest one 8224 MB (8421688 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_stripworker_check.js --ch); OOM kills during 0
+GATE STRIPWORKER
+GATE STRIPWORKER: PASS
+STRIPWORKER PASS   661.2 s
+   timing: 1. asked 27 (asked), stood from the worker 27, built on the page 0, missed 0; the worker 34104 ms; strips of the island 27
+   timing: 7. the end state: 27 strip meshes, 0 merged, 5 on their refined vertices; 27 landings, 947 ms in all, the longest 135.1 ms (w20) on this machine
+== INSTANT start 03:49:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
