@@ -24,3 +24,9 @@ GEN       PASS  1159.9 s
 GATE DMGNOSE: PASS
 DMGNOSE   PASS   579.2 s
 == line 8 start 13:28:27: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,RODROW
+   line 8 exit 0 13:40:29
+GATE RODROW: PASS
+GATE PARKED: PASS
+RODROW    PASS   599.7 s
+PARKED    PASS   722.3 s
+== line 9 start 13:40:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STORYPACK
