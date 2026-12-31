@@ -1,0 +1,148 @@
+swirlnew-7 HEAD 0dd60416015abc6cce98aacdf253c0e84db56a8c node v22.24.0 nproc 4 start 2026-12-31T04:11:52Z; 7e1a23bc62 ancestor: yes
+LONG COPY | cmp: differs (tools/run_gates.js tools/run_gates_long.js differ: char 208768, line 1952); diff: < const timeoutMs = job.gate.timeout || 1800_000;|> const timeoutMs = job.gate.timeout || 10800_000;|
+CHECK src/core/30_solver.js | exit 0
+CHECK tools/_engtorque_check.js | exit 0
+BUILD | exit 0 | 3 s
+== COMMITHYGIENE start 04:11:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+   COMMITHYGIENE exit 0 04:12:01; peak RSS of all node processes 146 MB, of the biggest one 101 MB (103904 /opt/node22/bin/node _commit_hygiene.js); OOM kills during 0
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     4.4 s
+== ENGTORQUE start 04:12:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGTORQUE
+   ENGTORQUE exit 0 04:18:21; peak RSS of all node processes 1243 MB, of the biggest one 714 MB (731348 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_load_build.js --child); OOM kills during 0
+GATE ENGTORQUE: PASS
+ENGTORQUE PASS   379.2 s
+   timing: INFO   Spitfire hands-off 5 s at the take-off setting (thr 0.68 over 2 s, stick back 1, no brakes): 24.9 -> 27.6 -> 10.5 deg left; fin shares 1.00 1.00
+   info: INFO SWIRL-NEW (push = the fin's yaw moment, pedal centred, N.m, + = nose left; rudder = N.m per unit pedal; pedal = what holds it): live -> share only (-1) -> (c) bound
+   info: INFO   Cub    5 m/s  push 960 -> 622 -> 455  rudder 1977 -> 1821 -> 2341  pedal -0.486 -> -0.342 -> -0.194  spin taken 139 -> 75 -> 55 of Qs 198 (tube share 0.296, K 0.732)
+   info: INFO   Cub    9 m/s  push 858 -> 538 -> 411  rudder 2364 -> 2298 -> 2489  pedal -0.363 -> -0.234 -> -0.165  spin taken 128 -> 68 -> 52 of Qs 198 (tube share 0.283, K 0.765)
+   info: INFO   Cub 17.5 m/s  push 594 -> 432 -> 347  rudder 3728 -> 3369 -> 3318  pedal -0.159 -> -0.128 -> -0.105  spin taken 89 -> 57 -> 46 of Qs 198 (tube share 0.261, K 0.809)
+   info: INFO   Cub hands-off 5 s from the brakes (stick back 0.5): 10.3 -> 6.2 -> 4.6 deg left; fin shares 1.00 0.44
+   info: INFO   C172    5 m/s  push 2392 -> 1705 -> 1705  rudder 7080 -> 4419 -> 4419  pedal -0.338 -> -0.386 -> -0.386  spin taken 259 -> 175 -> 175 of Qs 454 (tube share 0.456, K 1.000)
+   info: INFO   C172   14 m/s  push 2014 -> 1644 -> 1510  rudder 5750 -> 4109 -> 4777  pedal -0.350 -> -0.400 -> -0.316  spin taken 229 -> 187 -> 172 of Qs 454 (tube share 0.434, K 0.919)
+   info: INFO   C172   28 m/s  push 1351 -> 1280 -> 1280  rudder 11402 -> 9726 -> 9730  pedal -0.118 -> -0.132 -> -0.132  spin taken 150 -> 147 -> 147 of Qs 454 (tube share 0.411, K 1.000)
+   info: INFO   C172 hands-off 5 s from the brakes: 65.3 -> 47.0 -> 46.7 deg left; fin shares 1.00 0.62 0.00
+   info: INFO   Spitfire    5 m/s  push 18095 -> 18062 -> 12789  rudder 23122 -> 23152 -> 24016  pedal -0.783 -> -0.780 -> -0.532  spin taken 2256 -> 2250 -> 1593 of Qs 8560 (tube share 0.193, K 0.706)
+   info: INFO   Spitfire   20 m/s  push 11709 -> 11712 -> 8535  rudder 23274 -> 23283 -> 27246  pedal -0.503 -> -0.503 -> -0.313  spin taken 1462 -> 1459 -> 1062 of Qs 8560 (tube share 0.129, K 0.730)
+   info: INFO   Spitfire   38 m/s  push 8340 -> 8357 -> 6163  rudder 34497 -> 34466 -> 33268  pedal -0.242 -> -0.242 -> -0.185  spin taken 1047 -> 1046 -> 772 of Qs 8560 (tube share 0.095, K 0.738)
+   info: INFO   Spitfire hands-off 5 s at the take-off setting (thr 0.68 over 2 s, stick back 1, no brakes): 24.9 -> 27.6 -> 10.5 deg left; fin shares 1.00 1.00
+   info: INFO   DC-3 hands-off: -0.16 -> -0.16 deg (wing engines: the fin flies in no wash)
+   info: INFO   OUTSIDE: Spitfire II Pilot's Notes - full throttle, swing held by COARSE rudder against a full starboard trim (most of the travel at the start of the run)
+   info: INFO   OUTSIDE: C172 - full power, right rudder as needed; the climb takes a steady light foot, nowhere near the stop (no published figure found)
+   info: INFO CASES (plane | case | V m/s | fin yaw live | fin yaw new | expected), N.m, + = nose left; rudder N.m per pedal live -> new
+   info: INFO   stock single| single          |   5 |     563 |     590 | the reference   (rudder 3087 -> 2059, torque sum 198.1, side 122 -> 127 N)
+   info: INFO   stock single| single          |  14 |     629 |     431 | the reference   (rudder 3839 -> 2895, torque sum 198.1, side 135 -> 93 N)
+   info: INFO   stock single| single          |  25 |     660 |     360 | the reference   (rudder 5300 -> 4561, torque sum 198.1, side 141 -> 77 N)
+   info: INFO   coax (harness)| opposite hands  |   5 |       0 |      -0 | 0 within 2 % (the sum)   (rudder 3166 -> 1963, torque sum 0.0, side 0 -> -0 N)
+   info: INFO   coax (harness)| opposite hands  |  14 |       0 |       0 | 0 within 2 % (the sum)   (rudder 3784 -> 2833, torque sum 0.0, side 0 -> 0 N)
+   info: INFO   coax (harness)| opposite hands  |  25 |       0 |      -0 | 0 within 2 % (the sum)   (rudder 5270 -> 4556, torque sum 0.0, side 0 -> -0 N)
+   info: INFO   coax (harness)| same hand       |   5 |     906 |     561 | two swirls add   (rudder 2432 -> 1907, torque sum 396.1, side 196 -> 121 N)
+   info: INFO   coax (harness)| same hand       |  14 |    1280 |     458 | two swirls add   (rudder 3723 -> 2840, torque sum 396.1, side 275 -> 99 N)
+   info: INFO   coax (harness)| same hand       |  25 |    1325 |     351 | two swirls add   (rudder 5376 -> 4640, torque sum 396.1, side 283 -> 75 N)
+   info: INFO   push-pull  | contra (+1/-1)  |   5 |    -390 |    -177 | torques 0, push below same hand   (rudder 5961 -> 4254, torque sum 0.0, side -82 -> -37 N)
+   info: INFO   push-pull  | contra (+1/-1)  |  14 |    -348 |     200 | torques 0, push below same hand   (rudder 6457 -> 5193, torque sum 0.0, side -74 -> 43 N)
+   info: INFO   push-pull  | contra (+1/-1)  |  25 |     -85 |     142 | torques 0, push below same hand   (rudder 7747 -> 6823, torque sum 0.0, side -18 -> 31 N)
+   info: INFO   push-pull  | same hand       |   5 |    1918 |     728 | > the single (two swirls add)   (rudder 5125 -> 4233, torque sum 396.1, side 417 -> 159 N)
+   info: INFO   push-pull  | same hand       |  14 |    1980 |     455 | > the single (two swirls add)   (rudder 6671 -> 5471, torque sum 396.1, side 428 -> 99 N)
+   info: INFO   push-pull  | same hand       |  25 |    1659 |     379 | > the single (two swirls add)   (rudder 7813 -> 6792, torque sum 396.1, side 358 -> 82 N)
+   info: INFO   Twin Otter | twin same hand  |   5 |       1 |       1 | 0 (no wash on the fin), new = live   (rudder 1533 -> 1533, torque sum 3560.2, side 0 -> 0 N)
+   info: INFO   Twin Otter | twin same hand  |  14 |       2 |       2 | 0 (no wash on the fin), new = live   (rudder 11510 -> 11510, torque sum 3560.2, side 0 -> 0 N)
+   info: INFO   Twin Otter | twin same hand  |  25 |       3 |       3 | 0 (no wash on the fin), new = live   (rudder 35625 -> 35625, torque sum 3560.2, side 0 -> 0 N)
+   info: INFO   DC-3       | twin same hand  |   5 |      -9 |      -9 | 0 (no wash on the fin), new = live   (rudder 2310 -> 2310, torque sum 11268.9, side -1 -> -1 N)
+   info: INFO   DC-3       | twin same hand  |  14 |     -20 |     -20 | 0 (no wash on the fin), new = live   (rudder 17283 -> 17283, torque sum 11268.9, side -2 -> -2 N)
+   info: INFO   DC-3       | twin same hand  |  25 |     -25 |     -25 | 0 (no wash on the fin), new = live   (rudder 52856 -> 52856, torque sum 11268.9, side -3 -> -3 N)
+   info: INFO   Twin Otter | handed +1/-1    |   5 |       3 |       3 | 0 by symmetry   (rudder 1534 -> 1534, torque sum 0.0, side 0 -> 0 N)
+   info: INFO   Twin Otter | handed +1/-1    |  14 |       9 |       9 | 0 by symmetry   (rudder 11513 -> 11513, torque sum 0.0, side 1 -> 1 N)
+   info: INFO   Twin Otter | handed +1/-1    |  25 |      16 |      16 | 0 by symmetry   (rudder 35631 -> 35631, torque sum 0.0, side 2 -> 2 N)
+   info: INFO   Twin Otter | one out (2 idle)|   5 |     -12 |     -12 | fin ~0, yaw = thrust x arm   (rudder 1506 -> 1506, torque sum 1945.0, side -2 -> -2 N)
+   info: INFO   Twin Otter | one out (2 idle)|  14 |     -32 |     -32 | fin ~0, yaw = thrust x arm   (rudder 11432 -> 11432, torque sum 1945.0, side -4 -> -4 N)
+   info: INFO   Twin Otter | one out (2 idle)|  25 |     -55 |     -55 | fin ~0, yaw = thrust x arm   (rudder 35485 -> 35485, torque sum 1945.0, side -8 -> -8 N)
+   info: INFO   three      | nose + wing pair|   5 |     564 |     588 | as the single within 5 %   (rudder 3104 -> 2058, torque sum 594.2, side 123 -> 128 N)
+   info: INFO   three      | nose + wing pair|  14 |     640 |     433 | as the single within 5 %   (rudder 3914 -> 2928, torque sum 594.2, side 139 -> 94 N)
+   info: INFO   three      | nose + wing pair|  25 |     680 |     366 | as the single within 5 %   (rudder 5452 -> 4657, torque sum 594.2, side 147 -> 79 N)
+   info: INFO   Twin Otter at 14 m/s: fin strips off each disc's axis 2.76/2.76, 2.90/2.90, 3.38/3.38 m against wake radii 0.94 / 0.94 m; torque roll 3560 N.m (both discs); P-factor yaw at alpha 2.4 deg, 30 m/s: 123.8 N.m
+ENGTORQUE --selftest | exit 0 | 301 s | 
+== ENGCONFIG start 04:23:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGCONFIG
+   ENGCONFIG exit 0 04:26:12; peak RSS of all node processes 1884 MB, of the biggest one 552 MB (565520 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_load_build.js --child); OOM kills during 0
+GATE ENGCONFIG: PASS
+ENGCONFIG PASS   168.9 s
+   timing:   ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (17995 ms)
+   timing:   ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (14416 ms)
+   timing:   ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (14821 ms)
+== HEADING start 04:26:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HEADING
+   HEADING exit 0 04:26:58; peak RSS of all node processes 873 MB, of the biggest one 601 MB (616252 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_load_build.js --child); OOM kills during 0
+GATE HEADING: PASS
+HEADING   PASS    45.1 s
+== RPM start 04:26:58: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RPM
+   RPM exit 0 04:27:08; peak RSS of all node processes 217 MB, of the biggest one 178 MB (183276 /opt/node22/bin/node _rpm_check.js); OOM kills during 0
+GATE RPM: PASS
+RPM       PASS     9.7 s
+== SIMWORKER start 04:27:08: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER
+   SIMWORKER exit 0 04:28:00; peak RSS of all node processes 1477 MB, of the biggest one 1438 MB (1473500 /opt/node22/bin/node _simworker_check.js); OOM kills during 0
+GATE SIMWORKER: PASS
+SIMWORKER PASS    51.6 s
+   timing:   ok   a 60 s page freeze: the host HOLDS 250 ms past the last beat (15 steps), the aeroplane 0.525 m from where the page last drew it (< 3; 124 m unheld)
+   timing: the page's world (the whole boot): 6009 ms
+   timing:   the host: init 6035 ms, the trimmed boot 79.0 MiB
+   timing:   ok   stock: every step's FNV(p, v) equal, 0..600 (final 5eae9614, page 3048 ms)
+   timing:   ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final d46691bb, page 4659 ms)
+   timing:   ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 9664dba0, page 2563 ms)
+   timing: 3 REAL TIME (3.5 s on the host's own clock, a 60 Hz render loop busy 8 ms a frame)
+   timing:   transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.041 / p99 0.791 ms
+   timing:   a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 0.672 / p90 7.873 / max 9.620 ms
+   timing:   the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 18.176 / p90 19.329 ms
+   timing:   the render thread's physics: take 0.055 / max 0.102 ms a snapshot, frame 0.056 / max 0.162 ms a frame
+   timing:   the host: 254 steps in 3.5 s + the freeze, step 3.221 ms (eased), dilation 0.997, dropped 0.000 s (0 turns), 255 snapshots, buffers allocated 0 (0 after the first second), 239 frames drawn
+   timing:   ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (518 ms)
+== SIMWORKER-EDGES start 04:28:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
+   SIMWORKER-EDGES exit 0 04:57:01; peak RSS of all node processes 9058 MB, of the biggest one 8968 MB (9184164 /opt/node22/bin/node --max-old-space-size=6000 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_simworker_edges_check.js); OOM kills during 0
+GATE SIMWORKER-EDGES: PASS
+SIMWORKER-EDGES PASS  1739.4 s
+   timing:   simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 8169 ms
+   timing:   wall: inline 401 s, simw 387 s; rss 6776 / 8935 MB
+   timing:   simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 3000 seen 2999, wvBad 0, strays 0, the world made in the shed in 8081 ms
+   timing:   wall: inline 503 s, simw 448 s; rss 6797 / 8964 MB
+== SIMWORKER-PAGE start 04:57:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+   SIMWORKER-PAGE exit 0 05:16:32; peak RSS of all node processes 7919 MB, of the biggest one 7837 MB (8025648 /opt/node22/bin/node --max-old-space-size=6000 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_simworker_page_check.js); OOM kills during 0
+GATE SIMWORKER-PAGE: PASS
+SIMWORKER-PAGE PASS  1171.3 s
+   timing:   simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 445 ms (boot fetch 3788 ms, 79.0 MiB), held 1 frames for it
+   timing:   phases: inline ends TAXI, simw ends TAXI; wall: inline 275 s (roll-out 39 s, flight 36 s), simw 263 s (roll-out 40 s, flight 22 s); rss 5597 / 7562 MB
+   timing:   simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 477 ms (boot fetch 3514 ms, 79.0 MiB), held 1 frames for it
+   timing:   phases: inline ends TAXI, simw ends TAXI; wall: inline 328 s (roll-out 60 s, flight 49 s), simw 305 s (roll-out 60 s, flight 31 s); rss 5727 / 7814 MB
+== SIMWORKER-START start 05:16:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-START
+   SIMWORKER-START exit 0 05:16:56; peak RSS of all node processes 2209 MB, of the biggest one 1717 MB (1759152 /opt/node22/bin/node _simworker_start_check.js); OOM kills during 0
+GATE SIMWORKER-START: PASS
+SIMWORKER-START PASS    23.6 s
+== FLIGHTREC start 05:16:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLIGHTREC
+   FLIGHTREC exit 0 05:16:59; peak RSS of all node processes 4 MB, of the biggest one 4 MB (4524 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLIGHTREC); OOM kills during 0
+GATE FLIGHTREC: PASS
+FLIGHTREC PASS     1.3 s
+   timing: PASS 1 each slot has its section's time (script 0.40, solver 2.00, world 1.50 with prem 0.50 / cover 0.25 out, render 3.00 with shadow 1.50 out)
+   timing: PASS   the split sums to the work (10.150 = 10.150 ms)
+   timing: PASS   the wall interval 33.3 ms, steps owed 2 / taken 2
+   timing: PASS   a link in the frame: shader 5.00 ms (link 2 + the status wait 3), render still 3.00, events link 2, linkwait 3
+   timing: PASS   the GPU time of the frame: 8 of 12 frames timed so far (3 in 4 are the recorder's; read in batches every 4th frame), 5 ms each, never nested
+   timing: PASS 2 a 400 ms interval is KEPT: dt 400, flagged freeze, an event (1), counted (1)
+   timing: PASS   the meter counts it: max 400 ms, 6.9 fps over the window
+   timing: PASS   ...and the meter leaves it out (max 16.7 ms)
+   timing: PASS   a frame abandoned mid-loop is closed by the next begin (its world 4 ms kept)
+   timing: PASS   a session with a 150 ms freeze, 4 s at 20 fps climbing, a 40 fps taxi, a 1.2 s task: frame100 FAIL, slow3s FAIL, stand50 PASS, taxi50 FAIL, task1s FAIL
+   timing: PASS   the worst frame: 150 ms at the stand, with the long task and the link in its interval and the frame before's split
+   timing: PASS   the longest stretch below 30 fps: 4.00 s in the climb
+   timing: PASS   the frame-length distribution: <20 67 % · 20-40 28 % · 40-60 5.6 % · 60-100 0 % · 100-250 1 fr · 250-1000 0 % · >1000 0 % | p50 16.7 p90 25 p99 50 p99.9 50 ms | >1.5x cap 5.6 %, >3x 0.070 % | >100 ms 1, >1 s 0 (1439 fr)
+   timing: PASS 6 the recorder's own time: 2.34 us a frame over 100000 frames of the loop's hook sequence (2 steps, 3 renders, 6 laps; budget 200 us, asserted < 20 us in node); its end() self-timed 0.62 us
+   timing: PASS   its allocation: 0.87 bytes a frame over 20 000 frames (the whole hook sequence with its sampled self-timing, a clock that cannot box): the frame's path allocates nothing
+   timing: PASS   the ratchet: a task under a screen span leaves taskWorst for screenTaskWorst (60), but a 1 s task under a screen still counts in tasks1s (batch A: no task over 1 s in any load); the screen's rows gated on their own; a run without spans reads as before (GATE-SCREEN)
+   timing: PASS CENSUS one event per 10 s, not per frame (2 for 4 frames over 35 s, two within 2 s)
+   timing: PASS WSLICE: a background build's task over 250 ms is logged with its step and the heap, from the world's, the town's and the forest's ticks (WS-380)
+   timing: PASS WGUARD: trips on the runaway (task 7: three over 1 s, heap +2.9 GB), never on a healthy cold load nor on a slow machine whose heap holds, and with no heap figure after five ([6,-1,-1,8], want [6,-1,-1,8])
+UISMOKE | SKIPPED-BROWSER: tools/test_ui_smoke.js drives a real browser page; this cloud worker runs node only (a box gate)
+== ENGCONFIG_swirlnew start 05:16:59: FLYDIY_SWIRL=new node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGCONFIG
+   ENGCONFIG_swirlnew exit 0 05:19:14; peak RSS of all node processes 1127 MB, of the biggest one 515 MB (527844 /opt/node22/bin/node /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/engconfig_fixtures.js); OOM kills during 0
+GATE ENGCONFIG: PASS
+ENGCONFIG PASS   133.6 s
+   timing:   ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (19125 ms)
+   timing:   ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (15008 ms)
+   timing:   ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (15526 ms)
+tracked files changed after (the build): 8
+DONE swirlnew-7 2026-12-31T05:19:14Z
