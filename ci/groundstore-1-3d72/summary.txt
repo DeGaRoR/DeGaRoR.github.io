@@ -149,3 +149,5 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
 08:01:09    B PACKINPUTS exit 0, wall 1.0 s, peak RSS whole tree 20 MB / largest process 20 MB: GATE PACKINPUTS: PASS   PACKINPUTS PASS 0.0 s
 08:01:12 B HANGARVIEW start
 08:01:13    B HANGARVIEW exit 0, wall 1.0 s, peak RSS whole tree 20 MB / largest process 20 MB: GATE HANGARVIEW: PASS   HANGARVIEW PASS 0.1 s
+08:01:17 B UISMOKE start
+08:05:20    B UISMOKE exit 0, wall 243.2 s, peak RSS whole tree 517 MB / largest process 478 MB: GATE UISMOKE: PASS   UISMOKE PASS 242.7 s
