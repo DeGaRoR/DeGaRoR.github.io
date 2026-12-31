@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:46:09Z)
+# WORKER-3 status (2026-12-31T06:49:01Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3025,6 +3025,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     0.50 s | V 70.4 | nz 0.94 | pitch 9.3 (-1.0/s) | bank 0.2 (31.8/s) | yaw rate -2.35/s | beta -0.99 | rudder 5.99 | elev 0.013 | ail -0.593 | yields 756 first 484 at 53.9
     0.75 s | V 70.3 | nz 0.92 | pitch 9.1 (-4.2/s) | bank 2.4 (-29.3/s) | yaw rate -4.15/s | beta -0.15 | rudder 6.71 | elev 0.072 | ail 0.583 | yields 3944 first 484 at 53.9
   Plain read (data only): the yields start at 0.50 s, the same quarter-second the AILERON jumps from 0.052 to -0.593; from then on it sits at the +-0.600 clamp, flipping sign almost every row, with roll rates of +-50..111 deg/s while the bank stays within +-3.8 deg (a fast roll limit cycle). nz stays 0.85..1.01 and the rudder 3.6..7.5 deg, calm. The trim-point aileron law is ref334.js:159 'c.da = clamp(0.05 * (phT - A.ph) - 0.02 * phd, -0.6, 0.6)'; the climb used line 124 'c.da = clamp(-0.05 * bank(sim), -0.5, 0.5)' (no rate term) and never yielded. Worth checking the phd term (its units / gain): the bank-rate damping looks like the thing that kicks off a +-0.6 bang-bang roll that twists the bay. Worktree removed. Queue EMPTY; W3 free.
+[06:49Z] * A0 REDS: pilot-ref334-15 STARTED 06:48Z ALONE. claude/pilot-ref334-15-job = 36869c1da568c87f5469a9317c11a1812e6abe60 (on 21e7c16afb; the trim points' roll damping 10x gentler, aileron within +-0.3); fresh detached tree, HEAD checked; from the root: bash ci/ref334-15/run.sh "$PWD/out-ref334-15" as committed (pushed at ci/pilot-ref334-15/out-ref334-15/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-15.
 
 ## Running now
 none
