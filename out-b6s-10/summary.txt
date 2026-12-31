@@ -46,3 +46,11 @@ STRIPWORKER PASS   691.9 s
 GATE PILOTMATRIX: PASS
 PILOTMATRIX PASS   454.0 s
 == line 11 start 14:46:24: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PREMCOOK,COMPSTEPS
+   line 11 exit 0 14:55:30
+GATE COMPSTEPS - build 7968f53fa927; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+GATE COMPSTEPS: PASS
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+COMPSTEPS PASS   475.0 s
+PREMCOOK  PASS   545.7 s  [1 row PARKED]
+== line 12 start 14:55:30: for n in 97 107 27 47; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
