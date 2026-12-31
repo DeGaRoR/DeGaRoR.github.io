@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-31T07:14:14Z
-RUNNING: idle
+2026-12-31T07:14:18Z
+RUNNING: plantcuts-3 (A0 REDS, plantcuts-3: A 12 gates, M1-M4) since 07:14Z
 QUEUE PLACES: 1 ws912-2 RUNNING since 07:11Z (A0 REDS, 4556590b21: check, build, COMMITHYGIENE COVER GREENGRASS) / 2 plantcuts-3 (A0 REDS, 8117fb1d9a: A 12 gates, then M1-M4) next / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
