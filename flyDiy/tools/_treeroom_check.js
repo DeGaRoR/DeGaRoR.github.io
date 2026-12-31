@@ -11,6 +11,9 @@
 //   4. NEVER MORE FOR A SLOWER PICTURE - over a sweep of work the grant never rises (moving and standing), and stays in [1, 4] moving
 //   5. THE WIRING - fillUpdate asks fillRoomGrant only in 'room' mode, with the pacer's workAvg / frameMs; the pacer exposes both
 //   6. THE CONTROLS - a grant that ignores the room (always the flat 4), and TREE-PACE's sign (more for a slower picture), must both be caught
+//   7. UNDER THE LOADING SCREEN (WS-886, 31 Dec) - while app.js worldAtRest's slice runs (FLYDIY_SLICE.until) the fill asks no room and keeps no
+//      room reading: the flat budget as before WS-836; the room starts when the picture shows. TREEROOM_CONTROL=screen (the room asked under the
+//      screen, as WS-836 shipped) must be caught
 //
 // node tools/_treeroom_check.js
 'use strict';
@@ -52,5 +55,10 @@ const flat = rows(() => 4), pace = rows((G, w, fr, mv) => Math.max(1, Math.min(m
 const caught = !(flat.none && flat.light && flat.heavy && flat.mid && flat.standLight && flat.standMid && flat.up === 0 && flat.out === 0)
   && !(pace.up === 0 && pace.out === 0);
 verdict(caught, 'the controls: a grant that ignores the room (always 4: heavy ' + flat.heavy + ', mid ' + flat.mid + ') and TREE-PACE\'s sign (rose ' + pace.up + ' times) are both caught');
+// 7. under the loading screen (WS-886): the PCr that asks the room is null while the slice runs - and the slice is the one worldAtRest sets
+{ const B = process.env.TREEROOM_CONTROL === 'screen' ? body.replace(/ && !underScreen/, '') : body;
+  const scr = /const underScreen = [^\n]*window\.FLYDIY_SLICE\.until/.test(B) && /const PCr = FILL\.paceMode === 'room' && !underScreen && /.test(B)
+    && /SL\.until = t0 \+ SLms; window\.FLYDIY_SLICE = SL;/.test(APP) && /window\.FLYDIY_SLICE = null;/.test(APP);
+  verdict(scr, 'under the loading screen (worldAtRest\'s slice, FLYDIY_SLICE.until) the fill asks no room and keeps no room reading - the flat budget there, the room once the picture shows (WS-886)' + (process.env.TREEROOM_CONTROL ? ' (CONTROL ' + process.env.TREEROOM_CONTROL + ')' : '')); }
 console.log('GATE TREEROOM: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

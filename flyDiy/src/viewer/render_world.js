@@ -8230,7 +8230,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (cg && paceCg && t > paceLast && Math.hypot(cg[0] - paceCg[0], cg[2] - paceCg[1]) * 1000 > FILL.paceStillMps * (t - paceLast)) paceMoved = t;
         if (cg) paceCg = [cg[0], cg[2]];
         paceK = FILL.pace && paceLast && t - paceMoved > FILL.paceStillS * 1000 ? Math.max(1, Math.min(250, t - paceLast) * 0.06) : 1; paceLast = t;
-        const PCr = FILL.paceMode === 'room' && typeof window !== 'undefined' ? window.FLYDIY_PACE : null;   // WS-836 TREE-ROOM (above)
+        // WS-886 (Perf 29-30 Dec: the Plateau's loading +5-8 s since 'room', its 'settle' step 28 -> 33-36 s; home unchanged): UNDER THE LOADING
+        // SCREEN (app.js worldAtRest's slice, FLYDIY_SLICE.until) no picture is shown, so there is no room to keep - the step waits for the
+        // woods (B9: nothing loads in the garage or in flight), and the room's 1 ms floor made the fill's share of each slice smaller. There
+        // the fill takes the flat budget as before WS-836 (with TREE-SETTLE's half of the slice), and keeps no room reading (its big calls
+        // there would lift FILL.roomAvg for the flight's first pictures); 'room' starts when the picture shows (GATE TREEROOM 7)
+        const underScreen = typeof window !== 'undefined' && !!(window.FLYDIY_SLICE && window.FLYDIY_SLICE.until);
+        const PCr = FILL.paceMode === 'room' && !underScreen && typeof window !== 'undefined' ? window.FLYDIY_PACE : null;   // WS-836 TREE-ROOM (above)
         const full = PCr && PCr.workAvg ? fillRoomGrant(FILL, PCr.workAvg(), PCr.frameMs(), t - paceMoved <= FILL.paceStillS * 1000)
           : Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
         // PLANT-CALM (A0 20 Dec): while the aircraft moves, the frame that redraws the world's sun map builds no far trees on top (an urgent chunk still does)
