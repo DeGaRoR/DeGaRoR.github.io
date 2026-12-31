@@ -18,3 +18,7 @@ GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&dama
 GATE DMGHEAL: PASS
 DMGHEAL   PASS   728.6 s
 == line 8 start 15:45:28: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+   line 8 exit 0 15:55:44
+GATE DMGWALL: PASS
+DMGWALL   PASS   615.4 s
+== line 9 start 15:55:44: for n in 103 131 2 22 85 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
