@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T07:54:20Z (UTC)
+- updated: 2026-12-31T08:04:18Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: plantcuts-4 HERE (alone)
-- last progress: 07:54Z swirlnew-9 STOPPED at REDS' ask and PUSHED (191b17387: 7 PASS, rest not run); plantcuts-4 started
+- last progress: 08:04Z NOTE: plantcuts-4 A = COVER FAIL 15e (fern 24940 -> 7651, x0.31, 74.2 % where today's stood: plantcuts-4's new 'sub > 0.98' clause fails, the rest hold) - the mutants' FAIL 15e won't discriminate. Job runs on.
 - queue: plantcuts-4 (Brutus-6 pieces 1/2; 07d1b78259 on plantcuts-3 8117fb1d9a; e7faf15733 ancestor: yes; M5/M6 counts 2/2): RUNNING HERE since 07:53Z
 
 ## With helpers / alongside
