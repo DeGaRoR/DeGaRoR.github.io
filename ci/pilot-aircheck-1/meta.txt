@@ -1,0 +1,6 @@
+job: pilot-aircheck-1 (* A0 REDS for Pilot)
+ref: claude/pilot-aircheck-1-job = c982e8196e472d681ffd5e48e80ba3d261360171 (worktree HEAD c982e8196e472d681ffd5e48e80ba3d261360171)
+command (from the worktree root /workspace/wt-pilot-aircheck-1): bash ci/aircheck-1/run.sh /workspace/worker6/out-pilot-aircheck-1/ci/pilot-aircheck-1/OUT
+nproc 4, node v22.24.0, git 2.43.0
+start 2026-12-31T06:18:44Z; free disk 9.3G, clone shallow: false, size-pack 15.55 GiB
+WORKER-6 watchdog: stops the job if free disk < 2.5 GB (the unshallow fetches +refs/heads/* : every branch)
