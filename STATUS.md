@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T05:35:48Z)
+# WORKER-3 status (2026-12-31T05:37:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2896,6 +2896,16 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     job13.sh exit 0, wall 1327 s
   Files at ci/ws772-13/: exit.txt, check.txt, build.txt, survey_v4.txt (21 card rows, 0 ERR, no thinCert error), + job_stdout.txt, walls.txt, cmds.txt, run.log. Built files never committed; worktree removed. Queue EMPTY; W3 free.
 [05:35Z] * A0 REDS: pilot-tailrise-1 STARTED 05:35Z ALONE. claude/pilot-tailrise-1-job = e121aec8f365535e18e6ae092237d70c6fafe9a5 (on the pair 21e7c16afb; +ci/tailrise-1/{run.sh,tailrise.js}); fresh detached tree, HEAD checked; from the root: bash ci/tailrise-1/run.sh "$PWD/out-tailrise-1" as committed (run.sh documents only 'usage: run.sh OUT', no name; I used out-tailrise-1, pushed at ci/pilot-tailrise-1/out-tailrise-1/). CHECK tailrise.js exit 0; BUILD + PROBE running. Out: claude/ci-results-pilot-tailrise-1 with summary.txt, build.log, tailrise.txt, exit codes, wall.
+[05:37Z] * A0 REDS: pilot-tailrise-1 DONE 05:37Z, PUSHED: claude/ci-results-pilot-tailrise-1 eeda32cdd8 (ci/pilot-tailrise-1/out-tailrise-1/{summary.txt,build.log,tailrise.txt} + run_stdout.txt, cmds.txt, run.log). run.sh exit 0, wall 96 s (shorter than the 10-15 min you expected; the probe printed all 8 runs and 'DONE probe', so it is a whole result, not a cut one): CHECK tailrise.js exit 0 | BUILD exit 0 | PROBE exit 0 | DONE tailrise-1. The PEAK RUDDER rows, word for word:
+    LIVE rise STEP (ref334-3): peak pitch rate 6.5 deg/s; PEAK RUDDER 35.3 deg right (126 % of 28) at 1.2 s into the rise, 18.2 m/s, pitch rate there -0.9 deg/s
+    LIVE rise 1.5 s: peak pitch rate 4.8 deg/s; PEAK RUDDER 34.8 deg right (124 % of 28) at 1.3 s into the rise, 18.4 m/s, pitch rate there -4.3 deg/s
+    LIVE rise 3 s: peak pitch rate 4.3 deg/s; PEAK RUDDER 33.5 deg right (119 % of 28) at 1.3 s into the rise, 18.4 m/s, pitch rate there -1.6 deg/s
+    LIVE rise 5 s: peak pitch rate 4.3 deg/s; PEAK RUDDER 31.7 deg right (113 % of 28) at 1.6 s into the rise, 19.2 m/s, pitch rate there -1.3 deg/s
+    NEW (-3) rise STEP (ref334-3): peak pitch rate 7.2 deg/s; PEAK RUDDER 26.5 deg right (95 % of 28) at 1.2 s into the rise, 18.3 m/s, pitch rate there -1.5 deg/s
+    NEW (-3) rise 1.5 s: peak pitch rate 5.6 deg/s; PEAK RUDDER 26.1 deg right (93 % of 28) at 1.3 s into the rise, 18.4 m/s, pitch rate there -4.9 deg/s
+    NEW (-3) rise 3 s: peak pitch rate 4.3 deg/s; PEAK RUDDER 25.1 deg right (90 % of 28) at 1.5 s into the rise, 19.2 m/s, pitch rate there -3.4 deg/s
+    NEW (-3) rise 5 s: peak pitch rate 4.3 deg/s; PEAK RUDDER 24.1 deg right (86 % of 28) at 1.6 s into the rise, 19.2 m/s, pitch rate there -2.2 deg/s
+  Every run: lift-off 17.7-17.9 s at 46.4 m/s, nz max 1.08, no yield, breaks 0; I = H / Om 12.26 kg m2; gyro by hand within a few N m of the solver's. Worktree removed; run.sh restored flyDiy/ itself (no tracked change). Queue EMPTY; W3 free.
 
 ## Running now
 none
