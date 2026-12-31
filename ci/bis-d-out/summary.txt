@@ -1,3 +1,28 @@
+DONE bis-d (URGENT; TREE d = master 6758e30af5 + claude/ready/surf4-2 1c82e5fffa, SHA checked; fresh worktree at 6758e30af5, git merge --no-ff --no-edit 1c82e5fffa: exit 0, NO conflict; HEAD after the local merge 90482218c2 (never pushed); rm -rf tools/.joincache, build exit 0 (never committed); the 5 DIAG edits counted 1 1 1 1 1 and parse; WORKER-7, each run ALONE, NODE_OPTIONS=--max-old-space-size=13000; 17:47-18:15Z 31 Dec).
+  RESULT: BOTH GREEN on tree d - POSETOL PASS, DMGUPLOAD shard 0 PASS. surf4-2 does not turn either red.
+  POSETOL: exit 0, start 17:48:01Z, end 17:58:08Z, wall 607 s, peak 9794 MB, OOM kills 0; GATE POSETOL: PASS; no FAIL row.
+    DIAG (f144-146: game and ref the same cg and t):
+      DIAG f144 game taxi cg -151.8187,31.7339,614.8874 t 2.7333
+      DIAG f144 ref taxi cg -151.8187,31.7339,614.8874 t 2.7333
+      DIAG f145 game cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+      DIAG f145 ref cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+      DIAG f146 game cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+      DIAG f146 ref cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+    per phase and NEGATIVE CONTROL:
+      PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1
+      (taxi: 144 frames, largest gap 5.175 mm / 0.154 px past the floors; forced 0 (largest 0.000 mm); why {"eye":144}; negative 0 over, 0.00 px)
+      (cockpit: 60 frames, largest gap 1.221 mm / 0.038 px past the floors; forced 0 (largest 0.000 mm); why {"cockpit":60}; negative 0 over, 0.00 px)
+      (back to orbit: 96 frames, largest gap 2.297 mm / 0.035 px past the floors; forced 1 (largest 0.000 mm); why {"inside":1,"eye":94,"net":1}; negative 0 over, 0.00 px)
+      (pause: 60 frames, largest gap 1.406 mm / 0.016 px past the floors; forced 30 (largest 0.273 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+      (photo: 60 frames, largest gap 1.289 mm / 0.014 px past the floors; forced 30 (largest 0.049 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+      (hard landing: 310 frames, largest gap 4.019 mm / 0.037 px past the floors; forced 246 (largest 0.000 mm); why {"net":1,"eye":64,"not asked":244,"dmg":1}; negative 0 over, 0.00 px)
+      (negative: 180 frames, largest gap 35.403 mm / 1.139 px past the floors; forced 2 (largest 0.000 mm); why {"eye":178,"net":2}; negative 877 over, 1.14 px)
+      PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]
+  DMGUPLOAD --shard=0/3: exit 0, start 17:58:08Z, end 18:15:08Z, wall 1020 s, peak 9699 MB, OOM kills 0; GATE DMGUPLOAD: PASS; no FAIL row; NO DIAG line (no mesh drawn beyond the fresh aeroplane).
+    metal: crash {"br":159,"wreck":10} (bake on) / {"br":159,"wreck":9} (DEFAULT PATH); THE ROLL-OUT SHOT after the crash {"frames":665,"worst":0,"shot":664} (bake on) / {"frames":678,"worst":0,"shot":677} (DEFAULT PATH); twins at the crash 23 / 55, after the shed and the roll-out 0 / 0; extra [] / [].
+    (Against the Brutus-6 final 5821f9cdfc in claude/ci-results-dmgupload-final: there br 178, wreck 11 / 10, twins 23 / 56, the default path's roll-out shot after the crash 0 frames, extra ["Mesh 149 -> 150"].)
+
+== the job's own summary (word for word):
 bis HEAD before 6758e30af59175d5cf6f466f64d63c3ee72989ca (master 6758e30af5); X=1c82e5fffa96ee3fd941aa17c45835e0a4eb4e27; node v22.24.0; start 2026-12-31T17:47:57Z
 MERGE --no-ff 1c82e5fffa96ee3fd941aa17c45835e0a4eb4e27 | exit 0
 == git log --oneline 6758e30af5..1c82e5fffa96ee3fd941aa17c45835e0a4eb4e27
