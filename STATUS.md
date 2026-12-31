@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T18:28:59Z (UTC)
+- updated: 2026-12-31T18:38:11Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: f2-w7 HERE (urgent, alone)
-- last progress: 18:28Z f2-w7 started on final-2 7024da2017
+- running job: f2-w7 HERE (urgent): TAKEOFF going
+- last progress: 18:38Z f2-w7: DMGUPLOAD shard 1/3 exit 0, GATE DMGUPLOAD: PASS; TAKEOFF running alone
 - queue: f2-w7 (URGENT: Brutus-6 final-2 7024da2017, SHA checked: DMGUPLOAD shard 1/3 direct, then TAKEOFF alone): RUNNING HERE since 18:27Z
 
 ## With helpers / alongside
