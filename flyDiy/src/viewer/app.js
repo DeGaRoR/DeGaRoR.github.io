@@ -51,6 +51,7 @@
   // `rigLift` lives up here with groundY because applyEnv() reads it, and that
   // runs long before the load-test block further down is reached.
   let groundY = 0, rigLift = 0;
+  let floorKey = null, floorOut = null;                    // WS-752: the gear layer's stance groundY was worked out for (floorSettle)
   let DEVCAM_ACTIVE = false;              // DEVCAM: the free camera has the eye this frame
   // G3539 (HANGARS-LOOK): a developer's eye in the GARAGE, in the room's own frame (the door at local -x, the floor at 0):
   // window.FLYDIY_ROOM_EYE([x, y, z], [tx, ty, tz]) holds it there until FLYDIY_ROOM_EYE(null) or the garage's own framing
@@ -2374,6 +2375,12 @@
   // Put the aeroplane in the chosen room and give the renderer the settings
   // that room was lit for. Exposure is a RENDERER setting, not a scene one, so
   // it has to be handed back when we leave or the world inherits the hangar's.
+  // the room and the studio's pool on the floor (applyEnv's; WS-752's floorSettle moves the floor alone - the kit, its
+  // shadow's bake and the room's look stay, they stand in the room's own frame)
+  function roomOnFloor() {
+    if (hangar) hangar.group.position.y = groundY + rigLift;
+    if (studio) studio.setY(groundY + rigLift);   // G3726: the studio's pool stays under the wheels as the room did
+  }
   function applyEnv() {
     const s = garageScene();
     if (craft.parent !== s) s.add(craft);
@@ -2387,8 +2394,7 @@
     // that is the point — so the rig still reads exactly as before. (A9: the
     // room may ride a little LESS than the hop, so its floor stays a trestle
     // under the inverted aeroplane's lowest node — see LOAD_FLOOR_CLEAR.)
-    if (hangar) hangar.group.position.y = groundY + rigLift;
-    if (studio) studio.setY(groundY + rigLift);   // G3726: the studio's pool stays under the wheels as the room did
+    roomOnFloor();
     const inRoom = inGarage && garageIsHangar() && hangar;
     // THE MOBILE KIT stands next to whatever aeroplane is in the room, so it
     // is re-placed from the aeroplane's own footprint every time we come
@@ -16954,30 +16960,13 @@
   // attitude genShakedown already reports as `deckAngle`. Rigid, so the skin
   // still poses to its rest shape and nothing is faked: it is the same
   // aeroplane, put down on its wheels.
-  function standOnWheels() {
-    const P = def.parts, iM = P.GAL, iT = P.TW;
-    if (iM == null || iT == null || iT < 0) return;   // H1: a float build has no third wheel
-    const x0 = sim.p[iM * 3], y0 = sim.p[iM * 3 + 1];
-    const rM = def.nodes[iM].r, rT = def.nodes[iT].r;
-    const ux = sim.p[iT * 3] - x0, uy = sim.p[iT * 3 + 1] - y0;
-    // rotate by `a` about the axle so the third contact meets the mains':
-    //   ux sin a + uy cos a = rT - rM
-    // TWO roots satisfy that, and the far one puts the aeroplane on its back
-    // with all three contacts still perfectly coplanar — it flipped a tricycle
-    // 170 degrees and the arithmetic never complained. Take the near root.
-    const h = Math.hypot(ux, uy), R = rT - rM;
-    if (h < 1e-6 || Math.abs(R) > h) return;
-    const q = Math.asin(R / h), phi = Math.atan2(uy, ux);
-    const wrap = v => Math.atan2(Math.sin(v), Math.cos(v));
-    const r1 = wrap(q - phi), r2 = wrap(Math.PI - q - phi);
-    const a = Math.abs(r1) <= Math.abs(r2) ? r1 : r2;
-    const c = Math.cos(a), s = Math.sin(a);
-    for (let i = 0; i < sim.n; i++) {
-      const dx = sim.p[i * 3] - x0, dy = sim.p[i * 3 + 1] - y0;
-      sim.p[i * 3] = x0 + dx * c - dy * s;
-      sim.p[i * 3 + 1] = y0 + dx * s + dy * c;
-    }
-  }
+  // (WS-752: D / S, the aeroplane and its sim - the garage's own by default; floorSettle hands a scratch pair, same arithmetic)
+  // (WS-752: the stand and the floor are the core's - src/core/30_solver.js genStandOnWheels / genGarageFloor - so the
+  // readouts' thread, which answers floorSettle's floor, runs the same arithmetic; byte for byte what stood here)
+  function standOnWheels(D = def, S = sim) { genStandOnWheels(D, S); }
+  // THE FLOOR UNDER AN AEROPLANE STOOD ON ITS WHEELS (enterGarage's, moved here for WS-752's floorSettle: one definition).
+  // The contact plane is the main wheel's centre less its radius, which is the same definition standOnWheels levelled on.
+  function floorOf(D, S) { return genGarageFloor(D, S); }
 
   // ---- THE LOAD TEST, in the garage. BUILD -> LOAD TEST -> FLY, which is the
   // order a real homebuilt goes in: you do not fly it until the wing has held
@@ -17634,21 +17623,11 @@
     // the garage moves: the solver is stopped and the aeroplane is exactly
     // where standOnWheels put it. The contact plane is the main wheel's centre
     // less its radius, which is the same definition standOnWheels levelled on.
-    const iM = def.parts.GAL;
-    groundY = iM == null ? 0 : sim.p[iM * 3 + 1] - def.nodes[iM].r;
-    // G439 (A5): THE FLOOR NEVER STANDS INSIDE THE AEROPLANE. A keel, a pod or
-    // a float drawn lower than the wheels' contact plane had the slab through
-    // it (the user: "the floor pokes through the fuselage, it needs to be
-    // further guarded"). The lowest NON-WHEEL node, less the skin's own
-    // stand-off, bounds the floor from below; the wheels then hover by the
-    // deficit, which the plaque's "stands on" row already names - a floor in
-    // the cabin says nothing, a gap under a tyre says what is wrong.
-    {
-      let lo = Infinity;
-      for (let i = 0; i < sim.n; i++) if (!(def.nodes[i].r > 0)) lo = Math.min(lo, sim.p[i * 3 + 1]);
-      const skin = 0.06;
-      if (Number.isFinite(lo) && lo - skin < groundY) groundY = lo - skin;
-    }
+    floorForget();   // (WS-752: a floor job of the stance before this apply is not this floor's)
+    groundY = floorOf(def, sim);
+    // WS-752: the stance this floor is for - the editor's as it stands (a commit's apply: the design just applied; a load:
+    // the last one, and the load's own build then finds the floor its spec gives); no editor yet (the boot): the seed's
+    floorKey = window.CAGE_UI && curKey === 'gen' ? stanceKey() : null;
     applyEnv();
     // C0c: back in the room - the one bake the world's landings asked for (under the mood applyEnv just set)
     if (envAway) { envAway = false; if (envDirty) { envDirty = false; bakeHangarEnv(); } }
@@ -19958,6 +19937,14 @@
     // G1442 (GARAGE-INSTANT): a drag's PREVIEW tick keeps the orbit's centre (the box walks every part - the
     // crew's skinned meshes pose every vertex - ~10-15 ms a tick); the settle build re-centres it
     if (window.CAGE_UI && window.CAGE_UI.previewTick) return;
+    // WS-752: the build's chain fitted the nose tank where the mount stood before this placing (an old card's first build
+    // pitches and lifts it - samebits-2: the camel's and the pc6 skis' two builds a tank step apart): fitted again where it
+    // stands now, on a settle build only (a change that leaves the stance pays one matrix compare)
+    // ...and the craft frame the skin reads (uCraftInv, CAGE_UI.sitMoved: nothing unless the mount moved since the build
+    // measured it) - ws784-6-diag (seaplanes): list:27 / 58 loaded, build 3 -> 4 differed in the shared uniform alone,
+    // the craft inverse one placing behind (-1.11957 / -1.11962)
+    if (window.CAGE_UI && window.CAGE_UI.sitMoved) window.CAGE_UI.sitMoved();
+    if (window.CAGE_ENERGY && window.CAGE_ENERGY.mountMoved) window.CAGE_ENERGY.mountMoved();
     const bb = new THREE.Box3().setFromObject(edSitP);
     if (isFinite(bb.min.x) && isFinite(bb.max.x))
       bb.getCenter(edTarget);
@@ -19975,7 +19962,90 @@
     edSit.position.y = y; edTarget.y += dy;
     edSit.updateMatrixWorld(true);
     if (window.CAGE_UI && window.CAGE_UI.sitMoved) window.CAGE_UI.sitMoved();
+    if (window.CAGE_ENERGY && window.CAGE_ENERGY.mountMoved) window.CAGE_ENERGY.mountMoved();   // WS-752: the nose tank fitted where it stands
   }
+  // WS-752: THE FLOOR FOLLOWS THE STANCE. groundY is the flown model's (enterGarage), and an editor change that moves the
+  // stance - the nose leg's anchor, a leg's length, its drop, a wheel's size - turned the gear layer (pitch, gy) and kept
+  // the floor of the aeroplane last applied: the nose leg put on the cowl stood the plane and the room 7.6 cm lower than a
+  // fresh open of the same save (diag-4, the page's own checkbox), and the join reads the tail through that height - the
+  // save in session differed in its last digits from the save of a fresh open, and a reopen moved them again. Nothing on
+  // screen moved (the room stands on groundY with the plane). ONE RULE, on the SETTLE build only (never a drag's preview
+  // tick): a stance the floor was not worked out for has it worked out again the way a fresh open does - the aeroplane of
+  // the spec as the next commit would write it (buildGen), a scratch sim reset and stood on its wheels, floorOf; no model,
+  // no mesh - and the room and the plane put on it before any export reads it. The floor's own stance is the editor's at
+  // enterGarage (none yet: the seed's build's): a fresh open keeps its floor, every byte.
+  function stanceKey() { const G = window.CAGE_GEAR; return G ? (+G.pitch || 0) + '|' + (+G.gy || 0) : null; }
+  function floorSettle() {
+    const G = window.CAGE_GEAR, U = window.CAGE_UI, J = window.CAGE_JOIN, GS = window.GARAGE_SPEC;
+    if (!inGarage || !showCage || !G || rig || rigLift || curKey !== 'gen') return false;
+    if (U && (U.previewTick || U.viewOnlyNow)) return false;
+    if (window.FLYDIY_FLOOR_STALE) return false;   // (GATE SAMEBITS's mutant `stale`: the floor of 29 Dec, kept)
+    const key = stanceKey();
+    if (floorKey === null) { floorKey = key; return false; }
+    if (key === floorKey) return false;
+    floorKey = key;
+    if (!J || !J.export || !GS || !GS.preview || typeof genGarageFloorOf !== 'function') return false;
+    let sp;
+    try { sp = GS.preview(J.export()); } catch (e) { console.error('floor settle:', e); return false; }
+    FLOOR_STAT.n++;
+    // OFF THE PAGE'S THREAD (floor-diag-7/8: the floor's buildGen was the release's only one on this thread, +145-580 ms on
+    // a worker CPU): the readouts' thread answers it (CAGE_ENERGY.floorAsk); the autosave waits for it (garage.js touch,
+    // FLYDIY_FLOOR.wait), an exact door settles it at once (garage.js commit, FLYDIY_FLOOR.flush), 1.5 s without an answer
+    // the page settles it. No thread (file://, the node pages): the page's own, at once - as before
+    const waiters = floorOut ? floorOut.waiters : [];
+    if (floorOut) clearTimeout(floorOut.timer);           // a newer stance: its answer is the one waited for
+    floorOut = null;
+    const E = window.CAGE_ENERGY;
+    const seq = E && E.floorAsk ? E.floorAsk(sp, (y, why) => {
+      if (!floorOut || floorOut.seq !== seq) return;
+      if (y == null) { FLOOR_STAT.fallback++; floorDone(floorSync(floorOut.spec), 'page: ' + why); }
+      else floorDone(y, 'thread');
+    }) : 0;
+    if (seq) {
+      floorOut = { seq, spec: sp, waiters, t0: Date.now(), timer: setTimeout(() => {
+        if (floorOut && floorOut.seq === seq) { FLOOR_STAT.late++; floorDone(floorSync(sp), 'page: no answer in 1.5 s'); } }, 1500) };
+      return false;
+    }
+    floorOut = { seq: 0, spec: sp, waiters, timer: null };
+    return floorDone(floorSync(sp), 'page');
+  }
+  // the floor a spec stands on, on this thread (the core's: what a fresh open finds)
+  function floorSync(sp) {
+    try { return genGarageFloorOf(sp, world); } catch (e) { console.error('floor settle:', e); return NaN; }
+  }
+  // the answer: the room and the plane on it, then whoever waited (the autosave)
+  function floorDone(y, how) {
+    const F = floorOut;
+    floorOut = null;
+    if (F && F.timer) clearTimeout(F.timer);
+    FLOOR_STAT.how = how;
+    let moved = false;
+    if (Number.isFinite(y) && y !== groundY) {
+      groundY = y;
+      roomOnFloor();    // the room and the studio on the new floor
+      sitOnFloor();     // ...and the editor's aeroplane (its orbit, the craft frame measured again, the nose tank fitted again)
+      moved = true;
+    }
+    if (F) for (const fn of F.waiters) { try { fn(); } catch (e) { console.error('floor settle: a waiter', e); } }
+    return moved;
+  }
+  // a floor job dropped (a new garage, a load: enterGarage works its own floor out) - its waiters go on
+  function floorForget() {
+    const F = floorOut;
+    if (!F) return;
+    floorOut = null;
+    if (F.timer) clearTimeout(F.timer);
+    for (const fn of F.waiters) { try { fn(); } catch (e) {} }
+  }
+  // (WS-752) floorSettle's work - how many stances it worked a floor out for, how the last was answered, the pages' and the
+  // thread's: read by the timing rigs and GATE SAMEBITS; FLYDIY_FLOOR: the doors' handle (garage.js)
+  const FLOOR_STAT = window.FLYDIY_FLOOR_STAT = { n: 0, how: null, fallback: 0, late: 0, coreMismatch: 0 };
+  window.FLYDIY_FLOOR = {
+    pending: () => !!floorOut,
+    wait: fn => { if (!floorOut) return false; floorOut.waiters.push(fn); return true; },
+    flush: () => { if (floorOut) floorDone(floorSync(floorOut.spec), 'page: a door'); },
+    groundY: () => groundY,
+  };
   // Every editor rebuild re-places the build AND invalidates its certificate:
   // the numbers on the plaque were measured off an aeroplane that no longer
   // exists the instant a slider moves.
@@ -20133,6 +20203,7 @@
   window.CAGE_ON_BUILD = () => {
     if (window.FLYDIY_IDLE) window.FLYDIY_IDLE.wake();   // PHONE-EDIT-PERF: the phone's still shed draws again
     placeEditor();
+    floorSettle();    // WS-752: a settle build that moved the stance moves the floor with it, before the autosave measures
     refreshInterior();
     // THE HALF-AND-HALF SURVIVES A REBUILD (G142). Every slider drag throws
     // the build's meshes and materials away and makes new ones, and a new
@@ -20188,6 +20259,7 @@
         catch (err) { console.error('cage editor seed (finish):', err); }
       return;
     }
+    floorKey = null;   // WS-752: the seed's build is the stance the floor was worked out for (not the boot's template)
     try { garageFloodArm(slotOnStand() || ''); E.applySpec(genSpec); }   // (G3358: the flood in this first build)
     catch (err) { console.error('cage editor seed:', err); }
     finally { garageFloodArm(null); }
@@ -20207,6 +20279,7 @@
     if (edSeeded || !E || !E.applySpecSteps || !genSpec || !genSpec.cage || !Object.keys(genSpec.cage).length) { seedEditor(); return; }
     edSeeded = true;
     try {
+      floorKey = null;   // WS-752: (as seedEditor)
       let g; try { garageFloodArm(slotOnStand() || ''); g = E.applySpecSteps(genSpec); } finally { garageFloodArm(null); }   // (G3358)
       yield* g;
     }

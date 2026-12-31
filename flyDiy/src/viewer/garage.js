@@ -1143,6 +1143,10 @@ function garageInit(api) {
     const J = join();
     if (!J || !ed()) return false;
     committing = true;
+    // WS-752: AN EXACT DOOR (a save, a roll-out, a load's commit, a page going away) commits on the floor its stance stands
+    // on: a floor answer still out on the readouts' thread is settled here, on this thread (app.js). Inside `committing`: the
+    // autosave that waited for that answer is this commit (its own call returns at once)
+    { const FL = window.FLYDIY_FLOOR; if (FL && FL.pending && FL.pending()) { try { FL.flush(); } catch (e) {} } }
     let ok = false;
     try {
       spec = merge(spec, JSON.parse(JSON.stringify(J.export())));
@@ -1166,7 +1170,10 @@ function garageInit(api) {
   function touch() {
     if (committing || !LS || typeof setTimeout !== 'function') return;
     if (touchT && typeof clearTimeout === 'function') clearTimeout(touchT);
-    touchT = setTimeout(() => { touchT = null; const FR = window.FLIGHT_REC; if (FR && FR.time) FR.time('garage commit', commit); else commit(); }, 400);
+    // (WS-752: the autosave WAITS for a floor answer out on the readouts' thread - app.js floorSettle - rather than
+    // settle it here; it commits when the answer lands, 1.5 s at most)
+    const go = () => { const FR = window.FLIGHT_REC; if (FR && FR.time) FR.time('garage commit', commit); else commit(); };
+    touchT = setTimeout(() => { touchT = null; const FL = window.FLYDIY_FLOOR; if (FL && FL.wait && FL.wait(go)) return; go(); }, 400);
   }
   // WS-051 (MOBILE-LOOP, 28 Nov 2026): THE PAUSE NEVER COMES WHEN THE TAB GOES. On a phone the user switches to a photo of
   // the reference aeroplane in the middle of an edit; mobile Chrome may then freeze or discard the page, and a commit
@@ -1176,7 +1183,9 @@ function garageInit(api) {
     // (WS-552: ...and a floatplane hidden in its CG handshake's window - the load's autosave holds the first station, and a
     // discarded tab restores it HELD: settled here, and committed when that moved the step)
     let settled = 0; try { settled = settleFloatCg(); } catch (e) {}
-    if (!touchT && !settled) return;
+    // (WS-752: ...and an autosave waiting for a floor answer: commit() settles the floor here and commits)
+    const FL = window.FLYDIY_FLOOR, floorWait = !!(FL && FL.pending && FL.pending());
+    if (!touchT && !settled && !floorWait) return;
     if (touchT && typeof clearTimeout === 'function') clearTimeout(touchT);
     touchT = null;
     try { commit(); } catch (e) {}

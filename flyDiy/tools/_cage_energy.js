@@ -1602,6 +1602,8 @@ function sheetSoup(M, FS) {
 // meshes that had not moved. The key is the sheet object, the layer meshes themselves (each rebuild of a layer makes
 // new ones) with their placement, and the layer frame (inv) by value.
 const matSig = m => { let h = 0; const e = m.elements; for (let i = 0; i < 16; i++) h = (h * 31 + MathL.round(e[i] * 1e5)) | 0; return h; };
+// (WS-752) a surface or crew signature without its mesh objects' ids: '|<id>:' -> '|' (the nose fit's key)
+const noIds = sig => String(sig).replace(/\|\d+:/g, '|');
 // TANK-TAIL 4 (PERF-LEAD 23 Dec; the HP's Cub, the garage's first seconds: one 480-565 ms task, the nose shaping's end ->
 // relayout -> placeAll -> noseAutoGen -> surfAll + obstIndex, obstIndex most of it): A LAYER MADE AGAIN WITH THE SAME
 // TRIANGLES KEEPS ITS SOUP. The key above names the mesh OBJECTS (o.id), and a layer built again (the engine or the cowl
@@ -2517,7 +2519,13 @@ function* noseAutoGen(ctx, inv, bay, v, zFw, cache) {
   const gap = v.gap != null ? MathL.max(0.0, MathL.min(0.3, +v.gap)) : NOSE_GAP;
   const S = surfAll(ctx, ctx.scene, inv), O = obstIndex(S);
   if (!CREW_PTS || !crewFresh(ctx.scene, inv)) CREW_PTS = crewPoints(ctx.scene, inv);
-  const key = BODY_SIG + '|' + S.sig.length + ':' + S.n + '|' + (CREW_PTS.sig || '').length + ':' + CREW_PTS.n + '|' + gap.toFixed(3) + '|' + (v.room != null ? (+v.room).toFixed(3) : 'r') + '|' + EN.kind + '|' + vesselKey();
+  // WS-752: THE WHOLE SIGNATURE, NOT ITS LENGTH. The key took S.sig's and the crew's LENGTHS: a mount that stood 1-2 cm
+  // lower when the fit ran (an old card's first open: the tank's write-back re-applied the spec, the floor moved under it)
+  // kept that fit - its digits came out one step off the fit at the floor it stands on (camel_2026-10 W 0.586 / 0.587,
+  // pc6_skis lv 0.5268 / 0.5299; a save then not giving back its input, GATE SAMEBITS). The signatures without the mesh
+  // objects' ids (a layer built again is new objects over the same numbers: TANK-TAIL 4's soup, kept) - the poses
+  // (matSig's 1e-5) and the counts
+  const key = BODY_SIG + '|' + noIds(S.sig) + ':' + S.n + '|' + noIds(CREW_PTS.sig || '') + ':' + CREW_PTS.n + '|' + gap.toFixed(3) + '|' + (v.room != null ? (+v.room).toFixed(3) : 'r') + '|' + EN.kind + '|' + vesselKey();
   if (NOSE_AUTO.has(key)) return NOSE_AUTO.get(key);
   NOSE_KEY_LAST = key;
   const zOfA = a => zFw * FS - a;
@@ -4047,6 +4055,7 @@ function balanceDone() {
 }
 function balanceRequest() {
   if (!inGame() || !window.GARAGE_SPEC || !window.GARAGE_SPEC.get) return;
+  if (floorJob) { floorHeldBal = true; return; }          // (WS-752: the floor job first in the thread's queue)
   if (balBusy) { balPending = true; return; }
   const job = { kind: 'balance', spec: window.GARAGE_SPEC.get(), seq: ++balSeq, floats: balFloats() };   // (WS-784: a floatplane's job answers its canon)
   balKey = balFloats() ? JSON.stringify(job.spec) : null;   // (WS-552: the bytes this answer will be about)
@@ -4069,6 +4078,57 @@ function hookCommit() {
   G.onCommit(() => { balanceRequest(); scheduleReadouts(0); });
   balanceRequest();   // a freshly loaded build gets its posts from the same source
 }
+// WS-752: THE FLOOR ON THE READOUTS' THREAD (A0 29 Dec: this thread, not a second one - a second core in a phone's memory).
+// floorSettle (app.js) asks here for the floor of the spec a stance release will save; the build it costs (~200 ms on a
+// worker CPU, the only buildGen of a release on the page's thread - floor-diag-8) runs here. ONE JOB OUT AT A TIME, FIRST IN
+// THE QUEUE: a balance or readouts request while it is out waits for its answer (posted after it). The answer carries the
+// fingerprint of the code that ran it (floorFp: buildGen, makeSim and the stand's source, hashed); a fingerprint other than
+// the page's is a STALE CORE on the thread (tools/flight_core.js older than the page's src, a cached file) - said loudly
+// (console.error + FLYDIY_FLOOR_STAT.coreMismatch, GATE SAMEBITS FLOORWORKER) and the page settles it itself, never quietly
+function floorFp() {
+  const parts = [buildGen, makeSim, genStandOnWheels, genGarageFloor, genGarageFloorOf].map(f => (typeof f === 'function' ? String(f) : '-'));
+  let h = 0, n = 0;
+  for (const t of parts) { n += t.length; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; }
+  return h + ':' + n;
+}
+let FLOOR_FP = null, floorJob = null, floorSeq = 0, floorHeldBal = false, floorHeldRead = false;
+// ask: false when there is no thread (the page computes it); else the job's seq, `cb(y)` with the floor, or cb(null, why)
+function floorAsk(spec, cb) {
+  if (typeof genGarageFloorOf !== 'function') return 0;
+  const w = readoutWorker();
+  if (!w) return 0;
+  if (FLOOR_FP === null) FLOOR_FP = floorFp();
+  const seq = ++floorSeq;
+  floorJob = { seq, cb };
+  try { w.postMessage({ kind: 'floor', seq, spec }); } catch (e) { floorJob = null; return 0; }
+  return seq;
+}
+function floorRelease() {
+  if (floorHeldBal) { floorHeldBal = false; balanceRequest(); }
+  if (floorHeldRead) { floorHeldRead = false; readoutsRequest(); }
+}
+function floorAnswer(r) {
+  const J = floorJob;
+  if (!J || r.seq !== J.seq) return;                      // a superseded stance's answer
+  floorJob = null;
+  let y = r.y, why = null;
+  if (r.error) { why = 'the thread threw: ' + r.error; y = null; }
+  else if (r.fp !== FLOOR_FP) {
+    why = 'STALE CORE on the readouts thread (fingerprint ' + r.fp + ', the page ' + FLOOR_FP + ')';
+    try { const S = window.FLYDIY_FLOOR_STAT; if (S) S.coreMismatch = (S.coreMismatch || 0) + 1; } catch (e) {}
+    y = null;
+  }
+  if (why) console.error('energy: the floor job - ' + why + '; the page settles the floor itself');
+  try { J.cb(y, why); } catch (e) { console.error('energy: the floor answer', e); }
+  floorRelease();
+}
+function floorDrop(why) {
+  const J = floorJob;
+  if (!J) return;
+  floorJob = null;
+  try { J.cb(null, why); } catch (e) {}
+  floorRelease();
+}
 function readoutWorker() {
   if (readWorker || readWorkerDead) return readWorker;
   try {
@@ -4080,6 +4140,9 @@ function readoutWorker() {
       'const BAL = self.module.exports; self.module = { exports: {} };\n' +
       'importScripts(' + JSON.stringify(base + 'tools/flight_core.js') + ');\n' +
       'const CORE = { buildGen, genShakedown, genSpecAtFuel };\n' +
+      // WS-752: THE FLOOR JOB - floorSettle's floor (the spec a stance release will save: buildGen, a sim reset, stood, the
+      // floor; src/core/30_solver.js genGarageFloorOf, the page's own arithmetic) and the fingerprint of the code it ran
+      'const floorFp = ' + floorFp.toString() + ';\n' +
       // TANK-TAIL (23 Dec): readoutCompute says MathL - this file's own Math binding (MASTER-GREEN, 8 Nov) - and the
       // worker had none: every readouts job threw "MathL is not defined", the worker was declared dead, and from the
       // first readout on the page ran every readout (the full shakedown, the fill one) AND every balance job itself,
@@ -4088,17 +4151,19 @@ function readoutWorker() {
       'const compute = ' + readoutCompute.toString() + ';\n' +
       'const floatCanon = ' + floatCanon.toString() + ';\n' +   // (WS-784: balanceCompute's floatplane canon)
       'const computeBal = ' + balanceCompute.toString() + ';\n' +
-      'self.onmessage = e => { const job = e.data; try { const r = job.kind === \'balance\' ? computeBal(job, CORE) : compute(job, CORE, BAL); r.seq = job.seq; postMessage(r); }' +
+      'self.onmessage = e => { const job = e.data; try { const r = job.kind === \'floor\' ? { kind: \'floor\', y: genGarageFloorOf(job.spec, null), fp: floorFp() } : job.kind === \'balance\' ? computeBal(job, CORE) : compute(job, CORE, BAL); r.seq = job.seq; postMessage(r); }' +
       ' catch (err) { postMessage({ kind: job.kind, seq: job.seq, error: String(err && err.stack || err) }); } };\n';
     const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
     const w = new Worker(url, { name: 'garage / readouts / energy and balance' });
     w.onmessage = e => {
       const r = e.data;
+      if (r && r.kind === 'floor') { floorAnswer(r); return; }
       if (r && r.kind === 'balance') { balanceAnswer(r); return; }
       if (!r || r.seq !== readSeq) return;        // an older aeroplane's answer
       if (r.error) {
         console.warn('energy readouts: the worker could not compute, reading on the page instead —', r.error);
         readWorkerDead = true; readWorker = null; balBusy = false;
+        floorDrop('the readouts thread could not compute');
         try { w.terminate(); } catch (e2) {}
         readoutsNow();
         return;
@@ -4108,6 +4173,7 @@ function readoutWorker() {
     w.onerror = err => {
       console.warn('energy readouts: the worker failed, reading on the page instead —', err && err.message);
       readWorkerDead = true; readWorker = null; balBusy = false;
+      floorDrop('the readouts thread failed');
       try { w.terminate(); } catch (e2) {}
       readoutsNow();
     };
@@ -4130,6 +4196,7 @@ function readoutsNow() {
 // does not matter, and one job cannot race another
 function readoutsRequest() {
   if (!balEl || !inGame()) return;
+  if (floorJob) { floorHeldRead = true; return; }         // (WS-752: the floor job first in the thread's queue)
   const job = readoutJob();
   if (!job) return;
   const w = readoutWorker();
@@ -4886,8 +4953,19 @@ function syncReadouts() {
       ' · ' + price.toFixed(0) + ' cr';
 }
 
+// WS-752: THE NOSE FIT FOLLOWS THE MOUNT. The room put the mount on another floor outside a build (app.js sitOnFloor): a
+// nose tank fitted where it stood before is fitted again where it stands now (the key above names the pose), so the
+// session's tank is the one its save opens to. Only when this page has fitted a nose tank, and only when the mount moved
+// beyond matSig's 1e-5 - a change that leaves the stance pays nothing
+function mountMoved() {
+  if (!group || !LAST.inv || !LAST.ctx || !window.THREE || !NOSE_AUTO.size) return false;
+  group.updateWorldMatrix(true, false);
+  if (matSig(new THREE.Matrix4().copy(group.matrixWorld).invert()) === matSig(LAST.inv)) return false;
+  relayout();
+  return true;
+}
 window.CAGE_ENERGY = {
-  EN, fromSpec, toSpec, toWater, relayout, commit, setEnv: vesselSetEnv, fitOf, capacityFromDims,
+  EN, fromSpec, toSpec, toWater, relayout, commit, mountMoved /* WS-752 */, floorAsk /* WS-752: floorSettle's floor on this thread */, floorFp, setEnv: vesselSetEnv, fitOf, capacityFromDims,
   floatCanon,                                                   // WS-784: a floatplane spec's canon (garage.js settleFloatCg, _load_build.js)
   // the flown aeroplane's door into the factory (app.js matFor, `m.ves`)
   material: vesselMatFor,

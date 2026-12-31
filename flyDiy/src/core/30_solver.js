@@ -5925,3 +5925,54 @@ function makeSim(def, world) {
 }
 
 
+
+// WS-752: THE GARAGE STAND, ONE CODE FOR THE PAGE AND THE WORKERS. app.js stood the reset aeroplane on its wheels and read
+// the floor under it (enterGarage: the flown model; floorSettle: the spec a stance release will save); the floor's build now
+// also runs on the readouts' thread (_cage_energy.js, the floor job), so both live here, byte for byte as app.js had them -
+// the page and the thread run the same arithmetic. (Plain Math, as app.js's.)
+// genStandOnWheels: rotate the reset sim about the main axle so the third contact meets the mains' plane (the near root).
+function genStandOnWheels(D, S) {
+  const P = D.parts, iM = P.GAL, iT = P.TW;
+  if (iM == null || iT == null || iT < 0) return;   // H1: a float build has no third wheel
+  const x0 = S.p[iM * 3], y0 = S.p[iM * 3 + 1];
+  const rM = D.nodes[iM].r, rT = D.nodes[iT].r;
+  const ux = S.p[iT * 3] - x0, uy = S.p[iT * 3 + 1] - y0;
+  // rotate by `a` about the axle so the third contact meets the mains':
+  //   ux sin a + uy cos a = rT - rM
+  // TWO roots satisfy that, and the far one puts the aeroplane on its back
+  // with all three contacts still perfectly coplanar — it flipped a tricycle
+  // 170 degrees and the arithmetic never complained. Take the near root.
+  const h = Math.hypot(ux, uy), R = rT - rM;
+  if (h < 1e-6 || Math.abs(R) > h) return;
+  const q = Math.asin(R / h), phi = Math.atan2(uy, ux);
+  const wrap = v => Math.atan2(Math.sin(v), Math.cos(v));
+  const r1 = wrap(q - phi), r2 = wrap(Math.PI - q - phi);
+  const a = Math.abs(r1) <= Math.abs(r2) ? r1 : r2;
+  const c = Math.cos(a), s = Math.sin(a);
+  for (let i = 0; i < S.n; i++) {
+    const dx = S.p[i * 3] - x0, dy = S.p[i * 3 + 1] - y0;
+    S.p[i * 3] = x0 + dx * c - dy * s;
+    S.p[i * 3 + 1] = y0 + dx * s + dy * c;
+  }
+}
+// genGarageFloor: the floor under an aeroplane stood on its wheels - the main wheel's centre less its radius (the plane
+// genStandOnWheels levelled on), never inside the aeroplane (G439 A5: the lowest non-wheel node less the skin's 6 cm)
+function genGarageFloor(D, S) {
+  const iM = D.parts.GAL;
+  let y = iM == null ? 0 : S.p[iM * 3 + 1] - D.nodes[iM].r;
+  {
+    let lo = Infinity;
+    for (let i = 0; i < S.n; i++) if (!(D.nodes[i].r > 0)) lo = Math.min(lo, S.p[i * 3 + 1]);
+    const skin = 0.06;
+    if (Number.isFinite(lo) && lo - skin < y) y = lo - skin;
+  }
+  return y;
+}
+// genGarageFloorOf: a spec's floor, the whole way (buildGen, a sim reset at 0, stood, the floor) - what a fresh open finds
+// (enterGarage), what floorSettle asks for, what the readouts' thread answers. `world` only where the page has one: reset
+// reads none
+function genGarageFloorOf(spec, world) {
+  const D = buildGen(spec), S = makeSim(D, world || null);
+  S.reset(0); genStandOnWheels(D, S);
+  return genGarageFloor(D, S);
+}

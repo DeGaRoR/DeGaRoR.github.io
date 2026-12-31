@@ -162,7 +162,8 @@ guard('3', () => {
     }
   }
   // (WS-784: floatCanon joined them - balanceCompute's floatplane canon, serialised into the same worker)
-  ok(energy === 3, '3z the energy layer\'s three serialised functions were read (readoutCompute, floatCanon, balanceCompute: ' + energy + '; ' + seen + ' in all)');
+  // (WS-752: + floorFp, the floor job's fingerprint of the code it ran, serialised into the readouts' worker beside them)
+  ok(energy === 4, '3z the energy layer\'s four serialised functions were read (readoutCompute, floatCanon, balanceCompute, floorFp: ' + energy + '; ' + seen + ' in all)');
 });
 
 // ---- 4 one job per aeroplane
