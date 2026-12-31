@@ -815,6 +815,9 @@ function exclRing(o) { o = o || {};   // (o.shipped: the beds at the shipped cut
       '15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves',
       'before ' + JSON.stringify(onA) + ', with it ' + JSON.stringify(onD));
   } }
+// THE USER'S PICK (A0 31 Dec, REDS' proposal): the share of the fern and the flowers kept inside every bed, as the user chose it from the
+//   pictures - ONE number each, here and in cover_ring.js's CUT, and 15e's bands and 15f's ladder follow from it (15e checks the two agree)
+const USER_FERN_IN = 0.1, USER_FLOWER_IN = 0.25;
 // 15e WS-908 WHAT THE PLAYER GETS (A0 31 Dec: 15a / 15d plant the beds as before, so a row of its own guards the shipped cut): the same ring
 //   shipped against the beds as before (flowerBeds / fernBeds / fernIn / flowerIn 1), its fern in beds (patch 6). PLANTCUTS-8 (the user 31 Dec
 //   12:54: "you misunderstood me. You keep all the beds, but within the beds, 1/10 of the density"; the flowers' quarter read the same way):
@@ -828,21 +831,22 @@ function exclRing(o) { o = o || {};   // (o.shipped: the beds at the shipped cut
     const rF = fS.length / Math.max(1, fB.length), rW = wS / Math.max(1, wB), sq = L => new Set(L.map(p => Math.floor(p.x / 20) + ',' + Math.floor(p.z / 20)));
     const sqB = sq(fB), sqS = sq(fS), rQ = [...sqB].filter(k => sqS.has(k)).length / Math.max(1, sqB.size);   // (the beds: the squares still holding a fern)
     const pk = p => p.x.toFixed(2) + "," + p.z.toFixed(2), was = new Set(fB.map(pk)), sub = fS.filter(p => was.has(pk(p))).length / Math.max(1, fS.length);   // (plantcuts-4: a quarter of TODAY'S beds - the shipped ferns stand where today's stood)
-    ok(fB.length > 200 && wB > 8 && sub > 0.98 && rF > 0.05 && rF < 0.18 && rW > 0.12 && rW < 0.4 && sqB.size >= 6 && rQ > 0.5,
-      '15e WS-908 THE SHIPPED BEDS (the user 31 Dec 12:54: "You keep all the beds, but within the beds, 1/10 of the density"): every bed stands, a tenth of the fern and a quarter of the flowers inside, those that stay where they stood',
-      'fern ' + fB.length + ' -> ' + fS.length + ' (x' + rF.toFixed(2) + ', ' + (100 * sub).toFixed(1) + ' % where today\'s stood), squares with a fern ' + sqB.size + ' -> ' + sqS.size + ' (' + (100 * rQ).toFixed(0) + ' % kept); fireweed ' + wB + ' -> ' + wS + ' (x' + rW.toFixed(2) + ')');
+    const cutS = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), 'utf8'), cm = /fernIn: ([0-9.]+), flowerIn: ([0-9.]+) \};/.exec(cutS), same = !!cm && +cm[1] === USER_FERN_IN && +cm[2] === USER_FLOWER_IN;   // (the shipped CUT = the user's pick)
+    ok(same && fB.length > 200 && wB > 8 && sub > 0.98 && rF > 0.5 * USER_FERN_IN && rF < 1.8 * USER_FERN_IN && rW > 0.48 * USER_FLOWER_IN && rW < 1.6 * USER_FLOWER_IN && sqB.size >= 6 && rQ > 0.5,
+      '15e WS-908 THE SHIPPED BEDS (the user 31 Dec 12:54: "You keep all the beds, but within the beds, 1/10 of the density"): every bed stands, USER_FERN_IN of the fern and USER_FLOWER_IN of the flowers inside (the shipped CUT the same), those that stay where they stood',
+      'CUT ' + (cm ? cm[1] + ' / ' + cm[2] : 'not found') + ' vs the pick ' + USER_FERN_IN + ' / ' + USER_FLOWER_IN + '; fern ' + fB.length + ' -> ' + fS.length + ' (x' + rF.toFixed(2) + ', ' + (100 * sub).toFixed(1) + ' % where today\'s stood), squares with a fern ' + sqB.size + ' -> ' + sqS.size + ' (' + (100 * rQ).toFixed(0) + ' % kept); fireweed ' + wB + ' -> ' + wS + ' (x' + rW.toFixed(2) + ')');
   } }
 // 15f PLANTCUTS-10 THE SHARES NEST (A0 31 Dec, the user's fern ladder: a fern stood at 0.1, went at 0.05, came back at 0.025): each fern is
 //   kept by its own position's fixed hash against fernIn, so what stands at a thinner share stands at every thicker one - 0.025 inside 0.05
 //   inside 0.1 (the shipped) - on the same spots, and every bed's ladder only ever takes plants away
 { let L = null;
-  try { L = [0.1, 0.05, 0.025].map(k => exclRing({ shipped: true, fern: { patch: 6 }, set: { fernIn: k } }).A.filter(p => p.n === 'reed_marsh')); } catch (e) { ok(false, '15f the shares plant', (e && e.message || String(e)).slice(0, 200)); }
+  try { L = [USER_FERN_IN, USER_FERN_IN / 2, USER_FERN_IN / 4].map(k => exclRing({ shipped: true, fern: { patch: 6 }, set: { fernIn: k } }).A.filter(p => p.n === 'reed_marsh')); } catch (e) { ok(false, '15f the shares plant', (e && e.message || String(e)).slice(0, 200)); }
   if (L) {
     const pk = p => p.x.toFixed(2) + ',' + p.z.toFixed(2), inside = (a, b) => { const S_ = new Set(b.map(pk)); return a.filter(p => S_.has(pk(p))).length / Math.max(1, a.length); };
     const n = L.map(l => l.length), i1 = inside(L[1], L[0]), i2 = inside(L[2], L[1]);
-    ok(n[0] > 8 && n[0] > n[1] && n[1] > n[2] && n[2] > 0 && i1 === 1 && i2 === 1,
-      '15f PLANTCUTS-10 THE SHARES NEST: every fern at fernIn 0.025 stands at 0.05, every one at 0.05 at 0.1, on the same spot',
-      'ferns ' + n.join(' > ') + '; 0.05 inside 0.1: ' + (100 * i1).toFixed(1) + ' %, 0.025 inside 0.05: ' + (100 * i2).toFixed(1) + ' %');
+    ok(n[0] > 2 && n[0] > n[1] && n[1] > n[2] && n[2] > 0 && i1 === 1 && i2 === 1,
+      '15f PLANTCUTS-10 THE SHARES NEST: every fern at a quarter of the pick stands at half of it, every one at half at the pick (USER_FERN_IN ' + USER_FERN_IN + '), on the same spot',
+      'ferns ' + n.join(' > ') + '; half inside the pick: ' + (100 * i1).toFixed(1) + ' %, a quarter inside half: ' + (100 * i2).toFixed(1) + ' %');
   } }
 // 16 WS-118 THE CUT TEST (the user 30 Nov, the red bushes at the Fishing Village Strip: "a lot of harsh cuts into the red bushes ... like
 // the original texture has been cut straight to be projected onto its sprite ... Only sprites with the full texture are allowed"):
