@@ -7,3 +7,9 @@ running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.s
 Bisecting: 54 revisions left to test after this (roughly 6 steps)
 [6da3b781f9b2c12833490948bd3bed3cf3c34e4a] REDS: rebuild for the CARDS load-wait anchor (built)
 running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
+Bisecting: 27 revisions left to test after this (roughly 5 steps)
+[5aa0615a409af1191e0a5ac01394e64e5db1349f] HOTFIX 63: merge claude/ready/skis-ardent-path-1 (SKISARDENT reads its fixture again; the PC-6 packed landing red, owner * Pilot)
+running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
+Bisecting: 13 revisions left to test after this (roughly 4 steps)
+[dffa6a78b9b50bb58879c2d13211c03138054d0d] HOTFIX 44-53 (built): index.html, dev.html, sw.js, version.json, flight_core.js after radio-loading-1, ws171-hold-1, spitfire-radiators-1, editor-wins-21/22, perf-lead-30/31, reds-3/4, dmgtyre-settle-1 on master 1e57761cf
+running 'bash' '/workspace/worker6/out-pilot-birdq-3/ci/pilot-birdq-3/OUT/step.sh'
