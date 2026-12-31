@@ -1,1 +1,1 @@
-RUNNING 06:41Z: 0 cards flown; free disk 9 GB; DONE probe
+DONE: run.sh exit 0, DONE aircheck-2
