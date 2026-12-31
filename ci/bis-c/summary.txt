@@ -6,3 +6,23 @@ BUILD | exit 0 (never committed)
 DIAG EDITS | tools/_posetol_check.js replacement 1: 1;tools/_dmg_upload_check.js replacement 1: 1;tools/_dmg_upload_check.js replacement 2: 1;tools/_dmg_upload_check.js replacement 3: 1;tools/_dmg_upload_check.js replacement 4: 1;EDITS MADE;
 CHECK tools/_posetol_check.js after the edit | exit 0
 CHECK tools/_dmg_upload_check.js after the edit | exit 0
+POSETOL | exit 1 | GATE POSETOL: 2 FAIL | wall 562.2 s | peak RSS 9894 MiB | 17:45:23-17:54:46Z
+  POSETOL FAIL row:   FAIL 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.000028505238059989323,"d":0.001150667667388916,"bound":0.0011221624293289267,"mesh":57,"why":"cockpit","frame":145}]
+  POSETOL FAIL row:   FAIL NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [0 mesh-frames over]
+  POSETOL DIAG line:   DIAG f144 game taxi cg -151.7386,31.7435,611.8250 t 2.7333
+  POSETOL DIAG line:   DIAG f144 ref taxi cg -151.7386,31.7435,611.8250 t 2.7333
+  POSETOL DIAG line:   DIAG f145 game cockpit cg -151.7367,31.7436,611.7436 t 2.7500
+  POSETOL DIAG line:   DIAG f145 ref cockpit cg -151.7367,31.7436,611.7436 t 2.7500
+  POSETOL DIAG line:   DIAG f146 game cockpit cg -151.7349,31.7437,611.6618 t 2.7667
+  POSETOL DIAG line:   DIAG f146 ref cockpit cg -151.7349,31.7437,611.6618 t 2.7667
+  POSETOL summary or control line:   (game page live: true)
+  POSETOL summary or control line:   (reference page live: true)
+  POSETOL summary or control line:   (frames 910; the game page kept 235 frames and 730 rigs; damage moved on 2 frames; structural {"damaged":true,"broken":42})
+  POSETOL summary or control line:   (taxi: 144 frames, largest gap 4.892 mm / 0.146 px past the floors; forced 0 (largest 0.000 mm); why {"eye":144}; negative 0 over, 0.00 px)
+  POSETOL summary or control line:   (cockpit: 60 frames, largest gap 2.965 mm / 0.264 px past the floors; forced 0 (largest 0.000 mm); why {"cockpit":60}; negative 0 over, 0.00 px)
+  POSETOL summary or control line:   (back to orbit: 96 frames, largest gap 3.471 mm / 0.122 px past the floors; forced 0 (largest 0.000 mm); why {"inside":1,"eye":95}; negative 0 over, 0.00 px)
+  POSETOL summary or control line:   (pause: 60 frames, largest gap 3.024 mm / 0.117 px past the floors; forced 30 (largest 0.000 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  POSETOL summary or control line:   (photo: 60 frames, largest gap 3.082 mm / 0.123 px past the floors; forced 30 (largest 0.000 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  POSETOL summary or control line:   (hard landing: 310 frames, largest gap 3.561 mm / 0.051 px past the floors; forced 245 (largest 0.000 mm); why {"eye":65,"not asked":244,"dmg":1}; negative 0 over, 0.00 px)
+  POSETOL summary or control line:   (negative: 180 frames, largest gap 12.419 mm / 0.241 px past the floors; forced 2 (largest 0.209 mm); why {"eye":178,"net":2}; negative 0 over, 0.24 px)
+  POSETOL summary or control line:   FAIL NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [0 mesh-frames over]
