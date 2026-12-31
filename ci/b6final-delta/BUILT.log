@@ -1,0 +1,13 @@
+=== BUILT ===
+fresh build 430bbea264fc (575 named inputs) in /tmp/flydiy-built-spJzgG
+  the working tree's outputs = the fresh build (10 files)
+  HEAD 0ead7932bf's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     3.2 s
+total              3.2 s
+
+BATTERY: PASS
+BUILT exit 0, wall 4 s
+BUILT peak tree RSS 435812 kB; peak single process 396688 kB (node)
