@@ -14,3 +14,13 @@ EDIT 5 tools/_dmg_upload_check.js: count 1
  flyDiy/tools/_dmg_upload_check.js | 8 ++++----
  flyDiy/tools/_posetol_check.js    | 2 +-
  2 files changed, 5 insertions(+), 5 deletions(-)
+== POSETOL start 17:45:46: NODE_OPTIONS=--max-old-space-size=13000 node tools/_posetol_check.js
+   POSETOL exit 0, wall 566 s
+  DIAG f144 game taxi cg -151.8187,31.7339,614.8874 t 2.7333
+  DIAG f144 ref taxi cg -151.8187,31.7339,614.8874 t 2.7333
+  DIAG f145 game cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+  DIAG f145 ref cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+  DIAG f146 game cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+  DIAG f146 ref cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+  PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]
+GATE POSETOL: PASS
