@@ -1329,7 +1329,7 @@
   // the loop's view of it: every hook is a no-op until app.js attaches (and for ever under ?rec=0)
   const NOOP = () => {};
   const API = {
-    make, SLOTS, COLS, S: REC.S, F: REC.F,
+    make, SLOTS, COLS, S: REC.S, F: REC.F, covl: COVL,   // (covl: ?covlayers=1 - the callers time their layers only then)
     attach: (renderer, probe) => OFF ? null : REC.attach(renderer, probe),
     begin: REC.begin, end: REC.end, lap: REC.lap, push: REC.push, pop: REC.pop, town: REC.town, cover: REC.cover, notShown: REC.notShown,   // G3415: the town meter; COVER-LAYERS: cover()
     event: (kind, ms, detail) => REC.event(kind, null, ms, detail),

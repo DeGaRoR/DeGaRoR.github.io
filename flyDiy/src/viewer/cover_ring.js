@@ -368,6 +368,9 @@ var COVER_RING = (() => {
   // ?covercut=0: the 6 Dec planting (every cut 1, the field's 70 / 42 tufts) - the 'before' of the user's stills page (8 Dec)
   try { if (/[?&]covercut=0(?:&|$)/.test(location.search)) { CUT.debris = 1; CUT.grass = 1; CUT.flowers = 1; } } catch (e) {}
   try { for (const [q, k] of [['flowerk', 'flowerBeds'], ['fernk', 'fernBeds']]) { const m = new RegExp('[?&]' + q + '=([0-9.]+)').exec(location.search); if (m && isFinite(+m[1])) CUT[k] = Math.max(0.01, Math.min(1, +m[1])); } } catch (e) {}   // WS-908's A / B
+  // COVER-LAYERS (31 Dec): the layers' clock is read only with ?covlayers=1 (the recorder's columns) - a look at the clock is not free, and COVERBLOCKS'
+  // simulated slow machine charges every one (7: 0 plants planted when four were added a sub-grid); off, the planting reads the clock as before
+  const COVL = (() => { try { return /[?&]covlayers=1(?:&|$)/.test(location.search || ''); } catch (e) { return false; } })();
   // VEG-FAR (WS-393, the user 20 Dec 2026, judged live on Gamer at midday; the full rung alone, the one Gamer and Ultra take): the grass to 100 m with no
   // thinning (taper 0; was 90 m, 1) and half its tufts beyond 45 m, each wider (wideSparse: the field is already sparse x0.1 there - judged together); the
   // bigger rocks' own ring to 800 m, whole to 200 (was 300 / 100), and higher up. The lean rung's are the numbers as they were, said out loud so a change
@@ -1003,7 +1006,7 @@ var COVER_RING = (() => {
       return G;
     }
     function subGridNow(x0, z0, C, far, sg) {
-      const SG = sg || SG0, tSG = performance.now();   // (COVER-LAYERS: the sub-grid's time, update()'s report - STAT.sgMs / fineMs)
+      const SG = sg || SG0, tSG = COVL ? performance.now() : 0;   // (COVER-LAYERS: the sub-grid's time, update()'s report - STAT.sgMs / fineMs)
       // (PT-MEMO: the reads through the memo while it is on and the keep is - ?sgkeep=0 asks everything, as before)
       const PM = PTM.on && SG_KEEP; if (PM) { const t = performance.now(); if (t - PTM.t > SG_KEEP_MS) { PTM.t = t; ptClear(); } }
       const okA = (x, z) => PM ? pt(ctx.okAt, x, z) : ctx.okAt(x, z), poolA = (x, z) => PM ? pt(ctx.poolAt, x, z) : ctx.poolAt(x, z);
@@ -1094,7 +1097,7 @@ var COVER_RING = (() => {
         // A CELL BY A PAVEMENT ASKS THE PREMISES EVERY METRE (the 4 m node is 2.8 m from the tuft it decides, and the drawn side
         // is 1.8 m): kill, cut, surf, boost, kind and the land test on a 1 m lattice, the tuft reads the nearest
         if (paved && ctx.coverAt) {
-          const tF = performance.now();
+          const tF = COVL ? performance.now() : 0;
           const NF = C + 1, F = { NF, kill: new Float32Array(NF * NF), cut: new Float32Array(NF * NF), surf: new Uint8Array(NF * NF), tall: new Float32Array(NF * NF), boost: new Float32Array(NF * NF), kind: new Uint8Array(NF * NF), ok: new Uint8Array(NF * NF) };
           for (let j = 0; j < NF; j++) for (let i = 0; i < NF; i++) {
             const x = x0 + i, z = z0 + j, k = j * NF + i, cd = code[at(x, z)];
@@ -1103,10 +1106,10 @@ var COVER_RING = (() => {
             F.ok[k] = (okA(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && poolA(x, z) > 0.5)) || (cv && cv.surf) ? 1 : 0;
           }
           F.at = (x, z) => Math.round(z - z0) * NF + Math.round(x - x0);
-          G.fine = F; STAT.fineMs += performance.now() - tF;
+          G.fine = F; if (COVL) STAT.fineMs += performance.now() - tF;
         }
       }
-      STAT.sgMs += performance.now() - tSG;
+      if (COVL) STAT.sgMs += performance.now() - tSG;
       return G;
     }
 
@@ -2557,7 +2560,7 @@ var COVER_RING = (() => {
       updateBody();
       if (FIELD && !LAWN) gapLog(t0);
       const ms = performance.now() - t0, FRc = (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
-      if (FRc && FRc.cover) FRc.cover(LAYER_K, ms, STAT.plantMs || 0, STAT.blockMs || 0, STAT.sgMs, STAT.fineMs);   // COVER-LAYERS: the frame's row, every update
+      if (COVL && FRc && FRc.cover) FRc.cover(LAYER_K, ms, STAT.plantMs || 0, STAT.blockMs || 0, STAT.sgMs, STAT.fineMs);   // COVER-LAYERS: the frame's row, every update
       if (ms >= 4) { const FR = FRc, r1 = x => Math.round((x || 0) * 10) / 10;
         if (FR && FR.event) FR.event('deliver', ms, { s: LAYER_NAME, n: STAT.built - b0, what: 'planted ' + (STAT.built - b0) + ' cells in ' + r1(STAT.plantMs) + ' ms, rebuilt ' + STAT.blockN + ' blocks in ' + r1(STAT.blockMs) + ' ms',
           plantMs: r1(STAT.plantMs), blocks: STAT.blockN, blockMs: r1(STAT.blockMs), queued: STAT.queued || 0 }); }
