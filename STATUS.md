@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-31T00:17:50Z (UTC)
+- updated: 2026-12-31T01:59:24Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: final2-pn-B. savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE, STAND BY (idle; send a JOB). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,12 +64,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- final2-pn-B (from * A0 REDS, HALF B, due 07:00Z): claude/ci-input-b5-final2 = cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5, fresh worktree, NO build, the 3-hour copy, NODE_OPTIONS 13000 MB, each alone: 26 gates (wall time + peak RSS beside each) -> claude/ci-results-final2-pn-B, a push after every gate. Started 22:17:49Z; 23:04Z: PARKED PAVEXACT PBLUR PHONEFX PHONETRIP POSEHIDDEN PASS (6 of 26). HELD (HELD.txt): ROLLANIM (timed: hrtime 'us < 200', line 655), FLOATDUP (starts headless Chrome, line 57).
+- none. STAND BY.
 
 ## Queue (in order)
 - (empty)
 
 ## Finished
+- final2-pn-B (A0, HALF B, due 07:00Z) -> claude/ci-results-final2-pn-B: DONE 01:58:57Z PASS 26 / FAIL 0 / NO VERDICT 0 on cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (NO build, run_gates_long.js, 13000 MB, each alone; 22:17Z - 01:59Z). Per gate GATE line, wall and peak RSS in report.txt; no FAIL row. HELD: ROLLANIM (timed), FLOATDUP (browser) - HELD.txt.
 - ws889-open (A0, for World-rocks) -> claude/ci-results-ws889-open: claude/ci/ws889-open = 11beaedbf288316525b2c410111b05d416020fa7. build exit 0 (2.1 s, 387 MB), node --check exit 0, ws889_open.js --json exit 0 (wall 5.2 s, peak RSS 673 MB); stdout (HOME, w15 blocks) in 3_probe.log, json out-ws889-open.json. Ran under nice beside final2-pn-B (00:17Z).
 - c30f-W9 (the Brutus-5 full count, from * A0 REDS) -> claude/ci-results-c30f-W9: 'REDS C30F W 9 DONE 19:27:47: PASS 47 / FAIL 3 / NO VERDICT 0'; DERIVED list:123 / 9 / 53 / 21 PASS. Ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0 (cand-4 572b586bf7), 13:25:46Z - 19:27:57Z, held: none.
     FAIL: TREECRASH (GATE lines PASS, FAIL, FAIL: cub/trunk25 and metal/trunk0 against the reference, the load test), CONTACT (7 rows: Jolene strip / apron / grass edge, 02/20's band, w5 tyres), TERRAINMATCH (11 rows: gamer / potato w16-w18 strip, the plane parks record, patch + pavement vs master d1a754b94) - word for word in ci/c30f-W9/fail_rows.txt.
