@@ -578,7 +578,7 @@ var COVER_RING = (() => {
     const protos = new Map();           // species key -> [{ key, w, parts:[{geo, mat}], h, kind }]
     let segA = null; const AHK = new Set();   // (PLANT-AHEAD: the corridor held - { x, z, fx, fz, L } - and the squares planted for it)
     let pend = null;   // cover-split-1: the cell in the making { key, g } (the cover's main ring; null in the field / the lawn)
-    const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0, shared: 0 };   // (nodes: the lattice points asked, ROCK-GRID; shared: the frames that planted on ROCK-SHARE)
+    const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0, shared: 0, sgMs: 0, fineMs: 0 };   // (nodes: the lattice points asked, ROCK-GRID; shared: the frames that planted on ROCK-SHARE)
     const HM4 = new THREE.Matrix4(), HV4 = new THREE.Vector4();   // (hashInst's own: a cell's batched instances, matrix and colour, for hash() / cellHashes())
     const hashInst = (c, mix) => { for (let k = 0; k < c.inst.length; k += 2) { const bm = c.inst[k], id = c.inst[k + 1]; bm.getMatrixAt(id, HM4); bm.getColorAt(id, HV4);
       mix(new Uint8Array(Float32Array.from(HM4.elements).buffer)); mix(new Uint8Array(new Float32Array([HV4.x, HV4.y, HV4.z, HV4.w]).buffer)); } };
@@ -1003,7 +1003,7 @@ var COVER_RING = (() => {
       return G;
     }
     function subGridNow(x0, z0, C, far, sg) {
-      const SG = sg || SG0;
+      const SG = sg || SG0, tSG = performance.now();   // (COVER-LAYERS: the sub-grid's time, update()'s report - STAT.sgMs / fineMs)
       // (PT-MEMO: the reads through the memo while it is on and the keep is - ?sgkeep=0 asks everything, as before)
       const PM = PTM.on && SG_KEEP; if (PM) { const t = performance.now(); if (t - PTM.t > SG_KEEP_MS) { PTM.t = t; ptClear(); } }
       const okA = (x, z) => PM ? pt(ctx.okAt, x, z) : ctx.okAt(x, z), poolA = (x, z) => PM ? pt(ctx.poolAt, x, z) : ctx.poolAt(x, z);
@@ -1094,6 +1094,7 @@ var COVER_RING = (() => {
         // A CELL BY A PAVEMENT ASKS THE PREMISES EVERY METRE (the 4 m node is 2.8 m from the tuft it decides, and the drawn side
         // is 1.8 m): kill, cut, surf, boost, kind and the land test on a 1 m lattice, the tuft reads the nearest
         if (paved && ctx.coverAt) {
+          const tF = performance.now();
           const NF = C + 1, F = { NF, kill: new Float32Array(NF * NF), cut: new Float32Array(NF * NF), surf: new Uint8Array(NF * NF), tall: new Float32Array(NF * NF), boost: new Float32Array(NF * NF), kind: new Uint8Array(NF * NF), ok: new Uint8Array(NF * NF) };
           for (let j = 0; j < NF; j++) for (let i = 0; i < NF; i++) {
             const x = x0 + i, z = z0 + j, k = j * NF + i, cd = code[at(x, z)];
@@ -1102,9 +1103,10 @@ var COVER_RING = (() => {
             F.ok[k] = (okA(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && poolA(x, z) > 0.5)) || (cv && cv.surf) ? 1 : 0;
           }
           F.at = (x, z) => Math.round(z - z0) * NF + Math.round(x - x0);
-          G.fine = F;
+          G.fine = F; STAT.fineMs += performance.now() - tF;
         }
       }
+      STAT.sgMs += performance.now() - tSG;
       return G;
     }
 
@@ -2526,6 +2528,7 @@ var COVER_RING = (() => {
     // blocks rebuilt and their ms; the rest of the ms is the per-block visibility pass. Nothing under 4 ms: one small event
     // a slow update, none in cruise.
     const LAYER_NAME = 'cover ring: ' + (ctx.layer || 'cover');
+    const LAYER_K = ({ cover: 0, grass: 1, lawn: 2, rocks: 3 })[ctx.layer || 'cover'];   // COVER-LAYERS: the recorder's column (cover(k, ...))
     // GRASS-GAPS (A0, 15 Dec): does a slow machine outrun its planting? The flight log's 'grass' event, once a second while the field
     // shows and the eye moves (or something is missing): of the ring's cells whose middle is within the reach, c in all, m not planted
     // yet, l planted but not drawn yet (their block waits for its rebuild), d how near the nearest of those is (m; null: none), v the
@@ -2550,11 +2553,12 @@ var COVER_RING = (() => {
       const G = gaps(); if (G.v > 1 || G.m || G.l) FR.event('grass', null, G);   // (the door is event(kind, ms, detail): the recorder puts the time in itself)
     }
     function update() {
-      const t0 = performance.now(), b0 = STAT.built; STAT.plantMs = 0; STAT.blockMs = 0; STAT.blockN = 0;
+      const t0 = performance.now(), b0 = STAT.built; STAT.plantMs = 0; STAT.blockMs = 0; STAT.blockN = 0; STAT.sgMs = 0; STAT.fineMs = 0;
       updateBody();
       if (FIELD && !LAWN) gapLog(t0);
-      const ms = performance.now() - t0;
-      if (ms >= 4) { const FR = (typeof window !== 'undefined' && window.FLIGHT_REC) || null, r1 = x => Math.round((x || 0) * 10) / 10;
+      const ms = performance.now() - t0, FRc = (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
+      if (FRc && FRc.cover) FRc.cover(LAYER_K, ms, STAT.plantMs || 0, STAT.blockMs || 0, STAT.sgMs, STAT.fineMs);   // COVER-LAYERS: the frame's row, every update
+      if (ms >= 4) { const FR = FRc, r1 = x => Math.round((x || 0) * 10) / 10;
         if (FR && FR.event) FR.event('deliver', ms, { s: LAYER_NAME, n: STAT.built - b0, what: 'planted ' + (STAT.built - b0) + ' cells in ' + r1(STAT.plantMs) + ' ms, rebuilt ' + STAT.blockN + ' blocks in ' + r1(STAT.blockMs) + ' ms',
           plantMs: r1(STAT.plantMs), blocks: STAT.blockN, blockMs: r1(STAT.blockMs), queued: STAT.queued || 0 }); }
     }

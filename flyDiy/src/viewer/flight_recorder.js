@@ -68,6 +68,7 @@
   const S = {}; SLOTS.forEach((k, i) => { S[k] = i; });
   const NS = SLOTS.length;
   // the columns of a row (the frame's time `t`, ms on performance.now()'s clock, is its own Float64 column)
+  const COVL = /[?&]covlayers=1(?:&|$)/.test(q);   // COVER-LAYERS: the cover slot's five updates as columns (below)
   const COLS = ['dt', 'work', 'owed', 'taken'].concat(SLOTS).concat(
     ['gpu', 'calls', 'tris', 'x', 'y', 'z', 'agl', 'spd', 'vs', 'phase', 'cam', 'flags', 'cap', 'heap',
      // G820 (C1c): THE PHYSICS WORKER'S (?simw): its step's cost (ms, eased), its dilation (sim s over wall s, the last
@@ -90,13 +91,26 @@
      // ms, OVERLAPPING the slots above (it is the town's share of world / prem, not a slot of its own); the items those ticks
      // visited (the near ring's houses, cells, cars); and the bytes they allocated (KB, ?townalloc=1 only - Chrome's heap
      // counter round the town's calls, run with --enable-precise-memory-info; NaN otherwise)
-     'town', 'townN', 'townKB']);
+     'town', 'townN', 'townKB'].concat(COVL ? [
+     // COVER-LAYERS (A0 31 Dec: the `cover` slot's median 5.4 ms in the take-off run at home, p95 9.1 - which layer, planting or
+     // upkeep?), ?covlayers=1 only (off: the row as before, players' logs do not grow): the five updates inside the `cover` slot,
+     // ms this frame (cover(k, ms, plant, block, sg, fine), 0 when one did not run) - for the four cover-ring layers their whole
+     // update, the planting in it, the block rebuilds in it (whole - plant - block = the layer's upkeep: the want list, the fade,
+     // the cull) and the world's answers read for its cells (s: the sub-grids made, inside the planting); C the cover (sticks,
+     // bushes, flowers, ferns), G the grass field, L the lawn, K the ring's stones; cvGf the grass field's 1 m lattice beside the
+     // paving (inside cvGs: WS-909's question); R the rock ring (rock_ring.js), whole only
+     'cvC', 'cvCp', 'cvCb', 'cvCs', 'cvG', 'cvGp', 'cvGb', 'cvGs', 'cvL', 'cvLp', 'cvLb', 'cvLs', 'cvK', 'cvKp', 'cvKb', 'cvKs', 'cvGf', 'cvR'] : []));
   // G3322: what the flight's columns are in (a log reads itself; tools/analyze_log.js prints from it)
   const UNITS = { hdg: 'deg, grid (0 = north = -z, 90 = east = +x), the nose', pitch: 'deg, nose up +', bank: 'deg, right wing down +',
     beta: 'deg, sideslip (the air from the right +)', ias: 'm/s, equivalent airspeed (out.Veas)', ail: 'ctl.da, roll right +', elev: 'ctl.de, nose up +',
     rud: 'ctl.dr, nose LEFT +', thr: 'ctl.thr 0..1', brake: 'ctl.brake 0..1', brd: 'ctl.brakeD, the differential brake', flap: 'ctl.flap',
     pilot: 'code: header.codes.pilot (the pilot profile, 43 ap.profile)', wspd: 'm/s, the wind at the aeroplane (gusts in)', wdir: 'deg, grid, the wind FROM',
     town: 'ms, the town\'s ticks this frame (G3415; inside world / prem)', townN: 'items the town\'s ticks visited', townKB: 'KB the town\'s ticks allocated (?townalloc=1; NaN otherwise)' };
+  if (COVL) for (const [k, n] of [['C', 'cover (sticks, bushes, flowers)'], ['G', 'grass field'], ['L', 'lawn'], ['K', 'stones']]) {   // COVER-LAYERS
+    UNITS['cv' + k] = 'ms, the cover ring\'s ' + n + ' layer, its whole update this frame (inside cover)';
+    UNITS['cv' + k + 'p'] = 'ms, of which planting'; UNITS['cv' + k + 'b'] = 'ms, of which block rebuilds'; UNITS['cv' + k + 's'] = 'ms, of which the sub-grids made (the world\'s answers, inside the planting)'; }
+  if (COVL) UNITS.cvGf = 'ms, the grass field\'s 1 m lattice beside the paving (inside cvGs)';
+  if (COVL) UNITS.cvR = 'ms, the rock ring\'s update this frame (rock_ring.js; inside cover)';
   const C = {}; COLS.forEach((k, i) => { C[k] = i; });
   const NC = COLS.length, C_SLOT0 = C.script;
   // flags: what the frame was
@@ -354,6 +368,7 @@
           WKTS = 14, WDIR = 15, WGUST = 16,   // G3322: the day's declared wind as last logged (a 'wind' event when it changes)
           TOWN = 17, TOWNN = 18, TOWNKB = 19;   // G3415: the frame's town meter (town())
     V[HEAP] = NaN; V[HEAPPREV] = NaN; V[HIDDEN] = -1; V[WKTS] = -1; V[TOWNKB] = NaN;
+    const CV = new Float64Array(18), CV0 = COVL ? C.cvC : -1;   // COVER-LAYERS: the frame's five cover updates (cover()), in the columns' order
     // THE RECORDER TIMES ITSELF, every 17th frame (`samp`; 17 so the samples fall on every phase of the periodic reads
     // - the GPU results every 4th frame, the cap every 16th, the heap every 64th - and the mean is unbiased): each hook adds its own entry-to-exit time to V[SAMP] - the
     // whole cost of a frame's recording, measured live on the player's machine (the header's overhead.frameUsMean) -
@@ -503,6 +518,13 @@
       V[TOWN] += ms; V[TOWNN] += n;
       if (kb === kb) V[TOWNKB] = V[TOWNKB] === V[TOWNKB] ? V[TOWNKB] + kb : kb;
     }
+    // COVER-LAYERS: a cover update's time (k 0 cover, 1 grass, 2 lawn, 3 stones: ms, plant, block, sub-grids, the 1 m lattice;
+    // 4 the rock ring: ms alone), into CV in the columns' order
+    function cover(k, ms, plant, block, sg, fine) {
+      if (!open || CV0 < 0 || !(k >= 0 && k <= 4)) return;
+      if (k === 4) { CV[17] += ms; return; }
+      const i = 4 * k; CV[i] += ms; CV[i + 1] += plant || 0; CV[i + 2] += block || 0; CV[i + 3] += sg || 0; if (k === 1) CV[16] += fine || 0;
+    }
     // PERF-TRACE (PERF-LEAD, 22 Nov: "what happened INSIDE the mirror slot?"): WHEN EACH LAP ENDED. The row keeps a slot's
     // total, not its place in the frame, so an event of a long frame (a program's first use, a link) could not be put in
     // the mirror's pass or the main render's. Every lap now also stores seven numbers in a typed array kept for the frame
@@ -531,7 +553,7 @@
       if (open) close(false, null, true);           // the last frame never reached its end (a throw in the loop)
       const t = clock();
       open = true; V[T0] = t; V[LAST] = t; V[NESTED] = 0; depth = 0; taken = 0; calls = 0; tris = 0;
-      V[TOWN] = 0; V[TOWNN] = 0; V[TOWNKB] = NaN;
+      V[TOWN] = 0; V[TOWNN] = 0; V[TOWNKB] = NaN; CV.fill(0);
       samp = fi % 17 === 3; if (samp) { V[SAMP] = 0; V[SAMP_GL] = 0; }
       for (let i = 0; i < NS; i++) acc[i] = 0;
       owed = pc && typeof pc.steps === 'number' ? pc.steps : 0;
@@ -613,6 +635,7 @@
       ringF[j + C.brake] = P.brake; ringF[j + C.brd] = P.brd; ringF[j + C.flap] = P.flap;
       ringF[j + C.pilot] = codeOf('pilot', P.pilot); ringF[j + C.wspd] = P.wspd; ringF[j + C.wdir] = P.wdir;
       ringF[j + C.town] = V[TOWN]; ringF[j + C.townN] = V[TOWNN]; ringF[j + C.townKB] = V[TOWNKB];   // G3415
+      if (CV0 >= 0) for (let i = 0; i < 18; i++) ringF[j + CV0 + i] = CV[i];   // COVER-LAYERS (?covlayers=1)
       if (P.newFlight) { P.newFlight = false; flightBegun(t); }
       if ((fi & 63) === 32) windCheck(P.windSpec, t);
       // the boot's screen: a state change is an event; the roll-out screen gone is THE REVEAL
@@ -1198,7 +1221,7 @@
     } : null;
     const api = {
       SLOTS, S, COLS, C, F, N, CHUNK, rec, sceneDetail: detail,
-      attach, begin, end, lap, push, pop, notShown, event, stats, header, logParts, chunkRec, eventsSince, reveal, gpuMay, gpuMark, passTable, town,
+      attach, begin, end, lap, push, pop, notShown, event, stats, header, logParts, chunkRec, eventsSince, reveal, gpuMay, gpuMark, passTable, town, cover,
       codeOf, names,
       get frame() { return fi; }, get open() { return open; }, get events() { return events; },
       set chunkSink(fn) { chunkSink = fn; },
@@ -1308,7 +1331,7 @@
   const API = {
     make, SLOTS, COLS, S: REC.S, F: REC.F,
     attach: (renderer, probe) => OFF ? null : REC.attach(renderer, probe),
-    begin: REC.begin, end: REC.end, lap: REC.lap, push: REC.push, pop: REC.pop, town: REC.town, notShown: REC.notShown,   // G3415: the town meter
+    begin: REC.begin, end: REC.end, lap: REC.lap, push: REC.push, pop: REC.pop, town: REC.town, cover: REC.cover, notShown: REC.notShown,   // G3415: the town meter; COVER-LAYERS: cover()
     event: (kind, ms, detail) => REC.event(kind, null, ms, detail),
     // PHONE-EDIT-PERF (D): a garage task by name - the commit, the bench's re-checks - run as fn() and logged as 'gtask'
     // when it took 16 ms or more (the timers after an edit, named in the log). The clock is a rig's real one where it
