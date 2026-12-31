@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T06:04:16Z (UTC)
+- updated: 2026-12-31T06:18:29Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T06:04:16Z pilot-cubcheck-2 DONE: exit 0, Jodel 100 % NEW 8.1 over the gate's 8; holding
+- running: pilot-aircheck-1 (RUDDERASSIST heading premise)
+- last progress: 2026-12-31T06:18:29Z pilot-aircheck-1 starts: run.sh as committed
 
 ## Queue (in order)
-HOLDING (since 06:05Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: pilot-aircheck-1 (c982e8196e, node probe with SMOKE, ~25 min) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
