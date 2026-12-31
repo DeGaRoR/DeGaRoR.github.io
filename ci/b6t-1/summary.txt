@@ -1,1 +1,1 @@
-RUNNING b6t-1 (started 11:20:40): claude/ci/b6t-1 0638c566c5, NODE_OPTIONS=--max-old-space-size=13000, bash ci/b6t/run.sh 1 "/workspace/wt-job-b6t-1/out-b6t-1" as written from the repo root, list ci/b6t/b6t-W1.txt as committed, alone; out-b6t-1/ pushed in place after every list line
+=== CMD exit=0 2026-12-31T11:46:14Z
