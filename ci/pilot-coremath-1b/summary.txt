@@ -40,3 +40,8 @@ GATE DMGDETERMINISM: FAIL
 == GATE lines:
 GATE PILOT: PASS
 == FAIL rows (word for word):
+
+===== FLIGHTREC PASS (wall 2 s, exit 0; peak tree RSS 247 MB at 07:32:09; peak single process 134 MB (/opt/node22/bin/node _flightrec_check.js ))
+== GATE lines:
+GATE FLIGHTREC: PASS
+== FAIL rows (word for word):
