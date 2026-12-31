@@ -93,3 +93,20 @@ HEADING   PASS    48.1 s
 GATE RPM: PASS
 RPM       PASS    10.8 s
 == SIMWORKER start 07:22:39: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER
+   SIMWORKER exit 0 07:23:31; peak RSS of all node processes 1482 MB, of the biggest one 1443 MB (1478500 /opt/node22/bin/node _simworker_check.js); OOM kills during 0
+GATE SIMWORKER: PASS
+SIMWORKER PASS    51.5 s
+   timing:   ok   a 60 s page freeze: the host HOLDS 250 ms past the last beat (15 steps), the aeroplane 0.525 m from where the page last drew it (< 3; 124 m unheld)
+   timing: the page's world (the whole boot): 6265 ms
+   timing:   the host: init 6228 ms, the trimmed boot 79.0 MiB
+   timing:   ok   stock: every step's FNV(p, v) equal, 0..600 (final 5eae9614, page 2938 ms)
+   timing:   ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final d46691bb, page 4522 ms)
+   timing:   ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 9664dba0, page 2493 ms)
+   timing: 3 REAL TIME (3.5 s on the host's own clock, a 60 Hz render loop busy 8 ms a frame)
+   timing:   transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.044 / p99 2.922 ms
+   timing:   a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 1.610 / p90 7.271 / max 9.483 ms
+   timing:   the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 41.989 / p90 62.240 ms
+   timing:   the render thread's physics: take 0.054 / max 0.162 ms a snapshot, frame 0.069 / max 0.155 ms a frame
+   timing:   the host: 254 steps in 3.5 s + the freeze, step 3.374 ms (eased), dilation 0.992, dropped 0.000 s (0 turns), 253 snapshots, buffers allocated 0 (0 after the first second), 240 frames drawn
+   timing:   ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (490 ms)
+== SIMWORKER-EDGES start 07:23:31: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES

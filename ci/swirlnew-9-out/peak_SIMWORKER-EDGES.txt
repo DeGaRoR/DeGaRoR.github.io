@@ -1,0 +1,1 @@
+1005584 926936 926936 /opt/node22/bin/node --max-old-space-size=6000 /tmp/claude-0/s/037449165271/scratchpad/sw9/wt/flyDiy/tools/_simworker_edges_check.js
