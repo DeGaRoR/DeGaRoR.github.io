@@ -89,3 +89,7 @@ STRIPINC  PASS   282.3 s
    line 22 exit 0 01:36:01 wall 240 s, peak RSS one process 5530 MB, all processes 6295 MB (ps every 10 s)
 GATE TREEHIT: PASS
 TREEHIT   PASS   233.1 s
+== line 23 start 01:36:04: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+   line 23 exit 0 01:41:04 wall 300 s, peak RSS one process 5623 MB, all processes 5623 MB (ps every 10 s)
+GATE TREEWALK: PASS
+TREEWALK  PASS   295.3 s
