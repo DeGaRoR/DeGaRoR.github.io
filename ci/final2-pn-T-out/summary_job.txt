@@ -1,0 +1,153 @@
+final2-pn-T HEAD cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 node v22.24.0 nproc 4 start 2026-12-30T22:17:53Z; NO build (the built files are committed: version.json {"build":"2d2107ee4ebb","date":"2026-12-30T18:52:28.413Z"})
+tracked files changed before: 0
+LONG COPY | exit 0  (the uncommitted 3 h-timer copy tools/run_gates_long.js)
+== DERIVED start 22:17:53: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DERIVED
+   DERIVED exit 0 02:49:53; peak RSS of all node processes 6401 MB, of the biggest one 6318 MB (6470592 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_derived_check.js --planes); OOM kills during 0
+GATE DERIVED [shard 0/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 1/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 2/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 3/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 4/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 5/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 6/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 7/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 8/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 9/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 10/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 11/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 12/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 13/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 14/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 15/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 16/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+GATE DERIVED [shard 17/18]: 44 aeroplanes, a process each
+GATE DERIVED: PASS
+DERIVED   PASS  1884.7 s  [18 shards]
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 6, over 0
+   timing:      called in one plain build: derived 4, over 1
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 6, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 1, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 6, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 21
+   timing:      called in one plain build: derived 6, over 21
+   timing:      called in one plain build: derived 4, over 7
+   timing:      called in one plain build: derived 4, over 4
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 6, over 1
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 3, over 0
+   timing:      called in one plain build: derived 1, over 0
+   timing:      called in one plain build: derived 4, over 1
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 6, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 1
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 4, over 0
+   timing:      called in one plain build: derived 1, over 0
+   timing:      called in one plain build: derived 3, over 0
+== PATCHWORKER start 02:49:53: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER
+   PATCHWORKER exit 0 02:57:19; peak RSS of all node processes 7670 MB, of the biggest one 7583 MB (7765092 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_patchworker_check.js --ch); OOM kills during 0
+GATE PATCHWORKER - build 2d2107ee4ebb; the worker child: {"on":true,"seq":2,"asked":4523,"used":4523,"here":0,"batches":142,"workerMs":12592.950307000108,"waitMs":48.989999999955444,"why":"asked","matmap":"worker","matMs":1533} | the house worker {"kept":0}
+GATE PATCHWORKER: PASS
+PATCHWORKER PASS   445.5 s
+   timing:   the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 1533 ms in the worker)
+== TOWNSLICE start 02:57:19: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE
+   TOWNSLICE exit 0 03:04:29; peak RSS of all node processes 7666 MB, of the biggest one 7588 MB (7771056 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_townslice_check.js --chil); OOM kills during 0
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1); children 213 s / 217 s
+GATE TOWNSLICE: PASS
+TOWNSLICE PASS   430.2 s
+   timing: 4. the longest step (node ms): road 127.5 -> 48.9, patch 275.4 -> 33.3, aprons 48.7 -> 47.2, the rest 31.4 -> 15.4; overall 275.4 -> 48.9
+   timing: REPORT today: 924 steps, 7807 ms in all, over 4 / 8 / 16 / 33 ms: 498 / 271 / 91 / 38; the ten longest: 275.4 patch ground | 127.5 roads | 120.3 roads | 97.8 roads | 93.5 roads | 85.9 roads | 83.3 roads | 77.1 roads | 75.6 patch level | 71.8 roads
+   timing:    by label (n, sum, longest): patch ground 644 / 4284 / 275.4 | roads 60 / 2300 / 127.5 | patch level 51 / 378 / 75.6 | patch block 17 / 376 / 51.5 | pavement:cells 2 / 57 / 48.7 | paved 4 / 82 / 44.1 | roads: the setup 1 / 31 / 31.4 | start 1 / 20 / 19.5 | town freeze 1 / 12 / 11.7 | pavement:merge 2 / 16 / 11.2 | town chunks 1 / 10 / 10.4 | pavement:boxes 64 / 83 / 9.4 | pavement:copy 64 / 145 / 8.4 | pavement:sphere 10 / 7 / 4.7
+   timing: REPORT sliced: 34419 steps, 8132 ms in all, over 4 / 8 / 16 / 33 ms: 206 / 71 / 27 / 4; the ten longest: 48.9 roads: its border | 47.2 pavement:cells | 41.4 paved | 33.3 patch level | 32.8 roads: its border | 31.5 patch ground | 29.8 patch level | 29.1 roads | 26.0 patch level | 24.2 patch ground
+   timing:    by label (n, sum, longest): roads: its border 60 / 534 / 48.9 | pavement:cells 2 / 56 / 47.2 | paved 4 / 84 / 41.4 | patch level 4559 / 1004 / 33.3 | patch ground 21895 / 4425 / 31.5 | roads 60 / 89 / 29.1 | roads: its ribbon 7556 / 1519 / 20.1 | start 1 / 15 / 15.4 | town chunks 1 / 14 / 14.3 | roads: its line 60 / 171 / 9.7 | pavement:copy 64 / 99 / 8.2 | pavement:boxes 64 / 77 / 7.4 | pavement:merge 2 / 8 / 5.6 | town freeze 1 / 6 / 5.6
+== DMGPAGEW start 03:04:29: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPAGEW
+   DMGPAGEW exit 0 03:08:59; peak RSS of all node processes 7938 MB, of the biggest one 7861 MB (8049776 /opt/node22/bin/node --max-old-space-size=6000 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_dmg_page_worker_check.js); OOM kills during 0
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+GATE DMGPAGEW: PASS
+DMGPAGEW  PASS   268.8 s
+   timing:   the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 269 s, 7864 MB
+   timing:   the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-44.4,"len":0.025,"rest":0.013,"tri":1192},{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-45.7,"len":0.022,"rest":0.012,"tri":5487},{"rec":9,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-47.3,"len":0.023,"rest":0.014,"tri":964},{"rec":3,"name":null,"k
+   timing:   the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":117,"why":{"moved":3,"unposed":0,"event":0,"recs":0,"bind":0,"tear":0,"wall":0,"flip":0},"cageMs":12.2,"cageMax":3.7,"secs":7,"win":2,"asked":127,"open":0,"loose":1,"looseHeld":1,"looseOpen":0}
+== GDSLICE start 03:08:59: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GDSLICE
+   GDSLICE exit 0 03:24:27; peak RSS of all node processes 6034 MB, of the biggest one 5888 MB (6029912 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_gdslice_check.js --child); OOM kills during 0
+GATE GDSLICE: PASS
+GDSLICE   PASS   926.7 s
+   timing: PASS N6 the room: PACE's workAvg against the picture's length, 0.5-4 ms (the least before an average); ?gdslice=0 the one-slice build
+   timing: PASS break: the room up to 40 ms caught by 1 check(s)
+   timing:   PASS home: made in slices, none past 4.5 ms of the page's clock (1592 slices, the largest 0.52 ms, 813 ms in all over 26533 ms; the first step (copies) 0.01 ms, 59.7 MB, 262 meshes, 1020555 triangles)
+   timing:   PASS w14: made in slices, none past 4.5 ms of the page's clock (1596 slices, the largest 0.52 ms, 818 ms in all over 26629 ms; the first step (copies) 0.01 ms, 60 MB, 266 meshes, 1026475 triangles)
+   timing:   PASS neg: ?gdslice=0 builds in ONE slice and the slice rule calls it red (1 slices, the largest 797.36 ms, 797 ms in all over 797 ms; the first step (copies) 0.01 ms, 59.7 MB, 262 meshes, 1020555 triangles) - the rule is not blind
+== HOUSEWORKER start 03:24:27: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSEWORKER
+   HOUSEWORKER exit 0 03:38:46; peak RSS of all node processes 7330 MB, of the biggest one 7250 MB (7424072 /opt/node22/bin/node --max-old-space-size=8192 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_houseworker_check.js --ch); OOM kills during 0
+GATE HOUSEWORKER
+GATE HOUSEWORKER: PASS
+HOUSEWORKER PASS   858.0 s
+   timing:   ok   cold: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+   timing:   cold: garage:town 6751 ms wall here, 1 ms of it waiting on the worker (local: 11418 ms)
+   timing:   cold: garage:settle 32430 ms wall here, 5 ms of it waiting on the worker (local: 33577 ms)
+   timing:   ok   warm: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+   timing:   warm: garage:town 6820 ms wall here, 0 ms of it waiting on the worker (local: 11418 ms)
+   timing:   warm: garage:settle 31989 ms wall here, 6 ms of it waiting on the worker (local: 33577 ms)
+   timing:   ok   partial: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+   timing:   partial: garage:town 7254 ms wall here, 2 ms of it waiting on the worker (local: 11418 ms)
+   timing:   partial: garage:settle 35022 ms wall here, 7 ms of it waiting on the worker (local: 33577 ms)
+== STRIPWORKER start 03:38:46: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+   STRIPWORKER exit 0 03:49:47; peak RSS of all node processes 8302 MB, of the biggest one 8224 MB (8421688 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_stripworker_check.js --ch); OOM kills during 0
+GATE STRIPWORKER
+GATE STRIPWORKER: PASS
+STRIPWORKER PASS   661.2 s
+   timing: 1. asked 27 (asked), stood from the worker 27, built on the page 0, missed 0; the worker 34104 ms; strips of the island 27
+   timing: 7. the end state: 27 strip meshes, 0 merged, 5 on their refined vertices; 27 landings, 947 ms in all, the longest 135.1 ms (w20) on this machine
+== INSTANT start 03:49:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+   INSTANT exit 0 04:09:47; peak RSS of all node processes 10670 MB, of the biggest one 10631 MB (10886160 /opt/node22/bin/node _instant_check.js); OOM kills during 0
+GATE INSTANT: PASS
+INSTANT   PASS  1198.9 s
+   timing:   wall cub: 474 s (boot 221 s; slowest rows dashBack 14 s, seatH 14 s, halfW 14 s)
+   timing:   wall metal: 725 s (boot 331 s; slowest rows dashBack 22 s, rimW 22 s, roofY 21 s)
+== NACLAG start 04:09:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG
+   NACLAG exit 0 04:10:54; peak RSS of all node processes 1865 MB, of the biggest one 614 MB (629516 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_naclag_check.js --child fi); OOM kills during 0
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: PASS
+NACLAG    PASS    65.3 s
+tracked files changed after: 0
+DONE final2-pn-T 2026-12-31T04:10:54Z
