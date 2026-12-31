@@ -1,0 +1,254 @@
+[run_gates] 0/5 jobs done · running SNAPSAME 30 s, VILLAGE 30 s
+[run_gates] 0/5 jobs done · running SNAPSAME 60 s, VILLAGE 60 s
+[run_gates] 0/5 jobs done · running SNAPSAME 90 s, VILLAGE 90 s
+[run_gates] 1/5 jobs done · running SNAPSAME 120 s, STAGES 29 s
+[run_gates] 2/5 jobs done · running STAGES 59 s, BUGBATCH 24 s
+[run_gates] 2/5 jobs done · running STAGES 89 s, BUGBATCH 54 s
+=== BUGBATCH ===
+WS-008 the open pit's dash
+  ok   WS-008: tigermoth_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: tigermoth_2026-10: the panel stands at the rear (the pilot's) pit's fore coaming, behind it - dash z 1.15..1.33, fore arcs at 1.31 / 2.45
+  ok   WS-008: stearman_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: stearman_2026-10: the panel stands at the rear (the pilot's) pit's fore coaming, behind it - dash z 0.97..1.18, fore arcs at 1.16 / 2.45
+  ok   WS-008: camel_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: camel_2026-10: the panel stands at the pit's fore coaming, behind it - dash z 2.29..2.47, fore arcs at 2.45
+  ok   WS-008: roadster_2026-11 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: roadster_2026-11: the panel stands at the pit's fore coaming, behind it - dash z 2.31..2.47, fore arcs at 2.45
+WS-009 the open pit's front section answers the reference section
+  ok   WS-009: tigermoth_2026-10: every set frame row keeps its deviation as the reference section moves (12 set)
+  ok   WS-009: tigermoth_2026-10: the body's bottom answers the keel row
+  ok   WS-009: tigermoth_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: stearman_2026-10: every set frame row keeps its deviation as the reference section moves (4 set)
+  ok   WS-009: stearman_2026-10: the body's bottom answers the keel row
+  ok   WS-009: stearman_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: camel_2026-10: every set frame row keeps its deviation as the reference section moves (9 set)
+  ok   WS-009: camel_2026-10: the body's bottom answers the keel row
+  ok   WS-009: camel_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: roadster_2026-11: every set frame row keeps its deviation as the reference section moves (12 set)
+  ok   WS-009: roadster_2026-11: the body's bottom answers the keel row
+  ok   WS-009: roadster_2026-11: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: minimax_2026-12-04: every set frame row keeps its deviation as the reference section moves (0 set)
+  ok   WS-009: minimax_2026-12-04: the body's bottom answers the keel row
+  ok   WS-009: minimax_2026-12-04: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+WS-058 a cabin tank saved as a strut pod
+  ok   WS-058: the probe read both tanks
+  ok   WS-058: off the strut the tank is billed as the box it draws (litres = a box tank of its drawn size) - saved 0.74 x 0.28 x 0.58 ogive: form box, 55 L drawn 0.280 x 0.280 x 0.740 m; a 0.74 x 0.28 x 0.28 box: 55 L drawn 0.280 x 0.280 x 0.740
+  ok   WS-058: the height row raised, the tank draws taller and its litres follow - height -> 0.40: drawn 0.280 -> 0.400 m, 55 -> 78 L
+WS-047 the half-width readout
+  ok   WS-047: the shared readout exists (CAGE2.cageLenReadout)
+  ok   WS-047: a half-width row reads the whole width - half width 0.35 at 0.745 -> "≈ 0.52 m wide"
+  ok   WS-047: a frame's half-width row too - "≈ 0.60 m wide"
+  ok   WS-047: any other length row reads as before - "≈ 0.26 m", "≈ 1.20 m"
+  ok   WS-047: every half-width slider is caught by the rule - 27 half rows
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+WS-489 the shared opening rows show for every bay
+  ok   WS-489: the page carries the 7 shared opening rows - openCut openFore openAft openRim openScreen openScreenH openScreenRake
+  ok   WS-489: four bays, bay 4 alone open: every shared opening row shows - 7 of 7 show
+  ok   WS-489: bay 4's switch without a 4th bay opens nothing: the rows stay hidden - 0 show
+  ok   WS-489: the cockpit alone open: every shared row shows, as before - 7 of 7
+WS-006 the round body's front section is a part of its own
+  ok   WS-006: a part owns the 'front' zone and claims the round body's front rows (the Nose does not) - front "Front section": 6 of 6 rows; the Nose keeps 0
+  ok   WS-006: tigermoth_2026-10: every Front section row reads a number
+  ok   WS-006: tigermoth_2026-10: a click on the forward decking selects the Front section - the decking at z 2.88 answers front (zones front cabin pax taper boom tail)
+  ok   WS-006: stearman_2026-10: every Front section row reads a number
+  ok   WS-006: stearman_2026-10: a click on the forward decking selects the Front section - the decking at z 3.18 answers front (zones front cabin pax taper boom tail)
+  ok   WS-006: camel_2026-10: every Front section row reads a number
+  ok   WS-006: camel_2026-10: a click on the forward decking selects the Front section - the decking at z 2.84 answers front (zones front cabin pax boom tail)
+  ok   WS-006: roadster_2026-11: every Front section row reads a number
+  ok   WS-006: roadster_2026-11: a click on the forward decking selects the Front section - the decking at z 2.88 answers front (zones front cabin pax tail)
+  ok   WS-006: minimax_2026-12-04: every Front section row reads a number
+  ok   WS-006: minimax_2026-12-04: a click on the forward decking selects the Front section - the decking at z 2.71 answers front (zones front cabin pax boom tail)
+WS-035 more windscreen choices for the open pits
+  ok   WS-035: the page carries the screen width and top rounding rows - openScreenW yes, openScreenRound yes
+  ok   WS-035: tigermoth_2026-10: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.331 -> 0.133 (x0.40)
+  ok   WS-035: tigermoth_2026-10: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.119 -> 0.270
+  ok   WS-035: stearman_2026-10: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.474 -> 0.189 (x0.40)
+  ok   WS-035: stearman_2026-10: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.122 -> 0.273
+  ok   WS-035: camel_2026-10: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.382 -> 0.153 (x0.40)
+  ok   WS-035: camel_2026-10: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.184 -> 0.336
+  ok   WS-035: roadster_2026-11: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.334 -> 0.134 (x0.40)
+  ok   WS-035: roadster_2026-11: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.112 -> 0.263
+  ok   WS-035: minimax_2026-12-04: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.352 -> 0.141 (x0.40)
+  ok   WS-035: minimax_2026-12-04: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.007 -> 0.237
+WS-519 a following scoop's depth into the fuselage
+  ok   WS-519: following, the depth row shows and the distance row (which moves nothing there) does not - depth true, distance false
+  ok   WS-519: not following, the distance row as it was and no depth row - distance true, depth false
+  ok   WS-519: the depth row reads the third while the key is absent - absent 0.3333333333333333
+  ok   WS-519: cessna172r_2026-11-08: absent draws the scoop it drew, and a third set draws the same - absent = deleted true, third 0.0e+0 m
+  ok   WS-519: cessna172r_2026-11-08: deeper moves the scoop into the body, shallower out of it - mean y -0.2429, depth 1 +0.0148, depth 0 -0.0091 m
+  ok   WS-519: cessna172r_2026-11-08: not following, the depth moves nothing - same bytes
+  ok   WS-519: carbon_cub_ss: absent draws the scoop it drew, and a third set draws the same - absent = deleted true, third 0.0e+0 m
+  ok   WS-519: carbon_cub_ss: deeper moves the scoop into the body, shallower out of it - mean y -0.2876, depth 1 +0.0315, depth 0 -0.0193 m
+  ok   WS-519: carbon_cub_ss: not following, the depth moves nothing - same bytes
+GATE BUGBATCH: PASS
+[run_gates] 3/5 jobs done · running STAGES 119 s, COWL 1 s
+[run_gates] 3/5 jobs done · running STAGES 149 s, COWL 31 s
+[run_gates] 4/5 jobs done · running COWL 61 s
+=== COWL ===
+ok   the original tool is available to compare against  /workspace/b6t/flyDiy/tools/_cowl_orig.html
+  ok   no sample came back undefined on either side
+  ok   the ported surface is the original surface  504 points, max deviation 0.00e+0
+  ok   the preset table came across whole  11 presets
+  ok   every parameter of the original survived the port  104 original, 251 now
+  ok   the cowl has length  zEnd 0.490
+  ok   every sampled point is finite
+  ok   every section closes on itself  worst gap 2.88e-7
+  ok   the apertures resolve  3 apertures
+
+THE COWL, FITTED TO REAL ENGINES (metres)
+engine                 eng w   eng h  eng len   cowl w   cowl h  cowl len
+-------------------------------------------------------------------------
+Continental A-65       0.750   0.242    0.471    0.810    0.344     0.526
+  ok     Continental A-65: the engine fits INSIDE the drawn section  cowl 0.810 x 0.344 vs engine 0.750 x 0.242
+  ok     Continental A-65: and the cowl is not absurdly oversized  0.810 vs 0.750
+  ok     Continental A-65: the cowl clears the engine in length  0.526 >= 0.471
+  ok     Continental A-65: fitting twice changes nothing
+Lycoming IO-360        0.959   0.305    0.553    1.019    0.420     0.608
+  ok     Lycoming IO-360: the engine fits INSIDE the drawn section  cowl 1.019 x 0.420 vs engine 0.959 x 0.305
+  ok     Lycoming IO-360: and the cowl is not absurdly oversized  1.019 vs 0.959
+  ok     Lycoming IO-360: the cowl clears the engine in length  0.608 >= 0.553
+  ok     Lycoming IO-360: fitting twice changes nothing
+Inline six             0.195   0.534    0.995    0.255    0.880     1.050
+  ok     Inline six: the engine fits INSIDE the drawn section  cowl 0.255 x 0.880 vs engine 0.195 x 0.534
+  ok     Inline six: and the cowl is not absurdly oversized  0.255 vs 0.195
+  ok     Inline six: the cowl clears the engine in length  1.050 >= 0.995
+  ok     Inline six: fitting twice changes nothing
+Radial nine            1.111   1.094    0.397    1.171    1.201     0.452
+  ok     Radial nine: the engine fits INSIDE the drawn section  cowl 1.171 x 1.201 vs engine 1.111 x 1.094
+  ok     Radial nine: and the cowl is not absurdly oversized  1.171 vs 1.111
+  ok     Radial nine: the cowl clears the engine in length  0.452 >= 0.397
+  ok     Radial nine: fitting twice changes nothing
+V8 90 inverted         0.831   0.547    0.839    0.891    0.873     0.894
+  ok     V8 90 inverted: the engine fits INSIDE the drawn section  cowl 0.891 x 0.873 vs engine 0.831 x 0.547
+  ok     V8 90 inverted: and the cowl is not absurdly oversized  0.891 vs 0.831
+  ok     V8 90 inverted: the cowl clears the engine in length  0.894 >= 0.839
+  ok     V8 90 inverted: fitting twice changes nothing
+
+  ok   a flat four gives a WIDE shallow cowl  0.810 x 0.344
+  ok   an inline gives a NARROW deep cowl  0.255 x 0.880
+  ok   a radial gives a ROUND cowl  1.171 x 1.201
+  ok   a radial cowl is shorter than an inline six's  0.452 vs 1.050
+  ok   a loose cowl on a small engine is left alone
+  ok     ...and reports that it already fits
+  ok   the oil door is built at all  120 tris, 73 pts
+  ok   no zero-area face on the door  0 degenerate of 120
+  ok   the roundness row is not inert  box fill 0.944 > 0.868 > 0.656
+  ok     ...and every door is finite
+  ok     ...and every door is finite
+  ok     ...and every door is finite
+  ok     ...and none of them is degenerate
+  ok   outline at roundness 0 is a diamond  0.500 vs 0.500
+  ok   outline at roundness 0.5 is a true ellipse  0.785 vs 0.785
+  ok   outline at roundness 1 is a rectangle to within 2%  0.986 vs 1.000
+  ok   the firewall lip is built at all  1560 tris in 2 mesh(es)
+  ok   the band is painted skin and dark interior, not one material  skin + inner
+  ok   nothing is aft of the firewall plane  z min 0.00e+0
+  ok   ...and the fold reaches it exactly  z min 0.00e+0
+  ok   the lip spans the lap, the fold and the return  z max 0.0290 vs 0.0290
+  ok   ...and you can see a couple of centimetres in past the fold  29 mm
+  ok   the lip starts where the skin now stops  first ring at z 0.0130, offset 0.00000
+  ok   ...with no offset anywhere round it
+  ok   the return is a fold thickness inboard of the lap  0.0080 m of wall
+  ok   ...and it faces INBOARD (the DoubleSide trap)
+  ok   the lap faces OUTBOARD and forward
+  ok   every profile normal is a unit vector
+  ok   no triangle with area is wound against its own shading normals  0 of 1560
+  ok     ...and the slivers are a handful, not a pattern  0 of 1560
+  ok     ...fwLipR moves the lip
+  ok     ...fwLipRise moves the lip
+  ok     ...fwLipIn moves the lip
+  ok   with no lap nothing stands proud of the barrel  max offset 0.0e+0
+  ok   ...and the fold starts on the skin, one radius forward  4.0 mm of barrel given to the fold
+  ok   a lip too big for a short cowl is scaled, not clamped flat  fold 2.8 mm, lap 3.2 mm in 13 mm of barrel
+  ok     ...and it still reaches the firewall plane exactly
+  ok   off means no lip, and the skin starts at the firewall again
+  ok   every skin mesh of every preset is wound outward — the BackSide interior twin has no holes  57 skin meshes over 11 presets
+  ok   the cowl layer publishes its engine rule
+  ok   the cowl layer publishes the nose face
+  ok   a nose face is found on the fixture
+  ok     ...at the cap plane, not the dome  z 1.0000
+  ok     ...sized by the cap
+  ok   THE SEAT IS THE DOME, LESS THE TUCK  4.50 mm forward
+  ok     ...and it clears the fold it exists for  4.5 mm vs a 4.0 mm fold
+  ok   a flat nose gets no seat
+  ok   a boxer keeps the bench default (the user's own ruling, restated 2026-09-04)
+  ok   ...and so do inline and electric
+  ok   a radial gets a cowl
+  ok   it is SEALED, not fitted — a fitted cowl takes the fuselage section and would square the round cowl being asked for
+  ok   its section is round at both ends
+  ok   one annular inlet on the axis, not the boxer's pair
+  ok   a rolled lip, and no chin scoop
+  ok   it does not touch the firewall size — that is fitNose's
+  ok   it leaves the CUT-OUT alone: an engine implies a size, not a style
+  ok   THE BARREL CLEARS THE ENGINE  1.029 m across vs 1.017 needed
+  ok   ...with a real clearance over the heads, not a hug  0.509 vs 0.480
+  ok   no note when it fits
+  ok   a turboprop gets a cowl
+  ok   turboprop: sealed and round, like the radial
+  ok   turboprop: a CLOSED nose — one small annulus, well under a radial's ring  0.219 of the barrel vs the radial's 0.579
+  ok   turboprop: the chin scoop is ON and AT THE FIREWALL (a PT6 breathes at the back)
+  ok   turboprop: no lobes, and the cut-out left alone
+  ok   turboprop: THE BARREL CLEARS THE PLENUM AND THE GEARBOX  0.521 m across vs 0.509 needed
+  ok   turboprop: the nacelle runs the engine's own length  1.604 m for a 1.458 m engine
+  ok   turboprop: no note when it fits
+  ok   a bigger radial takes a wider barrel off the same firewall  taper 0.83 -> 1.15
+  ok   ...and a longer one  0.401 -> 0.522
+  ok   the approved radial preset is still in the table
+  ok   proportion holds: inlet / barrel  0.579 vs the preset's 0.577
+  ok   proportion holds: lid radius / barrel  0.229 vs the preset's 0.231
+  ok   proportion holds: lid length / cowl length  0.299 vs the preset's 0.306
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+  ok   WS-518: no chin-scoop row moves or resizes the side pair (20 rows each moved)
+  ok   WS-518: no side-pair row moves or resizes the chin scoop (17 rows each moved)
+  ok   WS-518: every side-pair row moves the pair itself  dead: 
+  ok   WS-518: the pair off draws nothing and adds no opening  0:0.0000000
+  ok   cut-outs absent (holeN 0 or no hole keys at all): every cowl draws the same triangles, no cutouts key (18 cowls)
+  ok   a cut-out from the side (a mirrored pair): the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline's own area  took 0.01919 m2, A 0.00962 x 2, outline 0.00925
+  ok   ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0.39857,0.03227,0.20102],"normal":[0.9669,-0.1107,0.23],"offSkin":0.0002}
+  ok   a cut-out from the top: the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline's own area  took 0.00930 m2, A 0.00931 x 1, outline 0.00925
+  ok   ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0,0.29192,0.19935],"normal":[0,0.9999,0.0146],"offSkin":0}
+  ok   a cut-out from below: the skin loses what cutOpenings reports (A x n within 3 %), and at least the outline's own area  took 0.00993 m2, A 0.01002 x 1, outline 0.00925
+  ok   ...its entry: what cutout, end side, item 0, pos on the skin, the normal facing its view  {"pos":[0,-0.22316,0.19997],"normal":[0,-0.94,0.3412],"offSkin":0}
+  ok   two cut-outs at a pitch: two entries, items 0 and 1, the second a pitch forward  [[0,0.00642,0.12011],[1,0.00714,0.27072]]
+  ok   a cut-out drawn off the cowl is no opening (no entry, no cutouts key)
+  ok   the split line and camlocs in a cut-out are dropped (none without one)  1172,1172 / 1172,1088
+  ok   heads: no cut-out = the object it always was ({ out, all } only)  {"out":0,"all":0.088}
+  ok   heads: the front pair in a cut-out is in the wind (headsCut > 0, out grows by no more than it, cylinders 0-1 name hole 0, 2-3 none)  {"out":0.044,"cut":0.044,"cyl":[[0.022,0],[0.022,0],[0,null],[0,null]]}
+  ok   the garage: the Cut-outs rows, every key ABSENT at the generator's default (old cards keep their bytes), listed in the cowl part  11 rows
+GATE COWL: PASS
+=== SNAPSAME ===
+PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+PASS 2 the Cub's circuit: 9000 snapshots, 0 differ; 4307 with a path: marker on 4306, 1 sent whole; bytes 41.22 MB against 374.54 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 3 the DC-3's circuit: 7200 snapshots, 0 differ; 3924 with a path: marker on 3923, 1 sent whole; bytes 35.66 MB against 542.51 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 4 the Cub from HOME's stand (the taxi path): 2700 snapshots, 0 differ; 2700 with a path: marker on 2699, 1 sent whole; bytes 10.39 MB against 38.41 MB; phases TAXI STOP HOLD ROLL
+PASS 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (next: {"marks":0,"equal":true,"hasPath":true}): 6600 snapshots, 0 differ; 1307 with a path: marker on 1305, 2 sent whole; bytes 28.02 MB against 129.04 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+PASS 6 FLYDIY_PHYS2 false: 6000 snapshots, 0 differ; 1307 with a path: marker on 0, 1307 sent whole; bytes 126.89 MB against 126.89 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+GATE SNAPSAME: PASS
+=== VILLAGE ===
+seed 3: 9 plots, 9 houses, 5 piers, 29 fence runs
+seed 11: 13 plots, 13 houses, 5 piers, 43 fence runs
+seed 27: 10 plots, 10 houses, 5 piers, 31 fence runs
+seed 5: 13 plots, 13 houses, 6 piers, 43 fence runs
+seed 8: 11 plots, 11 houses, 5 piers, 36 fence runs
+seed 20: 10 plots, 10 houses, 6 piers, 31 fence runs
+seed 44: 13 plots, 13 houses, 6 piers, 42 fence runs
+seed 61: 13 plots, 13 houses, 6 piers, 43 fence runs
+13237 checks
+GATE VILLAGE: PASS
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (20868 rows) in 170 s
+GATE STAGES: PASS
+
+──────── summary ────────
+BUGBATCH  PASS    83.0 s
+COWL      PASS    63.0 s
+SNAPSAME  PASS   125.9 s
+VILLAGE   PASS    90.8 s
+STAGES    PASS   169.9 s
+total            532.6 s
+wall             271.9 s  (jobs 2)
+
+BATTERY: PASS
