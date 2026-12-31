@@ -1438,6 +1438,9 @@ const GATES = [
   // C4a (G870): the flown aeroplane's texture bake - what bakes, the atlas uv per vertex (and the split), the key,
   // the tangent frame riding the flex, the Toksvig mips, the dilation, the wiring (~1 s)
   { id: 'FLOWNBAKE', file: '_flown_bake_check.js', tier: 'core' },
+  // GFREE (A0 31 Dec, the 1060's 3 GB): ?gfree=1 frees the shed's scratch GPU targets at the roll-out on laptop / retro / potato,
+  // what is on screen kept, the way back baking nothing more; OFF by default
+  { id: 'GFREE', file: '_gfree_check.js', argv: ['--selftest'], tier: 'core', wall: 60 },
   // THE OBSTACLES (G433): the column grids the solver pushes out of - the
   // shape and the push, the registry's bins, the discrepancy of every baked
   // prop's shape against its own mesh (a cell, 0.5 m), an aeroplane rolled at

@@ -4561,6 +4561,13 @@ const CS = { on: true };   // the aeroplane's own print, below
       return false;
     }
   };
+  // GFREE (app.js gfreeAway, ?gfree=1): the print's BLUR target freed for a flight (three makes it again at the next bake);
+  // rtA, the print the quad shows, stays - the first picture back has its shadow. -> the MB freed (texels + depth)
+  GS.free = function () {
+    const t = GS.rtB, out = t && t.width ? t.width * t.height * (4 + (t.depthBuffer ? 4 : 0)) / 1048576 : 0;
+    GS.rtB.dispose();
+    return out;
+  };
   GS.dispose = function () {
     GS.rtA.dispose(); GS.rtB.dispose();
     CS.rtA.dispose(); CS.rtB.dispose();
@@ -4696,7 +4703,7 @@ return {
   // an environment from instead of the room's own cube pass
   placeMobile: placeMobile, mobile: mobileList, mobileShow: mobileShow, mobileProp: mobileProp,
   // the baked floor shadow: re-run after anything on the floor moves
-  bakeGroundShadow: GS.bake, disposeGroundShadow: GS.dispose,
+  bakeGroundShadow: GS.bake, disposeGroundShadow: GS.dispose, freeGroundShadow: GS.free,   // (GFREE: the blur target freed for a flight)
   onFurnLanded: fn => { furnLanded = fn; },   // G3536: a prop landed after the print - bake it again
   bakeCraftShadow: CS.bake,
   _gs: GS,                           // dev handle: the bake's own targets

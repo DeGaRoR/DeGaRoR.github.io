@@ -2024,6 +2024,66 @@
       try { disposeHangar(); } finally { hangar = h0; envPM = e0; hangarTried = !!h0; } if (r.envPM) r.envPM.dispose(); return true; },
     last: () => Object.assign({}, ROOM_T),
   };
+  // ---- GFREE (A0 31 Dec, Perf's dose test on the 1060: its 3 GB at the limit, the slow starts follow ~100-150 MB more): THE
+  // SHED'S SCRATCH TARGETS GO AT THE ROLL-OUT. ?gfree=1 on the Laptop, Retro and Potato presets; OFF by default and on every
+  // other preset. The user's bar (via A0): the round trip stays as quick and the room looks finished in its first picture.
+  // So only what is NOT ON SCREEN goes - the targets a bake draws through and keeps: the room probe's cube (its PMREM, the
+  // picture, stays), the PMREM generators' ping-pongs, the outdoors' probe's bake target, a fade's and its ping-pong (its
+  // shown cube stays: atmo.js probe.free), the floor print's blur target (the print stays: hangar.js GS.free) - and two
+  // things that come back by themselves inside the first frame: every shadow map of the room's lights (three makes a
+  // missing map again in that frame's own shadow pass, before it draws the room) and any parked room (GARAGE_ROOMS.drop:
+  // a switch to it builds it again). The way back bakes NOTHING more than today: each freed target is made again by three
+  // at its next use (the next bake that needs it). The MB from each target's own size: window.FLYDIY_GFREE, and a 'gfree'
+  // event in the flight recorder each way with three's texture count.
+  const GFREE_ASKED = (() => { try { return /[?&]gfree=1(&|$)/.test(location.search || ''); } catch (e) { return false; } })();
+  const GFREE_PRESETS = ['laptop', 'retro', 'potato'];
+  const GFREE = { asked: GFREE_ASKED, preset: null, on: false, away: 0, back: 0, freed: false, mb: 0, items: null, ms: 0, backMs: 0, texBefore: null, texAfter: null };
+  if (typeof window !== 'undefined') window.FLYDIY_GFREE = GFREE;
+  // (the preset read at the roll-out: a change in the graphics menu between two flights counts)
+  const gfreeOn = () => { let p = null; try { p = (window.GFX && window.GFX.get) ? (window.GFX.get().preset || null) : null; } catch (e) {}
+    GFREE.preset = p; return (GFREE.on = GFREE_ASKED && GFREE_PRESETS.indexOf(p) >= 0); };
+  // a target's bytes on the card, MB: its texels (6 faces for a cube, a third more with mips) + its depth buffer
+  const gfreeMB = (t, faces) => {
+    if (!t || !t.width || !t.height) return 0;
+    const tx = t.texture, px = t.width * t.height * (faces || 1);
+    const bpp = tx && tx.type === THREE.HalfFloatType ? 8 : tx && tx.type === THREE.FloatType ? 16 : 4;
+    return (px * bpp * (tx && tx.generateMipmaps ? 4 / 3 : 1) + (t.depthBuffer ? px * 4 : 0)) / 1048576;
+  };
+  const gfreeTex = () => { try { return renderer.info.memory.textures; } catch (e) { return null; } };
+  const gfreeLog = (way, d) => { try { const R = window.FLIGHT_REC; if (R && typeof R.event === 'function') R.event('gfree', d.ms, Object.assign({ way }, d)); } catch (e) {} };
+  function gfreeAway() {
+    if (!GFREE_ASKED || GFREE.freed || !renderer || !gfreeOn()) return;
+    const t0 = perfNow(), items = {}, add = (k, mb) => { if (mb > 0) items[k] = +((items[k] || 0) + mb).toFixed(1); };
+    GFREE.texBefore = gfreeTex();
+    try {
+      if (envSlice) { envSlice = null; envDirty = true; }             // (a sliced bake half-shot: owed whole, as envSliceStep0 would)
+      if (envRT) { add('roomCube', gfreeMB(envRT, 6)); envRT.dispose(); }
+      // (three r186's PMREMGenerator keeps its ping-pong target for the generator's life: disposed, it is made again at the next bake)
+      for (const k in envGens) { const pp = envGens[k] && envGens[k]._pingPongRenderTarget; if (pp && typeof pp.dispose === 'function') { add('pingPong', gfreeMB(pp)); pp.dispose(); } }
+      if (shedSkyProbe && typeof shedSkyProbe.free === 'function') add('outdoorProbe', shedSkyProbe.free());
+      if (hangar && typeof hangar.freeGroundShadow === 'function') add('floorPrint', hangar.freeGroundShadow());
+      if (hangar && hangar.group) hangar.group.traverse(o => {
+        if (o.isLight && o.shadow && o.shadow.map) { add('lightShadows', gfreeMB(o.shadow.map)); o.shadow.map.dispose(); o.shadow.map = null; }
+      });
+      for (const id of [...ROOMS.keys()]) {
+        let mb = 0; try { const b = roomBytes(ROOMS.get(id)); mb = b.geoMB + b.envMB; } catch (e) {}   // (its maps may be shared, so not counted)
+        if (window.GARAGE_ROOMS.drop(id)) add('parkedRooms', mb);
+      }
+    } catch (e) { console.warn('gfree (away):', e && e.message); }
+    GFREE.freed = true; GFREE.away++; GFREE.items = items;
+    GFREE.mb = +Object.keys(items).reduce((s, k) => s + items[k], 0).toFixed(1);
+    GFREE.ms = Math.round(perfNow() - t0); GFREE.texAfter = gfreeTex();
+    gfreeLog('away', { ms: GFREE.ms, mb: GFREE.mb, items, tex: [GFREE.texBefore, GFREE.texAfter], preset: GFREE.preset });
+  }
+  // the way back: nothing owed - counted and logged (three's textures as the room is entered; the maps come back in its first frame)
+  function gfreeBack() {
+    if (!GFREE.freed) return;
+    const t0 = perfNow();
+    GFREE.freed = false; GFREE.back++;
+    GFREE.backMs = Math.round(perfNow() - t0);
+    gfreeLog('back', { ms: GFREE.backMs, tex: gfreeTex() });
+  }
+  // (GFREE ends: GATE GFREE runs the block above in a sandbox)
 
   // ================= G3630 HANGAR-VIEW: THE WORLD'S OWN VIEW OUT OF THE DOOR (hangar_view.js) =================
   // The user, 25 Oct: "making sure the outside view in the hangar matches the scenery". The room's outdoors (its sky
@@ -17651,6 +17711,7 @@
     }
     applyEnv();
     // C0c: back in the room - the one bake the world's landings asked for (under the mood applyEnv just set)
+    if (envAway && GFREE.freed) gfreeBack();   // GFREE: counted; nothing owed (only scratch targets went)
     if (envAway) { envAway = false; if (envDirty) { envDirty = false; bakeHangarEnv(); } }
     railPhase = ''; setRail('GARAGE');
     // the cage build comes back up if the editor has ever booted (G65), and
@@ -17961,6 +18022,7 @@
     if (!sceneStart()) crowdStart();   // G2970 (CHARACTERS): whoever is aboard walks out to the door first (WS-258: a ?scene= walks its own)
     certKick();                        // G1831: stamped now if the roll-out's request has landed (or the build was flown before)
     envAway = true;                    // C0c: the room's probe waits for the way back (bakeHangarEnv)
+    gfreeAway();                       // GFREE (?gfree=1): the shed's GPU targets freed for the flight
     if (hangar && hangar.polishHide) hangar.polishHide();   // G3534c: the next entry's passes draw no outside polish
     if (typeof ATMO !== 'undefined' && ATMO.MIST) ATMO.MIST.room = null;   // F3: the room's air stays in the room
     showCage = false; applySkinVis();  // the MESH flies, not the editor's cage

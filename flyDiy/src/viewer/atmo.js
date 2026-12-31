@@ -1458,6 +1458,19 @@ ${STAR_FIELD_GLSL}
         if (o.baked) o.baked();
         return probe.texture;
       },
+      // GFREE (app.js gfreeAway, ?gfree=1): the probe's SCRATCH freed while nobody looks at what it lights (the shed's outdoors in
+      // flight) - the bake's target, a fade's, the generator's ping-pong. The SHOWN cube stays (what the materials read: the
+      // first picture back is finished), so the next bake is a cut into it (as the room's own bakes ask: bake(day, true)); the
+      // generator and its programs stay. -> the MB freed
+      free() {
+        const mb = t => (t && t.width ? t.width * t.height * ((t.texture && t.texture.type === THREE.HalfFloatType) ? 8 : 4) / 1048576 + (t.depthBuffer ? t.width * t.height * 4 / 1048576 : 0) : 0);
+        let out = 0;
+        for (const t of [rt, prevRt]) if (t) { out += mb(t); t.dispose(); }
+        rt = null; prevRt = null; fadeK = 1;
+        const pp = pmrem && pmrem._pingPongRenderTarget;   // (three r186: kept for the generator's life; made again at its next use)
+        if (pp && typeof pp.dispose === 'function') { out += mb(pp); pp.dispose(); }
+        return out;
+      },
       // re-bake when the sun moved past the threshold (deg), the day's dials changed, or the decorator
       // says its layer moved (the clouds' drift - at most every o.minGapMs, 4 s by default)
       // step(): a frame of the fade (maybe() takes it; a host that never calls maybe() calls this)
