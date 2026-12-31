@@ -18,3 +18,9 @@ pushed (A COMMITHYGIENE): 4f88d67a6a
 LAZY exit 0, wall 117 s
   ok   default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it (page 1, worker 1)
 GATE LAZY: PASS
+pushed (A LAZY run 1): ecdd511106
+=== CMD exit=0 2026-12-31T06:39:45Z
+=== CMD 2026-12-31T06:39:45Z: [ -f ci/reds-lazy871-1/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/lz_one.sh $PWD/flyDiy LAZY $PWD/ci/reds-lazy871-1/A_LAZY_run2.log; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD reds-lazy871-1 "A LAZY run 2"
+LAZY exit 0, wall 118 s
+  ok   default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it (page 1, worker 1)
+GATE LAZY: PASS
