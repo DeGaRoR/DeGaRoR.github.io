@@ -1,14 +1,14 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-31T12:56:47Z (UTC)
+- updated: 2026-12-31T13:52:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - b6s-8 RUNNING again from line 3 (FLOATBITS ~86 min, then 5 alone gates, a jobs=2 pair and 6 DERIVED planes: some hours)
-- last progress: 12:56Z: plantcuts-11 DONE (A PASS; M17 FAIL 15f; M18 FAIL 15e with the CUT text); b6s-8 resumed
-- queue: 1. b6s-8 (the Brutus-6 TRIAL slow half, N=8) [RESUMED 12:5xZ at line 3 after the cut-ins plantcuts-10/-11; line 3 FLOATBITS reruns whole]: claude/ci/b6s-1 9185378d8 (grandparent 05d1a4a4db: ok); out ci/b6s-8-out/ on claude/ci-results-b6s-8 after every line
+- running job: - b6s-8 line 3 (FLOATBITS alone, ~86 min) RUNNING since 13:50Z, then STOP and idle
+- last progress: 13:52Z: b6s-8 line 3 restarted after a container restart; A0: stop after it
+- queue: 1. b6s-8 (the Brutus-6 TRIAL slow half, N=8) [RUNNING: line 3 only, FLOATBITS, its third start 13:50Z] - A0 13:4xZ: finish line 3, push summary.txt + the FLOATBITS log, then STOP; lines 4-10 moved to other workers. (Line 3 was held 12:37Z for plantcuts-10/-11 and killed ~13:49Z by a container restart, ~53 min in; partial logs kept apart.) Out claude/ci-results-b6s-8
 Held: ws6352-1, ws632-6, probematch-1
-(DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
+(DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started; b6s-8 lines 4-10 moved to other workers)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
