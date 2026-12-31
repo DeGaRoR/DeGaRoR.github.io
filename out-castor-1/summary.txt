@@ -10,3 +10,4 @@ BUILD | exit 0 | 3 s | tools/flight_core.js (5483.2 KB), index.html (22547.4 KB)
 the 3 h copy | made; cmp: tools/run_gates.js tools/run_gates_long.js differ: char 209354, line 1957; diff lines: 2
 COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;
 TAILWHEEL | exit 1 | 906 s | GATE TAILWHEEL: FAIL (1);
+MONOWHEEL | exit 0 | 240 s | GATE MONOWHEEL: PASS;
