@@ -43,3 +43,26 @@ total              5.3 s
 
 BATTERY: FAIL — never deliver red.
    --- end of block
+######## LIVE = 6758e30af59175d5cf6f466f64d63c3ee72989ca (HEAD 6758e30af59175d5cf6f466f64d63c3ee72989ca) - Brutus-5 final-3: rebuild of claude/ready/brutus5-final-3 (e7faf15733, REDS' CLOUD source pin on fin
+BUILD exit 0
+== LIVE run 1: exit 1, wall 7 s, 12:16:44
+   GATE line(s): GATE WORLDRENDER: FAIL;
+   check count: 
+   FAIL rows:
+   --- the === WORLDRENDER === block, word for word:
+=== WORLDRENDER ===
+world build threw:
+TypeError: renderer.getPixelRatio is not a function
+    at bakeImpostorAtlasNow (eval at <anonymous> (/workspace/wt-wr1-LIVE/flyDiy/tools/test_world_render.js:292:19), <anonymous>:5531:29)
+    at bakeImpostorAtlas (eval at <anonymous> (/workspace/wt-wr1-LIVE/flyDiy/tools/test_world_render.js:292:19), <anonymous>:5090:21)
+    at eval (eval at <anonymous> (/workspace/wt-wr1-LIVE/flyDiy/tools/test_world_render.js:292:19), <anonymous>:6944:45)
+    at Array.forEach (<anonymous>)
+GATE WORLDRENDER: FAIL
+(exit code 1)
+
+──────── summary ────────
+WORLDRENDER FAIL     6.7 s
+total              6.7 s
+
+BATTERY: FAIL — never deliver red.
+   --- end of block
