@@ -1,3 +1,74 @@
 rollf-1 HEAD e329e1927fd65e809b4a85b6ff8d34a54105b521 node v22.24.0 nproc 4
 CHECK rollf.js | exit 0
 BUILD | exit 0
+PROBE | exit 0
+card: mass 2488 kg, static thrust 14588 N, static T/W 0.598 (lineupTW 0.3); nose-over cap GP.cap 0.906 {"ratio":0.8278376523856271,"cap":0.9059747377262705,"hT":1.8535134761785,"hCg":1.5067041542375659,"d":0.32567187369854933}; VTailUp 26.5 m/s; thrRampS 2 s; twSteer 0.5 twMode undefined
+phases: 0.0 TAXI, 286.9 STOP, 287.2 HOLD, 289.3 ROLL, 304.0 LIFTOFF
+THE ROLL: from 289.3 s, lift-off 15.5 s into it; worst 4.8 m off the middle (strip 45.0 m wide), heading 18.0 deg off the runway; no prop strike, yields 883, status {"phase":"LIFTOFF","label":"LIFT-OFF","goal":"climbing out of ground effect","conds":[{"what":"height","have":2.151474340403226,"want":28,"ok":false,"unit":"m"},{"what":"airspeed","have":44.1268193534
+  t in the roll, phase | V m/s | throttle | elevator | rudder deg right | brakes | heading off deg | offset | pitch | tail wheel state fork
+  0.23 ROLL | 0.4 | thr 0.38 | de 0.05 | rudder 14.3 | brake 0.00 diff 0.00 | hdg off -0.1 | off the middle 0.8 m | pitch 8.7 | tw 0 -4.1
+  0.48 ROLL | 1.0 | thr 0.47 | de 0.00 | rudder 4.8 | brake 0.00 diff 0.00 | hdg off -0.3 | off the middle 0.8 m | pitch 8.7 | tw 0 -0.1
+  0.73 ROLL | 1.6 | thr 0.56 | de -0.00 | rudder 8.2 | brake 0.00 diff 0.00 | hdg off -1.2 | off the middle 0.8 m | pitch 8.8 | tw 0 -0.2
+  0.98 ROLL | 2.4 | thr 0.64 | de -0.00 | rudder 19.7 | brake 0.00 diff 0.00 | hdg off -3.0 | off the middle 0.8 m | pitch 8.8 | tw 0 -6.4
+  1.23 ROLL | 3.3 | thr 0.73 | de -0.00 | rudder 29.3 | brake 0.00 diff -0.05 | hdg off -5.4 | off the middle 0.7 m | pitch 8.8 | tw 0 -12.7
+  1.48 ROLL | 4.2 | thr 0.82 | de -0.00 | rudder 30.3 | brake 0.00 diff -0.17 | hdg off -8.0 | off the middle 0.7 m | pitch 8.8 | tw 0 -14.0
+  1.73 ROLL | 5.3 | thr 0.91 | de -0.00 | rudder 31.4 | brake 0.00 diff -0.29 | hdg off -10.8 | off the middle 0.5 m | pitch 8.8 | tw 0 -14.8
+  1.98 ROLL | 6.3 | thr 0.91 | de -0.00 | rudder 32.5 | brake 0.00 diff -0.30 | hdg off -14.1 | off the middle 0.3 m | pitch 8.9 | tw 0 -15.6
+  2.23 ROLL | 6.8 | thr 0.25 | de -0.01 | rudder 33.1 | brake 0.00 diff 0.00 | hdg off -16.8 | off the middle -0.1 m | pitch 8.9 | tw 0 -6.2
+  2.48 ROLL | 7.0 | thr 0.25 | de 0.00 | rudder 33.4 | brake 0.00 diff 0.00 | hdg off -17.7 | off the middle -0.6 m | pitch 8.8 | tw 0 -12.9
+  2.73 ROLL | 7.3 | thr 0.25 | de 0.00 | rudder 24.3 | brake 0.00 diff 0.00 | hdg off -16.0 | off the middle -1.2 m | pitch 8.8 | tw 0 -10.8
+  2.98 ROLL | 7.5 | thr 0.25 | de -0.00 | rudder 8.9 | brake 0.00 diff 0.00 | hdg off -13.3 | off the middle -1.7 m | pitch 8.8 | tw 0 -7.4
+  3.23 ROLL | 7.8 | thr 0.25 | de -0.00 | rudder 11.3 | brake 0.00 diff 0.00 | hdg off -11.8 | off the middle -2.2 m | pitch 8.8 | tw 0 -4.9
+  3.48 ROLL | 8.1 | thr 0.25 | de 0.00 | rudder 12.8 | brake 0.00 diff 0.00 | hdg off -10.5 | off the middle -2.6 m | pitch 8.7 | tw 0 -5.5
+  3.73 ROLL | 8.3 | thr 0.25 | de -0.00 | rudder 10.6 | brake 0.00 diff 0.00 | hdg off -9.1 | off the middle -2.9 m | pitch 8.8 | tw 0 -4.6
+  3.98 ROLL | 8.6 | thr 0.25 | de -0.00 | rudder 9.3 | brake 0.00 diff 0.00 | hdg off -7.8 | off the middle -3.3 m | pitch 8.8 | tw 0 -4.1
+  4.23 ROLL | 8.9 | thr 0.25 | de -0.00 | rudder 8.8 | brake 0.00 diff 0.00 | hdg off -6.6 | off the middle -3.6 m | pitch 8.8 | tw 0 -3.8
+  4.48 ROLL | 9.1 | thr 0.25 | de -0.00 | rudder 8.6 | brake 0.00 diff 0.00 | hdg off -5.5 | off the middle -3.9 m | pitch 8.8 | tw 0 -3.5
+  4.73 ROLL | 9.4 | thr 0.25 | de -0.00 | rudder 7.8 | brake 0.00 diff 0.00 | hdg off -4.5 | off the middle -4.1 m | pitch 8.8 | tw 0 -3.2
+  4.98 ROLL | 9.7 | thr 0.25 | de -0.00 | rudder 7.2 | brake 0.00 diff 0.00 | hdg off -3.6 | off the middle -4.3 m | pitch 8.8 | tw 0 -2.8
+  5.23 ROLL | 9.9 | thr 0.25 | de -0.00 | rudder 6.9 | brake 0.00 diff 0.00 | hdg off -2.8 | off the middle -4.4 m | pitch 8.8 | tw 0 -2.6
+  5.48 ROLL | 10.2 | thr 0.25 | de -0.00 | rudder 6.4 | brake 0.00 diff 0.00 | hdg off -2.0 | off the middle -4.6 m | pitch 8.8 | tw 0 -2.4
+  5.73 ROLL | 10.5 | thr 0.25 | de -0.00 | rudder 6.0 | brake 0.00 diff 0.00 | hdg off -1.4 | off the middle -4.7 m | pitch 8.8 | tw 0 -2.1
+  5.98 ROLL | 10.7 | thr 0.25 | de -0.00 | rudder 5.7 | brake 0.00 diff 0.00 | hdg off -0.8 | off the middle -4.7 m | pitch 8.8 | tw 0 -1.9
+  6.23 ROLL | 11.0 | thr 0.25 | de -0.00 | rudder 5.3 | brake 0.00 diff 0.00 | hdg off -0.3 | off the middle -4.8 m | pitch 8.8 | tw 0 -1.7
+  6.48 ROLL | 11.2 | thr 0.25 | de -0.00 | rudder 5.0 | brake 0.00 diff 0.00 | hdg off 0.2 | off the middle -4.8 m | pitch 8.8 | tw 0 -1.5
+  6.73 ROLL | 11.5 | thr 0.25 | de -0.00 | rudder 4.8 | brake 0.00 diff 0.00 | hdg off 0.6 | off the middle -4.8 m | pitch 8.8 | tw 0 -1.4
+  6.98 ROLL | 11.7 | thr 0.25 | de -0.00 | rudder 4.6 | brake 0.00 diff 0.00 | hdg off 0.9 | off the middle -4.8 m | pitch 8.8 | tw 0 -1.3
+  7.23 ROLL | 12.0 | thr 0.25 | de -0.00 | rudder 4.4 | brake 0.00 diff 0.00 | hdg off 1.2 | off the middle -4.7 m | pitch 8.8 | tw 0 -1.1
+  7.48 ROLL | 12.3 | thr 0.25 | de -0.00 | rudder 4.2 | brake 0.00 diff 0.00 | hdg off 1.4 | off the middle -4.7 m | pitch 8.8 | tw 0 -1.0
+  7.73 ROLL | 12.5 | thr 0.25 | de -0.00 | rudder 4.1 | brake 0.00 diff 0.00 | hdg off 1.6 | off the middle -4.6 m | pitch 8.8 | tw 0 -1.0
+  7.98 ROLL | 12.8 | thr 0.25 | de -0.00 | rudder 3.9 | brake 0.00 diff 0.00 | hdg off 1.7 | off the middle -4.5 m | pitch 8.8 | tw 0 -0.9
+  8.23 ROLL | 13.0 | thr 0.25 | de -0.00 | rudder 3.8 | brake 0.00 diff 0.00 | hdg off 1.8 | off the middle -4.4 m | pitch 8.8 | tw 0 -0.8
+  8.48 ROLL | 13.3 | thr 0.25 | de -0.00 | rudder 3.8 | brake 0.00 diff 0.00 | hdg off 1.9 | off the middle -4.3 m | pitch 8.8 | tw 0 -0.8
+  8.73 ROLL | 13.6 | thr 0.36 | de -0.00 | rudder 5.4 | brake 0.00 diff 0.00 | hdg off 1.9 | off the middle -4.2 m | pitch 8.8 | tw 0 -1.5
+  8.98 ROLL | 14.1 | thr 0.45 | de -0.00 | rudder 8.4 | brake 0.00 diff 0.00 | hdg off 1.6 | off the middle -4.1 m | pitch 8.8 | tw 0 -2.4
+  9.23 ROLL | 14.6 | thr 0.54 | de -0.00 | rudder 12.5 | brake 0.00 diff 0.00 | hdg off 1.2 | off the middle -4.0 m | pitch 8.8 | tw 0 -4.8
+  9.48 ROLL | 15.3 | thr 0.63 | de -0.00 | rudder 19.4 | brake 0.00 diff 0.00 | hdg off 0.3 | off the middle -3.9 m | pitch 8.8 | tw 0 -9.2
+  9.73 ROLL | 16.1 | thr 0.71 | de -0.00 | rudder 25.7 | brake 0.00 diff 0.00 | hdg off -0.9 | off the middle -3.8 m | pitch 8.8 | tw 0 -12.9
+  9.98 ROLL | 17.0 | thr 0.80 | de 0.01 | rudder 28.6 | brake 0.00 diff 0.00 | hdg off -2.1 | off the middle -3.8 m | pitch 8.6 | tw 0 -14.3
+  10.23 ROLL | 18.0 | thr 0.89 | de 0.04 | rudder 41.2 | brake 0.00 diff -0.05 | hdg off -2.8 | off the middle -3.9 m | pitch 7.8 | tw 0 -20.6
+  10.48 ROLL | 19.0 | thr 0.91 | de 0.07 | rudder 34.0 | brake 0.00 diff 0.00 | hdg off -1.6 | off the middle -4.1 m | pitch 6.6 | tw 0 -17.0
+  10.73 ROLL | 20.2 | thr 0.91 | de 0.08 | rudder 18.7 | brake 0.00 diff 0.00 | hdg off 0.8 | off the middle -4.3 m | pitch 5.2 | tw 0 -9.3
+  10.98 ROLL | 21.3 | thr 0.91 | de 0.09 | rudder 3.3 | brake 0.00 diff 0.00 | hdg off 2.3 | off the middle -4.3 m | pitch 4.1 | tw 0 -1.7
+  11.23 ROLL | 22.5 | thr 0.91 | de 0.08 | rudder 8.4 | brake 0.00 diff 0.00 | hdg off 1.3 | off the middle -4.2 m | pitch 3.5 | tw 0 -4.2
+  11.48 ROLL | 23.6 | thr 0.91 | de 0.07 | rudder 23.8 | brake 0.00 diff -0.30 | hdg off -1.6 | off the middle -4.1 m | pitch 3.1 | tw 0 -11.9
+  11.73 ROLL | 24.6 | thr 0.91 | de 0.08 | rudder 39.1 | brake 0.00 diff -0.30 | hdg off -3.7 | off the middle -4.1 m | pitch 2.6 | tw 0 -19.6
+  11.98 ROLL | 25.7 | thr 0.91 | de 0.08 | rudder 42.2 | brake 0.00 diff 0.00 | hdg off -3.1 | off the middle -4.3 m | pitch 2.3 | tw 0 -21.1
+  12.23 ROLL | 26.8 | thr 0.91 | de 0.08 | rudder 26.9 | brake 0.00 diff 0.00 | hdg off 0.1 | off the middle -4.6 m | pitch 2.3 | tw 0 -13.4
+  12.48 ROLL | 27.7 | thr 0.92 | de 0.12 | rudder 11.5 | brake 0.00 diff 0.30 | hdg off 4.1 | off the middle -4.8 m | pitch 1.6 | tw 0 -5.8
+  12.73 ROLL | 28.7 | thr 0.93 | de 0.16 | rudder -3.8 | brake 0.00 diff 0.00 | hdg off 6.1 | off the middle -4.7 m | pitch 0.1 | tw 0 1.9
+  12.98 ROLL | 29.9 | thr 0.94 | de 0.13 | rudder -2.8 | brake 0.00 diff 0.00 | hdg off 4.6 | off the middle -4.3 m | pitch -0.4 | tw 0 1.4
+  13.23 ROLL | 31.0 | thr 0.96 | de 0.09 | rudder 12.5 | brake 0.00 diff -0.30 | hdg off -0.2 | off the middle -3.8 m | pitch 0.2 | tw 0 -6.3
+  13.48 ROLL | 32.0 | thr 0.97 | de 0.09 | rudder 27.9 | brake 0.00 diff -0.30 | hdg off -4.9 | off the middle -3.4 m | pitch 0.7 | tw 0 -13.9
+  13.73 ROLL | 33.0 | thr 0.98 | de 0.10 | rudder 43.2 | brake 0.00 diff -0.30 | hdg off -6.8 | off the middle -3.4 m | pitch 0.9 | tw 0 -21.6
+  13.98 ROLL | 34.0 | thr 0.99 | de 0.13 | rudder 36.1 | brake 0.00 diff 0.00 | hdg off -4.5 | off the middle -3.7 m | pitch 1.5 | tw 0 -18.0
+  14.23 ROLL | 35.1 | thr 1.00 | de 0.17 | rudder 20.7 | brake 0.00 diff 0.30 | hdg off 0.6 | off the middle -4.1 m | pitch 1.9 | tw 0 -10.4
+  14.48 ROLL | 36.2 | thr 1.00 | de 0.23 | rudder 5.4 | brake 0.00 diff 0.30 | hdg off 5.2 | off the middle -4.5 m | pitch 1.7 | tw 0 -2.7
+  14.73 ROLL | 37.2 | thr 1.00 | de 0.25 | rudder -10.0 | brake 0.00 diff 0.00 | hdg off 6.2 | off the middle -4.5 m | pitch 2.0 | tw 0 5.0
+  14.98 LIFTOFF | 38.4 | thr 1.00 | de 0.24 | rudder 5.4 | brake 0.00 diff 0.00 | hdg off 3.2 | off the middle -4.4 m | pitch 3.1 | tw 0 -2.7
+  15.23 LIFTOFF | 39.5 | thr 1.00 | de 0.26 | rudder 14.3 | brake 0.00 diff 0.00 | hdg off -1.7 | off the middle -4.2 m | pitch 4.2 | tw 0 -7.2
+  15.48 LIFTOFF | 40.6 | thr 1.00 | de 0.26 | rudder 14.3 | brake 0.00 diff 0.00 | hdg off -6.2 | off the middle -4.1 m | pitch 5.5 | tw 0 -7.2
+  15.73 LIFTOFF | 41.5 | thr 1.00 | de 0.28 | rudder 14.3 | brake 0.00 diff 0.00 | hdg off -8.6 | off the middle -4.2 m | pitch 6.6 | tw 0 -7.2
+  15.98 LIFTOFF | 42.4 | thr 1.00 | de 0.29 | rudder 9.2 | brake 0.00 diff 0.00 | hdg off -9.1 | off the middle -4.4 m | pitch 7.6 | tw 0 -4.6
+DONE probe
+DONE rollf-1
