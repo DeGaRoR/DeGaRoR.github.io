@@ -41,3 +41,39 @@ GATE SOAR: PASS
 GE        PASS   534.3 s
 SOAR      PASS   470.0 s
 == line 10 start 14:57:41: for n in 8 10 1 17 23 57; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 10 exit 0 15:33:33
+## DERIVED list:8
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:10
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:1
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:17
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:23
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:57
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W7, 15:33:34)
+DMGCERT PASS       1 PASS;
+SEATCULL PASS       1 PASS;
+BOOTLIFT PASS       1 PASS;
+ARMLOAD PASS       1 PASS;
+TAXICLEAR PASS       4 PASS;
+DMGCLUSTERS FAIL       1 FAIL;
+SOAR PASS       1 PASS;
+GE PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:8 PASS
+list:10 PASS
+list:1 PASS
+list:17 PASS
+list:23 PASS
+list:57 PASS
+REDS C30F W 7 DONE 15:33:34: PASS 7 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

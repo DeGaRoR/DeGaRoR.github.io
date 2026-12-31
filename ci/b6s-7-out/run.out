@@ -1,0 +1,79 @@
+b6s-W7 HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e start 2026-12-31T12:52:11Z
+== line 1 start 12:52:11: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+   line 1 exit 0 12:52:14
+== line 2 start 12:52:14: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 12:52:14
+== line 3 start 12:52:14: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCERT
+   line 3 exit 0 13:00:09
+GATE DMGCERT: PASS
+DMGCERT   PASS   474.2 s
+== line 4 start 13:00:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SEATCULL
+   line 4 exit 0 13:24:35
+GATE SEATCULL - from the seat the aeroplane's rigid parts wholly outside the view are not drawn; nothing that can be seen is left out
+GATE SEATCULL: PASS
+SEATCULL  PASS  1466.0 s
+== line 5 start 13:24:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+   line 5 exit 0 13:56:47
+GATE BOOTLIFT: PASS
+BOOTLIFT  PASS  1932.0 s
+== line 6 start 13:56:47: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARMLOAD
+   line 6 exit 0 14:05:54
+GATE ARMLOAD: PASS
+ARMLOAD   PASS   546.9 s
+== line 7 start 14:05:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
+   line 7 exit 0 14:39:13
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+TAXICLEAR PASS   708.3 s  [4 shards]
+== line 8 start 14:39:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
+   line 8 exit 1 14:48:46
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+GATE DMGCLUSTERS: FAIL
+DMGCLUSTERS FAIL   573.6 s
+== line 9 start 14:48:46: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,GE
+   line 9 exit 0 14:57:41
+GATE GE: PASS
+GATE SOAR: PASS
+GE        PASS   534.3 s
+SOAR      PASS   470.0 s
+== line 10 start 14:57:41: for n in 8 10 1 17 23 57; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 10 exit 0 15:33:33
+## DERIVED list:8
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:10
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:1
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:17
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:23
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:57
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W7, 15:33:34)
+DMGCERT PASS       1 PASS;
+SEATCULL PASS       1 PASS;
+BOOTLIFT PASS       1 PASS;
+ARMLOAD PASS       1 PASS;
+TAXICLEAR PASS       4 PASS;
+DMGCLUSTERS FAIL       1 FAIL;
+SOAR PASS       1 PASS;
+GE PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:8 PASS
+list:10 PASS
+list:1 PASS
+list:17 PASS
+list:23 PASS
+list:57 PASS
+REDS C30F W 7 DONE 15:33:34: PASS 7 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
