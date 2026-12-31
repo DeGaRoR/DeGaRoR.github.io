@@ -4,3 +4,4 @@ start 01:08:13
 01:08:23 (+10 s) build 0
 01:30:17 (+1324 s) survey_v4 0
 01:30:17 (+1324 s) ALL DONE 2026-12-31T01:30:09Z
+job13.sh exit 0, wall 1327 s

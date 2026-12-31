@@ -1,1 +1,3 @@
 01:08:10 fresh detached worktree /workspace/wt-ws772-13 HEAD 1868c02ddba1be1aae4e51c727f4f56bd81dd2a9
+01:30:20 job13.sh exit 0; git status (tracked, built aside): 
+01:30:25 worktree removed
