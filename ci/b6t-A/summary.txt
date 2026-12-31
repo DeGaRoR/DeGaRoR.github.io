@@ -1,2 +1,2 @@
-RUNNING b6t-A on WORKER-4, 10:19Z; run.sh's summary so far: ci/b6t-A/out-b6t-A/summary.txt; its last line:
-== line 5 start 10:19:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+RUNNING b6t-A on WORKER-4, 10:28Z; run.sh's summary so far: ci/b6t-A/out-b6t-A/summary.txt; its last line:
+== line 6 start 10:28:44: COVERBLOCKS_CONTROL=nodrop node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS   # the control: must print FAIL 15b

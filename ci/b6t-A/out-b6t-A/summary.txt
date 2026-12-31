@@ -15,3 +15,8 @@ GATE COVER
 GATE COVER: PASS
 COVER     PASS    71.2 s
 == line 5 start 10:19:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 5 exit 0 10:28:44
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   534.4 s
+== line 6 start 10:28:44: COVERBLOCKS_CONTROL=nodrop node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS   # the control: must print FAIL 15b
