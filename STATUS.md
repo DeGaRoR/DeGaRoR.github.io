@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T00:59:20Z)
+# WORKER-3 status (2026-12-31T01:08:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2885,6 +2885,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     BEFORE: "end":{"buoyPeakKg":9145.41,"peakFrame":14,"weightKg":1010.04,"ratio":9.055,"yields":759,"breaks":4,"first":{"f":13,"beam":591,"tag":"SPD-WR:gear"} "first":{"f":13,"beam":591,"tag":"SPD-WR:gear"}
     both settle: "settle":{"cg0":0.816,"cg1":0.5,"dY":-0.316,"vMax":0.059,"pageCg0":0.816,"sea":"SEA"}
   Built files never committed; worktrees (mine and the script's BEFORE) removed. Queue EMPTY; W3 free.
+[01:08Z] * A0 REDS: ws772-13 STARTED 01:08Z ALONE, no cap of mine (its own 9000 s only). claude/ci-input-ws772-13 = 1868c02ddba1be1aae4e51c727f4f56bd81dd2a9 (parent 95fa59dfed); fresh detached tree, HEAD checked; cd flyDiy && bash ci_input/ws772/job13.sh ../ci/ws772-13 as committed. check 0 (node --check passed), build 0; survey_v4 running (~35 min). Every file of ci/ws772-13 pushed at ci/ws772-13/ on claude/ci-results-ws772-13 at each exit.txt line (exit.txt ends ALL DONE), + walls.txt (times).
 
 ## Running now
 none
