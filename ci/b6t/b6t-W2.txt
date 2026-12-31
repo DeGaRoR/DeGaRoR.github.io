@@ -1,0 +1,10 @@
+# JOB b6t-W2: ref=05d1a4a4db45c3c3551f7eddd5128e26fe92124b (claude/ci/b6-trial-1, built; the FAST HALF of c30f-W2s list: gates under 300 s at the last count, the touched set and DERIVED left out; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAGES,VILLAGE,SNAPSAME,COWL,BUGBATCH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TANKBAYS,MAPBAKE,INTERIORCUT,SUBSTEP,WINGROWS,PILOTCANFLY,KNIFE,FIN,WEATHER,TREEROOM,SUNHZ,GARAGEVIEW
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FENCES,CONTRACTS,FLAPS,STARTCHOOSER,STORAGE,HANGAR,HYPOT,RAYINDEX,SCENEDETAIL,PROJECTS,EXPERIENCE,LIVERYTEXT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTEVIDENCE,HWCOV,WS156
+env -i PATH="$PATH" HOME="$HOME" PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LAZY   # the browser half, W2 only (30 Dec); :345 accepted by name = WS-871

@@ -1,0 +1,8 @@
+# JOB b6t-W3: ref=05d1a4a4db45c3c3551f7eddd5128e26fe92124b (claude/ci/b6-trial-1, built; the FAST HALF of c30f-W3s list: gates under 300 s at the last count, the touched set and DERIVED left out; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CLOCKBAKE,FLOATSCLASSIC-WATER,ENGN,DMGINST,DMGNOSEOVER,NEWPLANE-BUILDS,DMGDAMP,PETRELTRIM
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,ENGTORQUE,TUTORWALK,ENGMESH,HOUSE,CREWSYM,DRAG,ROCKS,QSCUT,CLOCK,RPM,FRAMES
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATER,TREE,AERO,PHONEBENCH,ROADLOD,ATMO,DRIVETRAFFIC,DEFAULT,MISSIONLIVE,SCENERY,NODUMMY,LIGHTKEY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HISTORY,EVENWAIT,TOTEM,CAGEFIT,COVERIDLE,EDITFAST,INTROSTATE,PACKINPUTS,HULLWARM,WINDRASTER,AA,PHONELAND
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CERTPACE,BACKGUARD,LIVERYREACH,HISTPENDING,WORKBENCH,VIEW,FLOATLETTERS,SNAPSHOTS

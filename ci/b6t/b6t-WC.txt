@@ -1,0 +1,9 @@
+# JOB b6t-WC: ref=05d1a4a4db45c3c3551f7eddd5128e26fe92124b (claude/ci/b6-trial-1): THE TOUCHED SET, real Chrome, every gate ALONE (W1)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; exit $e   # a fresh build of the sources on this worker, never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # the uncommitted 3 h-timer copy
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROGRAMS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPHOLD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREES
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CARDS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
