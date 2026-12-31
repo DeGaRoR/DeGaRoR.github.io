@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T17:49:06Z (UTC)
+- updated: 2026-12-31T18:01:26Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: bis-d HERE (urgent, alone)
-- last progress: 17:49Z dmgupload-final PUSHED (a8297ecc4): run1/run2 FAIL 'Mesh 149 -> 150 (bake off)'; DIAG 'Mesh < Group < Group < craft | mat aeroskin:scuff:MeshPhysicalMaterial 80 -> 81'; diag.log is complete in the final push (16 lines, exit 1) - the 'stops at THE DEFAULT PATH' copy was the 17:37 mid-run push. bis-d started.
+- running job: bis-d HERE (urgent): DMGUPLOAD shard 0 going
+- last progress: 18:01Z bis-d (master + surf4-2): POSETOL exit 0, GATE POSETOL: PASS (DIAG f144-146: game = ref cg and t). DMGUPLOAD shard 0 running (~18:15Z).
 - queue: bis-d (URGENT, release decision: TREE d = master 6758e30af5 + claude/ready/surf4-2 1c82e5fffa; POSETOL + DMGUPLOAD shard 0 with DIAG prints): RUNNING HERE since 17:47Z
 
 ## With helpers / alongside
