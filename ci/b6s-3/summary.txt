@@ -20,3 +20,71 @@ SIMWORKER-PAGE PASS  1426.6 s
 GATE SIMWORKER-PLACE: PASS
 SIMWORKER-PLACE PASS  1242.1 s
 == line 7 start 13:47:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT
+   line 7 exit 0 14:06:03
+GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
+GATE GLARESEAT: PASS
+GLARESEAT PASS  1119.7 s
+== line 8 start 14:06:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
+   line 8 exit 0 14:16:59
+GATE ENGHEADS-PAGE: PASS
+ENGHEADS-PAGE PASS   655.4 s
+== line 9 start 14:16:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STEERNEW
+   line 9 exit 0 14:35:23
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+STEERNEW  PASS   450.5 s  [4 shards]
+== line 10 start 14:35:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSETOL,LOAD,WALKSKIP,ENGINELESS
+   line 10 exit 1 14:55:46
+GATE ENGINELESS: PASS
+GATE WALKSKIP - on by default (?mwfix=0 off): the standing scenery out of the matrix walk, everything else as it was (the page in node)
+GATE WALKSKIP: PASS
+  FAIL 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.000028505238059989323,"d":0.001150667667388916,"bound":0.0011221624293289267,"mesh":57,"why":"cockpit","frame":145}]
+  FAIL NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [0 mesh-frames over]
+GATE POSETOL: 2 FAIL
+GATE LOAD: PASS
+ENGINELESS PASS   369.4 s
+WALKSKIP  PASS   359.0 s
+POSETOL   FAIL   704.0 s
+LOAD      PASS   494.8 s
+== line 11 start 14:55:46: for n in 12 126 25 61 109 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+   line 11 exit 0 15:50:16
+## DERIVED list:12
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:126
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:25
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:61
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:109
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:13
+GATE DERIVED: PASS
+## exit 0
+== per gate (b6s-W3, 15:50:16)
+HUDQUIET PASS       1 PASS;
+NOSELEG PASS       1 PASS;
+SIMWORKER-PAGE PASS       1 PASS;
+SIMWORKER-PLACE PASS       1 PASS;
+GLARESEAT PASS       1 PASS;
+ENGHEADS-PAGE PASS       1 PASS;
+STEERNEW PASS       4 PASS;
+POSETOL FAIL       1 2 FAIL;
+LOAD PASS       1 PASS;
+WALKSKIP PASS       1 PASS;
+ENGINELESS PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:12 PASS
+list:126 PASS
+list:25 PASS
+list:61 PASS
+list:109 PASS
+list:13 PASS
+REDS C30F W 3 DONE 15:50:16: PASS 10 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

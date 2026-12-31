@@ -1,0 +1,255 @@
+[run_gates] 0/4 jobs done · running POSETOL 30 s, LOAD 30 s
+[run_gates] 0/4 jobs done · running POSETOL 60 s, LOAD 60 s
+[run_gates] 0/4 jobs done · running POSETOL 90 s, LOAD 90 s
+[run_gates] 0/4 jobs done · running POSETOL 120 s, LOAD 120 s
+[run_gates] 0/4 jobs done · running POSETOL 150 s, LOAD 150 s
+[run_gates] 0/4 jobs done · running POSETOL 180 s, LOAD 180 s
+[run_gates] 0/4 jobs done · running POSETOL 210 s, LOAD 210 s
+[run_gates] 0/4 jobs done · running POSETOL 240 s, LOAD 240 s
+[run_gates] 0/4 jobs done · running POSETOL 270 s, LOAD 270 s
+[run_gates] 0/4 jobs done · running POSETOL 300 s, LOAD 300 s
+[run_gates] 0/4 jobs done · running POSETOL 330 s, LOAD 330 s
+[run_gates] 0/4 jobs done · running POSETOL 360 s, LOAD 360 s
+[run_gates] 0/4 jobs done · running POSETOL 390 s, LOAD 390 s
+[run_gates] 0/4 jobs done · running POSETOL 420 s, LOAD 420 s
+[run_gates] 0/4 jobs done · running POSETOL 450 s, LOAD 450 s
+[run_gates] 0/4 jobs done · running POSETOL 480 s, LOAD 480 s
+[run_gates] 1/4 jobs done · running POSETOL 510 s, ENGINELESS 16 s
+[run_gates] 1/4 jobs done · running POSETOL 540 s, ENGINELESS 46 s
+[run_gates] 1/4 jobs done · running POSETOL 571 s, ENGINELESS 76 s
+[run_gates] 1/4 jobs done · running POSETOL 601 s, ENGINELESS 106 s
+[run_gates] 1/4 jobs done · running POSETOL 631 s, ENGINELESS 136 s
+[run_gates] 1/4 jobs done · running POSETOL 661 s, ENGINELESS 166 s
+[run_gates] 1/4 jobs done · running POSETOL 691 s, ENGINELESS 196 s
+[run_gates] 2/4 jobs done · running ENGINELESS 226 s
+[run_gates] 2/4 jobs done · running ENGINELESS 256 s
+[run_gates] 2/4 jobs done · running ENGINELESS 286 s
+[run_gates] 2/4 jobs done · running ENGINELESS 316 s
+[run_gates] 2/4 jobs done · running ENGINELESS 346 s
+=== ENGINELESS ===
+A. THE ROW
+  ok   A engOn 0 writes one entry flagged none ({"type":"e811_velis","none":true}) and no vessel (0)
+  ok   A with the engine on: no flag, its vessel kept (1)
+  ok   A latent: of the 34 cards only the LS4-alike flies it (none other)
+B. THE BILL
+  ok   B the engine's row 2.6 kg (with the Pipistrel E-811 (certified): 64.6)
+  ok   B no vessel (0.0 kg), no fuel (0.0), a propeller of nothing (0 kg, 0 cr)
+  ok   B the empty mass 127.0 kg against 204.2 with the engine (the motor alone 53)
+  ok   B the bill 22082 cr against 60063 (the motor 31500)
+C. THE AIR
+  ok   C the propeller's thrust at 0 / 15 / 30 / 50 m/s: 0.00 / 0.00 / 0.00 / 0.00 N
+  ok   C the body's drag rows: cooling 0, heads 0, stacks 0 (with the engine: stacks 0.00)
+  ok   C2 standing on the ground for 2 s: no propeller strike (false), no engine seized (false), not damaged (false)
+  ok   C2 an engine that is not there is off and cannot be started (false); with the engine it runs (true)
+D. IT FLIES
+  ok   D dropped at 300 m at 1.5 Vs (19.7 m/s), hands off, 10 s: finite true, the CG at 286.0 m
+E. THE PAGE TAKES IT FOR A GLIDER (WS-057)
+  ok   E the core's genUnpowered read from 60_gen_spec.js: the sailplane true, the motorglider false
+  ok   E the trap: the sailplane's build (engOn 0, the LS4's row) counts 1 engine (the entry kept, flagged none)
+  ok   E app.js genEngineless(): the sailplane true (with no spec at hand, by its build: true), the motorglider false
+  ok   E the roll-out's tow and the chooser's launches read it: {"towWanted":true,"startPowered":true}
+GATE ENGINELESS: PASS
+[run_gates] 3/4 jobs done · running WALKSKIP 7 s
+[run_gates] 3/4 jobs done · running WALKSKIP 37 s
+[run_gates] 3/4 jobs done · running WALKSKIP 67 s
+[run_gates] 3/4 jobs done · running WALKSKIP 97 s
+[run_gates] 3/4 jobs done · running WALKSKIP 127 s
+[run_gates] 3/4 jobs done · running WALKSKIP 157 s
+[run_gates] 3/4 jobs done · running WALKSKIP 187 s
+[run_gates] 3/4 jobs done · running WALKSKIP 217 s
+[run_gates] 3/4 jobs done · running WALKSKIP 247 s
+[run_gates] 3/4 jobs done · running WALKSKIP 277 s
+[run_gates] 3/4 jobs done · running WALKSKIP 307 s
+[run_gates] 3/4 jobs done · running WALKSKIP 337 s
+=== WALKSKIP ===
+GATE WALKSKIP - on by default (?mwfix=0 off): the standing scenery out of the matrix walk, everything else as it was (the page in node)
+  ok   0  the switch: on by default and with ?mwfix=1, off with ?mwfix=0 and with no page
+  ok   1a  the switch is on by default (no ?mwfix in the query)
+  ok   1b  the garage: 2406 objects drawn from, stops 0
+  ok   2  HOME: 174 stops, 6044 objects under them, 3569 visited of 10509, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 10509 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":464}, on {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":464}
+  ok   3c  on again: 174 stops, 6044 objects under them, 3579 visited of 10519, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 172 stops, 5869 objects under them, 4478 visited of 11259, wrong 0, elsewhere 0
+  ok   4b  back at HOME: 174 stops, 6059 objects under them, 3999 visited of 10933, wrong 0, elsewhere 0
+  ok   5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 37 frames
+  ok   5c  after: 173 stops, 4276 objects under them, 5782 visited of 10934, wrong 0, elsewhere 0
+  ok   6  a wing torn off (22 breaks): wrong or stray stops on any frame 0; after 174 stops, 6060 objects under them, 4012 visited of 10947, wrong 0, elsewhere 0
+  ok   7a  rolling in: stray stops 0
+  ok   7b  the garage: 2424 objects drawn from, stops 0
+  ok   7c  out again: 174 stops, 6060 objects under them, 3960 visited of 10895, wrong 0, elsewhere 0
+  ok   8  the page's own check agrees: 174 stops, 6060 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+GATE WALKSKIP: PASS
+=== POSETOL ===
+PASS 4 ?posetol=0 / FLYDIY_POSE_TOL = 0: the floor everywhere, no link-only frame, every rig written (a future replay sets FLYDIY_POSE_TOL = 0)
+  PASS 2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit's included)
+  PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1
+  (game page live: true)
+  (reference page live: true)
+  (frames 910; the game page kept 235 frames and 730 rigs; damage moved on 2 frames; structural {"damaged":true,"broken":42})
+  (taxi: 144 frames, largest gap 4.892 mm / 0.146 px past the floors; forced 0 (largest 0.000 mm); why {"eye":144}; negative 0 over, 0.00 px)
+  (cockpit: 60 frames, largest gap 2.965 mm / 0.264 px past the floors; forced 0 (largest 0.000 mm); why {"cockpit":60}; negative 0 over, 0.00 px)
+  (back to orbit: 96 frames, largest gap 3.471 mm / 0.122 px past the floors; forced 0 (largest 0.000 mm); why {"inside":1,"eye":95}; negative 0 over, 0.00 px)
+  (pause: 60 frames, largest gap 3.024 mm / 0.117 px past the floors; forced 30 (largest 0.000 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (photo: 60 frames, largest gap 3.082 mm / 0.123 px past the floors; forced 30 (largest 0.000 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (hard landing: 310 frames, largest gap 3.561 mm / 0.051 px past the floors; forced 245 (largest 0.000 mm); why {"eye":65,"not asked":244,"dmg":1}; negative 0 over, 0.00 px)
+  (negative: 180 frames, largest gap 12.419 mm / 0.241 px past the floors; forced 2 (largest 0.209 mm); why {"eye":178,"net":2}; negative 0 over, 0.24 px)
+  PASS   the pages fly the same: their nodes agree to the bit every frame  [largest node gap 0]
+  PASS SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 235 frames, 730 rigs]
+  PASS 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [144 frames, 0.146 px]
+  FAIL 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [{"by":0.000028505238059989323,"d":0.001150667667388916,"bound":0.0011221624293289267,"mesh":57,"why":"cockpit","frame":145}]
+  PASS 1 back to orbit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [96 frames, 0.122 px]
+  PASS 1 hard landing: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [310 frames, 0.051 px]
+  PASS 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)  [0.216 px]
+  PASS 2 the hard landing breaks the gear and moves the damage state; those frames are forced (why dmg)  [dmg frames 2, broken 42]
+  PASS 2/3 every forced frame (dmg, held, net) within the two floors of the exact pose  [0 mesh-frames over]
+  PASS 3 pause: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 3 photo: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 4 ?posetol=0: no link-only frame, no rig kept  [link-only 0, rigs kept 0]
+  FAIL NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [0 mesh-frames over]
+  PASS   no new page errors  [0 vs 0]
+GATE POSETOL: 2 FAIL
+(exit code 1)
+=== LOAD ===
+LOAD — the sandbag test. FAR 23 normal category: LIMIT +3.8 g (no permanent
+set), ULTIMATE +5.7 g (no failure). Load laid out over the wing strips in
+proportion to their area, applied against the aeroplane's own inertia, and
+measured from the FREE-FALL jig shape. Deflection is % of semispan.
+
+Real light aircraft, for scale: ~0.3-1 % of semispan at 1 g, ~2-4 % at limit.
+
+airframe                     1.0 g    3.8 g LIMIT   5.7 g ULT    worst member @ult
+  GEN tubeFabric strut         0.18 %      0.68 %        1.02 %     37% of yield (wing)   ok
+  GEN tubeFabric cantilever    2.86 %     10.85 %       16.25 %    125% of yield (wing)   over yield
+  GEN wood strut               0.22 %      0.82 %        1.23 %     37% of yield (wing)   ok
+  GEN wood cantilever          2.11 %      7.91 %       11.73 %     99% of yield (wing)   ok
+  GEN alloy strut              0.08 %      0.29 %        0.44 %     29% of yield (wing)   ok
+  GEN alloy cantilever         1.01 %      3.81 %        5.70 %     83% of yield (wing)   ok
+  GEN carbon strut             0.08 %      0.32 %        0.48 %      9% of yield (wing)   ok
+  GEN carbon cantilever        1.10 %      4.15 %        6.21 %     24% of yield (wing)   ok
+  GEN aluTube strut            0.52 %      2.00 %        3.01 %     38% of yield (wing)   ok
+  GEN aluTube cantilever       6.90 %     25.32 %       37.26 %    105% of yield (wing)   over yield
+  GEN glass strut              0.09 %      0.36 %        0.54 %     29% of yield (wing)   ok
+  GEN glass cantilever         1.23 %      4.67 %        6.99 %     82% of yield (wing)   ok
+  GEN softShell strut          0.76 %      2.88 %        4.34 %     35% of yield (wing)   ok
+  GEN softShell cantilever    17.22 %     82.19 %       83.11 %     46% of yield (wing)   folds, as built (the soft shell: a cantilever wing on its poles folds (the user 12 Nov: "it should crumble"))
+  GEN tubeFabric biplane       0.23 %      1.16 %        1.79 %    164% of yield (wire)   over yield
+  GEN wood biplane             0.20 %      1.01 %        1.57 %     15% of yield (wing)   ok
+
+OVER YIELD AT ULTIMATE — reported, deliberately NOT gated:
+    GEN tubeFabric cantilever — 125% of yield
+    GEN aluTube cantilever — 105% of yield
+    GEN tubeFabric biplane — 164% of yield
+  The load is right and the force is right (the root bending moment
+  checks out by hand), but the ALLOWABLE is coarse: `A = lin/rho` gives
+  ONE area for the whole wing class, and the worst member here is not a
+  spar cap — it is the 3.4 m LIFT STRUT, which a real aeroplane sizes
+  separately. The wood row is the loud case because it pairs a big
+  section (12.9 cm2) with a small allowable (39 MPa crushing), i.e. a
+  WOODEN lift strut, which nobody builds: wooden aeroplanes use steel
+  struts, and the Jodel is a cantilever precisely to avoid the joint.
+  Gating this would be gating the proxy, not the aeroplane. What it is
+  really saying is that strut sizing wants its own area, and that is a
+  materials-model change, not a load-test result.
+
+STOCK BUILD, right wing seen from the front, root -> tip.
+Full height = 1.02 % of semispan (5.1 cm at the tip).
+  5.7 g ULTIMATE   tip 1.02 % = 5.1 cm
+                         ===
+                     =======
+                  ==========
+               =============
+             ===============
+       =====================
+    ========================
+  3.8 g LIMIT   tip 0.68 % = 3.4 cm
+                            
+                            
+                        ====
+                   =========
+               =============
+         ===================
+    ========================
+  1.0 g level   tip 0.18 % = 0.9 cm
+                            
+                            
+                            
+                            
+                            
+                ============
+    ========================
+
+  spanwise profile (% of semispan), station z in metres:
+    z           0.36   1.91   3.45   5.00
+    1.0 g       0.00   0.04   0.12   0.18
+    3.8 g       0.00   0.15   0.47   0.68
+    5.7 g       0.00   0.23   0.71   1.02
+
+THE TAIL — the stab under bags, the fin on its side, on every material
+airframe                     surface   1.0 g    3.8 g LIMIT   5.7 g ULT    worst member @ult
+  GEN tubeFabric             stab     1.14 %      4.24 %        6.07 %     25% of yield (tail)   ok
+  GEN tubeFabric             fin     -0.21 %     -0.79 %       -1.18 %      9% of yield (wire)   ok
+  GEN wood                   stab     0.86 %      3.24 %        4.74 %     26% of yield (tail)   ok
+  GEN wood                   fin     -3.11 %    -11.67 %      -17.27 %     20% of yield (tail)   ok
+  GEN alloy                  stab     0.55 %      2.10 %        3.14 %     20% of yield (tail)   ok
+  GEN alloy                  fin     -0.75 %     -2.86 %       -4.28 %      5% of yield (tail)   ok
+  GEN carbon                 stab     0.60 %      2.30 %        3.41 %      6% of yield (tail)   ok
+  GEN carbon                 fin     -0.45 %     -1.69 %       -2.54 %      1% of yield (tail)   ok
+  GEN aluTube                stab     1.90 %      6.58 %        8.83 %     23% of yield (tail)   ok
+  GEN aluTube                fin     -0.51 %     -1.95 %       -2.93 %      1% of yield (tail)   ok
+  GEN glass                  stab     0.68 %      2.58 %        3.82 %     20% of yield (tail)   ok
+  GEN glass                  fin     -2.40 %     -9.04 %      -13.43 %     14% of yield (tail)   ok
+  GEN softShell              stab     1.95 %      6.73 %        9.00 %     21% of yield (tail)   ok
+  GEN softShell              fin     -0.71 %     -2.68 %       -4.02 %      2% of yield (tail)   ok
+  TWIN BOOM tubeFabric       stab    -2.13 %     -6.41 %       -8.30 %     37% of yield (tail)   ok
+  TWIN BOOM tubeFabric       fin     -0.41 %     -1.57 %       -2.35 %      4% of yield (tail)   ok
+  V-TAIL tubeFabric          stab   *** NOT MEASURABLE: no HF/HR spar stations (the stab has no tagged truss on this airframe) — OWED (REVIEW D4: no spar truss)
+  V-TAIL tubeFabric          fin    *** NOT MEASURABLE: no VF/VR spar stations (the fin has no tagged truss on this airframe) — OWED (REVIEW D4: no spar truss)
+
+THE FIN'S SIDE DEFLECTION IS REPORTED, NOT GATED — the lattice has two
+chords where the real fin has a skin (see the note in this file):
+    tubeFabric fin — -1 % of its height at ultimate
+    wood fin — -17 % of its height at ultimate
+    alloy fin — -4 % of its height at ultimate
+    carbon fin — -3 % of its height at ultimate
+    aluTube fin — -3 % of its height at ultimate
+    glass fin — -13 % of its height at ultimate
+    softShell fin — -4 % of its height at ultimate
+    twin fin — -2 % of its height at ultimate
+  GEN tubeFabric strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN tubeFabric cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN alloy strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN alloy cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN carbon strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN carbon cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN aluTube strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN aluTube cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN glass strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN glass cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN softShell strut: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN softShell cantilever: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN tubeFabric biplane: wire-braced, bilinear by construction — held to "grows", not to linear
+  GEN wood biplane: wire-braced, bilinear by construction — held to "grows", not to linear
+
+  ok    every airframe survived the ultimate load
+  ok    D4: the rig refuses the V-tail's stab and fin, naming the missing tag
+  ok    P4: every tail surface survived its ultimate case
+  ok    P4: the stab stays inside 10 % of its semispan at ultimate
+  ok    deflection grows with load on every airframe
+  ok    deflection scales with load (linear, +/-15%)
+  ok    every case was measured
+GATE LOAD: PASS
+
+──────── summary ────────
+ENGINELESS PASS   369.4 s
+WALKSKIP  PASS   359.0 s
+POSETOL   FAIL   704.0 s
+LOAD      PASS   494.8 s
+total           1927.2 s
+wall            1223.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
