@@ -108,3 +108,24 @@ LAWN      PASS    37.6 s
    timing:   ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
    timing:   ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 6.18 ms (the near grass 1.86, the lawn 4.32))
 == ROCKMAP start 06:25:33: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROCKMAP
+   ROCKMAP exit 0 06:30:43; peak RSS of all node processes 5902 MB, of the biggest one 5863 MB (6003732 /opt/node22/bin/node _rockmap_check.js); OOM kills during 0
+GATE ROCKMAP: PASS
+ROCKMAP   PASS   308.4 s
+   timing: ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+   timing: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1616 live cells, mean 0.95 ms (max 30.1), total 1538 ms, instances 66428]
+   timing: ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 8978, rocks 59855, renders 3, sprites 45, last plan 0.01 ms]
+   timing: ok   9c ...for at most the share and the cell it had started: 1.5 ms on any frame, 1.00 on the mean (a cell = 1 ms)  [mean 0.42, most 1.09 ms]
+   timing: ok   9f ...with a share four times too big it costs more than 9c allows  [mean 1.15, most 2.62 ms]
+== PACKINPUTS start 06:30:43: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PACKINPUTS
+   PACKINPUTS exit 0 06:30:45; peak RSS of all node processes 4 MB, of the biggest one 4 MB (4348 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PACKINPUTS); OOM kills during 0
+GATE PACKINPUTS: PASS
+PACKINPUTS PASS     0.0 s
+== HANGARVIEW start 06:30:45: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HANGARVIEW
+   HANGARVIEW exit 1 06:30:47; peak RSS of all node processes 16 MB, of the biggest one 16 MB (16596 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HANGARVIEW); OOM kills during 0
+  FAIL 3a the boot captures after the warm draw and the stand's grass (under the screen)
+GATE HANGARVIEW: FAIL (1)
+(exit code 1)
+HANGARVIEW FAIL     0.1 s
+   timing:   PASS 3e hangar.js outdoorsShow: the outdoors' span off, the walls' polish stays; the live sky kept behind the view (HANGAR-VIEW C)
+UISMOKE | SKIPPED-BROWSER: tools/test_ui_smoke.js drives a real browser page; this cloud worker runs node only (a box gate)
+== BOOT start 06:30:47: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOT
