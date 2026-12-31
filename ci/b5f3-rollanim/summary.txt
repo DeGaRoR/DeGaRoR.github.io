@@ -1,0 +1,5 @@
+b5f3-rollanim (WORKER-5) - claude/ci-input-b5-final3 = 6758e30af5, alone
+ROLLANIM 02:23:01 -> 02:23:41: exit 0, wall 39.5 s: GATE ROLLANIM: PASS   ROLLANIM PASS 39.5 s
+FAIL rows, word for word:
+  (none)
+the 'us < 200' row(s):
