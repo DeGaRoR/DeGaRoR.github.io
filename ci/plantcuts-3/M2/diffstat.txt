@@ -1,0 +1,2 @@
+ flyDiy/src/viewer/cover_ring.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)

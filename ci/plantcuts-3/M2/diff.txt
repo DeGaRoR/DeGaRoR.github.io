@@ -1,0 +1,22 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index 537dc82470..0b7785a38d 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -600,7 +600,7 @@ var COVER_RING = (() => {
+     // WS-117 (the user 29 Nov: the ferns, the lake borders and the new bushes "do not get effectively excluded from polygons with
+     // vegetation exclusion"): what a 'no trees' polygon keeps out besides the trees - the shrubs, the shaped bushes' cards (not
+     // the floating lily) and a cover mesh that is no grass (the fern, reed_marsh). The grass and the flowers stay (A0's default
+-    // until the user says). ctx.vegOut(x, z) is the polygon test, asked in push() after the draws (the cell's stream unchanged)
++    // until the user says). false && ctx.vegOut(x, z) is the polygon test, asked in push() after the draws (the cell's stream unchanged)
+     const outOf = c => c.kind === 'shrub' || (shapedOf(c) && c.place.shape !== 'float') || (c.kind === 'cover' && !(c.maps && c.maps.length) && !/^grass/.test(c.name));
+     // ?alpshrubs=0 (MOUNTAIN-VEG): the shaped species left out - the A/B of their cost (the subalpine mix plants the rest as before)
+     let SHAPED_ON = true; try { const m = /[?&]alpshrubs=([01])/.exec(location.search); if (m) SHAPED_ON = m[1] === '1'; } catch (e) {}
+@@ -1801,7 +1801,7 @@ var COVER_RING = (() => {
+       const items = new Map();   // proto -> { pos: [], col: [] | null }
+       // the instance record: x y z s yaw tx tz - tx/tz the ground's slope under a rock that `tilt`s to it (0 0 = upright)
+       // (G2358: none where a crash scarred the ground - after the draws, so the cell's stream is the same either way)
+-      const push = (p, x, y, z, s, yaw, col, tx, tz) => { if (SCR.n && scarCut(p.kind, x, z)) { STAT.scarSkip++; return; } if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; return; } if (p.out && ctx.vegOut && ctx.vegOut(x, z)) { STAT.outSkip++; return; }
++      const push = (p, x, y, z, s, yaw, col, tx, tz) => { if (SCR.n && scarCut(p.kind, x, z)) { STAT.scarSkip++; return; } if (ctx.floorAt && ctx.floorAt(x, z)) { STAT.floorSkip++; return; } if (p.out && ctx.vegOut && false && ctx.vegOut(x, z)) { STAT.outSkip++; return; }
+         // NO PLANT ON A STRIP (the user 19 Dec: the ferns were gone, "but I can still see small flowers/bushes. It should go through
+         // everything"): every species of this ring but the mown lawn, by its own reach; the rocks and the debris keep their own test
+         if (!LAWN && p.kind !== 'rock' && p.kind !== 'debris' && world.stripPlantBlocked) {

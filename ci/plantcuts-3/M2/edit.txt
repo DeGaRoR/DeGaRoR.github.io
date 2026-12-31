@@ -1,0 +1,2 @@
+occurrences of 'ctx.vegOut(': 2
+replaced: 2
