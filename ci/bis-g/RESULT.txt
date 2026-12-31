@@ -1,4 +1,4 @@
-bis-g RESULT (interim, the DIAG runs; the untouched-gate runs follow in runs.txt) - TREE g = master 6758e30af5 + claude/ready/ws897-1 f21c9f56be, clean merge, built
+bis-g RESULT (the DIAG runs; untouched POSETOL also PASS 670 s; untouched DMGUPLOAD s0 CUT for f2-w6 - runs.txt) - TREE g = master 6758e30af5 + claude/ready/ws897-1 f21c9f56be, clean merge, built
 NOTE: the DIAG replacements (5, each count 1) were made in COPIES (tools/_posetol_DIAGCOPY_w6.js, tools/_dmg_upload_DIAGCOPY_w6.js); WORKER-6 never edits a gate file. The untouched gates then run alone for the verdicts of record.
 
 == POSETOL (DIAG copy): exit 0, wall 637 s, GATE POSETOL: PASS, no FAIL row

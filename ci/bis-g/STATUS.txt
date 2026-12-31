@@ -1,1 +1,1 @@
-RUNNING 18:28Z: gate_POSETOL done (exit 0, 670 s)
+DONE 18:31Z 31 Dec: POSETOL PASS (DIAG copy 637 s; untouched gate 670 s), DMGUPLOAD s0 PASS (DIAG copy 1170 s); the untouched DMGUPLOAD s0 run CUT for the urgent f2-w6 job - see runs.txt, RESULT.txt
