@@ -1,0 +1,10 @@
+=== LINEUP ===
+FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>@lbl0a>@lbl0b>@lbl0c>@lbd0>@lbhold0 | calm 0.0 m/s, taxi 404 m
+GATE LINEUP: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+LINEUP    FAIL   299.6 s
+total            299.6 s
+
+BATTERY: FAIL — never deliver red.

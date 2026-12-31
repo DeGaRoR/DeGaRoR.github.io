@@ -1,1 +1,1 @@
-RUNNING 18:32Z: LINEUP (PILOT HELD: HELD.txt)
+DONE 18:37Z 31 Dec: LINEUP exit 1, 300 s; PILOT HELD (wall-clock row, HELD.txt)
