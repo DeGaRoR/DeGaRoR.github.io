@@ -341,8 +341,9 @@ async function requestLists() {
       const rhit = r.reqs.filter(q => /route_draw\./.test(q.url));
       ok(r.app && !r.app.route && !rhit.length, 'THE DEFAULT SANDBOX NEVER REQUESTS route_draw (' + (rhit.map(q => q.url).join(', ') || 'none of ' + r.reqs.length) + '; app.js saw no drawing)');
       const dem = await r.page.evaluate(() => window.ROUTE_DRAW.ready().then(() => ({ loaded: window.ROUTE_DRAW.loaded(), ran: window.FLYDIY_ROUTE_RAN }), e => ({ err: String(e && e.message) }))).catch(e => ({ err: String(e) }));
-      const rhit2 = r.reqs.filter(q => q.url.endsWith('/' + RNAME));
-      ok(dem.loaded && dem.ran === RNAME && rhit2.length === 1, 'default: the door\'s first demand (ROUTE_DRAW.ready) fetched ' + RNAME + ' once and ran it' + (dem.err ? ' - ' + dem.err : ''));
+      // WS-871: the context's requests include the service worker's own install fetch (sw true), which is not the page's; the page asks once, the worker at most once
+      const rhit2 = r.reqs.filter(q => q.url.endsWith('/' + RNAME) && !q.sw), rsw2 = r.reqs.filter(q => q.url.endsWith('/' + RNAME) && q.sw);
+      ok(dem.loaded && dem.ran === RNAME && rhit2.length === 1 && rsw2.length <= 1, 'default: the door\'s first demand (ROUTE_DRAW.ready) fetched ' + RNAME + ' once and ran it (page ' + rhit2.length + ', worker ' + rsw2.length + ')' + (dem.err ? ' - ' + dem.err : ''));
       // H4 (HANDBOOK-5): the handbook's file, once, by an async tag
       const hhit = r.reqs.filter(q => q.url.endsWith('/' + HNAME) && !q.sw);
       const tag = await r.page.evaluate(n => { const t = [...document.scripts].find(x => x.src && x.src.endsWith('/' + n)); return t ? { async: t.async, ran: !!(window.BOOT && window.BOOT.hb && !window.BOOT.hb.stub) } : null; }, HNAME).catch(() => null);
