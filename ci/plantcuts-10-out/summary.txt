@@ -10,3 +10,26 @@ GATE COVER: PASS
   ok   15f PLANTCUTS-10 THE SHARES NEST: every fern at fernIn 0.025 stands at 0.05, every one at 0.05 at 0.1, on the same spot  (ferns 2546 > 1280 > 664; 0.05 inside 0.1: 100.0 %, 0.025 inside 0.05: 100.0 %)
    every FAIL row:
    kills in dmesg so far: 0
+M17: the count of A0's line in src/viewer/cover_ring.js (a working copy, never committed): 1 (1 expected)
+M17 applied
+ flyDiy/dev.html                 |   98 +-
+ flyDiy/handbook.d79f29c5.js     | 1426 ------------------
+ flyDiy/index.html               | 3069 ++++++++++++++++++++++++++++++++++-----
+ flyDiy/lab/index.html           | 3069 ++++++++++++++++++++++++++++++++++-----
+ flyDiy/lab/sw.js                |    8 +-
+ flyDiy/src/viewer/cover_ring.js |    2 +-
+ flyDiy/sw.js                    |    8 +-
+ flyDiy/tools/flight_core.js     |  377 ++++-
+ flyDiy/version.json             |    2 +-
+ 9 files changed, 5834 insertions(+), 2225 deletions(-)
+M17 BUILD exit 0
+== M17 COVER alone: exit 1, wall 168 s, end 12:44:15
+   GATE lines:
+GATE COVER
+GATE COVER: FAIL (1)
+   the 15e / 15f rows:
+  ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec 12:54: "You keep all the beds, but within the beds, 1/10 of the density"): every bed stands, a tenth of the fern and a quarter of the flowers inside, those that stay where they stood  (fern 24940 -> 2452 (x0.10, 100.0 % where today's stood), squares with a fern 437 -> 336 (77 % kept); fireweed 94 -> 23 (x0.24))
+  FAIL 15f PLANTCUTS-10 THE SHARES NEST: every fern at fernIn 0.025 stands at 0.05, every one at 0.05 at 0.1, on the same spot  (ferns 2452 > 1272 > 681; 0.05 inside 0.1: 10.9 %, 0.025 inside 0.05: 9.0 %)
+   every FAIL row:
+  FAIL 15f PLANTCUTS-10 THE SHARES NEST: every fern at fernIn 0.025 stands at 0.05, every one at 0.05 at 0.1, on the same spot  (ferns 2452 > 1272 > 681; 0.05 inside 0.1: 10.9 %, 0.025 inside 0.05: 9.0 %)
+   kills in dmesg so far: 0
