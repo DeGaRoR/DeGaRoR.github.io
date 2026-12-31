@@ -2686,6 +2686,6 @@ var COVER_RING = (() => {
     for (const g of rings) if (g && g.scar) { const a = g.scar(prims); for (const k in r) r[k] += a[k]; }
     return r;
   }
-  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, ROOM, BEDTAB, PTM, MESHPOOL, AHEAD, ahead: setAhead };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, MUSKEG_DENS, KINDS, CALM, LEDGER, LEDGER_MS, ROOM, BEDTAB, PTM, MESHPOOL, AHEAD, ahead: setAhead };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;
