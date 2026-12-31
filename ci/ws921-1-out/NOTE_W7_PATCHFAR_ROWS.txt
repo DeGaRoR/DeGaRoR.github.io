@@ -1,0 +1,1 @@
+WORKER-7 note: _patchfar_check.js prints no row on a pass - only "  32 checks" and "GATE PATCHFAR: PASS" (its lines 188-190); a failed row prints as "  ! <row>" (line 188), not as "FAIL <row>". So the job's own greps for "ok / FAIL" rows (rowsPF) and for "FAIL 3" in M1 find nothing by construction; the head reads PATCHFAR's "!" rows straight from PATCHFAR.log and PATCHFAR_M1.log.
