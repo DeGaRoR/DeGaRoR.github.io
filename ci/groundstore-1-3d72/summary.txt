@@ -49,3 +49,16 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
       COVERBLOCKS count |   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
       COVERBLOCKS count |   ok   2 no block left behind  (0)
       COVERBLOCKS count |   ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
+07:37:23 control COVERBLOCKS row-15 lines, word for word:
+  ok   15a cover: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (217 cells 16ab1053 / 217 16ab1053)
+  ok   15a grass: standing, 11 s later out and back at 40 m/s, the store off and on, the same  (410 cells 915a7a02 / 410 915a7a02)
+  ok   15a the store answered (and only when on)  (44 squares answered, 96 asked, 96 kept (0.5 MB), 27 ms asking; of the answered squares' points PT-MEMO held 1136 of 12716)
+  ok   15c every kept square is what a fresh ask gives  (96 squares, 0 differ)
+  FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))
+  ok   15d a new ground key drops every kept square  (96 dropped of 96)
+  ok   15e off by default (?groundstore=1 = on): no store, no warm
+  ok   15f with the stand's runway: its squares along its length asked too, those by its line first  (147 squares (42 within 120 m alone))
+  ok   15f the warm asks the paved squares round the stand into the store, within its budget  (42 squares by the paving within 120 m, 42 asked in 2 slices, 42 kept, 12.8 ms (probe 0.2))
+07:37:23 control OK: printed FAIL 15b and ended GATE COVERBLOCKS: FAIL (3)
+07:37:23 B COMMITHYGIENE start
+07:37:29    B COMMITHYGIENE exit 0, wall 6.3 s, peak RSS whole tree 140 MB / largest process 101 MB: GATE COMMITHYGIENE: PASS   COMMITHYGIENE PASS 6.1 s
