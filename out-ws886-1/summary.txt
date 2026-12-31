@@ -5,3 +5,4 @@ BUILD | exit 0 | 3 s | tools/flight_core.js (5482.8 KB), index.html (22547.4 KB)
 the 3 h copy | made; diff lines 2
 TREEROOM | exit 0 | wall 0.1 s | peak RSS 44852 kB | GATE TREEROOM: PASS;
 TREEROOM_screen | exit 1 | wall 0.1 s | peak RSS 44728 kB | GATE TREEROOM: FAIL (1);
+COMMITHYGIENE | exit 0 | wall 0.8 s | peak RSS 190788 kB | GATE COMMITHYGIENE: PASS;
