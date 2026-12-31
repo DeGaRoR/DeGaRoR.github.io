@@ -3,3 +3,4 @@ HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e (want 9185378d8b03dfc39f8d5bcd3c8e
 UTC start 2026-12-31T12:24:35Z; nproc 4; node v22.24.0
 command, from the repo root: NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6s/run.sh 10 "/workspace/wt/b6s/out-b6s-10" (as committed: ci/b6s/b6s-W10.txt, 12 lines: the build, the 3 h copy, 9 gate lines, the DERIVED loop over list:97, 107, 27, 47)
 pushed: summary.txt + the log of every line with a GATE ... FAIL or no GATE PASS/FAIL line (lines 1-2: only if not exit 0), after every line
+run.sh exit 0, UTC end 2026-12-31T15:20:43Z
