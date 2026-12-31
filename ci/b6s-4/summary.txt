@@ -37,3 +37,4 @@ line8: GATE ULTRALIGHT: PASS; FAIL rows 0
 line9: GATE FLEX: PASS; FAIL rows 0
 line10: GATE SIMWORKER-FLOAT: PASS; FAIL rows 0
 line11: GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS;GATE DERIVED: PASS; FAIL rows 0
+WORKER-4's comparison (data, not a verdict): ALTIPORT's 4 FAIL rows here are identical word for word (diff of the FAIL rows) to c30f-W4's ALTIPORT rows (Brutus-5, claude/ci-results-c30f-W4, ci/c30f-W4/out-c30f-4/line7.log): 3, 4 tw_ski, 4 tw_skia, 6.
