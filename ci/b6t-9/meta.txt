@@ -1,0 +1,6 @@
+id: b6t-9 (from * A0 REDS, the Brutus-6 TRIAL fast half, N=9)
+ref: claude/ci/b6t-1 = 0638c566c5845d4b862716392ceecba3e4866325 (parent 05d1a4a4db = claude/ci/b6-trial-1: checked)
+start UTC: 2026-12-31T10:16:24Z
+nproc: 4
+command: from the repo root, NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 9 /tmp/claude-0/s/877877209957/scratchpad/b6t9_run (alone on the box)
+pushed: summary.txt + the log of every line with a FAIL or no GATE line, after every line
