@@ -22,3 +22,33 @@ tools/_dmg_upload_check.js: count 1 for "d.push(k + ' ' + (A.names[k] || 0) + ' 
  flyDiy/tools/_posetol_check.js    | 2 +-
  2 files changed, 5 insertions(+), 5 deletions(-)
 node --check both: ok
+
+== WORKER-2 reading, TREE f (master 6758e30af5 + claude/ready/ws866p2-1 63ff6f914a; its src diff: flyDiy/src/viewer/house_tarr.js only): BOTH GREEN.
+RUN posetol: node tools/_posetol_check.js | exit 0 | wall 866 s | GATE POSETOL: PASS
+RUN dmgupload: node tools/_dmg_upload_check.js --shard=0/3 | exit 0 | wall 1468 s | GATE DMGUPLOAD: PASS
+   FAIL rows: none in either log. DIAG: POSETOL 6 lines (game and ref equal on f144-146), DMGUPLOAD 0 (its DIAG only prints when a twin count differs; none did). Both logs whole: posetol.log (34 lines), dmgupload.log (14 lines).
+   POSETOL DIAG, word for word:
+  DIAG f144 game taxi cg -151.8187,31.7339,614.8874 t 2.7333
+  DIAG f144 ref taxi cg -151.8187,31.7339,614.8874 t 2.7333
+  DIAG f145 game cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+  DIAG f145 ref cockpit cg -151.8150,31.7339,614.8433 t 2.7500
+  DIAG f146 game cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+  DIAG f146 ref cockpit cg -151.8113,31.7339,614.7990 t 2.7667
+   POSETOL per-phase lines:
+  (taxi: 144 frames, largest gap 5.175 mm / 0.154 px past the floors; forced 0 (largest 0.000 mm); why {"eye":144}; negative 0 over, 0.00 px)
+  (cockpit: 60 frames, largest gap 1.221 mm / 0.038 px past the floors; forced 0 (largest 0.000 mm); why {"cockpit":60}; negative 0 over, 0.00 px)
+  (back to orbit: 96 frames, largest gap 2.297 mm / 0.035 px past the floors; forced 1 (largest 0.000 mm); why {"inside":1,"eye":94,"net":1}; negative 0 over, 0.00 px)
+  (pause: 60 frames, largest gap 1.406 mm / 0.016 px past the floors; forced 30 (largest 0.273 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (photo: 60 frames, largest gap 1.289 mm / 0.014 px past the floors; forced 30 (largest 0.049 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (hard landing: 310 frames, largest gap 4.019 mm / 0.037 px past the floors; forced 246 (largest 0.000 mm); why {"net":1,"eye":64,"not asked":244,"dmg":1}; negative 0 over, 0.00 px)
+  (negative: 180 frames, largest gap 35.403 mm / 1.139 px past the floors; forced 2 (largest 0.000 mm); why {"eye":178,"net":2}; negative 877 over, 1.14 px)
+  PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]
+   DMGUPLOAD metal lines:
+  metal: fresh - 396 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":10,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 396 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19159,"subs":29807,"contexts":3}; drawn meshes by class {"mesh":55,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":161,"merge":{"ext":{"from":100,"to":3,"bones":33,"verts":526956,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal: fold buffers checked fresh 50, after 50 (by class {"mesh":346,"fold":50})
+  metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  metal, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  metal: fresh - 1203 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1203 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20579,"subs":57320,"contexts":3}; drawn meshes by class {"mesh":160,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+  metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
