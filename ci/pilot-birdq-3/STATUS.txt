@@ -1,1 +1,1 @@
-RUNNING 01:37Z 30 Dec: run.sh (the clone is no longer shallow: no fetch)
+RUNNING 01:38Z: 2 steps flown; free disk 5 GB;   exit 1
