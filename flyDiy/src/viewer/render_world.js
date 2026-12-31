@@ -7880,14 +7880,21 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             const h = world.terrainH(x, z); if (h < 0.3 || world.waterH(x, z) > h - 0.3) return false;
             const s = world.surface(x, z); if (s !== world.SURFACE.GRAVEL && s !== world.SURFACE.PAVED && s !== world.SURFACE.SAND) return false;
             const c = world.coverAt ? world.coverAt(x, z) : null; return !(c && c.kill >= 1); };
-          grassField = COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: TREE_LEAF, BIO, layer: 'grass',
+          // WS-909 (the ground store's key): what the 1 m lattice reads that a dial or the weather moves - poolAt's live knobs and the
+          // ground's pools, the lake margin, the grass-sides law, the weather's rungs (world.surfaceNow of the three weather codes). A
+          // change drops the grass rings' kept lattices whole (cover_ring GST); the world's own edits reach them as replant / replantBox
+          const groundSig = () => { const GF = (typeof GROUND_FIELDS !== 'undefined') ? GROUND_FIELDS : null, sp = groundApi.splat ? groundApi.splat() : null;
+            const K = (sp && sp.knobsLive) ? sp.knobsLive() : (sp && sp.knobs) ? sp.knobs() : (GF && GF.RECIPE ? GF.RECIPE.knobs : {}), L = PGN && PGN.grassSides ? PGN.grassSides() : null;
+            return [K.pudCover, K.pudCell, K.pudSlope, K.pudEdge, K.pudFlat, sp && sp.pools ? !!sp.pools() : '', lakeM(), L ? L.law + ':' + !!L.hard : '',
+              world.surfaceNow ? [20, 21, 22].map(c => world.surfaceNow(c)).join('.') : ''].join('|'); };
+          grassField = COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: TREE_LEAF, BIO, layer: 'grass', groundSig,
             GF: GF0, biomeAt, codeAt, okAt: okField, poolAt, coverAt, floorAt, groundMeanAt, edgeD,   // edgeD: FOREST-EDGE's distance, for the field's weeds band (LOOK-1)
             lawnOn: () => !!(lawnField && lawnField.get().on && !lawnField.get().off),   // GRASS-CARDS: the cut ground is the lawn's while it is on
             lawnTall: () => (lawnField ? +lawnField.get().tallCards || 0 : 0),   // (the tall band beside a soft strip: the field's tufts unless the lawn's tallCards)
             groundSetsAt: (x, z, code) => { const SPA = groundApi.splat ? groundApi.splat() : null; return SPA && SPA.setsAt ? SPA.setsAt(x, z, code) : null; } });   // (16 Nov: the grass by the texture drawn)
           // THE LAWN (GRASS-CARDS, 16 Nov): the mown ground's own ring - the bench's grass cards (grass_plates) on coverAt's cut, the
           // field's land test and colour; the field steps aside under it (lawnOn above)
-          lawnField = COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: TREE_LEAF, BIO, layer: 'lawn',
+          lawnField = COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: TREE_LEAF, BIO, layer: 'lawn', groundSig,
             GF: GF0, biomeAt, codeAt, okAt: okField, poolAt, coverAt, floorAt, groundMeanAt });
           // THE ROCKS' OWN RING (MOUNTAIN-VEG 17 Nov; the user: "rock should be visible for a little while"): the rock rows' bigger
           // rocks out to its own reach and height cut; the cover ring keeps the small ones (rockSync: its split, and the skin both wear)
@@ -10788,6 +10795,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }
       return { built, done: true, ms: Math.round(performance.now() - t0) };
     },
+    // WS-909: the grass rings' ground store asked round the stand behind the loading bar (cover_ring groundWarm) - one stepper over the
+    // grass field and the lawn, null with the store off (?groundstore=1); step(ms) -> done; its tally in .stat()
+    groundWarm: (x, z, o) => { const TF = typeof window !== 'undefined' ? window.TREE_FILL : null;
+      const L = [TF && TF.grass ? TF.grass() : null, TF && TF.lawn ? TF.lawn() : null].map(R => R && R.groundWarm && R.get().on && !R.get().off ? R.groundWarm(x, z, o) : null).filter(Boolean);
+      if (!L.length) return null; let k = 0; const cap = (o && o.ms) || 2000, spent = () => L.reduce((t, w) => t + w.ms, 0);   // (one budget for both rings)
+      return { step: ms => { const t0 = performance.now(); while (k < L.length && spent() < cap) { const left = Math.min(ms - (performance.now() - t0), cap - spent()); if (left <= 0) return false; if (L[k].step(left)) k++; else return false; } return true; },
+        stat: () => L.map(w => ({ cells: w.cells, asked: w.asked, left: w.left, ms: w.ms, probeMs: w.probeMs, rad: w.rad, cap: w.cap })) }; },
     treeState: () => fillApi ? fillApi.treeState() : 'fallback',
     rungWarm: () => fillApi && fillApi.rungWarm ? fillApi.rungWarm() : null,   // G730: the parked rungs' stand-ins (app.js rungPrelink)
     treeSettled: () => (treeSettleOf ? treeSettleOf() : Promise.resolve()).catch(() => null),
