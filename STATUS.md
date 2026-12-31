@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-31T10:17:31Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-31T10:56:44Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: b6t-7 HERE (alone)
-- last progress: 10:17Z b6t-7 started (parent 05d1a4a4db yes; list read, all node gates)
-- queue: b6t-7 (Brutus-6 TRIAL fast half, W7 list: 16 lines / 46 gates; claude/ci/b6t-1 0638c566c5, parent 05d1a4a4db checked): RUNNING HERE since 10:15Z
+- running job: idle - queue empty
+- last progress: 10:56Z b6t-7 PUSHED (250965eda): REDS C30F W 7 DONE 10:50:53: PASS 46 / FAIL 0 / NO VERDICT 0; all 18 lines exit 0; 0 OOM kills; no browser gate in the list.
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -250,6 +250,7 @@
 - plantcuts-4 (* A0 REDS; 07d1b78259; 07:53-08:10Z): A COVER FAIL 15e (new sub>0.98 clause: 74.2 %), COMMITHYGIENE/COVERBLOCKS/COVERGROW/GREENGRASS PASS; M5 (2 repl) and M6 (2 repl) FAIL 15e + GATE COVER: FAIL; out f0d33548f
 - plantcuts-5 (* A0 REDS; 89f02bce0c; 09:23-09:43Z): A all 5 PASS (15e 100.0 %); M1 FAIL 15d; M5/M6/M7 FAIL 15e (M7 74.2 %); counts 1/2/2/1; out 8a790427f
 - plantcuts-6 (* A0 REDS; 57521a2908; 09:44-10:07Z): A all 5 PASS (15e 100.0 %); M1 FAIL 15d; M5/M6/M7/M8 FAIL 15e (M7 74.2 %, M8 82.2 %); counts 1/2/2/1/1; out 66442c58f
+- b6t-7 (* A0 REDS; Brutus-6 TRIAL fast half W7, 0638c566c5; 10:16-10:50Z): PASS 46 / FAIL 0 / NO VERDICT 0, 18/18 lines exit 0, 0 kills; out 250965eda
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
