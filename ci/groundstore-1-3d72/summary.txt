@@ -6,3 +6,18 @@ groundstore-1 (WORKER-5) - ref claude/groundstore-1 = 3d72cb4324d295099fe76f3d72
 07:09:04 CHECK tools/_coverblocks_check.js exit 0
 07:09:08 B BUILD exit 0
 07:09:08    3-hour copy: 1 line(s)
+07:09:12 B COVERBLOCKS start
+07:23:32    B COVERBLOCKS exit 1, wall 860.1 s, peak RSS whole tree 4603 MB / largest process 4564 MB: GATE COVERBLOCKS: FAIL (1)   COVERBLOCKS FAIL 859.5 s
+      COVERBLOCKS |   FAIL 13b cover: after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor  (past the reach (9.7 cells): along the old nose 0 before the turn, 0 after; along the new 119; planted ahead 168)
+      COVERBLOCKS count |   ok   1 5 m/s, cover: what is drawn is what a fresh planting shows  (shown 122354, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 5 m/s, grass: what is drawn is what a fresh planting shows  (shown 1043907, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1364396, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 20 m/s, cover: what is drawn is what a fresh planting shows  (shown 122349, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 20 m/s, grass: what is drawn is what a fresh planting shows  (shown 1043957, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1363197, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 40 m/s, cover: what is drawn is what a fresh planting shows  (shown 122063, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 40 m/s, grass: what is drawn is what a fresh planting shows  (shown 1045833, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1337432, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
+      COVERBLOCKS count |   ok   2 no block left behind  (0)
+      COVERBLOCKS count |   ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
