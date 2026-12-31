@@ -1,1 +1,1 @@
-QUEUED ws912-2 (* A0 REDS) on WORKER-4 at 06:42:18Z: right after plantcuts-2.
+RUNNING ws912-2 on WORKER-4 since 07:11Z, alone
