@@ -8,3 +8,4 @@ the 3 h copy | made; diff lines 2
 COVERBLOCKS | exit 0 | wall 581.4 s | peak RSS 4634224 kB | GATE COVERBLOCKS: PASS;
 COVERBLOCKS_nodrop | exit 1 | wall 605.7 s | peak RSS 4646468 kB | GATE COVERBLOCKS: FAIL (1);
 COMMITHYGIENE | exit 0 | wall 4.5 s | peak RSS 170348 kB | GATE COMMITHYGIENE: PASS;
+COVER | exit 0 | wall 60.9 s | peak RSS 1277780 kB | GATE COVER: PASS;
