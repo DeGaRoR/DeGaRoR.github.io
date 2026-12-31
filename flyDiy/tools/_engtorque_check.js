@@ -238,7 +238,10 @@ function tubeOf(def, sim, hub, xA) {
   const b0 = P(S[root].fIn, S[root].rIn), t0 = P(S[tip].fOut, S[tip].rOut);
   const span = Math.hypot(t0[0] - b0[0], t0[1] - b0[1], t0[2] - b0[2]), m = [0, 1, 2].map(c => 0.5 * (b0[c] + t0[c]));
   const d = [m[0] - hub[0], m[1] - hub[1], m[2] - hub[2]], a = d[0]*xA[0] + d[1]*xA[1] + d[2]*xA[2];
-  const c = Math.hypot(d[0] - a*xA[0], d[1] - a*xA[1], d[2] - a*xA[2]);
+  // (-9: under the drift the tube's middle is measured off the DRIFTED axis - the solver's published slope of disc 0,
+  //  out.swDr, times the distance aft; absent (live, PAR.propFx.drift 0) the body's axis as before)
+  const dr = sim.out && sim.out.swDr && a > 0 ? sim.out.swDr : [0, 0, 0];
+  const c = Math.hypot(d[0] - a*xA[0] - a*dr[0], d[1] - a*xA[1] - a*dr[1], d[2] - a*xA[2] - a*dr[2]);
   return { span, c };
 }
 function gridFrac(c, rad, Rw) {

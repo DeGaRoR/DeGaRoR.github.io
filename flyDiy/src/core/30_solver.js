@@ -3640,6 +3640,16 @@ function makeSim(def, world) {
   const SW_RW = SWIRL_NEW ? new Float64Array(SENSE.length) : null;
   const SH_F = SWIRL_NEW ? new Float64Array(def.strips.length).fill(1) : null;
   const _shP = [0, 0, 0];
+  // (-9, A0 31 Dec on Pilot cubcheck-2 / ref334-16): THE WAKE DRIFTS WITH THE AIR IT IS MADE OF. The in-plane air at the
+  // disc (the free stream's part across the axis: a side wind, and the air from below with the nose up) carries the
+  // slipstream across at that speed while it travels aft at its own mean speed Vf + w/2, so a point a metres behind the
+  // hub has its wake's axis a x u_perp / (Vf + w/2) across. SW_DR holds that slope per disc; the swirl's distance off the
+  // axis (swirlAt), a fin strip's share (finShare) and the cap's tube distance measure from the drifted axis. The swirl
+  // still turns about xAft; the wash's own share (st.wash) does not move. Off: PAR.propFx.drift 0 (-3's reading). Named
+  // cuts: the wing's downwash on the wake's path (it bends the wake back down behind a lifting wing) and the wake's own
+  // curvature (a straight line from the hub) are not taken, and the cap's spin taken back is still summed about the hub's
+  // axis; disc theory's, no constant of ours. Read: out.swDr, disc 0's slope (GATE ENGTORQUE's tube follows it).
+  const SW_DR = SWIRL_NEW && PFX.drift !== 0 ? new Float64Array(SENSE.length * 3) : null;
   if (SWIRL_NEW) { out.finShare = SH_F; out.wakeRW = SW_RW; }
   // ...and THE FIN'S OWN READING (GATE ENGTORQUE's referee: under the switch, or a gate's PAR.propFx.finDiag = 1 on a live
   // sim - a sum the forces never read, so the live flight stays itself): each pass, the fin strips' yaw moment about the CG
@@ -3824,8 +3834,16 @@ function makeSim(def, world) {
       if (SW_QS) SW_QS[k] = 0;
       if (SW_RW) {   // SWIRL-NEW: the wake's radius (the line below's law), whether or not it swirls
         SW_RW[k] = 0;
+        if (SW_DR) SW_DR[k*3] = SW_DR[k*3+1] = SW_DR[k*3+2] = 0;
         if (T > 0) { const Ak = PRX && PRX[k] ? PRX[k].A : PROPA, wsh = Math.sqrt(Vf * Vf + 2 * T / (rho * Ak)) - Vf;
-          SW_RW[k] = propRK(k) * Math.sqrt((Vf + 0.5 * wsh) / Math.max(1e-6, Vf + wsh)); }
+          SW_RW[k] = propRK(k) * Math.sqrt((Vf + 0.5 * wsh) / Math.max(1e-6, Vf + wsh));
+          if (SW_DR) {   // (-9: the air across the disc over the wake's mean speed)
+            let ux = wx - vx, uy = wy - vy, uz = wz - vz;
+            const ua = ux*xAft[0] + uy*xAft[1] + uz*xAft[2], im = 1 / Math.max(1, Vf + 0.5 * wsh);
+            ux -= ua * xAft[0]; uy -= ua * xAft[1]; uz -= ua * xAft[2];
+            SW_DR[k*3] = ux * im; SW_DR[k*3+1] = uy * im; SW_DR[k*3+2] = uz * im;
+            if (k === 0) { out.swDr = out.swDr || [0, 0, 0]; out.swDr[0] = SW_DR[0]; out.swDr[1] = SW_DR[1]; out.swDr[2] = SW_DR[2]; }
+          } }
       }
       if (FX_SW && T > 0 && Q_R > 0) {
         const lev = Math.max(0, Math.min(1, ctl.thr * LEV(k)));
@@ -3850,6 +3868,7 @@ function makeSim(def, world) {
         let dx = sx - SW_HUB[k*3], dy = sy - SW_HUB[k*3+1], dz = sz - SW_HUB[k*3+2];
         const a = dx*xAft[0] + dy*xAft[1] + dz*xAft[2];
         dx -= a * xAft[0]; dy -= a * xAft[1]; dz -= a * xAft[2];
+        if (SW_DR && a > 0) { dx -= a * SW_DR[k*3]; dy -= a * SW_DR[k*3+1]; dz -= a * SW_DR[k*3+2]; }   // (-9: the drifted axis)
         const d = hyp3(dx, dy, dz), Rw = SW_R[k], g = d <= Rw ? 1 : SWIRL_NEW ? 0 : Math.max(0, 1 - (d - Rw) / (0.25 * Rw));
         if (!g) continue;
         const w = SW_W[k] * g;
@@ -3863,6 +3882,7 @@ function makeSim(def, world) {
       let dx = sx - SW_HUB[k*3], dy = sy - SW_HUB[k*3+1], dz = sz - SW_HUB[k*3+2];
       const a = dx*xAft[0] + dy*xAft[1] + dz*xAft[2];
       dx -= a * xAft[0]; dy -= a * xAft[1]; dz -= a * xAft[2];
+      if (SW_DR && a > 0) { dx -= a * SW_DR[k*3]; dy -= a * SW_DR[k*3+1]; dz -= a * SW_DR[k*3+2]; }   // (-9: the drifted axis)
       const d = hyp3(dx, dy, dz);
       if (d < bd) { bd = d; best = k; bdx = dx; bdy = dy; bdz = dz; }
     }
@@ -3892,6 +3912,7 @@ function makeSim(def, world) {
         let dx = mx - SW_HUB[j*3], dy = my - SW_HUB[j*3+1], dz = mz - SW_HUB[j*3+2];
         const a = dx*xAft[0] + dy*xAft[1] + dz*xAft[2];
         dx -= a * xAft[0]; dy -= a * xAft[1]; dz -= a * xAft[2];
+        if (SW_DR && a > 0) { dx -= a * SW_DR[j*3]; dy -= a * SW_DR[j*3+1]; dz -= a * SW_DR[j*3+2]; }   // (-9: the drifted axis)
         const d = hyp3(dx, dy, dz);
         if (d < bd) { bd = d; k = j; }
       }
@@ -3903,8 +3924,10 @@ function makeSim(def, world) {
     let dx = bx - SW_HUB[k*3], dy = by - SW_HUB[k*3+1], dz = bz - SW_HUB[k*3+2];
     let a = dx*xAft[0] + dy*xAft[1] + dz*xAft[2];
     dx -= a * xAft[0]; dy -= a * xAft[1]; dz -= a * xAft[2];
+    if (SW_DR && a > 0) { dx -= a * SW_DR[k*3]; dy -= a * SW_DR[k*3+1]; dz -= a * SW_DR[k*3+2]; }   // (-9: the root off the drifted axis)
     let ex = tx - SW_HUB[k*3], ey = ty - SW_HUB[k*3+1], ez = tz - SW_HUB[k*3+2];
     a = ex*xAft[0] + ey*xAft[1] + ez*xAft[2];
+    if (SW_DR && a > 0) { ex -= a * SW_DR[k*3]; ey -= a * SW_DR[k*3+1]; ez -= a * SW_DR[k*3+2]; }   // (-9: the tip off the drifted axis)
     ex -= a * xAft[0] + dx; ey -= a * xAft[1] + dy; ez -= a * xAft[2] + dz;
     const A = ex*ex + ey*ey + ez*ez, B = 2 * (dx*ex + dy*ey + dz*ez), C = dx*dx + dy*dy + dz*dz - Rw * Rw;
     let lo = 0, hi = 1;
@@ -4165,6 +4188,7 @@ function makeSim(def, world) {
           let dx = mx - SW_HUB[j*3], dy = my - SW_HUB[j*3+1], dz = mz - SW_HUB[j*3+2];
           const a = dx*xAft[0] + dy*xAft[1] + dz*xAft[2];
           dx -= a * xAft[0]; dy -= a * xAft[1]; dz -= a * xAft[2];
+          if (SW_DR && a > 0) { dx -= a * SW_DR[j*3]; dy -= a * SW_DR[j*3+1]; dz -= a * SW_DR[j*3+2]; }   // (-9: the tube off the drifted axis)
           const d = hyp3(dx, dy, dz);
           if (d < bd) { bd = d; G.disc = j; }
         }
