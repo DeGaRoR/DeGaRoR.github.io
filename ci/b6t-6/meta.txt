@@ -4,3 +4,4 @@ command (from the worktree root /workspace/wt-b6t-6): NODE_OPTIONS=--max-old-spa
 list ci/b6t/b6t-W6.txt blob 56362e976fb5ad582f22c9bb408f9b876d685b2a; nproc 4, node v22.24.0, RAM 15 GB
 WORKER-6 read all 40 gates of the list by hand first: node only, no wall-clock verdict (clock reads only printed; "headless" = _scene_headless.js; PHONETRIP = _page_node.js; PACE virtual clock) - nothing held
 start 2026-12-31T10:17:24Z
+end 2026-12-31T10:47:36Z, run.sh exit 0
