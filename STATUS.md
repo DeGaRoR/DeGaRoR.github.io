@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-31T06:06:16Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-31T06:37:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: groundstore-1 rerun on 3de0cae44e HERE
-- last progress: 06:06Z NOTE: on 3de0cae44e COVERBLOCKS THREW (NO VERDICT): ReferenceError: i is not defined at W.step cover_ring.js:2669 - line 2667's new // comment swallows 'W.probeMs = ...; W.ms = W.probeMs; let i = 0;'. See ci/groundstore-1-3de0/NOTE_W7_COVERBLOCKS_THROW.txt. The job runs on as ordered.
-- queue: groundstore-1 RERUN on 3de0cae44e (whole job; same branch, folder ci/groundstore-1-3de0/): RUNNING HERE since 05:55Z
+- running job: idle - queue empty
+- last progress: 06:37Z groundstore-1 rerun on 3de0cae44e PUSHED (claude/ci-results-groundstore-1 f83fc9677, ci/groundstore-1-3de0/): 11 PASS; HANGARVIEW FAIL (3a: app.js 'revealPlant(120, 0, () => inGarage, true)' since 8e9411e55a, the gate wants 'revealPlant(120, 0, () => inGarage))'); COVERBLOCKS and the nodrop control both THREW = NO VERDICT ('ReferenceError: i is not defined' at W.step cover_ring.js:2669 - line 2667's new // comment swallows 'W.probeMs = ...; W.ms = W.probeMs; let i = 0;'); the control printed FAIL 15b before the throw; UISMOKE SKIPPED-BROWSER; 0 OOM kills.
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -245,6 +245,7 @@
 - final2-pn-T (* A0 REDS, timed readers of final-2 cd3d1f5c6d; 22:17Z-04:10Z, alone): DONE all 9 PASS, DERIVED 18/18 (shard 6 1884.7 s), 0 kills; out 0af4f99a2
 - swirlnew-7 (* A0 REDS, Engines WS-899; 0dd6041601; 04:11-05:19Z 31 Dec, alone): DONE all 11 PASS + SWIRL=new ENGCONFIG PASS; selftest 15 caught, 59/59; UISMOKE SKIPPED-BROWSER; out a9b16a75a
 - groundstore-1 on 8ea8bac674 (* A0 REDS; WITHDRAWN): STOPPED after ROCKMAP on order; COVERBLOCKS FAIL (15d, 15f), control FAIL (3) with 15b as required, 8 PASS; 5 not run; out a2d457976
+- groundstore-1 RERUN on 3de0cae44e (* A0 REDS; 05:55-06:36Z 31 Dec, alone): 11 PASS / HANGARVIEW FAIL 3a (app.js revealPlant 4th arg since 8e9411e55a vs the gate's pattern) / both COVERBLOCKS runs NO VERDICT (ReferenceError i is not defined, cover_ring.js:2669: line 2667's // comment swallows 'let i = 0') / UISMOKE SKIPPED-BROWSER; out f83fc9677 ci/groundstore-1-3de0/
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
