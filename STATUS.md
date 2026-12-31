@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T02:20:16Z (UTC)
+- updated: 2026-12-31T02:21:55Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-birdq-4 (Birdman diag, 3 worktrees)
-- last progress: 2026-12-31T02:20:16Z pilot-birdq-4 starts: run.sh as committed
+- running: none: HOLDING
+- last progress: 2026-12-31T02:21:55Z pilot-birdq-4 ended; holding
 
 ## Queue (in order)
 RUNNING: pilot-birdq-4 (283414728a, the Birdman diag in 3 worktrees, ~10 min) -> then HOLDING. HELD for a decision: ws846u-1n.
