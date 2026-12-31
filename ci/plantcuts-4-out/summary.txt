@@ -42,3 +42,9 @@ COVERBLOCKS PASS   539.0 s
    timing:   (real clock, climb, 180 pictures: planting ms a picture without -> with: cover 3.37 -> 3.24 (queued 0 -> 0), grass 1.91 -> 2.02 (queued 0 -> 0), lawn 0.71 -> 0.68 (queued 57 -> 56))
    timing:   (real clock, nearest gap during the take-off without -> with: cover 245 -> 245 m, grass 174 -> 174 m, lawn 4 -> 4 m)
 == COVERGROW start 08:03:59: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERGROW
+   COVERGROW exit 0 08:07:11; peak RSS of all node processes 1118 MB, of the biggest one 1079 MB (1105256 /opt/node22/bin/node _covergrow_check.js); OOM kills during 0
+GATE COVERGROW
+GATE COVERGROW: PASS
+COVERGROW PASS   191.5 s
+   timing:   ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (9826 popped, 6 frames with over 50)
+== GREENGRASS start 08:07:11: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GREENGRASS
