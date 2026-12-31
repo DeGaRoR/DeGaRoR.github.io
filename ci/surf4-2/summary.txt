@@ -47,3 +47,5 @@ TESTFIELD PASS   217.3 s
   TESTFIELD timed row:   cub on the test field, analytic strip: STOPPED completed at HOME, 366 s
   TESTFIELD timed row:   ok   the Cub flies the same circuit on the analytic world as on the flat field, same strip (363 s vs 366 s, the same phases)
   TESTFIELD timed row:   ok   the 2325 m circuit has the same phases as the analytic one (356 s vs 363 s)
+MUDLADDER | exit 0 | GATE MUDLADDER: PASS | peak RSS 1186 MiB summed tree / 1155 MiB largest process | wall 52.2 s | 03:15:31-03:16:23Z
+MUDLADDER PASS    52.0 s
