@@ -1,1 +1,14 @@
 ws772-12 HEAD a8bd5c469df95f9fa5d0082f17cdd202b10b5f43
+job12.sh exit 0, wall 4386 s
+== exit.txt:
+tree a8bd5c469df95f9fa5d0082f17cdd202b10b5f43 before 46c25b648884d8dc0376a0f20ef7b0fa76adcd53 2026-12-30T23:45:44Z
+build_after 0
+page_after 0
+survey_after 0
+survey_after_old 0
+before tree 46c25b648884d8dc0376a0f20ef7b0fa76adcd53
+build_before 0
+page_before 0
+survey_before 0
+control_diff 0 (0 lines; 0 = equal)
+ALL DONE 2026-12-31T00:58:38Z
