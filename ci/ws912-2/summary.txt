@@ -3,3 +3,10 @@ CHECK src/viewer/cover_ring.js | exit 0
 BUILD | exit 0 (log build.log; never committed)
 COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS | peak RSS 180 MiB summed tree / 188 MiB largest process | wall 4.5 s | 07:12:16-07:12:21Z
 COMMITHYGIENE PASS     4.2 s
+COVER | exit 0 | GATE COVER: PASS | peak RSS 1255 MiB summed tree / 1216 MiB largest process | wall 62.0 s | 07:12:23-07:13:25Z
+  COVER count row:   ok   8o GRASS-TRIO: the mown ground keeps today's count of today's tufts, as tall (never a tenth of a tenth)  (mown 1020 -> 1024, width x1.000, height x1.001)
+  COVER count row:   ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  COVER count row:   ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock 0.9 as bright as undarkened  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  COVER row 15a:   ok   15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  COVER row 15d:   ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+COVER     PASS    61.6 s
