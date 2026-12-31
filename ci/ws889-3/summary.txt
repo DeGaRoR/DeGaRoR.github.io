@@ -36,3 +36,17 @@ ws889-3 (WORKER-5) - ref claude/ready/ws889-3 = 3b3dea9d7a91a873dd9bfbf5f2e0ed64
       GREENGRASS count |   ok   5b snow (SURFACE 9): bare whatever the colour  (182650 tufts)
       GREENGRASS count |   ok   5c the sea code (0) on green-drawn ground: none  (158970 tufts)
       GREENGRASS count |   ok   6 a bare type grows the meadow row (h 0.3); 60753 instances, mean scale 0.0080
+02:28:58 A COVERBLOCKS start
+02:38:03    A COVERBLOCKS exit 0, wall 544.9 s, peak RSS whole tree 4343 MB / largest process 4304 MB: GATE COVERBLOCKS: PASS   COVERBLOCKS PASS 544.5 s
+      COVERBLOCKS count |   ok   1 5 m/s, cover: what is drawn is what a fresh planting shows  (shown 122354, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 5 m/s, grass: what is drawn is what a fresh planting shows  (shown 1043907, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1364396, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 20 m/s, cover: what is drawn is what a fresh planting shows  (shown 122349, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 20 m/s, grass: what is drawn is what a fresh planting shows  (shown 1043957, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1363197, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 40 m/s, cover: what is drawn is what a fresh planting shows  (shown 122063, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 40 m/s, grass: what is drawn is what a fresh planting shows  (shown 1045833, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1337432, missing 0.00, extra 0)
+      COVERBLOCKS count |   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
+      COVERBLOCKS count |   ok   2 no block left behind  (0)
+      COVERBLOCKS count |   ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
