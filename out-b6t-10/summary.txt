@@ -20,3 +20,11 @@ DMGSCUFF  PASS    62.3 s
 GATE WINCH: PASS
 WINCH     PASS   198.3 s
 == line 7 start 10:22:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLIMATE
+   line 7 exit 0 10:22:53
+GATE CLIMATE: PASS
+CLIMATE   PASS    23.3 s
+== line 8 start 10:22:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DUST
+   line 8 exit 0 10:22:59
+GATE DUST: PASS
+DUST      PASS     5.3 s
+== line 9 start 10:22:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DRIVE-TRIP
