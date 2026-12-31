@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T06:00:49Z)
+# WORKER-3 status (2026-12-31T06:01:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2936,6 +2936,13 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     (the 300 m state could not be restored: the aeroplane is not whole - {"yields":10195,"breaks":5,"work":1732.604511939778,"broken":[488,483,484,487,485],"firstBreak":{"beam":488,"cls":"fus","t":23.
   (A) the take-off rows are the same as ref334-5's word for word (lift-off 17.8 s 46.4 m/s; LIVE |rudder| max 33.5, 6 % at / 6 % past the stop; NEW max 25.1, 0 %); take-off damage 0 both. The climb: nz 0.96..1.09, the largest rudder step in one frame 9.66 deg (LIVE) / 7.26 deg (NEW) - a rudder jump of that size each frame may be what kinks 482-488 (climb-1's variants did not break). Worktree removed. Queue EMPTY; W3 free.
 [06:00Z] * A0 REDS: pilot-ref334-7 STARTED 06:00Z ALONE. claude/pilot-ref334-7-job = da4536189c21a759b9fe25d644168533736029ae (on 21e7c16afb); fresh detached tree, HEAD checked; from the root: bash ci/ref334-7/run.sh "$PWD/out-ref334-7" as committed (pushed at ci/pilot-ref334-7/out-ref334-7/). CHECK 0, BUILD 0; PROBE running. Out: claude/ci-results-pilot-ref334-7.
+[06:01Z] * A0 REDS: pilot-ref334-7 DONE 06:01Z, PUSHED: claude/ci-results-pilot-ref334-7 9e4e82ec2b (ci/pilot-ref334-7/out-ref334-7/{summary.txt,build.log,ref334.txt} + run_stdout.txt, cmds.txt, run.log). run.sh exit 0, wall 57 s: CHECK 0 | BUILD 0 | PROBE 0 | DONE probe | DONE ref334-7.
+  !! THE RUDDER STEP IS GONE (largest step in a frame 3.66 LIVE / 2.79 NEW, was 9.66 / 7.26) BUT THE BAY STILL BREAKS; (B) NOT RUN in either variant - word for word:
+    after the climb: yields 10050, breaks 6, first yield beam 484 (fus) at 24.0 s, FIRST BREAK beam 488 (fus, kink) at 24.4 s; the largest rudder step in a frame 3.66 deg; nz in the climb 0.96..1.09; the pitch at its start 7.3
+    after the climb: yields 9854, breaks 5, first yield beam 484 (fus) at 23.8 s, FIRST BREAK beam 488 (fus, kink) at 24.3 s; the largest rudder step in a frame 2.79 deg; nz in the climb 0.97..1.09; the pitch at its start 7.3
+    (the 300 m state could not be restored: the aeroplane is not whole - {"yields":10050,"breaks":6,"work":1875.409496457949,"broken":[488,483,487,484,485,482],"firstBreak":{"beam":488,"cls":"fus","t"
+    (the 300 m state could not be restored: the aeroplane is not whole - {"yields":9854,"breaks":5,"work":1725.6258148145657,"broken":[488,483,484,487,485],"firstBreak":{"beam":488,"cls":"fus","t":24.
+  So the step was not the cause: the first yield only moved ~0.4 s later (23.5 -> 24.0 s LIVE), nz still 0.96..1.09. (A) take-off: lift-off 17.8 s at 46.2 / 46.3 m/s (was 46.4), LIVE |rudder| max 33.5 (6 % at / past the stop), NEW 25.1 (0 %); take-off damage 0 both. Worktree removed. Queue EMPTY; W3 free.
 
 ## Running now
 none
