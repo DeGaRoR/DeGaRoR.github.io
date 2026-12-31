@@ -1,1 +1,1 @@
-RUNNING 18:17Z: diag_DMGUPLOAD_s0 done (exit 0, 1170 s)
+RUNNING 18:28Z: gate_POSETOL done (exit 0, 670 s)
