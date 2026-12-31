@@ -15,3 +15,5 @@ TOW | exit 1 | GATE TOW: PASS | peak RSS 1295 MiB summed tree / 997 MiB largest 
   TOW FAIL row: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
 TOW       FAIL   648.0 s  [3 shards]
   TOW, WORKER-4's correction: the verdict above is wrong. TOW runs in 3 shards, each with its own GATE line, and my script took the last one. Shard 0/3: 'GATE TOW: FAIL' (the ALTIPORT row); shards 1/3 and 2/3: 'GATE TOW: PASS'; the run's own line 'TOW       FAIL   648.0 s  [3 shards]', 'BATTERY: FAIL', exit 1. TOW = FAIL (1 row).
+STRIPSURF | exit 0 | GATE STRIPSURF: PASS | peak RSS 1760 MiB summed tree / 1107 MiB largest process | wall 44.6 s | 02:02:42-02:03:27Z
+STRIPSURF PASS    44.5 s
