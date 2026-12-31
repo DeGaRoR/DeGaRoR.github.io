@@ -5059,6 +5059,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         vertexShader: 'varying vec2 vU; void main() { vU = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'uniform sampler2D uSrc; varying vec2 vU; void main() { gl_FragColor = texture2D(uSrc, vU); }',
         depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.NoBlending }, 'forest / impostor bake / reduce')); q.frustumCulled = false; const sc = new THREE.Scene(); sc.add(q);
       return (BAKE_RED = { q, sc, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) }); };
+    // IMPALPHA (the user 31 Dec 13:0x: "modify the alpha cutoff straight on the picture. That I think could still bring back some holes in the
+    // impostor"): ?impalpha=c cuts the LEAVES' coverage IN the baked sheet, before its mips - a texel under c goes clear, one at or over c solid -
+    // so the gaps between the branches stay open down the chain (the draw's own cut is cancelled by the MSAA soft path). The bark keeps its
+    // soft edge (a texel whose normal pass wrote bark: thin branches, snags). 0 / absent = off
+    const IMP_ALPHA = (() => { try { const m = /[?&]impalpha=([0-9.]+)/.exec(location.search || ''); return m && isFinite(+m[1]) ? Math.max(0, Math.min(0.99, +m[1])) : 0; } catch (e) { return 0; } })();
+    let BAKE_CUT = null;
+    const bakeCut = () => { if (BAKE_CUT) return BAKE_CUT; const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), MATLIB.make(THREE, 'shader', { uniforms: { uSrc: { value: null }, uN: { value: null }, uC: { value: IMP_ALPHA } },
+        vertexShader: 'varying vec2 vU; void main() { vU = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+        fragmentShader: 'uniform sampler2D uSrc, uN; uniform float uC; varying vec2 vU; void main() { vec4 c = texture2D(uSrc, vU), n = texture2D(uN, vU); bool bark = n.a < 0.5 && dot(n.rgb, n.rgb) > 0.01; float a2 = bark ? c.a : (c.a >= uC ? 1.0 : 0.0); gl_FragColor = vec4(c.a > 0.0 ? c.rgb * (a2 / c.a) : vec3(0.0), a2); }',
+        depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.NoBlending }, 'forest / impostor bake / alpha cut')); q.frustumCulled = false; const sc = new THREE.Scene(); sc.add(q);
+      return (BAKE_CUT = { q, sc, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) }); };
     // ---- THE SHEETS ARE LAYERS (PERF 2026-09-23) --------------------------------------------------
     // Every impostor sheet was a texture of its own and every (chunk, subject, series) an InstancedMesh
     // of its own wearing it: 1 400 impostor draws at the Jolene stand, 2 100 at 300 m over the field -
@@ -5386,6 +5397,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       drawAll(rtNS);
       reduce(rtNS, rtN);
       if (SS > 1) { rtS.dispose(); rtNS.dispose(); }
+      if (IMP_ALPHA > 0) {   // IMPALPHA: the albedo sheet's leaves cut against c into a scratch target, copied back - before the layer copy and its mips
+        const tmp = new THREE.WebGLRenderTarget(N, N, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat, generateMipmaps: false });
+        tmp.texture.colorSpace = THREE.SRGBColorSpace;
+        renderer.setRenderTarget(tmp); renderer.setViewport(0, 0, N / rtPR, N / rtPR); renderer.clear(true, true, false);
+        const C_ = bakeCut(); C_.q.material.uniforms.uSrc.value = rt.texture; C_.q.material.uniforms.uN.value = rtN.texture; renderer.render(C_.sc, C_.cam);
+        reduce(tmp, rt); tmp.dispose();
+      }
       for (const [mm, m] of swap) mm.material = m;
       uNoBand.value = 0;
       renderer.toneMapping = pTM;
