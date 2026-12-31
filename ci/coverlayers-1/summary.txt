@@ -45,3 +45,4 @@ coverlayers-1 (WORKER-5) - ref claude/ready/coverlayers-1 = d83ff281862c9a057c4b
       COVERBLOCKS count |   ok   2 the memory is steady over 480 m  (120.3..133.6 MB)
       COVERBLOCKS count |   ok   2 no block left behind  (0)
       COVERBLOCKS count |   ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 33356, missing 0.00, extra 0)
+02:59:15 DONE PASS 4 / FAIL 2 / NO VERDICT 0
