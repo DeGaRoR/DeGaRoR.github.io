@@ -1,1 +1,1 @@
-3300144 1731048 1731048 /opt/node22/bin/node --max-old-space-size=6144 --expose-gc /tmp/claude-0/s/037449165271/scratchpad/gs2/wt/flyDiy/tools/_framecost_ch
+10895712 5530676 5530676 /opt/node22/bin/node --max-old-space-size=6144 --expose-gc /tmp/claude-0/s/037449165271/scratchpad/gs2/wt/flyDiy/tools/_framecost_ch

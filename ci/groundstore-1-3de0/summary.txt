@@ -136,3 +136,16 @@ BOOT      PASS     0.1 s
    timing:   ok: the weights are the kept ms (4500 ms for the list), the words cold then warm
    timing:   ok: a step timed in another list of its set weighs that time (ring 4321 ms)
 == FRAMECOST start 06:30:49: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FRAMECOST
+   FRAMECOST exit 0 06:36:09; peak RSS of all node processes 10640 MB, of the biggest one 5401 MB (5530676 /opt/node22/bin/node --max-old-space-size=6144 --expose-gc /tmp/claude-0/s/037449165271/scratchpad/gs2/wt/flyDiy/tools/_framecost_ch); OOM kills during 0
+GATE FRAMECOST
+GATE FRAMECOST: PASS
+FRAMECOST PASS   319.4 s
+   timing:   ok   cub: the page booted, rolled out and rendered its views  (garage 213.6 s, roll-out 42.3 s, total 310.9 s wall; 357 programs; page errors 1)
+   timing:        crew (reported, AS6): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+   timing:   ok   cub: the forest bake's sheet reads answer a real GPU's stats (3080, 21 Dec 2026 / 1060, 19 Dec 2026 logs: cover 0.04935, mean 67.4); the one planted EMPTY sheet is judged EMPTY and baked again once, GOOD on its retry  (37 reads, 36 answered, 1 planted (of 1), 1 judged EMPTY, 0 bad on a retry)
+   timing:   ok   cessna: the page booted, rolled out and rendered its views  (garage 232.9 s, roll-out 66.2 s, total 319.0 s wall; 358 programs; page errors 0)
+   timing:        crew (reported, AS6): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
+   timing:   ok   cessna: the forest bake's sheet reads answer a real GPU's stats (3080, 21 Dec 2026 / 1060, 19 Dec 2026 logs: cover 0.04935, mean 67.4); none planted, none EMPTY  (36 reads, 36 answered, 0 planted (of 0), 0 judged EMPTY, 0 bad on a retry)
+   timing:   wall 319.3 s
+tracked files changed after (the build): 8
+DONE groundstore-1 (3de0cae44e) 2026-12-31T06:36:09Z
