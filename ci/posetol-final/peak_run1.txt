@@ -1,0 +1,1 @@
+peak tree RSS 9993 MB at 17:03:30; peak single process 9956 MB (/opt/node22/bin/node _posetol_check.js )
