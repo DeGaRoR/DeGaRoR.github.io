@@ -62,3 +62,9 @@ FAIL under the loading screen (worldAtRest's slice, FLYDIY_SLICE.until) the fill
 -- UISMOKE
 
 UTC end 2026-12-31T12:06:37Z
+
+== CORRECTION by WORKER-10 (12:11Z): TREEROOM's rows carry no numbers, so the row-7 grep above came out empty. Row 7 = the seventh row each run printed, word for word:
+-- TREEROOM: PASS under the loading screen (worldAtRest's slice, FLYDIY_SLICE.until) the fill asks no room and keeps no room reading - the flat budget there, the room once the picture shows (WS-886)
+   its GATE line: GATE TREEROOM: PASS
+-- TREEROOM_screen: FAIL under the loading screen (worldAtRest's slice, FLYDIY_SLICE.until) the fill asks no room and keeps no room reading - the flat budget there, the room once the picture shows (WS-886) (CONTROL screen)
+   its GATE line: GATE TREEROOM: FAIL (1)
