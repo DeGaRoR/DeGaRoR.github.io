@@ -1,1 +1,1 @@
-RUNNING 02:27Z 30 Dec: run.sh (the clone is no longer shallow: no fetch)
+RUNNING 02:28Z: 3 cards flown; free disk 9 GB; cards 72

@@ -1,0 +1,1 @@
+no     B-ITES.json | completed | quality pass air 264.4 s | pitch 1.7 pass, bank 4.7 pass, speed 1.36 pass, att 24 / 19 / -6 pass, vs 0.26 pass | roll: rudder max 0.40, heading max 6.4 deg | - | wall 55 s
