@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-31T15:19:20Z (UTC)
+- state: RUNNING
+- updated: 2026-12-31T17:48:11Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 15:19Z: b6s-8 STOPPED after line 3 (FLOATBITS FAIL, the same 4 rows); idle
-- queue: (empty: every job asked of W8 is done; A0 13:4xZ: stay idle)
+- running job: - bis-e RUNNING (urgent). Note: the container restarted ~17:43Z with nothing running
+- last progress: 17:48Z: bis-e POSETOL running
+- queue: 1. bis-e (from * A0 REDS, URGENT: the hunt for POSETOL + DMGUPLOAD shard 0 red on Brutus-6) [RUNNING since 17:47Z]: TREE e = master 6758e30af + claude/ready/plantcuts-10 d591a1485 (local merge, clean; src diff = cover_ring.js, render_world.js), built, A0's 5 diagnostic edits (each count 1), then POSETOL alone and DMGUPLOAD --shard=0/3 alone; out claude/ci-results-bis-e
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started; b6s-8 lines 4-10 moved to other workers)
 
