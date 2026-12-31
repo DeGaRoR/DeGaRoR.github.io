@@ -31,3 +31,5 @@ ROCKS     PASS    24.3 s
 MATLIB | exit 1 | GATE MATLIB: FAIL | peak RSS 599 MiB summed tree / 591 MiB largest process | wall 13.1 s | 04:01:42-04:01:55Z
   MATLIB FAIL row:   FAIL ReferenceError: grassField is not defined
 MATLIB    FAIL    12.9 s
+WORLDRAIL | exit 0 | GATE WORLDRAIL: PASS | peak RSS 9 MiB summed tree / 49 MiB largest process | wall 0.5 s | 04:01:58-04:01:59Z
+WORLDRAIL PASS     0.1 s
