@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-31T06:37:16Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-31T07:08:36Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: idle - queue empty
-- last progress: 06:37Z groundstore-1 rerun on 3de0cae44e PUSHED (claude/ci-results-groundstore-1 f83fc9677, ci/groundstore-1-3de0/): 11 PASS; HANGARVIEW FAIL (3a: app.js 'revealPlant(120, 0, () => inGarage, true)' since 8e9411e55a, the gate wants 'revealPlant(120, 0, () => inGarage))'); COVERBLOCKS and the nodrop control both THREW = NO VERDICT ('ReferenceError: i is not defined' at W.step cover_ring.js:2669 - line 2667's new // comment swallows 'W.probeMs = ...; W.ms = W.probeMs; let i = 0;'); the control printed FAIL 15b before the throw; UISMOKE SKIPPED-BROWSER; 0 OOM kills.
-- queue: (empty)
+- running job: swirlnew-9 HERE (alone)
+- last progress: 07:08Z swirlnew-9 started on c518c437ba (ancestor 0dd6041601: yes)
+- queue: swirlnew-9 (Engines WS-899; c518c437ba on swirlnew-7 0dd6041601 - ancestor checked: yes): RUNNING HERE since 07:07Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
