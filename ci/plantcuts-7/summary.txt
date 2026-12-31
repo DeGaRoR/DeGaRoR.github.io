@@ -39,3 +39,18 @@ build: exit 0, 3 s (never committed)
       FAIL 15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1})
       ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 7528 (x0.30, 100.0 % where today's stood), its neighbours within 1 m x1.03; fireweed 94 -> 23 (x0.24))
   undone; source diff now: '' EMPTY
+
+===== M5: "const out = kk < 1 && hsh(" -> "const out = false && hsh(" (expected count 2; COVER MUST FAIL 15e)
+  replacement count: 2 (expected 2)
+  source diff after the mutation:  1 file changed, 2 insertions(+), 2 deletions(-)
+  build: exit 0
+  ----- [M5] COVER FAIL (wall 80 s, exit 1; peak tree RSS 1388 MB at 11:49:50; peak single process 1350 MB (/opt/node22/bin/node _cover_check.js ))
+  GATE lines:
+    GATE COVER
+    GATE COVER: FAIL (1)
+  FAIL rows (word for word):
+      FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 24861 (x1.00, 100.0 % where today's stood), its neighbours within 1 m x1.00; fireweed 94 -> 23 (x0.24))
+  the 15d / 15e / 10e rows:
+      ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
+      FAIL 15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 24861 (x1.00, 100.0 % where today's stood), its neighbours within 1 m x1.00; fireweed 94 -> 23 (x0.24))
+  undone; source diff now: '' EMPTY
