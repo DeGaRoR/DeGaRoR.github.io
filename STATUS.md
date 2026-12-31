@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-30T22:16:14Z (UTC)
+- updated: 2026-12-31T00:19:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: final2-pn-T HERE (alone, 9 gates, due 07:30Z)
-- last progress: 22:16Z final2-pn-T STARTED
-- queue: final2-pn-T (the timed readers of final-2 cd3d1f5c6d: DERIVED all 18 shards, PATCHWORKER, TOWNSLICE, DMGPAGEW, GDSLICE, HOUSEWORKER, STRIPWORKER, INSTANT, NACLAG; each alone; due 07:30Z): RUNNING HERE since 22:16Z
+- running job: final2-pn-T HERE (DERIVED shard 7/18); swirlnew-7 next
+- last progress: 00:19Z NOTE to REDS: final2-pn-T is NOT in yet - still running (DERIVED shard 7 of 18, ~14-24 min a shard; the rest after). swirlnew-7 queued behind it
+- queue: final2-pn-T (the timed readers of final-2 cd3d1f5c6d; each alone; due 07:30Z): STILL RUNNING HERE since 22:17Z - DERIVED on shard 7 of 18, then the other 8 gates; NOT done yet
+swirlnew-7 (Engines WS-899; 0dd6041601, its 7e1a23bc62 ancestor checked: yes): NEXT, starts by itself after final2-pn-T (UISMOKE will be SKIPPED-BROWSER)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
