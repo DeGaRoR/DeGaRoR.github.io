@@ -25,3 +25,16 @@ GARAGEIDS PASS  2966.4 s
 GATE DESTTO: PASS
 DESTTO    PASS  4247.2 s
 == line 8 start 16:34:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+   line 8 exit 0 18:07:36
+GATE OPENORDER [shard 0/4]: 40 rows
+GATE OPENORDER: PASS
+GATE OPENORDER [shard 1/4]: 40 rows
+GATE OPENORDER: PASS
+GATE OPENORDER [shard 2/4]: 40 rows
+GATE OPENORDER: PASS
+GATE OPENORDER [shard 3/4]: 40 rows
+GATE OPENORDER: PASS
+OPENORDER PASS  1607.0 s  [4 shards]
+== line 9 start 18:07:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCAR
+   line 9 STOPPED 18:23:03 by WORKER-5 on A0's order ("finish line 8 (OPENORDER), push ... then STOP. Lines 9-12 (DMGSCAR, APSMOOTH, GAUGECULL, DERIVED) move to W10"). DMGSCAR had started at 18:07:36, before the order was read; it was stopped mid-run - no verdict, not counted, its partial log not pushed (it is no result). Lines 10-12 never ran.
+== WORKER-5 18:23Z: b6s-5 ends at line 8, as A0 ordered: build + copy exit 0; lines 3-8 PASS 6 / FAIL 0 - AFB0220, STANDYIELD, RWYTREES, GARAGEIDS, DESTTO, OPENORDER (4 shards, 1607.0 s of its own time, 93 min on the wall with --jobs=1). run.sh's per-gate table and closing line were never printed (run.sh was stopped). DMGSCAR, APSMOOTH, GAUGECULL and DERIVED list:56 125 11 104 7 go to W10.

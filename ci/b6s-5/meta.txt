@@ -2,3 +2,4 @@ b6s-5 (WORKER-5): claude/ci/b6s-1 = 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e, HE
 started 2026-12-31T12:15:32Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone; NODE_OPTIONS=--max-old-space-size=13000
 command, from the repo root of a fresh detached worktree: bash ci/b6s/run.sh 5 "$PWD/ci/b6s-5-out"  (exactly as committed: it builds and makes the 3-hour copy itself; nothing committed)
 pushed: summary.txt + the log of every line with a FAIL row or no GATE line (the build and copy lines have none by nature); pushed halfway (after line 7 of 12) and at the end
+ended 2026-12-31T18:23:19Z: stopped during line 9 on A0's order (lines 9-12 to W10); pushed summary.txt + line8.log (OPENORDER)
