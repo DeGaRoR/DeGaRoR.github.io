@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T05:52:06Z (UTC)
+- updated: 2026-12-31T05:56:02Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: groundstore-1 (8ea8bac674, finishing ROCKMAP then stopping); rerun on 3de0cae44e next
-- last progress: 05:52Z groundstore-1 8ea8bac674 withdrawn: stopping after ROCKMAP; rerun on 3de0cae44e queued
-- queue: groundstore-1 on 8ea8bac674 (WITHDRAWN by its owner): RUNNING HERE - its running gate ROCKMAP finishes, then it stops (PACKINPUTS on not run)
-groundstore-1 RERUN on 3de0cae44e (whole job; same branch, folder ci/groundstore-1-3de0/): NEXT, by itself
+- running job: groundstore-1 rerun on 3de0cae44e HERE
+- last progress: 05:56Z groundstore-1 8ea8bac674 STOPPED after ROCKMAP and PUSHED (COVERBLOCKS FAIL 15d/15f; control FAIL 15b as required; 8 PASS); the rerun on 3de0cae44e started
+- queue: groundstore-1 RERUN on 3de0cae44e (whole job; same branch, folder ci/groundstore-1-3de0/): RUNNING HERE since 05:55Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -245,6 +244,7 @@ groundstore-1 RERUN on 3de0cae44e (whole job; same branch, folder ci/groundstore
 - b5-final-W7 (* A0 REDS, the BUILT Brutus-5 final a94c29caef; 19:03-19:11Z 30 Dec, alone): DONE MEDIA PASS, PATCHWORKER PASS (peak RSS 7.5 GB, 0 kills); out 819fdd2d2
 - final2-pn-T (* A0 REDS, timed readers of final-2 cd3d1f5c6d; 22:17Z-04:10Z, alone): DONE all 9 PASS, DERIVED 18/18 (shard 6 1884.7 s), 0 kills; out 0af4f99a2
 - swirlnew-7 (* A0 REDS, Engines WS-899; 0dd6041601; 04:11-05:19Z 31 Dec, alone): DONE all 11 PASS + SWIRL=new ENGCONFIG PASS; selftest 15 caught, 59/59; UISMOKE SKIPPED-BROWSER; out a9b16a75a
+- groundstore-1 on 8ea8bac674 (* A0 REDS; WITHDRAWN): STOPPED after ROCKMAP on order; COVERBLOCKS FAIL (15d, 15f), control FAIL (3) with 15b as required, 8 PASS; 5 not run; out a2d457976
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
