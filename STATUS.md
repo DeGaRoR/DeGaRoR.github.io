@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-31T04:02:09Z
+2026-12-31T04:02:24Z
 RUNNING: idle
-QUEUE PLACES: 1 plantcuts-1 RUNNING since 03:24Z (A0 REDS, Brutus-6, a72048e5cb: 2 checks, build, 12 gates alone, 13000 MB) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 FREE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-drawcensus-1c DONE 02:01Z (A0 REDS): FETCH FAIL tree1 (claude/scratch/reds-tree1-3959b95e17 not on origin, 3 tries); CHECK 0; both censuses exit 1: NO CENSUS (699985db63)
 drawcensus-1d DONE 02:17Z (A0 REDS, rerun of 1c): FETCH ok; tree1 + tree1-nomirror at 3959b95e17 both exit 0 DRAWCENSUS_OK; fetch.txt empty (69e0423c15)
 ws836-1 DONE 04:22Z (A0 REDS, Perf WS-836, 3fc7a65e50): DONE ALL PASS (COMMITHYGIENE, build, 9 gates incl. new TREEROOM, node --check x3) (43c6beec16)
 ws772-8 DONE 04:48Z (A0 REDS, seaplanes probe, scratch): build 0, probe8 0, modes A B D E F exit 0 (1df6ab6814)
@@ -56,3 +55,4 @@ pilot-rudassist-1g DONE 22:53Z (A0 REDS, Pilot, 35f73a0d46): 8 checks 0, build 0
 tarr-once-2 DONE 22:54Z (A0 REDS, Airfields, 63ff6f914a): checks 0/0, build 0, COMMITHYGIENE PASS, PACKINPUTS PASS, CONTROL FAIL on 2b as meant, TARRPACE PASS, TARR PASS (2fb7098989)
 ws889-1 DONE 00:04Z (A0 REDS, cover_ring 02e409d744): check 0, build 0, COVER PASS 105 s, COVERBLOCKS FAIL (1: row 13b cover) 811 s, COVERGROW PASS 271 s (99b97d16e2)
 surf4-2 DONE 03:24Z (A0 REDS, Engines 1c82e5fffa): 4 checks 0, build 0, 17 PASS / TOW FAIL (1: ALTIPORT; shard 0/3); PREMRASTER and PREMCOOK 1 row PARKED each (aae89f2808)
+plantcuts-1 DONE 04:02Z (A0 REDS, Brutus-6, a72048e5cb): 2 checks 0, build 0, 10 PASS / COVER FAIL (2: 15a, 15d) / MATLIB FAIL (ReferenceError grassField) (f8c802640e)
