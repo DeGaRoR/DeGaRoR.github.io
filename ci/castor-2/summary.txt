@@ -5,3 +5,4 @@ BUILD | exit 0 | 3 s | tools/flight_core.js (5483.2 KB), index.html (22547.5 KB)
 UISMOKE | exit 0 | 120 s | GATE UISMOKE: PASS;
 PANEL | exit 0 | 1 s | GATE PANEL: PASS;
 PARTS | exit 0 | 9 s | GATE PARTS: PASS;
+GARAGEIDS | exit 0 | 1858 s | GATE GARAGEIDS: PASS;
