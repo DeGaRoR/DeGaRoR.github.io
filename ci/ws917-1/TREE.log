@@ -1,0 +1,11 @@
+=== TREE ===
+tree at 25 m: travelled=25.4 m  V=2.1  strain=13%  NaN=false
+GATE TREE: PASS
+
+──────── summary ────────
+TREE      PASS     5.7 s
+total              5.7 s
+
+BATTERY: PASS
+TREE exit 0, wall 7 s
+TREE peak tree RSS 252116 kB; peak single process 212364 kB (node)
