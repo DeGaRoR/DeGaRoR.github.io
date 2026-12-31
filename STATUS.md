@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-31T05:28:41Z (UTC)
+- updated: 2026-12-31T05:31:57Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: pilot-raspit-1. savecyc-1 shard 4 of 6 on hold.
+- state: ALIVE, STAND BY (idle; send a JOB). savecyc-1 shard 4 of 6 on hold.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,12 +64,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- pilot-raspit-1 (A0, for Pilot): claude/pilot-raspit-1-job = 3c7549d50e74dce0c111183d919c0dd2a4acbebb, fresh worktree, bash ci/raspit-1/run.sh as committed (node only) -> claude/ci-results-pilot-raspit-1.
+- none. STAND BY.
 
 ## Queue (in order)
 - (empty)
 
 ## Finished
+- pilot-raspit-1 (A0, for Pilot) -> claude/ci-results-pilot-raspit-1: 3c7549d50e74dce0c111183d919c0dd2a4acbebb, bash ci/raspit-1/run.sh as committed: run.sh exit 0, wall 228 s, peak RSS 843 MB; CHECK 0, BUILD 0, PROBE 0; raspit.txt (12 runs + 4 traces, 'DONE probe'), build.log, summary.txt in out/ (05:31Z).
 - final2-pn-B (A0, HALF B, due 07:00Z) -> claude/ci-results-final2-pn-B: DONE 01:58:57Z PASS 26 / FAIL 0 / NO VERDICT 0 on cd3d1f5c6d2624978f6aef1bdaa3dda146a73fd5 (NO build, run_gates_long.js, 13000 MB, each alone; 22:17Z - 01:59Z). Per gate GATE line, wall and peak RSS in report.txt; no FAIL row. HELD: ROLLANIM (timed), FLOATDUP (browser) - HELD.txt.
 - ws889-open (A0, for World-rocks) -> claude/ci-results-ws889-open: claude/ci/ws889-open = 11beaedbf288316525b2c410111b05d416020fa7. build exit 0 (2.1 s, 387 MB), node --check exit 0, ws889_open.js --json exit 0 (wall 5.2 s, peak RSS 673 MB); stdout (HOME, w15 blocks) in 3_probe.log, json out-ws889-open.json. Ran under nice beside final2-pn-B (00:17Z).
 - c30f-W9 (the Brutus-5 full count, from * A0 REDS) -> claude/ci-results-c30f-W9: 'REDS C30F W 9 DONE 19:27:47: PASS 47 / FAIL 3 / NO VERDICT 0'; DERIVED list:123 / 9 / 53 / 21 PASS. Ref claude/ci/c30f-1 = 17e83898244be244ee27c31dee75b2468a9d37f0 (cand-4 572b586bf7), 13:25:46Z - 19:27:57Z, held: none.
