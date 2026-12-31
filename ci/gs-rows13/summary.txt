@@ -79,3 +79,4 @@ gs-rows13 (WORKER-5) - A/B: BASE e7faf15733 / BR 3d72cb4324, interleaved; the wh
       run 6 BR |   ok   13 grass: the roll at 20 m/s keeps no more cells waiting in reach with it  (cells waiting summed over the roll's pictures: without 91, with 41)
       run 6 BR |   FAIL 13b cover: after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor  (past the reach (9.7 cells): along the old nose 0 before the turn, 0 after; along the new 107; planted ahead 150)
       run 6 BR |   ok   13b grass: after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor  (past the reach (12.9 cells): along the old nose 45 before the turn, 0 after; along the new 212; planted ahead 372)
+10:21:51 DONE gs-rows13 (6 runs)
