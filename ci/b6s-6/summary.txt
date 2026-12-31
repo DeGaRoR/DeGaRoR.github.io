@@ -16,3 +16,7 @@ CLOUD     PASS  1369.2 s
 GATE SIMDIVERGE: PASS
 SIMDIVERGE PASS   642.9 s
 == line 6 start 12:59:28: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GEN
+   line 6 exit 0 13:18:48
+GATE GEN: PASS
+GEN       PASS  1159.9 s
+== line 7 start 13:18:48: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGNOSE
