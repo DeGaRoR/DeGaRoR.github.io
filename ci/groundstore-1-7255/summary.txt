@@ -10,3 +10,4 @@ COVERBLOCKS_nodrop | exit 1 | wall 605.7 s | peak RSS 4646468 kB | GATE COVERBLO
 COMMITHYGIENE | exit 0 | wall 4.5 s | peak RSS 170348 kB | GATE COMMITHYGIENE: PASS;
 COVER | exit 0 | wall 60.9 s | peak RSS 1277780 kB | GATE COVER: PASS;
 GREENGRASS | exit 0 | wall 35.1 s | peak RSS 626120 kB | GATE GREENGRASS: PASS;
+COVERBOOT | exit 0 | wall 287.1 s | peak RSS 5815856 kB | GATE COVERBOOT: PASS;
