@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T07:35:35Z (UTC)
+- updated: 2026-12-31T07:36:33Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T07:35:35Z pilot-rudassist-1hb ended; holding
+- running: pilot-rudassist-1hb EXTRA (RUDDERASSIST --verbose for the row lines)
+- last progress: 2026-12-31T07:36:33Z committed run done (RUDDERASSIST PASS, COMMITHYGIENE PASS, FLIGHTREC HELD); extra --verbose run for the per-run lines
 
 ## Queue (in order)
 RUNNING: pilot-rudassist-1hb (f835073afa, RUDDERASSIST long + COMMITHYGIENE; FLIGHTREC line HELD) -> then HOLDING. HELD for a decision: ws846u-1n.
