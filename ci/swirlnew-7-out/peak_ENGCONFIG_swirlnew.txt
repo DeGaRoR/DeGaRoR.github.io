@@ -1,1 +1,1 @@
-802648 171252 171252 /opt/node22/bin/node _engconfig_check.js
+1154940 527844 527844 /opt/node22/bin/node /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/engconfig_fixtures.js

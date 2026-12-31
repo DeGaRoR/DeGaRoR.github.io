@@ -138,3 +138,11 @@ FLIGHTREC PASS     1.3 s
    timing: PASS WGUARD: trips on the runaway (task 7: three over 1 s, heap +2.9 GB), never on a healthy cold load nor on a slow machine whose heap holds, and with no heap figure after five ([6,-1,-1,8], want [6,-1,-1,8])
 UISMOKE | SKIPPED-BROWSER: tools/test_ui_smoke.js drives a real browser page; this cloud worker runs node only (a box gate)
 == ENGCONFIG_swirlnew start 05:16:59: FLYDIY_SWIRL=new node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGCONFIG
+   ENGCONFIG_swirlnew exit 0 05:19:14; peak RSS of all node processes 1127 MB, of the biggest one 515 MB (527844 /opt/node22/bin/node /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/engconfig_fixtures.js); OOM kills during 0
+GATE ENGCONFIG: PASS
+ENGCONFIG PASS   133.6 s
+   timing:   ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (19125 ms)
+   timing:   ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (15008 ms)
+   timing:   ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (15526 ms)
+tracked files changed after (the build): 8
+DONE swirlnew-7 2026-12-31T05:19:14Z
