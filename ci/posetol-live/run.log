@@ -10,3 +10,9 @@ pushed (check): 812ff086af
 POSETOL exit 0, wall 754 s
 POSETOL peak tree RSS 10077984 kB; peak single process 10039736 kB (node)
 GATE POSETOL: PASS
+pushed (POSETOL run 1): 9c89a59fbe
+=== CMD exit=0 2026-12-31T17:04:32Z
+=== CMD 2026-12-31T17:04:32Z: [ -f ci/posetol-live/CHECK_OK ] && bash /tmp/claude-0/s/347597138356/scratchpad/rss_one.sh $PWD/flyDiy POSETOL $PWD/ci/posetol-live/POSETOL_run2.log $PWD/ci/posetol-live/POSETOL_run2.rss.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD posetol-live "POSETOL run 2"
+POSETOL exit 0, wall 666 s
+POSETOL peak tree RSS 10088516 kB; peak single process 10048916 kB (node)
+GATE POSETOL: PASS

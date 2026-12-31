@@ -1,0 +1,37 @@
+=== POSETOL ===
+PASS 4 ?posetol=0 / FLYDIY_POSE_TOL = 0: the floor everywhere, no link-only frame, every rig written (a future replay sets FLYDIY_POSE_TOL = 0)
+  PASS 2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit's included)
+  PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1
+  (game page live: true)
+  (reference page live: true)
+  (frames 910; the game page kept 244 frames and 574 rigs; damage moved on 2 frames; structural {"damaged":true,"broken":39})
+  (taxi: 144 frames, largest gap 5.175 mm / 0.154 px past the floors; forced 0 (largest 0.000 mm); why {"eye":144}; negative 0 over, 0.00 px)
+  (cockpit: 60 frames, largest gap 1.221 mm / 0.038 px past the floors; forced 0 (largest 0.000 mm); why {"cockpit":60}; negative 0 over, 0.00 px)
+  (back to orbit: 96 frames, largest gap 2.297 mm / 0.035 px past the floors; forced 1 (largest 0.000 mm); why {"inside":1,"eye":94,"net":1}; negative 0 over, 0.00 px)
+  (pause: 60 frames, largest gap 1.406 mm / 0.016 px past the floors; forced 30 (largest 0.273 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (photo: 60 frames, largest gap 1.289 mm / 0.014 px past the floors; forced 30 (largest 0.049 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (hard landing: 310 frames, largest gap 4.019 mm / 0.037 px past the floors; forced 246 (largest 0.000 mm); why {"net":1,"eye":64,"not asked":244,"dmg":1}; negative 0 over, 0.00 px)
+  (negative: 180 frames, largest gap 35.403 mm / 1.139 px past the floors; forced 2 (largest 0.000 mm); why {"eye":178,"net":2}; negative 877 over, 1.14 px)
+  PASS   the pages fly the same: their nodes agree to the bit every frame  [largest node gap 0]
+  PASS SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 244 frames, 574 rigs]
+  PASS 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [144 frames, 0.154 px]
+  PASS 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [60 frames, 0.038 px]
+  PASS 1 back to orbit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [96 frames, 0.035 px]
+  PASS 1 hard landing: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [310 frames, 0.037 px]
+  PASS 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)  [0.211 px]
+  PASS 2 the hard landing breaks the gear and moves the damage state; those frames are forced (why dmg)  [dmg frames 2, broken 39]
+  PASS 2/3 every forced frame (dmg, held, net) within the two floors of the exact pose  [0 mesh-frames over]
+  PASS 3 pause: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 3 photo: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 4 ?posetol=0: no link-only frame, no rig kept  [link-only 0, rigs kept 0]
+  PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [877 mesh-frames over]
+  PASS   no new page errors  [0 vs 0]
+GATE POSETOL: PASS
+
+──────── summary ────────
+POSETOL   PASS   665.3 s
+total            665.3 s
+
+BATTERY: PASS
+POSETOL exit 0, wall 666 s
+POSETOL peak tree RSS 10088516 kB; peak single process 10048916 kB (node)
