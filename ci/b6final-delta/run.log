@@ -72,3 +72,8 @@ pushed (after FRAMECOST): d04f5123b3
 UISMOKE exit 0, wall 203 s
 UISMOKE peak tree RSS 523880 kB; peak single process 484108 kB (node)
 GATE UISMOKE: PASS
+pushed (after UISMOKE): 206acfa21c
+ROUNDTRIP exit 0, wall 1191 s
+ROUNDTRIP peak tree RSS 8849616 kB; peak single process 8766464 kB (node)
+GATE ROUNDTRIP
+GATE ROUNDTRIP: PASS
