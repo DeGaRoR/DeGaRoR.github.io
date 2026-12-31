@@ -40,3 +40,16 @@ GATE GREENGRASS
 GATE GREENGRASS: PASS
 GREENGRASS PASS    49.3 s
 == line 10 start 10:46:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE
+   line 10 exit 0 10:54:13
+GATE TOWNSLICE - the town's late part (G2063) stepped as today (town=1&townslice=0) and in the most steps a slice can ask for (town=1); children 242 s / 241 s
+GATE TOWNSLICE: PASS
+TOWNSLICE PASS   482.5 s
+== line 11 start 10:54:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TARR
+   line 11 exit 0 10:54:15
+GATE TARR: PASS
+TARR      PASS     1.1 s
+== line 12 start 10:54:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TARRPACE
+   line 12 exit 0 10:54:15
+GATE TARRPACE: PASS
+TARRPACE  PASS     0.0 s
+== line 13 start 10:54:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REGGRID
