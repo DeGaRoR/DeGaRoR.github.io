@@ -3,7 +3,9 @@ NOTES (WORKER-6) on ref334-2:
 - The probe THREW at the first (B) point (take-off condition, gear down, variant LIVE):
     ci/ref334-2/ref334.js:97  const A = att(sim), thd = (A.th - lastA.th) / DT, phd = (A.ph - lastA.ph) / DT, lastA = A;
     ReferenceError: Cannot access 'lastA' before initialization   (at flyS, called from line 125)
-  'lastA' is declared by the same const statement that reads it (temporal dead zone). node --check cannot see this.
+  Line 92 declares the outer 'let ... lastA = att(sim)', but line 97's 'const A = ..., lastA = A' declares a NEW block-scoped
+  lastA in the loop that shadows it, and reads it before its own initialisation (temporal dead zone). Ending the const after
+  phd and writing 'lastA = A;' as its own statement would assign the outer one. node --check cannot see this.
 - Before the throw, variant LIVE only:
   (A1 assist): lift-off 17.9 s at 45.0 m/s (101 mph); |rudder| max 57.3 deg, at the 28 deg stop 57 % of the time, past it 12 %.
   (A2 smooth): "lift-off at 0.0 s, 47.7 m/s (107 mph)", |rudder| max 5.7 deg, and an EMPTY rudder-by-speed row: it reads as
