@@ -1,0 +1,1 @@
+the b6s-1 worktree was removed when b6s-1 ended; this is a fresh one at the same 9185378d8b, set up as b6s-W1.txt lines 1-2 did (build, never committed; the 3-hour copy), NODE_OPTIONS=--max-old-space-size=13000 as b6s-1 ran

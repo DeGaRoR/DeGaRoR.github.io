@@ -1,0 +1,10 @@
+job b6s-8b
+ref 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e -> 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e
+start 2026-12-31T15:54:53Z
+nproc 4
+build 0
+cwd /workspace/wt-job-b6s-8b
+cmd:
+cp /tmp/claude-0/s/347597138356/scratchpad/q/qn_b6s-8b ci/b6s-8b/commands.txt; echo "the b6s-1 worktree was removed when b6s-1 ended; this is a fresh one at the same 9185378d8b, set up as b6s-W1.txt lines 1-2 did (build, never committed; the 3-hour copy), NODE_OPTIONS=--max-old-space-size=13000 as b6s-1 ran" > ci/b6s-8b/about.txt; ( cd flyDiy && rm -rf tools/.joincache && node tools/build.js > ../ci/b6s-8b/build.txt 2>&1; echo "BUILD exit $?" | tee -a ../ci/b6s-8b/build.txt; node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"; echo "3-hour copy exit $?" | tee ../ci/b6s-8b/long_copy.txt ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD b6s-8b build
+( cd flyDiy && export NODE_OPTIONS=--max-old-space-size=13000; T0=$(date +%s); node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WETFX-PAGE,GPSFACE > ../ci/b6s-8b/line.log 2>&1; e=$?; echo "line exit $e, wall $(($(date +%s)-T0)) s" | tee -a ../ci/b6s-8b/line.log; grep -E "^GATE [A-Z-]+:|^\s+FAIL" ../ci/b6s-8b/line.log | cut -c1-300 ); bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $PWD b6s-8b "after WETFX-PAGE,GPSFACE"
+HEADCHECK git rev-parse HEAD = 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e = the job's ref 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e
