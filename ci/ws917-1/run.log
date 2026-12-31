@@ -43,3 +43,8 @@ LOOKS exit 0, wall 8 s
 LOOKS peak tree RSS 723736 kB; peak single process 683776 kB (node)
 GATE LOOKS
 GATE LOOKS: PASS
+pushed (after LOOKS): 1cd3cb6526
+TREESHEETS exit 0, wall 1097 s
+TREESHEETS peak tree RSS 10613184 kB; peak single process 6881880 kB (chrome)
+GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
+GATE TREESHEETS: PASS
