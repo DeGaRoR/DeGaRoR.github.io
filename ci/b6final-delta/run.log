@@ -41,3 +41,8 @@ COVERBLOCKS peak tree RSS 4333020 kB; peak single process 4293644 kB (node)
 GATE COVERBLOCKS
   FAIL 15b a replantBox drops the squares in its box, keeps the rest  (96 -> 96 kept, 0 dropped (CONTROL nodrop))
 GATE COVERBLOCKS: FAIL (1)
+pushed (after COVERBLOCKS@nodrop): d7fdb4fe53
+COVERGROW exit 0, wall 198 s
+COVERGROW peak tree RSS 1120384 kB; peak single process 1081036 kB (node)
+GATE COVERGROW
+GATE COVERGROW: PASS
