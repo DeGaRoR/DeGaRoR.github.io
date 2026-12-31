@@ -28,3 +28,7 @@ RADIALDIV PASS   936.8 s
 GATE POSEHIDDEN: PASS
 POSEHIDDEN PASS   621.5 s
 == line 8 start 14:02:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ULTRALIGHT
+   line 8 exit 0 14:13:33
+GATE ULTRALIGHT: PASS
+ULTRALIGHT PASS   658.5 s
+== line 9 start 14:13:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
