@@ -10,3 +10,7 @@ DMGSCAR   FAIL   683.7 s
 GATE APSMOOTH: PASS
 APSMOOTH  PASS   947.1 s
 == line 11 start 18:52:58: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GAUGECULL
+   line 11 exit 0 19:04:13
+GATE GAUGECULL: PASS
+GAUGECULL PASS   675.2 s
+== line 12 start 19:04:13: for n in 56 125 11 104 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
