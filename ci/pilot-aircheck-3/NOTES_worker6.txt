@@ -1,0 +1,12 @@
+NOTES (WORKER-6, read by hand) on aircheck-3:
+- CHECK 0, BUILD 0, SMOKE 0 (52 'lift-off NONE' lines: by design, CAP_S = SMOKE ? 0.05 : 60), PROBE 0 (inside its 2400 s),
+  run.sh exit 0. 07:00:40-07:16:32Z (15 min 52 s).
+- 36 take-offs: all BAND green. The only verdict change OLD -> BAND: Jodel from the RIGHT D100 NEW, OLD RED (8.1) -> green.
+  The four 'heading less crab' reds of aircheck-2 now read '(form a RED)' and are BAND green (outside the band 0.0-1.5).
+- LARGEST NEW air outside the band 6.3 (Jodel calm D100 NEW, limit 8.0); LARGEST LIVE 9.4 (Jodel calm D50 LIVE, limit 11.3).
+- Mutants: both AIR-ONLY (23.8, 25.0) and both INTO-WIND (22.1, 23.7, 'INTO the wind, past the crab') RED on the band row
+  with the wheels green; all 12 GROUND mutants RED (4 loop, 8 wheels).
+- Read by hand: whenever a row stays inside the band its BAND columns print 'heading 0.0 crab 0.0 -> outside 0.0' while the
+  AIR columns show the real heading/crab (e.g. Cub RIGHT D50 NEW: AIR -3.8 / -8.7, BAND 0.0 / 0.0). It reads as the
+  worst-frame record staying empty when no frame left the band; the BAND heading can also come from another frame than
+  AIR's (C172 RIGHT D50 NEW: AIR -1.1, BAND -5.7). Not a verdict issue, just how the columns read.
