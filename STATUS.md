@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-31T18:38:11Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-31T18:43:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: f2-w7 HERE (urgent): TAKEOFF going
-- last progress: 18:38Z f2-w7: DMGUPLOAD shard 1/3 exit 0, GATE DMGUPLOAD: PASS; TAKEOFF running alone
-- queue: f2-w7 (URGENT: Brutus-6 final-2 7024da2017, SHA checked: DMGUPLOAD shard 1/3 direct, then TAKEOFF alone): RUNNING HERE since 18:27Z
+- running job: idle - queue empty
+- last progress: 18:43Z f2-w7 PUSHED (472deb73b): Brutus-6 final-2 7024da2017 (built from sources): DMGUPLOAD shard 1/3 exit 0 PASS (extra [] both runs); TAKEOFF exit 0 PASS (316.4 s, alone). sha256 of the 5 built files in the summary.
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -255,6 +255,7 @@
 - b6s-7 (* A0 REDS; Brutus-6 TRIAL slow half W7, 9185378d8b; 12:52-15:33Z): PASS 7 / FAIL 1 (DMGCLUSTERS = c30f-W7's 3 rows word for word) / NO VERDICT 0; DERIVED 6/6 PASS; out 42c792d94
 - dmgupload-final (* A0 REDS, URGENT; 5821f9cdfc): run1/run2 FAIL (Mesh 149 -> 150 bake off); DIAG Mesh < Group < Group < craft | aeroskin:scuff:MeshPhysicalMaterial 80 -> 81
 - bis-d (* A0 REDS, URGENT; master + surf4-2 1c82e5fffa): POSETOL PASS, DMGUPLOAD shard 0 PASS (extra [], no DIAG); out 2b83c4707
+- f2-w7 (* A0 REDS, URGENT; final-2 7024da2017): DMGUPLOAD shard 1/3 PASS, TAKEOFF PASS (316 s); out 472deb73b
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
