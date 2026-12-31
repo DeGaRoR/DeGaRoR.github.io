@@ -62,3 +62,10 @@ ENGTORQUE PASS   379.2 s
    info: INFO   Twin Otter at 14 m/s: fin strips off each disc's axis 2.76/2.76, 2.90/2.90, 3.38/3.38 m against wake radii 0.94 / 0.94 m; torque roll 3560 N.m (both discs); P-factor yaw at alpha 2.4 deg, 30 m/s: 123.8 N.m
 ENGTORQUE --selftest | exit 0 | 301 s | 
 == ENGCONFIG start 04:23:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGCONFIG
+   ENGCONFIG exit 0 04:26:12; peak RSS of all node processes 1884 MB, of the biggest one 552 MB (565520 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_load_build.js --child); OOM kills during 0
+GATE ENGCONFIG: PASS
+ENGCONFIG PASS   168.9 s
+   timing:   ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (17995 ms)
+   timing:   ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (14416 ms)
+   timing:   ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (14821 ms)
+== HEADING start 04:26:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HEADING

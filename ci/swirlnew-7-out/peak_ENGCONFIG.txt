@@ -1,1 +1,1 @@
-1014140 274168 274168 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_load_build.js --child
+1930196 565520 565520 /opt/node22/bin/node --max-old-space-size=4096 /tmp/claude-0/s/037449165271/scratchpad/sw7/wt/flyDiy/tools/_load_build.js --child
