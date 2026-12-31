@@ -106,3 +106,7 @@ WALKSKIP  PASS   252.2 s
    line 26 exit 0 01:54:52 wall 270 s, peak RSS one process 6066 MB, all processes 6066 MB (ps every 10 s)
 GATE WETFX-PAGE: PASS
 WETFX-PAGE PASS   264.1 s
+== line 27 start 01:54:54: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
+   line 27 exit 0 01:58:55 wall 241 s, peak RSS one process 5654 MB, all processes 5692 MB (ps every 10 s)
+GATE WS087: PASS
+WS087     PASS   232.4 s
