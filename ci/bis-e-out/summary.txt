@@ -60,3 +60,4 @@ GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.htm
   metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
   metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
   cub FLY AGAIN after the crash (damage OFF): the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; removed triangles at the crash 0 meshes, after Fly again []; hidden fresh 167 / after 167; members against their fold []; the wreck layer idle
+DONE bis-e 18:14:17

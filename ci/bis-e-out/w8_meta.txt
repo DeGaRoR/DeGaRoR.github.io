@@ -1,3 +1,4 @@
 job bis-e (from * A0 REDS, urgent; WORKER-8, node only, alone)
 W8 start 2026-12-31T17:45:26Z; TREE e = master 6758e30af59175d5cf6f466f64d63c3ee72989ca + claude/ready/plantcuts-10 d591a1485b441fd0518a1407a6fd6262208ad3ef (git merge --no-ff --no-edit, local only, never pushed); nproc 4; node v22.24.0
 then: rm -rf flyDiy/tools/.joincache; (flyDiy) node tools/build.js; python edits (bise_diag.py, A0's 5 lines, counts shown); NODE_OPTIONS=--max-old-space-size=13000 node tools/_posetol_check.js; then node tools/_dmg_upload_check.js --shard=0/3; nothing committed or pushed but ci/bis-e-out/ on claude/ci-results-bis-e
+W8 end 2026-12-31T18:14:17Z
