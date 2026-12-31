@@ -1,0 +1,13 @@
+climb-1 HEAD 236e5a455fe0cd9ee8b9f088568c289387487c7b node v22.23.5 nproc 4
+CHECK climb.js | exit 0
+BUILD | exit 0
+PROBE | exit 0
+##### a as ref334-4: lift-off 17.8 s; FIRST YIELD none; FIRST BREAK none
+##### b aileron free: lift-off 17.8 s; FIRST YIELD none; FIRST BREAK none
+##### c rudder free: lift-off 17.8 s; FIRST YIELD none; FIRST BREAK none
+##### d throttle 0.3: lift-off 17.8 s; FIRST YIELD beam 484 at 19.6 s (1.8 s after lift-off), 47.3 m/s, nz 1.48; FIRST BREAK none
+##### e pitch held (no pull): lift-off 17.8 s; FIRST YIELD none; FIRST BREAK none
+##### f THE CARD AS IT IS (2488 kg), THE GAME'S AUTOPILOT from HOME: lift-off 304.8 s; FIRST YIELD beam 484 at 303.9 s (ROLL, before lift-off), 36.7 m/s, nz 1.07; FIRST BREAK none; status: [object Object]
+    phases: 0 TAXI, 287 STOP, 287 HOLD, 289 ROLL, 304 LIFTOFF, 308 CLIMB, 320 CROSSWIND, 356 DOWNWIND
+DONE probe
+DONE climb-1

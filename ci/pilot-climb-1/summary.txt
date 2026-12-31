@@ -1,1 +1,8 @@
 pilot-climb-1 HEAD 236e5a455fe0cd9ee8b9f088568c289387487c7b
+run.sh exit 0, wall 359 s
+== the exit lines of out-climb-1/summary.txt:
+CHECK climb.js | exit 0
+BUILD | exit 0
+PROBE | exit 0
+DONE probe
+DONE climb-1
