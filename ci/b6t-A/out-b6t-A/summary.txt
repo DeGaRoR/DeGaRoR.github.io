@@ -53,3 +53,7 @@ TARR      PASS     1.1 s
 GATE TARRPACE: PASS
 TARRPACE  PASS     0.0 s
 == line 13 start 10:54:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=REGGRID
+   line 13 exit 0 10:55:29
+GATE REGGRID: PASS
+REGGRID   PASS    74.4 s
+== line 14 start 10:55:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYSRC
