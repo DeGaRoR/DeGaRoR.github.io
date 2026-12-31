@@ -1,0 +1,3 @@
+  PASS 4 ?posetol=0 / FLYDIY_POSE_TOL = 0: the floor everywhere, no link-only frame, every rig written (a future replay sets FLYDIY_POSE_TOL = 0)
+  PASS 2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit's included)
+  PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1

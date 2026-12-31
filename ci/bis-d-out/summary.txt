@@ -1,1 +1,15 @@
-RUNNING bis-d on WORKER-7 since 17:47:55
+bis HEAD before 6758e30af59175d5cf6f466f64d63c3ee72989ca (master 6758e30af5); X=1c82e5fffa96ee3fd941aa17c45835e0a4eb4e27; node v22.24.0; start 2026-12-31T17:47:57Z
+MERGE --no-ff 1c82e5fffa96ee3fd941aa17c45835e0a4eb4e27 | exit 0
+== git log --oneline 6758e30af5..1c82e5fffa96ee3fd941aa17c45835e0a4eb4e27
+1c82e5fffa SURF-COST 4b (Engines; REDS 29 Dec surf4-1: REGGRID row 3 FAIL x2 'the stage view composes (not a flyDiy premises)'): the GATE's mistake, not the code's - stageView answers { rec, varied, .
+3c6bfab9ef SURF-COST 4 (WIP, Engines; A0 29 Dec: the aerodrome grid + the road cut; GATE REGGRID new): the w8 wheels' surface walked every registry record (regSurf twice, regMargin, inRunBox: ~0.6 ms 
+== git diff --stat 6758e30af5 HEAD -- flyDiy/src
+ flyDiy/src/core/20_world.js    | 110 +++++++++++++++++++++++++++++++----------
+ flyDiy/src/core/27_premises.js |  10 ++--
+ 2 files changed, 91 insertions(+), 29 deletions(-)
+HEAD now 90482218c253c85c004589a2909ac6b28ca93f6e
+BUILD | exit 0 | 4 s (never committed)
+DIAG edits, counts in order (POSETOL; DMGUPLOAD x4; 1 1 1 1 1 expected): 1 1 1 1 1
+   node --check tools/_posetol_check.js (edited): exit 0
+   node --check tools/_dmg_upload_check.js (edited): exit 0
+== POSETOL start 17:48:01: NODE_OPTIONS=--max-old-space-size=13000 node tools/_posetol_check.js

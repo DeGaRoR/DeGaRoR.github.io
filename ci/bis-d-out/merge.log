@@ -1,0 +1,7 @@
+Merge made by the 'ort' strategy.
+ flyDiy/src/core/20_world.js    | 110 +++++++++++++++++++++-------
+ flyDiy/src/core/27_premises.js |  10 ++-
+ flyDiy/tools/_reggrid_check.js | 158 +++++++++++++++++++++++++++++++++++++++++
+ flyDiy/tools/run_gates.js      |   1 +
+ 4 files changed, 250 insertions(+), 29 deletions(-)
+ create mode 100644 flyDiy/tools/_reggrid_check.js
