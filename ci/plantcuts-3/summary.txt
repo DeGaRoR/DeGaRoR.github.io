@@ -47,3 +47,5 @@ M1 COVER | exit 0 | GATE COVER: PASS | peak RSS 1376 MiB summed tree / 1348 MiB 
   M1 COVER row 15d:   ok   15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves  (before {"grass_tuft":3528,"reed_marsh":1281,"raspberry":29,"flower_fireweed":1}, with it {})
   M1 COVER row 15e:   ok   15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before  (fern 24940 -> 6078 (x0.24), its neighbours within 1 m x1.07; fireweed 94 -> 23 (x0.24))
   M1 COVER     PASS    76.3 s
+  M1 as meant (FAIL 15d and GATE COVER: FAIL): no / no
+  M1, WORKER-4's reading (data, not a verdict): as in plantcuts-2's M1, the edit was made (M1/diff.txt) and built, yet 15d stays ok; at this SHA too tools/_cover_check.js:790 sets its own 'world.stripPlantBlocked = (x, z, reach) => Math.abs(z) < 8 + (reach || 0)' before row 15d, so that row does not reach the function changed in src/core/20_world.js.
