@@ -1,0 +1,8 @@
+id: ws889-open (from * A0 REDS, for World-rocks)
+ref: claude/ci/ws889-open = 11beaedbf288316525b2c410111b05d416020fa7
+HEAD: 11beaedbf288316525b2c410111b05d416020fa7
+start UTC: 2026-12-31T00:17:20Z
+nproc: 4
+runner: [CLOUD] WORKER-9, fresh worktree; run under nice -n 10 BESIDE final2-pn-B (node gates, no timing verdicts there; this probe has none)
+commands (from flyDiy/): 1. node tools/build.js  2. node --check tools/ws889_open.js  3. node tools/ws889_open.js --json out-ws889-open.json
+end UTC: 2026-12-31T00:17:28Z

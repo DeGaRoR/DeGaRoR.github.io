@@ -1,0 +1,49 @@
+{
+ "reach": 160,
+ "cell": 16,
+ "n": 4,
+ "sites": {
+  "HOME": {
+   "name": "Jolene AFB 13/31",
+   "cells": 1275,
+   "points": 20400,
+   "classes": {
+    "WILD": 19126,
+    "no biome (built, sea, snow...)": 119,
+    "water": 253,
+    "MOWN (no field tufts, lawn Ultra only)": 544,
+    "paved / killed": 358
+   },
+   "mixes": {
+    "muskeg": 14854,
+    "conifer_young": 3281,
+    "conifer_scrub": 828,
+    "grassland": 151,
+    "conifer": 12
+   },
+   "wildUnderTrees": 5884
+  },
+  "w15": {
+   "name": "Plateau Wild Strip",
+   "cells": 1207,
+   "points": 19312,
+   "classes": {
+    "WILD": 18909,
+    "MOWN (no field tufts, lawn Ultra only)": 102,
+    "paved / killed": 157,
+    "strip surface": 110,
+    "no biome (built, sea, snow...)": 13,
+    "water": 21
+   },
+   "mixes": {
+    "grassland": 11735,
+    "muskeg": 6822,
+    "conifer_scrub": 177,
+    "conifer_young": 82,
+    "conifer_steep": 85,
+    "scree": 8
+   },
+   "wildUnderTrees": 908
+  }
+ }
+}

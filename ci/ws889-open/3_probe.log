@@ -1,0 +1,27 @@
+world + edge field ready in 4897 ms; premises overlay true
+HOME  Jolene AFB 13/31: reach 160 m, 1275 open land cells, 20400 points
+   WILD                                      19126  93.8 %
+   MOWN (no field tufts, lawn Ultra only)      544  2.7 %
+   paved / killed                              358  1.8 %
+   water                                       253  1.2 %
+   no biome (built, sea, snow...)              119  0.6 %
+   of the wild points, under trees (canopy > 0): 5884 (30.8 %)
+     mix muskeg                  14854  72.8 %  (field row h 0.4 m, dens 0.8)
+     mix conifer_young            3281  16.1 %  (field row h 0.2 m, dens 0.35)
+     mix conifer_scrub             828  4.1 %  (field row h 0.35 m, dens 0.9)
+     mix grassland                 151  0.7 %  (field row h 0.3 m, dens 1)
+     mix conifer                    12  0.1 %  (field row h 0.2 m, dens 0.35)
+w15   Plateau Wild Strip: reach 160 m, 1207 open land cells, 19312 points
+   WILD                                      18909  97.9 %
+   paved / killed                              157  0.8 %
+   strip surface                               110  0.6 %
+   MOWN (no field tufts, lawn Ultra only)      102  0.5 %
+   water                                        21  0.1 %
+   no biome (built, sea, snow...)               13  0.1 %
+   of the wild points, under trees (canopy > 0): 908 (4.8 %)
+     mix grassland               11735  60.8 %  (field row h 0.3 m, dens 1)
+     mix muskeg                   6822  35.3 %  (field row h 0.4 m, dens 0.8)
+     mix conifer_scrub             177  0.9 %  (field row h 0.35 m, dens 0.9)
+     mix conifer_steep              85  0.4 %  (field row h 0.2 m, dens 0.35)
+     mix conifer_young              82  0.4 %  (field row h 0.2 m, dens 0.35)
+     mix scree                       8  0.0 %  (field row h 0.15 m, dens 0.2)
