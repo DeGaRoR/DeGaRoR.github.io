@@ -87,3 +87,26 @@ total              6.5 s
 
 BATTERY: FAIL — never deliver red.
    --- end of block
+######## TR = 0638c566c5845d4b862716392ceecba3e4866325 (HEAD 0638c566c5845d4b862716392ceecba3e4866325) - REDS: the Brutus-6 TRIAL fast half on b6-trial-1 05d1a4a4db (A0 31 Dec): ci/b6t/ = run.sh + b6t-W1..
+BUILD exit 0
+== TR run 1: exit 1, wall 6 s, 12:17:21
+   GATE line(s): GATE WORLDRENDER: FAIL;
+   check count: 
+   FAIL rows:
+   --- the === WORLDRENDER === block, word for word:
+=== WORLDRENDER ===
+world build threw:
+TypeError: renderer.getPixelRatio is not a function
+    at bakeImpostorAtlasNow (eval at <anonymous> (/workspace/wt-wr1-TR/flyDiy/tools/test_world_render.js:292:19), <anonymous>:5559:29)
+    at bakeImpostorAtlas (eval at <anonymous> (/workspace/wt-wr1-TR/flyDiy/tools/test_world_render.js:292:19), <anonymous>:5118:21)
+    at eval (eval at <anonymous> (/workspace/wt-wr1-TR/flyDiy/tools/test_world_render.js:292:19), <anonymous>:6993:45)
+    at Array.forEach (<anonymous>)
+GATE WORLDRENDER: FAIL
+(exit code 1)
+
+──────── summary ────────
+WORLDRENDER FAIL     5.6 s
+total              5.6 s
+
+BATTERY: FAIL — never deliver red.
+   --- end of block
