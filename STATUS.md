@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T06:00:10Z (UTC)
+- updated: 2026-12-31T06:03:50Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-cubcheck-2 (Cub and Jodel crosswind)
-- last progress: 2026-12-31T06:00:10Z pilot-cubcheck-2 starts: run.sh as committed
+- running: none: HOLDING
+- last progress: 2026-12-31T06:03:50Z pilot-cubcheck-2 ended; holding
 
 ## Queue (in order)
 RUNNING: pilot-cubcheck-2 (c4eafe8457, node probe, ~15 min) -> then HOLDING. HELD for a decision: ws846u-1n.
