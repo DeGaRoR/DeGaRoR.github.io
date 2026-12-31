@@ -1,1 +1,2 @@
 RUN posetol: node tools/_posetol_check.js | exit 0 | wall 866 s | GATE POSETOL: PASS
+RUN dmgupload: node tools/_dmg_upload_check.js --shard=0/3 | exit 0 | wall 1468 s | GATE DMGUPLOAD: PASS
