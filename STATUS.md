@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-31T15:34:15Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-31T16:54:27Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: idle - queue empty (REDS: nothing more after b6s-7)
-- last progress: 15:34Z b6s-7 PUSHED (42c792d94): REDS C30F W 7 DONE 15:33:34: PASS 7 / FAIL 1 / NO VERDICT 0 - DMGCLUSTERS' 3 FAIL rows are c30f-W7's word for word; DERIVED list:8,10,1,17,23,57 all PASS; 0 OOM kills.
-- queue: (empty)
+- running job: dmgupload-final HERE (urgent, alone)
+- last progress: 16:54Z dmgupload-final started on 5821f9cdfc (no rebuild): DMGUPLOAD shard 0/3 x2, then the DIAG run
+- queue: dmgupload-final (URGENT, release decision; claude/ci/brutus6-final-built 5821f9cdfc, SHA checked; counts 1/1/1/1): RUNNING HERE since 16:52Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
