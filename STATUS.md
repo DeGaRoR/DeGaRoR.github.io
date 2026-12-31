@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T05:18:55Z (UTC)
+- updated: 2026-12-31T05:23:54Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T05:18:55Z pilot-ref334-1 DONE: exit 0; no variant climbed, all (B) rows cut; holding
+- running: pilot-ref334-2 (L-334 referee flight, fixed)
+- last progress: 2026-12-31T05:23:54Z pilot-ref334-2 starts: run.sh as committed
 
 ## Queue (in order)
-HOLDING (since 05:20Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: pilot-ref334-2 (958c1148f2, node probe, ~20-30 min) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
