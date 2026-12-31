@@ -1,0 +1,27 @@
+=== WALKSKIP ===
+GATE WALKSKIP - on by default (?mwfix=0 off): the standing scenery out of the matrix walk, everything else as it was (the page in node)
+  ok   0  the switch: on by default and with ?mwfix=1, off with ?mwfix=0 and with no page
+  ok   1a  the switch is on by default (no ?mwfix in the query)
+  ok   1b  the garage: 2406 objects drawn from, stops 0
+  ok   2  HOME: 174 stops, 6044 objects under them, 3537 visited of 10477, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 10487 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":8,"premises:animals":968,"craft":464}, on {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":464}
+  ok   3c  on again: 174 stops, 6044 objects under them, 3579 visited of 10526, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 172 stops, 5869 objects under them, 4493 visited of 11274, wrong 0, elsewhere 0
+  ok   4b  back at HOME: 174 stops, 6059 objects under them, 4020 visited of 10947, wrong 0, elsewhere 0
+  ok   5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 7 frames
+  ok   5c  after: 173 stops, 4276 objects under them, 5797 visited of 10942, wrong 0, elsewhere 0
+  ok   6  a wing torn off (19 breaks): wrong or stray stops on any frame 0; after 174 stops, 6060 objects under them, 3985 visited of 10913, wrong 0, elsewhere 0
+  ok   7a  rolling in: stray stops 0
+  ok   7b  the garage: 2424 objects drawn from, stops 0
+  ok   7c  out again: 174 stops, 6060 objects under them, 3971 visited of 10899, wrong 0, elsewhere 0
+  ok   8  the page's own check agrees: 174 stops, 6060 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+GATE WALKSKIP: PASS
+
+──────── summary ────────
+WALKSKIP  PASS   252.2 s
+total            252.2 s
+
+BATTERY: PASS

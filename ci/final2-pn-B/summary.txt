@@ -97,3 +97,8 @@ TREEWALK  PASS   295.3 s
    line 24 exit 0 01:45:57 wall 291 s, peak RSS one process 3731 MB, all processes 3731 MB (ps every 10 s)
 GATE WAKELOCK: PASS
 WAKELOCK  PASS   286.0 s
+== line 25 start 01:45:59: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WALKSKIP
+   line 25 exit 0 01:50:19 wall 260 s, peak RSS one process 7896 MB, all processes 7936 MB (ps every 10 s)
+GATE WALKSKIP - on by default (?mwfix=0 off): the standing scenery out of the matrix walk, everything else as it was (the page in node)
+GATE WALKSKIP: PASS
+WALKSKIP  PASS   252.2 s
