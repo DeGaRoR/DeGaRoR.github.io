@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T07:28:00Z (UTC)
+- updated: 2026-12-31T07:48:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: swirlnew-9 (closed): finishing SIMWORKER-EDGES, then stopping
-- last progress: 07:28Z swirlnew-9 closed at REDS' ask: stopping after SIMWORKER-EDGES
+- running job: swirlnew-9 (closed): finishing SIMWORKER-EDGES, then stopping; then plantcuts-4
+- last progress: 07:48Z plantcuts-4 queued (ancestor e7faf15733 yes; M5 and M6 texts found 2 times each)
 - queue: swirlnew-9 (c518c437ba; CLOSED by A0): RUNNING HERE - SIMWORKER-EDGES finishes, then it stops (rest skipped)
+plantcuts-4 (Brutus-6 pieces 1/2; 07d1b78259 on plantcuts-3 8117fb1d9a; e7faf15733 ancestor: yes; M5/M6 counts 2/2): NEXT, by itself after swirlnew-9's stop is pushed
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
