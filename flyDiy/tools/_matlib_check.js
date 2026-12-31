@@ -237,9 +237,9 @@ async function stonesSide(batch, query, perturb) {
   if (!partsSrc || !standSrc) return { err: 'rockPartsOf / standRocks not found in render_world.js' };
   const scene = new THREE.Scene(); lights(THREE, scene);
   const world = { terrainH: (x, z) => 2 + 0.01 * x - 0.02 * z, premises: null };
-  const mk = new Function('THREE', 'world', 'scene', 'treeList', 'treeBuild', 'MATLIB', 'waterDrawY', 'location',
+  const mk = new Function('THREE', 'world', 'scene', 'treeList', 'treeBuild', 'MATLIB', 'waterDrawY', 'location', 'grassField',
     'let rockParts = null;\n' + partsSrc + '\n' + standSrc + '\nreturn { rockPartsOf, standRocks };');
-  const L = mk(THREE, world, scene, ctx.treeList, ctx.treeBuild, ctx.MATLIB, () => null, ctx.location);
+  const L = mk(THREE, world, scene, ctx.treeList, ctx.treeBuild, ctx.MATLIB, () => null, ctx.location, null);   // (grassField null: STONE-GRASS's 'no grass field: as before' - every stone keeps its own reach)
   const wid = 30, len = 1300;
   const field = { at: (x, z) => ({ dEdge: wid / 2 - Math.abs(z) }) };
   const stood = []; if (perturb) perturb(L.rockPartsOf());
