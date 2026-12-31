@@ -1,1 +1,3 @@
 rudassist-1hb start 2026-12-31T07:38:39Z
+node --check tools/_rudderassist_check.js | exit 0
+BUILD | exit 0 | 4 s | tools/flight_core.js (5496.6 KB), index.html (22569.3 KB), dev.html (209.9 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.8
