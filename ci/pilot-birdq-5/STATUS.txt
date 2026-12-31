@@ -1,0 +1,1 @@
+RUNNING 02:27Z 30 Dec: run.sh (the clone is no longer shallow: no fetch)
