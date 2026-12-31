@@ -133,3 +133,5 @@ COVER     FAIL    73.3 s
    M6 undone: cover_ring.js back to HEAD (git diff empty)
 == M7: in src/viewer/cover_ring.js (HEAD's copy), every 'mKeep = kpA > 0 && hv <= kpA;' -> 'mKeep = kp > 0 && hv <= kp;' (working tree only, nothing committed)
    M7 replacements: 1 (1 expected); git diff --stat:  1 file changed, 1 insertion(+), 1 deletion(-)
+   BUILD (M7) | exit 0 | 4 s
+== COVER_M7 start 09:42:32: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVER
