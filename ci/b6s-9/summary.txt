@@ -8,3 +8,7 @@ b6s-W9 HEAD 9185378d8b03dfc39f8d5bcd3c8e3f933868ce1e start 2026-12-31T12:17:25Z
 GATE TOUR: PASS
 TOUR      PASS  4753.5 s
 == line 4 start 13:36:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GDSLICE
+   line 4 exit 0 14:01:00
+GATE GDSLICE: PASS
+GDSLICE   PASS  1459.6 s
+== line 5 start 14:01:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
