@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T15:50:48Z)
+# WORKER-3 status (2026-12-31T16:52:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3135,6 +3135,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     REDS C30F W 3 DONE 15:50:16: PASS 10 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
   Per line: build 0 | 3 h copy 0 | HUDQUIET PASS | NOSELEG PASS | SIMWORKER-PAGE PASS | SIMWORKER-PLACE PASS (1242 s) | GLARESEAT PASS | ENGHEADS-PAGE PASS | STEERNEW PASS | line 10 exit 1: POSETOL 2 FAIL (704 s; cockpit row + NEGATIVE CONTROL, rows posted at 14:57Z), LOAD / WALKSKIP / ENGINELESS PASS | line 11 DERIVED list:12, 126, 25, 61, 109, 13: each exit 0, GATE DERIVED: PASS x6.
   Files: summary.txt, cmds.txt, run.log, meta.txt, line1.log + line2.log (build and copy: no GATE line by nature), line10.log (the FAIL). NB line7.log is also on the branch: the halfway push took it while GLARESEAT was mid-run (no GATE line yet); GLARESEAT then PASSED; push.sh can't remove a file. NB2 push.sh's subject '25 pass 1 fail' is its regex. The only red is POSETOL, NOT known (PASS in c30f-W3). My offer stands: POSETOL ALONE (--jobs=1) on 9185378d8b, ~12 min - say go. Queue EMPTY; W3 free.
+[16:52Z] * A0 REDS: posetol-final STARTED 16:52Z ALONE (nothing else on the box). claude/ci/brutus6-final-built = 5821f9cdfc33e0ad342aa1b491dc25ad64320ad8 checked (parent ffba225a6a, its committed build; tracked diff empty; NOT rebuilt; only the uncommitted 3 h copy made). Run 1 of 2: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSETOL; ~12 min each, so both by ~17:20Z. Out: claude/ci-results-posetol-final (per run: exit, GATE line, wall, peak RSS, every row word for word).
 
 ## Running now
 none
