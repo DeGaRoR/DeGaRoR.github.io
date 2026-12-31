@@ -37,3 +37,149 @@ PAGERIG   PASS     5.2 s
 GATE SETTLE: PASS
 SETTLE    PASS     6.5 s
 == line 11 start 10:37:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE
+   line 11 exit 0 10:40:55
+GATE DMGSETTLE: PASS
+DMGSETTLE PASS   183.0 s
+== line 12 start 10:40:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEBACK
+   line 12 exit 0 10:42:55
+GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+GATE POSEBACK: PASS
+POSEBACK  PASS   119.7 s
+== line 13 start 10:42:55: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HITBOX,DRAGPAUSE,STORESPOT,PLAN,RECDIVERGE,TAILSKIN,SKIS,FLOATKIT,DMGPOD,LODS
+   line 13 exit 0 11:22:56
+GATE RECDIVERGE: PASS
+GATE PLAN: PASS
+GATE SKIS: PASS
+GATE TAILSKIN: PASS
+GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo
+GATE DRAGPAUSE: PASS
+GATE FLOATKIT: PASS
+GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5
+GATE LODS: PASS
+GATE HITBOX: PASS
+GATE STORESPOT: PASS
+GATE DMGPOD: PASS
+RECDIVERGE PASS   502.7 s
+PLAN      PASS   511.0 s
+SKIS      PASS   332.0 s
+TAILSKIN  PASS   381.5 s
+DRAGPAUSE PASS   659.7 s
+FLOATKIT  PASS   258.5 s
+LODS      PASS    80.8 s
+HITBOX    PASS   783.5 s
+STORESPOT PASS   627.4 s
+DMGPOD    PASS    74.6 s
+== line 14 start 11:22:56: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MATLIB,FLIGHTQ,PANELGEAR,SAILPLANE,CITYHOST,HUB,GAMEPREM,SPAWNSEAT,PLANEFICHE,JOIN,SHOULDER,STRUTOPT
+   line 14 exit 1 11:38:31
+GATE SPAWNSEAT: PASS
+GATE HUB: PASS
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+GATE FLIGHTQ: FAIL (1)
+GATE SAILPLANE: PASS
+GATE MATLIB
+GATE MATLIB: PASS
+GATE PANELGEAR: PASS
+GATE JOIN: PASS
+GATE SHOULDER: PASS
+GATE STRUTOPT: PASS
+GATE CITYHOST: PASS
+GATE PLANEFICHE: PASS
+GATE GAMEPREM: PASS
+SPAWNSEAT PASS    29.6 s
+HUB       PASS    71.3 s
+FLIGHTQ   FAIL   121.7 s
+SAILPLANE PASS    85.6 s
+MATLIB    PASS   119.1 s
+PANELGEAR PASS   106.4 s
+JOIN      PASS   706.5 s
+SHOULDER  PASS    14.0 s
+STRUTOPT  PASS    15.4 s
+CITYHOST  PASS    45.6 s
+PLANEFICHE PASS    28.0 s
+GAMEPREM  PASS    33.7 s
+== line 15 start 11:38:31: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIVERY10,SKIN,CARDFUTURE,PICADDR,TECH,SEATS,STARTER,WIRES,STOREDRAW,RAIN,SCENES,BC7
+   line 15 exit 0 11:38:47
+GATE RAIN: PASS
+GATE SKIN: PASS
+GATE SEATS: PASS
+GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen
+GATE PICADDR: PASS
+GATE LIVERY10: PASS
+GATE STARTER: PASS
+GATE CARDFUTURE - format 10 reading a format 11 file and 8 unknown parts
+GATE CARDFUTURE: PASS
+GATE WIRES: PASS
+GATE BC7: PASS
+GATE STOREDRAW: PASS
+GATE TECH: PASS
+GATE SCENES: PASS
+RAIN      PASS     0.4 s
+SKIN      PASS     6.1 s
+SEATS     PASS     1.7 s
+PICADDR   PASS     3.1 s
+LIVERY10  PASS    10.0 s
+STARTER   PASS     1.7 s
+CARDFUTURE PASS     3.6 s
+WIRES     PASS     1.5 s
+BC7       PASS     0.2 s
+STOREDRAW PASS     0.6 s
+TECH      PASS     2.9 s
+SCENES    PASS     0.4 s
+== line 16 start 11:38:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,CUTFOLD,BAY
+   line 16 exit 0 11:38:47
+GATE SCENERYLIGHTS: PASS
+GATE CUTFOLD
+GATE CUTFOLD: PASS
+GATE BAY: PASS
+SCENERYLIGHTS PASS     0.1 s
+CUTFOLD   PASS     0.1 s
+BAY       PASS     0.1 s
+== per gate (b6t-W5, 11:38:47)
+AUDIO PASS       1 PASS;
+WATERDAMP PASS       1 PASS;
+HYDRODYN PASS       1 PASS;
+CREWSEATS PASS       1 PASS;
+SNOWMUDFX PASS       1 PASS;
+WORLD PASS       1 PASS;
+PAGERIG PASS       1 PASS;
+SETTLE PASS       1 PASS;
+DMGSETTLE PASS       1 PASS;
+POSEBACK PASS       1 PASS;      1 the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline;
+HITBOX PASS       1 PASS;
+DRAGPAUSE PASS       1 PASS;      1 no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo;
+STORESPOT PASS       1 PASS;
+PLAN PASS       1 PASS;
+RECDIVERGE PASS       1 PASS;
+TAILSKIN PASS       1 PASS;
+SKIS PASS       1 PASS;
+FLOATKIT PASS       1 PASS;
+DMGPOD PASS       1 PASS;
+LODS PASS       1 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5;      1 PASS;
+MATLIB PASS       1 PASS;
+FLIGHTQ FAIL       1 FAIL (1);
+PANELGEAR PASS       1 PASS;
+SAILPLANE PASS       1 PASS;
+CITYHOST PASS       1 PASS;
+HUB PASS       1 PASS;
+GAMEPREM PASS       1 PASS;
+SPAWNSEAT PASS       1 PASS;
+PLANEFICHE PASS       1 PASS;
+JOIN PASS       1 PASS;
+SHOULDER PASS       1 PASS;
+STRUTOPT PASS       1 PASS;
+LIVERY10 PASS       1 PASS;
+SKIN PASS       1 PASS;
+CARDFUTURE PASS       1 PASS;
+PICADDR PASS       1 PASS;      1 the lists' pictures, indexes and plane lists at an address no older cache has seen;
+TECH PASS       1 PASS;
+SEATS PASS       1 PASS;
+STARTER PASS       1 PASS;
+WIRES PASS       1 PASS;
+STOREDRAW PASS       1 PASS;
+RAIN PASS       1 PASS;
+SCENES PASS       1 PASS;
+BC7 PASS       1 PASS;
+SCENERYLIGHTS PASS       1 PASS;
+CUTFOLD PASS       1 PASS;
+BAY PASS       1 PASS;
+REDS C30F W 5 DONE 11:38:48: PASS 46 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
