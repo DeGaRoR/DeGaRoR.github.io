@@ -397,7 +397,7 @@ function infoCases(K) {
   line('DC-3', 'twin same hand', K.dc3, '0 (no wash on the fin), new = live');
   line('Twin Otter', 'handed +1/-1', K.handed, '0 by symmetry');
   line('Twin Otter', 'one out (2 idle)', K.oneOut, 'fin ~0, yaw = thrust x arm');
-  line('three', 'nose + wing pair', K.tri, 'as the single: falls switched');
+  line('three', 'nose + wing pair', K.tri, 'as the single within 5 %');
   const d = K.otter[1].nw;
   console.log(`INFO   Twin Otter at 14 m/s: fin strips off each disc's axis ${d.finD.map(r => r.map(x => f(x, 2)).join('/')).join(', ')} m against wake radii ${d.RwAll.map(x => f(x, 2)).join(' / ')} m; torque roll ${f(d.tq, 0)} N.m (both discs); P-factor yaw at alpha ${f(K.otterPf.alpha, 1)} deg, 30 m/s: ${f(K.otterPf.pf, 1)} N.m`);
 }

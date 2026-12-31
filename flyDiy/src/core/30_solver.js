@@ -4172,6 +4172,10 @@ function makeSim(def, world) {
         CAP_B[g] = Math.abs(SW_QS[G.disc] || 0) * phi; CAP_R[g] = 0;
         if (g === 0) out.finCapPhi = phi;
       }
+      // (-7, Pilot spittrace-1: the readouts are THIS pass's - a pass where no swirl reaches a fin strip reads K 1, no take,
+      //  no raw, the bound as it stands; before, K / B / Raw / Take kept the last swirled pass's values, so a stopped engine
+      //  read a steady cap)
+      out.finCapK = 1; out.finCapB = FIN_G.length ? CAP_B[0] : 0; out.finCapTake = 0; out.finCapRaw = 0;
     }
     for (const st of def.strips) {
       stripIdx++;
