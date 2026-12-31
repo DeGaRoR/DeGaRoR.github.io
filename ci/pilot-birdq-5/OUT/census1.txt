@@ -3,3 +3,4 @@ no     build_v7_ultralight_2026-09-05_floats.json | rejected-takeoff | quality n
 no     camel_2026-10.json | completed | quality pass air 280.5 s | pitch 1.6 pass, bank 3.1 pass, speed 1.3 pass, att 25 / 17 / -1 pass, vs 0.21 pass | roll: rudder max 0.35, heading max 1.9 deg | - | wall 73 s
 no     cub_chord160.json | completed | quality pass air 323.9 s | pitch 1.5 pass, bank 4.8 pass, speed 1.19 pass, att 24 / 7 / -11 pass, vs 0.22 pass | roll: rudder max 0.41, heading max 1.5 deg | - | wall 34 s
 no     electric_trainer.json | completed | quality pass air 300.0 s | pitch 1.7 pass, bank 5.5 pass, speed 1.3 pass, att 24 / 12 / -3 pass, vs 0.27 pass | roll: rudder max 0.21, heading max 3.0 deg | - | wall 74 s
+no     jodel_geo.json | completed | quality pass air 325.4 s | pitch 1.6 pass, bank 3.4 pass, speed 1.24 pass, att 24 / 12 / -6 pass, vs 0.19 pass | roll: rudder max 0.17, heading max 1.1 deg | - | wall 69 s
