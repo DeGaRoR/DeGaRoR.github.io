@@ -1,0 +1,5 @@
+BOOT PASS (direct)
+COVER PASS (direct)
+GREENGRASS PASS (direct)
+=== CMD exit=0 2026-12-31T18:27:38Z
+=== CMD exit=0 2026-12-31T18:31:09Z
