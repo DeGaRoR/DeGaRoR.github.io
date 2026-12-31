@@ -13,3 +13,25 @@ GATE QSPARITY - the drafting table and quickshot measure the same PC-6
 GATE QSPARITY: PASS
 QSPARITY  PASS    40.4 s
 == line 5 start 10:22:08: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONFEAS,STOL,BOATLAB,POD,PHONEFX,LABEND,NACELLE,PANELRULES,BIPLANE
+   line 5 exit 1 10:47:48
+GATE STOL: PASS
+GATE NACELLE: PASS
+GATE BIPLANE: PASS
+GATE PHONEFX: PASS
+GATE LABEND: the Lab test field, the take-off way from the stand
+GATE LABEND: PASS
+GATE BOATLAB: PASS
+GATE POD: PASS
+  FAIL 3d ...and stops on the stand  (920 m)
+GATE MISSIONFEAS: FAIL (2)
+GATE PANELRULES: PASS
+STOL      PASS   560.8 s
+NACELLE   PASS   176.2 s
+BIPLANE   PASS   114.0 s
+PHONEFX   PASS   199.9 s
+LABEND    PASS   215.9 s
+BOATLAB   PASS   648.0 s
+POD       PASS   249.5 s
+MISSIONFEAS FAIL   524.1 s
+PANELRULES PASS   239.9 s
+== line 6 start 10:47:48: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INPUT,ANGLEDLEG,KITHOST,FITMANUAL,WETFX,HEADING,LAKEBED,WORLDRENDER,ENGHEADS,WEATHERPLAN,PLANELISTS,SKINMAT
