@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-31T18:10:43Z
+2026-12-31T18:10:57Z
 RUNNING: idle
-QUEUE PLACES: 1 bis-c RUNNING since 17:44Z (A0 REDS, URGENT: master + pilot-rwysrc-7 ab62348a7f; POSETOL, DMGUPLOAD shard 0) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 IDLE (A0 REDS) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-ceilgrid-11 STOPPED 07:00Z for tv2pre-n (A0 priority): built 0, straight run cut: NO VERDICT; requeued (430aed0d1d)
 tv2pre-n DONE 07:48Z (A0 REDS, test version 2): COMMITHYGIENE+build 0; 18 gates 15 PASS, 3 FAIL (MATONCE 3, SEATCULL 1 - impostor cone sheet EMPTY, FRAMECOST 4 - texSubImage2D bytes/grow rose); EXTRA 0 (91e38487f2)
 tv2ws834 DONE 07:50Z (A0 REDS): DONE ALL PASS (COMMITHYGIENE, build, NEWPLANE STORY STORAGE BOOT, extra) (b7e19b4a46)
 surfge-c1 DONE 07:57Z (A0 REDS): COMMITHYGIENE+build 0; GE FAIL (410 s); extra 0 (4dd39887ea)
@@ -56,3 +55,4 @@ b6t-4 DONE 11:43Z (A0 REDS, Brutus-6 TRIAL, fast half W4): build 0, PASS 41 / FA
 garage-gfree-1 DROPPED 12:41Z (A0 REDS: out of the release), never started
 b6s-4 DONE 15:00Z (A0 REDS, Brutus-6 TRIAL SLOW HALF b6s-1 9185378d8b): build 0, PASS 7 / ALTIPORT FAIL (4, identical to c30f-W4) / NV 0; DERIVED 4/4 PASS (a26e3a545b)
 dmgupload-live DONE 17:43Z (A0 REDS, URGENT, live master 6758e30af5, build 2d2107ee4ebb, not rebuilt): shard 0/3 run1 PASS 1005 s, run2 PASS 890 s; diag (not counted) PASS 950 s, 0 DIAG lines (8464460a34)
+bis-c DONE 18:10Z (A0 REDS, URGENT, master 6758e30af5 + pilot-rwysrc-7 ab62348a7f, local merge 005cb7eb08): POSETOL FAIL (2: 1 cockpit f145 mesh 57; NEGATIVE CONTROL 0 over); DMGUPLOAD shard 0 FAIL (the wreck rides: Mesh 149 -> 150, aeroskin:scuff verts 7920, bake off) (532a67a48b)
