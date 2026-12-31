@@ -16,3 +16,7 @@ IDLELAYOUT PASS    87.6 s
 GATE DMGHULL: PASS
 DMGHULL   PASS   177.5 s
 == line 6 start 11:20:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
+   line 6 exit 0 11:22:12
+GATE DMGWRECK: PASS
+DMGWRECK  PASS   112.0 s
+== line 7 start 11:22:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
