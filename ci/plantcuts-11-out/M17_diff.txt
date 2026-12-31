@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index b38d2ef2c3..c6bfed02eb 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -634,7 +634,7 @@ var COVER_RING = (() => {
+     const inK = c => c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernIn') : /^flower_/.test(c.name) ? dialK('flowerIn') : 1;   // FERN-IN / FLOWER-IN: the share kept inside a bed
+     const evenK = (c, row, place) => (row.patch !== undefined ? row.patch : (place.patch || 0)) ? 1 : inK(c);   // (a fern or flower planted WITHOUT beds: the share goes on its count, evenly - as bedsK did before)
+     const capOf = T => (T && T.hCap !== undefined ? T.hCap : S.hCap);   // PLANTCUTS-9: a grass type's length cap - its own (the lakeshore 1.4), else the common hCap
+-    const fernOut = (c, x, z) => { const k = inK(c); return k < 1 && hsh(Math.round(x * 23.3) + 71, Math.round(z * 21.7) - 59) >= k; };   // a fern or a flower dropped inside its bed (its own position's hash)
++    const fernOut = (c, x, z) => { const k = inK(c); return k < 1 && hsh(Math.round(x * 23.3) + 71 + Math.round(k * 1000), Math.round(z * 21.7) - 59) >= k; };   // a fern or a flower dropped inside its bed (its own position's hash)
+     const bedsK = c => c.kind !== 'cover' ? 1 : c.name === 'reed_marsh' ? dialK('fernBeds') : /^flower_/.test(c.name) ? dialK('flowerBeds') : 1;   // WS-908: the beds kept
+     const coverK = c => c.kind !== 'cover' ? 1 : shapedOf(c) ? (c.place.shape === 'float' ? 1 : dialK('bushes')) : /^flower_/.test(c.name) ? dialK('flowers') : /^grass/.test(c.name) ? dialK('grass') : dialK('bushes');
+     // THE ROCK SKIN (MOUNTAIN-VEG 17 Nov; the user: "keep your models, which are good and different ... and texture them using the
