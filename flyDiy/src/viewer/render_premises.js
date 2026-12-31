@@ -56,7 +56,12 @@ const propReg = () => (typeof PROP_REG !== 'undefined' ? PROP_REG : (typeof wind
 // into ONE mesh (the same vertices, offset by each block's place); the super-cell shows it, and hides its blocks, only
 // while EVERY block in it is past its own coarsest level's distance - three's LOD rule (distance >= the level's), so the
 // picture is the very one the blocks draw there. farWant switches on 3 % past it (no flicker on the line) and off at it.
-const FAR_SC = 2048, FAR_HYST = 0.03;
+// WS-921 (A0 31 Dec; Perf: the patch 133 of the premises' ~306 draws a picture at HOME, the far cells holding 1-4 blocks of a kind
+// along the sparse road corridors): the super-cell 4 km by default (8 x 8 blocks), ?farsc=2048|4096|8192 for the A / B / C in one
+// build - a chosen size, the picture the blocks' own at every one (the joins are FAR-EACH's below)
+const FAR_SC = (() => { const q = typeof location !== 'undefined' && /[?&]farsc=(2048|4096|8192)(&|$)/.exec(location.search || ''); return q ? +q[1] : 4096; })(), FAR_HYST = 0.03;
+// a block's super-cell: (i, j) its block, bs the block's size -> [ci, cj] the cell of its centre
+function farCellIJ(i, j, bs) { return [Math.floor((i * bs + bs / 2) / FAR_SC), Math.floor((j * bs + bs / 2) / FAR_SC)]; }
 // members: [{ pos, nrm, uv, pav (or null), idx, lp: [x, y, z] (the block's place) }], origin [x, y, z] -> the merged arrays
 function farMergeArrays(members, origin) {
   let nV = 0, nI = 0; const anyPav = members.some(m => m.pav);
@@ -91,6 +96,16 @@ function farIndexInto(out, mem, on) {
   let n = 0;
   for (let j = 0; j < mem.length; j++) if (on[j]) { const ix = mem[j].idx, b = mem[j].vb; for (let k = 0; k < ix.length; k++) out[n + k] = ix[k] + b; n += ix.length; }
   return n;
+}
+// WS-921 FAR-SPREAD: the same index written a few members at a time (st: { j, n } where it stands; stop() true when the
+// picture's share is spent - asked after each member, so one member at least each call) -> true once every member is in
+function farIndexStep(out, mem, on, st, stop) {
+  while (st.j < mem.length) {
+    if (on[st.j]) { const ix = mem[st.j].idx, b = mem[st.j].vb, n = st.n; for (let k = 0; k < ix.length; k++) out[n + k] = ix[k] + b; st.n += ix.length; }
+    st.j++;
+    if (st.j < mem.length && stop()) return false;
+  }
+  return true;
 }
 // a sphere holding every joined member's own sphere (sph[j]: [cx, cy, cz, r] in the merge's frame) -> [cx, cy, cz, r]
 function farSphere(sph, on) {
@@ -898,7 +913,7 @@ function make(THREE, scene, world, rec0, opts) {
   // the hangar, east, the stand), the same picture (the depth test settles who shows, not the order). ?patchfirst=0: -0.3, as before
   const PATCH_ORDER = typeof location !== 'undefined' && /[?&]patchfirst=0(&|$)/.test(location.search || '') ? -0.3 : -0.42;
   const FAR = { on: !(typeof location !== 'undefined' && /[?&]patchfar=0(&|$)/.test(location.search || '')), src: new Map(), cells: new Map(), group: null, n: 0,
-                each: !(typeof location !== 'undefined' && /[?&]fareach=0(&|$)/.test(location.search || '')) };   // FAR-EACH (28 Dec); ?fareach=0 the old all-or-nothing
+                each: !(typeof location !== 'undefined' && /[?&]fareach=0(&|$)/.test(location.search || '')), job: [], ready: [], pend: false };   // FAR-EACH (28 Dec), FAR-SPREAD (WS-921: the cells being written, the ones to swap); ?fareach=0 the old all-or-nothing
   const PL = { res: [2, 4, 8, 16], block: 8, focal: 1160, minQuads: 25, skirt: [0.5, 1, 2, 3],
                tolPx: (typeof window !== 'undefined' && window.GFX && typeof window.GFX.budget === 'function' && window.GFX.budget().patchTolPx > 1) ? window.GFX.budget().patchTolPx : 1 };
   // ?patchtol=N (G1527, a rig's A/B): the patch's level error forced, whatever the budget - the still's before / after in one build
@@ -1443,9 +1458,10 @@ function make(THREE, scene, world, rec0, opts) {
   // (G3088) THE FAR MERGES (farMergeArrays / farWant above): a super-cell's key from a block's (its kind and the cell of
   // its centre); farRebuild makes the touched super-cells' merges again (all of them after a whole patch), farTick shows a
   // merge and hides its blocks while every one of them is past its coarsest level's distance (render_premises tick)
-  function farCellOf(bk) { const m = /^(.*)\|(-?\d+),(-?\d+)$/.exec(bk || ''); if (!m) return null; const bs = PL.block * PCH; return m[1] + '|' + Math.floor((+m[2] * bs + bs / 2) / FAR_SC) + ',' + Math.floor((+m[3] * bs + bs / 2) / FAR_SC); }
+  function farCellOf(bk) { const m = /^(.*)\|(-?\d+),(-?\d+)$/.exec(bk || ''); if (!m) return null; const bs = PL.block * PCH; const c = farCellIJ(+m[2], +m[3], bs); return m[1] + '|' + c[0] + ',' + c[1]; }
   function farRebuild(bks) {
     if (!FAR.on || !patch) return;
+    FAR.job.length = 0; FAR.ready.length = 0; FAR.pend = false;   // (WS-921: joins half-written go; the next sweep asks again)
     if (!FAR.group || FAR.group.parent !== patch) { FAR.group = new THREE.Group(); FAR.group.name = 'premises:patchfar'; patch.add(FAR.group); FAR.cells.clear(); bks = null; }
     const keys = new Set();
     for (const bk of (bks || FAR.src.keys())) { const c = farCellOf(bk); if (c) keys.add(c); }
@@ -1469,7 +1485,8 @@ function make(THREE, scene, world, rec0, opts) {
         if (typeof GPU_ONLY_GEO === 'function') GPU_ONLY_GEO(g, true);
         const ix = new THREE.BufferAttribute(A.idx, 1); ix.setUsage(THREE.DynamicDrawUsage); g.setIndex(ix); g.setDrawRange(0, 0);
         let vb = 0; const part = mem.map(x => { const q = x[1], r = { idx: q.idx, vb }; vb += q.pos.length / 3; return r; });
-        each = { ix, part, sph: mem.map(x => farMemberSphere(x[1], origin)), on: mem.map(() => false), n: 0 };
+        each = { ix, part, sph: mem.map(x => farMemberSphere(x[1], origin)), on: mem.map(() => false), n: 0,
+                 alt: new A.idx.constructor(A.idx.length), next: null, cnt: 0, st: null };   // (WS-921 FAR-SPREAD: the next index written into alt)
       } else {
       g.setIndex(new THREE.BufferAttribute(A.idx, 1)); g.computeBoundingSphere();
       if (typeof GPU_ONLY_GEO === 'function') GPU_ONLY_GEO(g, true);
@@ -1483,32 +1500,51 @@ function make(THREE, scene, world, rec0, opts) {
     }
     FAR.n = FAR.cells.size;
   }
-  function farTick(eye) {
-    if (!FAR.on || !FAR.cells.size || !eye) return;
-    let shown = 0, hid = 0;
-    for (const [, c] of FAR.cells) {
-      if (c.each) {   // FAR-EACH: each block joins (or leaves) on its own; two joined or more, the merge draws them and they hide
-        const E = c.each; let ch = false, cnt = 0;
-        for (let j = 0; j < c.need.length; j++) { const w = farEachWant(eye, c.need[j], E.on[j]); if (w !== E.on[j]) { E.on[j] = w; ch = true; } if (w) cnt++; }
-        if (ch) {
-          const use = cnt >= 2;
-          for (let j = 0; j < c.lods.length; j++) c.lods[j].visible = !(use && E.on[j]);
-          if (use) {
-            E.n = farIndexInto(E.ix.array, E.part, E.on);
-            if (E.ix.clearUpdateRanges) { E.ix.clearUpdateRanges(); E.ix.addUpdateRange(0, E.n); }
-            E.ix.needsUpdate = true; c.mesh.geometry.setDrawRange(0, E.n);
-            const s = farSphere(E.sph, E.on), bs = c.mesh.geometry.boundingSphere; bs.center.set(s[0], s[1], s[2]); bs.radius = s[3];
-          }
-          c.shown = use; c.mesh.visible = use;
-        }
-        if (c.shown) { shown++; hid += cnt; }
-        continue;
-      }
-      const w = farWant(eye, c.need, c.shown);
-      if (w !== c.shown) { c.shown = w; c.mesh.visible = w; for (const l of c.lods) l.visible = !w; }
-      if (c.shown) { shown++; hid += c.lods.length; }
+  // WS-921 FAR-SPREAD (A0: no picture over 60 ms from the rewrite; a join over 0.3 ms spread over two pictures): a cell's
+  // joins change on the sweep (every 10th picture, as before); its next index is written into the spare array, member by
+  // member, in FAR_RW_MS of a picture at most, the rest in the next ones; the picture after it is complete, the arrays swap
+  // and the blocks hide / show with it - the merge never draws a half-written index, and a block hides only while the merge
+  // draws it. A join that fits stays one sweep + one picture later
+  const FAR_RW_MS = 0.3;
+  function farSwap(c) {
+    const E = c.each, use = E.cnt >= 2;
+    for (let j = 0; j < c.lods.length; j++) { E.on[j] = E.next[j]; c.lods[j].visible = !(use && E.on[j]); }
+    if (use) {
+      const a = E.ix.array; E.ix.array = E.alt; E.alt = a; E.n = E.st.n;
+      if (E.ix.clearUpdateRanges) { E.ix.clearUpdateRanges(); E.ix.addUpdateRange(0, E.n); }
+      E.ix.needsUpdate = true; c.mesh.geometry.setDrawRange(0, E.n);
+      const s = farSphere(E.sph, E.on), bs = c.mesh.geometry.boundingSphere; bs.center.set(s[0], s[1], s[2]); bs.radius = s[3];
     }
-    stats.patchFar = { cells: FAR.cells.size, shown, blocksHidden: hid };
+    c.shown = use; c.mesh.visible = use; E.st = null;
+  }
+  function farTick(eye, sweep) {
+    if (!FAR.on || !FAR.cells.size || !eye) return;
+    const t0 = performance.now(), stop = () => performance.now() - t0 > FAR_RW_MS;
+    for (const c of FAR.ready) farSwap(c);
+    FAR.ready.length = 0;
+    if (sweep && !FAR.job.length) {
+      for (const [, c] of FAR.cells) {
+        if (c.each) {   // FAR-EACH: each block joins (or leaves) on its own; two joined or more, the merge draws them and they hide
+          const E = c.each; let ch = false, cnt = 0; const nx = E.on.slice();
+          for (let j = 0; j < c.need.length; j++) { const w = farEachWant(eye, c.need[j], E.on[j]); if (w !== E.on[j]) { nx[j] = w; ch = true; } if (w) cnt++; }
+          if (ch) { E.next = nx; E.cnt = cnt; E.st = { j: 0, n: 0 }; if (cnt >= 2) FAR.job.push(c); else FAR.ready.push(c); }
+          continue;
+        }
+        const w = farWant(eye, c.need, c.shown);
+        if (w !== c.shown) { c.shown = w; c.mesh.visible = w; for (const l of c.lods) l.visible = !w; }
+      }
+    }
+    while (FAR.job.length) {
+      const c = FAR.job[0], E = c.each;
+      if (!farIndexStep(E.alt, E.part, E.next, E.st, stop)) break;
+      FAR.job.shift(); FAR.ready.push(c);
+      if (stop()) break;
+    }
+    FAR.pend = FAR.job.length > 0 || FAR.ready.length > 0;
+    const ms = performance.now() - t0;
+    let shown = 0, hid = 0; for (const [, c] of FAR.cells) if (c.shown) { shown++; if (!c.each) hid += c.lods.length; else for (const v of c.each.on) if (v) hid++; }
+    const P = stats.patchFar || {};
+    stats.patchFar = { cells: FAR.cells.size, sc: FAR_SC, shown, blocksHidden: hid, waiting: FAR.job.length, msMax: Math.max(P.msMax || 0, ms), spread: (P.spread || 0) + (FAR.job.length ? 1 : 0) };
   }
   // THE ROADS (game): a draped ribbon per road in its class's tone (the bench wears them into its own
   // ground canvas; the game's terrain has no such canvas) - 3 m along, the width plus a soft verge
@@ -4060,7 +4096,7 @@ function make(THREE, scene, world, rec0, opts) {
     if (++freezeTick % 60 === 0) freezeStatic(true);
     if (typeof WALK_SKIP !== 'undefined' && WALK_SKIP.on) WALK_SKIP.tick(THREE, G, FROZEN_GROUPS, root);   // (walk-skip, on by default, ?mwfix=0 off: what stands frozen leaves three's matrix walk)
     if (NEAR.on && freezeTick % 5 === 2 && o.eye) nearTick(o.eye());   // PERF-MEM
-    if (freezeTick % 10 === 5 && FAR.cells.size && o.eye) farTick(o.eye());   /* (G3088) */
+    if (FAR.cells.size && o.eye && (freezeTick % 10 === 5 || FAR.pend)) farTick(o.eye(), freezeTick % 10 === 5);   /* (G3088; WS-921: a spread join's next pictures) */
     t1 = tmNow(); TM.ms[TMI.freeze] += t1 - t; t = t1;
     if ((SMALLF.on || SMALLF.hidden) && freezeTick % 7 === 3 && o.eye && o.focalPx) { const e = o.eye(); if (e) smallFarTick(e, o.focalPx()); }   // SMALL-FAR
     if (PWR && PWR.cull && freezeTick % 20 === 0 && o.eye) { const e = o.eye(); if (e) stats.cables = PWR.cull(e); }
@@ -6027,7 +6063,7 @@ function make(THREE, scene, world, rec0, opts) {
     rebuild, rebuildSteps, preview, previewEnd, editEnd, step, dispose, ghost, ghostModel, hit, handles, pickHandle, scaleHandles, heightAt, tick, trams: () => Array.from(TRAMS.keys()),
     objectEdit, hitAll, grabAt,
     trafficReach: m => { if (m !== undefined) TRAFFIC_REACH.m = Math.max(0, +m || 0); return TRAFFIC_REACH.m; },   // (G3087)
-    patchFar: on => { if (on === false) { for (const [, c] of FAR.cells) { c.shown = false; c.mesh.visible = false; for (const l of c.lods) l.visible = true; if (c.each) c.each.on.fill(false); } FAR.on = false; } else if (on === true) FAR.on = true; return { on: FAR.on, cells: FAR.cells.size, src: FAR.src.size }; },   // (G3088: the census's A/B; true again - the next tick merges)
+    patchFar: on => { if (on === false) { for (const [, c] of FAR.cells) { c.shown = false; c.mesh.visible = false; for (const l of c.lods) l.visible = true; if (c.each) { c.each.on.fill(false); c.each.st = null; } } FAR.job.length = 0; FAR.ready.length = 0; FAR.pend = false; FAR.on = false; } else if (on === true) FAR.on = true; return { on: FAR.on, cells: FAR.cells.size, src: FAR.src.size }; },   // (G3088: the census's A/B; true again - the next tick merges)
     snapHint, relineEntry,
     animals: () => (ANIM ? ANIM.list() : []),
     animalRun: () => ANIM,

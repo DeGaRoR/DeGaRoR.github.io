@@ -17,6 +17,9 @@
 //   4  FAR-EACH (28 Dec): each block joins its super-cell's merge on its own - the merge draws exactly the joined blocks'
 //      triangles (its index rewritten from theirs, nothing else), only blocks three's LOD would draw at their coarsest level,
 //      its sphere holds every joined vertex; the tick hides a block only while the merge draws it; ?fareach=0 the old rule
+//   5  FAR-SPREAD + THE CELL SIZE (WS-921, A0 31 Dec): the next index written a few members at a time is the same index, at
+//      least one member a call; the arrays swap (and the blocks hide) only once it is whole; the super-cell 4 km by default,
+//      ?farsc=2048|4096|8192 read; over a sparse road corridor the far draws fall with the size, the triangles the same
 // Exits non-zero on any red; prints GATE PATCHFAR: PASS / FAIL.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -29,7 +32,8 @@ const a = SRC.indexOf('// ---- PATCH FAR (G3088) BEGIN'), b = SRC.indexOf('// --
 if (!check(a >= 0 && b > a, '0 the page has the PATCH FAR helpers between their markers')) { for (const f of fail) console.log('  ! ' + f); console.log('GATE PATCHFAR: FAIL'); process.exit(1); }
 const ctx = { Math, Float32Array, Uint16Array, Uint32Array, isFinite };
 vm.createContext(ctx);
-vm.runInContext(SRC.slice(a, b) + '\n;this.H = { farMergeArrays, farWant, FAR_SC, FAR_HYST, farEachWant, farIndexInto, farSphere, farMemberSphere };', ctx);
+const LIFT = '\n;this.H = { farMergeArrays, farWant, FAR_SC, FAR_HYST, farEachWant, farIndexInto, farSphere, farMemberSphere, farIndexStep, farCellIJ };';
+vm.runInContext(SRC.slice(a, b) + LIFT, ctx);
 const H = ctx.H;
 
 // 1 THE MERGE: blocks as the patch makes their coarsest level - a grid of chunks at 16 m with skirts, its own place
@@ -89,14 +93,14 @@ function block(nCh, lp, withPav) {
   check(!H.farWant(at(1010), [q], false) && H.farWant(at(1031), [q], false), '2 off -> on 3 % past the coarsest level\'s distance (no flicker on the line)');
   check(H.farWant(at(1000), [q], true) && !H.farWant(at(999.9), [q], true), '2 on -> off at it (never a block drawn coarser than three would)');
   check(!H.farWant(null, [q], false) && !H.farWant(at(5000), [], false), '2 no eye, no block: nothing merged');
-  check(H.FAR_SC === 2048 && H.FAR_HYST === 0.03, '2 the super-cell 2 km (4 x 4 blocks), the switch-on margin 3 %');
+  check(H.FAR_SC === 4096 && H.FAR_HYST === 0.03, '2 the super-cell 4 km by default (8 x 8 blocks; WS-921, A0\'s chosen size, was 2 km), the switch-on margin 3 %');
 }
 
 // 3 THE PAGE
 {
   check(/if \(FAR\.on && L === PL\.res\.length - 1\) FAR\.src\.set\(bk, \{/.test(SRC) && /pos: pos\.subarray\(0, v \* 3\)/.test(SRC), '3 each block\'s coarsest level kept as it is built (before its upload releases the arrays)');
   check(/farRebuild\(part \? part\.blocks : null\);/.test(SRC) && /FAR\.src\.delete\(bk\); const old = patch\.children\.find/.test(SRC) && /if \(!part\) \{ FAR\.src\.clear\(\); FAR\.cells\.clear\(\); FAR\.group = null; \}/.test(SRC), '3 a super-cell merged again with its blocks: a part rebuild\'s, a removed block\'s; a whole patch starts over');
-  check(/freezeTick % 10 === 5 && FAR\.cells\.size && o\.eye\) farTick\(o\.eye\(\)\)/.test(SRC) && /c\.mesh\.visible = w; for \(const l of c\.lods\) l\.visible = !w;/.test(SRC), '3 the tick switches each super-cell (its merge or its blocks, never both)');
+  check(/FAR\.cells\.size && o\.eye && \(freezeTick % 10 === 5 \|\| FAR\.pend\)\) farTick\(o\.eye\(\), freezeTick % 10 === 5\);/.test(SRC) && /c\.mesh\.visible = w; for \(const l of c\.lods\) l\.visible = !w;/.test(SRC), '3 the tick switches each super-cell (its merge or its blocks, never both)');
   { // PATCH-FIRST (20 Dec): the patch is drawn before the fine tiles it covers (the same ground was shaded twice), after the terrain's contact tier and the occluders
     const RW = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8'), m = /PATCH_ORDER = [^;]*patchfirst=0[^;]*\? -0\.3 : (-[\d.]+);/.exec(SRC), fine = /FINE\.mat\);[^\n]*m\.renderOrder = (-[\d.]+);/.exec(RW), tier = /TIER\.mesh\.renderOrder = (-[\d.]+);/.exec(RW);
     check(m && fine && tier && +m[1] < +fine[1] && +m[1] > +tier[1] && +m[1] > -0.9 && (SRC.match(/mesh\.renderOrder = PATCH_ORDER;/g) || []).length >= 2 && !/renderOrder = -0\.3;/.test(SRC), '3 PATCH-FIRST: every patch mesh drawn before the fine tiles under it (' + (m && m[1]) + ' < ' + (fine && fine[1]) + ')'); }
@@ -147,8 +151,38 @@ function block(nCh, lp, withPav) {
   // the page
   check(/each: !\(typeof location !== 'undefined' && \/\[\?&\]fareach=0\(&\|\$\)\//.test(SRC), '4 FAR-EACH on by default, ?fareach=0 the old all-or-nothing');
   check(/GPU_ONLY_GEO\(g, true\);\s*const ix = new THREE\.BufferAttribute\(A\.idx, 1\); ix\.setUsage\(THREE\.DynamicDrawUsage\); g\.setIndex\(ix\); g\.setDrawRange\(0, 0\);/.test(SRC), '4 the index set after the upload hook (kept to be rewritten), drawn from nothing until blocks join');
-  check(/const use = cnt >= 2;\s*for \(let j = 0; j < c\.lods\.length; j\+\+\) c\.lods\[j\]\.visible = !\(use && E\.on\[j\]\);/.test(SRC) && /E\.n = farIndexInto\(E\.ix\.array, E\.part, E\.on\);/.test(SRC) && /c\.mesh\.geometry\.setDrawRange\(0, E\.n\);/.test(SRC), '4 the tick: two joined or more, the merge draws them and they hide; one, its block draws itself');
-  check(/if \(c\.each\) c\.each\.on\.fill\(false\);/.test(SRC), '4 the census\'s merge-off clears the joins (on again, the next tick joins afresh)');
+  check(/const E = c\.each, use = E\.cnt >= 2;\s*for \(let j = 0; j < c\.lods\.length; j\+\+\) \{ E\.on\[j\] = E\.next\[j\]; c\.lods\[j\]\.visible = !\(use && E\.on\[j\]\); \}/.test(SRC) && /const a = E\.ix\.array; E\.ix\.array = E\.alt; E\.alt = a; E\.n = E\.st\.n;/.test(SRC) && /c\.mesh\.geometry\.setDrawRange\(0, E\.n\);/.test(SRC), '4 the tick: two joined or more, the merge draws them and they hide; one, its block draws itself');
+  check(/if \(c\.each\) \{ c\.each\.on\.fill\(false\); c\.each\.st = null; \} \} FAR\.job\.length = 0; FAR\.ready\.length = 0;/.test(SRC), '4 the census\'s merge-off clears the joins (on again, the next tick joins afresh)');
+}
+
+// 5 FAR-SPREAD and the cell size (WS-921)
+{
+  const B = [block(3, [0, 0, 0], true), block(5, [512, 0, 0], false), block(2, [0, 0, 512], true), block(4, [512, 0, 512], false), block(1, [1024, 0, 0], false)];
+  const M = H.farMergeArrays(B, [256, 0, 256]);
+  let vb = 0; const part = B.map(q => { const r = { idx: q.idx, vb }; vb += q.pos.length / 3; return r; });
+  const full = new M.idx.constructor(M.nI), out = new M.idx.constructor(M.nI);
+  let bad = 0, calls = 0, sets = 0, stuck = 0;
+  for (let m = 0; m < 32; m++) for (const every of [1, 2, 3, 99]) {
+    const on = B.map((_, j) => !!(m & (1 << j))); sets++;
+    const n = H.farIndexInto(full, part, on); out.fill(0);
+    const st = { j: 0, n: 0 }; let k = 0, done = false, guard = 0;
+    while (!done && guard++ < 50) { const j0 = st.j; done = H.farIndexStep(out, part, on, st, () => (++k % every) === 0); calls++; if (!done && st.j === j0) stuck++; }
+    if (!done || st.n !== n) bad++; else for (let i = 0; i < n; i++) if (out[i] !== full[i]) { bad++; break; }
+  }
+  check(bad === 0 && stuck === 0, '5 the next index written a few members at a time is the same index (' + sets + ' sets x stops, ' + calls + ' calls), at least one member a call', bad + ' wrong, ' + stuck + ' stuck');
+  check(/if \(!farIndexStep\(E\.alt, E\.part, E\.next, E\.st, stop\)\) break;\s*FAR\.job\.shift\(\); FAR\.ready\.push\(c\);/.test(SRC) && /for \(const c of FAR\.ready\) farSwap\(c\);/.test(SRC)
+    && /const FAR_RW_MS = 0\.3;/.test(SRC) && /FAR\.job\.length = 0; FAR\.ready\.length = 0; FAR\.pend = false;   \/\/ \(WS-921/.test(SRC),
+    '5 the tick: written into the spare array within 0.3 ms of a picture, swapped (the blocks hidden with it) only once whole, in a later picture; a rebuild drops the half-written');
+  // the cell size: ?farsc= read (2048 / 4096 / 8192, else the default), and a sparse corridor's far draws by size
+  const at = q => { const c = { Math, Float32Array, Uint16Array, Uint32Array, isFinite, location: { search: q } }; vm.createContext(c); vm.runInContext(SRC.slice(a, b) + LIFT, c); return c.H; };
+  const sz = ['?farsc=2048', '?farsc=4096', '?farsc=8192', '?farsc=1000', ''].map(q => at(q).FAR_SC);
+  check(sz.join(',') === '2048,4096,8192,4096,4096', '5 ?farsc=2048|4096|8192 read, anything else the default 4 km (' + sz.join(', ') + ')');
+  let rs = 11; const r2 = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+  const road = new Set(); for (let w = 0; w < 6; w++) { let i = Math.floor(r2() * 40) - 20, j = Math.floor(r2() * 40) - 20, dx = r2() < 0.5 ? 1 : 0;
+    for (let s = 0; s < 40; s++) { road.add((s % 3 ? 0 : 1) + '|' + i + ',' + j); if (r2() < 0.3) dx = 1 - dx; if (dx) i += r2() < 0.8 ? 1 : -1; else j += r2() < 0.8 ? 1 : -1; } }
+  const draws = sc => { const H2 = at('?farsc=' + sc), cells = new Set(); for (const bk of road) { const m = /^(\d)\|(-?\d+),(-?\d+)$/.exec(bk), c = H2.farCellIJ(+m[2], +m[3], 512); cells.add(m[1] + '|' + c); } return cells.size; };
+  const d2 = draws(2048), d4 = draws(4096), d8 = draws(8192);
+  check(d4 < d2 && d8 <= d4, '5 a sparse road corridor (' + road.size + ' far blocks of two kinds): the far draws 2 km ' + d2 + ', 4 km ' + d4 + ', 8 km ' + d8 + ' - the same blocks\' own triangles in each');
 }
 
 if (fail.length) { for (const f of fail) console.log('  ! ' + f); console.log('GATE PATCHFAR: FAIL (' + fail.length + ')'); process.exit(1); }
