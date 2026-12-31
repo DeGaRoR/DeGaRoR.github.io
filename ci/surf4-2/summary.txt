@@ -32,3 +32,5 @@ PREMRASTER | exit 0 | GATE PREMRASTER: PASS | peak RSS 1981 MiB summed tree / 19
 PREMRASTER PASS   496.8 s  [1 row PARKED]
 PREMCOOK | exit 0 | GATE PREMCOOK: PASS | peak RSS 6521 MiB summed tree / 6486 MiB largest process | wall 872.0 s | 02:53:01-03:07:33Z
 PREMCOOK  PASS   872.0 s  [1 row PARKED]
+STAGES | exit 0 | GATE STAGES: PASS | peak RSS 2773 MiB summed tree / 2735 MiB largest process | wall 251.5 s | 03:07:36-03:11:47Z
+STAGES    PASS   251.4 s

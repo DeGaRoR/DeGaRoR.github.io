@@ -1,0 +1,10 @@
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (20868 rows) in 251 s
+GATE STAGES: PASS
+
+──────── summary ────────
+STAGES    PASS   251.4 s
+total            251.4 s
+
+BATTERY: PASS
