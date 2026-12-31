@@ -1,0 +1,3 @@
+# b6t-3 (W3) on 0638c566c5845d4b862716392ceecba3e4866325 (parent claude/ci/b6-trial-1 05d1a4a4db45c3c3551f7eddd5128e26fe92124b), from the REPO ROOT of a fresh detached worktree, alone:
+NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 3 /tmp/claude-0/s/289104190658/scratchpad/ci/b6t-3
+# run.sh runs ci/b6t/b6t-W3.txt (7 lines: build, the 3 h copy, 5 run_gates_long lines, 52 gates) from flyDiy/; its build is never committed. Pushed: summary.txt + the log of every line with a FAIL or no GATE line (lines 1-2, build and copy, have no GATE line by nature).
