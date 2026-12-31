@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T14:31:49Z (UTC)
+- updated: 2026-12-31T16:30:21Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: b6s-8a (W8 unstarted lines: 5 gates + 6 DERIVED planes)
-- last progress: 2026-12-31T14:31:49Z b6s-8a starts: START=4 run.sh 8, WETFX-PAGE,GPSFACE line removed locally (to W1)
+- running: none: HOLDING
+- last progress: 2026-12-31T16:30:21Z b6s-8a ended; holding
 
 ## Queue (in order)
 RUNNING: b6s-8a (W8 lines 4-9 at 9185378d8b: DMGCRASHUI TAILWHEEL GLIDE DMGHEAL DMGWALL + DERIVED 103 131 2 22 85 54) -> then HOLDING. HELD for a decision: ws846u-1n.
