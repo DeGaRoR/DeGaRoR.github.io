@@ -2,3 +2,4 @@ CHECK src/core/43_pilot.js | exit 0
 BUILD | exit 0 | wall 2 s (never committed)
 LONG COPY | cmp: tools/run_gates.js tools/run_gates_long.js differ: char 44086, line 437 | lines changed: 6 | 10800_000 count 6 | 1800_000 left 0
 COMMITHYGIENE | exit 0 | wall 4 s | peak RSS: tree 126 MB, biggest one process 44 MB (git) | GATE COMMITHYGIENE: PASS;
+DMGDETERMINISM | exit 1 | wall 1049 s | peak RSS: tree 2018 MB, biggest one process 1405 MB (node) | GATE DMGDETERMINISM: FAIL;
