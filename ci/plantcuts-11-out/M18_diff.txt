@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index b38d2ef2c3..5479d173c2 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -368,7 +368,7 @@ var COVER_RING = (() => {
+   // no"), grass x a grass row's density (the ring's grass_* cards), flowers x a flower row's (flower_*, and the forest edge's weeds).
+   // The field's tufts are its own grass: full 70 -> 49, lean 42 -> 29 (x 0.7). A proposal judged on stills (Tue 11:00 GPU window)
+   // and measured against * Perf Lead's WS-215 rows (Tue 14:00); the numbers move here, and nowhere else.
+-  const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5, flowerBeds: 1, fernBeds: 1, fernIn: 0.1, flowerIn: 0.25 };
++  const CUT = { debris: 0.35, grass: 0.7, flowers: 0.5, flowerBeds: 1, fernBeds: 1, fernIn: 0.12, flowerIn: 0.25 };
+   // WS-908 (the user 31 Dec 01:2x: "fern density is too high too. I bet flowers and ferns can still look good at a quarter of their current
+   // density"): flowerBeds / fernBeds, the share of the flowers' (flower_*) and the fern's (reed_marsh) BEDS kept - a quarter of the clumps,
+   // each as dense as before, not thin clumps (the planting divides the beds' area share and the density alike: bedKeep's lattice widens,
