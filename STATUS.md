@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-31T00:49:31Z
+2026-12-31T02:26:04Z
 RUNNING: surf4-2 (A0 REDS, Engines surf4-2: 18 gates alone, by Fri 14:00) since 00:49Z
-QUEUE PLACES: 1 surf4-2 RUNNING since 00:49Z (A0 REDS, Engines 1c82e5fffa on brutus5-final-3: 4 checks, build, 18 gates alone; by Fri 14:00) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 surf4-2 RUNNING since 00:49Z (A0 REDS, Engines 1c82e5fffa: 18 gates alone; on GROUNDCEIL, 8/18) / 2 plantcuts-1 (A0 REDS, Brutus-6, a72048e5cb: 2 checks, build, 12 gates alone, 13000 MB) right after / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
