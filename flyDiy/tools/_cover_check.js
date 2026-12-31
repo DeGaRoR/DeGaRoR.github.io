@@ -758,7 +758,7 @@ function alpRing(height, off, o) {
 // renderer's premTreeEx - keeps the bushes (the edge band's and the rows'), the shaped bushes' cards and the fern (reed_marsh) out,
 // asked after the draws: the grass and the flowers stand where they stood, in it and out of it, and everything outside it is the
 // same. Then the ground moves (a terraform) and the cells over it replant: every root on the new ground (within 5 cm)
-function exclRing() {
+function exclRing(o) { o = o || {};   // (o.shipped: the beds at the shipped cut, not the fixture's 1; o.fern: the fern row's extra keys - 15e)
   const B = boot(), { THREE, ctx } = B;
   B.load(path.join('src', 'viewer', 'trees.js'));
   ctx.document = { createElementNS: () => ({ style: {}, addEventListener() {}, removeEventListener() {}, setAttribute() {} }) };   // the flower's picture: an <img> that never loads
@@ -771,7 +771,7 @@ function exclRing() {
     const b = { parts: [{ geo: g, mat: new THREE.MeshStandardMaterial({ map: t }) }] }; built.set(key, b); return b; };
   ctx.TREE_PACK = { collections: cols };
   const K = { edgeShrubIn: 0.5, edgeShrubOut: 3, edgeWeedOut: 6, edgeShrubDens: 0.2, edgeWeedDens: 0.25 };
-  const mix = { species: { grass_tuft: { density: 0.3 }, reed_marsh: { density: 0.08 } }, forest: { cover: 1, reach: 220 } };
+  const mix = { species: { grass_tuft: { density: 0.3 }, reed_marsh: Object.assign({ density: 0.08 }, o.fern || {}) }, forest: { cover: 1, reach: 220 } };
   const BIO = { mixAt: () => 'mix', mixOf: () => mix, knobs: () => K, edgeOn: true, edgeReachAt: () => 10, edgeReachMax: () => 15 };
   const st = { out: false, h: 0 };
   const world = { terrainH: () => st.h, waterH: () => -10, island: null };
@@ -782,7 +782,7 @@ function exclRing() {
     biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true, edgeD: (x, z) => x - 60, vegOut: (x, z) => st.out && inPoly(x, z) });
   // (31 Dec: the fixture plants the flower and fern beds as before WS-908 - flowerBeds / fernBeds 1 - so every kind the rows name stands in the
   // outline and the strip before the rule; at the quarter beds the edge band left no fireweed there and 15a / 15d had nothing to keep out. The rule is untouched)
-  CR.set({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0, flowerBeds: 1, fernBeds: 1 });
+  CR.set(Object.assign({ batch: false, budgetMs: 1e9, blockBudget: 1e9, grow: 0 }, o.shipped ? {} : { flowerBeds: 1, fernBeds: 1 }));
   const take = () => { for (let i = 0; i < 4; i++) CR.update(); const w = CR.who(), o = []; for (let i = 0; i < w.length; i += 4) o.push({ n: w[i], x: w[i + 1], y: w[i + 2], z: w[i + 3] }); return o; };
   CR.who(true); const A = take();
   st.out = true; CR.replant(); const Bp = take();
@@ -814,6 +814,20 @@ function exclRing() {
     ok(Object.keys(onA).length === 4 && Object.keys(onD).length === 0 && far(r.A) === far(r.D),
       '15d NO PLANT ON A STRIP (the user 19 Dec: "it should go through everything"): the bush, the fern, the flower and the tuft all stood in the outline without the rule, none with it; 4 m off it nothing moves',
       'before ' + JSON.stringify(onA) + ', with it ' + JSON.stringify(onD));
+  } }
+// 15e WS-908 WHAT THE PLAYER GETS (A0 31 Dec: 15a / 15d plant the beds as before, so a row of its own guards the shipped cut): the same ring at
+//   the shipped beds against flowerBeds / fernBeds 1 (= ?flowerk=1&fernk=1), its fern in beds (patch 6): the fern and the edge's fireweed about a
+//   quarter, the fern's beds as dense as before (a fern's neighbours within 1 m, the mean over the ferns: fewer beds, not thinner ones)
+{ let s = null, b = null;
+  try { s = exclRing({ shipped: true, fern: { patch: 6 } }); b = exclRing({ fern: { patch: 6 } }); } catch (e) { ok(false, '15e the shipped beds plant', (e && e.message || String(e)).slice(0, 200)); }
+  if (s && b) {
+    const of = (L, n) => L.filter(p => p.n === n);
+    const nb = L => { let t = 0; for (let i = 0; i < L.length; i++) for (let j = 0; j < L.length; j++) if (i !== j && (L[i].x - L[j].x) ** 2 + (L[i].z - L[j].z) ** 2 < 1) t++; return t / Math.max(1, L.length); };
+    const fS = of(s.A, 'reed_marsh'), fB = of(b.A, 'reed_marsh'), wS = of(s.A, 'flower_fireweed').length, wB = of(b.A, 'flower_fireweed').length;
+    const rF = fS.length / Math.max(1, fB.length), rW = wS / Math.max(1, wB), rN = nb(fS) / Math.max(1e-9, nb(fB));
+    ok(fB.length > 200 && wB > 8 && rF > 0.15 && rF < 0.4 && rW > 0.12 && rW < 0.4 && rN > 0.7 && rN < 1.4,
+      '15e WS-908 THE SHIPPED BEDS (the user 31 Dec: "flowers and ferns can still look good at a quarter"): the fern and the flowers about a quarter of ?fernk=1 / ?flowerk=1, the beds as dense as before',
+      'fern ' + fB.length + ' -> ' + fS.length + ' (x' + rF.toFixed(2) + '), its neighbours within 1 m x' + rN.toFixed(2) + '; fireweed ' + wB + ' -> ' + wS + ' (x' + rW.toFixed(2) + ')');
   } }
 // 16 WS-118 THE CUT TEST (the user 30 Nov, the red bushes at the Fishing Village Strip: "a lot of harsh cuts into the red bushes ... like
 // the original texture has been cut straight to be projected onto its sprite ... Only sprites with the full texture are allowed"):
