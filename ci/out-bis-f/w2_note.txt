@@ -1,0 +1,24 @@
+== TREE f: worktree at 6758e30af59175d5cf6f466f64d63c3ee72989ca; git merge --no-ff --no-edit 63ff6f914a42763298f05c876110acd7bff27d7d
+Merge made by the 'ort' strategy.
+ flyDiy/src/viewer/house_tarr.js   | 48 +++++++++++++++++++++++++++++++++++----
+ flyDiy/tools/_packinputs_check.js | 37 +++++++++++++++++++++++++++++-
+ 2 files changed, 80 insertions(+), 5 deletions(-)
+merge exit 0
+HEAD (local merge, never pushed) ede4c3c359148c06f0cda7d6fc4cf7b053ab1cdf, parents 6758e30af59175d5cf6f466f64d63c3ee72989ca 63ff6f914a42763298f05c876110acd7bff27d7d
+== git log --oneline 6758e30af5..63ff6f914a42763298f05c876110acd7bff27d7d
+63ff6f914 WS-866 part 2 -2: TARR 6g's packOff lines kept word for word (the keep wraps them); PACKINPUTS prints its FAIL row
+b335d814a WS-866 part 2: a map the town's layer shrinks is drawn once, and before the flight (GATE PACKINPUTS rows 2a-2e)
+== git diff --stat 6758e30af5 HEAD -- flyDiy/src
+ flyDiy/src/viewer/house_tarr.js | 48 +++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 44 insertions(+), 4 deletions(-)
+BUILD exit 0 wall 3 s (never committed)
+== the diagnostic edits (working copy only)
+tools/_posetol_check.js: count 1 for '    T.frames++;'
+tools/_dmg_upload_check.js: count 1 for 'let twins = 0, ws = 0; const names = {};'
+tools/_dmg_upload_check.js: count 1 for 'const k = o.name || o.type; names[k] = (names[k] || 0) + 1; '
+tools/_dmg_upload_check.js: count 1 for 'return { twins, ws, names }; };'
+tools/_dmg_upload_check.js: count 1 for "d.push(k + ' ' + (A.names[k] || 0) + ' -> ' + B.names[k]); r"
+ flyDiy/tools/_dmg_upload_check.js | 8 ++++----
+ flyDiy/tools/_posetol_check.js    | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+node --check both: ok
