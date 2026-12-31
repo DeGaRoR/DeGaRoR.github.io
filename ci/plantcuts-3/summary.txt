@@ -18,3 +18,6 @@ A COVERGROW | exit 0 | GATE COVERGROW: PASS | peak RSS 1148 MiB summed tree / 11
   A COVERGROW PASS   173.1 s
 A COVERBLOCKS | exit 0 | GATE COVERBLOCKS: PASS | peak RSS 4134 MiB summed tree / 4123 MiB largest process | wall 506.2 s | 07:18:54-07:27:20Z
   A COVERBLOCKS PASS   505.8 s
+A GREENGRASS | exit 0 | GATE GREENGRASS: PASS | peak RSS 718 MiB summed tree / 698 MiB largest process | wall 48.4 s | 07:27:22-07:28:11Z
+  A GREENGRASS row 10e:   ok   10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and hCap; ?typecap=0 its own; the meadow the same either way  ({"capped":[1,1.2,12],"typecap0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":1.2})
+  A GREENGRASS PASS    48.2 s
