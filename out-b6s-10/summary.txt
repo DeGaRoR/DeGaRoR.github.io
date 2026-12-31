@@ -10,3 +10,8 @@ GATE TOW: PASS
 GATE TOW: PASS
 TOW       FAIL   341.4 s  [3 shards]
 == line 4 start 12:38:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARCHETYPES
+   line 4 exit 1 13:20:53
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (1)
+ARCHETYPES FAIL  2564.1 s
+== line 5 start 13:20:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PBLUR
