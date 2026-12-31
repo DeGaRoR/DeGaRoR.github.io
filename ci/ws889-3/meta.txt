@@ -1,0 +1,7 @@
+ws889-3 (WORKER-5): claude/ready/ws889-3 = 3b3dea9d7a91a873dd9bfbf5f2e0ed64ea2f8a1a
+started 2026-12-31T02:26:33Z; 4 CPUs; 15 GB, no swap; node v22.23.5; alone; NODE_OPTIONS=--max-old-space-size=13000
+every gate alone: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G>  (run_gates_long = run_gates.js with 'job.gate.timeout || 1800_000' -> 10800_000, nothing else)
+A: fresh tree w_c1a: node --check src/viewer/cover_ring.js, tools/_cover_check.js, tools/_greengrass_check.js (one call each); rm -rf tools/.joincache && node tools/build.js (not committed); COMMITHYGIENE COVER GREENGRASS COVERBLOCKS COVERGROW
+M1: fresh tree w_c1m1 at the same SHA: cover_ring.js line 555 'weedsH: 1.8' -> 'weedsH: 1.0' (sed on that line only); diff printed before the build; build; GREENGRASS (row 10a must FAIL)
+M2: fresh tree w_c1m2 at the same SHA: cover_ring.js line 1446 (in const forestIn) the term 'BIO.edgeOn !== false && ' deleted; diff printed before the build; build; GREENGRASS (row 10c must FAIL)
+peak RSS: /proc VmRSS sampled every 1 s over the gate's process tree (sum, and the largest single process); no GNU time here
