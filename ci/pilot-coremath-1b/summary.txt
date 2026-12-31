@@ -3,3 +3,8 @@ node --check src/core/43_pilot.js: exit 0
 build: exit 0, 4 s (built files never committed)
 Playwright's Chromium: Chromium 158.0.8127.88 | playwright 1.63.0 | /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
 3 h copy: 1 line(s) at 10800_000
+
+===== COMMITHYGIENE PASS (wall 5 s, exit 0; peak tree RSS 138 MB at 07:04:14; peak single process 100 MB (/opt/node22/bin/node _commit_hygiene.js ))
+== GATE lines:
+GATE COMMITHYGIENE: PASS
+== FAIL rows (word for word):
