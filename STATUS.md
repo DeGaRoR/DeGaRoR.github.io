@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T10:15:10Z)
+# WORKER-3 status (2026-12-31T10:18:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3104,6 +3104,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     GATE FLIGHTREC: PASS - 2 s, exit 0, peak tree RSS 247 MB
   DMGDETERMINISM, as in my partial: the census now ok, 'none stray' (630 on CORE_MATH; was 628 + 2 STRAY at 43_pilot.js:4155), no STRAY line; the 18 Chromium-vs-node page FAILs remain (every card x scenario) and 'THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ'. All 19 FAIL rows word for word are in summary.txt. So the one-line cure clears the census but NOT the page half: the core still calls the builtin tan/atan/atan2/asin/acos/exp/log/cbrt/tanh. Worktree removed. Queue EMPTY; W3 free.
 [10:15Z] * A0 REDS: b6t-3 STARTED 10:14Z ALONE. claude/ci/b6t-1 = 0638c566c5845d4b862716392ceecba3e4866325, parent IS 05d1a4a4db (claude/ci/b6-trial-1); fresh detached tree; from the root: NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 3 /tmp/claude-0/s/289104190658/scratchpad/ci/b6t-3 (b6t-W3.txt: 7 lines, 52 gates). Line 1 BUILD exit 0, line 2 3 h copy exit 0, line 3 (8 gates) running. Out: claude/ci-results-b6t-3 (summary.txt + logs of lines with a FAIL or no GATE line), pushed halfway and at the end.
+[10:18Z] * A0 REDS: water-wsmp-2 (4b82a1e970) DROPPED as asked - it NEVER STARTED (I had only checked its ref: parent 6758e30af5 on master, and drafted the script; no worktree, no gate, nothing pushed, no claude/ci-results-water-wsmp-2 branch). b6t-3 runs on untouched.
 
 ## Running now
 none
