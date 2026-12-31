@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T18:37:17Z (UTC)
+- updated: 2026-12-31T18:37:34Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-31T18:37:17Z f2-w6 ended; holding
+- last progress: 2026-12-31T18:37:34Z f2-w6 DONE: LINEUP FAIL (1); PILOT HELD (wall-clock row); holding
 
 ## Queue (in order)
-RUNNING: f2-w6 URGENT (LINEUP on brutus6-final-2; PILOT HELD - wall-clock row) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 18:40Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT), f2-w6 PILOT (wall-clock row).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -222,6 +222,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - b6s-6 (* A0 REDS, Brutus-6 TRIAL SLOW half): DONE 14:29Z 31 Dec, run.sh exit 0 (12:18-14:29Z): PASS 8 / FAIL 0 / NO VERDICT 0 - WAKELOCK CLOUD SIMDIVERGE GEN DMGNOSE PARKED RODROW STORYPACK; DERIVED list:41 111 128 105 PASS -> claude/ci-results-b6s-6 (the progress lines said 'of 12': the list has 10)
 - b6s-8a (* A0 REDS: W8 unstarted lines): DONE 16:30Z 31 Dec, START=4 run.sh 8 exit 0 (14:31-16:30Z), the WETFX-PAGE,GPSFACE line removed locally (diff on the branch), the build run by hand first: PASS 4 (DMGCRASHUI GLIDE DMGHEAL DMGWALL) / FAIL 1 (TAILWHEEL row I 'down & out ... lands (- m/s)') / NO VERDICT 1 (FLOATBITS, read on W8 - expected); DERIVED 103 131 2 22 85 54 PASS -> claude/ci-results-b6s-8a
 - bis-g (* A0 REDS urgent): DONE 18:4xZ 31 Dec on master 6758e30af5 + ws897-1: POSETOL PASS (DIAG copy + untouched), DMGUPLOAD s0 PASS (DIAG copy; untouched run CUT for f2-w6) -> claude/ci-results-bis-g
+- f2-w6 (* A0 REDS urgent): DONE 18:37Z 31 Dec at 7024da2017: LINEUP FAIL (1) exit 1 300 s - 'jolene HOME cub: calm air leaves by the V's right arm for 31 (G772)'; PILOT HELD (test_pilot.js:697 dtq < 40 ms) -> claude/ci-results-f2-w6
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
