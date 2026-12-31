@@ -1,6 +1,6 @@
-2026-12-31T02:24:39Z
-RUNNING: IDLE since 02:25Z 31 Dec - kept FREE (A0); ready for jobs (4 CPUs, 15 GiB, no swap) | DONE: b5f3-rollanim acf95e44c PUSHED 02:24Z (claude/ci-input-b5-final3 = 6758e30af5, built 2d2107ee4ebb, no build; ALONE: GATE ROLLANIM: PASS, exit 0, wall 39.5 s, 941 checks, no FAIL row; the hrtime row prints no line of its own), pilot-swirltry-6 c1766d8d0 (run.sh exit 0; RUDDERASSIST PASS 824 s, FLIGHTREC PASS; probes exit 0), swirlnew-6 8729e833c (PASS 2 / FAIL 0), swirlnew-4 f905c3037, swirlnew-3 cbfff9904 (PASS 10 / FAIL 1), swirlnew-2 14e2f95d9 (PASS 6 / FAIL 1), swirlnew-1 5609fb484, c30f-W5 83d559913, and earlier (see older STATUS) | DROPPED: swirlnew-5 (replaced by -6) | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: (empty)
+2026-12-31T02:27:26Z
+RUNNING: ws889-3 since 02:31Z 31 Dec (A0 for Brutus-6, World-rocks; claude/ready/ws889-3 = 3b3dea9d7a; alone; every gate alone through the 3-hour copy, NODE_OPTIONS 13000; claude/ci-results-ws889-3): A - 3 checks, build, COMMITHYGIENE COVER GREENGRASS COVERBLOCKS COVERGROW; then mutants M1 (weedsH 1.0, row 10a must fail) and M2 (forestIn edge term deleted, row 10c must fail), each in a fresh tree, build, GREENGRASS | next: coverlayers-1 (d83ff28186: 3 checks - flight_recorder.js at src/viewer/ as the diff names it - build, COMMITHYGIENE FLIGHTREC RECDIVERGE CITYHOST COVER COVERBLOCKS) | DONE: b5f3-rollanim acf95e44c (ROLLANIM PASS 39.5 s alone), pilot-swirltry-6 c1766d8d0 (run.sh exit 0; RUDDERASSIST PASS 824 s), swirlnew-6 8729e833c, swirlnew-4 f905c3037, swirlnew-3 cbfff9904, swirlnew-2 14e2f95d9, swirlnew-1 5609fb484, and earlier (see older STATUS) | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 ws889-3 (here) / 2 coverlayers-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
