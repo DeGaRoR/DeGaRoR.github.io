@@ -13,6 +13,7 @@
  "arch da62|band": 2.1337,
  "arch twinBush|lin": 1.5424,
  "arch trimotor|band": 1.3381,
+ "arch chinook|band": 1.1197,
  "arch fourEngine|settled": 0.0062,
  "arch fourEngine|band": 1.3561,
  "arch fourEngine|park": 0.6218,
