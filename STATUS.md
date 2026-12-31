@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-31T02:26:57Z
+# WORKER-1 status, 2026-12-31T06:35:32Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -1235,6 +1235,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:24Z A0 REDS: ws897-1 PUSHED, DONE (claude/ci-results-ws897-1 0c2b3c27f; f21c9f56be, HEADCHECK ok; both node --check ok; BUILD exit 0; 23:47-00:24Z, each alone, no OOM): 5 PASS / 0 FAIL / CARDMATCH ENV. CARDMATCH: run_gates: unknown gate id(s) in --only: CARDMATCH (exit 2, wall 0 s) - no such gate at this SHA, only the GPU probe tools/perf/cardmatch_probe.js (needs the box's GPU). IMPSHARE PASS 436.6 s | IMPHOLD PASS 0.1 s | TREESHEETS PASS 1174.8 s | NOCONES PASS 447.4 s | CARDS PASS 1.9 s. No FAIL rows. W1 FREE.
 - 02:20Z A0 REDS: b5f3-floatdup STARTED 02:21Z, alone (claude/ci-input-b5-final3 6758e30af59175d5 = your SHA; version.json build 2d2107ee4ebb; NO build). From flyDiy/: node tools/run_gates.js --no-build --jobs=1 --verbose --only=FLOATDUP (the plain run_gates, as your text says) -> claude/ci-results-b5f3-floatdup.
 - 02:26Z A0 REDS: b5f3-floatdup PUSHED, DONE (claude/ci-results-b5f3-floatdup f3e10eb4a; 6758e30af, HEADCHECK ok, build 2d2107ee4ebb, NO build; alone; 02:20-02:25Z): GATE FLOATDUP: PASS | FLOATDUP PASS 164.0 s | BATTERY: PASS | FLOATDUP exit 0, wall 164 s. No FAIL rows (9 ok rows: wheels / floats on / Wipline 2350 / spec update / Wipline 2100 / wheels again / floats again / loaded / spec update - each one pair, 2 cage hulls, 0 physics hulls shown). W1 FREE.
+- 06:35Z A0 REDS: reds-lazy871-1 STARTED 06:42Z, alone (claude/ready/reds-lazy871-1 7dfa464562e349b8 = your SHA; parent e7faf15733 = brutus5-final-3, ancestor ok; diff only flyDiy/tools/_lazy_check.js 3+/2-). Fresh worktree: node --check tools/_lazy_check.js; build (not committed); 3-hour copy. A: COMMITHYGIENE, LAZY run 1, LAZY run 2, each alone. M1: a cp -a COPY of the worktree, your line inserted once directly before the line starting with the WS-871 context-requests comment (found exactly once, line 344; mutant node --check ok on a test copy), LAZY alone there; nothing committed, copy removed after. -> claude/ci-results-reds-lazy871-1 after each run.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
