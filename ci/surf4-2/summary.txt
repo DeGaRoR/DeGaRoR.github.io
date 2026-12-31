@@ -11,3 +11,6 @@ REGGRID | exit 0 | GATE REGGRID: PASS | peak RSS 1286 MiB summed tree / 1248 MiB
 REGGRID   PASS   101.4 s
 TAXICLEAR | exit 0 | GATE TAXICLEAR: PASS | peak RSS 1178 MiB summed tree / 895 MiB largest process | wall 2794.8 s | 00:51:55-01:38:30Z
 TAXICLEAR PASS  1371.8 s  [4 shards]
+TOW | exit 1 | GATE TOW: PASS | peak RSS 1295 MiB summed tree / 997 MiB largest process | wall 1446.6 s | 01:38:33-02:02:39Z
+  TOW FAIL row: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+TOW       FAIL   648.0 s  [3 shards]
