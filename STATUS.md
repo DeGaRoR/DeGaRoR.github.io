@@ -1,13 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T00:19:51Z (UTC)
+- updated: 2026-12-31T02:33:52Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: final2-pn-T HERE (DERIVED shard 7/18); swirlnew-7 next
-- last progress: 00:19Z NOTE to REDS: final2-pn-T is NOT in yet - still running (DERIVED shard 7 of 18, ~14-24 min a shard; the rest after). swirlnew-7 queued behind it
+- running job: final2-pn-T HERE (DERIVED shard 16/18); then swirlnew-7, then groundstore-1
+- last progress: 02:33Z groundstore-1 queued on its final SHA 8ea8bac674 (not started on an earlier one)
 - queue: final2-pn-T (the timed readers of final-2 cd3d1f5c6d; each alone; due 07:30Z): STILL RUNNING HERE since 22:17Z - DERIVED on shard 7 of 18, then the other 8 gates; NOT done yet
 swirlnew-7 (Engines WS-899; 0dd6041601, its 7e1a23bc62 ancestor checked: yes): NEXT, starts by itself after final2-pn-T (UISMOKE will be SKIPPED-BROWSER)
+groundstore-1 (Airfields WS-909 for Brutus-6; the FINAL SHA 8ea8bac674 (parent 8e9411e55a, on dfe025fb45, on final-3 e7faf15733: ancestors checked); not started on any earlier SHA): after swirlnew-7, by itself (UISMOKE will be SKIPPED-BROWSER)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
