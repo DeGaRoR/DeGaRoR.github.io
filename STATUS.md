@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T01:52:29Z (UTC)
+- updated: 2026-12-31T02:20:16Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-31T01:52:29Z pilot-birdq-3 DONE: first bad 00251b5d22 (HOTFIX 54, ws068-mount-reland-1); holding
+- running: pilot-birdq-4 (Birdman diag, 3 worktrees)
+- last progress: 2026-12-31T02:20:16Z pilot-birdq-4 starts: run.sh as committed
 
 ## Queue (in order)
-HOLDING (since 01:55Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
+RUNNING: pilot-birdq-4 (283414728a, the Birdman diag in 3 worktrees, ~10 min) -> then HOLDING. HELD for a decision: ws846u-1n.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
