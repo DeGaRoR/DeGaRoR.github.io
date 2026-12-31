@@ -50,3 +50,10 @@ ws889-3 (WORKER-5) - ref claude/ready/ws889-3 = 3b3dea9d7a91a873dd9bfbf5f2e0ed64
       COVERBLOCKS count |   ok   2 the memory is steady over 480 m  (124.9..138.1 MB)
       COVERBLOCKS count |   ok   2 no block left behind  (0)
       COVERBLOCKS count |   ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
+02:38:07 A COVERGROW start
+02:41:32    A COVERGROW exit 0, wall 205.0 s, peak RSS whole tree 1219 MB / largest process 1180 MB: GATE COVERGROW: PASS   COVERGROW PASS 204.0 s
+      COVERGROW count |   ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+      COVERGROW count |   ok   25 m/s, late: no plant of the grass appears whole  (0 popped, the most in a frame 0)
+      COVERGROW count |   ok   25 m/s, a simulated slow machine: the field's planting does run late here  (9826 plants)
+      COVERGROW count |   ok   25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+      COVERGROW count |   ok   25 m/s, a simulated slow machine: no plant of the grass appears whole  (0 popped, the most in a frame 0)
