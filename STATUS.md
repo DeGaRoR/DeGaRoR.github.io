@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T07:00:25Z (UTC)
+- updated: 2026-12-31T07:16:37Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: pilot-aircheck-3 (RUDDERASSIST crab band)
-- last progress: 2026-12-31T07:00:25Z pilot-aircheck-3 starts: run.sh as committed
+- running: none: HOLDING
+- last progress: 2026-12-31T07:16:37Z pilot-aircheck-3 ended; holding
 
 ## Queue (in order)
 RUNNING: pilot-aircheck-3 (ddd8ff1bf2, node probe with SMOKE, ~45 min) -> then HOLDING. HELD for a decision: ws846u-1n.
