@@ -1,0 +1,8 @@
+id: pilot-swirl9-1 (from * A0 REDS, for Pilot)
+ref: claude/pilot-swirl9-1-job = a6ee250218587f0f9c52b64529a6c7cadfbb5be9 (on Engines' swirlnew-9 c518c437ba: an ancestor, checked)
+HEAD: a6ee250218587f0f9c52b64529a6c7cadfbb5be9
+start UTC: 2026-12-31T07:08:29Z
+nproc: 4
+runner: [CLOUD] WORKER-9, fresh worktree, alone
+command (repo root): bash ci/swirl9-1/run.sh "/tmp/claude-0/s/877877209957/scratchpad/out_sw9/ci/pilot-swirl9-1/out"   (as committed; OUT = this folder's out/)
+end UTC: 2026-12-31T07:16:19Z

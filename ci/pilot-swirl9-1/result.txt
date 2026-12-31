@@ -1,0 +1,8 @@
+run.sh exit 0, wall 470 s, peak RSS 687 MB (largest process, ps every 2 s)
+CHECK cub.js | exit 0
+CHECK castor.js | exit 0
+CHECK ref334.js | exit 0
+BUILD | exit 0
+===== (1) CUB / JODEL | exit 1
+===== (2) SPITFIRE ON THE GROUND, CASTOR | exit 0
+===== (3) TRIM TABLE | exit 0
