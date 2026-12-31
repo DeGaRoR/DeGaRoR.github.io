@@ -17879,7 +17879,10 @@
     const trip = tripOpen('rollout');
     tripSync = null;                   // this trip's export, read once by the aircraft's keys
     const toWorld = () => { rollOutStand(); tripPhase(trip, 'world', () => { cabinReady(); tripClose(trip); reveal(); }); };   // (the screen still up: no frame is drawn before it lifts)
-    const anim = () => { if (sync) rollAnim(trip, toWorld); else toWorld(); };
+    // WS-863 (Perf's start profile, 31 Dec): the far cabin (~180 ms) is made HERE, after the craft phase and before the door
+    // shot - under the screen's own task when one was up, else a still garage picture - not in rollOutStand at the shot's end,
+    // where it stopped the picture 0.33 s at the cut into the flight (cabinPre: the same condition as cabinReady, once per model)
+    const anim = () => { cabinPre(); if (sync) rollAnim(trip, toWorld); else toWorld(); };
     if (sync && window.CAGE_UI) tripPhase(trip, 'craft', anim); else anim();
   }
   // B10's ROLL-OUT ANIMATION (the aeroplane rolls out through the open door, the camera tracks it), at the garage ->
@@ -23442,6 +23445,7 @@
   // in the shed, and from a broken or lastingly bent member round the cabin until the repair. No gauge is drawn then; GAUGECULL, below, works whenever the whole cabin is the one drawn outside.
   const cabinToDef = v => wreckToDef()(v);
   function cabinReady() { if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen) { CABIN_FAR.ready(THREE, model); cabinWarm(); } }   // made under the roll-out's screen (~0.15 s)
+  function cabinPre() { if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen) CABIN_FAR.ready(THREE, model); }   // WS-863: made before the door shot (rollOut's anim); cabinReady then only warms it
   // (A0 ASSIST, 19 Dec, GATE LINKFRAME 12: its material is a new copy of the dials', so the link guard left its first draw out - and the
   // whole cabin was hidden that same frame: one frame of flight with no cabin at all. Compiled here, still under the screen, the craft in
   // the world as the frame will find it; the program is the dials' own, already linked.

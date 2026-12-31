@@ -385,6 +385,39 @@ Promise.resolve().then(() => Promise.resolve()).then(() => {
     ok('the shaders\' block says how many are still compiling and since when ("' + d.slice(0, 54) + '..."), moving with the clock');
     B.hide();
   }
+  { // 15: WS-863 - THE FAR CABIN IS MADE BEFORE THE DOOR SHOT, never at its end. The 330-ms stop at the cut into the flight
+    // (Perf's start profile, 31 Dec: CABIN_FAR.ready 180 ms inside rollOutStand, run from the door shot's finish) is now taken
+    // at the head of the roll-out's anim(): after the craft phase (any syncBuild done, the model final), before rollAnim starts -
+    // in the task of the screen's hide() when a screen was up (it is drawn until that task ends), else a still garage picture.
+    // Read: (a) anim() calls cabinPre() first; toWorld keeps cabinReady (a no-op then; GATE CABINFAR C14 reads that line);
+    // (b) cabinPre builds exactly when cabinReady does (the same condition: nothing more is made, only earlier);
+    // (c) boot.js hide(): the cover is marked gone and its done() runs in the same task, the cover hidden 700 ms later;
+    // (d) cabin_far.js ready(), run here: ONCE per model - a second roll-out of the same model builds nothing, a changed
+    //     aeroplane (a new model: setAircraft) builds again.
+    const rd = f => fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', f), 'utf8').replace(/\r\n/g, '\n');
+    const app = rd('app.js'), cf = rd('cabin_far.js');
+    const r0 = app.indexOf('  function rollOut(after, sync) {'), r1 = app.indexOf('\n  }\n', r0);
+    if (r0 < 0 || r1 < 0) fail('WS-863: rollOut not found in app.js');
+    const ro = app.slice(r0, r1), iTW = ro.indexOf('const toWorld = () => { rollOutStand();'), iAn = ro.indexOf('const anim = () => { cabinPre(); if (sync) rollAnim(trip, toWorld); else toWorld(); };');
+    if (iTW < 0 || iAn < iTW) fail('WS-863: the roll-out\'s anim() does not make the far cabin first (cabinPre before rollAnim / toWorld)');
+    if (!/tripPhase\(trip, 'world', \(\) => \{ cabinReady\(\); tripClose\(trip\); reveal\(\); \}\)/.test(ro)) fail('WS-863: toWorld lost its cabinReady (the fallback, GATE CABINFAR C14)');
+    const cond = name => { const m = new RegExp('function ' + name + '\\(\\) \\{ if \\(([^()]*)\\) \\{? ?CABIN_FAR\\.ready\\(THREE, model\\)').exec(app); return m ? m[1].trim() : null; };
+    const cp = cond('cabinPre'), cr = cond('cabinReady');
+    if (!cp || !cr || cp !== cr) fail('WS-863: cabinPre builds on another condition than cabinReady ("' + cp + '" / "' + cr + '")');
+    const bs = src.replace(/\r\n/g, '\n'), h0 = bs.indexOf('  function hide() {'), h1 = bs.indexOf('\n  }\n', h0), hd = bs.slice(h0, h1);
+    const iG = hd.indexOf("b.classList.add('gone')"), iT = hd.indexOf('}, 700); }'), iD = hd.indexOf('if (B.opt.done)');
+    if (h0 < 0 || iG < 0 || iT < iG || iD < iT) fail('WS-863: boot.js hide() no longer runs done() in the cover\'s own task, before its 700-ms hide');
+    const W = { location: { search: '' } };
+    vm.runInNewContext(cf, { window: W, globalThis: W, console, document: undefined });
+    const C = W.CABIN_FAR; if (!C || typeof C.ready !== 'function') fail('WS-863: cabin_far.js made no CABIN_FAR.ready');
+    let builds = 0;
+    const model = () => ({ grp: {}, get data() { builds++; return null; } });   // build() reads m.data first: one read = one build
+    const m1 = model(); C.ready(null, m1); C.ready(null, m1);
+    if (builds !== 1 || m1.cabinFar !== null) fail('WS-863: one model built ' + builds + ' times (want 1)');
+    const m2 = model(); C.ready(null, m2);
+    if (builds !== 2) fail('WS-863: a changed aeroplane (a new model) did not build again');
+    ok('WS-863: the far cabin is made at the head of the roll-out (before the door shot, under the screen\'s own task), once per model; a new model builds again');
+  }
   { // 14: app.js's shaderProgress - THE TOTAL NEVER GROWS DURING A LOAD. Run on a driver that is handed 20 programs, then 20 more
     // a poll up to 120 (compileSliced's groups): the first visit passes no total; its end keeps 120; the next load passes 120, fixed
     const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8').replace(/\r\n/g, '\n');
