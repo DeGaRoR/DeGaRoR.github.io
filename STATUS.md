@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T05:18:17Z (UTC)
+- updated: 2026-12-31T05:18:55Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-31T05:18:17Z pilot-ref334-1 ended; holding
+- last progress: 2026-12-31T05:18:55Z pilot-ref334-1 DONE: exit 0; no variant climbed, all (B) rows cut; holding
 
 ## Queue (in order)
-RUNNING: pilot-ref334-1 (33557e0285, node probe, ~20-30 min) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 05:20Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -206,6 +206,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - pilot-birdq-4 (* A0 REDS for Pilot): DONE 02:2xZ 31 Dec, run.sh exit 0: the diag on dffa6a78b9 (lifts off at 12.0 s, 22.7 m/s), 00251b5d22 and 19c27d9b65 (identical: swing r -0.20, rudder to 0.95, decelerates from 9.6 m/s, ABORT 8.5 s); the after build has 8 engine bearers (S2TL/S2TR added) -> claude/ci-results-pilot-birdq-4
 - pilot-birdq-5 (* A0 REDS for Pilot): DONE 03:05Z 31 Dec, run.sh exit 0, 37 min: 72 cards, 69 flown, NO WANTED card; 3 not flown (names with a space split by run.sh's unquoted $(cat shard)) -> claude/ci-results-pilot-birdq-5 (NOTES_worker6.txt)
 - pilot-birdq-6 (* A0 REDS for Pilot): DONE 03:12Z 31 Dec, run.sh exit 0, BUILD 0, CENSUS 0: all 3 spaced names resolved; cessnaMetal (1) completed pass, flydiy-build (3) forced-landing warn, flydiy-build (4) forced-landing pass; no WANTED -> claude/ci-results-pilot-birdq-6
+- pilot-ref334-1 (* A0 REDS for Pilot): DONE 05:1xZ 31 Dec, run.sh exit 0 (CHECK 0, BUILD 0, PROBE 0): lift-off 21.6 s 120 mph rudder 57.3 deg; climbed 6 m / 1 m in 120 s, so all (B) rows cut under 60 m -> claude/ci-results-pilot-ref334-1
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
