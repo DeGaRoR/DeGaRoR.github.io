@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-31T10:56:44Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-31T12:23:28Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: idle - queue empty
-- last progress: 10:56Z b6t-7 PUSHED (250965eda): REDS C30F W 7 DONE 10:50:53: PASS 46 / FAIL 0 / NO VERDICT 0; all 18 lines exit 0; 0 OOM kills; no browser gate in the list.
-- queue: (empty)
+- running job: ws921-1 HERE; then b6s-7
+- last progress: 12:23Z b6s-7 queued (grandparent 05d1a4a4db yes; list read). CORRECTION: UISMOKE is NOT a browser gate (tools/test_ui_smoke.js runs the page's blocks in node vm on a stubbed DOM; my scan matched the word in comments) - my SKIPPED-BROWSER for UISMOKE on swirlnew-7 and on groundstore-1 3de0cae44e was wrong; ws921-1 runs it.
+- queue: ws921-1 (WS-921; 23a105e10c, 2 commits on master 6758e30af5 - checked; M1 count 1): RUNNING HERE since 12:15Z
+b6s-7 (Brutus-6 TRIAL slow half, W7 list: 6 gates + SOAR,GE + DERIVED list:8,10,1,17,23,57; claude/ci/b6s-1 9185378d8b, grandparent 05d1a4a4db checked): NEXT, by itself after ws921-1 is pushed
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
