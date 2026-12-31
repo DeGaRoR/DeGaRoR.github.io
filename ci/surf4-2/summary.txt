@@ -1,1 +1,7 @@
 RUNNING surf4-2 on WORKER-4 since 00:49Z, alone
+CHECK src/core/20_world.js | exit 0
+CHECK src/core/27_premises.js | exit 0
+CHECK tools/_reggrid_check.js | exit 0
+CHECK tools/run_gates.js | exit 0
+BUILD | exit 0 (log build.log; never committed)
+3 h COPY run_gates_long.js | the 10800_000 timer appears 1 time(s) | cmp run_gates.js run_gates_long.js: exit 1 (tools/run_gates.js tools/run_gates_long.js differ: char 209699, line 1958) - changed: yes
