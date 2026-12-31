@@ -12,3 +12,7 @@ ACCEPT    PASS   317.3 s
 GATE AUDIOENG: PASS
 AUDIOENG  PASS   165.2 s
 == line 5 start 10:24:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BENCHTIME
+   line 5 exit 0 10:25:02
+GATE BENCHTIME: PASS
+BENCHTIME PASS    52.8 s
+== line 6 start 10:25:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TRAILER
