@@ -22,3 +22,7 @@ pushed (after PROGRAMS): afdb411faf
 IMPHOLD exit 0, wall 2 s
 IMPHOLD peak tree RSS 22404 kB; peak single process 22404 kB (node)
 GATE IMPHOLD: PASS
+pushed (after IMPHOLD): 8d48f3fc7d
+IMPSHARE exit 0, wall 642 s
+IMPSHARE peak tree RSS 10432748 kB; peak single process 7057292 kB (chrome)
+GATE IMPSHARE: PASS
