@@ -4,3 +4,26 @@ b6t-W6 HEAD 0638c566c5845d4b862716392ceecba3e4866325 start 2026-12-31T10:17:26Z
 == line 2 start 10:17:29: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 2 exit 0 10:17:29
 == line 3 start 10:17:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISARDENT,LINKFLEX,PHONETRIP,BENCHTORN,STICKERFIT,SNOWFLY,COOL,WXMENU,PILLAR
+   line 3 exit 1 10:41:59
+GATE WXMENU: PASS
+GATE PHONETRIP: PASS
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 8825 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+GATE STICKERFIT: PASS
+GATE PILLAR: PASS
+GATE BENCHTORN: PASS
+GATE COOL: PASS
+GATE SNOWFLY: PASS
+GATE LINKFLEX - the wing's control rods ride the wing's flex (the T-RUEX, the page in node, a 2 g wing on the stand)
+GATE LINKFLEX: PASS
+WXMENU    PASS   120.8 s
+PHONETRIP PASS   413.2 s
+SKISARDENT FAIL   726.6 s
+STICKERFIT PASS   249.2 s
+PILLAR    PASS   188.8 s
+BENCHTORN PASS   280.5 s
+COOL      PASS   184.1 s
+SNOWFLY   PASS   336.0 s
+LINKFLEX  PASS   298.3 s
+== line 4 start 10:41:59: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=KTX2,COCKPITCTL,FOLDWRITTEN,ROUGHWHEEL,CARDFUZZ,LAWN,MOUNT,CLIP,ENERGY,FLOATS,PODEDITOR

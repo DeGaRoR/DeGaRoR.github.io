@@ -1,1 +1,1 @@
-RUNNING 10:17Z: lines done 2 of 6:    line 2 exit 0 10:17:29
+RUNNING 10:42Z: lines done 3 of 6:    line 3 exit 1 10:41:59
