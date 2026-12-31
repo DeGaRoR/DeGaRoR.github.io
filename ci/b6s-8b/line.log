@@ -1,0 +1,71 @@
+[run_gates] 0/2 jobs done · running WETFX-PAGE 30 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 60 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 90 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 120 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 150 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 180 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 210 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 240 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 270 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 300 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 330 s
+[run_gates] 0/2 jobs done · running WETFX-PAGE 360 s
+=== WETFX-PAGE ===
+ok   the Cub carries the wet body's pool (shared, with its contact state)
+  ok   on the stand: the pool hidden, 0 particles alive
+  ok   on the stand: the interaction field off
+  ok   linked before any contact: the spray pool yes (1), the field step yes (1), the field derive yes (1)
+  (programs linked on the stand: 363)
+  ok   the ditch: up to 17 wet groups read by the page in 121 frames (2.02 s of sim)
+  ok   the splash and the plough: up to 1257 particles alive
+  ok   the pool shown 81 frames, the field on 81, 346 stamps
+  ok   the first contact drew with the warmed programs: the spray pool same (1 -> 1), the field step same (1 -> 1), the field derive same (1 -> 1)
+  (programs 363 -> 368 meanwhile, the world's: srgb,atmo.inject | srgb,atmo.inject|hlod:out | srgb,atmo.inject|hlod:out | srgb,atmo.inject | srgb,atmo.inject)
+  ok   no page error ()
+  (after 7.0 s: 89 alive, the CG 0.35 m under the surface, flood 0.061365023773755224)
+  ok   the spray dies down as the aeroplane slows (89 alive against the peak 1257)
+  ok   no page error after 300 frames more
+
+GATE WETFX-PAGE: PASS
+[run_gates] 1/2 jobs done · running GPSFACE 8 s
+[run_gates] 1/2 jobs done · running GPSFACE 38 s
+[run_gates] 1/2 jobs done · running GPSFACE 68 s
+[run_gates] 1/2 jobs done · running GPSFACE 98 s
+[run_gates] 1/2 jobs done · running GPSFACE 128 s
+[run_gates] 1/2 jobs done · running GPSFACE 158 s
+[run_gates] 1/2 jobs done · running GPSFACE 188 s
+[run_gates] 1/2 jobs done · running GPSFACE 218 s
+[run_gates] 1/2 jobs done · running GPSFACE 248 s
+[run_gates] 1/2 jobs done · running GPSFACE 278 s
+[run_gates] 1/2 jobs done · running GPSFACE 308 s
+[run_gates] 1/2 jobs done · running GPSFACE 338 s
+[run_gates] 1/2 jobs done · running GPSFACE 368 s
+[run_gates] 1/2 jobs done · running GPSFACE 398 s
+[run_gates] 1/2 jobs done · running GPSFACE 428 s
+=== GPSFACE ===
+E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.54; G2815 the pair 1.13
+  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.08, GPS repaint 0.31 (track-up 0.31, nav 0.31), a key 0.08
+  F cub + glass: GPS plate at 0.002, 0.136 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cub + portable: GPS plate at -0.002, 0.160 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cessna + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + portable: GPS plate at -0.180, 0.311 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F jodel + portable: GPS plate at 0.214, 0.111 (pilot 0.215); 11 dials; 10 breakers in 1 row(s)
+  F jodel + glass: GPS plate at 0.108, 0.127 (pilot 0.215); 10 dials, no room: com; 9 breakers in 2 row(s)
+  F rufus + glass: GPS plate at 0.002, -0.044 (pilot 0.000); 6 dials; 7 breakers in 1 row(s)
+  F metal + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cessna + flat: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flat:copilot: GPS plate at -0.037, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+
+──────── summary ────────
+WETFX-PAGE PASS   382.4 s
+GPSFACE   PASS   440.4 s
+total            822.8 s
+wall             822.8 s  (jobs 2)
+
+BATTERY: PASS
+line exit 0, wall 823 s
