@@ -1,0 +1,5 @@
+id: planes-chinookknown-3 (from * A0 REDS, a Brutus-6 cure)
+ref: claude/ready/planes-chinookknown-3 = e91a199c5f195cb29e89189e542fab03a80e44fe (brutus5-final-3 e7faf15733 an ancestor: checked)
+start UTC: 2026-12-31T06:35:27Z
+nproc: 4
+runner: [CLOUD] WORKER-9, alone; A in fresh worktree w_ck3a; M1 in a second fresh worktree w_ck3m at the same SHA (the copy), the fixture edited there only, nothing committed
