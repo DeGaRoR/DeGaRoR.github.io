@@ -143,3 +143,16 @@ build: exit 0, 4 s (never committed)
   the 15d / 15e / 10e rows:
       FAIL 10e WS-907 THE USER'S ROW IS THE CEILING: a grass type above it (dens 3, h 2 m) plants at dens 1 and 1.2 m, the lakeshore's at its own cap 1.4 m (PLANTCUTS-9); ?typecap=0 its own; the meadow the same either way  ({"capped":[1,2,12],"typecap0":[3,2,36],"shore":[1,1.4,12],"shore0":[3,2,36],"meadow":[1,0.3,12],"meadow0":[1,0.3,12],"hCap":0})
   undone; source diff now: '' EMPTY
+
+== SUMMARY:
+[A] COMMITHYGIENE PASS (wall 2 s, exit 0; peak tree RSS 168 MB at 12:08:40; peak single process 95 MB (/opt/node22/bin/node _commit_hygiene.js ))
+[A] COVER PASS (wall 77 s, exit 0; peak tree RSS 1372 MB at 12:09:59; peak single process 1334 MB (/opt/node22/bin/node _cover_check.js ))
+[A] GREENGRASS PASS (wall 55 s, exit 0; peak tree RSS 762 MB at 12:10:42; peak single process 724 MB (/opt/node22/bin/node _greengrass_check.js ))
+[M1] COVER FAIL (wall 72 s, exit 1; peak tree RSS 1377 MB at 12:12:16; peak single process 1338 MB (/opt/node22/bin/node _cover_check.js ))
+[M8] COVER FAIL (wall 75 s, exit 1; peak tree RSS 1361 MB at 12:13:41; peak single process 1322 MB (/opt/node22/bin/node _cover_check.js ))
+[M11] COVER FAIL (wall 76 s, exit 1; peak tree RSS 1353 MB at 12:15:06; peak single process 1314 MB (/opt/node22/bin/node _cover_check.js ))
+[M12] COVER FAIL (wall 73 s, exit 1; peak tree RSS 1410 MB at 12:16:29; peak single process 1371 MB (/opt/node22/bin/node _cover_check.js ))
+[M13] COVER FAIL (wall 72 s, exit 1; peak tree RSS 1370 MB at 12:17:50; peak single process 1331 MB (/opt/node22/bin/node _cover_check.js ))
+[M14] COVER FAIL (wall 72 s, exit 1; peak tree RSS 1380 MB at 12:19:12; peak single process 1342 MB (/opt/node22/bin/node _cover_check.js ))
+[M15] GREENGRASS FAIL (wall 52 s, exit 1; peak tree RSS 780 MB at 12:20:01; peak single process 742 MB (/opt/node22/bin/node _greengrass_check.js ))
+[M16] GREENGRASS FAIL (wall 52 s, exit 1; peak tree RSS 751 MB at 12:21:03; peak single process 713 MB (/opt/node22/bin/node _greengrass_check.js ))

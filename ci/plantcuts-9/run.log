@@ -22,3 +22,5 @@
 12:20:15 [M15] GREENGRASS FAIL (52 s, exit 1)
 12:20:23 START M16 GREENGRASS
 12:21:17 [M16] GREENGRASS FAIL (52 s, exit 1)
+12:21:21 git status (tracked, built aside) at the end: 
+12:21:26 worktree removed
