@@ -85,3 +85,9 @@ DERIVED   PASS  1884.7 s  [18 shards]
    timing:      called in one plain build: derived 1, over 0
    timing:      called in one plain build: derived 3, over 0
 == PATCHWORKER start 02:49:53: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER
+   PATCHWORKER exit 0 02:57:19; peak RSS of all node processes 7670 MB, of the biggest one 7583 MB (7765092 /opt/node22/bin/node --max-old-space-size=6144 /tmp/claude-0/s/037449165271/scratchpad/f2/wt/flyDiy/tools/_patchworker_check.js --ch); OOM kills during 0
+GATE PATCHWORKER - build 2d2107ee4ebb; the worker child: {"on":true,"seq":2,"asked":4523,"used":4523,"here":0,"batches":142,"workerMs":12592.950307000108,"waitMs":48.989999999955444,"why":"asked","matmap":"worker","matMs":1533} | the house worker {"kept":0}
+GATE PATCHWORKER: PASS
+PATCHWORKER PASS   445.5 s
+   timing:   the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 1533 ms in the worker)
+== TOWNSLICE start 02:57:19: NODE_OPTIONS=--max-old-space-size=13000 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOWNSLICE
