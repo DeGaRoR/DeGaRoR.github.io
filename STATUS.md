@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-31T17:11:53Z (UTC)
+- updated: 2026-12-31T17:28:24Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: dmgupload-final HERE (urgent): run2 going, then DIAG
-- last progress: 17:11Z dmgupload-final run1 (shard 0/3, direct): exit 1, GATE DMGUPLOAD: FAIL - '  FAIL  metal: THE WRECK RIDES THE NEXT FLIGHT (crash -> the shed -> roll-out): 0 cut-copy twins, 0 wing-structure meshes, drawn beyond the fresh aeroplane: Mesh 149 -> 150 (bake off)'; the roll-out shot after the crash: frames 0 (the shot row tests nothing). run2 and DIAG follow (~17:45Z).
+- running job: dmgupload-final HERE (urgent): DIAG run going
+- last progress: 17:28Z dmgupload-final run2: exit 1, GATE DMGUPLOAD: FAIL, the same row word for word ('... drawn beyond the fresh aeroplane: Mesh 149 -> 150 (bake off)'). DIAG copy: counts 1 1 1 1, node --check ok, running (~17:44Z).
 - queue: dmgupload-final (URGENT, release decision; claude/ci/brutus6-final-built 5821f9cdfc, SHA checked; counts 1/1/1/1): RUNNING HERE since 16:52Z
 
 ## With helpers / alongside
