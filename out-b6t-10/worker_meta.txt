@@ -1,0 +1,5 @@
+b6t-10 (A0 REDS), WORKER-10, its own container, ALONE (nothing else running)
+HEAD 0638c566c5845d4b862716392ceecba3e4866325 (want 0638c566c5845d4b862716392ceecba3e4866325); parent 05d1a4a4db45c3c3551f7eddd5128e26fe92124b (want 05d1a4a4db)
+UTC start 2026-12-31T10:15:31Z; nproc 4; node v22.24.0
+command, from the repo root: NODE_OPTIONS=--max-old-space-size=13000 bash ci/b6t/run.sh 10 "/workspace/wt/b6t/out-b6t-10" (as committed: ci/b6t/b6t-W10.txt, 17 lines: the build, the 3 h copy, 15 gate lines)
+pushed: summary.txt + the log of every line with a GATE ... FAIL or no GATE PASS/FAIL line (lines 1-2: only if not exit 0), after every line
