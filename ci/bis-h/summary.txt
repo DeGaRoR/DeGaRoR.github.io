@@ -1,0 +1,16 @@
+bis-h: master 6758e30af59175d5cf6f466f64d63c3ee72989ca + claude/ws886-1 (A0 named claude/ready/ws886-1, not on the remote; the SHA matches claude/ws886-1) 297bd1b68257293aa11fc53cb80637bc6b62cef1
+== git log --oneline 6758e30af5..297bd1b68257293aa11fc53cb80637bc6b62cef1
+297bd1b682 WS-886: under the loading screen the forest fill takes the flat budget, the room once the picture shows (Perf 29-30 Dec: the Plateau's 'settle' step 28 -> 33-36 s since WS-836's room, home unchanged)
+== merge exit 0; HEAD 35da5ed1b12079289e1e6d8c64104ee29f47c87c parents 6758e30af5 297bd1b682
+== git diff --stat 6758e30af5 HEAD -- flyDiy/src
+ flyDiy/src/viewer/render_world.js | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+== BUILD exit 0
+EDIT 1 tools/_posetol_check.js: count 1
+EDIT 2 tools/_dmg_upload_check.js: count 1
+EDIT 3 tools/_dmg_upload_check.js: count 1
+EDIT 4 tools/_dmg_upload_check.js: count 1
+EDIT 5 tools/_dmg_upload_check.js: count 1
+ flyDiy/tools/_dmg_upload_check.js | 8 ++++----
+ flyDiy/tools/_posetol_check.js    | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)

@@ -1,0 +1,7 @@
+id: bis-h (from * A0 REDS, urgent: hunting the POSETOL / DMGUPLOAD red of Brutus-6; DIAGNOSTIC run)
+tree: master 6758e30af59175d5cf6f466f64d63c3ee72989ca + claude/ws886-1 (A0 named claude/ready/ws886-1, not on the remote; the SHA matches claude/ws886-1) = 297bd1b68257293aa11fc53cb80637bc6b62cef1 (git merge --no-ff --no-edit, local only, never pushed)
+start UTC: 2026-12-31T17:45:40Z
+nproc: 4
+node: v22.24.0
+NODE_OPTIONS=--max-old-space-size=13000, alone
+edits: A0's 5 print-only diagnostic replacements on the working copy of tools/_posetol_check.js and tools/_dmg_upload_check.js (never committed)
