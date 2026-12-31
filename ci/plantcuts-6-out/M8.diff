@@ -1,0 +1,13 @@
+diff --git a/flyDiy/src/viewer/cover_ring.js b/flyDiy/src/viewer/cover_ring.js
+index 936c10973b..6c4fd7a5ad 100644
+--- a/flyDiy/src/viewer/cover_ring.js
++++ b/flyDiy/src/viewer/cover_ring.js
+@@ -1928,7 +1928,7 @@ var COVER_RING = (() => {
+             // PLANTCUTS-5 (A0 31 Dec: a dropped plant must cost its draws only): a bed's plant that goes at the end (a dropped bed, the clump
+             // field's gap) takes here exactly the draws it would take below - the size (one, either branch) and the colour's vary (one, any
+             // non-shrub with vary) - and goes: no walk, no height, no colour, no matrix, no write. The cell's stream is the same
+-            if (patch && !keepMine) { RR(); if (!isShrub && vary) RR(); continue; }
++            if (patch && !keepMine) { RR(); continue; }
+             // BERRY-THICKETS (the user 8 Nov, via A0: "keep optimizing what we have, the flowers and the berry bushes"): the bushes
+             // stood as an even scatter. A clump field of the species' own (16 m) gathers them into thickets with open ground
+             // between, WITHOUT ONE BUSH MORE: a bush in a gap walks up the field (three steps at most, inside its cell, each landing
