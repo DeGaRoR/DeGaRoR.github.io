@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-31T17:56:50Z)
+# WORKER-3 status (2026-12-31T18:15:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -3150,6 +3150,18 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
     DIAG f146 game cockpit cg -151.8113,31.7339,614.7990 t 2.7667
     DIAG f146 ref cockpit cg -151.8113,31.7339,614.7990 t 2.7667
   DMGUPLOAD shard 0 running, ~15 min.
+[18:15Z] * A0 REDS: bis-b DONE 18:15Z, PUSHED: claude/ci-results-bis-b 095f61619a (summary.txt; posetol.log, dmgupload.log in full; merge.txt). TREE master 6758e30af5 + groundstore-1 7255f9e739 (clean merge, built, the 5 print edits at count 1 each).
+  POSETOL: exit 0, 690 s, GATE POSETOL: PASS, peak 9854 MB (cockpit 0.038 px; NEGATIVE CONTROL 877 mesh-frames over; posted 17:58Z).
+  DMGUPLOAD --shard=0/3: exit 0, 1108 s, GATE DMGUPLOAD: PASS, peak 10002 MB, no FAIL row. No DIAG line: the diff list is empty ('extra':[]), so the DIAG push never fires. Its metal lines word for word:
+    metal: fresh - 396 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":10,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 396 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19155,"subs":30214,"contexts":3}; drawn meshes by class {"mesh":55,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":161,"merge":{"ext":{"from":100,"to":3,"bones":33,"verts":526956,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+    metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+    metal: fold buffers checked fresh 50, after 50 (by class {"mesh":346,"fold":50})
+    metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+    metal, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+    metal: fresh - 1203 drawn buffers checked, 0 stale; the crash {"br":159,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1203 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20587,"subs":57307,"contexts":3}; drawn meshes by class {"mesh":160,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+    metal THE ROLL-OUT SHOT: fresh - {"frames":665,"worst":0,"shot":664}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+    metal: the wreck objects at the crash {"twins":55,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  VERDICT FOR THE HUNT: groundstore-1 alone on master turns NEITHER POSETOL NOR DMGUPLOAD shard 0 red. Queue EMPTY; W3 free.
 
 ## Running now
 none
