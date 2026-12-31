@@ -55,3 +55,4 @@ MICRO | exit 0 | GATE MICRO: PASS | peak RSS 2980 MiB summed tree / 2946 MiB lar
 MICRO     PASS   200.0 s
 UISMOKE | exit 0 | GATE UISMOKE: PASS | peak RSS 519 MiB summed tree / 481 MiB largest process | wall 237.9 s | 03:19:54-03:23:52Z
 UISMOKE   PASS   237.7 s
+DONE surf4-2 03:24:01Z
