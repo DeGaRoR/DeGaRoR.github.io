@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-31T07:48:29Z (UTC)
+- updated: 2026-12-31T07:48:54Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING
-- last progress: 2026-12-31T07:48:29Z pilot-rudassist-1hb ended (with the --verbose extra); holding
+- last progress: 2026-12-31T07:48:54Z pilot-rudassist-1hb DONE: RUDDERASSIST PASS, COMMITHYGIENE PASS, FLIGHTREC HELD; holding
 
 ## Queue (in order)
-RUNNING: pilot-rudassist-1hb (f835073afa, RUDDERASSIST long + COMMITHYGIENE; FLIGHTREC line HELD) -> then HOLDING. HELD for a decision: ws846u-1n.
+HOLDING (since 07:50Z 31 Dec). HELD for a decision: ws846u-1n (PREMISES, PAVEMENT timing rows); pilot-rudassist-1hb FLIGHTREC line (row 6 wall-clock).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -216,6 +216,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - pilot-aircheck-1 (* A0 REDS for Pilot): DONE 06:34Z 31 Dec, run.sh exit 0 (CHECK 0, BUILD 0, SMOKE 0 [0.05 s cap, all zeros by design], PROBE 0), 14 min 53 s: 36 cases lifted off; LARGEST NEW wheels heading 8.0 (Cub R D50), air heading 8.1 (Jodel R D100); 12 mutants all swung 57-92 deg (4 LOOPED, 1 no lift-off) -> claude/ci-results-pilot-aircheck-1
 - pilot-aircheck-2 (* A0 REDS for Pilot): DONE 06:55Z 31 Dec, run.sh exit 0 (all steps 0), 15 min 22 s: NEW RED (air) on Cub L D100 LIVE, Jodel R D100 LIVE+NEW, Jodel L D100 LIVE; air mutants RED with wheels green; 12 ground mutants RED -> claude/ci-results-pilot-aircheck-2 (NOTES)
 - pilot-aircheck-3 (* A0 REDS for Pilot): DONE 07:16Z 31 Dec, run.sh exit 0 (all steps 0), 15 min 52 s: all 36 BAND green (Jodel R D100 NEW OLD RED -> green); air, into-wind and ground mutants all RED -> claude/ci-results-pilot-aircheck-3 (NOTES)
+- pilot-rudassist-1hb (* A0 REDS for Pilot): DONE 07:48Z 31 Dec: committed run.sh exit 0 - RUDDERASSIST PASS 703.5 s, COMMITHYGIENE PASS, FLIGHTREC HELD (row 6 wall-clock, killed, NO VERDICT); extra --verbose RUDDERASSIST PASS 697 s with every row line -> claude/ci-results-pilot-rudassist-1hb
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
