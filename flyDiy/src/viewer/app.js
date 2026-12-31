@@ -18783,7 +18783,7 @@
     return eyes;
   }
   // a slice of `sliceMs` a task (`gapMs` between) until every eye's cells stand, or `alive()` says stop
-  function revealPlant(sliceMs, gapMs, alive) {
+  function revealPlant(sliceMs, gapMs, alive, warm) {   // (warm: the ground store's warm too - the boot's call alone, behind the loading screen)
     if (REVEAL_PLANT_OFF || !WF || !WF.coverPlant) return Promise.resolve(null);
     const eyes = revealEyes(); if (!eyes) return Promise.resolve(null);
     const t00 = performance.now(); let built = 0, tasks = 0, GW, gw0 = 0;   // (GW: the ground store's warm, WS-909)
@@ -18793,8 +18793,9 @@
         let r; try { r = WF.coverPlant(eyes, sliceMs); } catch (e) { console.warn('reveal plant:', e && e.message); return res(null); }
         built += r.built; tasks++;
         // WS-909: then the grass's ground store round the stand (?groundstore=1; null off), a slice a task as the planting, its own budget
-        // (cover_ring groundWarm: 2 s of work at most, A0) - what it spent in FLYDIY_GROUND_WARM, beside the planting's
-        if (r.done && GW === undefined) { const a = standAnchor(); GW = a && WF.groundWarm ? WF.groundWarm(a[0], a[2]) : null; gw0 = performance.now(); }
+        // (cover_ring groundWarm: 2 s of work at most, A0) - what it spent in FLYDIY_GROUND_WARM, beside the planting's. ONLY UNDER THE
+        // LOADING SCREEN (A0 31 Dec: never in sight) - the boot's call; the roll-out shot's plants alone, the store kept from the boot
+        if (r.done && GW === undefined && warm) { const a = standAnchor(); GW = a && WF.groundWarm ? WF.groundWarm(a[0], a[2]) : null; gw0 = performance.now(); }
         if (r.done && GW) { let d = false; try { d = GW.step(sliceMs); } catch (e) { console.warn('ground warm:', e && e.message); d = true; }
           if (d) { window.FLYDIY_GROUND_WARM = { wall: Math.round(performance.now() - gw0), rings: GW.stat() }; GW = null; } else { setTimeout(tick, gapMs || 0); return; } }
         if (r.done) { window.FLYDIY_REVEAL_PLANT = { built, tasks, ms: Math.round(performance.now() - t00) }; return res(window.FLYDIY_REVEAL_PLANT); }
@@ -18803,7 +18804,7 @@
       tick();
     });
   }
-  window.FLYDIY_REVEAL_PLANT_NOW = () => revealPlant(1e9);
+  window.FLYDIY_REVEAL_PLANT_NOW = () => revealPlant(1e9, 0, null, true);   // (the harness's boot: the warm as the boot's)
   window.FLYDIY_REVEAL_EYES = () => revealEyes();   // (the probe's view of them)   // (tools/perf/reveal_probe.js: the harness's boot takes the synchronous path)
   // G1998e (HWCOV, CLOUD-MRT-WARM): the clouds' march drawn once into its two-target layout under the screen (clouds.js
   // warmDraw: ANGLE links the first output only, and the first live march built the two-output shader on the GPU process -
@@ -19284,7 +19285,7 @@
         .then(() => { if (inGarage && gfLive()) { const t0 = performance.now();
             return (LAB.gfS.warm ? worldViewWarmDraw(craftInWorldNow).then(n => { LAB.gfS.warmDrawn = n; return shadowWarm(); }).then(() => LAB.gfS.bufWarm ? worldBuffersWarm() : null).then(() => { LAB.gfS.cloudLate = Math.round(performance.now()); cloudsWarm(); LAB.gfS.warmMs = Math.round(performance.now() - t0); })
               .catch(e => { LAB.gfS.warmErr = String(e && e.message); }) : Promise.resolve()).then(() => hviewBoot()); }
-          if (inGarage) return Promise.resolve(worldWarmDraw()).then(shadowWarm).then(cloudsWarm).then(() => revealPlant(120, 0, () => inGarage)).then(() => hviewBoot());
+          if (inGarage) return Promise.resolve(worldWarmDraw()).then(shadowWarm).then(cloudsWarm).then(() => revealPlant(120, 0, () => inGarage, true)).then(() => hviewBoot());
           return shadowWarm().then(() => { cloudsWarm(); mirrorWarmAsk(); holdRender = false; return framesRendered(2); }); }));   // (REVEAL-HITCH: the stand's grass; W6: the shadow pass's first draws, every program's first use; G1998e: the clouds' march; G3630: the view out of the door)
     } },
   ];
