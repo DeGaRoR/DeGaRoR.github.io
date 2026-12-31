@@ -1,0 +1,7 @@
+== git log --oneline 6758e30af5..ab62348a7fc08b45adf88f6a0edcbe0ccbf5c5e5
+ab62348a7f RWYSRC-3 (WS-811): GATE RWYSRC and the cone census read the DC-3 from builds/candidates/dc3_2026-10.json (builds/dc3_2026-10.json does not exist: ENOENT, as liftoff-13prof showed)
+eeb1fb1138 RWYSRC-2 (WS-811): tools/_rwycone_census.js - every house, prop, car or parked aeroplane of the shipped record inside a climb-out, against the C172's and the DC-3's path (A0 28 Dec; not a row)
+59d6d063a2 RWYSRC-1 (WS-811): the runway model reads the world's own record only, never what the viewer draws or streams; GATE RWYSRC (A0 28 Dec, the Plateau C172: Gamer left w15 east and crashed, Retro left west)
+== git diff --stat 6758e30af5 HEAD -- flyDiy/src
+ flyDiy/src/core/43_pilot.js | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)

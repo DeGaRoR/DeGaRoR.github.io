@@ -1,0 +1,8 @@
+Merge made by the 'ort' strategy.
+ flyDiy/src/core/43_pilot.js     | 15 ++++++-
+ flyDiy/tools/_rwycone_census.js | 58 +++++++++++++++++++++++++++
+ flyDiy/tools/_rwysrc_check.js   | 89 +++++++++++++++++++++++++++++++++++++++++
+ flyDiy/tools/run_gates.js       |  2 +
+ 4 files changed, 163 insertions(+), 1 deletion(-)
+ create mode 100644 flyDiy/tools/_rwycone_census.js
+ create mode 100644 flyDiy/tools/_rwysrc_check.js

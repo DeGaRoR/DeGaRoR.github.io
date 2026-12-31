@@ -1,1 +1,8 @@
 RUNNING bis-c on WORKER-4 since 17:44Z, alone
+MERGE: clean (exit 0)
+tree HEAD (local merge, never pushed) 005cb7eb08eb6c170e986f4c1b3f0505403126cc; parents 6758e30af5 ab62348a7f
+git log --oneline 6758e30af5..claude/ready/pilot-rwysrc-7: 3 commit(s); diff --stat of flyDiy/src:  1 file changed, 14 insertions(+), 1 deletion(-) (both in tree.txt)
+BUILD | exit 0 (never committed)
+DIAG EDITS | tools/_posetol_check.js replacement 1: 1;tools/_dmg_upload_check.js replacement 1: 1;tools/_dmg_upload_check.js replacement 2: 1;tools/_dmg_upload_check.js replacement 3: 1;tools/_dmg_upload_check.js replacement 4: 1;EDITS MADE;
+CHECK tools/_posetol_check.js after the edit | exit 0
+CHECK tools/_dmg_upload_check.js after the edit | exit 0
