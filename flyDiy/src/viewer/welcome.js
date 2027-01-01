@@ -399,6 +399,9 @@
     } catch (e) {}
     const card = el('div', 'wcard'); o.appendChild(card);
     card.appendChild(el('div', 'wbrand', ((typeof GAME_NAMES !== 'undefined' && GAME_NAMES.game) || 'the game')));   // WINGSMITH: the game's name (01_names.js)
+    // WS-947 (the user 1 Jan 2027: "it's not supported in Firefox right now"): measured on a 3080, 14 pictures a second against Chrome's 33 (no
+    // multi-draw there). A computer's Firefox only: on an iPhone every browser is Apple's engine; the Lab runs well in it and has no menu
+    if (badBrowser(W.navigator)) { const p = el('p', 'wff', 'Firefox isn’t supported right now: the game runs less than half as fast there. Please open it in Chrome or Edge.'); p.style.cssText = 'margin:10px 0 12px;padding:9px 12px;border:1px solid #ffb257;border-radius:8px;color:#ffb257;font-size:14px;line-height:1.45'; card.appendChild(p); }
     (W.document.body || W.document.documentElement).appendChild(o);
     return { o, card };
   };
@@ -575,6 +578,7 @@
     careersWrite(store, X);
     return read(store, CAREER_PRE + id) == null;
   };
+  const badBrowser = nav => { const u = String((nav && nav.userAgent) || ''); return /Firefox\/\d/.test(u) && !/Seamonkey|Android|Mobile|Tablet|FxiOS/i.test(u) && !W.FLYDIY_LAB_SITE; };   // (WS-947)
   // the career a load plays: the page globals app.js reads (welcome.js writes them alone, like FLYDIY_MODE)
   const careerChoose = (id, name) => { W.FLYDIY_CAREER_ID = id; W.FLYDIY_CAREER_NAME = name || null; };
   // (query, navigator, host) -> { mode: a MODES entry, or null for the menu; why; asked: what ?mode= said }. Pure, GATE GFX

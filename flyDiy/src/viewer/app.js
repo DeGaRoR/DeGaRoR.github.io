@@ -20847,6 +20847,17 @@
       put('engM' + L.i, L.mark, 'translateY(' + (-58 * v).toFixed(1) + 'px)');
     }
   }
+  // WS-943 (the user 1 Jan 2027: "very small mappings there and ensure they remain live"): the keys at the ends of the gauges, read from the
+  // mapping each tick (a write only on a change); a control with no key has an empty end
+  function ctlKeys(el) {
+    const L = CS.keys || (CS.keys = [...el.querySelectorAll('.csK')].map(n => ({ n, at: n.dataset.k.split('.'), t: null, on: false })));
+    if (!INP || !INP.keyAt) return;
+    for (const k of L) {
+      const c = INP.keyAt(k.at[0], k.at[1]), t = c ? INP.keyLabel(c) : '', on = !!c && INP.keyDown(c);
+      if (t !== k.t) { k.t = t; k.n.textContent = t; }
+      if (on !== k.on) { k.on = on; k.n.classList.toggle('on', on); }
+    }
+  }
   function ctlStrip() {
     const el = CS.el || (CS.el = $('ctlStrip'));
     if (!el) return;
@@ -20857,6 +20868,7 @@
     const E = CS.E || (CS.E = { tag: $('csTag'), trimT: $('csTrimT'), trim: $('csTrim'), dot: $('csDot'), tr: el.querySelectorAll('.csTr'),
       rud: $('csRud'), toeL: $('csToeL'), toeR: $('csToeR'), thr: $('csThr'), thrT: $('csThrT'), flap: $('csFlap'), flapT: $('csFlapT'),
       gearC: $('csGearC'), gear: $('csGear'), gearT: $('csGearT'), eng: $('csEng') });
+    ctlKeys(el);
     const c = sim.ctl, o = sim.out || {}, K = CS.k;
     const cl = (v, a, b) => Math.max(a, Math.min(b, +v || 0));
     const put = (key, node, v) => { if (node && K[key] !== v) { K[key] = v; node.style.transform = v; } };

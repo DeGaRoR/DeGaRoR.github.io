@@ -138,6 +138,8 @@
     return true;
   };
   const treeTop = c => { let n = 0, t = 0; for (const s of c.subjects || []) { const h = s.bb ? s.bb[4] : (s.h || 0); if (h > 0) { n++; t += h; } } return n ? t / n : 0; };   // (TREELIGHT: 0 = no foot)
+  const TREE_OWN = !(typeof location !== 'undefined' && /[?&]treeown=0(?:&|$)/.test(location.search || ''));
+  const ownTop = f => { const m = TREE_OWN && !TREELIGHT_OLD && isTree(f.col) ? treeTop(f.col) : 0, h = f.sub.bb ? f.sub.bb[4] : (f.sub.h || 0); return m > 0 && h > 0 ? Math.max(1, Math.min(255, Math.round(64 * h / m))) : 0; };   // (WS-939: 64 = the mean)
   function treeList(kind) {
     if (!PACK) return [];
     const out = [];
@@ -689,17 +691,21 @@
   // tree material is its collection's, trees.js treeBuild). ONE pair for both: render_world's uIRoot IS this object, so TREE_LOD.imp({ root,
   // rootH }) moves the cards and the 3D trees at once. A material with no top (uTTop 0: every plant but the trees; ?treelight=old: the
   // trees too) takes 1.0 exactly - today's picture to the bit. One varying, the same programs
+  // (1 Jan 2027, the user on the pictures: "your gradient is really like almost hard black at the bottom ... make this one less black": 0.84 -> 0.5)
   let TREELIGHT_OLD = false; try { TREELIGHT_OLD = /[?&]treelight=old(?:&|$)/.test(location.search || ''); } catch (e) {}
   // TREELIGHT-3 (the user 30 Dec 15:28 "84 and 100%"; 15:31 "the bottom of the gradient should be set too, or the middle point. In the forest,
   // trees are shaded high up. Could we have random variation per tree, just a little?"): FOUR values, x how dark, y0 dark up to here, y1 full
   // light from here, w the variation - each tree shifts y0 and y1 by +-w and x by +-w/2, from a hash of ITS FOOT in the world (treeSwayPh, the
   // sway's own: the card and its 3D tree read the same foot, so nothing jumps). factor = 1 - x' (1 - smoothstep(y0', y1', h)). ?treelight=old:
   // the cards' law of before (0.6, 0 .. 0.75, no variation) and no 3D foot. treeRootK: the 3D side's share of x (1 = the cards')
-  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? (TREELIGHT_OLD ? new THREE.Vector4(0.6, 0, 0.75, 0) : new THREE.Vector4(0.84, 0, 1.0, 0.08)) : { x: 0.84, y: 0, z: 1.0, w: 0.08 } }, U_TTOP_OFF = { value: 0 }, U_TROOTK = { value: 1 };
+  const U_TROOT = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? (TREELIGHT_OLD ? new THREE.Vector4(0.6, 0, 0.75, 0) : new THREE.Vector4(0.5, 0, 1.0, 0.08)) : { x: 0.5, y: 0, z: 1.0, w: 0.08 } }, U_TTOP_OFF = { value: 0 }, U_TROOTK = { value: 1 };
   const TROOT_RND = rnd => '(vec2(treeSwayPh(' + rnd + ' + vec2(37.0, 11.0)), treeSwayPh(' + rnd + ' + vec2(-53.0, 71.0))) * 0.15915494)';   // (two numbers 0..1 from a foot; the cards' too, render_world)
   const TROOT_LAW = (U, h, r, k) => '{ vec2 _tr = ' + r + ' * 2.0 - 1.0; float _tx = clamp(' + U + '.x' + k + ' + 0.5 * ' + U + '.w * _tr.y, 0.0, 1.0), _t0 = ' + U + '.y + ' + U + '.w * _tr.x;\n'
     + '  diffuseColor.rgb *= 1.0 - _tx * (1.0 - smoothstep(_t0, max(' + U + '.z + ' + U + '.w * _tr.x, _t0 + 1e-3), ' + h + ')); }';   // (a material with no top: h 1e4, the factor 1.0 exactly)
-  const TROOT_VS = 'vTH = uTTop > 0.0 ? position.y / uTTop : 1e4;\n{ mat4 _trM = modelMatrix;\n#ifdef USE_INSTANCING\n  _trM = _trM * instanceMatrix;\n#elif defined( USE_BATCHING )\n  _trM = _trM * batchingMatrix;\n#endif\n  vTR = ' + TROOT_RND('_trM[3].xz') + '; }';
+  // WS-939 (the user 1 Jan 2027: "the small trees are completely swallowed in the darkening ... should be a percentage of the tree height"): h is the
+  // point's share of ITS OWN tree's height. uTTop is the collection's mean top; tTop, a byte a vertex, this tree's top over it (x 64, 0 = the mean,
+  // as before - a mesh without the attribute too). ?treeown=0 = the mean for all (the A/B)
+  const TROOT_VS = 'vTH = uTTop > 0.0 ? position.y / (uTTop * (tTop > 0.5 ? tTop / 64.0 : 1.0)) : 1e4;\n{ mat4 _trM = modelMatrix;\n#ifdef USE_INSTANCING\n  _trM = _trM * instanceMatrix;\n#elif defined( USE_BATCHING )\n  _trM = _trM * batchingMatrix;\n#endif\n  vTR = ' + TROOT_RND('_trM[3].xz') + '; }';
   const TROOT_FS = 'if (uBakeAlb < 0.5) ' + TROOT_LAW('uTRoot', 'vTH', 'vTR', ' * uTRootK');   // (never in the sheets' bake: the card takes its own uIRoot - A0's catch, treelight-2)
   // WS-064 THE ROOT'S FLOOR (the user 30 Nov ~11:05: "If it's too dark, then don't darken it anymore ... it could very well be the dead
   // grass ... or maybe a very dark green grass already. But really there's a point it shouldn't cross, and I think that should be the key.
@@ -912,7 +918,7 @@
         vs = swayOnce(vs);   // a tree sways on its foot's phase (the one law; it was gl_InstanceID's, which a rebuilt block re-sorts)
         vs = declOnce(vs, SWAY_DECL);
         vs = declOnce(vs, 'varying float vAoV;');
-        vs = declOnce(vs, 'uniform float uTTop; varying float vTH; varying vec2 vTR;');
+        vs = declOnce(vs, 'attribute float tTop; uniform float uTTop; varying float vTH; varying vec2 vTR;');
         if (isLeaf) { vs = declOnce(vs, 'uniform float uCrownN;'); vs = vs.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + CROWN_VS).replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\n' + CROWN_V); vs = declOnce(vs, 'varying vec3 vCrownV;'); }
         sh.vertexShader = declOnce(vs, 'attribute float aoV;'); }
       if (mat.userData.fade) fadeInject(sh, mat.userData.fadeSet, mat);
@@ -1056,6 +1062,7 @@
       g.setAttribute('normal', new THREE.BufferAttribute(d.nrm, 3));
       g.setAttribute('uv', new THREE.BufferAttribute(d.uv, 2));
       g.setAttribute('aoV', new THREE.BufferAttribute(d.ao, 1));
+      g.setAttribute('tTop', new THREE.BufferAttribute(new Uint8Array(d.ao.length).fill(ownTop(found)), 1));   // (WS-939)
       g.setIndex(new THREE.BufferAttribute(d.idx, 1));
       const M = (found.col.materials || {})[d.mat] || {};
       const cutout = M.mode && M.mode !== 'OPAQUE';

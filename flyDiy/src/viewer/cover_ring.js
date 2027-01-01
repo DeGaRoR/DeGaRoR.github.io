@@ -527,7 +527,7 @@ var COVER_RING = (() => {
       });
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-      g.setAttribute('aoV', new THREE.Float32BufferAttribute(new Array(pos.length / 3).fill(1), 1)); g.setIndex(idx); g.computeBoundingSphere();
+      g.setAttribute('aoV', new THREE.Float32BufferAttribute(new Array(pos.length / 3).fill(1), 1)); g.setAttribute('tTop', new THREE.BufferAttribute(new Uint8Array(pos.length / 3), 1)); g.setIndex(idx); g.computeBoundingSphere();
       return { geo: g, top, tris: idx.length / 3 };
     });
   }

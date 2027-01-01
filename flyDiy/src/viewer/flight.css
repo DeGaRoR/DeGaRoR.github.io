@@ -307,7 +307,22 @@ body.rollShot #ctlStrip { display:none !important; }
 #ctlStrip .csRud { position:relative; width:60px; height:4px; border-radius:2px; background:rgba(0,0,0,.3); }
 #ctlStrip .csRudC { position:absolute; left:29.5px; top:-2px; width:1px; height:8px; background:rgba(255,248,236,.3); }
 #ctlStrip .csRudM { position:absolute; left:28.5px; top:-3px; width:3px; height:10px; border-radius:1px; background:var(--cs); }
-#ctlStrip .csToe { display:flex; gap:8px; }
+/* WS-943: the keys at the ends of the gauges, live from the mapping (app.js ctlKeys); lit while held */
+#ctlStrip .csK { position:absolute; z-index:1; font-size:7.5px; font-weight:600; line-height:8px; text-decoration:none; white-space:nowrap; color:var(--ed-ink); opacity:.5; }
+#ctlStrip .csK.on { opacity:1; color:var(--cs); }
+#ctlStrip .csKt { top:2px; left:0; right:0; text-align:center; }
+#ctlStrip .csKb { bottom:2px; left:0; right:0; text-align:center; }
+#ctlStrip .csKl { left:3px; top:16px; }
+#ctlStrip .csKr { right:3px; top:16px; }
+#ctlStrip .csKo { right:calc(100% + 4px); top:-4px; font-size:10px; line-height:10px; }
+#ctlStrip .csKo.r { right:auto; left:calc(100% + 4px); }
+#ctlStrip .csCol { position:relative; }
+#ctlStrip .csKu { left:calc(50% + 7px); top:0; }
+#ctlStrip .csKd { left:calc(50% + 7px); top:52px; }
+#ctlStrip .csKx { right:calc(100% + 10px); top:11px; }
+#ctlStrip .csKx.b { top:auto; bottom:11px; }
+#ctlStrip .csKm { left:0; right:0; top:-2.5px; text-align:center; }
+#ctlStrip .csToe { position:relative; display:flex; gap:8px; }
 #ctlStrip .csToe > i { position:relative; width:26px; height:3px; border-radius:2px; background:rgba(0,0,0,.3); overflow:hidden; }
 #ctlStrip .csToe b { position:absolute; inset:0; background:var(--cs); transform:scaleX(0); transform-origin:left center; }
 #ctlStrip .csToe > i + i b { transform-origin:right center; }

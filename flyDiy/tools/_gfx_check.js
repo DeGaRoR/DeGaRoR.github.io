@@ -93,7 +93,7 @@ const TABLE = [
 // the rows no preset sets: one default for everyone
 const FREE = { fmist: 'on', rain: 'auto', lawn: 'auto', pavlod: 'auto', pavdetail: 'auto', bumps: 'auto', treecap: 'auto', fieldSparse: 0.1, fieldClumps: 3, fieldWide: 0.35,
   rockLook: 'new', rockTex: 'cliff', planeMat: 'auto', farTrees: 'auto', litePics: 'auto', debrisLook: 'classic', lakeReach: 'near', mirPlants: 'off', covReach: 1, town: 'all', ctlstrip: 'on', lessons: 'on', evenwait: 'off',
-  cabinOut: 'simple' };   // WS-299, the user 15 Dec: "it gets a graphics option"; their yes: 16 Dec 20:39, "totally OK, can't see the difference"
+  cabinOut: 'simple', stripStones: 'normal' };   // (stripStones: WS-873, the user 1 Jan 2027) WS-299, the user 15 Dec: "it gets a graphics option"; their yes: 16 Dec 20:39, "totally OK, can't see the difference"
 const FROZEN = {}; TIERS.forEach((p, i) => { const r = FROZEN[p] = {}; for (const row of TABLE) if (row[0][0] !== '(') r[row[0]] = row[i + 1]; });
 
 console.log('GATE GFX');

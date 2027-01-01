@@ -306,6 +306,11 @@
     { k: 'rockLook', label: 'rock style', free: true, def: 'new', steps: [
         { v: 'classic', label: 'classic', why: 'the rocks as they were: thrown evenly at each ground’s rate, the scans’ own pale colour' },
         { v: 'new', label: 'new', why: 'about 0.4 as many, in clusters that fade out at their edges (big rocks in the middle, small at the rim), half as bright - near and on the far ground' } ] },
+    // STRIP-STONES (WS-873, the user 1 Jan 2027): the loose stones along the runways' edges; how far they're seen is the grass's own distance
+    { k: 'stripStones', label: 'stones beside runways', free: true, def: 'normal', steps: [
+        { v: 'normal', label: 'normal', why: 'the loose stones along the runways’ edges, seen as far as the grass' },
+        { v: 'few', label: 'few', why: 'about a third of them' },
+        { v: 'none', label: 'none', why: 'no loose stones beside the runways (the bumps on a rough strip stay)' } ] },
     // ROCK-CLIFF (WS-218, the user 12 Dec: "have option in the graphics menu for those"): the scattered rocks' picture - the
     // cliffs' photo painted on each rock (trees.js ROCK_CLIFF) or the scans as they were. Chosen when the rocks' materials
     // are made, so a change RELOADS the page; ?rockcliff=0 / 1 a rig over the row
@@ -861,6 +866,7 @@
     // (density-1, 7 Dec: the rungs live in ONE table, cover_ring.js DENSITY - the ring's and the field's - with WS-220 / WS-221's cuts)
     // (COVER-SLIDERS, the user 9 Dec: one factor per kind over the rung - COVER_RING.KINDS(rung, factors) makes the rings' settings
     // from that one table; a factor's move replants the cells live, the rock map re-plans when the rocks' factor moves)
+    W.STRIP_STONES_K = S.stripStones === 'none' ? 0 : S.stripStones === 'few' ? 0.33 : 1;   // (WS-873: render_world reads it live)
     const KF = { bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach, wide: S.fieldWide, sparse: S.fieldSparse, clumps: S.fieldClumps, rockNew: S.rockLook === 'new', debrisNew: S.debrisLook === 'new' };
     const covKey = S.cover + '|' + Object.keys(KF).map(k => KF[k]).join(',');
     const KS = W.COVER_RING && W.COVER_RING.KINDS && W.COVER_RING.DENSITY && W.COVER_RING.DENSITY[S.cover] ? W.COVER_RING.KINDS(S.cover, KF) : null;   // (castMinShrub, FOREST-SHADOW 24 Nov: the undergrowth casts no shadow)
@@ -1095,7 +1101,7 @@
   const GROUPS = [
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'evenwait', 'drawDist', 'planeMat', 'cabinOut', 'farTrees', 'litePics'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'stripStones', 'covFlowers', 'covReach', 'fieldSparse', 'fieldClumps', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror', 'lakeReach', 'mirPlants'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
@@ -1364,7 +1370,7 @@
     // MENU-SPLIT (the user, 19 Dec: "possibly split menus having too many options in the graphics menu"): 'Ground & forest' had grown to 24
     // rows, so it is four pages of nine rows at most; GATE GFX holds the count
     { k: 'display', label: 'Display', rows: ['fps', 'steady', 'evenwait', 'aa', 'scale', 'drawDist', 'planeMat', 'cabinOut', 'litePics'] },
-    { k: 'ground',  label: 'Ground & runways', rows: ['ground', 'terrain', 'pavdetail', 'pavlod', 'bumps'] },
+    { k: 'ground',  label: 'Ground & runways', rows: ['ground', 'terrain', 'pavdetail', 'pavlod', 'bumps', 'stripStones'] },
     { k: 'trees',   label: 'Trees', rows: ['density', 'bands', 'treecap', 'farTrees', 'canopy', 'sway'] },
     { k: 'grass',   label: 'Grass', rows: ['covTufts', 'fieldSparse', 'fieldClumps', 'fieldWide', 'lawn'] },
     { k: 'plants',  label: 'Plants & rocks', rows: ['cover', 'covReach', 'covBushes', 'covFlowers', 'covSticks', 'debrisLook', 'covRocks', 'rockLook', 'rockTex'] },

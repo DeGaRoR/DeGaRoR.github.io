@@ -833,7 +833,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // and grass ... simulate better the look of forests"): x = how much darker the foot is (0 = none), y = where it ends, as a share of the
   // tree's height. By the height over the foot, not the picture's: seen from above a crown keeps its colour. TREE_LOD.imp({ root, rootH })
   // TREELIGHT (30 Dec): the 3D trees take the same foot, on the same pair - this object is TREE_LEAF.treeRoot when trees.js is there (one slider for both)
-  const uIRoot = (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRoot) ? TREE_LEAF.treeRoot : { value: new THREE.Vector4(0.84, 0, 1.0, 0.08) };   // (TREELIGHT-3: x, y0, y1, the per-tree variation)
+  const uIRoot = (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.treeRoot) ? TREE_LEAF.treeRoot : { value: new THREE.Vector4(0.5, 0, 1.0, 0.08) };   // (TREELIGHT-3: x, y0, y1, the per-tree variation)
   // THE FAR TREES' ROUND LIGHT (the user 19 Dec: "the same sort of shading as for the bushes and flowers ... they too look odd when hard
   // shaded"): how far the baked normal leans to the crown's own (trees.js CROWN_VS: out from the trunk, up at the middle). TREE_LOD.imp({ crown })
   // A QUARTER on the far trees, HALF on the 3D ones (the user, 19 Dec evening, from the pictures; LEAFK below, trees.js CROWN_FS turns the backs
@@ -1164,6 +1164,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     }
     return (rockParts = out);
   };
+  // (WS-873: how many loose stones a strip has beside it, where it isn't the usual: none on the Plateau - the user, 1 Jan 2027)
+  const STRIP_STONES = { w15: 0 }, borderStones = id => STRIP_STONES[id] === 0 ? 0 : 1;
   const standRocks = (field, o, keep) => {
     const parts = rockPartsOf(); if (!parts.length) return;
     const groundH = world.stoneH ? (x, z) => world.terrainH(x, z) - world.stoneH(x, z) : world.terrainH;   // (DIRT-STRIP: the drawn ground, not a stone's body)
@@ -1173,7 +1175,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const band = Math.max(o.band, 0.6), N = Math.min(3000, Math.round(o.len * 1.4));
     const padL = typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.padOf ? STRIP_MICRO.padOf(o.id) : 0;
     const rows = [];
-    for (let i = 0; i < N * 3 && rows.length < N; i++) {
+    if (o.border !== 0) for (let i = 0; i < N * 3 && rows.length < N; i++) {   // (WS-873: a strip whose record says stones: 0 has none beside it)
       const u = rr(-2, o.len + 2), v = (rnd() < 0.5 ? -1 : 1) * rr(o.wid / 2 + 0.2, o.wid / 2 + band + 1.5);
       const w = o.toWorld(u, v), f = field.at(w[0], w[1]); const d = -f.dEdge;
       if (d < 0.2 || d > band + 1.5) continue;
@@ -1250,8 +1252,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // (the field's reach x its height fade, FSET.agl: the grass thins out with the eye's height - 27 to 100 m on the full rung - and the stones with it)
     const stoneGrassR = () => { if (!STONE_GRASS || !grassField || !grassField.fadeSet) return 0; const S = grassField.get ? grassField.get() : null; if (!S || !S.on || S.off) return 0;
       const F = grassField.fadeSet(); return F && F.reach && F.reach.value > 0 && F.reach.value < 1e8 ? F.reach.value * Math.max(1e-3, F.agl ? F.agl.value : 1) : 0; };
+    // STRIP-STONES (WS-873, the user 1 Jan 2027: "the rocks visibility around the runways to get the same settings as the grass. And maybe ... an option to
+    // remove them"): EVERY border stone (drawn only, no body), big ones too, goes where the grass goes - and where the grass is off, so are they. The row
+    // 'stones beside runways' keeps a share of them (each stone by its own number, live). A bumpy strip's field stones (r[5]: the wheels feel them) stay.
+    const GRASS_OFF = -10, stoneGR = () => { if (!STONE_GRASS) return 0; const S = grassField && grassField.get ? grassField.get() : null; return !S ? 0 : !S.on || S.off ? GRASS_OFF : stoneGrassR(); };   // (no field at all, a bare fixture: every stone keeps its own reach)
+    const stoneShare = () => { const k = typeof window !== 'undefined' ? window.STRIP_STONES_K : undefined; return k >= 0 ? k : 1; };
     const SGR = { frame: -1, r: 0 };   // (read once a frame, whatever the batches: the renderer's frame count)
-    const stoneGrassNow = rd => { const fr = rd && rd.info && rd.info.render ? rd.info.render.frame : -2; if (fr !== SGR.frame || fr === -2) { SGR.frame = fr; SGR.r = stoneGrassR(); } return SGR.r; };
+    const stoneGrassNow = rd => { const fr = rd && rd.info && rd.info.render ? rd.info.render.frame : -2; if (fr !== SGR.frame || fr === -2) { SGR.frame = fr; SGR.r = stoneGR(); } return SGR.r; };
     // STONE-WALK (brutus-1's 3080 CPU, A0 24 Dec; ?stonewalk=0 = as before, for the A/B): WS-577's size classes stand ~7x the cells (574 against 83
     // round w15: 2925 objects against 481), and three r186's matrix walk visits every one of them every frame whatever its flags (a forced
     // walk multiplies each matrix: the scene's walk 3.2-3.35 ms a frame against 2.4-2.5 without the classes, World-rocks' probe on the 3080 -
@@ -1334,7 +1341,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             const mat = part.one || part.mat, k = mat.uuid + (cast ? '|c' : '|n');
             let B = bat.get(k); if (!B) bat.set(k, B = { mat, one: !!part.one, cast, geos: [], list: [] });
             if (!B.geos.includes(part.geo)) B.geos.push(part.geo);
-            B.list.push([part.geo, mtx.clone(), extOf(r)]);
+            B.list.push([part.geo, mtx.clone(), extOf(r), !!r[5]]);   // (WS-873: a body the wheels feel)
           }
         });
         const mkBatches = (geoOf, into, far) => { const made = [];
@@ -1344,17 +1351,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           let nv = 0, ni = 0; for (const g of gs) { nv += g.attributes.position.count; ni += g.index ? g.index.count : 0; }
           const bm = new THREE.BatchedMesh(B.list.length, nv, ni, B.one ? B.mat : parts.footed ? parts.footed(MATLIB.variant(THREE, B.mat, 'batch')) : MATLIB.variant(THREE, B.mat, 'batch'));
           const idOf = new Map(gs.map(g => [g, bm.addGeometry(g)])), ids = new Map(B.geos.map((g, i) => [g, idOf.get(per ? g : gs[i])]));   // (a part -> its id in THIS batch: the far level's batch holds the far copies)
-          const L = per ? { near: [], far: [], x: [], z: [], sw2: [], cur: [], eye: null, small: [], th: [], vis: [] } : null;
-          for (const [g, m4, ext] of B.list) { const i = bm.addInstance(ids.get(g)); bm.setMatrixAt(i, m4);
+          const L = per ? { near: [], far: [], x: [], z: [], sw2: [], cur: [], eye: null, small: [], deco: [], sh: [], th: [], vis: [] } : null;
+          for (const [g, m4, ext, body] of B.list) { const i = bm.addInstance(ids.get(g)); bm.setMatrixAt(i, m4);
             if (L) { const sw = Math.max(STONE_SW0, STONE_SW * ext); L.near.push(ids.get(g)); L.far.push(idOf.get(parts.farOf.get(g) || g)); L.x.push(cx + m4.elements[12]); L.z.push(cz + m4.elements[14]); L.sw2.push(sw * sw); L.cur.push(ids.get(g));
-              L.small.push(ext < STONE_GRASS_BIG); { const h = Math.sin(L.x[L.x.length - 1] * 12.9898 + L.z[L.z.length - 1] * 78.233) * 43758.5453; L.th.push(0.7 + 0.3 * (h - Math.floor(h))); } L.vis.push(true); } }
+              L.small.push(ext < STONE_GRASS_BIG); L.deco.push(!body); { const f = Math.sin(L.x[L.x.length - 1] * 39.346 + L.z[L.z.length - 1] * 11.135) * 24634.6345; L.sh.push(f - Math.floor(f)); } { const h = Math.sin(L.x[L.x.length - 1] * 12.9898 + L.z[L.z.length - 1] * 78.233) * 43758.5453; L.th.push(0.7 + 0.3 * (h - Math.floor(h))); } L.vis.push(true); } }
           if (L) { // the eye's camera only (a reflection's square cube faces would swap them back and forth each frame), when it has moved 1.5 m
-            L.to = (ex, ez, GR0) => { L.eye = [ex, ez]; const GR = L.gr = GR0 !== undefined ? GR0 : stoneGrassR();
+            L.to = (ex, ez, GR0) => { L.eye = [ex, ez]; const GR = L.gr = GR0 !== undefined ? GR0 : stoneGR(), K = L.k = stoneShare();
               for (let i = 0; i < L.cur.length; i++) { const dx = L.x[i] - ex, dz = L.z[i] - ez, d2 = dx * dx + dz * dz;
-                const v = !(GR > 0 && L.small[i] && d2 > GR * GR * L.th[i] * L.th[i]); if (v !== L.vis[i]) { L.vis[i] = v; bm.setVisibleAt(i, v); }   // (STONE-GRASS)
+                const v = !(L.deco[i] && (L.sh[i] >= K || GR === GRASS_OFF)) && !(GR > 0 && (L.small[i] || L.deco[i]) && d2 > GR * GR * L.th[i] * L.th[i]); if (v !== L.vis[i]) { L.vis[i] = v; bm.setVisibleAt(i, v); }   // (STONE-GRASS)
                 if (!v) continue;
                 const w = d2 < L.sw2[i] ? L.near[i] : L.far[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } } };
-            bm.onBeforeRender = function (a, b, cam, d, e) { if (cam && cam.isPerspectiveCamera && cam.aspect !== 1) { const m = cam.matrixWorld.elements; if (!L.eye || (m[12] - L.eye[0]) ** 2 + (m[14] - L.eye[1]) ** 2 > 2.25 || (STONE_GRASS && Math.abs(stoneGrassNow(a) - (L.gr || 0)) > 1.5)) L.to(m[12], m[14], STONE_GRASS ? stoneGrassNow(a) : 0); }
+            bm.onBeforeRender = function (a, b, cam, d, e) { if (cam && cam.isPerspectiveCamera && cam.aspect !== 1) { const m = cam.matrixWorld.elements; if (!L.eye || (m[12] - L.eye[0]) ** 2 + (m[14] - L.eye[1]) ** 2 > 2.25 || (STONE_GRASS && Math.abs(stoneGrassNow(a) - (L.gr || 0)) > 1.5) || stoneShare() !== L.k) L.to(m[12], m[14], STONE_GRASS ? stoneGrassNow(a) : 0); }
               return THREE.BatchedMesh.prototype.onBeforeRender.call(this, a, b, cam, d, e); };
             L.all = far => { L.eye = null; for (let i = 0; i < L.cur.length; i++) { const w = far ? L.far[i] : L.near[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } } };   // (GATE MATLIB)
             bm.userData.stoneLod = L; }
@@ -9755,7 +9762,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const F = PAV.field(sd);
         // (DIRT-STRIP) a bumpy strip's stones on it: the field's [u, v, R] (its v the ribbon's flipped), a stone R wide stands 1.1 R tall
         const extra = typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.rocksOf ? STRIP_MICRO.rocksOf(a.id).map(r => { const w = F.frame.toWorld(r[0], -r[1]); return [w[0], w[1], 1.1 * r[2], 2 * r[2]]; }) : null;
-        rocksWhenReady(() => stripStood.get(a.id) === stood && standRocks(F, { id: a.id, seed: pavSeed(a.id) * 37, len: a.len, wid: a.wid, band: RS.recipe.stoneW > 0 ? RS.recipe.stoneW : RS.band, thin: RS.recipe.stoneThin, toWorld: F.frame.toWorld, extra }, keep));
+        rocksWhenReady(() => stripStood.get(a.id) === stood && standRocks(F, { id: a.id, border: borderStones(a.id), seed: pavSeed(a.id) * 37, len: a.len, wid: a.wid, band: RS.recipe.stoneW > 0 ? RS.recipe.stoneW : RS.band, thin: RS.recipe.stoneThin, toWorld: F.frame.toWorld, extra }, keep));
       } else if (LK && (a.look === 'none' || LK.set)) {
         const lookTex = LK.set ? mkLook(LK.set, a.len, a.wid) : null;
         if (lookTex) {

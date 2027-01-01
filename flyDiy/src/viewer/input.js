@@ -1129,8 +1129,11 @@
     // and a hand on any engine's lever, so the page gives the aeroplane its levers (ctl.eng is null until then)
     const onDevice = id => (profile.bindings[id] || []).some(b => b.type !== 'keys' && b.type !== 'key');
 
+    // WS-943: the key at one end of a control (end: pos / neg / key), as it is mapped now, or null
+    const keyAt = (id, end) => { for (const b of profile.bindings[id] || []) { const c = b.type === 'keys' ? b[end] : b.type === 'key' ? b.code : null; if (c) return c; } return null; };
+
     return {
-      ACTIONS, PREF, VERSION,
+      ACTIONS, PREF, VERSION, keyAt, keyDown: c => !!held[c],
       press, releaseAll, update, write, seed, aircraft,
       listen, cancelListen, listening: () => listening ? listening.id : null,
       unbind, setBinding, bound, isBound, onDevice, engTouched, engLeverOf, engRelease, sideLevers: () => !!engSides, profile: () => JSON.parse(JSON.stringify(profile)),

@@ -276,13 +276,13 @@
   <div id="ctlStrip" class="flPlate ap" hidden aria-hidden="true">
     <div class="csSide"><span class="csTag" id="csTag">AP</span><span class="csLab" id="csTrimT">TRIM</span></div>
     <div class="csMid">
-      <div class="csStick"><i class="csAx csAxV"></i><i class="csAx csAxH"></i><i class="csTrim" id="csTrim"></i><i class="csTr"></i><i class="csTr"></i><i class="csTr"></i><i class="csTr"></i><i class="csDot" id="csDot"></i></div>
-      <div class="csRud"><i class="csRudC"></i><i class="csRudM" id="csRud"></i></div>
-      <div class="csToe"><i><b id="csToeL"></b></i><i><b id="csToeR"></b></i></div>
+      <div class="csStick"><i class="csAx csAxV"></i><i class="csAx csAxH"></i><i class="csTrim" id="csTrim"></i><i class="csTr"></i><i class="csTr"></i><i class="csTr"></i><u class="csK csKx" data-k="trimDown.key"></u><u class="csK csKx b" data-k="trimUp.key"></u><u class="csK csKt" data-k="pitch.neg"></u><u class="csK csKb" data-k="pitch.pos"></u><u class="csK csKl" data-k="roll.neg"></u><u class="csK csKr" data-k="roll.pos"></u><i class="csTr"></i><i class="csDot" id="csDot"></i></div>
+      <div class="csRud"><u class="csK csKo" data-k="yaw.neg"></u><u class="csK csKo r" data-k="yaw.pos"></u><i class="csRudC"></i><i class="csRudM" id="csRud"></i></div>
+      <div class="csToe"><u class="csK csKo" data-k="brakeL.key"></u><u class="csK csKm" data-k="brake.key"></u><u class="csK csKo r" data-k="brakeR.key"></u><i><b id="csToeL"></b></i><i><b id="csToeR"></b></i></div>
     </div>
-    <div class="csCol"><div class="csBar"><b id="csThr"></b></div><span class="csLab">THR</span><span class="csNum" id="csThrT">0 %</span></div>
+    <div class="csCol"><u class="csK csKu" data-k="throttle.pos"></u><u class="csK csKd" data-k="throttle.neg"></u><div class="csBar"><b id="csThr"></b></div><span class="csLab">THR</span><span class="csNum" id="csThrT">0 %</span></div>
     <div id="csEng" hidden></div>
-    <div class="csCol"><div class="csBar csFlapBar"><b id="csFlap"></b></div><span class="csLab">FLAP</span><span class="csNum" id="csFlapT">UP</span></div>
+    <div class="csCol"><u class="csK csKu" data-k="flapUp.key"></u><u class="csK csKd" data-k="flapDown.key"></u><div class="csBar csFlapBar"><b id="csFlap"></b></div><span class="csLab">FLAP</span><span class="csNum" id="csFlapT">UP</span></div>
     <div class="csCol" id="csGearC" hidden><i class="csLamp" id="csGear"></i><span class="csLab">GEAR</span><span class="csNum" id="csGearT">DOWN</span></div>
   </div>
 
