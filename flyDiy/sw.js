@@ -1,4 +1,4 @@
-// GENERATED FILE - DO NOT EDIT. Written by tools/build.js (LOADING S4). Build 9fd35b984f09.
+// GENERATED FILE - DO NOT EDIT. Written by tools/build.js (LOADING S4). Build 9ffc4f18e850.
 // The media cache: cache-first for media/ files named by their content hash (immutable), nothing else.
 // SW-FRESH (b08, the user 26 Dec: "many planes in the picker have no picture"): a media file WITHOUT a hash in its name is
 // rewritten in place by its bake, and cache-first kept the FIRST copy a browser ever saw - the pictures' index.json of a
@@ -15,7 +15,7 @@ const GEO_KEEP = ["media/geo/airframe/airframe_jodel_body.19f6f9f4.gz.bin","medi
 // stale. Precached on install when a career page is open (?career=1 / ?map=1 / ?freight=1), and on the career loader's
 // word (a page that fetched it), so a career boots offline after one visit; a sandbox never asks and never caches it.
 // Any other career_core.*.js in the cache is a superseded build's and is swept on activate.
-const WORKER_BUILD = '9fd35b984f09';   // (PICADDR part 2: told to the page that asks - its 'worker' log line)
+const WORKER_BUILD = '9ffc4f18e850';   // (PICADDR part 2: told to the page that asks - its 'worker' log line)
 const CAREER_KEEP = ["career_core.8d89651d.js"];
 const CAREER_RE = /\/career_core\.[0-9a-f]{8}\.js$/;
 const CAREER_URL = /[?&](career|map|freight)=1(&|$)/;
