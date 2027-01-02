@@ -482,7 +482,11 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
       // marched to the end and its key (the composite's depth, below) is the FAR plane: the composite's depth test against
       // THIS frame's scene hides whatever is really there (a key at the object's own distance passed the equal test and
       // painted clouds over the treetops - the first cut).
-      bool thru = ${FM_A ? 'uMist[8].w < 0.5 && ' : ''}tScene < deckEntry(o, d); thru = thru || tScene < uThruN;   // (FOREST-MIST A: the pockets begin at the eye, so a live pocket never marches through)
+      bool thru = ${FM_A ? 'uMist[8].w < 0.5 && ' : ''}tScene < deckEntry(o, d); 
+      // (only in a band along its edge, where a turn can uncover the sky within a picture or two: behind the middle of a wing or a cabin wall nobody sees the fog, and the 1060 paid
+      // 10 ms for it in the cockpit in rain. 24 depth reads, on the aeroplane's own texels alone)
+      if (!thru && tScene < uThruN) for (int i = 0; i < 24; i++) { float a = 0.7853982 * float(i); int q = i / 8;
+        float zb = texture(uDepth, clamp(vUv + vec2(cos(a), sin(a)) * (q == 0 ? 4.0 : q == 1 ? 12.0 : 28.0) / uRes, 0.0, 1.0)).r; if (dzSky(zb) || dzW1(zb) - 1.0 > uThruN) { thru = true; break; } }   // (FOREST-MIST A: the pockets begin at the eye, so a live pocket never marches through)
       vec4 mc = march(o, dr, thru ? 1e9 : tScene, uDials2.x);
       outK = vec4((thru ? dzW1(uDZ.x > 0.5 ? 0.0 : 1.0) : w1) * 0.001, gTm * 0.001, ${FM_A ? 'mc.a > 0.002 ? min(gFm / mc.a, 1.0) : 0.0' : '0.0'}, 1.0);    // r: the distance (km) this texel saw, for the upsample - a half float holds a distance to 0.1 %, a log depth only to 2 %; g: the cloud's own mean distance (km), for the reprojection; b (FOREST-MIST A): the forest mist's share of the texel's opacity
       gl_FragColor = mc;
@@ -641,7 +645,7 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
   // third quad just short of the far plane (its own flat depth, no gl_FragDepth: the ground is refused before the shader runs): the sky samples of a
   // pixel whose mist is the ground's get the cloud of the nearest texel that saw the sky, less what the first quad laid. In the open sky (the five
   // keys all the sky's) it ends after five reads
-  const COMP_FRAG = kind => `${kind ? '#define ' + kind + ' 1\n' : ''}varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth, uSkipM; uniform vec2 uTexel, uSkipN; uniform float uSkip; uniform float uUp, uLogFar, uDepthK, uPM, uKSel, uCabM; uniform mat4 uInvProj, uCamMat;
+  const COMP_FRAG = kind => `${kind ? '#define ' + kind + ' 1\n' : ''}varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth, uSkipM; uniform vec2 uTexel, uSkipN; uniform float uSkip; uniform float uUp, uLogFar, uDepthK, uPM, uKSel, uCabM, uThruN; uniform mat4 uInvProj, uCamMat;
     ${DZ_GLSL}
     ${RP_GLSL}
     float dist(float dz) { return dzW1(dz); }
@@ -702,13 +706,20 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
         c = wsum > 1e-4 ? acc / wsum : lin / max(lsum, 1e-4);
         if (uKSel > 2.5 && rTop > 0.5) c = sTop;   // FOG-UNDER: no texel saw this pixel's surface - the key's own texel, never a blend of two surfaces (the white line along the strip)
         if (wsum > 1e-4 && uDepthK > 0.0 && uKSel > 0.5) kSel = kTop;   // (the plain bilinear fallback, equal weights (depthK 0) and ?cldsel=0: the nearest key as before)
+        // THE AEROPLANE'S OWN FOG (CRAFT-THRU): on anything nearer than uThruN both quads lay only the FOREST MIST's share of the ray (key.b), by the distance as below. The deck the
+        // eye is in fogs the aeroplane evenly in its own materials (ATMO's slab, MIST.cloud); read off this ray it was thin wherever the cloud BEHIND was thin: dark patches on the DC-3
+        bool craft = uThruN > 0.0 && dm - 1.0 < uThruN;
+        #ifndef OVER
+        if (craft) { float tc = texture2D(uKeyTex, vUv).g * 1000.0, fm = texture2D(uKeyTex, vUv).b, a = c.a * fm; if (tc < 0.5) tc = 1e6;
+          c *= fm * (1.0 - pow(1.0 - min(a, 0.865), dm / max(2.0 * tc, 1.0))) / max(a, 1e-3); }
+        #endif
         #ifdef UNDER
         // CABIN-CLEAR: from the seat no fog and no cloud lies on anything inside the cabin (uCabM: the eye's reach to the cabin's far end; 0 outside). The pixel's own depth or a
         // neighbour's one pixel off: a frame's edge is half cabin, half sky, and its one depth may be the sky's
         if (uCabM > 0.0) { vec2 px = 1.0 / vec2(textureSize(uDepth, 0)); float w5 = dist(texture2D(uDepth, vUv).r);
           w5 = min(w5, min(min(dist(texture2D(uDepth, vUv + vec2(px.x, 0.0)).r), dist(texture2D(uDepth, vUv - vec2(px.x, 0.0)).r)), min(dist(texture2D(uDepth, vUv + vec2(0.0, px.y)).r), dist(texture2D(uDepth, vUv - vec2(0.0, px.y)).r))));
           if (w5 - 1.0 < uCabM) discard; }
-        { float lim = min(0.9 * kSel, 0.002 * dm), best = -1.0, own = 0.0005 * dm; vec4 u4 = vec4(0.0);   // own (WS-955, 2 Jan 2027): a texel that saw something less than HALF as far as this pixel is another thing - the aeroplane in front of a wood: its thin air, laid on the trees up to 8 texels off, was a fringe of dark dots round the aeroplane
+        if (!craft) { float lim = min(0.9 * kSel, 0.002 * dm), best = -1.0, own = 0.0005 * dm; vec4 u4 = vec4(0.0);   // own (WS-955, 2 Jan 2027): a texel that saw something less than HALF as far as this pixel is another thing - the aeroplane in front of a wood: its thin air, laid on the trees up to 8 texels off, was a fringe of dark dots round the aeroplane
           vec4 cp = uPrevD * vec4(dW, 0.0); vec2 up = cp.xy / max(cp.w, 1e-4) * 0.5 + 0.5, ov = uRP.x > 0.5 && cp.w > 0.0 ? up - clamp(up, 0.0, 1.0) : vec2(0.0);
           if (abs(ov.x) + abs(ov.y) > 0.0) {
             vec2 uv = clamp(vUv - ov * 1.02 - sign(ov) * 3.0 * uTexel, vec2(0.0), vec2(1.0)); float k = texture2D(uKeyTex, uv).r;
@@ -722,8 +733,8 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
           float tk = texture2D(uKeyTex, vUv).g * 1000.0;   // the sky texel's cloud: its mean distance (m, the march's gTm)
           if (tk < 0.5) tk = 1e6;   // CABIN-CLEAR (WS-800, the user's video of 26 Dec): an EMPTY texel beside a cloud's edge holds no distance (0) while the 3x3 above already brings the cloud: read as 0 m it stood in front of everything near - every cloud's outline drawn across the cabin
           float W = dzW1(uDZ.x > 0.5 ? 0.0 : 1.0);
-          // a surface less than half as far as what its texel saw (the aeroplane before the sky or a far wood): the mist up to ITS distance, from the cloud's amount and mean
-          // distance tk - even from the eye: 1 - (1 - a)^(d / 2 tk), a held at 1 - e^-2 (beyond it the mean distance is the fog's own depth). A cloud far behind gives nothing
+          // a surface less than half as far as what its texel saw (a crown before a far hill): the mist up to ITS distance, even from the eye: 1 - (1 - a)^(d / 2 tk), tk the
+          // ray's mean distance, a held at 1 - e^-2
           if (best < 0.0 && dm < 500.0 * kSel) c *= (1.0 - pow(1.0 - min(c.a, 0.865), dm / max(2.0 * tk, 1.0))) / max(c.a, 1e-3); else
           c = best >= 0.0 ? u4 : kSel < 0.0009 * W ? c : c * max(texture2D(uKeyTex, vUv).b, (1.0 - pow(max(1e-3, 1.0 - c.a), clamp(dm / W, 0.0, 1.0))) / max(c.a, 1e-3) * clamp((dm - 0.5 * tk) / max(0.5 * tk, 1.0), 0.0, 1.0)); }   // (ground a little further: its own mist; the sky: the forest mist, or the share of the sky's own that this pixel's distance earns - only the part of the cloud IN FRONT of it: none while the pixel is nearer than half the cloud's mean distance tk (key.g), all from tk on. WS-405 (21 Dec): the whole share painted a column lying BEYOND a ridge 25-40 km off (82 km far plane) on it - a pale band cut at a fixed angle where the key turns from ridge to sky, "the clouds showing through" the mountains)
         #endif
@@ -881,7 +892,7 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
     uni.uMT = uMT; uni.uMJ = uMJ; uni.uRP = uRP; uni.uPrevD = uPrevD; uni.uRPNear = uRPNear; uni.uThruN = uThruN;
     marchMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / march' }, uniforms: uni, vertexShader: QUAD_VERT, fragmentShader: marchFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false, transparent: false });
     // one site for the three composites (GATE ASSETS, MATS): the cloud layer itself, FOG-UNDER behind what stands before it, FOG-OVER on top
-    const compOf = (owner, own) => new THREE.ShaderMaterial(Object.assign({ userData: { progOwner: owner }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uSkip: uSkip, uSkipM: uSkipM, uSkipN: uSkipN, uCabM: uCabM, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD, uRPNear: uRPNear }, depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending }, own));
+    const compOf = (owner, own) => new THREE.ShaderMaterial(Object.assign({ userData: { progOwner: owner }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uSkip: uSkip, uSkipM: uSkipM, uSkipN: uSkipN, uCabM: uCabM, uThruN: uThruN, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD, uRPNear: uRPNear }, depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending }, own));
     uSkipN.value = new THREE.Vector2(1, 1);   // CLOUD-SKIP: a size before the first mask
     compMat = compOf('sky / clouds / composite', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG() });
     underMat = compOf('sky / clouds / composite under', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG('UNDER'), depthFunc: THREE.GreaterDepth });

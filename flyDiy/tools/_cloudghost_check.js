@@ -35,7 +35,7 @@ yes(/depthFunc: THREE\.GreaterDepth/.test(cj), 'the second quad draws exactly wh
 // FOG-OVER, FOG-IN (the user's eye, 19 and 20 Dec 2026: the light line over the treetops at dawn; the rims of the trees from inside a cloud)
 yes(/overMesh\.name = 'cloudOver'; compMesh\.add\(overMesh\)/.test(cj) && /overMesh\.visible = S\.depthSel > 3\.5/.test(cj) && /S\.depthSel = 4;/.test(cj), 'the third quad (the sky\'s cloud beside a crown) stands, and is on by default');
 yes(/gl_Position = vec4\(position\.xy, uDZ\.x > 0\.5 \? 1e-7 : 0\.99998, 1\.0\)/.test(cj) && /vertexShader: OVER_VERT, fragmentShader: COMP_FRAG\('OVER'\), depthTest: true/.test(cj), 'it stands just short of the far plane and is depth-tested: the sky\'s samples alone');
-yes(/float W = dzW1\(uDZ\.x > 0\.5 \? 0\.0 : 1\.0\);\s*c = best >= 0\.0 \? u4 : kSel < 0\.0009 \* W \? c :/.test(cj) && /float kSky = 0\.0009 \* dzW1\(/.test(cj), 'the second and the third quad agree on where the sky starts (0.9 of the far plane: a hillside is never taken for it)');
+yes(/float W = dzW1\(uDZ\.x > 0\.5 \? 0\.0 : 1\.0\);[\s\S]{0,700}\n\s*c = best >= 0\.0 \? u4 : kSel < 0\.0009 \* W \? c :/.test(cj) && /float kSky = 0\.0009 \* dzW1\(/.test(cj), 'the second and the third quad agree on where the sky starts (0.9 of the far plane: a hillside is never taken for it)');
 // (WS-405 part 2, 21 Dec: the same row in the new words - the share by its own distance stays, now only for the cloud IN FRONT of the pixel, section 4)
 yes(/clamp\(dm \/ W, 0\.0, 1\.0\)\)\) \/ max\(c\.a, 1e-3\) \* clamp\(\(dm - 0\.5 \* tk\) \/ max\(0\.5 \* tk, 1\.0\), 0\.0, 1\.0\)\); \}/.test(cj), 'a rim against the sky with no nearer neighbour gets the sky\'s mist by its own distance, never bare');
 yes(/if \(k\.x > 2\.0 \* kc \|\| k\.x < 0\.5 \* kc\) continue;/.test(cj), 'the history\'s bounds come from this surface\'s texels alone (the white line at the old screen\'s edge)');
@@ -157,7 +157,7 @@ console.log('5. LIVE-DEPTH (WS-955): the player\'s view marches from inside the 
   yes(lm.indexOf('resolveDepthNow(r, p.target)') > 0 && lm.indexOf('resolveDepthNow(r, p.target)') < lm.indexOf('march2(r, p.camera, p.target, true, ok)'), 'the depth is resolved before the march');
   yes(/gl\.DEPTH_BUFFER_BIT, gl\.NEAREST/.test(cj) && /rpOk = !live && /.test(D), 'this picture\'s depth, so nothing is moved (the reprojection off)');
   yes(/bakeShadow\(r\);\s*if \(main && inScene && S\.liveDepth && compMesh\)/.test(D), 'the cloud shadow is baked before the scene that reads it');
-  yes(/thru = thru \|\| tScene < uThruN;/.test(cj) && /uThruN\.value = main && live && S\.craftThru && S\.depthSel > 2\.5 && U\.uUp\.value > 0\.5 \? rpNearOf\(\) : 0;/.test(D), 'CRAFT-THRU: the march goes on behind the aeroplane, only where FOG-UNDER lays the fog before it');
+  yes(/if \(!thru && tScene < uThruN\) for \(int i = 0; i < 24; i\+\+\)/.test(cj) && /bool craft = uThruN > 0\.0 && dm - 1\.0 < uThruN;/.test(cj) && /uThruN\.value = main && live && S\.craftThru && S\.depthSel > 2\.5 && U\.uUp\.value > 0\.5 \? rpNearOf\(\) : 0;/.test(D), 'CRAFT-THRU: the march goes on behind the aeroplane, only where FOG-UNDER lays the fog before it');
   yes(/own = 0\.0005 \* dm;/.test(cj) && (cj.match(/k > own/g) || []).length === 3 && /lim = min\(0\.9 \* kSel, 0\.002 \* dm\)/.test(cj), 'a neighbour\'s mist is borrowed only from something about as far (half to twice)');
   yes(/target\.__cldResolved = false; target\.resolveDepthBuffer = true;/.test(D), 'the pass\'s own depth resolve comes back with the next picture');
 }
