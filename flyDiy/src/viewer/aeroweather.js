@@ -1583,7 +1583,7 @@ void main() {
   gl_Position = projectionMatrix * mv;
 }`;
 const AERO_WX_GTINT_FS = `
-uniform vec3 uTint; uniform float uA; uniform float uFres; uniform float uWearK;
+uniform vec3 uTint; uniform float uA; uniform float uFres; uniform float uWearK; uniform float uGlassFog;
 uniform vec4 uWear; uniform vec4 uWxL[6]; uniform vec4 uWxR; uniform sampler2D tGrunge;
 varying vec3 vN; varying vec3 vV; varying vec3 vCraftPos; varying vec3 vCraftNrm;
 void main() {
@@ -1598,7 +1598,7 @@ void main() {
   vec4 gB = texture2D(tGrunge, wxPl / uWxR.w + vec2(0.13, 0.71));
   float thr = 1.0 - 0.50 * wxDens;
   float body = smoothstep(thr, thr + 0.06, gB.g) * step(0.01, wxDens);
-  gl_FragColor = vec4(pass * (1.0 - uA) * (1.0 - fr) * (1.0 - 0.85 * body), 1.0);
+  gl_FragColor = vec4(mix(vec3(1.0), pass * (1.0 - uA) * (1.0 - fr) * (1.0 - 0.85 * body), exp(-uGlassFog * length(vV))), 1.0);
 }`;
 
 // ---------------------------------------------------------------------------

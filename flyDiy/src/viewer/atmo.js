@@ -587,6 +587,7 @@ ${FM_VEIL ? FMIST.GLSL(AP_N * AP_W, AP_ATLAS_H, AP_TILE_Y) : ''}
     }
     // col -> col through the mist along world dir d for D metres from the eye at y0
     vec3 mistApply(vec3 col, vec3 d, float D, float y0) {
+      D = max(0.0, D - uMist[3].w);   // CABIN-CLEAR (the user, 2 Jan 2027: no fog inside the cabin): from the seat the mist begins past the cabin (uMist[3].w, the eye's reach to its far end; 0 outside)
       if (uMist[0].w < 0.5 || (uMist[0].x <= 0.0 && uMist[3].x <= 0.0${FM_ON ? ' && uMist[8].w < 0.5' : ''})) return col;
       float od = uMist[0].x <= 0.0 ? 0.0
                // the eye's XZ is a uniform (the signature carries only y0, and every caller - the
@@ -1287,7 +1288,7 @@ ${STAR_FIELD_GLSL}
         mistScalars[7] = MIST.fwd * kf;
         mistScalars[8] = kd[0]; mistScalars[9] = kd[1]; mistScalars[10] = kd[2]; mistScalars[11] = 0;
       }
-      mistScalars[12] = MIST.on ? MIST.cloud.rho : 0; mistScalars[13] = MIST.cloud.base; mistScalars[14] = MIST.cloud.top; mistScalars[15] = 0;
+      mistScalars[12] = MIST.on ? MIST.cloud.rho : 0; mistScalars[13] = MIST.cloud.base; mistScalars[14] = MIST.cloud.top; mistScalars[15] = Math.max(0, +MIST.cabM || 0);
       // F2's lanes: the eye, the field's rect, and the patches' drift. The march is OFF unless a
       // field is baked AND relief is asked for - a missing field must never take the march path.
       const F = MIST.field, relief = (F && MIST.relief > 0) ? 1 : 0;

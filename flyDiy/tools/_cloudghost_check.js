@@ -132,7 +132,7 @@ console.log('4. WS-405 part 2: a far ridge across the key\'s ridge-to-sky switch
   yes(/float tk = texture2D\(uKeyTex, vUv\)\.g \* 1000\.0;/.test(U) && /outK = vec4\(\(thru \? [^,]+ : w1\) \* 0\.001, gTm \* 0\.001,/.test(cj), 'the sky fallback reads the cloud\'s mean distance (key.g = gTm, the march\'s own)');
   yes(/\/ max\(c\.a, 1e-3\) \* clamp\(\(dm - 0\.5 \* tk\) \/ max\(0\.5 \* tk, 1\.0\), 0\.0, 1\.0\)\)/.test(U), 'the distance share counts only the cloud in front: none nearer than half its mean distance, all from it on');
   yes(/if \(uKSel > 2\.5 && rd > 0\.5\) w \*= 0\.05;/.test(cj) && /if \(uKSel > 2\.5 && rTop > 0\.5\) c = sTop;/.test(cj), '19 Dec kept: a texel that saw another surface does not blend in (the white line along the strip)');
-  yes(/if \(k < lim\) \{ best = k; u4 = texture2D\(uCloudTex, uv\);/.test(U) && /depthFunc: THREE\.GreaterDepth/.test(cj), '19 Dec kept: the strip a turn brings in takes the nearer neighbour\'s mist (the GreaterDepth quad)');
+  yes(/if \(k < lim && k > own\) \{ best = k; u4 = texture2D\(uCloudTex, uv\);/.test(U) && /depthFunc: THREE\.GreaterDepth/.test(cj), '19 Dec kept: the strip a turn brings in takes the nearer neighbour\'s mist (the GreaterDepth quad)');
   // THE MODEL: the user's view - eye 333 m, deck base 1200 m, far plane 82.4 km, the sky column's alpha 0.6, the forest mist's share 0.1,
   // ridges 25-40 km at 0.3-0.7 deg. Below the switch the ridge's own march: no deck in front of it, the forest mist alone. Above it the
   // sky texel at the same elevation: its cloud starts where its ray meets the base, so its mean distance tk is at least that far.
@@ -157,6 +157,8 @@ console.log('5. LIVE-DEPTH (WS-955): the player\'s view marches from inside the 
   yes(lm.indexOf('resolveDepthNow(r, p.target)') > 0 && lm.indexOf('resolveDepthNow(r, p.target)') < lm.indexOf('march2(r, p.camera, p.target, true, ok)'), 'the depth is resolved before the march');
   yes(/gl\.DEPTH_BUFFER_BIT, gl\.NEAREST/.test(cj) && /rpOk = !live && /.test(D), 'this picture\'s depth, so nothing is moved (the reprojection off)');
   yes(/bakeShadow\(r\);\s*if \(main && inScene && S\.liveDepth && compMesh\)/.test(D), 'the cloud shadow is baked before the scene that reads it');
+  yes(/thru = thru \|\| tScene < uThruN;/.test(cj) && /uThruN\.value = main && live && S\.craftThru && S\.depthSel > 2\.5 && U\.uUp\.value > 0\.5 \? rpNearOf\(\) : 0;/.test(D), 'CRAFT-THRU: the march goes on behind the aeroplane, only where FOG-UNDER lays the fog before it');
+  yes(/own = 0\.0005 \* dm;/.test(cj) && (cj.match(/k > own/g) || []).length === 3 && /lim = min\(0\.9 \* kSel, 0\.002 \* dm\)/.test(cj), 'a neighbour\'s mist is borrowed only from something about as far (half to twice)');
   yes(/target\.__cldResolved = false; target\.resolveDepthBuffer = true;/.test(D), 'the pass\'s own depth resolve comes back with the next picture');
 }
 console.log((checks - fails) + '/' + checks + ' checks');

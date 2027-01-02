@@ -2176,6 +2176,10 @@ function aeroSharedU0(THREE, z4) {
     // fact about the AEROPLANE and not about any one material — the same
     // reason the decal list is shared.
     uCraftInv: { value: new THREE.Matrix4() },
+    // GLASS-FOG (WS-958, the user 2 Jan 2027: "the only thing we can see are the windows"): the panes are drawn AFTER the clouds and the fog, so their
+    // darkening and their glint stood at full strength in a cloud, black windows on a white aeroplane. What the fog leaves of a pane at distance d is
+    // e^(-uGlassFog d); uGlassFog: the fog's density at the eye (1/m, app.js each frame; 0 in clear air and in the shed: the pane as it was, bit for bit)
+    uGlassFog: { value: 0 },
     // G3623 (DMG-GLASS): THE IMPACT MARKS ON THE GLAZING, in craft space (src/viewer/dmg_glass.js: where the frame hit a
     // pane). SHARED for the reason uCraftInv is: a mark is a fact about the aeroplane flown, gated in the glass shader to
     // fragments within its reach of its point and facing its normal - another aeroplane's glass is metres off in this
@@ -5589,6 +5593,7 @@ uniform vec4 uCrackQ[4];
 uniform sampler2D tCrack;
 uniform float uCrackMat;
 uniform mat4 uCraftInv;
+uniform float uGlassFog;
 vec2 aeroCrack = vec2(0.0);
 ` + AERO_GLASS_CRACK_FS + '\n';
 
@@ -5748,7 +5753,8 @@ const AEROGLASS_HOOK = function (shader) {
   vec3 aeroCrk = aeroIrr * (0.85 * aeroCrack.x + 0.55 * aeroCrack.y) * vec3(0.93, 0.95, 0.97);
   // (the back face - the pane seen from the seat: the crack alone, nothing where there is none)
   if (!gl_FrontFacing && aeroCrack.x + aeroCrack.y <= 0.0) discard;
-  gl_FragColor = vec4(gl_FrontFacing ? aeroDiff * (1.0 - aeroT) * uGlassB.y + aeroSpec + aeroCrk : aeroCrk, 1.0);`);
+  gl_FragColor = vec4(gl_FrontFacing ? aeroDiff * (1.0 - aeroT) * uGlassB.y + aeroSpec + aeroCrk : aeroCrk, 1.0);
+  gl_FragColor.rgb *= exp(-uGlassFog * length(vViewPosition));`);
 };
 
 // THE MULTIPLY PASS (G206): pass 1 of the glass, see the family header. A
@@ -5766,13 +5772,13 @@ void main() {
   gl_Position = projectionMatrix * mv;
 }`;
 const AERO_GTINT_FS = `
-uniform vec3 uTint; uniform float uA; uniform float uFres;
+uniform vec3 uTint; uniform float uA; uniform float uFres; uniform float uGlassFog;
 varying vec3 vN; varying vec3 vV;
 void main() {
   float nv = clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0);
   float fr = pow(1.0 - nv, 5.0) * uFres;
   vec3 pass = mix(vec3(1.0), uTint, clamp(uA * 2.0, 0.0, 1.0));
-  gl_FragColor = vec4(pass * (1.0 - uA) * (1.0 - fr), 1.0);
+  gl_FragColor = vec4(mix(vec3(1.0), pass * (1.0 - uA) * (1.0 - fr), exp(-uGlassFog * length(vV))), 1.0);
 }`;
 function aeroGlassTint(THREE, o) {
   const G = k => (o[k] != null ? +o[k] : GLASS_DEF[k]);
@@ -5812,7 +5818,7 @@ function aeroGlassTint(THREE, o) {
                 uWearK: { value: o.wear != null ? Math.max(0, Math.min(1, +o.wear)) : 1 } },
       // G345: the shared block (the macros, the grunge) and the craft frame
       W ? W.aeroWxSharedU(THREE) : {},
-      { uCraftInv: aeroSharedU(THREE).uCraftInv }),
+      { uCraftInv: aeroSharedU(THREE).uCraftInv, uGlassFog: aeroSharedU(THREE).uGlassFog }),
     vertexShader: W ? W.AERO_WX_GTINT_VS : AERO_GTINT_VS,
     fragmentShader: W ? W.AERO_WX_GTINT_FS : AERO_GTINT_FS,
     transparent: true,

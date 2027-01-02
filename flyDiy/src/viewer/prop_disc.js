@@ -225,6 +225,10 @@ const PROP_DISC = (() => {
     const mesh = new THREE.Mesh(geo, mat);
     mesh.name = 'propDisc'; mesh.castShadow = false; mesh.receiveShadow = false; mesh.frustumCulled = false;
     mesh.visible = false; mesh.userData.propDisc = true;
+    // GLASS-FOG (WS-958, the user 2 Jan 2027): the disc is drawn after the clouds and the fog, as the panes are: what the fog leaves of it at its
+    // distance (uGlassFog, the fog's density at the eye, aeroskin.js's shared block; 0 in clear air and in the shed)
+    const fogV = new THREE.Vector3();
+    mesh.onBeforeRender = (r, sc, cam) => { const F = typeof aeroSharedU === 'function' ? aeroSharedU(THREE).uGlassFog.value : 0; mat.opacity = F > 0 && cam ? w * Math.exp(-F * fogV.setFromMatrixPosition(mesh.matrixWorld).distanceTo(cam.position)) : w; };
     part.add(mesh);
     let phase = 0, w = -1;
     const rough0 = mat.roughness;

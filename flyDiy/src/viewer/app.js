@@ -9911,7 +9911,7 @@
   // window is the window's low end on a raked screen). Read once per model (the mesh, through the frame's own world -> design
   // map), uniforms only. No glass found: the stations carry the old plane (the cowl deck at the firewall to the roof at the
   // cabin's front), the same test as before. Ahead of the glass's foot the foot's height, aft of its end no cut (the roof).
-  const CAB_NK = 32;
+  const CAB_NK = 32, CAB_EYE = new THREE.Vector3();
   const CAB_VOL = { def: null, ok: false, ids: null, fd: null, a: null, b: null, inv: null, m: null, line: null, box: null, gm: undefined, glass: 0,
                    v: { inv: null, a: null, b: null, g: new Float32Array(CAB_NK * 2) } };
   // the stations from a list of [x, y, band] points (design frame); false when too few to span the screen
@@ -26125,6 +26125,12 @@
       if (recD) WATER.setHullMask('craft', recD.P.table, recD.tetra, recD.tetraLocal, sim.p);
       else if (WATER.dry && WATER.dry.on) WATER.setHullMask('craft', null);
     }
+    if (typeof aeroSharedU === 'function' && typeof ATMO !== 'undefined' && ATMO.mistODcpu) aeroSharedU(THREE).uGlassFog.value = inGarage ? 0 : ATMO.mistODcpu(camera.position.y, 0, 30) / 30;   // GLASS-FOG: the fog round the eye, per metre
+    // CABIN-CLEAR (the user, 2 Jan 2027: "we don't want fog in there", the DC-3 looking aft): from the seat, how far the cabin reaches from the eye - the dust's
+    // own cabin box (cabVolOf, design frame) - and nothing nearer takes mist or cloud. 0 outside, in the shed, and for an aeroplane with no box
+    { let m = 0; if (!inGarage && HEADCAM_ACTIVE) { const V = cabVolOf(); if (V && V.inv && CAB_VOL.box) { const e = CAB_EYE.copy(camera.position).applyMatrix4(V.inv), B = CAB_VOL.box;
+        m = Math.hypot(Math.max(Math.abs(e.x - B[0]), Math.abs(B[1] - e.x)), 1) + 0.5; } else m = 3; }
+      if (typeof CLOUDS !== 'undefined' && CLOUDS.S) CLOUDS.S.cabM = m; if (typeof ATMO !== 'undefined' && ATMO.MIST) ATMO.MIST.cabM = m; }
     // WS-405 (the user, 21 Dec: clouds laid over the aeroplane): the clouds read the depth plainly - not moved as if the world stood still -
     // as near as the aeroplane reaches, wherever the eye is (chase, zoomed out, the cockpit): the eye's distance to it, its half-span, 10 m
     if (typeof CLOUDS !== 'undefined' && CLOUDS.S && sim && sim.cgPos && !inGarage) {
