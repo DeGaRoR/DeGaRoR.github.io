@@ -21,7 +21,7 @@ let fails = 0, checks = 0;
 const yes = (c, m) => { checks++; if (c) console.log('  ok   ' + m); else { fails++; console.log('  FAIL ' + m); } };
 const cj = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'clouds.js'), 'utf8');
 
-const dr0 = () => cj.slice(cj.indexOf('function draw(r, camera, target, main)'));
+const dr0 = () => cj.slice(cj.indexOf('function draw(r, camera, target, main, inScene)'));
 console.log('1. the source');
 // (WS-405, 21 Dec: the plain read is now taken first, z0, and returned when off - the same row in the new words - or when it is the aeroplane, section 3)
 yes(/float rpDepth\(vec3 d, vec3 dv, vec2 uv\) \{\s*float z0 = texture\(uDepth, uv\)\.r;\s*if \(uRP\.x < 0\.5 \|\|/.test(cj), 'RP_GLSL: rpDepth, the plain read when off');
@@ -41,12 +41,12 @@ yes(/clamp\(dm \/ W, 0\.0, 1\.0\)\)\) \/ max\(c\.a, 1e-3\) \* clamp\(\(dm - 0\.5
 yes(/if \(k\.x > 2\.0 \* kc \|\| k\.x < 0\.5 \* kc\) continue;/.test(cj), 'the history\'s bounds come from this surface\'s texels alone (the white line at the old screen\'s edge)');
 yes((cj.match(/\$\{RP_GLSL\}/g) || []).length === 2, 'RP_GLSL in the march and the composite');
 yes(/uni\.uRP = uRP; uni\.uPrevD = uPrevD;/.test(cj) && /uCamMat: U\.uCamMat, uRP: uRP, uPrevD: uPrevD(, uRPNear: uRPNear)? \}/.test(cj), 'the march and the composite share the uniforms');
-const dr = cj.slice(cj.indexOf('function draw(r, camera, target, main)'));
+const dr = cj.slice(cj.indexOf('function draw(r, camera, target, main, inScene)'));   // (LIVE-DEPTH, 2 Jan 2027: draw(), then march2() - the march itself - to the file's end)
 const iCopy = dr.indexOf('uPrevD.value.copy(_rpM)'), iKeep = dr.indexOf('_rpM.premultiply(camera.projectionMatrix)'), iMarch = dr.indexOf('quad.material = marchMat');
 yes(iCopy > 0 && iKeep > iCopy && iMarch > iKeep, 'draw(): last frame\'s matrix swapped in, then this frame\'s kept, before the march');
 yes(/\} else uRP\.value\.x = 0;/.test(dr), 'a mirror or a capture (not the main eye) reads the plain way');
 yes(/if \(main\) rpN = 0; if \(main\) hN = 0; return;/.test(dr), 'a paused pass forgets the last frame');
-yes(/rpOk = !!S\.depthRP && rpN > 0 && rpW === target\.width && rpH === target\.height/.test(dr), 'only the same target size reprojects');
+yes(/rpOk = !live && !!S\.depthRP && rpN > 0 && rpW === target\.width && rpH === target\.height/.test(dr), 'only the same target size reprojects');
 yes(/get\('cldrp'\) === '0'\) S\.depthRP = 0/.test(cj), '?cldrp=0: as it was');
 
 // 2. THE MEASURE - RETIRED 8 Dec 2026 (REDS, reds-16; the user 8 Dec 18:40 "retire the stale pins", A0: rows, not files): the stored box record (tools/evidence/ws149_ghost.json, dusk + drizzle, the
@@ -147,6 +147,17 @@ console.log('4. WS-405 part 2: a far ridge across the key\'s ridge-to-sky switch
   yes(worstNow < 0.005, 'now: the step across the switch is ' + worstNow.toFixed(3) + ' (the forest mist on both sides: the deck lies beyond the ridge)');
   // ... and what the share was there for stays: a ridge 3 km off in a shower whose cloud is 1 km off keeps the whole share by its distance
   const dm2 = 3000, tk2 = 1000; yes(ramp(dm2, tk2) === 1 && share(dm2) * ramp(dm2, tk2) === share(dm2), 'a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge\'s distance, as on 19 Dec');
+}
+console.log('5. LIVE-DEPTH (WS-955): the player\'s view marches from inside the scene pass, on this picture\'s own depth');
+{
+  const ap = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8'), D = dr0(), lm = cj.slice(cj.indexOf('function liveMarch('), cj.indexOf('function draw(r, camera, target, main, inScene)'));
+  yes((ap.match(/if \(drawnScene === scene\) CLOUDS\.draw\(r, cam, rt, true, true\);/g) || []).length === 2 && !/CLOUDS\.draw\(r, cam, rt, true\);/.test(ap), 'the game\'s own scene asks for it (both hooks of app.js)');
+  yes(/S\.liveDepth = 1;/.test(cj) && /get\('cldlive'\) === '0'\) S\.liveDepth = 0/.test(cj), 'on by default, ?cldlive=0 is the march before the scene');
+  yes(/compMesh\.onBeforeRender = \(rr, sc, cam\) => liveMarch\(rr, cam\);/.test(cj) && /compMesh\.renderOrder = 1e6;/.test(cj), 'the march runs at the composite quad\'s turn, the last object of the pass');
+  yes(lm.indexOf('resolveDepthNow(r, p.target)') > 0 && lm.indexOf('resolveDepthNow(r, p.target)') < lm.indexOf('march2(r, p.camera, p.target, true, ok)'), 'the depth is resolved before the march');
+  yes(/gl\.DEPTH_BUFFER_BIT, gl\.NEAREST/.test(cj) && /rpOk = !live && /.test(D), 'this picture\'s depth, so nothing is moved (the reprojection off)');
+  yes(/bakeShadow\(r\);\s*if \(main && inScene && S\.liveDepth && compMesh\)/.test(D), 'the cloud shadow is baked before the scene that reads it');
+  yes(/target\.__cldResolved = false; target\.resolveDepthBuffer = true;/.test(D), 'the pass\'s own depth resolve comes back with the next picture');
 }
 console.log((checks - fails) + '/' + checks + ' checks');
 console.log('GATE CLOUDGHOST: ' + (fails ? 'FAIL' : 'PASS'));

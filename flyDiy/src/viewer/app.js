@@ -407,11 +407,11 @@
     CLOUDS.init(renderer);
     // A6 (G436.7): the march runs BEFORE the scene (the previous frame's depth ends its rays) and the
     // composite is a quad in the world scene at the cloud's own depth - the silhouettes per MSAA sample
-    aa.setPre((r, cam, rt, drawnScene) => { if (drawnScene === scene) CLOUDS.draw(r, cam, rt, true); });
+    aa.setPre((r, cam, rt, drawnScene) => { if (drawnScene === scene) CLOUDS.draw(r, cam, rt, true, true); });
     // GARAGE-VIEW (22 Nov, the user: "why are we not just using the same method?"): while a cooked scene stands in the garage, the
     // clouds through its door are the GAME's pass too (gviewCloudPre: marched from the room's eye stood in the world, the composite in
     // the room's own draw). The world's line above stays word for word (GATE STORY and GATE INTROSCENE read it): this one adds the room.
-    aa.setPre((r, cam, rt, drawnScene) => { if (drawnScene === scene) CLOUDS.draw(r, cam, rt, true); else gviewCloudPre(r, cam, rt, drawnScene); });
+    aa.setPre((r, cam, rt, drawnScene) => { if (drawnScene === scene) CLOUDS.draw(r, cam, rt, true, true); else gviewCloudPre(r, cam, rt, drawnScene); });
     aa.needRT(CLOUDS.S.mode !== 'off');
   }
   // THE POST PASSES (POST-FX study, 2026-09-21): src/viewer/post_fx.js - six rows of the GRAPHICS

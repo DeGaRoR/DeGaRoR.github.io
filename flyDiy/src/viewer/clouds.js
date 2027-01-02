@@ -876,7 +876,7 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
     compMat = compOf('sky / clouds / composite', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG() });
     underMat = compOf('sky / clouds / composite under', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG('UNDER'), depthFunc: THREE.GreaterDepth });
     overMat = compOf('sky / clouds / composite over', { vertexShader: OVER_VERT, fragmentShader: COMP_FRAG('OVER'), depthTest: true });
-    compMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat); compMesh.frustumCulled = false; compMesh.renderOrder = 1e6; compMesh.visible = false; compMesh.name = 'cloudComposite';
+    compMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat); compMesh.frustumCulled = false; compMesh.renderOrder = 1e6; compMesh.visible = false; compMesh.name = 'cloudComposite'; compMesh.onBeforeRender = (rr, sc, cam) => liveMarch(rr, cam);   // LIVE-DEPTH
     underMesh = new THREE.Mesh(compMesh.geometry, underMat); underMesh.frustumCulled = false; underMesh.renderOrder = 1e6 + 1; underMesh.name = 'cloudUnder'; compMesh.add(underMesh);   // FOG-UNDER
     overMesh = new THREE.Mesh(compMesh.geometry, overMat); overMesh.frustumCulled = false; overMesh.renderOrder = 1e6 + 2; overMesh.name = 'cloudOver'; compMesh.add(overMesh);   // FOG-OVER
     shadowMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / shadow map' }, uniforms: Object.assign({}, U), vertexShader: QUAD_VERT, fragmentShader: shadowFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false });
@@ -1363,10 +1363,36 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
     stats.depthCopies = (stats.depthCopies || 0) + 1;
     return dcp.depthTexture;
   }
+  // LIVE-DEPTH (WS-955; the user, 26 Dec and 2 Jan 2027: the aeroplane's shape left standing in cloud and fog on a fast turn, clouds over the
+  // hangars' roofs). The march read the PREVIOUS frame's depth, because it ran before the scene; every cure since WS-149 moved that old depth to
+  // where things should be now, and an aeroplane, a post and a swaying crown each move their own way. The player's view now marches from inside
+  // the scene pass: the composite quad is the pass's last object, so when its turn comes everything solid is drawn. Its onBeforeRender resolves the
+  // depth as it stands, marches, and the quad lays the result - one picture, one depth, nothing to move (uRP off). The shadow and the noise bakes
+  // stay before the scene, which reads them. The pass's own depth resolve at its end would copy the same depth again: it is skipped that frame.
+  // ?cldlive=0 (or CLOUDS.S.liveDepth = 0, live): the march before the scene, as it was
+  S.liveDepth = 1; try { if (new URLSearchParams(location.search).get('cldlive') === '0') S.liveDepth = 0; } catch (e) {}
+  let pend = null;
+  function resolveDepthNow(r, target) {
+    if (!(target.samples > 0)) return true;   // (zero samples: depthFor copies the bound depth itself)
+    const P = r.properties.get(target), gl = r.getContext(), A = P.__webglMultisampledFramebuffer, B = P.__webglFramebuffer;
+    if (!A || !B || !r.state || !r.state.bindFramebuffer) return false;
+    r.state.bindFramebuffer(gl.READ_FRAMEBUFFER, A); r.state.bindFramebuffer(gl.DRAW_FRAMEBUFFER, B);
+    gl.blitFramebuffer(0, 0, target.width, target.height, 0, 0, target.width, target.height, gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+    return true;
+  }
+  function liveMarch(r, camera) {
+    const p = pend; if (!p || r.getRenderTarget() !== p.target) return;
+    pend = null;
+    const ok = resolveDepthNow(r, p.target);
+    if (ok) { stats.live = (stats.live || 0) + 1; if (p.target.samples > 0) { p.target.resolveDepthBuffer = false; p.target.__cldResolved = true; } }
+    const on = timer.on; timer.on = false;   // (the scene pass's own GPU timer may be running: one query at a time)
+    try { march2(r, p.camera, p.target, true, ok); } finally { timer.on = on; }
+  }
   // draw(renderer, camera, target, main): the aa overlay - the march at its resolution, then the composite over the target.
   // main: the player's view (the only one with a history: the water's mirror and the hangar's captures march for other eyes through this same function)
-  function draw(r, camera, target, main) {
+  function draw(r, camera, target, main, inScene) {
     if (compMesh) compMesh.visible = false;
+    pend = null; if (target && target.__cldResolved) { target.__cldResolved = false; target.resolveDepthBuffer = true; }
     if (!active() || !target || !target.depthTexture) { if (main) rpN = 0; if (main) hN = 0; return; }
     // WS-637: the garage boot's first link of the march still running - no clouds this frame. Only that first link: marchReady starts
     // true, only warmDraw's async start clears it, it is set again for good (linked, failed, or past WARM_MAX: then the old link, at once)
@@ -1377,6 +1403,16 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
     frame++;
     tPoll();
     bakeShadow(r);
+    if (main && inScene && S.liveDepth && compMesh) {   // LIVE-DEPTH: the quad's turn, at the end of this scene pass
+      pend = { camera, target }; compMesh.visible = true;
+      underMesh.visible = S.depthSel > 2.5 && !!S.upsample && S.mode !== 'full'; overMesh.visible = S.depthSel > 3.5 && !!S.upsample && S.mode !== 'full';
+      if (t0) stats.ms = stats.ms * 0.9 + 0.1 * ((performance.now()) - t0);
+      return;
+    }
+    march2(r, camera, target, main, false);
+    if (t0) stats.ms = stats.ms * 0.9 + 0.1 * ((performance.now()) - t0);
+  }
+  function march2(r, camera, target, main, live) {
     const k = S.mode === 'full' ? 1 : 0.5;
     const w = Math.max(8, Math.round(target.width * k)), h = Math.max(8, Math.round(target.height * k));
     if (!rt || rtW !== w || rtH !== h) {
@@ -1397,7 +1433,7 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
     // WS-149: the depth the march and this frame's composite read is the main eye's last frame: its matrix and eye, then this
     // frame's kept for the next (the composite draws after this, inside the scene pass, so the swap happens here)
     if (main) {
-      const e = U.uCamPos.value, rpOk = !!S.depthRP && rpN > 0 && rpW === target.width && rpH === target.height;
+      const e = U.uCamPos.value, rpOk = !live && !!S.depthRP && rpN > 0 && rpW === target.width && rpH === target.height;
       if (rpOk) uPrevD.value.copy(_rpM);
       uRP.value.set(rpOk ? 1 : 0, e.x - rpEye[0], e.y - rpEye[1], e.z - rpEye[2]); uRPNear.value = rpNearOf();
       _rpM.copy(camera.matrixWorld); _rpM.setPosition(0, 0, 0); _rpM.invert(); _rpM.premultiply(camera.projectionMatrix);
@@ -1420,7 +1456,6 @@ ${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n      
     r.setRenderTarget(target); r.setClearColor(_cc, prevCA);
     marched = true;
     if (compMesh) { compMesh.visible = true; underMesh.visible = S.depthSel > 2.5 && U.uUp.value > 0.5; overMesh.visible = S.depthSel > 3.5 && U.uUp.value > 0.5; }
-    if (t0) stats.ms = stats.ms * 0.9 + 0.1 * ((performance.now()) - t0);
   }
   // compositeMesh(): the fullscreen quad the WORLD scene holds (render_world adds it), drawn last in the
   // pass at the cloud's depth - see COMP_FRAG. composite(r) is kept as a no-op for the old post hook.
