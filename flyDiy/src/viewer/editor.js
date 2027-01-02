@@ -1238,7 +1238,8 @@ function editorInit(api) {
       if (glaze.length) emitEls(p0, 'glazing', glaze, 'shared by every pane');
       // THE MATERIAL LAB (G206): the tables themselves, live — the
       // designer's bench, on the root beside the livery, never on a part
-      if (lab.length) emitEls(p0, 'material lab', lab,
+      // (WS-953, the user 2 Jan 2027: "remove the materials lab? Hide it for now" - a designer's tool, not the player's: ?matlab=1 shows it)
+      if (lab.length && /[?&]matlab=1(&|$)/.test(location.search || '')) emitEls(p0, 'material lab', lab,
                               'the finish tables, live — not saved with the aeroplane');
       // FOUR BLOCKS, NOT ONE (G207): the registration, the livery kit, the
       // body image and the wing image each under their own heading, by the
