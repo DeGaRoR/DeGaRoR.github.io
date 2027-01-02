@@ -225,10 +225,8 @@ const PROP_DISC = (() => {
     const mesh = new THREE.Mesh(geo, mat);
     mesh.name = 'propDisc'; mesh.castShadow = false; mesh.receiveShadow = false; mesh.frustumCulled = false;
     mesh.visible = false; mesh.userData.propDisc = true;
-    // GLASS-FOG (WS-958, the user 2 Jan 2027): the disc is drawn after the clouds and the fog, as the panes are: what the fog leaves of it at its
-    // distance (uGlassFog, the fog's density at the eye, aeroskin.js's shared block; 0 in clear air and in the shed)
-    const fogV = new THREE.Vector3();
-    mesh.onBeforeRender = (r, sc, cam) => { const F = typeof aeroSharedU === 'function' ? aeroSharedU(THREE).uGlassFog.value : 0; mat.opacity = F > 0 && cam ? w * Math.exp(-F * fogV.setFromMatrixPosition(mesh.matrixWorld).distanceTo(cam.position)) : w; };
+    // GLASS-FOG (WS-958, the user 2 Jan 2027): the disc is drawn after the clouds and the fog, as the panes are: update() leaves of it what the fog leaves at
+    // the aeroplane's distance (uGlassFog.disc, app.js each frame; 1 in clear air, in the shed and from the seat)
     part.add(mesh);
     let phase = 0, w = -1;
     const rough0 = mat.roughness;
@@ -247,8 +245,10 @@ const PROP_DISC = (() => {
         if (phase > 1e4 || phase < -1e4) phase %= 2 * Math.PI;
         const off = ((spinAng || 0) - phase) / (2 * Math.PI);
         tex.offset.x = off - Math.floor(off);
+        const fog = typeof aeroSharedU === 'function' ? aeroSharedU(THREE).uGlassFog.disc : 1, ko = k * (fog === undefined ? 1 : fog);
+        if (ko !== mat.opacity && mesh.visible) mat.opacity = ko;
         if (k !== w) {
-          w = k; mat.opacity = k; mesh.visible = k > 0.002;
+          w = k; mat.opacity = ko; mesh.visible = k > 0.002;
           const show = k < 0.999; for (const b of blades) if (b.visible !== show) b.visible = show;
         }
         return k;

@@ -26130,6 +26130,8 @@
       else if (WATER.dry && WATER.dry.on) WATER.setHullMask('craft', null);
     }
     if (typeof aeroSharedU === 'function' && typeof ATMO !== 'undefined' && ATMO.mistODcpu) aeroSharedU(THREE).uGlassFog.value = inGarage || !FOG_PARTS.glass ? 0 : ATMO.mistODcpu(camera.position.y, 0, 30) / 30;   // GLASS-FOG: the fog round the eye, per metre
+    if (typeof aeroSharedU === 'function') { const gF = aeroSharedU(THREE).uGlassFog, cF = gF.value > 0 && sim && sim.cgPos ? sim.cgPos() : null;   // (the propeller discs', by the aeroplane's distance)
+      gF.disc = cF ? Math.exp(-gF.value * Math.hypot(camera.position.x - cF[0], camera.position.y - cF[1], camera.position.z - cF[2])) : 1; }
     // CABIN-CLEAR (the user, 2 Jan 2027: "we don't want fog in there", the DC-3 looking aft): from the seat, how far the cabin reaches from the eye - the dust's
     // own cabin box (cabVolOf, design frame) - and nothing nearer takes mist or cloud. 0 outside, in the shed, and for an aeroplane with no box
     { let m = 0; if (!inGarage && HEADCAM_ACTIVE && FOG_PARTS.cabin) { const V = cabVolOf(); if (V && V.inv && CAB_VOL.box) { const e = CAB_EYE.copy(camera.position).applyMatrix4(V.inv), B = CAB_VOL.box;
